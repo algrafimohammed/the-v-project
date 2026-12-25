@@ -959,3 +959,73 @@ def test_probe_compares_the_linking_rules_on_the_same_meanings(monkeypatch, caps
     rows = [r for r in out if "key" in r]
     assert len(rows) == 30 and all(r["now"] == r["rules"] for r in rows)      # the mock reads no instructions
     assert sum(r["answered by both"] for r in out if "answered by both" in r) == 30
+
+
+def test_an_answer_without_a_pick_is_asked_again():
+    it = _item()
+    _, by_id, cands = ai_models.build_prompt([it])
+    parse = lambda a: ai_models.parse_answers({"answers": [{"item": "i1", **a}]}, by_id, cands)
+    assert parse({"reason": "incomplete"}) == [] and parse({"pick": " "}) == []
+    assert [v.pick for v in parse({"pick": "none"})] == [None]
+
+
+def test_a_second_try_counts_against_the_budget(monkeypatch):
+    calls = []
+    monkeypatch.setattr(ai_models, "_post", _fake_post([(503, "busy")] * 5, calls))
+    g = ai_models.Groq("KEY", ["m"], max_requests=1)
+    g.retry_delay = 0
+    with pytest.raises(ai_models.QuotaExhausted, match="run budget"):
+        g.review([_item()])
+    assert len(calls) == 1
+    calls.clear()
+    inner = ai_models.Groq("KEY", ["m"])
+    inner.retry_delay = 0
+    with pytest.raises(ai_models.ReviewError):
+        ai_models.Capped(inner, 2).ask_json("t", "s", {}, lambda o: o)
+    assert len(calls) == 2
+
+
+def test_the_finished_part_of_a_batch_is_kept_when_the_next_part_fails(monkeypatch):
+    ok = _chat('{"answers": [{"item": "i1", "pick": "none", "reason": "no"}]}')
+    monkeypatch.setattr(ai_models, "_post", _fake_post([(200, ok)] + [(503, "busy")] * 9, []))
+    g = ai_models.Groq("KEY", ["m"], max_items=1)
+    g.retry_delay = 0
+    assert [v.key for v in g.review([_item(key="0" * 16), _item(key="1" * 16)])] == ["0" * 16]
+
+
+def test_a_link_a_person_rejected_stays_out_when_its_candidates_change(linked, tmp_path):
+    out = tmp_path / "ai"
+    _run(linked, out, Mock("gemini"), Mock("workers"))
+    _decide(linked, out, spot_rate=1.0)
+    ai_review.resolve("Mohammed", out_dir=out, which="spotcheck", ask=lambda _: "n", show=lambda s: None)
+    was = ai_review._key
+    try:
+        ai_review._key = lambda *a: was(*a)[::-1]           # new candidates: every question gets a new key
+        meta = _decide(linked, out)
+        assert not _rows((out / "links").glob("ar-*.jsonl")) and meta["coverage"]["ar"]["refused-by-a-person"] == 3
+        # Until a person picks it after all.
+        votes = ai_review.load_votes(out)["gemini"]
+        key, v = next((k, v) for k, v in votes.items() if v.get("carried_from") and v["pick"])
+        ai_review.append_human(out, {"key": "f" * 16, "sense": v["sense"], "pick": v["pick"], "by": "Mohammed", "date": "2026-12-25", "from": "disputed"})
+        _decide(linked, out)
+        assert v["sense"] in {r["sense"] for r in _rows((out / "links").glob("ar-*.jsonl"))}
+    finally:
+        ai_review._key = was
+
+
+def test_a_run_that_breaks_off_still_saves_what_it_used(monkeypatch, tmp_path):
+    from wordpipe import __main__ as cli, ai_queue
+    w = ai_models.WorkersAI("account", "token")
+    monkeypatch.setattr(ai_models, "gemini_from_env", lambda *_a, **_k: None, raising=False)
+    monkeypatch.setattr(cli, "_workers_ai", lambda *_pools: [w])
+    monkeypatch.setattr(ai_models.WorkersAI, "neurons", lambda _self: 1234.5)
+    monkeypatch.setattr(ai_queue, "read_words", lambda *_a: ai_queue.Words())
+    monkeypatch.setattr(ai_review, "Index", lambda *_a: None)
+
+    def broken(*_a, **_k):
+        raise RuntimeError("a bug")
+    monkeypatch.setattr(ai_queue, "work", broken)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    with pytest.raises(RuntimeError, match="a bug"):
+        cli.main(["ai-review", "--out", str(tmp_path), "--skip-translations"])
+    assert json.loads((tmp_path / ai_review.USAGE).read_text(encoding="utf-8"))["workers_neurons"] == 1234.5

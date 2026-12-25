@@ -18,7 +18,7 @@ from __future__ import annotations
 import threading
 import time
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable
 
@@ -110,31 +110,44 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
             if (lane, job) not in rep.order:
                 rep.order.append((lane, job))
 
+    spent: dict[str, int] = defaultdict(int)       # the limits are for the whole run, not for each job
+
+    def allowance(what: str, limit: int) -> int | None:
+        """What is left of a limit (0 = there is none); None when it is used up."""
+        return (limit - spent[what] if limit > spent[what] else None) if limit else 0
+
     def translate(job: str, units: list, strong_minutes: float) -> None:
         team = [(m, setup, min(left() or strong_minutes, strong_minutes) if (m, setup) in models.strong else left())
                 for m, setup in models.proposers if not m.stopped]
-        if units and team:
-            tr = ai_translate.run_team(units, team, out_dir=tout, batch=s.translate_batch, limit=s.translate_limit, log=log)
+        limit = allowance("translate", s.translate_limit)
+        if units and team and limit is not None:
+            tr = ai_translate.run_team(units, team, out_dir=tout, batch=s.translate_batch, limit=limit, log=log)
+            spent["translate"] += tr.asked
             did("propose", job, tr.translated)
             rep.waiting["propose", job] = tr.waiting
 
     def link(lane: str, job: str) -> None:
         proposers = [m for m, _ in models.light if not m.stopped] if lane == "propose" else None
         second = models.second if lane == "check" else None
-        if not items or not (proposers or _alive(_members(second))):
+        limit = allowance("link", s.limit) if lane == "propose" else 0
+        if not items or limit is None or not (proposers or _alive(_members(second))):
             return
         res = ai_review.run(s.langs, proposers, second, out_dir=s.out_dir, index=index, batch=s.batch, batch_second=s.batch_second,
-                            limit=s.limit, max_minutes=left(), second_opinion_on_none=s.second_opinion_on_none,
+                            limit=limit, max_minutes=left(), second_opinion_on_none=s.second_opinion_on_none,
                             kind="queue" if job == "linking" else "check", prepared=prepared, log=log)
         slot = "gemini" if lane == "propose" else "workers"
         did(lane, job, res.asked[slot])
+        if lane == "propose":
+            spent["link"] += res.asked[slot]
         rep.waiting[lane, job] = res.waiting[slot]
         rep.asked_keys.update(dict.fromkeys(res.asked_keys))
 
     def check_translations(job: str, units: list) -> int:
-        if not units or not s.check_translations or not _alive(_members(models.checker)):
+        limit = allowance("check", s.check_limit)
+        if not units or limit is None or not s.check_translations or not _alive(_members(models.checker)):
             return 0
-        cr = ai_translate.check_run(units, models.checker, out_dir=tout, batch=s.check_batch, limit=s.check_limit, max_minutes=left(), log=log)
+        cr = ai_translate.check_run(units, models.checker, out_dir=tout, batch=s.check_batch, limit=limit, max_minutes=left(), log=log)
+        spent["check"] += cr.asked
         did("check", job, cr.checked)
         rep.did["rejected", job] += cr.not_acceptable
         rep.did["mended", job] += cr.repaired
@@ -237,6 +250,8 @@ def read_words(top: int = ai_translate.TOP_WORDS, quiet: bool = False) -> Words:
     from .publish import prepare
     _, concepts, L, _ = prepare(quiet=quiet)
     first = ai_translate.units_from(L, concepts, top)
-    keys = {u.key: set(u.targets) for u in first}
-    rest = [u for u in ai_translate.units_from(L, concepts, 0) if u.key not in keys]
+    asked = {u.key: set(u.targets) for u in first}
+    # A gloss of a top word can lack one more language in a rarer word: that one is asked for here.
+    rest = [replace(u, targets=more) for u in ai_translate.units_from(L, concepts, 0)
+            if (more := [t for t in u.targets if t not in asked.get(u.key, ())])]
     return Words(first, rest, ai_meanings.words_from(L, concepts), ai_roots.words_from(L, concepts))

@@ -161,3 +161,34 @@ def test_every_setup_signs_with_a_name_the_data_check_accepts():
     for kind in kinds:
         for setup in (ai_translate.LIGHT, ai_translate.SECOND, ai_translate.STRONG):
             assert re.search(kind["properties"]["instructions"]["pattern"], setup.name)
+
+
+def test_a_finished_model_takes_no_failed_batch_either():
+    def bad(b):
+        raise ReviewError("no")
+    out_of_time = lambda r: r == "late"
+    saved, failed, _, left, _ = _go([("bad", bad), ("late", lambda b: b)], [], finished=out_of_time)
+    assert not saved and not left
+    todo = [[1]]
+    saved = []
+    _, left = side_by_side([("bad", bad), ("late", lambda b: b)], lambda r: todo.pop() if r == "bad" and todo else None,
+                           lambda r, b, got: saved.append(b), finished=out_of_time)
+    assert left == [[1]] and not saved
+
+
+def test_a_repair_does_not_replace_a_newer_translation(tmp_path):
+    u = _unit(targets=("it",))
+    ai_translate.run_team([u], [(_named("first", "gemini"), ai_translate.LIGHT, 0)], out_dir=tmp_path, log=lambda s: None)
+    before = ai_translate.latest_translations(tmp_path)[u.key, "it"]
+
+    class Mender(Mock):
+        def _ask(self, text, system="", schema=None):
+            # While this one checks, the translator saves a better text.
+            ai_translate._append(tmp_path, "en", [{**before, "gloss": "organo della vista nuovo"}])
+            return {"checks": [{"item": "c1", "lang": "it", "ok": False, "missing": "a part", "reason": "incomplete", "fixed": "organo della vista riparato"}]}
+    m = Mender("workers")
+    m.model = m.answered = "openai/gpt-oss-120b"
+    res = ai_translate.CheckResult()
+    ai_translate._check_round([u], m, res, out_dir=tmp_path, batch=5, limit=0, minutes=0, repaired=False, repair=True, log=lambda s: None)
+    assert res.not_acceptable == 1 and res.repaired == 0
+    assert ai_translate.latest_translations(tmp_path)[u.key, "it"]["gloss"] == "organo della vista nuovo"

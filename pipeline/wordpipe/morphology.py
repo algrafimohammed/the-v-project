@@ -173,13 +173,13 @@ def load(data_dir: Path = DATA) -> list[dict]:
 def write_unmeaned(data_dir: Path = DATA) -> int:
     """The analyzer's words that have no meaning in the dictionary data: the AI review's input for
     giving them meanings. One a line: w, v, root, pat, pos (the analyzer's own glosses are not used)."""
+    from .linking import make_entries
     have: set[str] = set()
     for path in sorted((data_dir / "wiktionary" / "ar").glob("*.jsonl")):
         with open(path, encoding="utf-8") as f:
-            for line in f:
-                r = json.loads(line)
-                if r.get("s"):
-                    have.add(bare(r["w"]))
+            entries, _ = make_entries(map(json.loads, f), "ar")
+        # "Alternative spelling of" is no meaning: the app leaves such senses out.
+        have.update(bare(e.word) for e in entries if any(not s.skip for s in e.senses))
     for path in sorted((data_dir / "ar").glob("entries*.jsonl")):
         with open(path, encoding="utf-8") as f:
             for line in f:

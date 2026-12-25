@@ -516,3 +516,22 @@ def test_persian_words_keep_their_joiner():
     assert ai_translate.persian_joins("کتاب های خانه ای که می رود و نمی داند") == f"کتاب{z}های خانه{z}ای که می{z}رود و نمی{z}داند"
     assert ai_translate.persian_joins("همه ایرانیان به هم") == "همه ایرانیان به هم"
     assert ai_translate.check("ar", f"كتاب{z} كبير", "big book") == "كتاب كبير"
+
+
+def test_a_long_translation_is_kept_whole_or_asked_again(tmp_path):
+    source = "a " * 140 + "word"
+    whole = "una parola " * 30
+    assert ai_translate.check("it", whole, source) == whole.strip() and len(whole) > ai_translate.TEXT_MAX
+    assert ai_translate.check("it", "una parola " * 100, source) is None
+    u = _unit(source, ("it",))
+    row = {"key": u.key, "from": "en", "text": source, "lang": "it", "gloss": whole[:299] + "…", "model": "m", "date": "2026-12-25"}
+    assert ai_translate.cut_short(row) and not ai_translate.cut_short({**row, "text": source + "…"}) and not ai_translate.cut_short({**row, "gloss": whole})
+
+
+def test_older_translations_go_by_their_check_too(tmp_path, monkeypatch):
+    rows = {("k1", "it"): {"key": "k1", "from": "en", "text": "one", "lang": "it", "gloss": "uno"},
+            ("k2", "it"): {"key": "k2", "from": "en", "text": "two", "lang": "it", "gloss": "due", "hands": ["a", "b"]},
+            ("k3", "it"): {"key": "k3", "from": "en", "text": "three", "lang": "it", "gloss": "tre"}}
+    monkeypatch.setattr(ai_translate, "latest_translations", lambda _d, old=False: rows if old else {})
+    monkeypatch.setattr(ai_translate, "load_checks", lambda _d, old=False: {} if old else {("k1", "it", "uno"): {"ok": False}})
+    assert ai_translate.load_usable(tmp_path) == {("en", "three"): {"it": "tre"}}      # rejected; mended and unchecked; never checked

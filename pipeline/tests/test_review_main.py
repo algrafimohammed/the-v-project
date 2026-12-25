@@ -239,7 +239,79 @@ def test_tests_may_grow_but_not_shrink():
     assert judge(path, old, old.replace("test('b'", "test.skip('b'") + "test('c', () => { expect(3).toBe(3); });\n")
 
 
+SITE_TEST = """import { expect, test } from 'vitest';
+const near = (a: number) => expect(a).toBeCloseTo(1);
+test('first', async () => {
+	await expect
+		.poll(() => page.locator('.x').count())
+		.toBe(2);
+	expect(f({ a: [1, 2] })).toEqual({ b: 3 });
+});
+it.each([1, 2])('second %s', (n) => expect(n).toBeGreaterThan(0));
+"""
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        (".toBe(2)", ".toBe(3)"),
+        ("expect(f({ a: [1, 2] })).toEqual({ b: 3 });", "expect(true).toBe(true);"),
+        ("toBeGreaterThan(0)", "toBeGreaterThan(-9)"),
+        ("toBeCloseTo(1)", "toBeCloseTo(1, 0)"),
+        ("'first'", "'renamed'"),
+    ],
+)
+def test_a_check_moved_or_softened_in_a_site_test_is_asked_about(change):
+    path = [("M", "web/src/lib/rings.test.ts")]
+    assert judge(path, SITE_TEST, SITE_TEST.replace(*change) + "test('extra', () => { expect(1).toBe(1); expect(2).toBe(2); });\n")
+    assert judge(path, SITE_TEST, SITE_TEST.replace("\t", "    ").replace("async () => {", "async () => {\n\texpect(9).toBe(9);")) == []
+
+
+def test_a_check_moved_or_softened_in_a_pipeline_test_is_asked_about():
+    path = [("M", "pipeline/tests/test_words.py")]
+    old = "def helper(x):\n    assert x\n\n\ndef test_a():\n    assert f(1) == 2\n    with pytest.raises(ValueError):\n        f(0)\n\n\ndef test_b():\n    assert f(2) == 3\n"
+    assert judge(path, old, old + "\n\ndef test_c():\n    assert f(3) == 4\n") == []
+    assert judge(path, old, old.replace("    assert f(1) == 2  # why\n", "    assert f(1) == 2\n")) == []
+    for was, now in [("assert f(1) == 2", "f(1)"), ("assert f(2) == 3", "assert True"), ("ValueError", "Exception"), ("    assert x", "    assert True"), ("test_b", "test_d")]:
+        assert judge(path, old, old.replace(was, now) + "\n\ndef test_c():\n    assert 1\n    assert 2\n")
+
+
+def test_every_check_of_the_real_test_files_is_read():
+    root = Path(rm.__file__).resolve().parents[2]
+    files = [p for p in [*root.glob("web/src/**/*.test.ts"), *root.glob("web/tests/**/*.ts")]]
+    for p in files:
+        text = p.read_text(encoding="utf-8")
+        assert sum(sum(c.values()) for c in rm.script_checks(text).values()) == len(rm.EXPECT.findall(text)), p.name
+        assert rm.weaker_tests(text, text, False) is None
+
+
+def test_another_fix_to_the_same_file_counts_as_an_open_pull_request(monkeypatch):
+    pulls = [{"number": 1, "head": {"ref": rm.HEAD}}, {"number": 7, "head": {"ref": "claude/review-fix-1"}}, {"number": 8, "head": {"ref": "claude/review-fix-2"}}]
+    monkeypatch.setattr(rm, "pages", lambda path: pulls if path.startswith("pulls?") else [{"filename": "web/src/lib/a.ts"}])
+    assert rm.files_in_open_pulls(8) == {"web/src/lib/a.ts": 7}
+
+
+def test_the_rules_come_from_main_and_the_fix_can_write_nothing():
+    text = (Path(rm.__file__).resolve().parents[1] / "workflows" / "review-fix.yml").read_text(encoding="utf-8")
+    assert "pull_request_target:" in text and "ready_for_review" in text and "secrets." not in text and "cache:" not in text
+    runs_the_fix = text.split("  same-site:")[1].split("  merge:")[0]
+    assert "persist-credentials: false" in runs_the_fix and "write" not in runs_the_fix and "GH_TOKEN" not in runs_the_fix
+
+
 # --- merging ---
+
+
+@pytest.mark.parametrize(("onto", "files", "fine"), [("main1", "", True), ("main2", "data/ai/meta.json\n", True), ("main2", "web/src/a.ts\n", False)])
+def test_a_merge_onto_another_main_is_reported(monkeypatch, onto, files, fine):
+    good = {"state": "open", "draft": False, "head": {"sha": "fix"}, "base": {"ref": "main"}}
+    monkeypatch.setattr(rm, "pages", lambda _path: [run()])
+    monkeypatch.setattr(rm, "api", lambda path, *_a, **_k: {"sha": "made"} if path.endswith("/merge") else {"parents": [{"sha": onto}]} if "commits/" in path else good)
+    monkeypatch.setattr(rm, "git", lambda *a, **_k: {"merge-base": "start\n", "rev-parse": "main1\n"}.get(a[0], files if "main1" in a else ""))
+    if fine:
+        assert rm.merge(7, "fix", 1) == "Merged pull request 7."
+    else:
+        with pytest.raises(SystemExit, match="same moment"):
+            rm.merge(7, "fix", 1)
 
 
 def test_a_fix_merges_only_when_every_check_passed():

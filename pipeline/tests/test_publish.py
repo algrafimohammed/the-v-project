@@ -231,7 +231,7 @@ def test_words_with_meanings_from_other_entries_are_not_waiting_for_meanings(tmp
     from wordpipe import morphology
     write_jsonl(tmp_path / "morphology" / "ar.jsonl", [
         {"w": w, "v": w, "root": "ك ت ب", "pos": pos} for w, pos in [("كتاب", "noun"), ("كتيب", "noun"), ("مكتب", "noun"), ("كتبي", "noun_prop")]])
-    write_jsonl(tmp_path / "wiktionary" / "ar" / "a.jsonl", [{"w": "كتاب", "s": [{"g": "book"}]}])
+    write_jsonl(tmp_path / "wiktionary" / "ar" / "a.jsonl", [{"w": "كتاب", "pos": "noun", "s": [{"g": "book"}]}])
     write_jsonl(tmp_path / "linked" / "ar" / "links-001.jsonl", [{"concept": "c", "word": "مكتب"}])
     assert morphology.write_unmeaned(tmp_path) == 1
     assert "كتيب" in (tmp_path / "morphology" / "ar-unmeaned.jsonl").read_text(encoding="utf-8")
@@ -309,3 +309,72 @@ def test_a_word_takes_the_root_of_its_own_vowels_not_of_its_spelling():
     assert root("لِمَ", "adv") is None           # not لَمّ
     assert root("اِبْن", "noun") == "ب ن و"      # the analyzer has two; the dictionaries' one
     assert root("مَكَان", "noun") == "ك و ن"
+
+
+def _alike(d):
+    """Dictionary rows of words written alike, which the master data has as numbered entries."""
+    rows = {"ar": [
+        {"w": "أم", "pos": "conj", "v": "أَمْ", "ety": "Univerbation of a and im.", "s": [{"g": "or"}]},
+        {"w": "أم", "pos": "noun", "v": "أُمّ", "root": "ء م م", "ety": "From Proto-Semitic.", "s": [{"g": "mother"}]},
+        {"w": "أم", "pos": "verb", "v": "أَمَّ", "root": "ء م م", "s": [{"g": "to lead"}]},
+        {"w": "عالم", "pos": "noun", "v": "عَالَم", "ety": "Borrowed from Aramaic.", "s": [{"g": "world"}]},
+        {"w": "عالم", "pos": "noun", "v": "عَالِم", "root": "ع ل م", "s": [{"g": "scholar"}]},
+        {"w": "علم", "pos": "noun", "v": "عِلْم", "root": "ع ل م", "s": [{"g": "eye (organ)"}]}],
+        "fa": [{"w": "گرم", "pos": "adj", "s": [{"g": "warm"}]}, {"w": "گرم", "pos": "noun", "s": [{"g": "gram"}]}]}
+    step = lambda kind, l, t: [{"k": [kind], "n": [{"l": l, "t": t}]}]
+    for lang, rs in rows.items():
+        write_jsonl(d / "wiktionary" / lang / f"{lang}-001.jsonl", rs)
+    write_jsonl(d / "etymology" / "ar" / "ar-001.jsonl", [
+        {"w": "أم", "pos": "noun", "e": step("inh", "sem-pro", "*ʔimm-") + step("root", "ar", "ء م م")},
+        {"w": "أم", "pos": "verb", "e": step("root", "ar", "ء م م")},
+        {"w": "عالم", "pos": "noun", "e": step("bor", "arc", "עָלְמָא")},
+        {"w": "عالم", "pos": "noun", "e": step("root", "ar", "ع ل م")},
+        {"w": "عين", "pos": "noun", "e": step("der", "ar", "عَالِم")}])
+    write_jsonl(d / "etymology" / "fa" / "fa-001.jsonl", [
+        {"w": "گرم", "pos": "adj", "e": step("inh", "ira-pro", "*garmáh")}, {"w": "گرم", "pos": "noun", "e": step("bor", "fr", "gramme")}])
+
+
+def _bucket_of(out, m, kind, key):
+    e = m["etymology"]
+    return json.loads((out / "web" / "ety" / e["version"] / kind / f"{publish.bucket(key, e[kind]['count'])}.json").read_text(encoding="utf-8")).get(key)
+
+
+def test_each_word_written_alike_has_its_own_etymology(small_data, tmp_path):
+    _alike(small_data)
+    m, out = build(small_data, tmp_path)
+    firsts = lambda wid: [t["e"][0]["n"][0]["t"] for t in _bucket_of(out, m, "tb", wid) or []]
+    assert firsts("ar:أم:1") == ["*ʔimm-", "ء م م"]              # the noun, and the verb whose meanings it holds
+    assert firsts("ar:أم:2") == []                               # "or" has no tree, and doesn't borrow the mother's
+    assert firsts("ar:عالم:1") == ["עָלְמָא"] and firsts("ar:عالم:2") == ["ع ل م"]
+    assert firsts("fa:گرم:1") == ["*garmáh"] and firsts("fa:گرم:2") == ["gramme"]
+    # A tree that names one of them with its vowels leads to that one.
+    assert _bucket_of(out, m, "tb", "ar:عين")[0]["e"][0]["n"][0]["i"] == "ar:عالم:2"
+    # Its tabs are named by its own meanings, under the key the app asks for.
+    assert _bucket_of(out, m, "gl", "ar|عالم:2#noun") == ["scholar"] and _bucket_of(out, m, "gl", "ar|عالم:1#noun") == ["world"]
+    _, _, L, _ = publish.prepare(small_data, quiet=True)
+    said = lambda wid: L["ar"].words[wid].entry.get("etymology")
+    assert said("ar:أم:1") == "From Proto-Semitic." and said("ar:أم:2").startswith("Univerbation")
+    assert said("ar:عالم:1") == "Borrowed from Aramaic." and said("ar:عالم:2") is None
+
+
+def test_a_change_beside_the_entries_gives_a_new_version(small_data, tmp_path):
+    first, _ = build(small_data, tmp_path, "a")
+    version = lambda m, lang="en": m["languages"][lang]["version"]
+    # The words of an example, which the entry doesn't hold.
+    write_jsonl(small_data / "examples" / "en" / "examples-001.jsonl", [{"w": "eye", "ex": [{"id": 1, "t": "Open your eyes."}]}])
+    second, _ = build(small_data, tmp_path, "b")
+    assert version(second) != version(first) and version(second, "it") == version(first, "it")
+    # A form that only the search knows.
+    more = {**ROWS, "en": [*ROWS["en"], {"w": "een", "pos": "noun", "of": ["eye"]}]}
+    out = tmp_path / "c"
+    third = publish.build_all(small_data, out / "web", out / "site", quiet=True, read=lambda lang, _d: (more[lang], []), tmp_dir=out / "tmp")
+    assert version(third) != version(second) and version(third, "it") == version(second, "it")
+
+
+def test_a_word_that_is_only_another_spelling_waits_for_a_meaning(tmp_path):
+    from wordpipe import morphology
+    write_jsonl(tmp_path / "morphology" / "ar.jsonl", [{"w": w, "v": w, "root": "ك ت ب", "pos": "noun"} for w in ("كتاب", "كتيب")])
+    write_jsonl(tmp_path / "wiktionary" / "ar" / "a.jsonl", [
+        {"w": "كتاب", "pos": "noun", "s": [{"g": "book"}]}, {"w": "كتيب", "pos": "noun", "s": [{"g": "alternative form of كتاب", "alt": ["كتاب"]}]}])
+    assert morphology.write_unmeaned(tmp_path) == 1
+    assert "كتيب" in (tmp_path / "morphology" / "ar-unmeaned.jsonl").read_text(encoding="utf-8")

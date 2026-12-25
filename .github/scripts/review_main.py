@@ -24,11 +24,11 @@ import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 HEAD = "coderabbit/main"
 BASE = "coderabbit/reviewed"
-FIX_PREFIX = "claude/review-fix-"
 ASK = "@coderabbitai review"
 NOTE = "New code from main is ready for its review"
 CODERABBIT = "coderabbitai"
@@ -298,15 +298,62 @@ def same_python(before: str, after: str, elsewhere: str = "", module: str = "") 
 
 
 TEST_CASE = re.compile(r"^\s*(?:async\s+)?def test_|\b(?:test|it)(?:\.each\([^\n]*\))?\(", re.M)
-CHECKED = re.compile(r"\bexpect\w*\(|\bassert\b")
+TEST_NAME = re.compile(r"""^[ \t]*(?:test|it)(?:\.\w+(?:\([^\n]*?\))?)?\(\s*(?:'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`|([^\s,]+))""", re.M)
+EXPECT = re.compile(r"\bexpect\w*(?:\s*\.\w+)*\s*\(")
 TURNED_OFF = re.compile(r"\.(?:skip|only|fixme|todo|fails)\b|\bx(?:it|test|fail)\b|pytest\.(?:mark\.)?(?:skip|xfail)")
 
 
-def weaker_tests(before: str, after: str) -> str | None:
-    if len(TEST_CASE.findall(after)) < len(TEST_CASE.findall(before)):
-        return "takes a test away"
-    if len(CHECKED.findall(after)) < len(CHECKED.findall(before)):
-        return "checks less than before"
+def python_checks(text: str) -> dict[str, Counter]:
+    """Every function of a test file, with its asserts word for word, and its pytest.raises and the like."""
+    out: dict[str, Counter] = {}
+
+    def walk(node, where: str) -> None:
+        for child in ast.iter_child_nodes(node):
+            inside = where
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                inside = f"{where}.{child.name}"
+                out.setdefault(inside, Counter())
+            elif isinstance(child, ast.Assert):
+                out.setdefault(inside, Counter())[ast.dump(child.test)] += 1
+            elif isinstance(child, (ast.With, ast.AsyncWith)):
+                for item in child.items:
+                    out.setdefault(inside, Counter())[ast.dump(item.context_expr)] += 1
+            walk(child, inside)
+
+    walk(ast.parse(text), "")
+    return out
+
+
+def script_checks(text: str) -> dict[str, Counter]:
+    """Every test of a TypeScript file by its title, with its expect(...) statements word for word."""
+    starts = [(m.start(), next(g for g in m.groups() if g is not None)) for m in TEST_NAME.finditer(text)]
+    out: dict[str, Counter] = {}
+    for (at, name), (end, _) in zip([(0, ""), *starts], [*starts, (len(text), "")]):
+        found = out.setdefault(name, Counter())
+        for m in EXPECT.finditer(text, at, end):
+            depth, i = 0, m.start()
+            while i < end:                      # to the end of the statement: expect(x).not.toBe(y)
+                depth += (text[i] in "([{") - (text[i] in ")]}")
+                i += 1
+                if depth < 0 or (depth == 0 and text[i - 1] in ")]}" and not re.match(r"\s*[.(]", text[i:end])):
+                    break
+            found[re.sub(r"\s+", "", text[m.start():i])] += 1
+    return out
+
+
+def weaker_tests(before: str, after: str, python: bool) -> str | None:
+    """Why a changed test file may check less than before. Checks can only be added: one that reads differently
+    may be weaker, which the owner decides."""
+    checks = python_checks if python else script_checks
+    try:
+        old, new = checks(before), checks(after)
+    except SyntaxError:
+        return "can't be read"
+    if len(TEST_CASE.findall(after)) < len(TEST_CASE.findall(before)) or old.keys() - new.keys():
+        return "takes a test away or renames it"
+    for name, had in old.items():
+        if had - new[name]:
+            return f"changes or drops a check in \"{name.strip('.') or 'the shared part'}\""
     if len(TURNED_OFF.findall(after)) > len(TURNED_OFF.findall(before)):
         return "turns a test off"
     return None
@@ -327,7 +374,7 @@ def objections(changes: list[tuple[str, str]], lines: int, read, elsewhere, busy
         if path in busy:
             out.append(f"{path}: pull request {busy[path]} is changing it too.")
         if SITE_TESTS.search(path) or PIPELINE_TESTS.search(path):
-            why = weaker_tests(read("old", path), read("new", path))
+            why = weaker_tests(read("old", path), read("new", path), path.endswith(".py"))
             if why:
                 out.append(f"{path}: {why}.")
         elif PIPELINE.search(path):
@@ -341,7 +388,7 @@ def objections(changes: list[tuple[str, str]], lines: int, read, elsewhere, busy
 def files_in_open_pulls(but: int) -> dict[str, int]:
     busy: dict[str, int] = {}
     for pull in pages("pulls?state=open"):
-        if pull["number"] == but or pull["head"]["ref"] == HEAD or pull["head"]["ref"].startswith(FIX_PREFIX):
+        if pull["number"] == but or pull["head"]["ref"] == HEAD:
             continue
         for file in pages(f"pulls/{pull['number']}/files"):
             busy.setdefault(file["filename"], pull["number"])
@@ -399,7 +446,15 @@ def merge(number: int, sha: str, minutes: int) -> str:
     since = [p for p in git("diff", "--name-only", start, "origin/main").splitlines() if not p.startswith("data/ai/")]
     if since:
         raise SystemExit(f"Not merged. Main has new changes ({since[0]} and {len(since) - 1} more): bring the branch up to date.")
-    api(f"pulls/{number}/merge", "PUT", sha=sha, merge_method="merge")
+    main = git("rev-parse", "origin/main").strip()
+    made = api(f"pulls/{number}/merge", "PUT", sha=sha, merge_method="merge")["sha"]
+    # GitHub can't be told which main to merge into, so look at which one it was.
+    onto = api(f"commits/{made}")["parents"][0]["sha"]
+    if onto != main:
+        git("fetch", "-q", "origin", "main")
+        new = [p for p in git("diff", "--name-only", main, onto).splitlines() if not p.startswith("data/ai/")]
+        if new:
+            raise SystemExit(f"Merged pull request {number}, but {new[0]} reached main at the same moment: look at both together.")
     return f"Merged pull request {number}."
 
 

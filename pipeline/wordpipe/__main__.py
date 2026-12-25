@@ -466,7 +466,12 @@ def _ai_review(a) -> int:
     settings = ai_queue.Settings(a.langs, out, max_minutes=a.max_minutes, batch=a.batch, batch_second=a.batch_second, check_batch=a.check_batch,
                                  translate_batch=a.translate_batch, limit=a.limit, translate_limit=a.translate_limit, check_limit=a.check_limit,
                                  second_opinion_on_none=a.second_opinion_on_none, skip=frozenset(skip), check_translations=not a.skip_translation_check)
-    res = ai_queue.work(models, words, index, settings)
+    try:
+        res = ai_queue.work(models, words, index, settings)
+    finally:                          # a run that breaks off has used its share of the day too
+        if not a.mock:
+            for m in _workers_ai(workers, tcheck):
+                ai_review.save_usage(m.neurons(), out)
     lines = ["In this run:"] + [f"  - {job} of Arabic words: switched off by the repository variable AI_{job.upper()}"
                                 for job in ("roots", "meanings") if job in skip and not a.only]
     for lane, job in res.order:
@@ -487,9 +492,6 @@ def _ai_review(a) -> int:
         lines.append("")
         lines.append(ai_review.vote_table(list(res.asked_keys), res.items, index, out))
         lines.append("")
-    if not a.mock:
-        for m in _workers_ai(workers, tcheck):
-            ai_review.save_usage(m.neurons(), out)
     if not a.no_decide:
         same = set(a.langs) == set(LANGS) and not a.skip_checks
         meta = ai_review.decide(out_dir=out, index=index, prepared=(res.items, res.counts) if same and res.items else None)
