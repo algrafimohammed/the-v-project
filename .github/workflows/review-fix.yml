@@ -5,11 +5,13 @@ name: review-fix
 #   gate       it touches only code and tests, adds no file, weakens no test, and leaves the pipeline's work as it is
 #   same-site  the site built with it is the same, file for file, as the site built without it
 #   merge      every other check passed too
-# Anything else stops here and waits for the owner. The scripts always come from main, not from the fix.
+# Anything else stops here and waits for the owner. The scripts and this file always come from main, not from the
+# fix: that is what pull_request_target does. So the fix's own code runs only in same-site, which can write nothing.
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -52,6 +54,7 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           path: with
+          persist-credentials: false
       - name: The same code without the fix
         run: |
           git -C with fetch -q origin main
@@ -62,9 +65,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: with/web/package-lock.json
+          node-version: '22'        # npm keeps no cache here: main uses the same one
       # Built once, for both sides: the gate has already made sure that the pipeline works as before.
       - name: The word data
         run: |

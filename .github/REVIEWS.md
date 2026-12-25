@@ -17,7 +17,7 @@ CodeRabbit reviews pull requests, not branches. So one standing **draft** pull r
 - It changes only existing code and test files, adds and deletes none, and stays small.
 - The site built with it is the same, file for file, as the site built without it.
 - In the pipeline, only comments, docstrings, type hints or code that nothing uses changed.
-- No test is taken away, turned off or left with fewer checks.
+- No test is taken away, renamed or turned off, and every check in it stays word for word. New ones may be added.
 - No other open pull request changes the same file.
 - Every other check passed, and main's code didn't change meanwhile.
 
