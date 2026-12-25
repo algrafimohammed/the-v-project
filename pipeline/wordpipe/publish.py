@@ -309,12 +309,22 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
 
     # Facts for word cards, from the rows (Wiktionary first, then the extra dictionaries).
     facts: dict[str, dict] = {}
+    # For words written alike, only what is said of each one itself: mother (أُمّ) doesn't take the origin of "or" (أَمْ).
+    alike = numbered(words, lang)
+    own: dict[str, dict] = {w.id: {} for ws in alike.values() for w in ws}
     ipas: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
     for r in rows + extra:
         if "of" in r or not r.get("w"):
             continue
         f = facts.setdefault(r["w"], {"forms": [], "dict": []})
         src = r.get("src") or "wiktionary"
+        if hom := homograph(alike.get(r["w"], []), r.get("v") or "", r.get("pos") or ""):
+            mine = own[hom.id]
+            for k_row, k_fact in (("tr", "translit"), ("root", "root"), ("ipa", "ipa")):
+                if r.get(k_row):
+                    mine.setdefault(k_fact, r[k_row])
+            if r.get("ety") and src == "wiktionary" and (ety := clean_ety(r["ety"])):
+                mine.setdefault("etymology", ety)
         if src not in f["dict"]:
             f["dict"].append(src)
         for k_row, k_fact in (("tr", "translit"), ("root", "root")):
@@ -432,8 +442,9 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
         if f:
             got = []
             for k in ("translit", "ipa", "root", "etymology"):
-                if f.get(k) and not w.entry.get(k):
-                    w.entry[k] = f[k]
+                said = own.get(w.id, f).get(k)
+                if said and not w.entry.get(k):
+                    w.entry[k] = said
                     got.append(k)
             if f["forms"]:
                 for x in f["forms"]:
@@ -464,6 +475,24 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
         stats.update(ai_roots.fill(words, data_dir))
     stats["words"] = len(words)
     return Language(lang, words, concepts, dict(stats))
+
+
+def homograph(homs: list["Word"], vocalized: str, pos: str) -> "Word | None":
+    """Which of a word's numbered entries (ar:عالم:1 "world", ar:عالم:2 "scholar") a dictionary row is about:
+    the one with the same vowels, or else of the same kind. None when neither says."""
+    from .roots import _norm
+    kind = lambda p: {"adjective": "adj"}.get(p, p)
+    same = [w for w in homs if vocalized and _norm(w.entry.get("vocalized") or "") == _norm(vocalized)]
+    return next(iter(same or [w for w in homs if pos and kind(w.entry.get("pos")) == kind(pos)]), None)
+
+
+def numbered(words: dict[str, "Word"], lang: str) -> dict[str, list["Word"]]:
+    """The entries whose id has a number after the word, by the word: several are written alike."""
+    out: dict[str, list[Word]] = defaultdict(list)
+    for w in words.values():
+        if w.master and w.id != f"{lang}:{w.lemma}":
+            out[w.lemma].append(w)
+    return out
 
 
 MAX_BASES = 3
@@ -913,11 +942,12 @@ def _gloss_text(c: dict) -> str:
     return " ".join(v for v in c["gloss"].values() if v)
 
 
-def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict], eq: dict[str, list], meta: dict) -> str:
-    """Write one snapshot; returns the hash of its content (stable across SQLite versions)."""
+def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict], eq: dict[str, list], meta: dict, beside: str = "") -> str:
+    """Write one snapshot; returns the hash of its content (stable across SQLite versions) and of `beside`, what is
+    published in the same versioned folder: devices keep that folder for good, so any change in it needs a new one."""
     if path.exists():
         path.unlink()
-    h = hashlib.sha256()
+    h = hashlib.sha256(beside.encode())
     db = sqlite3.connect(path)
     db.execute("PRAGMA page_size = 4096")
     db.executescript(SCHEMA)
@@ -925,9 +955,10 @@ def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict]
     seen_c: set[str] = set()
     for n, w in enumerate(words, 1):
         j = _dumps(_app_entry(w))
-        h.update(j.encode())
+        keys = sorted(w.keys.items())
+        h.update(_dumps([w.id, w.pop, keys]).encode() + j.encode())
         db.execute("INSERT INTO entries VALUES (?,?,?,?)", (n, w.id, w.pop, j))
-        db.executemany("INSERT INTO keys VALUES (?,?,?)", [(k, n, wt) for k, wt in sorted(w.keys.items())])
+        db.executemany("INSERT INTO keys VALUES (?,?,?)", [(k, n, wt) for k, wt in keys])
         for s in w.senses:
             if not s.get("unlinked") and s["concept"] not in seen_c:
                 seen_c.add(s["concept"])
@@ -1034,18 +1065,27 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     from .normalize import clean_arabic, clean_persian
     fold = {"ar": lambda t: clean_arabic(MARKS.sub("", t)), "fa": lambda t: clean_persian(MARKS.sub("", t))}
 
+    alike = {lang: numbered(lg.words, lang) for lang, lg in L.items()}
+
     def word_of(lang: str, term: str) -> str | None:
         lg = L.get(lang)
         if lg is None or not term or " " in term.strip():
             return None
-        wid = f"{lang}:{fold[lang](term) if lang in fold else term}"
+        bare = fold[lang](term) if lang in fold else term
+        if homs := alike[lang].get(bare):
+            return (homograph(homs, term, "") or homs[0]).id
+        wid = f"{lang}:{bare}"
         return wid if wid in lg.words else None
 
     trees: dict[str, list] = {}
     formed: dict[str, list] = {}
     for lang, lg in L.items():
+        vowels = _vowels_of(alike[lang], lang, data_dir)
         for r in read_lang(lang, data_dir):
             wid = f"{lang}:{r['w']}"
+            if homs := alike[lang].get(r["w"]):
+                # A kind of word that has no entry of its own is with the first (the verb أَمَّ with أُمّ), as its meanings are.
+                wid = (homograph(homs, vowels(r), r.get("pos") or "") or homs[0]).id
             if wid not in lg.words:
                 continue
             got = trees.setdefault(wid, [])
@@ -1079,6 +1119,10 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     kin: dict[str, set[str]] = defaultdict(set)
     for wid, ts in sorted(trees.items()):
         lang, w = wid.split(":", 1)
+        if alike[lang]:
+            entry = L[lang].words[wid]
+            if entry.lemma in alike[lang]:       # its id has a number: the family is of its own reading
+                w = entry.entry.get("vocalized") or (entry.lemma if word_of(lang, entry.lemma) == wid else w)
         kin[form_key(lang, w)].add(wid)
         for t in ts:
             _ety_link(t["e"], word_of)
@@ -1091,7 +1135,7 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
                         kin[node_key(n)].add(n["i"])
     # The words an earlier form leads to; a form only one word has tells nothing.
     kin_out = {k: sorted(v)[:MAX_KIN] for k, v in sorted(kin.items()) if len(v) > 1}
-    gl = _ety_meanings(trees, older, data_dir)
+    gl = _ety_meanings(trees, older, data_dir, alike)
     # A word whose meanings come from other words' entries has them here too.
     for wid in trees:
         w = L[wid[:2]].words[wid] if concepts else None
@@ -1102,14 +1146,27 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
                     gl[form_key(w.lang, t)] = g
     gl = dict(sorted(gl.items()))
     tb_body, kin_body, gl_body = _dumps(trees), _dumps(kin_out), _dumps(gl)
-    version = hashlib.sha256((tb_body + kin_body + gl_body).encode("utf-8")).hexdigest()[:12]
+    names_body = _dumps(dict(sorted({**older_names(data_dir), **names(data_dir)}.items())))
+    version = hashlib.sha256((tb_body + kin_body + gl_body + names_body).encode("utf-8")).hexdigest()[:12]
     out = web_dir / "ety" / version
     tb = _write_buckets(out / "tb", trees, _bucket_count(len(tb_body.encode()) // 5))
     kb = _write_buckets(out / "kin", kin_out, _bucket_count(len(kin_body.encode()) // 5))
     gb = _write_buckets(out / "gl", gl, _bucket_count(len(gl_body.encode()) // 5))
-    all_names = {**older_names(data_dir), **names(data_dir)}
-    (out / "names.json").write_text(_dumps(dict(sorted(all_names.items()))), encoding="utf-8")
+    (out / "names.json").write_text(names_body, encoding="utf-8")
     return {"version": version, "words": len(trees), "tb": tb, "kin": kb, "gl": gb}
+
+
+def _vowels_of(alike: dict[str, list], lang: str, data_dir: Path):
+    """An etymology row doesn't say with which vowels its word is read: its root, or having none, tells which of
+    Wiktionary's rows of that word it belongs to. "" when more than one reading fits."""
+    from .wiktionary import read_lang as read_wikt
+    rows = [r for r in read_wikt(lang, data_dir / "wiktionary") if r.get("w") in alike and r.get("v")] if alike else []
+
+    def vowels(ety: dict) -> str:
+        root = next((n["t"] for s in ety["e"] if "root" in s["k"] for n in s["n"]), "")
+        fits = {r["v"] for r in rows if r["w"] == ety["w"] and r.get("pos") == ety.get("pos") and (r.get("root") or "") == root}
+        return fits.pop() if len(fits) == 1 else ""
+    return vowels
 
 
 MAX_GRAFT = 12
@@ -1150,7 +1207,7 @@ def _no_loops(steps: list[dict], seen: frozenset) -> list[dict]:
     return out
 
 
-def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path) -> dict[str, list]:
+def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path, alike: dict[str, dict[str, list]]) -> dict[str, list]:
     """formKey -> [meanings…] (and a final 1 when they only say what form it is) for every form shown.
 
     Older forms take theirs from their own Wiktionary entries (data/etymology/older/); forms in the
@@ -1197,9 +1254,11 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
         per_pos: dict[str, list[str]] = {}
         for r in read_wikt(l, data_dir / "wiktionary"):
             v, w = r.get("v") or "", r.get("w") or ""
-            if w in words[l] and r.get("pos"):
+            homs = alike.get(l, {}).get(w)
+            named = (homograph(homs, v, r.get("pos") or "") or homs[0]).id.split(":", 1)[1] if homs else w
+            if named in words[l] and r.get("pos"):
                 # A word's tabs name each tree by its part of speech and first meaning.
-                add(per_pos, f"{form_key(l, w)}#{r['pos']}", r)
+                add(per_pos, f"{form_key(l, named)}#{r['pos']}", r)
             hits = {x for x in (v, w) if x in terms}
             for t in hits:
                 add(exact, t, r)
@@ -1334,7 +1393,9 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         ordered = sorted(lg.words.values(), key=lambda w: (-w.pop, w.id))
         base_meta = {"lang": lang, "format": FORMAT_VERSION}
         full_path = tmp / f"{lang}-full.sqlite"
-        version = write_db(full_path, lang, ordered, concepts, eq, {**base_meta, "kind": "full"})
+        ex = {w.id: w.examples for w in ordered if w.examples}
+        by_root, rkeys = root_index(ordered) if lang == "ar" else ({}, {})
+        version = write_db(full_path, lang, ordered, concepts, eq, {**base_meta, "kind": "full"}, _dumps([ex, by_root, rkeys]))
         out = web_dir / lang / version
         out.mkdir(parents=True)
         # Compressed by a second thread while this one makes the core pack.
@@ -1366,12 +1427,10 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         eb = _write_buckets(out / "eb", records, _bucket_count(est))
         roots = {}
         if lang == "ar":
-            by_root, rkeys = root_index(ordered)
             roots = {
                 "rt": _write_buckets(out / "rt", by_root, _bucket_count(len(_dumps(by_root)) // 4)),
                 "rk": _write_buckets(out / "rk", rkeys, _bucket_count(len(_dumps(rkeys)) // 4)),
             }
-        ex = {w.id: w.examples for w in ordered if w.examples}
         xb = _write_buckets(out / "xb", ex, _bucket_count(sum(len(_dumps(v)) for v in ex.values()) // 4))
 
         manifest_langs[lang] = {
