@@ -3,6 +3,7 @@
 	import { num, t, type Locale } from '#lib/i18n.ts';
 	import { MANUAL } from '#lib/i18n-manual.ts';
 	import { CONTRIBUTE } from '#lib/i18n-contribute.ts';
+	import { PRIVACY } from '#lib/i18n-privacy.ts';
 	import Manual from '#lib/components/Manual.svelte';
 	import { NAME_AR, NAME_LATIN } from '#lib/name.ts';
 
@@ -126,6 +127,7 @@
 {@render about(content.slice(1))}
 <p><a href="{base}/{locale}/etymology/">{m.explainTitle}</a></p>
 <p><a href="{base}/{locale}/credits/">{m.creditsLink}</a></p>
+<p><a href="{base}/{locale}/privacy/">{PRIVACY[locale].link}</a></p>
 <p class="small muted">{m.licenseSmall} · {m.dataVersion}: <code dir="ltr">{pd.manifest.data_version}</code></p>
 <p class="small muted copyright">© 2026 {locale === 'ar' || locale === 'fa' ? NAME_AR : NAME_LATIN}</p>
 

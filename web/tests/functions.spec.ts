@@ -8,7 +8,7 @@ async function open(page: Page, path: string, button: string) {
 	await expect(page.locator('.controls').getByRole('button', { name: button })).toBeEnabled();
 }
 
-test('the side menu lists the three functions, then Languages and About', async ({ page, isMobile }) => {
+test('the side menu lists the three functions, then Languages, About and Privacy', async ({ page, isMobile }) => {
 	await open(page, '/en/', 'Add +');
 	const nav = page.getByRole('navigation', { name: 'Main' });
 	const names = await nav.locator('a .label').allTextContents();
@@ -18,7 +18,8 @@ test('the side menu lists the three functions, then Languages and About', async 
 		'Study board',
 		'Saved',
 		'Languages',
-		'About'
+		'About',
+		'Privacy'
 	]);
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await nav.getByRole('link', { name: 'Translate a word' }).click();

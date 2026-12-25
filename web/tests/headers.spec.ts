@@ -65,6 +65,8 @@ test('the app runs under its content security policy: search, saved theme, added
 	// The front page sends the visitor on to their language with an inline script, allowed by hash too.
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/(ar|en|it|fa)\/(\?.*)?$/);
+	await page.goto('/en/privacy/');
+	await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
 	expect(seen).toEqual([]);
 });
 

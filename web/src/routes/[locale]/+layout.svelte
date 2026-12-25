@@ -4,6 +4,7 @@
 	import { siteBase } from '#lib/base.ts';
 	import { browser, dev } from '$app/env';
 	import { AUTONYM, LOCALES, LOCALE_DIR, t, type Locale } from '#lib/i18n.ts';
+	import { PRIVACY } from '#lib/i18n-privacy.ts';
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import { prefs, type Screen } from '#lib/prefs.svelte.ts';
 	import { saved } from '#lib/saved.svelte.ts';
@@ -53,7 +54,8 @@
 		[
 			{ href: `/${locale}/saved/`, label: m.navSaved, icon: 'saved' },
 			{ href: `/${locale}/languages/`, label: m.navLanguages, icon: 'languages' },
-			{ href: `/${locale}/about/`, label: m.navAbout, icon: 'about' }
+			{ href: `/${locale}/about/`, label: m.navAbout, icon: 'about' },
+			{ href: `/${locale}/privacy/`, label: PRIVACY[locale].title, icon: 'privacy' }
 		]
 	]);
 	// Going back to a canvas brings back what was on it.
@@ -263,6 +265,10 @@
 									{:else if item.icon === 'languages'}
 										<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 6.5M11 5c-.5 3-3 6-6.5 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
 										<path d="M12.5 21l4-10 4 10M14 17.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+									{:else if item.icon === 'privacy'}
+										<!-- A shield. -->
+										<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+										<path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
 									{:else}
 										<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
 										<path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
