@@ -359,7 +359,7 @@ def test_from_env_needs_all_secrets():
 
 def test_cli_without_secrets_does_nothing(monkeypatch, capsys):
     from wordpipe.__main__ import main
-    for k in ("GEMINI_API_KEY", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"):
+    for k in ("GEMINI_API_KEY", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "GROQ_API_KEY", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     assert main(["ai-review"]) == 0
     assert "Nothing to do" in capsys.readouterr().out
