@@ -1,0 +1,35 @@
+# Built and downloaded files (rebuild with: cd pipeline && python3 -m wordpipe build)
+build/
+raw/
+*.sqlite
+*.sqlite-journal
+*.jsonl.gz
+web/static/data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / SvelteKit
+node_modules/
+web/.svelte-kit/
+web/build/
+web/test-results/
+web/playwright-report/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local Cloudflare state (never commit these)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
