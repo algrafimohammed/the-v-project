@@ -1,0 +1,19 @@
+{
+  "source": "Italian Wiktionary",
+  "license": "CC BY-SA 4.0 and GFDL (Wikizionario contributors), extracted with wiktextract (MIT) by kaikki.org",
+  "lang": "it",
+  "url": "https://kaikki.org/itwiktionary/raw-wiktextract-data.jsonl.gz",
+  "entries_read": 806469,
+  "words": 61719,
+  "with_ipa": 38253,
+  "with_examples": 9386,
+  "translations": 66340,
+  "entries": 66525,
+  "files": [
+    {
+      "name": "it-001.jsonl",
+      "bytes": 25193486,
+      "rows": 66525
+    }
+  ]
+}

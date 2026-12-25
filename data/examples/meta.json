@@ -1,0 +1,51 @@
+{
+  "source": "Tatoeba",
+  "license": "CC BY 2.0 FR (Tatoeba contributors); some sentences CC0 1.0",
+  "url": "https://downloads.tatoeba.org/exports/per_language/",
+  "langs": {
+    "ar": {
+      "sentences": 69020,
+      "words": 10704,
+      "files": [
+        {
+          "name": "examples-001.jsonl",
+          "bytes": 4566871,
+          "rows": 10704
+        }
+      ]
+    },
+    "en": {
+      "sentences": 2043615,
+      "words": 17669,
+      "files": [
+        {
+          "name": "examples-001.jsonl",
+          "bytes": 7105432,
+          "rows": 17669
+        }
+      ]
+    },
+    "it": {
+      "sentences": 997588,
+      "words": 40590,
+      "files": [
+        {
+          "name": "examples-001.jsonl",
+          "bytes": 15661829,
+          "rows": 40590
+        }
+      ]
+    },
+    "fa": {
+      "sentences": 32049,
+      "words": 9777,
+      "files": [
+        {
+          "name": "examples-001.jsonl",
+          "bytes": 3221293,
+          "rows": 9777
+        }
+      ]
+    }
+  }
+}

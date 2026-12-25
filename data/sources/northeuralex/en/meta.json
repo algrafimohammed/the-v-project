@@ -1,0 +1,16 @@
+{
+  "source": "NorthEuraLex",
+  "license": "CC BY 4.0 (lexibank CLDF edition; original NorthEuraLex release CC BY-SA 4.0)",
+  "lang": "en",
+  "url": "https://raw.githubusercontent.com/lexibank/northeuralex/e9a8119f25cf6078299132d8c4e7db338d46ff23/cldf/",
+  "words": 959,
+  "meanings": 1016,
+  "entries": 1021,
+  "files": [
+    {
+      "name": "en-001.jsonl",
+      "bytes": 135757,
+      "rows": 1021
+    }
+  ]
+}

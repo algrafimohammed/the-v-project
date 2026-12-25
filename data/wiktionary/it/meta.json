@@ -1,0 +1,19 @@
+{
+  "lang": "it",
+  "source": "https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl",
+  "license": "CC BY-SA 4.0 and GFDL (Wiktionary), extracted with wiktextract (MIT) by kaikki.org",
+  "entries_read": 624122,
+  "entries_kept": 624010,
+  "words": 162311,
+  "form_pointers": 452090,
+  "files": [
+    {
+      "name": "it-001.jsonl",
+      "bytes": 44999860
+    },
+    {
+      "name": "it-002.jsonl",
+      "bytes": 17033857
+    }
+  ]
+}

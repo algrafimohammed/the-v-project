@@ -1,0 +1,16 @@
+{
+  "source": "ipa-dict (American English)",
+  "license": "MIT (ipa-dict en_US, from CMUdict via cmudict-ipa)",
+  "lang": "en",
+  "url": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt",
+  "retrieved": "2026-12-21",
+  "pronunciations": 117508,
+  "entries": 10592,
+  "files": [
+    {
+      "name": "en-001.jsonl",
+      "bytes": 731751,
+      "rows": 10592
+    }
+  ]
+}

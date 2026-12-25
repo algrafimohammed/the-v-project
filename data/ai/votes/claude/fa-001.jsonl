@@ -1,0 +1,870 @@
+{"key":"5215c3657feb7c94","sense":"fa:آخر|adv|d305dc43","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"5c74a43c9034ec46","sense":"fa:آزار|noun|daffe6ab","pick":"wk_0845530f19f7","side":"workers","reason":"nearest to the gloss: affliction, option 3","model":"claude","date":"2026-12-25"}
+{"key":"63104dad3419d33f","sense":"fa:آشفتن|verb|5125827b","pick":"wk_28e27a1fa742","side":"gemini","reason":"nearest to the gloss: alter, option 2","model":"claude","date":"2026-12-25"}
+{"key":"cb1cc9d377fafec5","sense":"fa:آل|noun|47dbb9b8","pick":"wk_137d890c0946","side":"gemini","reason":"nearest to the gloss: lineage, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3d8ee4f504363164","sense":"fa:آم|noun|934aae49","pick":"wk_e7dfa0ac308a","side":"workers","reason":"nearest to the gloss: mango, option 3","model":"claude","date":"2026-12-25"}
+{"key":"272262eddb116ce4","sense":"fa:آموزش|noun|ea9ffb6e","pick":"wk_fa56c71734b0","side":"own","reason":"the act of learning","model":"claude","date":"2026-12-25"}
+{"key":"db8dedfbd71d0ed7","sense":"fa:آمپول|noun|3cc6cc51","pick":"wk_3c03b0f6eb5a","side":"workers","reason":"nearest to the gloss: injection, option 2","model":"claude","date":"2026-12-25"}
+{"key":"62494a46e92bc51d","sense":"fa:آهنگ|noun|5343a781","pick":"wk_4195147d5796","side":"gemini","reason":"nearest to the gloss: harmony, option 5","model":"claude","date":"2026-12-25"}
+{"key":"b2235c21a4f2a621","sense":"fa:آهنگ|noun|920ae2fa","pick":"wk_d9b7111fbb6d","side":"gemini","reason":"nearest to the gloss: tune, option 6","model":"claude","date":"2026-12-25"}
+{"key":"ff44f3632a418eff","sense":"fa:آواره|noun|341f1bce","pick":"wk_63f169c1924b","side":"gemini","reason":"nearest to the gloss: vagabond, option 5","model":"claude","date":"2026-12-25"}
+{"key":"d9ea38833113f29c","sense":"fa:آپارات|noun|e4ea015d","pick":"wk_65a464ace16f","side":"workers","reason":"nearest to the gloss: device, option 6","model":"claude","date":"2026-12-25"}
+{"key":"7426a16be2dc57f6","sense":"fa:ائتلاف|noun|814605c6","pick":"wd_Q12819913","side":"workers","reason":"nearest to the gloss: connection, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0b2617b3f941e808","sense":"fa:ابتلا|noun|78d1f73d","pick":"wk_27f67b24e0a0","side":"workers","reason":"nearest to the gloss: affliction, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b274d87e62d06098","sense":"fa:ابراهیم|name|3c871a2a","pick":"wk_0fbe3bd55783","side":"gemini","reason":"nearest to the gloss: Ibrahim, option 4","model":"claude","date":"2026-12-25"}
+{"key":"534eea8f99feaf6c","sense":"fa:ابله|adj|118b100f","pick":"wk_d2e59f9a3424","side":"workers","reason":"nearest to the gloss: dumb, option 4","model":"claude","date":"2026-12-25"}
+{"key":"8cd71eda35b0f13b","sense":"fa:ابی|noun|0391a1e5","pick":"wk_d92f7dda48fb","side":"gemini","reason":"nearest to the gloss: fag, option 1","model":"claude","date":"2026-12-25"}
+{"key":"53779fa11af75f8a","sense":"fa:اتفاق|noun|522fed0a","pick":"wk_8e835bb61eb9","side":"workers","reason":"nearest to the gloss: agreement, option 6","model":"claude","date":"2026-12-25"}
+{"key":"54ffeffd717b58d8","sense":"fa:اتلاف|noun|3727a291","pick":"wk_d069008629ae","side":"workers","reason":"nearest to the gloss: ruin, option 2","model":"claude","date":"2026-12-25"}
+{"key":"d3b2a52b261ac919","sense":"fa:اتمام|noun|7a92f3d2","pick":null,"side":"own","reason":"the act of completing, not an end point","model":"claude","date":"2026-12-25"}
+{"key":"02b419fd54f7aae8","sense":"fa:اثر|noun|5c00aab5","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"71fd02d8baaa8f16","sense":"fa:اجازه|noun|59494695","pick":"wk_4543b054999c","side":"gemini","reason":"nearest to the gloss: approval, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f78e2b8bf279df76","sense":"fa:اجاق|noun|9338aa5b","pick":"wk_e3726909d305","side":"own","reason":"a device for cooking food","model":"claude","date":"2026-12-25"}
+{"key":"b5997d4a622baa4f","sense":"fa:اجمالی|adj|bdf6fc70","pick":"wk_78e9d8cdc6f6","side":"gemini","reason":"nearest to the gloss: brief, option 4","model":"claude","date":"2026-12-25"}
+{"key":"1aab0afbfeae1f17","sense":"fa:احاطه|noun|6cc65a93","pick":"wk_26074dbf69b3","side":"gemini","reason":"nearest to the gloss: comprehension, option 3","model":"claude","date":"2026-12-25"}
+{"key":"78baf17c7c9a75c1","sense":"fa:احمد|name|d3b73e6e","pick":"wk_1d727e27ca58","side":"gemini","reason":"nearest to the gloss: Muhammad, option 2","model":"claude","date":"2026-12-25"}
+{"key":"1b1feef61a8726ff","sense":"fa:اختصاص|noun|991d2830","pick":"wk_2442209e270a","side":"workers","reason":"nearest to the gloss: allocation, option 4","model":"claude","date":"2026-12-25"}
+{"key":"bbee414794b5b0dd","sense":"fa:اختلاط|noun|013e5829","pick":"wk_4a67e4e4e214","side":"workers","reason":"nearest to the gloss: mixture, option 2","model":"claude","date":"2026-12-25"}
+{"key":"bc0548236aa74bc1","sense":"fa:اختلاط|noun|494c6869","pick":"wk_057a73d75477","side":"workers","reason":"nearest to the gloss: intercourse, option 2","model":"claude","date":"2026-12-25"}
+{"key":"58febe14d48ee29b","sense":"fa:اختلال|noun|ce2fcff2","pick":"wk_1e0b02249ff3","side":"gemini","reason":"nearest to the gloss: disorder, option 2","model":"claude","date":"2026-12-25"}
+{"key":"81b77fc2e8cb857b","sense":"fa:اخگر|noun|9b7aaef3","pick":"wk_d0680cafdec4","side":"workers","reason":"nearest to the gloss: spark, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b946d932d1e7f621","sense":"fa:ادا|noun|3c14487a","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"a0b1b01ef7b955a2","sense":"fa:ادا|noun|af191c84","pick":"wk_6e5c7bf1055f","side":"gemini","reason":"nearest to the gloss: grace, option 4","model":"claude","date":"2026-12-25"}
+{"key":"633bb79886de67d8","sense":"fa:اذیت کردن|verb|b0dd7617","pick":"wk_f327289825a0","side":"gemini","reason":"nearest to the gloss: annoy, option 3","model":"claude","date":"2026-12-25"}
+{"key":"8413ce3620a3ff6e","sense":"fa:اذیت کردن|verb|b405cf87","pick":"wk_ff8823f6cb45","side":"gemini","reason":"nearest to the gloss: tease, option 6","model":"claude","date":"2026-12-25"}
+{"key":"17cc9f65f929fdf2","sense":"fa:ارادت|noun|efc66939","pick":"wk_0964059a6792","side":"gemini","reason":"nearest to the gloss: devotion, option 4","model":"claude","date":"2026-12-25"}
+{"key":"14c5d038d72ece19","sense":"fa:ارتدکس|adj|dcf84e6a","pick":"wk_5ca46b116cd4","side":"gemini","reason":"nearest to the gloss: Orthodox, option 1","model":"claude","date":"2026-12-25"}
+{"key":"bf7a27fb7b5b2148","sense":"fa:ارتدکس|adj|dcf84e6a-2","pick":"wk_5ca46b116cd4","side":"gemini","reason":"nearest to the gloss: Orthodox, option 1","model":"claude","date":"2026-12-25"}
+{"key":"adf5ae27de3737a1","sense":"fa:ارتعاش|noun|636ffe83","pick":"wk_9ec779b9673d","side":"gemini","reason":"nearest to the gloss: vibration, option 4","model":"claude","date":"2026-12-25"}
+{"key":"5bbe5a89ca8e8981","sense":"fa:ارتفاع|noun|f1644715","pick":"wd_Q2633778","side":"gemini","reason":"nearest to the gloss: elevation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"708628dd472c0580","sense":"fa:اردبیل|name|fb91b016","pick":null,"side":"own","reason":"a county, not the province or the city","model":"claude","date":"2026-12-25"}
+{"key":"5ff96559631f7bc8","sense":"fa:ارم|noun|ed945d6b","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"8eb64ad8b48b5c51","sense":"fa:ارومیه|name|751fc26d","pick":"wk_4ade33a5735a","side":"gemini","reason":"nearest to the gloss: Urmia, option 2","model":"claude","date":"2026-12-25"}
+{"key":"66ccf0b148401241","sense":"fa:ارگ|noun|1c5ce0db","pick":"wk_7686f6b4b1dd","side":"gemini","reason":"nearest to the gloss: organ, option 4","model":"claude","date":"2026-12-25"}
+{"key":"219b6ab4b283568d","sense":"fa:اساس|noun|ec9624c8","pick":"wn_05793554-n","side":"own","reason":"the basis something rests on","model":"claude","date":"2026-12-25"}
+{"key":"5835f2bc72def796","sense":"fa:اساطیر|noun|f0ffb777","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"4987b8816f316dac","sense":"fa:استقامت|noun|31ad6590","pick":"wk_506b565fb127","side":"own","reason":"moral uprightness","model":"claude","date":"2026-12-25"}
+{"key":"f83b334cf6635999","sense":"fa:استوار|adj|564beb2d","pick":"wk_f028affa5522","side":"gemini","reason":"nearest to the gloss: secure, option 6","model":"claude","date":"2026-12-25"}
+{"key":"15d6166c3097344b","sense":"fa:استوار|adj|cb4e2e51","pick":"wk_70d821838587","side":"gemini","reason":"nearest to the gloss: stable, option 4","model":"claude","date":"2026-12-25"}
+{"key":"63c4933e2981753e","sense":"fa:اشاره کردن|verb|64ac071f","pick":"wk_c532f40c360b","side":"gemini","reason":"nearest to the gloss: signal, option 4","model":"claude","date":"2026-12-25"}
+{"key":"7c72539b3f946012","sense":"fa:اشکال|noun|d69cbcb4","pick":"wk_4465f860e40b","side":"gemini","reason":"nearest to the gloss: doubt, option 4","model":"claude","date":"2026-12-25"}
+{"key":"5b7b0a254390c2cc","sense":"fa:اصطلاح|noun|f5ac608a","pick":"wk_cdaa33ee2056","side":"gemini","reason":"nearest to the gloss: technical term, option 3","model":"claude","date":"2026-12-25"}
+{"key":"91b63747e06ab696","sense":"fa:اصلی|adj|a4377f25","pick":"wk_64ec201226a6","side":"workers","reason":"nearest to the gloss: fundamental, option 4","model":"claude","date":"2026-12-25"}
+{"key":"10f3a9b0576c078a","sense":"fa:اصیل|adj|d73ef924","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"b72ba25d8065c666","sense":"fa:اعدام|noun|0a2d7da5","pick":"wk_6573c5ee14a9","side":"workers","reason":"nearest to the gloss: annihilation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"15f0b2124e01ebcb","sense":"fa:اعیان|noun|4c6bfa1e","pick":"wk_56b68bb68064","side":"gemini","reason":"nearest to the gloss: nobility, option 3","model":"claude","date":"2026-12-25"}
+{"key":"2317b45f6f161925","sense":"fa:اغوا|noun|9620be12","pick":"wn_00160415-n","side":"gemini","reason":"nearest to the gloss: seduction, option 3","model":"claude","date":"2026-12-25"}
+{"key":"2f83dbdf2aae1f03","sense":"fa:افزار|noun|154a5819","pick":"wk_3930c49c2b14","side":"workers","reason":"nearest to the gloss: tool, option 6","model":"claude","date":"2026-12-25"}
+{"key":"e911d61ba14ab85c","sense":"fa:افق|noun|5bee6642","pick":"wk_3d8dc638f225","side":"gemini","reason":"nearest to the gloss: realm, option 3","model":"claude","date":"2026-12-25"}
+{"key":"709f27f724dae67f","sense":"fa:ال|noun|527bbfe6","pick":"wk_a07286a649d1","side":"workers","reason":"nearest to the gloss: plough, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f627760c684bbf3e","sense":"fa:الزام|noun|1c60d73f","pick":"wn_06713752-n","side":"workers","reason":"nearest to the gloss: blame, option 3","model":"claude","date":"2026-12-25"}
+{"key":"7df8b8c73f7850e6","sense":"fa:الگو|noun|3226ecbe","pick":"wk_c1bea56a0ec1","side":"gemini","reason":"nearest to the gloss: template, option 4","model":"claude","date":"2026-12-25"}
+{"key":"8082f94bd1f28178","sense":"fa:امامت|noun|911224d5","pick":"wd_Q484275","side":"workers","reason":"nearest to the gloss: leadership, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0fa18ff8f48f1b18","sense":"fa:امتحان|noun|83d41052","pick":"wk_988c5fa0dc42","side":"workers","reason":"nearest to the gloss: test, option 5","model":"claude","date":"2026-12-25"}
+{"key":"08f2cc089f1225be","sense":"fa:امتیاز|noun|75ebcb36","pick":"wk_0aa36cc725ee","side":"gemini","reason":"nearest to the gloss: score, option 6","model":"claude","date":"2026-12-25"}
+{"key":"9534011a62335a1b","sense":"fa:امتیاز|noun|d4fd2289","pick":null,"side":"own","reason":"the gloss does not say which kind of distinction","model":"claude","date":"2026-12-25"}
+{"key":"94df5aab2c9c41f7","sense":"fa:انباردن|verb|172de1eb","pick":"wk_2321ffe8f6bf","side":"gemini","reason":"nearest to the gloss: fill, option 4","model":"claude","date":"2026-12-25"}
+{"key":"6de654d7477d2aba","sense":"fa:انتشار دادن|verb|8b9e9754","pick":"wk_39484e6ba3de","side":"gemini","reason":"nearest to the gloss: publish, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9cfbad4b359d3e6a","sense":"fa:انتفاع|noun|4ecb3cdc","pick":"wk_f12521064c9a","side":"workers","reason":"nearest to the gloss: benefit, option 4","model":"claude","date":"2026-12-25"}
+{"key":"ffd3aa31a68935ba","sense":"fa:انجامیدن|verb|8042fae7","pick":"wk_15668bcc6da1","side":"gemini","reason":"nearest to the gloss: end, option 5","model":"claude","date":"2026-12-25"}
+{"key":"d40b3f86d022bf65","sense":"fa:انجمن|noun|732d18e7","pick":null,"side":"own","reason":"a society or gathering, not a panel or a Roman square","model":"claude","date":"2026-12-25"}
+{"key":"41ad7e3c771bdb88","sense":"fa:انحلال|noun|0c33351f","pick":"wk_dd4498723cb6","side":"gemini","reason":"nearest to the gloss: dissolution, option 2","model":"claude","date":"2026-12-25"}
+{"key":"18dbe9d42f284565","sense":"fa:انداختن|verb|9f3bdf7f","pick":"wk_bf723e5e242f","side":"gemini","reason":"nearest to the gloss: birth, option 6","model":"claude","date":"2026-12-25"}
+{"key":"458826900603129b","sense":"fa:اندک|adj|d1ce8fa4","pick":"wn_01552885-a","side":"workers","reason":"nearest to the gloss: few, option 2","model":"claude","date":"2026-12-25"}
+{"key":"8976232e5a492898","sense":"fa:انعطاف|noun|c3a2cb59","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"eaaf04e9b1bffa14","sense":"fa:انگیختن|verb|575d4916","pick":"wk_9b6c2022901d","side":"own","reason":"to bring about a reaction","model":"claude","date":"2026-12-25"}
+{"key":"82067eabdb8d885f","sense":"fa:اورژانس|noun|03a2c3a6","pick":"wk_5efc59ad3d85","side":"gemini","reason":"nearest to the gloss: emergency department, option 3","model":"claude","date":"2026-12-25"}
+{"key":"36501abb21767da5","sense":"fa:اگر|conj|ad094250","pick":"wk_8d920b76a47a","side":"own","reason":"given that is in the gloss itself","model":"claude","date":"2026-12-25"}
+{"key":"1e56bfb0031b2f0b","sense":"fa:ایران|name|6fe39362","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"29b5adc5816a5559","sense":"fa:ایستادگی کردن|verb|eedb109f","pick":"wk_85f7b3297d3e","side":"gemini","reason":"nearest to the gloss: resist, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a4003601a4b2ea0a","sense":"fa:با|prep|3f007230","pick":null,"side":"own","reason":"with in the sense of considering, which no option says","model":"claude","date":"2026-12-25"}
+{"key":"89aa68d64a609eb1","sense":"fa:بابا|noun|04915514","pick":"wk_b039ff5fccb4","side":"gemini","reason":"nearest to the gloss: fellow, option 3","model":"claude","date":"2026-12-25"}
+{"key":"4ff30cde91a346fb","sense":"fa:باد|noun|d1d9b935","pick":"wk_791988911309","side":"gemini","reason":"nearest to the gloss: air, option 5","model":"claude","date":"2026-12-25"}
+{"key":"15d01dd62db5422e","sense":"fa:بادیان|noun|66be1e58","pick":"wk_8410d22c7116","side":"gemini","reason":"nearest to the gloss: fennel, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3c4ffb75a9b16c19","sense":"fa:بارز|adj|d84c6315","pick":"wn_02090567-a","side":"gemini","reason":"nearest to the gloss: blatant, option 4","model":"claude","date":"2026-12-25"}
+{"key":"d825caebf216e8de","sense":"fa:بازبینی|noun|55816e50","pick":"wd_Q1137655","side":"workers","reason":"nearest to the gloss: inspection, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f0532802ca735abd","sense":"fa:بازتاب|noun|4a155183","pick":"wn_06746471-n","side":"own","reason":"a response or reaction to something","model":"claude","date":"2026-12-25"}
+{"key":"2b6ecfd329bafe62","sense":"fa:بازرگانی|noun|4b4ec3c1","pick":"wk_1ea8e8f14f9d","side":"gemini","reason":"nearest to the gloss: commerce, option 1","model":"claude","date":"2026-12-25"}
+{"key":"ea494365cf76ba30","sense":"fa:باطل|adj|4e1a46f8","pick":"wk_a7eeb7246f16","side":"workers","reason":"nearest to the gloss: false, option 2","model":"claude","date":"2026-12-25"}
+{"key":"2abe7a5867366ff1","sense":"fa:بافت|noun|614623f2","pick":"wk_52fabe57327d","side":"workers","reason":"nearest to the gloss: composition, option 5","model":"claude","date":"2026-12-25"}
+{"key":"a978b40843ee95b0","sense":"fa:بالعکس|adv|a66c771b","pick":"wk_89d695ca1fee","side":"gemini","reason":"nearest to the gloss: vice versa, option 2","model":"claude","date":"2026-12-25"}
+{"key":"47a177ab3271cd8a","sense":"fa:بام|noun|62416541","pick":"wk_52417beb8eea","side":"gemini","reason":"nearest to the gloss: shimmer, option 2","model":"claude","date":"2026-12-25"}
+{"key":"a3a521d578ec51ba","sense":"fa:باند|noun|2502deb4","pick":null,"side":"own","reason":"the gloss does not say which kind of band","model":"claude","date":"2026-12-25"}
+{"key":"d96a17596debf173","sense":"fa:ببخشید|intj|25018d83","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"20b974df8918d43f","sense":"fa:بت|noun|422f59f9","pick":"wk_cfc1656aaa1d","side":"gemini","reason":"nearest to the gloss: beauty, option 2","model":"claude","date":"2026-12-25"}
+{"key":"5bc7c313badce989","sense":"fa:بخش|noun|eb518276","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"43a05806063dc879","sense":"fa:بخشایش|noun|0de39567","pick":"wk_0788248f959d","side":"gemini","reason":"nearest to the gloss: mercy, option 2","model":"claude","date":"2026-12-25"}
+{"key":"b757836206b3e956","sense":"fa:بخشش|noun|86368d63","pick":null,"side":"own","reason":"a share given to someone, not a group or a land grant","model":"claude","date":"2026-12-25"}
+{"key":"f0b06d57c9ccf419","sense":"fa:بدبخت|adj|9802d0da","pick":"wk_d615d4ba1452","side":"gemini","reason":"nearest to the gloss: unlucky, option 3","model":"claude","date":"2026-12-25"}
+{"key":"da55be8eedfeb2a5","sense":"fa:بدینسان|adv|1a92e952","pick":"wn_00121135-r","side":"workers","reason":"nearest to the gloss: thus, option 2","model":"claude","date":"2026-12-25"}
+{"key":"9cbd664b91c0d14b","sense":"fa:برای اینکه|conj|d1ef4731","pick":"wk_0665f888e49d","side":"gemini","reason":"nearest to the gloss: because, option 2","model":"claude","date":"2026-12-25"}
+{"key":"a65423e1ed7b69f9","sense":"fa:برای این‌که|conj|d1ef4731","pick":"wk_0665f888e49d","side":"gemini","reason":"nearest to the gloss: because, option 2","model":"claude","date":"2026-12-25"}
+{"key":"5a29afd7c66adb3a","sense":"fa:برجسته|adj|51a0bf00","pick":"wk_aba46efa021c","side":"gemini","reason":"nearest to the gloss: prominent, option 6","model":"claude","date":"2026-12-25"}
+{"key":"6c36b265c5a50da6","sense":"fa:برخورد|noun|814c4074","pick":"wk_3a817623ca12","side":"gemini","reason":"nearest to the gloss: confrontation, option 5","model":"claude","date":"2026-12-25"}
+{"key":"9585b857a2a92909","sense":"fa:برخوردن|verb|4d2ad89d","pick":"wk_744e44c6aa43","side":"gemini","reason":"nearest to the gloss: offend, option 3","model":"claude","date":"2026-12-25"}
+{"key":"c2abf64b077692a0","sense":"fa:برداشتن|verb|aad9afa4","pick":"wk_ab36c3055f65","side":"own","reason":"to infer a meaning from something","model":"claude","date":"2026-12-25"}
+{"key":"cec07565e4a675b7","sense":"fa:بردباری|noun|3f8d6b3a","pick":"wk_2e9cc99311c9","side":"gemini","reason":"nearest to the gloss: tolerance, option 2","model":"claude","date":"2026-12-25"}
+{"key":"e93bdc3ef1f2ae9c","sense":"fa:برق|noun|908ac343","pick":"wn_03665366-n","side":"gemini","reason":"nearest to the gloss: light, option 6","model":"claude","date":"2026-12-25"}
+{"key":"3e6358bb1d9822c2","sense":"fa:برنا|noun|f9925d11","pick":"wk_4090530f8bb9","side":"workers","reason":"nearest to the gloss: youth, option 6","model":"claude","date":"2026-12-25"}
+{"key":"ee766cc90605dd86","sense":"fa:برنامه|noun|5e44a265","pick":"wk_293987f095d8","side":"workers","reason":"nearest to the gloss: program, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e667ced649e526d3","sense":"fa:بروز|noun|85d19890","pick":"wk_f62573046641","side":"workers","reason":"nearest to the gloss: appearance, option 4","model":"claude","date":"2026-12-25"}
+{"key":"93bfa276253b609c","sense":"fa:برپایی|noun|a60f96fc","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"fdd820c9b8b82700","sense":"fa:برگ|noun|ae551728","pick":"wk_346cafa66490","side":"gemini","reason":"nearest to the gloss: leaf, option 1","model":"claude","date":"2026-12-25"}
+{"key":"92b55208ef1ac49e","sense":"fa:برگ|noun|b42f805d","pick":"wk_6a1816b0847e","side":"own","reason":"riches and valuable possessions","model":"claude","date":"2026-12-25"}
+{"key":"0c6e60f44929dcef","sense":"fa:برگ|noun|d25eb7ea","pick":"wk_14ff81c45786","side":"workers","reason":"nearest to the gloss: intention, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f3f575301f35573e","sense":"fa:برگردان|noun|5b8b3818","pick":"wk_7d92d55d9018","side":"gemini","reason":"nearest to the gloss: translation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"59f99d6075c091f3","sense":"fa:برگه|noun|efbb56e9","pick":"wk_63ba1b8dbdad","side":"workers","reason":"nearest to the gloss: dried fruit, option 6","model":"claude","date":"2026-12-25"}
+{"key":"96c4dccd79f05368","sense":"fa:بزهکار|noun|6c34fb77","pick":"wk_ef896e1712b4","side":"workers","reason":"nearest to the gloss: delinquent, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a219fd8904fa0d72","sense":"fa:بشکه|noun|ebc433db","pick":"wn_13619920-n","side":"gemini","reason":"nearest to the gloss: barrel, option 4","model":"claude","date":"2026-12-25"}
+{"key":"694884d5cbfcba4c","sense":"fa:بطن|noun|81332d7e","pick":"wk_3b1750d3ccd8","side":"gemini","reason":"nearest to the gloss: inside, option 3","model":"claude","date":"2026-12-25"}
+{"key":"20026db59e25d517","sense":"fa:بن|noun|77a95648","pick":"wk_a9521723dc1d","side":"gemini","reason":"nearest to the gloss: bush, option 5","model":"claude","date":"2026-12-25"}
+{"key":"8955120adc87582a","sense":"fa:بند|noun|5c18af75","pick":"wd_Q9644","side":"gemini","reason":"nearest to the gloss: joint, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2714458f01e38941","sense":"fa:بند|noun|fae848e9","pick":"wn_03631445-n","side":"gemini","reason":"nearest to the gloss: lace, option 3","model":"claude","date":"2026-12-25"}
+{"key":"865020969830a703","sense":"fa:بنیاد|noun|895f0c51","pick":"wk_470cf7802cdf","side":"workers","reason":"nearest to the gloss: foundation, option 6","model":"claude","date":"2026-12-25"}
+{"key":"160dff0851e92352","sense":"fa:به|adj|52210b0f","pick":"wk_0a8c94f28431","side":"workers","reason":"nearest to the gloss: safe, option 2","model":"claude","date":"2026-12-25"}
+{"key":"f5cf2ab507cfae54","sense":"fa:بهرام|name|17c77cb6","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"757b36f7ebe835cc","sense":"fa:بو|noun|3629004c","pick":"wk_8a481ee13883","side":"gemini","reason":"nearest to the gloss: dad, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3df7f2d8c3f8a6d5","sense":"fa:بوز|noun|7a161cf6","pick":"wn_02375302-n","side":"gemini","reason":"nearest to the gloss: roan, option 4","model":"claude","date":"2026-12-25"}
+{"key":"acb5c2aa33c5ee2d","sense":"fa:بوز|noun|fa0af50b","pick":"wk_5588a485c3ba","side":"gemini","reason":"nearest to the gloss: wasp, option 3","model":"claude","date":"2026-12-25"}
+{"key":"8d133d41d3d2c5ba","sense":"fa:بیجا|adj|08817daf","pick":"wk_f25a1b01a694","side":"gemini","reason":"nearest to the gloss: gratuitous, option 1","model":"claude","date":"2026-12-25"}
+{"key":"90d1cf9843011e10","sense":"fa:بیگانه|noun|322f5426","pick":"wk_ae26a8adc142","side":"workers","reason":"nearest to the gloss: foreigner, option 5","model":"claude","date":"2026-12-25"}
+{"key":"01300dc079963c77","sense":"fa:تأکید|noun|98151e61","pick":null,"side":"own","reason":"a phonetic feature of consonants, not stress on a word","model":"claude","date":"2026-12-25"}
+{"key":"f71eecc04de2c6a5","sense":"fa:تا|conj|734b211e","pick":"wk_adf914cd0496","side":"workers","reason":"nearest to the gloss: when, option 4","model":"claude","date":"2026-12-25"}
+{"key":"c429e187b480235f","sense":"fa:تا|conj|b310f4d4","pick":"wk_9d5942124e3d","side":"gemini","reason":"nearest to the gloss: until, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b83fb64b358ec3cb","sense":"fa:تابش|noun|853911dc","pick":"wk_1e7f39d7a316","side":"gemini","reason":"nearest to the gloss: heat, option 6","model":"claude","date":"2026-12-25"}
+{"key":"36d3bc66f875aba2","sense":"fa:تاج|noun|aee4430e","pick":"wk_e7571a5c0e82","side":"gemini","reason":"nearest to the gloss: tuft, option 5","model":"claude","date":"2026-12-25"}
+{"key":"8e8cde70e222ce5b","sense":"fa:تارک|noun|04a1725b","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"c2b3078d993613ce","sense":"fa:تاوستن|verb|1c521190","pick":"wk_3a6498dc9690","side":"gemini","reason":"nearest to the gloss: endure, option 3","model":"claude","date":"2026-12-25"}
+{"key":"1e3d1ac4f8c66234","sense":"fa:تاوه|noun|bd2bd821","pick":"wk_64e5a5f94a2d","side":"gemini","reason":"nearest to the gloss: frying pan, option 1","model":"claude","date":"2026-12-25"}
+{"key":"5c24babb6908408f","sense":"fa:تبدیل کردن|verb|3f5f1a4b","pick":"wk_2333d06a9cfa","side":"gemini","reason":"nearest to the gloss: change, option 6","model":"claude","date":"2026-12-25"}
+{"key":"6939d5ce66e22f16","sense":"fa:تبرک|noun|b94f5cca","pick":"wn_03009633-n","side":"workers","reason":"nearest to the gloss: charm, option 4","model":"claude","date":"2026-12-25"}
+{"key":"c079793527d29f2b","sense":"fa:تجزیه|noun|e79835a2","pick":"wk_44748a5edc42","side":"gemini","reason":"nearest to the gloss: decomposition, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c72fdac5e1e085e8","sense":"fa:تحقق|noun|304e19fe","pick":"wk_af79c936e1d9","side":"gemini","reason":"nearest to the gloss: achievement, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2d9d8b415d9fd179","sense":"fa:تحلیل|noun|36847a29","pick":"wk_dff7debc6084","side":"workers","reason":"nearest to the gloss: analysis, option 5","model":"claude","date":"2026-12-25"}
+{"key":"fc089291e6339589","sense":"fa:تذکره|noun|72db0171","pick":"wk_3987b90b0087","side":"workers","reason":"nearest to the gloss: memorandum, option 4","model":"claude","date":"2026-12-25"}
+{"key":"0fe3aea26c5ab8de","sense":"fa:تذکره|noun|b0a387ed","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"90b1fb073996b585","sense":"fa:تراژدی|noun|712bb05a","pick":"wk_dec08c5d5f1c","side":"workers","reason":"nearest to the gloss: tragedy, option 4","model":"claude","date":"2026-12-25"}
+{"key":"5b1613c89107f08b","sense":"fa:ترجمان|noun|0e543b66","pick":"wk_16ce8879cb96","side":"gemini","reason":"nearest to the gloss: interpreter, option 2","model":"claude","date":"2026-12-25"}
+{"key":"b4924ac007ce5dcc","sense":"fa:تردد|noun|1beaaa5c","pick":"wk_28fa5866c005","side":"gemini","reason":"nearest to the gloss: indecision, option 3","model":"claude","date":"2026-12-25"}
+{"key":"805475fdaf937188","sense":"fa:تردید|noun|126be0b6","pick":"wk_f861d8f4ef4c","side":"workers","reason":"nearest to the gloss: hesitation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"644babd1045745d7","sense":"fa:ترس|noun|10f9bb8f","pick":null,"side":"own","reason":"the fear someone feels, not a policy or causing dread","model":"claude","date":"2026-12-25"}
+{"key":"cb6ffcd90a23e038","sense":"fa:ترف|noun|a1599ca6","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"17c66b7037ff7cae","sense":"fa:ترک کردن|verb|1b206e43","pick":"wk_f83483e1a814","side":"own","reason":"to resign from a job","model":"claude","date":"2026-12-25"}
+{"key":"af2828ac95bb3a85","sense":"fa:ترک|noun|fb1b4aa5","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"88fc49a4e37a7391","sense":"fa:تصادف|noun|ae3d83c3","pick":"wk_a21f188eebbd","side":"gemini","reason":"nearest to the gloss: accident, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f4fa5a6f2c1dc640","sense":"fa:تصادف|noun|e43b0043","pick":"wk_0b3a58bbe70c","side":"gemini","reason":"nearest to the gloss: coincidence, option 4","model":"claude","date":"2026-12-25"}
+{"key":"73ab7267fedfd418","sense":"fa:تصرف|noun|75afa872","pick":"wk_dc96ac74abec","side":"own","reason":"taking possession of a place","model":"claude","date":"2026-12-25"}
+{"key":"cce52c289e13f34d","sense":"fa:تصویب|noun|9968a7ff","pick":"wk_e57c14dcd657","side":"gemini","reason":"nearest to the gloss: ratification, option 3","model":"claude","date":"2026-12-25"}
+{"key":"5552ec11ee496369","sense":"fa:تصویر|noun|e954ca63","pick":"wn_00900726-n","side":"workers","reason":"nearest to the gloss: depiction, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f4ea979b6244b648","sense":"fa:تطبیق|noun|55126384","pick":"wk_ab2dfdafa1d7","side":"workers","reason":"nearest to the gloss: adaptation, option 6","model":"claude","date":"2026-12-25"}
+{"key":"5d1a178e19f5aef1","sense":"fa:تظاهر|noun|6217362e","pick":"wn_00755673-n","side":"workers","reason":"nearest to the gloss: affectation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"1ce9a787f1d7fcf6","sense":"fa:تعرض|noun|974d2f67","pick":"wk_200e039e9c90","side":"gemini","reason":"nearest to the gloss: aggression, option 3","model":"claude","date":"2026-12-25"}
+{"key":"cba38aeca6827dec","sense":"fa:تعریف|noun|4f559b1a","pick":"wk_416177f06a90","side":"gemini","reason":"nearest to the gloss: narration, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2cc4c18704430bdf","sense":"fa:تعلق|noun|12cefeaa","pick":"wk_c836be83ca0c","side":"gemini","reason":"nearest to the gloss: possession, option 6","model":"claude","date":"2026-12-25"}
+{"key":"2f75dde60cf6397b","sense":"fa:تعلق|noun|c5c3bf59","pick":"wk_5587ab317b1b","side":"gemini","reason":"nearest to the gloss: concern, option 3","model":"claude","date":"2026-12-25"}
+{"key":"0a517b3b85712e0f","sense":"fa:تعلیق|noun|d046eee0","pick":"wd_Q740997","side":"own","reason":"being held up in the air","model":"claude","date":"2026-12-25"}
+{"key":"2006c8d661a01acf","sense":"fa:تعهد|noun|872bc95b","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"3e8400bfda23ecfc","sense":"fa:تف|noun|a054931f","pick":"wk_f53fc27c12c2","side":"workers","reason":"nearest to the gloss: flame, option 3","model":"claude","date":"2026-12-25"}
+{"key":"7938c7a23236deb0","sense":"fa:تفرقه|noun|c6c1a43c","pick":"wn_07181842-n","side":"gemini","reason":"nearest to the gloss: division, option 2","model":"claude","date":"2026-12-25"}
+{"key":"fdf6ff5aed94f1b4","sense":"fa:تفریح|noun|84a39792","pick":"wk_9685709e4fb4","side":"workers","reason":"nearest to the gloss: hobby, option 6","model":"claude","date":"2026-12-25"}
+{"key":"ebda5409bfe31305","sense":"fa:تقدیر|noun|66c7091f","pick":"wk_194bb67cd133","side":"gemini","reason":"nearest to the gloss: appreciation, option 4","model":"claude","date":"2026-12-25"}
+{"key":"61a9d8dd84a279ec","sense":"fa:تقدیر|noun|c4d996b9","pick":"wk_194bb67cd133","side":"gemini","reason":"nearest to the gloss: appreciation, option 2","model":"claude","date":"2026-12-25"}
+{"key":"151ae35fac7aea81","sense":"fa:تقلید|noun|d2eb4a83","pick":"wk_78d8187250ad","side":"gemini","reason":"nearest to the gloss: deference, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c9c9c44bae2dc9f5","sense":"fa:تقویت|noun|5bdcd3c0","pick":"wk_f54e8637b1f0","side":"gemini","reason":"nearest to the gloss: support, option 5","model":"claude","date":"2026-12-25"}
+{"key":"680302803a14225f","sense":"fa:تلاطم|noun|8bc5545a","pick":"wk_fe1b487cb858","side":"gemini","reason":"nearest to the gloss: turbulence, option 1","model":"claude","date":"2026-12-25"}
+{"key":"2712b82cdc4162e3","sense":"fa:تلافی|noun|64c366c1","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"66d52f7dad3f716a","sense":"fa:تلاقی|noun|5cc1d29f","pick":"wk_e2542aab7356","side":"gemini","reason":"nearest to the gloss: intersection, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a1c0404c4b048803","sense":"fa:تلقین|noun|d0da2aee","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"21120897b6d6166f","sense":"fa:تم|noun|82fee9b6","pick":"wk_e4adbb124a95","side":"own","reason":"the state of being dark","model":"claude","date":"2026-12-25"}
+{"key":"efc1dfcc96fe1962","sense":"fa:تم|noun|dc151a5a","pick":"wk_62b5d30ed788","side":"gemini","reason":"nearest to the gloss: theme, option 5","model":"claude","date":"2026-12-25"}
+{"key":"408e13778972560b","sense":"fa:تماس گرفتن|verb|363bc9ab","pick":"wk_40c14afc3f92","side":"gemini","reason":"nearest to the gloss: call, option 6","model":"claude","date":"2026-12-25"}
+{"key":"29c7f626b8a8d354","sense":"fa:تناسلی|adj|18a55173","pick":"wk_9455042e5df2","side":"gemini","reason":"nearest to the gloss: genital, option 1","model":"claude","date":"2026-12-25"}
+{"key":"f8766d4bbe4a60a0","sense":"fa:تنها|adj|ce0b1612","pick":"wk_8ecf808c574c","side":"gemini","reason":"nearest to the gloss: single, option 3","model":"claude","date":"2026-12-25"}
+{"key":"90e56d6c61815548","sense":"fa:تنگ|noun|e35ded34","pick":null,"side":"own","reason":"a toothed tool, not a basket or a shovel","model":"claude","date":"2026-12-25"}
+{"key":"4b4cab0dd36d7a90","sense":"fa:تنگه|noun|5e00b459","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"acd2464497140a67","sense":"fa:تو|adv|fcc53788","pick":"wk_af74fc394b4c","side":"own","reason":"being inside, not moving inside","model":"claude","date":"2026-12-25"}
+{"key":"70b2332d02631f4d","sense":"fa:تو|noun|27690a74","pick":"wk_521ff652d21a","side":"gemini","reason":"nearest to the gloss: pool, option 3","model":"claude","date":"2026-12-25"}
+{"key":"51cebd8bd3b13ad8","sense":"fa:تو|noun|3d621c15","pick":"wk_d185c15f0c53","side":"gemini","reason":"nearest to the gloss: room, option 4","model":"claude","date":"2026-12-25"}
+{"key":"d405135a3a1214ed","sense":"fa:توافق|noun|4be3c577","pick":"wk_9a10e28c1c4c","side":"gemini","reason":"nearest to the gloss: accord, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a1fd862fe758581f","sense":"fa:تورقوزآباد|noun|66a813e3","pick":"wk_3e2a95e64ef6","side":"gemini","reason":"nearest to the gloss: boondock, option 1","model":"claude","date":"2026-12-25"}
+{"key":"e0f12d36244d281f","sense":"fa:توس|noun|8c5d7380","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"7efbf19e2cbab2fb","sense":"fa:تولید|noun|90a8834d","pick":"wk_af1dd53d719c","side":"workers","reason":"nearest to the gloss: production, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4e7d18118896ba31","sense":"fa:تولید|noun|cd738ebd","pick":"wk_e7ca4bc67b18","side":"gemini","reason":"nearest to the gloss: generation, option 4","model":"claude","date":"2026-12-25"}
+{"key":"63746a842d1f62ba","sense":"fa:توژ|noun|8c5d7380","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"947fd1cfe88d4787","sense":"fa:توک|noun|79df4b17","pick":"wk_7d1768532acb","side":"workers","reason":"nearest to the gloss: eye, option 6","model":"claude","date":"2026-12-25"}
+{"key":"b7119817606a0f97","sense":"fa:تکثیر|noun|7ff5735c","pick":"wk_ed58f6b63dc1","side":"gemini","reason":"nearest to the gloss: reproduction, option 6","model":"claude","date":"2026-12-25"}
+{"key":"85ee231a5888cc77","sense":"fa:تکمه|noun|7b7fcc78","pick":"wk_cc92885d0e02","side":"gemini","reason":"nearest to the gloss: button, option 3","model":"claude","date":"2026-12-25"}
+{"key":"653b0e216e3746e7","sense":"fa:تیر|noun|300faa5d","pick":"wd_Q3705329","side":"gemini","reason":"nearest to the gloss: beam, option 2","model":"claude","date":"2026-12-25"}
+{"key":"ea71f2adf7f5f567","sense":"fa:تیز|adj|4d741d31","pick":"wk_e87eca800d3b","side":"gemini","reason":"nearest to the gloss: pungent, option 6","model":"claude","date":"2026-12-25"}
+{"key":"1c50ab0cacb20dd1","sense":"fa:جا|noun|0803df4f","pick":null,"side":"own","reason":"room or a place for something, not physical space","model":"claude","date":"2026-12-25"}
+{"key":"e00bac0952de7e49","sense":"fa:جا|noun|6469ac84","pick":"wk_484359277d2e","side":"gemini","reason":"nearest to the gloss: location, option 6","model":"claude","date":"2026-12-25"}
+{"key":"307e9864fec5f0c0","sense":"fa:جار|noun|e8a4c54f","pick":"wk_a56f76cac8e5","side":"gemini","reason":"nearest to the gloss: exclamation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f2f409e9e54d21fe","sense":"fa:جبر|noun|1ffdacd2","pick":null,"side":"own","reason":"compulsion, not a physical force","model":"claude","date":"2026-12-25"}
+{"key":"b4b22ccb5f14d314","sense":"fa:جبه|noun|fa4259b6","pick":"wk_bd5e257bb6ef","side":"gemini","reason":"nearest to the gloss: coat of mail, option 4","model":"claude","date":"2026-12-25"}
+{"key":"6d358df1bbd396f0","sense":"fa:جثه|noun|89ed2a6b","pick":"wk_351b53b605f2","side":"gemini","reason":"nearest to the gloss: misfortune, option 3","model":"claude","date":"2026-12-25"}
+{"key":"c2c62f7e4f9cddb6","sense":"fa:جدایی|noun|7c5c57a4","pick":"wk_5ff1414b6e84","side":"gemini","reason":"nearest to the gloss: divorce, option 3","model":"claude","date":"2026-12-25"}
+{"key":"dd39097c9352e340","sense":"fa:جراحت|noun|10e0b8af","pick":"wk_894cd7562426","side":"workers","reason":"nearest to the gloss: wound, option 5","model":"claude","date":"2026-12-25"}
+{"key":"eeb5774daab7ae24","sense":"fa:جریمه|noun|90329992","pick":"wk_ac2006562065","side":"gemini","reason":"nearest to the gloss: transgression, option 2","model":"claude","date":"2026-12-25"}
+{"key":"439a68c8cda0564b","sense":"fa:جفت|noun|8b7ca5b4","pick":null,"side":"own","reason":"an inner skin, not an outer rind or bark","model":"claude","date":"2026-12-25"}
+{"key":"7cbf33f54da46995","sense":"fa:جلب|noun|324a9d91","pick":"wk_bfa38093aca4","side":"gemini","reason":"nearest to the gloss: tumult, option 4","model":"claude","date":"2026-12-25"}
+{"key":"97cb6b2bcfaee61b","sense":"fa:جماعت|noun|ffff2a3c","pick":"wn_08309409-n","side":"gemini","reason":"nearest to the gloss: council, option 3","model":"claude","date":"2026-12-25"}
+{"key":"4b898d08eb663563","sense":"fa:جمعیت|noun|db4d3305","pick":"wk_83bfc52035ca","side":"gemini","reason":"nearest to the gloss: population, option 6","model":"claude","date":"2026-12-25"}
+{"key":"b244a06f2834dc58","sense":"fa:جن|noun|ed36cbf2","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"fadf00ac09837a81","sense":"fa:جنایت|noun|7d14c04a","pick":"wk_7e93ac0bdd77","side":"gemini","reason":"nearest to the gloss: sin, option 6","model":"claude","date":"2026-12-25"}
+{"key":"7881f8b4d8891404","sense":"fa:جنبیدن|verb|05bac624","pick":"wk_c76eeef0f975","side":"workers","reason":"nearest to the gloss: move, option 2","model":"claude","date":"2026-12-25"}
+{"key":"ea5beeeae2e808eb","sense":"fa:جنده|noun|e4db3de4","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"29bdb814f9c886be","sense":"fa:جنس|noun|5b1f71c7","pick":"wk_3d7cf16bf805","side":"gemini","reason":"nearest to the gloss: genus, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c8f9d2e083092fff","sense":"fa:جنس|noun|5b1f71c7-2","pick":"wk_3d7cf16bf805","side":"gemini","reason":"nearest to the gloss: genus, option 6","model":"claude","date":"2026-12-25"}
+{"key":"372ec28918663bec","sense":"fa:جنس|noun|5e4f83f2","pick":"wk_7238b7bf7494","side":"gemini","reason":"nearest to the gloss: nature, option 6","model":"claude","date":"2026-12-25"}
+{"key":"494a8dce29d0653b","sense":"fa:جنس|noun|bb9d0b08","pick":"wk_322f55f158d2","side":"gemini","reason":"nearest to the gloss: race, option 6","model":"claude","date":"2026-12-25"}
+{"key":"705070fd533108af","sense":"fa:جنگ|noun|575f1b21","pick":"wk_c8ac13e7434e","side":"gemini","reason":"nearest to the gloss: dispute, option 4","model":"claude","date":"2026-12-25"}
+{"key":"2f676271a94fff6b","sense":"fa:جهت|noun|44c0992e","pick":"wk_916c73302e31","side":"gemini","reason":"nearest to the gloss: cause, option 6","model":"claude","date":"2026-12-25"}
+{"key":"227123e9d97df3b0","sense":"fa:جهت|noun|871953b4","pick":"wk_d1169a6f21e9","side":"gemini","reason":"nearest to the gloss: respect, option 4","model":"claude","date":"2026-12-25"}
+{"key":"adb5462ddaf523fc","sense":"fa:جو|noun|c82e3d72","pick":"wk_dd5b9df85db2","side":"workers","reason":"nearest to the gloss: brook, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0d5262b8d1035bec","sense":"fa:جو|noun|d1d9b935","pick":"wd_Q7391292","side":"gemini","reason":"nearest to the gloss: air, option 4","model":"claude","date":"2026-12-25"}
+{"key":"807e27dcd6e3fbfe","sense":"fa:جو|noun|ee4dddc7","pick":"wk_6624345dd51d","side":"gemini","reason":"nearest to the gloss: grain, option 6","model":"claude","date":"2026-12-25"}
+{"key":"40d10b737e8daef2","sense":"fa:جور|noun|19f88d19","pick":"wk_1890b6a89174","side":"workers","reason":"nearest to the gloss: condition, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a7643ac3865869aa","sense":"fa:جوره|noun|ddca0a8d","pick":"wk_c57b2c5b506d","side":"gemini","reason":"nearest to the gloss: companion, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a272636984395b17","sense":"fa:جوش|noun|5073fa1a","pick":"wk_7acb8c6e8f1a","side":"gemini","reason":"nearest to the gloss: enthusiasm, option 4","model":"claude","date":"2026-12-25"}
+{"key":"01a0a3360066fba5","sense":"fa:جوش|noun|9a25c23c","pick":null,"side":"own","reason":"the healing itself, not a scab or a scar","model":"claude","date":"2026-12-25"}
+{"key":"015ae02c4ec37992","sense":"fa:جین|noun|86491d87","pick":"wk_4034bd096475","side":"gemini","reason":"nearest to the gloss: gin, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f973089a177106da","sense":"fa:حائل|noun|74a3ff31","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"076129d3574d1fe0","sense":"fa:حاشیه|noun|0e327937","pick":"wk_94c5ba135e8b","side":"gemini","reason":"nearest to the gloss: marginal note, option 5","model":"claude","date":"2026-12-25"}
+{"key":"93b40bd08aa13340","sense":"fa:حاضر|adj|b20647b0","pick":"wn_01846413-a","side":"gemini","reason":"nearest to the gloss: present, option 4","model":"claude","date":"2026-12-25"}
+{"key":"cacd30d789f5b417","sense":"fa:حالت|noun|6406510c","pick":null,"side":"own","reason":"a case, not a lawsuit or a status","model":"claude","date":"2026-12-25"}
+{"key":"b70a5883ae1bfc60","sense":"fa:حاکم|noun|7d722139","pick":"wk_8b62a6ea862a","side":"gemini","reason":"nearest to the gloss: judge, option 6","model":"claude","date":"2026-12-25"}
+{"key":"80e4d508c228db60","sense":"fa:حد|noun|ec7f219c","pick":"wk_90d5183aa637","side":"gemini","reason":"nearest to the gloss: boundary, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f4965a6416b60525","sense":"fa:حساب|noun|ca20728d","pick":"wk_4829d8725dbd","side":"gemini","reason":"nearest to the gloss: account, option 3","model":"claude","date":"2026-12-25"}
+{"key":"9d7bebd20bcdedd0","sense":"fa:حساس|adj|c9ccea1c","pick":"wk_36f50d1b2144","side":"workers","reason":"nearest to the gloss: sensitive, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a494cc7a52343b0d","sense":"fa:حضرت|noun|cc66dc16","pick":"wn_07070883-n","side":"gemini","reason":"nearest to the gloss: honorific, option 3","model":"claude","date":"2026-12-25"}
+{"key":"4c25eb1acf39d55b","sense":"fa:حقیقت|noun|58dbfe3d","pick":"wk_1e5b5eb561e9","side":"gemini","reason":"nearest to the gloss: fact, option 4","model":"claude","date":"2026-12-25"}
+{"key":"1a7a3c3d491a087a","sense":"fa:حل شدن|verb|66d6db3d","pick":"wk_2916b6729716","side":"workers","reason":"nearest to the gloss: dissolve, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0d7de9d3fb150d73","sense":"fa:حل کردن|verb|8f67b56c","pick":"wk_8fa3fa31c050","side":"workers","reason":"nearest to the gloss: dissolve, option 5","model":"claude","date":"2026-12-25"}
+{"key":"299744bfd4da3cb3","sense":"fa:حمایت کردن|verb|fe25227d","pick":"wk_31692861af5e","side":"gemini","reason":"nearest to the gloss: support, option 2","model":"claude","date":"2026-12-25"}
+{"key":"d6911262f566596e","sense":"fa:حمل کردن|verb|5dcb3eed","pick":null,"side":"own","reason":"to take something as something, not to explain it","model":"claude","date":"2026-12-25"}
+{"key":"683fc8f5abb09535","sense":"fa:حوزه|noun|2da0b68d","pick":"wk_32008e5bffd8","side":"gemini","reason":"nearest to the gloss: field, option 6","model":"claude","date":"2026-12-25"}
+{"key":"2af03bed92c31a04","sense":"fa:حوزه|noun|5bee6642","pick":"wk_3d8dc638f225","side":"gemini","reason":"nearest to the gloss: realm, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a0132d1a37b97b20","sense":"fa:حکمت|noun|d5fd112e","pick":"wk_7a4a6391ac77","side":"gemini","reason":"nearest to the gloss: wisdom, option 4","model":"claude","date":"2026-12-25"}
+{"key":"37a9a3162a3a5b10","sense":"fa:حکومت|noun|1785a93e","pick":"wk_bc9d7b789140","side":"gemini","reason":"nearest to the gloss: government, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e2a40cdd4d0065d0","sense":"fa:حیاتی|adj|0d4a60f6","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"77d2f4a0127c8119","sense":"fa:حیله‌گر|adj|8b2e03a7","pick":"wk_a60a2d65c89f","side":"gemini","reason":"nearest to the gloss: crafty, option 1","model":"claude","date":"2026-12-25"}
+{"key":"0080f15a663b05de","sense":"fa:حیوان|noun|3199ea05","pick":"wk_4df5d441229a","side":"gemini","reason":"nearest to the gloss: animal, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f2f08e82693886b8","sense":"fa:خارجی|noun|322f5426","pick":"wk_ae26a8adc142","side":"gemini","reason":"nearest to the gloss: foreigner, option 6","model":"claude","date":"2026-12-25"}
+{"key":"5fde1d43739780cb","sense":"fa:خاقان|noun|d8c55217","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"73b010cba74cfc2e","sense":"fa:خالق|noun|2e00bdd9","pick":"wk_bfb8986cefa8","side":"workers","reason":"nearest to the gloss: creator, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e3e0c4bcd5acf089","sense":"fa:خام|adj|6c924964","pick":"wk_c33b2e1f2b00","side":"gemini","reason":"nearest to the gloss: unfinished, option 2","model":"claude","date":"2026-12-25"}
+{"key":"4543acca06689610","sense":"fa:خام|adj|f5611083","pick":"wk_6055ec45341a","side":"gemini","reason":"nearest to the gloss: vain, option 3","model":"claude","date":"2026-12-25"}
+{"key":"99e4af0d6da2e057","sense":"fa:خان|noun|a2c53a02","pick":"wk_049e6f653f59","side":"gemini","reason":"nearest to the gloss: khan, option 1","model":"claude","date":"2026-12-25"}
+{"key":"710fd0b43ce9b5f2","sense":"fa:خاک|noun|7c97ce27","pick":"wk_b958306794b3","side":"gemini","reason":"nearest to the gloss: dirt, option 6","model":"claude","date":"2026-12-25"}
+{"key":"fd3b0df1fb99df80","sense":"fa:خب|intj|fe61385f","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"9d4544dc23a37f55","sense":"fa:خبر|noun|3c6bdcdd","pick":"wk_817c6655918e","side":"gemini","reason":"nearest to the gloss: news, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4b1efce13eab948f","sense":"fa:خدا|noun|2e66bca5","pick":"wk_1b084eaaaf80","side":"workers","reason":"nearest to the gloss: lord, option 5","model":"claude","date":"2026-12-25"}
+{"key":"e054668d24b27d29","sense":"fa:خراب شدن|verb|262ac81f","pick":"wk_1eef1c78d3ae","side":"gemini","reason":"nearest to the gloss: break down, option 3","model":"claude","date":"2026-12-25"}
+{"key":"617b4e94c7936885","sense":"fa:خراب|adj|4299c9a3","pick":"wk_42a0b0d9ebbe","side":"workers","reason":"nearest to the gloss: spoilt, option 1","model":"claude","date":"2026-12-25"}
+{"key":"a88bfb22c8ae1de2","sense":"fa:خرد|adj|b5f80ce1","pick":"wk_0ddd6a51e1b4","side":"gemini","reason":"nearest to the gloss: insignificant, option 3","model":"claude","date":"2026-12-25"}
+{"key":"d529aea2f49bc094","sense":"fa:خرده گرفتن|verb|565e2d4a","pick":"wk_334203c2bd41","side":"gemini","reason":"nearest to the gloss: nitpick, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e6b0fbf54139d971","sense":"fa:خرده|noun|026e996a","pick":"wk_1cd993e4c2b2","side":"own","reason":"a portion of something","model":"claude","date":"2026-12-25"}
+{"key":"1bcb4c653a133693","sense":"fa:خرده|noun|3fc88b83","pick":"wk_4dd0b8f4c6c5","side":"gemini","reason":"nearest to the gloss: part, option 5","model":"claude","date":"2026-12-25"}
+{"key":"cb96b12f27dcf1b8","sense":"fa:خرک|noun|0f6ccb3b","pick":"wn_02389779-n","side":"workers","reason":"nearest to the gloss: burro, option 3","model":"claude","date":"2026-12-25"}
+{"key":"5bbd8b1625681210","sense":"fa:خزان|noun|51143d50","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"cbbf827c921517e7","sense":"fa:خو|noun|ea1b1790","pick":"wn_04942869-n","side":"workers","reason":"nearest to the gloss: disposition, option 4","model":"claude","date":"2026-12-25"}
+{"key":"73b5902e903adbc5","sense":"fa:خواری|noun|5aa8948a","pick":"wk_a6f722e33039","side":"workers","reason":"nearest to the gloss: abasement, option 4","model":"claude","date":"2026-12-25"}
+{"key":"95a0f2e2f028d711","sense":"fa:خواننده|noun|82249753","pick":"wk_11d6b2b71e18","side":"gemini","reason":"nearest to the gloss: reader, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a14d0adc1e914e1e","sense":"fa:خوبی|noun|d8fd1fed","pick":null,"side":"own","reason":"beauty as a quality, not justice or a beautiful person","model":"claude","date":"2026-12-25"}
+{"key":"dcb0599cf33c2b3c","sense":"fa:خوردن|verb|2a601d48","pick":"wk_0dc36bbf2f22","side":"gemini","reason":"nearest to the gloss: suit, option 5","model":"claude","date":"2026-12-25"}
+{"key":"46a41613460c1683","sense":"fa:خورشید|name|6a6545b1","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"536df55aa6cdd5d4","sense":"fa:خوشبخت|adj|5a1633a8","pick":"wn_00670938-a","side":"gemini","reason":"nearest to the gloss: fortunate, option 2","model":"claude","date":"2026-12-25"}
+{"key":"de550bede37b0f6f","sense":"fa:خوش‌مزه|adj|bf34ccd7","pick":"wk_890f102b0e6b","side":"workers","reason":"nearest to the gloss: delicious, option 3","model":"claude","date":"2026-12-25"}
+{"key":"4e9b089f66a0755a","sense":"fa:خیانت کردن|verb|b00d8a52","pick":"wk_4fd21b86a118","side":"gemini","reason":"nearest to the gloss: cheat, option 2","model":"claude","date":"2026-12-25"}
+{"key":"174e58e504dc6c7c","sense":"fa:خیم|noun|0b52215d","pick":"wk_147cdb49347d","side":"gemini","reason":"nearest to the gloss: kind, option 1","model":"claude","date":"2026-12-25"}
+{"key":"0cf4ce4f68ffa3df","sense":"fa:داروغه|noun|0c965e5a","pick":"wk_a38884365159","side":"workers","reason":"nearest to the gloss: chief constable, option 3","model":"claude","date":"2026-12-25"}
+{"key":"5d4ec946b54e03b7","sense":"fa:دالان|noun|bd16d714","pick":"wk_284901403a33","side":"gemini","reason":"nearest to the gloss: corridor, option 5","model":"claude","date":"2026-12-25"}
+{"key":"b221c407a2f67a50","sense":"fa:دانشمند|noun|025dfb55","pick":"wk_d429596bb146","side":"gemini","reason":"nearest to the gloss: scholar, option 6","model":"claude","date":"2026-12-25"}
+{"key":"78083a16da629465","sense":"fa:دایره|noun|61b6d856","pick":"wk_cab5502621c8","side":"gemini","reason":"nearest to the gloss: extent, option 6","model":"claude","date":"2026-12-25"}
+{"key":"1eba1b78d3b344dc","sense":"fa:در|noun|ef1d31cb","pick":"wk_cc564c611e1b","side":"gemini","reason":"nearest to the gloss: topic, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f54571d9049ade9d","sense":"fa:درآمد|noun|1a026a09","pick":"wk_d752bca140a0","side":"gemini","reason":"nearest to the gloss: prelude, option 6","model":"claude","date":"2026-12-25"}
+{"key":"3ab922813e7517b1","sense":"fa:دراز|adj|e927ddc9","pick":"wn_02385102-a","side":"own","reason":"high in stature","model":"claude","date":"2026-12-25"}
+{"key":"c7a4a123d6ca1f3b","sense":"fa:دربرگرفتن|verb|0a26d35e","pick":"wk_bad0819f1880","side":"gemini","reason":"nearest to the gloss: contain, option 6","model":"claude","date":"2026-12-25"}
+{"key":"bd0b1185ab39448d","sense":"fa:درد|noun|8ff90d83","pick":"wk_6fba849fedb6","side":"gemini","reason":"nearest to the gloss: illness, option 4","model":"claude","date":"2026-12-25"}
+{"key":"977ac49897b9c3b2","sense":"fa:درد|noun|903571af","pick":"wk_31fd837f94f6","side":"gemini","reason":"nearest to the gloss: complaint, option 5","model":"claude","date":"2026-12-25"}
+{"key":"bc1f9ae3cfc31ee0","sense":"fa:دردسر|noun|d7faba8e","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"79afee66b02f9750","sense":"fa:درنگ|noun|72caed2b","pick":"wk_47810b2c09ea","side":"gemini","reason":"nearest to the gloss: slowness, option 3","model":"claude","date":"2026-12-25"}
+{"key":"97069deb3aebac4b","sense":"fa:دره|noun|ab8128e2","pick":"wk_cb743ecc628f","side":"gemini","reason":"nearest to the gloss: fissure, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a495b4f52e1e51c8","sense":"fa:درویش|adj|09c8616c","pick":"wk_5847bdff8387","side":"gemini","reason":"nearest to the gloss: poor, option 4","model":"claude","date":"2026-12-25"}
+{"key":"c7ae90b8433af6e0","sense":"fa:درویش|noun|09f13124","pick":null,"side":"own","reason":"one poor person, not a beggar or a social class","model":"claude","date":"2026-12-25"}
+{"key":"4dc77ea7c250a045","sense":"fa:درک کردن|verb|baa13996","pick":"nel_997","side":"workers","reason":"nearest to the gloss: grasp, option 1","model":"claude","date":"2026-12-25"}
+{"key":"48c8196323616c9b","sense":"fa:درک|noun|14a9d766","pick":"wk_979c15b5ae07","side":"gemini","reason":"nearest to the gloss: understanding, option 4","model":"claude","date":"2026-12-25"}
+{"key":"4f3a9364383ad3f2","sense":"fa:درک|noun|a001cafb","pick":"wk_c17e733605ed","side":"gemini","reason":"nearest to the gloss: perception, option 4","model":"claude","date":"2026-12-25"}
+{"key":"cda1f355bba6f194","sense":"fa:دریغ|noun|0f2ec367","pick":"wk_2e8009d1aa94","side":"gemini","reason":"nearest to the gloss: denial, option 3","model":"claude","date":"2026-12-25"}
+{"key":"7dfe330581e5bcdb","sense":"fa:دستورالعمل|noun|2deea4fe","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"42ea09ad1f72cc27","sense":"fa:دستگاه|noun|7817c52b","pick":"wk_cfe7e338464d","side":"gemini","reason":"nearest to the gloss: machine, option 6","model":"claude","date":"2026-12-25"}
+{"key":"49fbd292b46413a0","sense":"fa:دستگاه|noun|b42f805d","pick":"wk_6a1816b0847e","side":"gemini","reason":"nearest to the gloss: wealth, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9171392c585dfb83","sense":"fa:دستی|noun|4b33540a","pick":null,"side":"own","reason":"a two-handled vessel, not any dish","model":"claude","date":"2026-12-25"}
+{"key":"06bb74a1d8d5b1e4","sense":"fa:دشنه|noun|df4adc91","pick":"wk_1545edeaac1a","side":"gemini","reason":"nearest to the gloss: stiletto, option 1","model":"claude","date":"2026-12-25"}
+{"key":"61b5a335965dafea","sense":"fa:دل|noun|a2d90f4e","pick":"wk_91279889c21a","side":"gemini","reason":"nearest to the gloss: courage, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b276c5d7c4de926d","sense":"fa:دل|noun|cfa81d59","pick":"wk_85e40852c999","side":"gemini","reason":"nearest to the gloss: stomach, option 3","model":"claude","date":"2026-12-25"}
+{"key":"e144a5dde48e2961","sense":"fa:دم|noun|a0f2c69a","pick":"wk_25c1aec23ac3","side":"gemini","reason":"nearest to the gloss: edge, option 6","model":"claude","date":"2026-12-25"}
+{"key":"8f7abe7bff16dd96","sense":"fa:دم|noun|a99a9c01","pick":"wk_24dfa44ac899","side":"gemini","reason":"nearest to the gloss: breath, option 6","model":"claude","date":"2026-12-25"}
+{"key":"36791efe7dd57b91","sense":"fa:دم|noun|b56def36","pick":"wk_b7054b2163b4","side":"gemini","reason":"nearest to the gloss: moment, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f0aa37f77623c605","sense":"fa:دهان|noun|bfa6a7f6","pick":"wk_e31370a6cb2e","side":"workers","reason":"nearest to the gloss: mouth, option 1","model":"claude","date":"2026-12-25"}
+{"key":"c722b7394be0194b","sense":"fa:دهنه|noun|83c3a235","pick":null,"side":"own","reason":"a thick greenish stone, not tourmaline or emerald","model":"claude","date":"2026-12-25"}
+{"key":"e8f6aaa3868a717a","sense":"fa:دو|noun|c0941c5a","pick":"wk_a854cd097cdc","side":"gemini","reason":"nearest to the gloss: C, option 3","model":"claude","date":"2026-12-25"}
+{"key":"dd111e776cbada8e","sense":"fa:دوال|noun|079730bc","pick":"wk_32ec2f4c241f","side":"gemini","reason":"nearest to the gloss: thong, option 3","model":"claude","date":"2026-12-25"}
+{"key":"7c2be97309b4cbba","sense":"fa:دوال|noun|1f005d7b","pick":"wk_32ec2f4c241f","side":"gemini","reason":"nearest to the gloss: thong, option 3","model":"claude","date":"2026-12-25"}
+{"key":"51c02bc494d1a377","sense":"fa:دور|adj|7905b102","pick":"wn_00445548-a","side":"gemini","reason":"nearest to the gloss: distant, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0ffd1c9de9d9870a","sense":"fa:دور|noun|75d62521","pick":"wk_d102ea5730bf","side":"gemini","reason":"nearest to the gloss: revolution, option 5","model":"claude","date":"2026-12-25"}
+{"key":"7fb5642878eb3018","sense":"fa:دور|noun|b09c738b","pick":"wk_11dae301b0dc","side":"gemini","reason":"nearest to the gloss: turn, option 5","model":"claude","date":"2026-12-25"}
+{"key":"e407f23c42417904","sense":"fa:دوران|noun|92c60653","pick":"wd_Q107617","side":"gemini","reason":"nearest to the gloss: rotation, option 6","model":"claude","date":"2026-12-25"}
+{"key":"4515bff1fba33f6c","sense":"fa:دوره|noun|495f8754","pick":"wk_6980b389d3ce","side":"workers","reason":"nearest to the gloss: recapitulation, option 4","model":"claude","date":"2026-12-25"}
+{"key":"1acd09a8be50ac4b","sense":"fa:دوره|noun|cd738ebd","pick":"wk_4c7ec6baf7ee","side":"gemini","reason":"nearest to the gloss: generation, option 5","model":"claude","date":"2026-12-25"}
+{"key":"30515f83ffac31e4","sense":"fa:دورو|adj|8bf28841","pick":"wk_54b098178113","side":"workers","reason":"nearest to the gloss: two-faced, option 2","model":"claude","date":"2026-12-25"}
+{"key":"e74b41e78be1f0fa","sense":"fa:دوری|adj|bee08908","pick":"wn_01967240-a","side":"gemini","reason":"nearest to the gloss: periodic, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e2da9e0fe814eaf6","sense":"fa:دوستی|noun|cdb1fc06","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"6efc263247712feb","sense":"fa:دولاب|noun|0c570bd0","pick":"wk_d5dfb6b3cb9f","side":"gemini","reason":"nearest to the gloss: machination, option 4","model":"claude","date":"2026-12-25"}
+{"key":"debfc9b7ec1be52c","sense":"fa:دکتر|noun|098c89ed","pick":"wk_38c95464f772","side":"gemini","reason":"nearest to the gloss: Dr, option 3","model":"claude","date":"2026-12-25"}
+{"key":"233cec2ec413d3c5","sense":"fa:دیدن|verb|824d35e7","pick":"wn_02130160-v","side":"workers","reason":"nearest to the gloss: behold, option 3","model":"claude","date":"2026-12-25"}
+{"key":"d10a18604e338eb7","sense":"fa:دیوانگی|noun|cdfd63c0","pick":"wn_00512843-n","side":"workers","reason":"nearest to the gloss: folly, option 6","model":"claude","date":"2026-12-25"}
+{"key":"2845e69a64db26c8","sense":"fa:دیگر|adv|75883322","pick":"wk_9f35fa89841c","side":"gemini","reason":"nearest to the gloss: no more, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f4fb34685215913a","sense":"fa:ذکر|noun|00e8a1eb","pick":"wk_d26d43337eee","side":"gemini","reason":"nearest to the gloss: dhikr, option 1","model":"claude","date":"2026-12-25"}
+{"key":"8716b40ae9b32e3c","sense":"fa:راست|noun|45fa151b","pick":"wk_08e142d19e9c","side":"gemini","reason":"nearest to the gloss: truth, option 3","model":"claude","date":"2026-12-25"}
+{"key":"00405679beb14263","sense":"fa:راسته|noun|cce55e43","pick":"wk_a28902d9f73c","side":"gemini","reason":"nearest to the gloss: order, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f9e6ba7e0b988ac7","sense":"fa:راه|noun|d0011e27","pick":"wk_cc6d1aa24673","side":"gemini","reason":"nearest to the gloss: intellect, option 5","model":"claude","date":"2026-12-25"}
+{"key":"b9fc170d26270953","sense":"fa:رای|noun|408abed9","pick":"wd_Q200535","side":"workers","reason":"nearest to the gloss: wealth, option 5","model":"claude","date":"2026-12-25"}
+{"key":"9726691186a7373a","sense":"fa:رای|noun|4fae8001","pick":"wk_0ec3b2ad7baa","side":"gemini","reason":"nearest to the gloss: opinion, option 3","model":"claude","date":"2026-12-25"}
+{"key":"557a305f5326a2fe","sense":"fa:ربودن|verb|3c77ba79","pick":"wk_5d1c7fbdfd51","side":"gemini","reason":"nearest to the gloss: seize, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f9afe81f47a70850","sense":"fa:رخسار|noun|49dc1cb0","pick":"wk_f98e8145233c","side":"gemini","reason":"nearest to the gloss: face, option 6","model":"claude","date":"2026-12-25"}
+{"key":"0f4df0195059513a","sense":"fa:رده|noun|8d767bf5","pick":"wk_3a26d39029cb","side":"gemini","reason":"nearest to the gloss: class, option 6","model":"claude","date":"2026-12-25"}
+{"key":"84f61c13398cc43b","sense":"fa:رسم کردن|verb|fa25d3c4","pick":"wk_f001326cb685","side":"own","reason":"to make a basic drawing","model":"claude","date":"2026-12-25"}
+{"key":"ef9644b948369ca2","sense":"fa:رسم|noun|665a5bb0","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"1f44b2c040166fef","sense":"fa:رسم|noun|b6c4748e","pick":"wk_c6cec3cbcd98","side":"gemini","reason":"nearest to the gloss: drawing, option 4","model":"claude","date":"2026-12-25"}
+{"key":"b6169a93b34801ae","sense":"fa:رشته|noun|35602199","pick":"wk_eff5c93445d2","side":"workers","reason":"nearest to the gloss: thread, option 2","model":"claude","date":"2026-12-25"}
+{"key":"eb73ad6ff4b7899d","sense":"fa:رشک|noun|efe6c0cc","pick":null,"side":"own","reason":"what is envied, not the envy itself","model":"claude","date":"2026-12-25"}
+{"key":"2890e4562223c79c","sense":"fa:رم|noun|56866ee0","pick":"wk_f849b9ba38fd","side":"gemini","reason":"nearest to the gloss: stampede, option 1","model":"claude","date":"2026-12-25"}
+{"key":"68ab093a0f896ef3","sense":"fa:رمضان|name|1b21fa17","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"9cfd2662fddad3cf","sense":"fa:رنج|noun|0f8aa45e","pick":"wk_2a62387eac8e","side":"workers","reason":"nearest to the gloss: ailment, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0244a64e30c69653","sense":"fa:رنج|noun|87415c90","pick":"wk_7746d7be1b04","side":"gemini","reason":"nearest to the gloss: wrench, option 5","model":"claude","date":"2026-12-25"}
+{"key":"a6eec080121c8a0f","sense":"fa:رنجاندن|verb|cf4afc43","pick":"wk_f327289825a0","side":"gemini","reason":"nearest to the gloss: annoy, option 4","model":"claude","date":"2026-12-25"}
+{"key":"dbce39a6319abf39","sense":"fa:رنجور|adj|867beab4","pick":"wk_9a01ec904514","side":"gemini","reason":"nearest to the gloss: ill, option 3","model":"claude","date":"2026-12-25"}
+{"key":"431e823acca7af22","sense":"fa:رنگ|noun|79d41a47","pick":"wd_Q1075","side":"gemini","reason":"nearest to the gloss: colour, option 6","model":"claude","date":"2026-12-25"}
+{"key":"0d2bc3eff315c342","sense":"fa:رو|noun|f3f97e16","pick":"wk_4da639afd0a9","side":"gemini","reason":"nearest to the gloss: sigh, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9c2e48c790d04b61","sense":"fa:روانی|noun|6b3925a6","pick":null,"side":"own","reason":"the gloss does not say which kind of effusion","model":"claude","date":"2026-12-25"}
+{"key":"f4da982f51bbb9a5","sense":"fa:روباه|noun|e8e1f6b9","pick":"wn_02118333-n","side":"workers","reason":"nearest to the gloss: fox, option 5","model":"claude","date":"2026-12-25"}
+{"key":"aa92b2ae0cff31bf","sense":"fa:روح|noun|d32952c0","pick":null,"side":"own","reason":"the inner nature of something, not one feature","model":"claude","date":"2026-12-25"}
+{"key":"c37cbad1667262f1","sense":"fa:روحیه|noun|cd210949","pick":"wd_Q641118","side":"workers","reason":"nearest to the gloss: personality, option 2","model":"claude","date":"2026-12-25"}
+{"key":"943b0a852d5e2fa9","sense":"fa:روزنامه|noun|910eee04","pick":"wk_42fb6c942b55","side":"gemini","reason":"nearest to the gloss: diary, option 3","model":"claude","date":"2026-12-25"}
+{"key":"6c6b7dce55cc2fde","sense":"fa:روشن|adj|645dfce4","pick":"wk_f62dffb838d1","side":"gemini","reason":"nearest to the gloss: clear, option 3","model":"claude","date":"2026-12-25"}
+{"key":"9a0edb1983bd80ae","sense":"fa:روپوش|noun|0bec1b5f","pick":"wk_fcd1449f8d77","side":"workers","reason":"nearest to the gloss: overcoat, option 1","model":"claude","date":"2026-12-25"}
+{"key":"4eb3639a336d1760","sense":"fa:رویه|noun|a7d17ae3","pick":"wk_413609c25767","side":"gemini","reason":"nearest to the gloss: method, option 5","model":"claude","date":"2026-12-25"}
+{"key":"cf71e40878cf4df4","sense":"fa:رویه|noun|c6359a79","pick":"wn_04362025-n","side":"gemini","reason":"nearest to the gloss: surface, option 4","model":"claude","date":"2026-12-25"}
+{"key":"450c1bc9aeac5f66","sense":"fa:رگه‌|noun|9c795e6a","pick":null,"side":"own","reason":"the gloss does not say which kind of vein","model":"claude","date":"2026-12-25"}
+{"key":"91d755fef60e3e8a","sense":"fa:ریدن|verb|edbe1f94","pick":"wk_19d6285ab8d2","side":"gemini","reason":"nearest to the gloss: fuck up, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2da22ae6bd7898b4","sense":"fa:ریزش|noun|86d3bfb6","pick":"wn_07361128-n","side":"gemini","reason":"nearest to the gloss: collapse, option 4","model":"claude","date":"2026-12-25"}
+{"key":"28e0dbef6e690b41","sense":"fa:ریش|noun|10e0b8af","pick":"wk_894cd7562426","side":"gemini","reason":"nearest to the gloss: wound, option 3","model":"claude","date":"2026-12-25"}
+{"key":"363aa00762412dfc","sense":"fa:ریش|noun|542c255e","pick":"wn_14363483-n","side":"gemini","reason":"nearest to the gloss: scar, option 4","model":"claude","date":"2026-12-25"}
+{"key":"b2c6315c66bca9ac","sense":"fa:ریگ|noun|4a0e932d","pick":"wd_Q133833","side":"workers","reason":"nearest to the gloss: gravel, option 3","model":"claude","date":"2026-12-25"}
+{"key":"87c652944da7da8b","sense":"fa:زبانه|noun|1850b815","pick":"wk_f53fc27c12c2","side":"gemini","reason":"nearest to the gloss: flame, option 4","model":"claude","date":"2026-12-25"}
+{"key":"34661ffa703cb35a","sense":"fa:زبر|adj|7c0a25c0","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"60ed48c032b1a731","sense":"fa:زمان|noun|3bd7481e","pick":"wk_7f572f3e76c5","side":"gemini","reason":"nearest to the gloss: time, option 3","model":"claude","date":"2026-12-25"}
+{"key":"cf6e714cae17d8f1","sense":"fa:زمانه|noun|7c211433","pick":"wk_247dc535f6df","side":"gemini","reason":"nearest to the gloss: world, option 4","model":"claude","date":"2026-12-25"}
+{"key":"5b5c312f2db08449","sense":"fa:زمانه|noun|bd944a28","pick":"wk_e8e2ae814135","side":"gemini","reason":"nearest to the gloss: epoch, option 4","model":"claude","date":"2026-12-25"}
+{"key":"6f85ce1255b9d206","sense":"fa:زمین|noun|3d3b60b2","pick":"wk_20f10a76ff22","side":"gemini","reason":"nearest to the gloss: land, option 5","model":"claude","date":"2026-12-25"}
+{"key":"855f82b1a4458bb7","sense":"fa:زمین|noun|cd12af96","pick":"wk_32d5d8c73962","side":"gemini","reason":"nearest to the gloss: ground, option 4","model":"claude","date":"2026-12-25"}
+{"key":"c62be775b4f51e24","sense":"fa:زه|noun|ea1ad295","pick":"wk_aa367fdcad7e","side":"gemini","reason":"nearest to the gloss: child, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f57ae822c3b48983","sense":"fa:زیاده|adj|e7c95b4c","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"89daa28bb1235af5","sense":"fa:زیر|noun|f6c373ef","pick":"wk_1f282ab4479d","side":"gemini","reason":"nearest to the gloss: bottom, option 4","model":"claude","date":"2026-12-25"}
+{"key":"106a240ab0718b0d","sense":"fa:ساختمان|noun|535ae678","pick":"wd_Q3875186","side":"gemini","reason":"nearest to the gloss: construction, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c32116f56269a461","sense":"fa:ساختن|verb|e7febaa5","pick":"wk_2387da32c78b","side":"gemini","reason":"nearest to the gloss: make peace, option 6","model":"claude","date":"2026-12-25"}
+{"key":"0cd0271d55a71dba","sense":"fa:سارا|name|a04d1a15","pick":null,"side":"own","reason":"the name Sara is not among the options","model":"claude","date":"2026-12-25"}
+{"key":"2f9689a66fbe7e92","sense":"fa:ساربان|noun|5e28e357","pick":"wk_d1ce326db467","side":"gemini","reason":"nearest to the gloss: camel driver, option 1","model":"claude","date":"2026-12-25"}
+{"key":"4c6f0e5fd8d195ed","sense":"fa:سازگاری|noun|9c388427","pick":"wn_04715487-n","side":"workers","reason":"nearest to the gloss: suitability, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c910045897d2295a","sense":"fa:سالک|noun|a380b7af","pick":"wk_cfa8131c892c","side":"gemini","reason":"nearest to the gloss: wayfarer, option 5","model":"claude","date":"2026-12-25"}
+{"key":"40b881bef1c02a55","sense":"fa:سام|noun|1da84024","pick":"wk_62467f7e040b","side":"gemini","reason":"nearest to the gloss: fire, option 6","model":"claude","date":"2026-12-25"}
+{"key":"a7afcf5047d59672","sense":"fa:سام|noun|40e395e7","pick":"wk_8a6aa76fa916","side":"gemini","reason":"nearest to the gloss: swelling, option 3","model":"claude","date":"2026-12-25"}
+{"key":"68466cbbf868e19a","sense":"fa:سام|noun|f41c19c5","pick":"wk_f53fc27c12c2","side":"gemini","reason":"nearest to the gloss: flame, option 5","model":"claude","date":"2026-12-25"}
+{"key":"329cc92955a63345","sense":"fa:سایه|noun|a0fcc348","pick":"wk_9006d75b300c","side":"workers","reason":"nearest to the gloss: shelter, option 2","model":"claude","date":"2026-12-25"}
+{"key":"8d5efaa0ef21dd15","sense":"fa:ستاره|noun|5958573d","pick":"wd_Q216774","side":"workers","reason":"nearest to the gloss: destiny, option 5","model":"claude","date":"2026-12-25"}
+{"key":"8995a7759584604e","sense":"fa:ستبر|adj|2c341852","pick":"nel_491","side":"workers","reason":"nearest to the gloss: firm, option 2","model":"claude","date":"2026-12-25"}
+{"key":"088af32df636173a","sense":"fa:سترگ|adj|dacbc0f2","pick":"wk_482597c06d59","side":"gemini","reason":"nearest to the gloss: powerful, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a51c3e8051358223","sense":"fa:سر|noun|024f2284","pick":"wn_08565894-n","side":"gemini","reason":"nearest to the gloss: end, option 6","model":"claude","date":"2026-12-25"}
+{"key":"75f9af42fcce4c8f","sense":"fa:سر|noun|06c410b6","pick":"wk_977495b402e2","side":"gemini","reason":"nearest to the gloss: head, option 6","model":"claude","date":"2026-12-25"}
+{"key":"06f02f782460eb0b","sense":"fa:سر|noun|07444d2d","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"29113a3cae7c2c74","sense":"fa:سر|noun|0b0fa8b9","pick":"wk_0299a26b894b","side":"gemini","reason":"nearest to the gloss: cover, option 6","model":"claude","date":"2026-12-25"}
+{"key":"d8146ca8bac45ff2","sense":"fa:سر|noun|6f6621ae","pick":"wk_2a35b07d1bdd","side":"gemini","reason":"nearest to the gloss: top, option 6","model":"claude","date":"2026-12-25"}
+{"key":"13aabe6ad8a1efbd","sense":"fa:سر|noun|a34afd51","pick":"wk_3b55253088fe","side":"workers","reason":"nearest to the gloss: mind, option 5","model":"claude","date":"2026-12-25"}
+{"key":"0b32f7415cf559fb","sense":"fa:سرد|adj|49ca1d26","pick":"wk_5cd1d03c7f90","side":"gemini","reason":"nearest to the gloss: cold, option 1","model":"claude","date":"2026-12-25"}
+{"key":"9afbfd55b793aba9","sense":"fa:سرسری|adj|65394133","pick":"wn_00068278-a","side":"gemini","reason":"nearest to the gloss: ill-advised, option 1","model":"claude","date":"2026-12-25"}
+{"key":"9c622e8a1fa75db3","sense":"fa:سرو|noun|b2d2b5eb","pick":"wk_e732922fc2bc","side":"gemini","reason":"nearest to the gloss: antenna, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3c7666848fc9663f","sense":"fa:سرکرده|noun|084e639d","pick":"wk_43f1e9579ea3","side":"gemini","reason":"nearest to the gloss: chief, option 3","model":"claude","date":"2026-12-25"}
+{"key":"bd8f1d86cd54c6bf","sense":"fa:سری|noun|8e1fcf88","pick":"wk_6c1bbeae1842","side":"gemini","reason":"nearest to the gloss: series, option 3","model":"claude","date":"2026-12-25"}
+{"key":"0ad9cb596847fea5","sense":"fa:سلامت|noun|c5b539e0","pick":"wk_114decb74872","side":"gemini","reason":"nearest to the gloss: health, option 3","model":"claude","date":"2026-12-25"}
+{"key":"9c3fbc1eed008dd2","sense":"fa:سلسله|noun|dff82ea1","pick":"wd_Q188619","side":"workers","reason":"nearest to the gloss: hierarchy, option 2","model":"claude","date":"2026-12-25"}
+{"key":"6dbd6725dca4e8ab","sense":"fa:سلمانی|noun|15cfb305","pick":"wk_15d5f58dcb2e","side":"gemini","reason":"nearest to the gloss: barber, option 3","model":"claude","date":"2026-12-25"}
+{"key":"5281b278a4cadcd3","sense":"fa:سنبه|noun|d19b9467","pick":"wd_Q916207","side":"gemini","reason":"nearest to the gloss: punch, option 6","model":"claude","date":"2026-12-25"}
+{"key":"6ada7462d4168d46","sense":"fa:سنت|noun|3800515d","pick":"wk_6431c20f17e7","side":"gemini","reason":"nearest to the gloss: habit, option 3","model":"claude","date":"2026-12-25"}
+{"key":"eeed0ac0ed733227","sense":"fa:سنجیدن|verb|2336fbc7","pick":"wk_5c8f14c9150e","side":"gemini","reason":"nearest to the gloss: measure, option 4","model":"claude","date":"2026-12-25"}
+{"key":"36a5c58fc19b940c","sense":"fa:سندروس|noun|3031a7ac","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"87117c01d29b4556","sense":"fa:سنگین|adj|0b13a60a","pick":"wk_c2960c4fb0ae","side":"gemini","reason":"nearest to the gloss: grave, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9dd964dbefb20f38","sense":"fa:سو|noun|f58a6f0c","pick":"wk_b377afe5f723","side":"gemini","reason":"nearest to the gloss: vision, option 5","model":"claude","date":"2026-12-25"}
+{"key":"39d06fe10f72cc31","sense":"fa:سوخته|adj|09acbd08","pick":"wk_3201ef37c3d4","side":"gemini","reason":"nearest to the gloss: burnt, option 3","model":"claude","date":"2026-12-25"}
+{"key":"71712bc61d11cd85","sense":"fa:سوزان|adj|030d9aa1","pick":"wk_25b0c1fe68b4","side":"gemini","reason":"nearest to the gloss: ablaze, option 2","model":"claude","date":"2026-12-25"}
+{"key":"943efe5251b589a5","sense":"fa:سوزان|adj|2822f63d","pick":"wk_055ae2e6d1aa","side":"workers","reason":"nearest to the gloss: burning, option 1","model":"claude","date":"2026-12-25"}
+{"key":"e6ae92ef3f35345c","sense":"fa:سپردن|verb|1d6f19f6","pick":"wk_8077e5b4cc02","side":"gemini","reason":"nearest to the gloss: traverse, option 2","model":"claude","date":"2026-12-25"}
+{"key":"44ebdec7dac4971c","sense":"fa:سیاهی|noun|ec437ab6","pick":"wk_deae63f57fb9","side":"gemini","reason":"nearest to the gloss: ink, option 4","model":"claude","date":"2026-12-25"}
+{"key":"16b0ff570dcd0e98","sense":"fa:سیر|adj|81be2f71","pick":"wk_6514e53f353b","side":"gemini","reason":"nearest to the gloss: sated, option 3","model":"claude","date":"2026-12-25"}
+{"key":"1b6e581aecd4bbb5","sense":"fa:سینه|noun|be3ee181","pick":"wk_249e683fe736","side":"gemini","reason":"nearest to the gloss: chest, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3189ad1c311e8d9a","sense":"fa:شاخه|noun|ed945d6b","pick":"wk_1afc32544ebc","side":"gemini","reason":"nearest to the gloss: arm, option 3","model":"claude","date":"2026-12-25"}
+{"key":"1cc1d48af5c1b856","sense":"fa:شادروان|noun|5c09969a","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"1b27d364ee29358d","sense":"fa:شادروان|noun|77a545f7","pick":"wk_bc57ac88ff74","side":"gemini","reason":"nearest to the gloss: sun dog, option 5","model":"claude","date":"2026-12-25"}
+{"key":"74fcf8bb5e34ddb3","sense":"fa:شادروان|noun|807e6a00","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"b786439fc1eda782","sense":"fa:شادروان|noun|9387d7e6","pick":"wk_08d2d9e20912","side":"workers","reason":"nearest to the gloss: ditch, option 3","model":"claude","date":"2026-12-25"}
+{"key":"09ae2160fcb5504d","sense":"fa:شادمان|adj|37f45967","pick":"wk_09025d7419e1","side":"gemini","reason":"nearest to the gloss: happy, option 3","model":"claude","date":"2026-12-25"}
+{"key":"e4bb52cc3ef08ab6","sense":"fa:شامه|noun|68380d7a","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"3d1698191dcde83c","sense":"fa:شاهد|noun|021b2f49","pick":"wk_a0fe18df5ca2","side":"gemini","reason":"nearest to the gloss: evidence, option 4","model":"claude","date":"2026-12-25"}
+{"key":"7fe4b6474c7ae41f","sense":"fa:شاهد|noun|dbdaf6c6","pick":"wk_cfc1656aaa1d","side":"workers","reason":"nearest to the gloss: beauty, option 2","model":"claude","date":"2026-12-25"}
+{"key":"80c30553e8540cbb","sense":"fa:شاهرخ|noun|48aaa250","pick":null,"side":"own","reason":"a king's face, not any face","model":"claude","date":"2026-12-25"}
+{"key":"85d4ea569ce6bb67","sense":"fa:شجاع|adj|273e1fcd","pick":"wk_06ee434a7f17","side":"gemini","reason":"nearest to the gloss: brave, option 2","model":"claude","date":"2026-12-25"}
+{"key":"23e5bb132b07c2f8","sense":"fa:شدن|verb|38bacd43","pick":"wk_04c85b6bcc4b","side":"gemini","reason":"nearest to the gloss: can, option 2","model":"claude","date":"2026-12-25"}
+{"key":"3ffa00678f7e3194","sense":"fa:شدن|verb|3a7e4483","pick":"wk_213a4337b829","side":"gemini","reason":"nearest to the gloss: be, option 2","model":"claude","date":"2026-12-25"}
+{"key":"22424dccf3511d80","sense":"fa:شعار|noun|27f66461","pick":"wk_3f26e76413e5","side":"gemini","reason":"nearest to the gloss: banner, option 2","model":"claude","date":"2026-12-25"}
+{"key":"1ddd7825cb635960","sense":"fa:شعار|noun|e16b1352","pick":"wk_fbb5f9080679","side":"workers","reason":"nearest to the gloss: sign, option 5","model":"claude","date":"2026-12-25"}
+{"key":"b83c79db4a657cdd","sense":"fa:شفاف|adj|b861526e","pick":"wk_f651b6af715c","side":"gemini","reason":"nearest to the gloss: open, option 5","model":"claude","date":"2026-12-25"}
+{"key":"d325a71d116333a4","sense":"fa:شنفتن|verb|c78a4f49","pick":"wk_5b61cb09b083","side":"gemini","reason":"nearest to the gloss: hear, option 5","model":"claude","date":"2026-12-25"}
+{"key":"99c0778842c3077c","sense":"fa:شنی|adj|2b932a93","pick":"wn_00384533-a","side":"own","reason":"a sandy light brown","model":"claude","date":"2026-12-25"}
+{"key":"752905e4b6b41a5a","sense":"fa:شوخ|adj|9f2b9429","pick":"wn_00363291-a","side":"gemini","reason":"nearest to the gloss: blithe, option 2","model":"claude","date":"2026-12-25"}
+{"key":"b71af3ffb75b61b9","sense":"fa:شوخ|adj|b55b2462","pick":"wk_7538ed41edb4","side":"gemini","reason":"nearest to the gloss: brazen, option 4","model":"claude","date":"2026-12-25"}
+{"key":"d7dc1a0120536ad9","sense":"fa:شور|noun|6ea1e5ae","pick":"wk_0e1ab69e2203","side":"gemini","reason":"nearest to the gloss: uproar, option 5","model":"claude","date":"2026-12-25"}
+{"key":"61a684c911399618","sense":"fa:شور|noun|a66cd1a2","pick":"wk_719dd4ccb74c","side":"gemini","reason":"nearest to the gloss: excitement, option 4","model":"claude","date":"2026-12-25"}
+{"key":"6179f03ff5859638","sense":"fa:شکارچی|noun|942c7419","pick":"wd_Q8860","side":"workers","reason":"nearest to the gloss: Orion, option 3","model":"claude","date":"2026-12-25"}
+{"key":"e77243f391f89a0f","sense":"fa:شکل|noun|7c67f898","pick":"wk_b496ceea7d34","side":"gemini","reason":"nearest to the gloss: way, option 3","model":"claude","date":"2026-12-25"}
+{"key":"64dbb6c8f3725963","sense":"fa:شکنج|noun|be95a330","pick":"wk_af5eab7128d9","side":"gemini","reason":"nearest to the gloss: ruse, option 4","model":"claude","date":"2026-12-25"}
+{"key":"c22a0333849e8354","sense":"fa:شکوفا|adj|624a6421","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"cd6906fded49ebb1","sense":"fa:شکیبائی|noun|8432c7b6","pick":"wk_2e9cc99311c9","side":"gemini","reason":"nearest to the gloss: tolerance, option 2","model":"claude","date":"2026-12-25"}
+{"key":"23ec4c9eedeff675","sense":"fa:شیب|noun|66da3a69","pick":"wn_08511241-n","side":"workers","reason":"nearest to the gloss: bottom, option 4","model":"claude","date":"2026-12-25"}
+{"key":"26491c2fc5112ccc","sense":"fa:شیده|noun|091b5035","pick":"wk_7adef28f112d","side":"gemini","reason":"nearest to the gloss: horse, option 4","model":"claude","date":"2026-12-25"}
+{"key":"22e654847ed3c03d","sense":"fa:شیرینی|noun|b354e7f0","pick":"wk_fdbce939e096","side":"gemini","reason":"nearest to the gloss: sweet, option 5","model":"claude","date":"2026-12-25"}
+{"key":"887af630f50575f5","sense":"fa:شیوا|name|c5ae59d9","pick":null,"side":"own","reason":"the name itself is not among the options","model":"claude","date":"2026-12-25"}
+{"key":"4aa6549e033905b3","sense":"fa:شیوا|name|edd94251","pick":null,"side":"own","reason":"the name itself is not among the options","model":"claude","date":"2026-12-25"}
+{"key":"7d31cb35304ff3cb","sense":"fa:شیون|noun|c3dfa005","pick":"wk_7fda6a26d7b0","side":"gemini","reason":"nearest to the gloss: lamentation, option 2","model":"claude","date":"2026-12-25"}
+{"key":"16dd20ee7eceb56b","sense":"fa:شیوه|noun|def32826","pick":"wk_c54b82ec0a95","side":"gemini","reason":"nearest to the gloss: blandishment, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f5f939c4f2ea1d5c","sense":"fa:صاف|adj|cdc1e5ad","pick":null,"side":"own","reason":"a flat body, which no option says","model":"claude","date":"2026-12-25"}
+{"key":"ae52f4ca988c19bb","sense":"fa:صدا|noun|9424ac79","pick":"wk_2b6c7a2fe318","side":"gemini","reason":"nearest to the gloss: noise, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c114f9ccb7b9d7d9","sense":"fa:صدراعظم|noun|3d1bbde5","pick":"wk_e5bb3caacc7a","side":"gemini","reason":"nearest to the gloss: chancellor, option 1","model":"claude","date":"2026-12-25"}
+{"key":"928dacf92ac759b1","sense":"fa:صرف|noun|e33fcde5","pick":"wk_044deb4e4d25","side":"gemini","reason":"nearest to the gloss: expense, option 3","model":"claude","date":"2026-12-25"}
+{"key":"9a21004aa0190aa2","sense":"fa:صفحه|noun|c6359a79","pick":"wk_60f1f4382a1d","side":"workers","reason":"nearest to the gloss: surface, option 4","model":"claude","date":"2026-12-25"}
+{"key":"366b2efcd142c597","sense":"fa:ضابطه|noun|a70101ca","pick":"wk_bd5362bc8f97","side":"gemini","reason":"nearest to the gloss: rule, option 5","model":"claude","date":"2026-12-25"}
+{"key":"27977ab7e5280f29","sense":"fa:طبقه|noun|ac5d84bf","pick":null,"side":"own","reason":"the gloss does not say which kind of stage","model":"claude","date":"2026-12-25"}
+{"key":"cd161f50c6e2cd29","sense":"fa:طرف|noun|5978f876","pick":"wk_34bff969dbc0","side":"gemini","reason":"nearest to the gloss: party, option 6","model":"claude","date":"2026-12-25"}
+{"key":"a1684b7d16fcc4fe","sense":"fa:طمع|noun|6b67b795","pick":"wk_5aa67e2f15ca","side":"workers","reason":"nearest to the gloss: greed, option 4","model":"claude","date":"2026-12-25"}
+{"key":"ed32d5d2bc1a9304","sense":"fa:طمع|noun|a37a8fab","pick":"wk_125b278db052","side":"gemini","reason":"nearest to the gloss: expectation, option 6","model":"claude","date":"2026-12-25"}
+{"key":"9caa4b6492d62814","sense":"fa:طنز|noun|d92cb1a0","pick":"wk_04568fe2f0bb","side":"gemini","reason":"nearest to the gloss: ridicule, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9f9d51cb8a18c207","sense":"fa:ظالم|noun|cb6d0ff6","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"2fe6d0e4439f3171","sense":"fa:ظالم|noun|f656afca","pick":"wk_cafe649ef499","side":"workers","reason":"nearest to the gloss: oppressor, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3105a1e4e5cf3ba0","sense":"fa:ظرف|noun|2bd53397","pick":"wk_fa67bb046491","side":"gemini","reason":"nearest to the gloss: capacity, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4b25f9b6bd8aa16b","sense":"fa:ظل|noun|25a9253d","pick":"wk_fe17b0e8bc08","side":"gemini","reason":"nearest to the gloss: aegis, option 2","model":"claude","date":"2026-12-25"}
+{"key":"a698537032082a3d","sense":"fa:عادی|adj|bcb49f4a","pick":"wn_00047029-a","side":"workers","reason":"nearest to the gloss: addicted, option 3","model":"claude","date":"2026-12-25"}
+{"key":"5d81ea75559bf610","sense":"fa:عاری|adj|4ff88aad","pick":null,"side":"own","reason":"free of something, lacking it","model":"claude","date":"2026-12-25"}
+{"key":"485cdcf0ec93e9a9","sense":"fa:عاطفی|adj|a7064beb","pick":"wk_ee44a03dba40","side":"workers","reason":"nearest to the gloss: affective, option 1","model":"claude","date":"2026-12-25"}
+{"key":"b3b61c29349c2507","sense":"fa:عاطل|adj|1adbcc34","pick":"wk_9289d1cf6e3d","side":"gemini","reason":"nearest to the gloss: idle, option 4","model":"claude","date":"2026-12-25"}
+{"key":"6799d861f38c39fd","sense":"fa:عاطل|adj|d1e74220","pick":"wk_f64c230ed38e","side":"gemini","reason":"nearest to the gloss: futile, option 3","model":"claude","date":"2026-12-25"}
+{"key":"91782496e260b6b0","sense":"fa:عامل|noun|7a7bc449","pick":"wk_6a8858048e79","side":"gemini","reason":"nearest to the gloss: factor, option 6","model":"claude","date":"2026-12-25"}
+{"key":"1f3215277829e54a","sense":"fa:عبادت کردن|verb|1fea18f3","pick":"wk_b5a517422d05","side":"gemini","reason":"nearest to the gloss: worship, option 5","model":"claude","date":"2026-12-25"}
+{"key":"bb9626fb8e1ee81a","sense":"fa:عبرت|noun|05cc55f7","pick":"wk_70f39bf56246","side":"gemini","reason":"nearest to the gloss: lesson, option 5","model":"claude","date":"2026-12-25"}
+{"key":"b74f6df418202b06","sense":"fa:عبور|noun|724fbd41","pick":null,"side":"own","reason":"the act of passing through, not a junction or a sea trip","model":"claude","date":"2026-12-25"}
+{"key":"494024c967ca34e7","sense":"fa:عجب|noun|37b32c24","pick":"wk_71dada47f418","side":"gemini","reason":"nearest to the gloss: astonishment, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b8403e377a740597","sense":"fa:عذاب|noun|6285e5dd","pick":"wk_09cf0b35c211","side":"workers","reason":"nearest to the gloss: punishment, option 2","model":"claude","date":"2026-12-25"}
+{"key":"bd628c7b31da0bc7","sense":"fa:عرعر|noun|187c6dfe","pick":"wk_acc95dded0f7","side":"workers","reason":"nearest to the gloss: shouting, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3bf6e6f6919c3b3e","sense":"fa:عزم|noun|3fceb125","pick":"wn_04864200-n","side":"gemini","reason":"nearest to the gloss: determination, option 6","model":"claude","date":"2026-12-25"}
+{"key":"0996093b327311bb","sense":"fa:عزیز داشتن|verb|9284dac9","pick":"wk_00bd44a12eaa","side":"gemini","reason":"nearest to the gloss: cherish, option 4","model":"claude","date":"2026-12-25"}
+{"key":"b19ee703c2aa5d3f","sense":"fa:عزیزم|noun|836ac565","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"ccef7b3bfa7165e3","sense":"fa:عصا|noun|c9cdcaeb","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"e4a14a7a0f9ef6f8","sense":"fa:عطیه|noun|a6d6f47d","pick":"wk_e4bde170a1d9","side":"gemini","reason":"nearest to the gloss: gift, option 6","model":"claude","date":"2026-12-25"}
+{"key":"41b63f445e97da61","sense":"fa:عفو|noun|07a6a262","pick":null,"side":"own","reason":"wind wiping out traces, not a storm","model":"claude","date":"2026-12-25"}
+{"key":"666acdea54b0f5dc","sense":"fa:علامت|noun|ee977806","pick":"wk_b30b23b2a3fe","side":"gemini","reason":"nearest to the gloss: token, option 5","model":"claude","date":"2026-12-25"}
+{"key":"fb4c2a5b4800778d","sense":"fa:علت|noun|5436a15e","pick":"wk_916c73302e31","side":"gemini","reason":"nearest to the gloss: cause, option 5","model":"claude","date":"2026-12-25"}
+{"key":"d336031a025bc98b","sense":"fa:علم|noun|084d98c4","pick":"wk_60ce529c3df3","side":"workers","reason":"nearest to the gloss: standard, option 4","model":"claude","date":"2026-12-25"}
+{"key":"0240f744161a0517","sense":"fa:علم|noun|a4ee2656","pick":"wk_7a252760935b","side":"workers","reason":"nearest to the gloss: science, option 4","model":"claude","date":"2026-12-25"}
+{"key":"091dcd25ac591736","sense":"fa:علوی|adj|27121bb4","pick":"wk_c213a99b2ab9","side":"gemini","reason":"nearest to the gloss: heavenly, option 2","model":"claude","date":"2026-12-25"}
+{"key":"f0edc73fabc3461a","sense":"fa:عمل|noun|fcb60bc5","pick":null,"side":"own","reason":"the gloss does not say which kind of operation","model":"claude","date":"2026-12-25"}
+{"key":"2e3e1d0f80c80d05","sense":"fa:عمومی|adj|dfe2db74","pick":"wk_36c0173c9fa4","side":"workers","reason":"nearest to the gloss: general, option 2","model":"claude","date":"2026-12-25"}
+{"key":"c99d0e6baf6deb37","sense":"fa:عنوان|noun|ef4eb9b8","pick":"wk_ada60ca0a866","side":"gemini","reason":"nearest to the gloss: title, option 6","model":"claude","date":"2026-12-25"}
+{"key":"d2b64f4a473b9c37","sense":"fa:عهد|noun|9d5b4143","pick":"wk_d08e8641845e","side":"gemini","reason":"nearest to the gloss: age, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2c9ff5308662a061","sense":"fa:عید|noun|1b602c45","pick":"wk_1123b2194dfb","side":"workers","reason":"nearest to the gloss: holiday, option 3","model":"claude","date":"2026-12-25"}
+{"key":"c949cf523ebb229a","sense":"fa:عید|noun|de0c761b","pick":"wk_134cc5007c71","side":"gemini","reason":"nearest to the gloss: feast, option 3","model":"claude","date":"2026-12-25"}
+{"key":"01f54f72b4cf474a","sense":"fa:عیش|noun|1d0b83d7","pick":"nel_411","side":"workers","reason":"nearest to the gloss: life, option 5","model":"claude","date":"2026-12-25"}
+{"key":"7529c00212ff86eb","sense":"fa:غارت|noun|db9758cc","pick":"wk_8c77e8741a83","side":"workers","reason":"nearest to the gloss: plunder, option 2","model":"claude","date":"2026-12-25"}
+{"key":"a520a4757837aeea","sense":"fa:غایت|noun|4014ffe1","pick":"wk_e73426bd71b8","side":"gemini","reason":"nearest to the gloss: extremity, option 4","model":"claude","date":"2026-12-25"}
+{"key":"ea3fa892d11f51e4","sense":"fa:غرض|noun|5215f4f5","pick":"wk_013d1dcd1601","side":"gemini","reason":"nearest to the gloss: rancor, option 2","model":"claude","date":"2026-12-25"}
+{"key":"c235a824e9ace7a2","sense":"fa:غرغر|noun|c63ed9be","pick":"wk_9b595abf68ad","side":"gemini","reason":"nearest to the gloss: fuss, option 2","model":"claude","date":"2026-12-25"}
+{"key":"15e02edfc389b6ae","sense":"fa:غوغا|noun|9424ac79","pick":"wk_2b6c7a2fe318","side":"gemini","reason":"nearest to the gloss: noise, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c0c07d90ad48258f","sense":"fa:غوغا|noun|a54a42b0","pick":"wk_bfa38093aca4","side":"workers","reason":"nearest to the gloss: tumult, option 5","model":"claude","date":"2026-12-25"}
+{"key":"e251aa7ae14cc83a","sense":"fa:غیرت|noun|70a56e98","pick":null,"side":"own","reason":"protective jealousy over one's family, which no option says","model":"claude","date":"2026-12-25"}
+{"key":"694c80b1fcd5d8f6","sense":"fa:فارس|name|ac091366","pick":null,"side":"own","reason":"a name for all of Iran, not one region or its king","model":"claude","date":"2026-12-25"}
+{"key":"712eb9a2156fbc28","sense":"fa:فتنه|noun|2f398c9e","pick":"wn_00160415-n","side":"own","reason":"leading someone astray","model":"claude","date":"2026-12-25"}
+{"key":"9e38e23ccb3db175","sense":"fa:فتنه|noun|ed1ea609","pick":"wk_453d86059dde","side":"gemini","reason":"nearest to the gloss: bother, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f2f62a8894b8cc5c","sense":"fa:فراخور|adj|55973214","pick":"wk_478f9ed176fa","side":"gemini","reason":"nearest to the gloss: suitable, option 5","model":"claude","date":"2026-12-25"}
+{"key":"5f08ac88ec1545db","sense":"fa:فراه|name|fdcadbb4","pick":"wk_c0e1e948c826","side":"gemini","reason":"nearest to the gloss: Farah, option 1","model":"claude","date":"2026-12-25"}
+{"key":"92b9eae5ed5dea50","sense":"fa:فراگرفتن|verb|abf6d7f8","pick":"wk_253052d1fe35","side":"gemini","reason":"nearest to the gloss: take, option 3","model":"claude","date":"2026-12-25"}
+{"key":"013a85656cf5bb5f","sense":"fa:فرخنده|adj|64a9582f","pick":"wn_00176150-a","side":"gemini","reason":"nearest to the gloss: auspicious, option 1","model":"claude","date":"2026-12-25"}
+{"key":"f5f435ae324fbf93","sense":"fa:فرخنده|adj|d7b4a15e","pick":"wk_c7f2127b9d0d","side":"gemini","reason":"nearest to the gloss: favourable, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f43f7a7ad040a348","sense":"fa:فرسوده|adj|e7f6bfd7","pick":"wk_e736f589fd5e","side":"gemini","reason":"nearest to the gloss: worn, option 6","model":"claude","date":"2026-12-25"}
+{"key":"a4fc00854e4034d5","sense":"fa:فرش|noun|213c5d31","pick":"wk_ad1897bd8a61","side":"gemini","reason":"nearest to the gloss: rug, option 1","model":"claude","date":"2026-12-25"}
+{"key":"5c856d524e79b3bc","sense":"fa:فرض|noun|f017e6e2","pick":"wk_583b49e94c79","side":"gemini","reason":"nearest to the gloss: duty, option 5","model":"claude","date":"2026-12-25"}
+{"key":"6c6691f2dbdaf389","sense":"fa:فرع|noun|a6d56e69","pick":"wk_2bd6c7611748","side":"gemini","reason":"nearest to the gloss: interest, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c04ea218dfadab03","sense":"fa:فرمان|noun|a9769d52","pick":"wk_f01794b81fe8","side":"workers","reason":"nearest to the gloss: instruction, option 4","model":"claude","date":"2026-12-25"}
+{"key":"8774cc2d84c87851","sense":"fa:فره|noun|e44ed921","pick":"wk_a3f9ccaaa84a","side":"gemini","reason":"nearest to the gloss: precedence, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0a405331cbb91e36","sense":"fa:فشفشه|noun|78cdd325","pick":"wk_0b206c77497e","side":"workers","reason":"nearest to the gloss: flare, option 2","model":"claude","date":"2026-12-25"}
+{"key":"49469762c2710eb8","sense":"fa:فصل|noun|cbced24c","pick":null,"side":"own","reason":"the act of settling a problem, not the problem","model":"claude","date":"2026-12-25"}
+{"key":"24cf982c0671b601","sense":"fa:فضا|noun|0803df4f","pick":"wk_51f62dfced47","side":"gemini","reason":"nearest to the gloss: space, option 6","model":"claude","date":"2026-12-25"}
+{"key":"4707b37a03023725","sense":"fa:فضا|noun|0b819086","pick":"wk_51f62dfced47","side":"gemini","reason":"nearest to the gloss: space, option 6","model":"claude","date":"2026-12-25"}
+{"key":"eb19cbd2fc3d4d42","sense":"fa:فضایی|adj|a25d4549","pick":"wk_d6f8071a6bec","side":"workers","reason":"nearest to the gloss: celestial, option 4","model":"claude","date":"2026-12-25"}
+{"key":"2e8e0489d27fc8f8","sense":"fa:فقره|noun|f7a8a51a","pick":"wk_e7847101b33a","side":"own","reason":"a single case or instance","model":"claude","date":"2026-12-25"}
+{"key":"0fb82c6ba1695f9a","sense":"fa:فلک|noun|ca5b7e9d","pick":"wd_Q152910","side":"workers","reason":"nearest to the gloss: whip, option 3","model":"claude","date":"2026-12-25"}
+{"key":"a94b74cd03c4e154","sense":"fa:فن|noun|ba57352a","pick":"wk_af5eab7128d9","side":"workers","reason":"nearest to the gloss: ruse, option 3","model":"claude","date":"2026-12-25"}
+{"key":"0fd50520b03b4f62","sense":"fa:فهم|noun|077dea7f","pick":"wk_26074dbf69b3","side":"gemini","reason":"nearest to the gloss: comprehension, option 4","model":"claude","date":"2026-12-25"}
+{"key":"6764a6ed92aeebf5","sense":"fa:فهم|noun|14a9d766","pick":"wk_979c15b5ae07","side":"gemini","reason":"nearest to the gloss: understanding, option 5","model":"claude","date":"2026-12-25"}
+{"key":"8c9ebc6d9e63a485","sense":"fa:قاعده|noun|0f400122","pick":"wk_bd5362bc8f97","side":"gemini","reason":"nearest to the gloss: rule, option 5","model":"claude","date":"2026-12-25"}
+{"key":"7f4d0cfff541969d","sense":"fa:قاهره|name|6ceb0418","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"f012a8c067b8d224","sense":"fa:قاهره|name|b4f284b4","pick":"wn_08898633-n","side":"gemini","reason":"nearest to the gloss: Cairo, option 2","model":"claude","date":"2026-12-25"}
+{"key":"da7ca870d9d38ded","sense":"fa:قدرت|noun|57a4e7ca","pick":"wk_c010294c8ec0","side":"gemini","reason":"nearest to the gloss: strength, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2dcac5cd009a6334","sense":"fa:قدمت|noun|9c2784b2","pick":"wn_04925756-n","side":"workers","reason":"nearest to the gloss: ancientness, option 2","model":"claude","date":"2026-12-25"}
+{"key":"e16d4b15671fe5a4","sense":"fa:قدیمی|adj|fadfe87b","pick":"wk_345023a18eb2","side":"gemini","reason":"nearest to the gloss: antique, option 5","model":"claude","date":"2026-12-25"}
+{"key":"20abd9959fd42d7c","sense":"fa:قرائت|noun|6bf2239c","pick":"wk_def3af3207d6","side":"gemini","reason":"nearest to the gloss: reading, option 6","model":"claude","date":"2026-12-25"}
+{"key":"7326d02709884f35","sense":"fa:قرابت|noun|81afda4d","pick":"wk_84215b9fcce0","side":"gemini","reason":"nearest to the gloss: proximity, option 3","model":"claude","date":"2026-12-25"}
+{"key":"295ee388aa1c2c20","sense":"fa:قرار|noun|1988e4d5","pick":"wk_af2e8f8f28bd","side":"gemini","reason":"nearest to the gloss: permanence, option 5","model":"claude","date":"2026-12-25"}
+{"key":"424ec4fd7e3a3edf","sense":"fa:قرار|noun|4c84842d","pick":"wk_39bc375062e5","side":"gemini","reason":"nearest to the gloss: date, option 2","model":"claude","date":"2026-12-25"}
+{"key":"5ed1ea2eb17d9a3d","sense":"fa:قرار|noun|e4f1a1e7","pick":"wk_0c76bdc34db7","side":"gemini","reason":"nearest to the gloss: rest, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f0de17549772f239","sense":"fa:قرص|noun|fe44011f","pick":"wd_Q1097859","side":"gemini","reason":"nearest to the gloss: pill, option 4","model":"claude","date":"2026-12-25"}
+{"key":"05cf3183ea0521f5","sense":"fa:قزاق|noun|f58dacfb","pick":"wd_Q20650523","side":"gemini","reason":"nearest to the gloss: brigand, option 5","model":"claude","date":"2026-12-25"}
+{"key":"43c244970430e88f","sense":"fa:قشر|noun|a719e7ad","pick":"wn_05490578-n","side":"gemini","reason":"nearest to the gloss: cortex, option 6","model":"claude","date":"2026-12-25"}
+{"key":"c5da5ab28f8163f5","sense":"fa:قشنگ|adj|de346083","pick":"wk_dde535947465","side":"gemini","reason":"nearest to the gloss: lovely, option 3","model":"claude","date":"2026-12-25"}
+{"key":"c8978160a211ccb1","sense":"fa:قطب|noun|fb8a747c","pick":"wk_cede635b09eb","side":"gemini","reason":"nearest to the gloss: saint, option 4","model":"claude","date":"2026-12-25"}
+{"key":"2fba9e22e3bec567","sense":"fa:قطع کردن|verb|149caf4b","pick":null,"side":"own","reason":"felling a tree, not mowing or rough hacking","model":"claude","date":"2026-12-25"}
+{"key":"4403a2573acaee98","sense":"fa:قطعه|noun|15bfe840","pick":"wk_c1214714a3dd","side":"workers","reason":"nearest to the gloss: continent, option 6","model":"claude","date":"2026-12-25"}
+{"key":"fca8d5f1764ecc63","sense":"fa:قلاده|noun|826ed4ad","pick":"wk_ad59d17344a9","side":"workers","reason":"nearest to the gloss: necklace, option 2","model":"claude","date":"2026-12-25"}
+{"key":"c2278e998d864276","sense":"fa:قلاده|noun|9d307227","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"5b7223d6fe636a97","sense":"fa:قهرمان|noun|1dcc5c0e","pick":"wk_aea4b7e14fde","side":"gemini","reason":"nearest to the gloss: champion, option 3","model":"claude","date":"2026-12-25"}
+{"key":"7425853a4f549765","sense":"fa:قوطی|noun|c7d8a6d7","pick":"nel_316","side":"workers","reason":"nearest to the gloss: box, option 4","model":"claude","date":"2026-12-25"}
+{"key":"62c7c7cf988dd745","sense":"fa:قیامت|noun|9fb521c0","pick":"wk_8676f61591d2","side":"gemini","reason":"nearest to the gloss: doomsday, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b5b926a9b62b8351","sense":"fa:قید|noun|1ba45346","pick":"wn_01149303-n","side":"workers","reason":"nearest to the gloss: stipulation, option 3","model":"claude","date":"2026-12-25"}
+{"key":"37c5ba7af3741dd0","sense":"fa:لازمه|noun|0031c5a2","pick":"wk_051d943f6f30","side":"gemini","reason":"nearest to the gloss: requisite, option 3","model":"claude","date":"2026-12-25"}
+{"key":"4a795f9be4606f49","sense":"fa:لال|adj|78988010","pick":"wn_00381097-a","side":"gemini","reason":"nearest to the gloss: red, option 5","model":"claude","date":"2026-12-25"}
+{"key":"49f028bca7eb29e7","sense":"fa:لب|noun|a0f2c69a","pick":"wk_25c1aec23ac3","side":"gemini","reason":"nearest to the gloss: edge, option 4","model":"claude","date":"2026-12-25"}
+{"key":"48ef7925bf5964eb","sense":"fa:لباس|noun|4aed3596","pick":"wk_1a5a01e9cf7f","side":"gemini","reason":"nearest to the gloss: apparel, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b400ba0441e9c317","sense":"fa:لذیذ|adj|4f469710","pick":"wk_a5dbba2286a6","side":"workers","reason":"nearest to the gloss: pleasant, option 5","model":"claude","date":"2026-12-25"}
+{"key":"ce04f29545238df7","sense":"fa:لطفا|adv|86400599","pick":"wk_dfb58ff3c18d","side":"gemini","reason":"nearest to the gloss: please, option 1","model":"claude","date":"2026-12-25"}
+{"key":"0adb270b7eef69ac","sense":"fa:لطیف|adj|587c793b","pick":"wk_c9edaaa52898","side":"gemini","reason":"nearest to the gloss: elegant, option 4","model":"claude","date":"2026-12-25"}
+{"key":"77a11c34e8a74336","sense":"fa:لقب|noun|3c6de1b7","pick":"wn_06339416-n","side":"gemini","reason":"nearest to the gloss: title, option 5","model":"claude","date":"2026-12-25"}
+{"key":"025d7bffa2f13c9a","sense":"fa:لنگ|noun|78e74f15","pick":"wk_96e10b7c9d99","side":"gemini","reason":"nearest to the gloss: towel, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3a193d814cfdc65c","sense":"fa:لوده|noun|deff1d83","pick":"wk_f285f8e170a4","side":"workers","reason":"nearest to the gloss: jester, option 5","model":"claude","date":"2026-12-25"}
+{"key":"fca626cf93dd485f","sense":"fa:لوس|adj|6953c7a5","pick":"wn_01345997-a","side":"own","reason":"a text that lacks interest, not food without taste","model":"claude","date":"2026-12-25"}
+{"key":"0fe17c21a8088a9d","sense":"fa:مأموریت|noun|1925f793","pick":"wk_1eabbaecf824","side":"workers","reason":"nearest to the gloss: command, option 4","model":"claude","date":"2026-12-25"}
+{"key":"d83a957c98409eb2","sense":"fa:مؤثر|adj|89de5ae7","pick":"wk_f65d63159eca","side":"gemini","reason":"nearest to the gloss: moving, option 5","model":"claude","date":"2026-12-25"}
+{"key":"6f0fa4f55c4287b0","sense":"fa:مؤدب|adj|d66149f7","pick":"wn_00642379-a","side":"gemini","reason":"nearest to the gloss: civil, option 6","model":"claude","date":"2026-12-25"}
+{"key":"2d444d8d39ec987f","sense":"fa:مات|adj|f301793c","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"e76a675e987e645f","sense":"fa:مارک|name|974a90c9","pick":"wk_2689f66639d0","side":"gemini","reason":"nearest to the gloss: Mark, option 1","model":"claude","date":"2026-12-25"}
+{"key":"c549dbc301fce03a","sense":"fa:مال|noun|8c9ec79b","pick":null,"side":"own","reason":"a Persian way to say whose something is, not a grammar term","model":"claude","date":"2026-12-25"}
+{"key":"2d37a7d6cbb4ac91","sense":"fa:ماندگار|adj|d810ca96","pick":"wk_f907c06b9219","side":"own","reason":"lasting through time","model":"claude","date":"2026-12-25"}
+{"key":"332cda693681734a","sense":"fa:ماه|noun|3cba5079","pick":"wk_cfc1656aaa1d","side":"gemini","reason":"nearest to the gloss: beauty, option 2","model":"claude","date":"2026-12-25"}
+{"key":"9f4cf51e928ae63a","sense":"fa:مایه|noun|7a7f64e1","pick":"wk_554f2b5bf21c","side":"gemini","reason":"nearest to the gloss: substance, option 4","model":"claude","date":"2026-12-25"}
+{"key":"d4e40ac88559e1e5","sense":"fa:متحمل شدن|verb|36793755","pick":"wk_2bea9ebbb6dd","side":"workers","reason":"nearest to the gloss: suffer, option 6","model":"claude","date":"2026-12-25"}
+{"key":"227960ec1a63bcdb","sense":"fa:متعادل|adj|1494a1e9","pick":"wk_866606bd5f80","side":"gemini","reason":"nearest to the gloss: sensible, option 3","model":"claude","date":"2026-12-25"}
+{"key":"c285ef1cd107d51e","sense":"fa:متوسط|noun|a2431b42","pick":"wk_de5532eadb07","side":"gemini","reason":"nearest to the gloss: average, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b179b5d49ae7f849","sense":"fa:متولی|noun|d6958979","pick":"wk_15af2f827b0a","side":"gemini","reason":"nearest to the gloss: custodian, option 1","model":"claude","date":"2026-12-25"}
+{"key":"3aac77a357f03416","sense":"fa:مجازی|adj|62e28bf3","pick":"wk_9d827705bd50","side":"gemini","reason":"nearest to the gloss: figurative, option 5","model":"claude","date":"2026-12-25"}
+{"key":"cec3a9acbd75e4d8","sense":"fa:مجاور|adj|ca261da1","pick":"wk_b1bcce9fe840","side":"workers","reason":"nearest to the gloss: vicinal, option 3","model":"claude","date":"2026-12-25"}
+{"key":"985b36829b5698ac","sense":"fa:مجرم|noun|dafe663a","pick":"wk_17d8dc267ed0","side":"gemini","reason":"nearest to the gloss: offender, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4932b9c75b4e24d6","sense":"fa:مجله|noun|2c26d6e2","pick":"wk_8c3fc31a1eb1","side":"gemini","reason":"nearest to the gloss: magazine, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3b4ee0873beab0df","sense":"fa:مجمع|noun|898e5cb0","pick":"wk_1ac6e7ab3a7f","side":"workers","reason":"nearest to the gloss: forum, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4cab899d3b47eed5","sense":"fa:محاربه|noun|a498de82","pick":"wk_8326b3638f13","side":"gemini","reason":"nearest to the gloss: combat, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f88f3e9285bc49c7","sense":"fa:محو|noun|6e2804cd","pick":"wn_14407899-n","side":"gemini","reason":"nearest to the gloss: fascination, option 5","model":"claude","date":"2026-12-25"}
+{"key":"17f80f8eacad41de","sense":"fa:محک|noun|44f339b2","pick":"wk_3b5a4555011f","side":"workers","reason":"nearest to the gloss: touchstone, option 5","model":"claude","date":"2026-12-25"}
+{"key":"78d7d19c5a63a0c0","sense":"fa:محکم|adj|cf74e1c8","pick":"wk_f028affa5522","side":"workers","reason":"nearest to the gloss: secure, option 2","model":"claude","date":"2026-12-25"}
+{"key":"5a47892aaf463f1a","sense":"fa:محیط|noun|9c4d4e1d","pick":"wk_81ff975efdb4","side":"gemini","reason":"nearest to the gloss: environment, option 6","model":"claude","date":"2026-12-25"}
+{"key":"3c8dc529c0770c4e","sense":"fa:مخالف|adj|462704f5","pick":"wn_00075737-a","side":"workers","reason":"nearest to the gloss: dissentient, option 1","model":"claude","date":"2026-12-25"}
+{"key":"c01e94a365945efd","sense":"fa:مخالف|adj|aa43d357","pick":"wn_02067913-a","side":"own","reason":"opposite in nature, not facing the other way","model":"claude","date":"2026-12-25"}
+{"key":"747bbf6324a9f693","sense":"fa:مخصوص|adj|3d36f095","pick":"wk_eebadfd0c591","side":"gemini","reason":"nearest to the gloss: special, option 1","model":"claude","date":"2026-12-25"}
+{"key":"bfce9c9ba4fbcc1d","sense":"fa:مد|noun|cdcbf03e","pick":"wk_520fb4f6b4a6","side":"gemini","reason":"nearest to the gloss: extent, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a3270ca9f3c5ac86","sense":"fa:مداوم|adj|a31e81d4","pick":"wn_00754393-a","side":"workers","reason":"nearest to the gloss: assiduous, option 4","model":"claude","date":"2026-12-25"}
+{"key":"b2b5107f5d94de94","sense":"fa:مدل|noun|3a1dce96","pick":null,"side":"own","reason":"a kind of thing, not a typical example or someone's nature","model":"claude","date":"2026-12-25"}
+{"key":"722658f39460dc1e","sense":"fa:مدل|noun|ff07b678","pick":"wk_4b27c3e05139","side":"gemini","reason":"nearest to the gloss: version, option 6","model":"claude","date":"2026-12-25"}
+{"key":"bdf739a0971ef393","sense":"fa:مدهوش|adj|56394eec","pick":"wn_00571643-a","side":"gemini","reason":"nearest to the gloss: unconscious, option 4","model":"claude","date":"2026-12-25"}
+{"key":"87804322b71c8bc6","sense":"fa:مرا|pron|5683963d","pick":"wk_0eec3f941222","side":"workers","reason":"nearest to the gloss: me, option 2","model":"claude","date":"2026-12-25"}
+{"key":"6110a8bc52d7a81c","sense":"fa:مربع|adj|70a74ba8","pick":"wn_02043217-a","side":"gemini","reason":"nearest to the gloss: square, option 6","model":"claude","date":"2026-12-25"}
+{"key":"ef6c4bdb4c9f8eed","sense":"fa:مرتبط|adj|ff7ff1c8","pick":"wn_01974298-a","side":"workers","reason":"nearest to the gloss: correlative, option 1","model":"claude","date":"2026-12-25"}
+{"key":"19331aa6c99dd789","sense":"fa:مردنی|adj|3ec3bac8","pick":"wk_89b95334989f","side":"gemini","reason":"nearest to the gloss: dying, option 3","model":"claude","date":"2026-12-25"}
+{"key":"68791458b9c98944","sense":"fa:مرزیدن|verb|45003cb6","pick":"wk_5b7efcbac8b3","side":"gemini","reason":"nearest to the gloss: copulate, option 1","model":"claude","date":"2026-12-25"}
+{"key":"871cd55ebde8d911","sense":"fa:مرور|noun|e43fa4cf","pick":"wd_Q265158","side":"workers","reason":"nearest to the gloss: review, option 2","model":"claude","date":"2026-12-25"}
+{"key":"1d1c9d5c10841bc1","sense":"fa:مزار|noun|d660902b","pick":"wk_438d5b4ba74f","side":"gemini","reason":"nearest to the gloss: tomb, option 5","model":"claude","date":"2026-12-25"}
+{"key":"2218756104715c70","sense":"fa:مزه|noun|794c8eac","pick":"wk_25421ba1ce18","side":"gemini","reason":"nearest to the gloss: nibbles, option 5","model":"claude","date":"2026-12-25"}
+{"key":"6969722304b6e63c","sense":"fa:مسافرت|noun|79fe2895","pick":"wk_71c72245394a","side":"gemini","reason":"nearest to the gloss: journey, option 3","model":"claude","date":"2026-12-25"}
+{"key":"24b72dd7a6b84906","sense":"fa:مست|noun|5c9ba1b7","pick":"wk_fd27df3fb659","side":"gemini","reason":"nearest to the gloss: drunk, option 4","model":"claude","date":"2026-12-25"}
+{"key":"41adbb9171f4c689","sense":"fa:مست|noun|5f69e94a","pick":"wk_44abafd13fdc","side":"workers","reason":"nearest to the gloss: suffering, option 2","model":"claude","date":"2026-12-25"}
+{"key":"cf3d868e3f79207a","sense":"fa:مستقل|adj|81cc9cb2","pick":"wk_e53a333461a2","side":"gemini","reason":"nearest to the gloss: autonomous, option 4","model":"claude","date":"2026-12-25"}
+{"key":"7c037bfce6baaaf8","sense":"fa:مسخره|noun|a61c5bfc","pick":"wk_833d3c333b1d","side":"gemini","reason":"nearest to the gloss: buffoon, option 2","model":"claude","date":"2026-12-25"}
+{"key":"6a45f7e2f13b7caa","sense":"fa:مسند|noun|cf8b6f11","pick":null,"side":"own","reason":"any seat or cushion, not one kind","model":"claude","date":"2026-12-25"}
+{"key":"87704b6483d5f758","sense":"fa:مسیر|noun|6fdaba07","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"3d2b177bbf47720a","sense":"fa:مشخص|adj|dd334d7b","pick":"wk_eff64608a60d","side":"gemini","reason":"nearest to the gloss: defined, option 3","model":"claude","date":"2026-12-25"}
+{"key":"252d963f0978d737","sense":"fa:مشکل|noun|bf1a8792","pick":"wk_08daf406e5f6","side":"workers","reason":"nearest to the gloss: problem, option 1","model":"claude","date":"2026-12-25"}
+{"key":"6bec28b77e86950f","sense":"fa:مشکوک|adj|5191be52","pick":"wk_7692b77f2fea","side":"gemini","reason":"nearest to the gloss: questionable, option 1","model":"claude","date":"2026-12-25"}
+{"key":"68bbbbceefe15621","sense":"fa:معاش|noun|786be5a9","pick":"wk_2b1cb6cc15d1","side":"gemini","reason":"nearest to the gloss: pay, option 2","model":"claude","date":"2026-12-25"}
+{"key":"f4f40e1831c1ef32","sense":"fa:معاهده|noun|c0e57121","pick":"wk_b664d68202e8","side":"gemini","reason":"nearest to the gloss: agreement, option 6","model":"claude","date":"2026-12-25"}
+{"key":"64dc06bdb1a6d7af","sense":"fa:معما|noun|a5a0d15d","pick":"wk_519b6fcc74d4","side":"gemini","reason":"nearest to the gloss: problem, option 6","model":"claude","date":"2026-12-25"}
+{"key":"d70416c1c2607c83","sense":"fa:مغذی|adj|ae90cecf","pick":"wk_fa86f1ced37e","side":"gemini","reason":"nearest to the gloss: nutritious, option 2","model":"claude","date":"2026-12-25"}
+{"key":"7a9b6ae57b97e432","sense":"fa:مقام|noun|1e397858","pick":"wk_2ca2dceb4c13","side":"gemini","reason":"nearest to the gloss: authority, option 5","model":"claude","date":"2026-12-25"}
+{"key":"9b14374b0b848bba","sense":"fa:مقام|noun|481eaadf","pick":"wk_5b50a43aef9c","side":"gemini","reason":"nearest to the gloss: residence, option 4","model":"claude","date":"2026-12-25"}
+{"key":"574a0267d5d308f2","sense":"fa:مقام|noun|ee0db5ec","pick":"wk_654f86096804","side":"gemini","reason":"nearest to the gloss: maqam, option 1","model":"claude","date":"2026-12-25"}
+{"key":"434d5ccf654810cd","sense":"fa:مقدار|noun|fddd2dca","pick":"wk_850f97bafa15","side":"gemini","reason":"nearest to the gloss: dose, option 4","model":"claude","date":"2026-12-25"}
+{"key":"78fbf532d641c36b","sense":"fa:مقدمه|noun|44c728c9","pick":"wk_a5c533489210","side":"gemini","reason":"nearest to the gloss: premise, option 4","model":"claude","date":"2026-12-25"}
+{"key":"b9ce056e2c75450d","sense":"fa:ملتفت|adj|e950ad9d","pick":"wk_930df85c0528","side":"gemini","reason":"nearest to the gloss: aware, option 5","model":"claude","date":"2026-12-25"}
+{"key":"cec5063edaa13edd","sense":"fa:ملک|noun|481902ec","pick":"wk_e874c46534d3","side":"gemini","reason":"nearest to the gloss: king, option 5","model":"claude","date":"2026-12-25"}
+{"key":"a8bd21b42e4fcdb4","sense":"fa:ممنوعیت|noun|278cfb15","pick":"wk_f3ea9d23b8a3","side":"gemini","reason":"nearest to the gloss: prohibition, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f6a9f10b0476b3fe","sense":"fa:مناجات|noun|ffd92bfc","pick":"wk_13d9182f135c","side":"gemini","reason":"nearest to the gloss: du'a', option 6","model":"claude","date":"2026-12-25"}
+{"key":"f7568d12b93719a3","sense":"fa:مناقشه|noun|914a83f1","pick":"wk_c8ac13e7434e","side":"gemini","reason":"nearest to the gloss: dispute, option 5","model":"claude","date":"2026-12-25"}
+{"key":"3bd8df2548fddbfd","sense":"fa:منت|noun|921871a4","pick":"wk_4ea126939b1b","side":"workers","reason":"nearest to the gloss: indebtedness, option 4","model":"claude","date":"2026-12-25"}
+{"key":"b0bf7071444d4ebc","sense":"fa:منتها|noun|fe276214","pick":"wk_e73426bd71b8","side":"gemini","reason":"nearest to the gloss: extremity, option 5","model":"claude","date":"2026-12-25"}
+{"key":"308f13f63179b681","sense":"fa:مهار|noun|15f5daa8","pick":"wk_b110efc44799","side":"workers","reason":"nearest to the gloss: halter, option 2","model":"claude","date":"2026-12-25"}
+{"key":"5b7f94f84f02eabe","sense":"fa:مهتر|noun|359b162f","pick":"wk_6d5857d4cd8b","side":"gemini","reason":"nearest to the gloss: elder, option 4","model":"claude","date":"2026-12-25"}
+{"key":"0d650941f8627600","sense":"fa:مهر|noun|353f9df0","pick":"wk_4025fc3ec006","side":"gemini","reason":"nearest to the gloss: covenant, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f0e2fad75bd97484","sense":"fa:مهر|noun|5c00aab5","pick":"wk_e7a47d31d892","side":"gemini","reason":"nearest to the gloss: impression, option 5","model":"claude","date":"2026-12-25"}
+{"key":"3eacb08eeeaf308b","sense":"fa:مهر|noun|bf8f8058","pick":"wd_Q57305415","side":"workers","reason":"nearest to the gloss: stamp, option 2","model":"claude","date":"2026-12-25"}
+{"key":"21038ea523da9360","sense":"fa:مهره|noun|93b1b36a","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"7f77124f6eee8e45","sense":"fa:مهرگیاه|noun|df8f4d04","pick":"wk_be6d98da5431","side":"gemini","reason":"nearest to the gloss: mandrake, option 1","model":"claude","date":"2026-12-25"}
+{"key":"782a8df1ae2cd7b7","sense":"fa:موضع|noun|0d6b542c","pick":"wk_1ee5a163ddbd","side":"gemini","reason":"nearest to the gloss: position, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9ca7758084c91914","sense":"fa:مولود|noun|702f2c32","pick":"wk_5406f0a42813","side":"workers","reason":"nearest to the gloss: birthday, option 4","model":"claude","date":"2026-12-25"}
+{"key":"0fc75f535fa5cecb","sense":"fa:مکالمه|noun|5602a1ce","pick":"wk_8314dd9f8df1","side":"gemini","reason":"nearest to the gloss: conversation, option 5","model":"claude","date":"2026-12-25"}
+{"key":"e456de7566dbda79","sense":"fa:میختن|verb|47607699","pick":"wk_bf01b5491e84","side":"gemini","reason":"nearest to the gloss: urinate, option 1","model":"claude","date":"2026-12-25"}
+{"key":"d3ea420ca2bd071c","sense":"fa:میدان|noun|2ee00f71","pick":"wk_da79cb0425db","side":"gemini","reason":"nearest to the gloss: plain, option 4","model":"claude","date":"2026-12-25"}
+{"key":"efd1ce1cf45fe167","sense":"fa:میل کردن|verb|3cd1543f","pick":"wk_4c91b79f49ee","side":"gemini","reason":"nearest to the gloss: eat, option 3","model":"claude","date":"2026-12-25"}
+{"key":"fbbac9e274eb5d99","sense":"fa:مینا|noun|0f91787c","pick":"wk_3069b644e6e5","side":"gemini","reason":"nearest to the gloss: daisy, option 4","model":"claude","date":"2026-12-25"}
+{"key":"295a4f9c5508c996","sense":"fa:میهن|noun|d07c3aeb","pick":"wk_cd1ac48ebbdf","side":"gemini","reason":"nearest to the gloss: homeland, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e91f72911d5dbe24","sense":"fa:نائب|noun|f87ff2ad","pick":"wk_18f21dccc3a9","side":"gemini","reason":"nearest to the gloss: deputy, option 4","model":"claude","date":"2026-12-25"}
+{"key":"bbcd32558801437e","sense":"fa:ناراحت|adj|b4914600","pick":"wk_9c0edb3bd2e9","side":"gemini","reason":"nearest to the gloss: sad, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3c1ed44c3d89618a","sense":"fa:نازک|adj|245d1e8a","pick":null,"side":"own","reason":"thin or delicate, not loving or easily chewed","model":"claude","date":"2026-12-25"}
+{"key":"b3aa98125e14d911","sense":"fa:نازیسم|noun|5685818c","pick":"wk_27f787ad3a01","side":"gemini","reason":"nearest to the gloss: Nazism, option 2","model":"claude","date":"2026-12-25"}
+{"key":"8815603208b56372","sense":"fa:نان|noun|14db4f23","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"c193b27e94ad1a50","sense":"fa:ناو|noun|513ceca4","pick":"wk_9dcee485e9e0","side":"gemini","reason":"nearest to the gloss: aqueduct, option 2","model":"claude","date":"2026-12-25"}
+{"key":"371ab229a31866d0","sense":"fa:ناو|noun|aaa83eac","pick":"wk_4fe5bbebea25","side":"gemini","reason":"nearest to the gloss: pipe, option 4","model":"claude","date":"2026-12-25"}
+{"key":"93ed625f4c0de0ca","sense":"fa:ناو|noun|f2f7919a","pick":"wk_52c65d6297db","side":"workers","reason":"nearest to the gloss: sluice, option 3","model":"claude","date":"2026-12-25"}
+{"key":"1df81cb0bcb138a7","sense":"fa:ناو|noun|f57ec743","pick":"wk_a3c43b55f52e","side":"workers","reason":"nearest to the gloss: furrow, option 5","model":"claude","date":"2026-12-25"}
+{"key":"ad05808d0eb9ab12","sense":"fa:ناچار|adj|de69695c","pick":"wn_01827946-a","side":"own","reason":"without strength or power","model":"claude","date":"2026-12-25"}
+{"key":"42cf6e65c072fb17","sense":"fa:ناکامی|noun|d7b8dfb8","pick":"wk_7957a45f745f","side":"workers","reason":"nearest to the gloss: failure, option 3","model":"claude","date":"2026-12-25"}
+{"key":"238baeb8847ad718","sense":"fa:نجاست|noun|7c97ce27","pick":"wk_51a78ab92e23","side":"gemini","reason":"nearest to the gloss: dirt, option 4","model":"claude","date":"2026-12-25"}
+{"key":"878c33b7b5d1a95d","sense":"fa:نرگس|noun|4ae2a39a","pick":null,"side":"own","reason":"the eye of a beloved, not the beloved","model":"claude","date":"2026-12-25"}
+{"key":"db079f5e03c443f5","sense":"fa:نزد|prep|75e30c9a","pick":"wk_f483511e57fc","side":"gemini","reason":"nearest to the gloss: near, option 5","model":"claude","date":"2026-12-25"}
+{"key":"196ce2810334d375","sense":"fa:نزدیک|adj|4f1a9a99","pick":"wk_01a9aa8a62ec","side":"workers","reason":"nearest to the gloss: contiguous, option 1","model":"claude","date":"2026-12-25"}
+{"key":"a5c55677ddce42d3","sense":"fa:نسبی|adj|d89972fe","pick":"wk_e27e405f9649","side":"gemini","reason":"nearest to the gloss: relative, option 2","model":"claude","date":"2026-12-25"}
+{"key":"6a3cf63988401187","sense":"fa:نشئه|noun|88ed8a40","pick":"wk_4dcd6ce07842","side":"gemini","reason":"nearest to the gloss: intoxication, option 5","model":"claude","date":"2026-12-25"}
+{"key":"5d1ff42d253083f6","sense":"fa:نشان|noun|474aab81","pick":"wk_d34b8b704213","side":"gemini","reason":"nearest to the gloss: order, option 3","model":"claude","date":"2026-12-25"}
+{"key":"63e70ca09adbc597","sense":"fa:نشان|noun|74af32ce","pick":"wk_3f26e76413e5","side":"gemini","reason":"nearest to the gloss: banner, option 3","model":"claude","date":"2026-12-25"}
+{"key":"2e8552f5b15a81db","sense":"fa:نفوذ|noun|ecb5542b","pick":"wk_e02074025cc4","side":"gemini","reason":"nearest to the gloss: influence, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e090f7d1e48b0b25","sense":"fa:نقاشی|noun|f4f99578","pick":"wk_c6cec3cbcd98","side":"gemini","reason":"nearest to the gloss: drawing, option 6","model":"claude","date":"2026-12-25"}
+{"key":"71cc3894adc4d865","sense":"fa:نقطه|noun|f1b68e87","pick":"wk_34b8a4ac766d","side":"gemini","reason":"nearest to the gloss: period, option 6","model":"claude","date":"2026-12-25"}
+{"key":"db343fbe0a072a80","sense":"fa:نمایان|adj|80ae7921","pick":"wk_bc6f103ac57d","side":"gemini","reason":"nearest to the gloss: manifest, option 4","model":"claude","date":"2026-12-25"}
+{"key":"62001213c2f22332","sense":"fa:نمایندگی|noun|8c886bd3","pick":"wk_b3e2c0ee6228","side":"gemini","reason":"nearest to the gloss: agency, option 5","model":"claude","date":"2026-12-25"}
+{"key":"513cad6d16ff95e5","sense":"fa:نمنگان|name|2bed1c72","pick":"wk_d524f84e9230","side":"gemini","reason":"nearest to the gloss: Namangan, option 1","model":"claude","date":"2026-12-25"}
+{"key":"5a9056fc2774e894","sense":"fa:نمنگان|name|9f22d2e3","pick":"wk_d524f84e9230","side":"gemini","reason":"nearest to the gloss: Namangan, option 1","model":"claude","date":"2026-12-25"}
+{"key":"54fc9302b5111cf0","sense":"fa:نمونه|noun|c3bec6bc","pick":"wk_e7847101b33a","side":"gemini","reason":"nearest to the gloss: instance, option 6","model":"claude","date":"2026-12-25"}
+{"key":"32e33f8b0e46e06d","sense":"fa:نمونه|noun|cdde0b3c","pick":"wk_93f2d148b999","side":"workers","reason":"nearest to the gloss: specimen, option 1","model":"claude","date":"2026-12-25"}
+{"key":"59bdce60a91a390b","sense":"fa:نه|particle|fd128635","pick":"wk_8c5d4a2fc8c1","side":"gemini","reason":"nearest to the gloss: no, option 3","model":"claude","date":"2026-12-25"}
+{"key":"9f806148cdf1426b","sense":"fa:نوار|noun|505bae7e","pick":"wk_90e672a68b1d","side":"workers","reason":"nearest to the gloss: magnetic tape, option 4","model":"claude","date":"2026-12-25"}
+{"key":"1a65999e567149ee","sense":"fa:نوبت|noun|f0590a6d","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"3344d826695ab41e","sense":"fa:نوش|noun|1ea21703","pick":"wk_2142156f0c30","side":"gemini","reason":"nearest to the gloss: ambrosia, option 4","model":"claude","date":"2026-12-25"}
+{"key":"8e16bf2be254ac46","sense":"fa:نوش|noun|34da5b57","pick":"wk_b3997e08ac4e","side":"gemini","reason":"nearest to the gloss: antidote, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3f5770bff1b0cf92","sense":"fa:نوش|noun|8e50d79f","pick":"wk_11bbc9f1d6ce","side":"gemini","reason":"nearest to the gloss: elixir, option 5","model":"claude","date":"2026-12-25"}
+{"key":"95e7ec7c7777418e","sense":"fa:نگارش|noun|31250d59","pick":"wk_62617e66b5b6","side":"gemini","reason":"nearest to the gloss: picture, option 2","model":"claude","date":"2026-12-25"}
+{"key":"a7b1207361cb8b77","sense":"fa:نگاه کردن|verb|0adc1516","pick":"nel_801","side":"workers","reason":"nearest to the gloss: look at, option 1","model":"claude","date":"2026-12-25"}
+{"key":"8ce4b096e2cb41fe","sense":"fa:نگاه کردن|verb|1b0f43e7","pick":"wk_4d0fac7828ba","side":"gemini","reason":"nearest to the gloss: take care, option 6","model":"claude","date":"2026-12-25"}
+{"key":"1522ff176542b8d6","sense":"fa:نگاه|noun|3da7330a","pick":null,"side":"own","reason":"keeping watch over something, not legal custody","model":"claude","date":"2026-12-25"}
+{"key":"ecb4510805fa32a2","sense":"fa:نگهبان|noun|646cc3c1","pick":"wk_0b4191145cd9","side":"gemini","reason":"nearest to the gloss: sentinel, option 1","model":"claude","date":"2026-12-25"}
+{"key":"3db8bcc701530ad7","sense":"fa:نیایش|noun|3db8f48d","pick":"wk_6f55a6db2e4a","side":"own","reason":"words that call for God's help","model":"claude","date":"2026-12-25"}
+{"key":"fad1ba5813722e23","sense":"fa:نیایش|noun|5e1dc1d5","pick":"wk_3341b4fe3c74","side":"workers","reason":"nearest to the gloss: adoration, option 2","model":"claude","date":"2026-12-25"}
+{"key":"d973b8d5f107df40","sense":"fa:نیایش|noun|66a377b8","pick":"wk_17ebea34c8d3","side":"workers","reason":"nearest to the gloss: veneration, option 2","model":"claude","date":"2026-12-25"}
+{"key":"52caff515c3a2d01","sense":"fa:نیرو|noun|fafec1e5","pick":"wd_Q11402","side":"gemini","reason":"nearest to the gloss: force, option 5","model":"claude","date":"2026-12-25"}
+{"key":"a65e7dcdc90bcb18","sense":"fa:نیرو|noun|fafec1e5-2","pick":"wk_852780654aa8","side":"gemini","reason":"nearest to the gloss: force, option 6","model":"claude","date":"2026-12-25"}
+{"key":"73bbf027210867ab","sense":"fa:نیرومند|adj|0e1ce4b9","pick":"wk_482597c06d59","side":"gemini","reason":"nearest to the gloss: powerful, option 3","model":"claude","date":"2026-12-25"}
+{"key":"de1643d41ad8330b","sense":"fa:نیش|noun|5d444d85","pick":"wk_b560d512a1fb","side":"gemini","reason":"nearest to the gloss: sting, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4378684884537458","sense":"fa:نیم پرده|noun|5d6fe89e","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"cba4cb8a81865f79","sense":"fa:نیکوکاری|noun|132c9548","pick":"wk_37206c22d973","side":"gemini","reason":"nearest to the gloss: philanthropy, option 4","model":"claude","date":"2026-12-25"}
+{"key":"98f00b40dcea55aa","sense":"fa:هدایت|noun|eedcc901","pick":"wk_3ed57ad72734","side":"gemini","reason":"nearest to the gloss: salvation, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f068a1f95078436d","sense":"fa:همراه|noun|43c1681b","pick":"wk_f0c1354c3fd4","side":"own","reason":"someone who travels with you","model":"claude","date":"2026-12-25"}
+{"key":"37b14f7ee0d661f2","sense":"fa:همراهی|noun|bd16cef8","pick":"wn_00827782-n","side":"own","reason":"going along with someone, not music","model":"claude","date":"2026-12-25"}
+{"key":"c783a0bd9995a67f","sense":"fa:همزمان|adj|ff79d018","pick":"wk_7f4e97f27617","side":"gemini","reason":"nearest to the gloss: simultaneous, option 5","model":"claude","date":"2026-12-25"}
+{"key":"b86b427df41e6069","sense":"fa:همچنین|adv|3df8781d","pick":"wk_151e83624f8a","side":"gemini","reason":"nearest to the gloss: likewise, option 2","model":"claude","date":"2026-12-25"}
+{"key":"3000e69c44fc2bd1","sense":"fa:همکار|noun|ec0fee64","pick":"wn_10791820-n","side":"gemini","reason":"nearest to the gloss: workmate, option 2","model":"claude","date":"2026-12-25"}
+{"key":"e83d4eff003e575c","sense":"fa:هنر|noun|8c0264ca","pick":"wk_0329d8e3c1e3","side":"workers","reason":"nearest to the gloss: excellence, option 3","model":"claude","date":"2026-12-25"}
+{"key":"aee7fde0d53d5845","sense":"fa:هنوز|adv|b761c94c","pick":"wk_169d90decccd","side":"gemini","reason":"nearest to the gloss: just, option 2","model":"claude","date":"2026-12-25"}
+{"key":"82997e538241d1db","sense":"fa:هنگام|noun|76f5e403","pick":"wd_Q24384","side":"gemini","reason":"nearest to the gloss: season, option 3","model":"claude","date":"2026-12-25"}
+{"key":"090a741748007ffc","sense":"fa:هنگامه|noun|79c3ad1d","pick":null,"side":"own","reason":"a time or moment in general, not a critical one","model":"claude","date":"2026-12-25"}
+{"key":"c033ae4c121cb881","sense":"fa:هنگامه|noun|9b7a2344","pick":"wk_2a4d85de6968","side":"workers","reason":"nearest to the gloss: assembly, option 3","model":"claude","date":"2026-12-25"}
+{"key":"825bd16368a34778","sense":"fa:هوس|noun|8abb6901","pick":"wk_9f28ce705c27","side":"gemini","reason":"nearest to the gloss: craving, option 6","model":"claude","date":"2026-12-25"}
+{"key":"59ad0bbcece91117","sense":"fa:هویت|noun|3d239683","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"7b259c38e1144368","sense":"fa:هیئت|noun|53c6c88e","pick":"wk_439240d57f90","side":"workers","reason":"nearest to the gloss: committee, option 3","model":"claude","date":"2026-12-25"}
+{"key":"2e1ede7b590c29a3","sense":"fa:هیز|noun|5bb57a17","pick":"wk_14c7936948b3","side":"gemini","reason":"nearest to the gloss: voyeur, option 2","model":"claude","date":"2026-12-25"}
+{"key":"c609602b2b81a1d2","sense":"fa:هیز|noun|c139d967","pick":"wk_c65a77ad8dad","side":"gemini","reason":"nearest to the gloss: sissy, option 6","model":"claude","date":"2026-12-25"}
+{"key":"a1c103d0225321ac","sense":"fa:هیکل|noun|66243780","pick":"wd_Q44539","side":"gemini","reason":"nearest to the gloss: temple, option 4","model":"claude","date":"2026-12-25"}
+{"key":"8bcb5311bb948b82","sense":"fa:وا|intj|7ee8c95e","pick":"wk_21b94d29dd42","side":"gemini","reason":"nearest to the gloss: wow, option 1","model":"claude","date":"2026-12-25"}
+{"key":"bddc0e22dca12b68","sense":"fa:واداشتن|verb|c5f7c666","pick":"wk_7e6f8de7bee8","side":"gemini","reason":"nearest to the gloss: persuade, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e41c662a0b7a1487","sense":"fa:وادی|noun|ddcaa7ab","pick":"wk_299a4ba9741c","side":"gemini","reason":"nearest to the gloss: wadi, option 2","model":"claude","date":"2026-12-25"}
+{"key":"8e7f2cb1cc15cd7a","sense":"fa:وارونه|adj|062c07fd","pick":"wk_c8b2958994e9","side":"workers","reason":"nearest to the gloss: upside down, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f857ae27cd77b582","sense":"fa:واسط|noun|1e098538","pick":"wk_f3308028ed44","side":"workers","reason":"nearest to the gloss: middle, option 4","model":"claude","date":"2026-12-25"}
+{"key":"9d933d32efb149df","sense":"fa:واگن|noun|a063e117","pick":null,"side":"own","reason":"a railway car, not a cart or a horse carriage","model":"claude","date":"2026-12-25"}
+{"key":"0074e8932f43305b","sense":"fa:وجود|noun|f65997ec","pick":"wk_039a126254fb","side":"gemini","reason":"nearest to the gloss: presence, option 5","model":"claude","date":"2026-12-25"}
+{"key":"a321b3b63ec58294","sense":"fa:ورزش|noun|eb70d1fc","pick":"wk_c8f2bcc3748e","side":"gemini","reason":"nearest to the gloss: exercise, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a725ddb2c78b2784","sense":"fa:ورزیدن|verb|9d539d6d","pick":"wk_8205d0286603","side":"workers","reason":"nearest to the gloss: exercise, option 3","model":"claude","date":"2026-12-25"}
+{"key":"60ff35b0f1177827","sense":"fa:وطن|noun|9c9c14a7","pick":"wn_08510169-n","side":"gemini","reason":"nearest to the gloss: fatherland, option 1","model":"claude","date":"2026-12-25"}
+{"key":"b550915b90bef737","sense":"fa:وظیفه|noun|7dd2f3b7","pick":"wk_1aacad985ca8","side":"gemini","reason":"nearest to the gloss: pension, option 4","model":"claude","date":"2026-12-25"}
+{"key":"2bd643e1b49f028e","sense":"fa:وهله|noun|665c5759","pick":"wk_c1fcc0dcf8c8","side":"gemini","reason":"nearest to the gloss: instant, option 2","model":"claude","date":"2026-12-25"}
+{"key":"9261130aeb9ea175","sense":"fa:ویر|noun|d42c0112","pick":"wd_Q450","side":"gemini","reason":"nearest to the gloss: mind, option 3","model":"claude","date":"2026-12-25"}
+{"key":"990ec69f7e14a0a8","sense":"fa:پاره|noun|7c6012b2","pick":"wk_acd5ef3311a6","side":"workers","reason":"nearest to the gloss: coin, option 6","model":"claude","date":"2026-12-25"}
+{"key":"811155971334ab4f","sense":"fa:پارچه|noun|97912524","pick":"wk_f8bcde438ddf","side":"gemini","reason":"nearest to the gloss: cloth, option 6","model":"claude","date":"2026-12-25"}
+{"key":"bbbfb67302ed5f9b","sense":"fa:پاشیدن|verb|84a26268","pick":"wk_32583967bb53","side":"gemini","reason":"nearest to the gloss: scatter, option 2","model":"claude","date":"2026-12-25"}
+{"key":"4aaa2e21b662a004","sense":"fa:پاکی|noun|966b7474","pick":"wk_3bb38b617d40","side":"gemini","reason":"nearest to the gloss: razor, option 4","model":"claude","date":"2026-12-25"}
+{"key":"5ad7a1477e1a560e","sense":"fa:پاکی|noun|f2d38bcf","pick":"wk_0fc12174a430","side":"gemini","reason":"nearest to the gloss: purity, option 6","model":"claude","date":"2026-12-25"}
+{"key":"0abe824adb1c7dd9","sense":"fa:پاکیزه|adj|30f963d1","pick":"wk_76c368a7d272","side":"gemini","reason":"nearest to the gloss: innocent, option 4","model":"claude","date":"2026-12-25"}
+{"key":"be8e35072a6ec9bc","sense":"fa:پاکیزه|adj|c41f1402","pick":"wk_87e59e125f55","side":"gemini","reason":"nearest to the gloss: decent, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3c9ee83da44a4fbc","sense":"fa:پایه|noun|39a6bd43","pick":"wk_52e0287c0cb2","side":"gemini","reason":"nearest to the gloss: grade, option 5","model":"claude","date":"2026-12-25"}
+{"key":"e8d62a7e676a7248","sense":"fa:پر|adj|fa675f07","pick":"wn_01084900-a","side":"own","reason":"full of something","model":"claude","date":"2026-12-25"}
+{"key":"4183fb1d29143da9","sense":"fa:پرتکاپو|adj|f87fe655","pick":"wk_1280750eb5a5","side":"gemini","reason":"nearest to the gloss: turbulent, option 2","model":"claude","date":"2026-12-25"}
+{"key":"0ff2ec89c89403b1","sense":"fa:پرخاش|noun|ddb4a6bd","pick":"wk_265619ae8b2e","side":"gemini","reason":"nearest to the gloss: battle, option 6","model":"claude","date":"2026-12-25"}
+{"key":"3423c9b68df3c997","sense":"fa:پرداختن|verb|5775eb3a","pick":"wk_f99c1f0c6a11","side":"workers","reason":"nearest to the gloss: free, option 3","model":"claude","date":"2026-12-25"}
+{"key":"25ce706c4b45349e","sense":"fa:پروردن|verb|79cfb700","pick":"wk_27740ac292c8","side":"workers","reason":"nearest to the gloss: cherish, option 5","model":"claude","date":"2026-12-25"}
+{"key":"72df1d6c64a2f155","sense":"fa:پروردن|verb|caeaf36c","pick":"wk_433d4809313b","side":"gemini","reason":"nearest to the gloss: nourish, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f036060c3c974635","sense":"fa:پرونده|noun|60ccdded","pick":"wk_2d38a1478c97","side":"gemini","reason":"nearest to the gloss: bundle, option 4","model":"claude","date":"2026-12-25"}
+{"key":"2bccfee6b9fdb2a9","sense":"fa:پرونده|noun|971c419d","pick":"wk_19bac5564c88","side":"gemini","reason":"nearest to the gloss: file, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f551fc821868abcd","sense":"fa:پری|noun|2776d228","pick":"wk_55e78edb38d2","side":"gemini","reason":"nearest to the gloss: goddess, option 3","model":"claude","date":"2026-12-25"}
+{"key":"230eb58ca2e70e8e","sense":"fa:پری|noun|bb92f955","pick":null,"side":"own","reason":"a spirit from myth, not the feeling of anger","model":"claude","date":"2026-12-25"}
+{"key":"5b3e5b9f4c90bee9","sense":"fa:پری|noun|ed917a46","pick":"wn_09503282-n","side":"gemini","reason":"nearest to the gloss: witch, option 3","model":"claude","date":"2026-12-25"}
+{"key":"0e926ac460117623","sense":"fa:پس انداختن|verb|dc8a67a1","pick":"wn_00054628-v","side":"workers","reason":"nearest to the gloss: beget, option 1","model":"claude","date":"2026-12-25"}
+{"key":"ffa1f94a457bbbe7","sense":"fa:پست کردن|verb|df0bb987","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"620b50e94d2544d6","sense":"fa:پسربچه|noun|a7542890","pick":"wk_416c5c3c5d97","side":"gemini","reason":"nearest to the gloss: little boy, option 3","model":"claude","date":"2026-12-25"}
+{"key":"29620b439704271a","sense":"fa:پشمالو|adj|25b9f614","pick":"wk_35400da99a58","side":"gemini","reason":"nearest to the gloss: shaggy, option 3","model":"claude","date":"2026-12-25"}
+{"key":"149115829f5913dc","sense":"fa:پشه|noun|41a682ca","pick":"wk_d8d6575c2fa9","side":"gemini","reason":"nearest to the gloss: fly, option 5","model":"claude","date":"2026-12-25"}
+{"key":"64feff90307f68c1","sense":"fa:پلاس|noun|7927c5cc","pick":"wk_2d36a99f89b3","side":"workers","reason":"nearest to the gloss: frieze, option 2","model":"claude","date":"2026-12-25"}
+{"key":"6c62f362b286934c","sense":"fa:پنجه|noun|cd5ae12e","pick":"wk_4522ec85f2f2","side":"workers","reason":"nearest to the gloss: forelock, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f4822934465be01c","sense":"fa:پندار|noun|2fe634d7","pick":"wk_be8c4fdfaa73","side":"gemini","reason":"nearest to the gloss: fancy, option 5","model":"claude","date":"2026-12-25"}
+{"key":"4c8d0736bac85416","sense":"fa:پندار|noun|af93b391","pick":"wk_a92cacd4c668","side":"gemini","reason":"nearest to the gloss: thought, option 3","model":"claude","date":"2026-12-25"}
+{"key":"d7e4a3c992b8a5c1","sense":"fa:پندار|noun|bab4f37d","pick":"wk_f85de33678df","side":"gemini","reason":"nearest to the gloss: imagination, option 3","model":"claude","date":"2026-12-25"}
+{"key":"e085d1ba73cd4860","sense":"fa:پنداشتن|verb|c16c51af","pick":"wk_032733962f00","side":"gemini","reason":"nearest to the gloss: think, option 6","model":"claude","date":"2026-12-25"}
+{"key":"ce53b6d77fd6e9d5","sense":"fa:پهلوی|name|1aa3636f","pick":"wk_b3a28c490266","side":"gemini","reason":"nearest to the gloss: Middle Persian, option 1","model":"claude","date":"2026-12-25"}
+{"key":"3f803d6a497bcb14","sense":"fa:پهلوی|name|6e6ab057","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"32e2b6fa722b8621","sense":"fa:پهلوی|name|7b78df3c","pick":"wk_b3a28c490266","side":"gemini","reason":"nearest to the gloss: Middle Persian, option 1","model":"claude","date":"2026-12-25"}
+{"key":"e5b7160615d742f8","sense":"fa:پهلوی|name|fe77f014","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"4eabf3bfe8bfcd59","sense":"fa:پهناور|adj|56b6c1ce","pick":"wk_a3b614ea527e","side":"gemini","reason":"nearest to the gloss: vast, option 5","model":"claude","date":"2026-12-25"}
+{"key":"11368b7178d9cc4f","sense":"fa:پوست|noun|cee609b4","pick":"wk_2ff71658e196","side":"gemini","reason":"nearest to the gloss: fur, option 6","model":"claude","date":"2026-12-25"}
+{"key":"5f26711b77b29412","sense":"fa:پوست|noun|ec122f54","pick":"wn_05239243-n","side":"workers","reason":"nearest to the gloss: integument, option 3","model":"claude","date":"2026-12-25"}
+{"key":"11f3fdb670582128","sense":"fa:پوشه|noun|abd9b5dc","pick":"wd_Q2429918","side":"workers","reason":"nearest to the gloss: file, option 3","model":"claude","date":"2026-12-25"}
+{"key":"fc3a8d4575f87ff0","sense":"fa:پول خرد|noun|868ff07c","pick":"wk_1153c3fc4140","side":"gemini","reason":"nearest to the gloss: change, option 2","model":"claude","date":"2026-12-25"}
+{"key":"861aa4217c54fc2b","sense":"fa:پچ پچ|noun|721060d3","pick":"wk_8430f1c9be3e","side":"gemini","reason":"nearest to the gloss: gossip, option 3","model":"claude","date":"2026-12-25"}
+{"key":"580053b355e544d2","sense":"fa:پژوهش|noun|36d2b0a3","pick":"wk_471401f3cd4d","side":"gemini","reason":"nearest to the gloss: research, option 1","model":"claude","date":"2026-12-25"}
+{"key":"2e3911a4f826a09d","sense":"fa:پی|noun|3c90621f","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"fcb12e7c98968724","sense":"fa:پیش|adv|5c87ab5f","pick":"wk_4662ba4ad58d","side":"gemini","reason":"nearest to the gloss: previously, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b079987a9618fc28","sense":"fa:پیشه|noun|1b803b9b","pick":"wk_a0927bbc31c5","side":"gemini","reason":"nearest to the gloss: craft, option 2","model":"claude","date":"2026-12-25"}
+{"key":"08e8c9cc52d03162","sense":"fa:پیشین|adj|69af32d0","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"ecc6095d5a00253c","sense":"fa:پیچاپیچ|adj|1e2217d9","pick":"wk_08e500931ae7","side":"gemini","reason":"nearest to the gloss: tortuous, option 2","model":"claude","date":"2026-12-25"}
+{"key":"1438b1bbcdb2822b","sense":"fa:پیچاپیچ|adj|37cb3c6e","pick":"wk_08e500931ae7","side":"gemini","reason":"nearest to the gloss: tortuous, option 2","model":"claude","date":"2026-12-25"}
+{"key":"9c391f6825fadf45","sense":"fa:پیچیدن|verb|6c1188cf","pick":"wk_4a1e132d9a45","side":"gemini","reason":"nearest to the gloss: turn, option 6","model":"claude","date":"2026-12-25"}
+{"key":"3d5e080bd38a02b0","sense":"fa:پیکان|noun|4a67e9dc","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"97631c0e464172bd","sense":"fa:پیکر|noun|210e4c88","pick":"wk_8c85c11ac4e0","side":"gemini","reason":"nearest to the gloss: visage, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b16be51f0b399955","sense":"fa:چارچوب|noun|f352b243","pick":"wn_03391770-n","side":"own","reason":"a frame that holds something","model":"claude","date":"2026-12-25"}
+{"key":"32cb193dae12270e","sense":"fa:چال|noun|0e1ddfe7","pick":"wk_37c8bfa4ef78","side":"gemini","reason":"nearest to the gloss: den, option 6","model":"claude","date":"2026-12-25"}
+{"key":"e252cc4f7a310ddb","sense":"fa:چانه|noun|0ee2993d","pick":"wk_05b636b729e0","side":"workers","reason":"nearest to the gloss: jaw, option 3","model":"claude","date":"2026-12-25"}
+{"key":"311464118e70343a","sense":"fa:پزشکی|noun|68efae23","pick":"wk_c21462255cc2","side":"own","reason":"the subject people study, not the job or a drug","model":"claude","date":"2026-12-25"}
+{"key":"88125c9e52bd8e51","sense":"fa:چاوش|noun|260b6b1b","pick":"wk_fd8781ba0c26","side":"gemini","reason":"nearest to the gloss: beadle, option 3","model":"claude","date":"2026-12-25"}
+{"key":"267ff86957e05032","sense":"fa:چتر|noun|83180b78","pick":"wk_0e51c42456cc","side":"workers","reason":"nearest to the gloss: umbrella, option 3","model":"claude","date":"2026-12-25"}
+{"key":"32244e07464edfae","sense":"fa:چرت زدن|verb|344df525","pick":"wk_dc20c604d75a","side":"workers","reason":"nearest to the gloss: nap, option 3","model":"claude","date":"2026-12-25"}
+{"key":"4d23bc5a68db685d","sense":"fa:چرخ|noun|00b7b811","pick":"nel_259","side":"workers","reason":"nearest to the gloss: circle, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3c0f92514a00ba3f","sense":"fa:چرخ|noun|5737ef08","pick":"wk_d4b891bac3db","side":"gemini","reason":"nearest to the gloss: sky, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e9139ee4ff6d07ee","sense":"fa:چرک|noun|7c97ce27","pick":"wk_51a78ab92e23","side":"gemini","reason":"nearest to the gloss: dirt, option 6","model":"claude","date":"2026-12-25"}
+{"key":"d7929e553628691a","sense":"fa:چنار|noun|22496a1e","pick":"wk_5ecb69b3c71a","side":"workers","reason":"nearest to the gloss: plane, option 2","model":"claude","date":"2026-12-25"}
+{"key":"334b8fc80e4642f7","sense":"fa:چنبر|noun|8ca366c4","pick":"nel_259","side":"workers","reason":"nearest to the gloss: circle, option 4","model":"claude","date":"2026-12-25"}
+{"key":"f279a4923a809b9b","sense":"fa:چنگال|noun|6bab147e","pick":"wk_b2226da9609d","side":"gemini","reason":"nearest to the gloss: hook, option 6","model":"claude","date":"2026-12-25"}
+{"key":"bdac647d94219512","sense":"fa:چک|noun|44613ba4","pick":"wk_6ffc8362fe77","side":"gemini","reason":"nearest to the gloss: chin, option 3","model":"claude","date":"2026-12-25"}
+{"key":"b6c18fb11a43389c","sense":"fa:چک|noun|d56d9853","pick":"wk_8fdd8b698b3e","side":"own","reason":"a bank cheque","model":"claude","date":"2026-12-25"}
+{"key":"34c6c694f9e25b48","sense":"fa:چکاد|noun|37e633f1","pick":"wk_2d45e9935040","side":"workers","reason":"nearest to the gloss: top, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3c85cea088acf674","sense":"fa:چیره|adj|74e0471b","pick":"wk_482597c06d59","side":"gemini","reason":"nearest to the gloss: powerful, option 5","model":"claude","date":"2026-12-25"}
+{"key":"a45f18880a45b1a5","sense":"fa:کاج|noun|bebf98b5","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"f0e1b55c9c947b6d","sense":"fa:کارمزد|noun|d84559a3","pick":"wk_41a7fa4aa0fc","side":"gemini","reason":"nearest to the gloss: commission, option 6","model":"claude","date":"2026-12-25"}
+{"key":"9baba61a5aecaf8e","sense":"fa:کاشت|noun|f05bf2d6","pick":"wk_27aeac631bbe","side":"gemini","reason":"nearest to the gloss: farm, option 3","model":"claude","date":"2026-12-25"}
+{"key":"6fcf700ab327d887","sense":"fa:کالیو|adj|d1457507","pick":"wk_d46daacfd1e4","side":"gemini","reason":"nearest to the gloss: stupid, option 6","model":"claude","date":"2026-12-25"}
+{"key":"ac96688f7ba11dc4","sense":"fa:کامروایی|noun|53228c88","pick":"wk_804c9a943cab","side":"workers","reason":"nearest to the gloss: success, option 4","model":"claude","date":"2026-12-25"}
+{"key":"49504c2a845079b0","sense":"fa:کامیابی|noun|f9f8400c","pick":"wk_804c9a943cab","side":"gemini","reason":"nearest to the gloss: success, option 4","model":"claude","date":"2026-12-25"}
+{"key":"e16a531b83f9e0d2","sense":"fa:کانون|noun|74fffc2d","pick":"wd_Q3568","side":"workers","reason":"nearest to the gloss: focus, option 2","model":"claude","date":"2026-12-25"}
+{"key":"6b883204d25b3d42","sense":"fa:کتف|noun|a460abdc","pick":"wk_c191c1c4a689","side":"gemini","reason":"nearest to the gloss: shoulder, option 5","model":"claude","date":"2026-12-25"}
+{"key":"74aad3e13cc651aa","sense":"fa:کتک زدن|verb|23e0bd40","pick":"wk_03965d7c64ce","side":"gemini","reason":"nearest to the gloss: beat up, option 5","model":"claude","date":"2026-12-25"}
+{"key":"f851146c1b22c66a","sense":"fa:کرایه|noun|4c165092","pick":"wk_26d794dfce6c","side":"gemini","reason":"nearest to the gloss: fare, option 3","model":"claude","date":"2026-12-25"}
+{"key":"87fb9d71b78fa0bb","sense":"fa:کرایه|noun|d3525bca","pick":"wn_13326198-n","side":"gemini","reason":"nearest to the gloss: freight, option 2","model":"claude","date":"2026-12-25"}
+{"key":"f4839bf6fbacda5d","sense":"fa:کردن|verb|ca9cf452","pick":"wk_c3910db760cf","side":"gemini","reason":"nearest to the gloss: fuck, option 4","model":"claude","date":"2026-12-25"}
+{"key":"3d0107e46aa6f541","sense":"fa:کره|noun|c8fb554a","pick":"wk_e7a19ffdf306","side":"gemini","reason":"nearest to the gloss: planet, option 4","model":"claude","date":"2026-12-25"}
+{"key":"2ab5a2bccac49ebe","sense":"fa:کره|noun|e27abdc0","pick":"wk_e64f72dd95f8","side":"gemini","reason":"nearest to the gloss: aversion, option 3","model":"claude","date":"2026-12-25"}
+{"key":"1c245bba00624eed","sense":"fa:کرک|noun|b22ee859","pick":"wk_4254b9d6a112","side":"gemini","reason":"nearest to the gloss: fluff, option 6","model":"claude","date":"2026-12-25"}
+{"key":"8e666c60677baa9e","sense":"fa:کس|noun|eb7610c0","pick":"wk_19b2d7c9d64e","side":"gemini","reason":"nearest to the gloss: person, option 6","model":"claude","date":"2026-12-25"}
+{"key":"7c42045514151c85","sense":"fa:کشتار|noun|b17b29c2","pick":"wk_7b4c1b06e092","side":"workers","reason":"nearest to the gloss: slaughter, option 3","model":"claude","date":"2026-12-25"}
+{"key":"60f579750c9b3284","sense":"fa:کشتار|noun|dfb04e6f","pick":"wk_652a3ff9eda5","side":"gemini","reason":"nearest to the gloss: murder, option 3","model":"claude","date":"2026-12-25"}
+{"key":"8bc16b9150da543f","sense":"fa:کشف|noun|07d6cb97","pick":"wk_2554793052cc","side":"gemini","reason":"nearest to the gloss: Cancer, option 3","model":"claude","date":"2026-12-25"}
+{"key":"e4bb39facda4f447","sense":"fa:کشف|noun|b2c8b713","pick":"wk_96f5b16b031b","side":"gemini","reason":"nearest to the gloss: disclosure, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3609991aba581a8d","sense":"fa:کشورداری|noun|5cbfa2df","pick":"wk_4d6cbe07f0df","side":"gemini","reason":"nearest to the gloss: sovereignty, option 3","model":"claude","date":"2026-12-25"}
+{"key":"2f3c8ee885d51cf4","sense":"fa:کشیدن|verb|13b37327","pick":"wk_9f159ba10c99","side":"gemini","reason":"nearest to the gloss: dish up, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f37f872469dfd186","sense":"fa:کشیدن|verb|7133f1ef","pick":"wk_12e1539d3c5e","side":"gemini","reason":"nearest to the gloss: stretch, option 5","model":"claude","date":"2026-12-25"}
+{"key":"e21a58d3ea88eae0","sense":"fa:کشیدن|verb|e7f43041","pick":"wk_06015ac6407e","side":"gemini","reason":"nearest to the gloss: inhale, option 3","model":"claude","date":"2026-12-25"}
+{"key":"c1b2ea3574e6b67c","sense":"fa:کلاس|noun|8d767bf5","pick":null,"side":"own","reason":"the gloss does not say which kind of class","model":"claude","date":"2026-12-25"}
+{"key":"f5320f8893396e23","sense":"fa:کلاه|noun|cdd97e00","pick":"wk_3c98ff355a54","side":"workers","reason":"nearest to the gloss: crown, option 6","model":"claude","date":"2026-12-25"}
+{"key":"f4839e94591033c9","sense":"fa:کلب|noun|eb676fe7","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"c3fc4b4872181b47","sense":"fa:کله|noun|20738b80","pick":"wk_2d45e9935040","side":"workers","reason":"nearest to the gloss: top, option 5","model":"claude","date":"2026-12-25"}
+{"key":"94c16ce14b63a932","sense":"fa:کمر|noun|5e706e50","pick":"wk_283a05f724e6","side":"gemini","reason":"nearest to the gloss: belt, option 6","model":"claude","date":"2026-12-25"}
+{"key":"d735f641f05865aa","sense":"fa:کمر|noun|fe7b682c","pick":"wk_f8fbac94caee","side":"gemini","reason":"nearest to the gloss: dome, option 5","model":"claude","date":"2026-12-25"}
+{"key":"38cf32dfd3c5f5cd","sense":"fa:کمیسیون|noun|bf440af4","pick":"wk_439240d57f90","side":"gemini","reason":"nearest to the gloss: committee, option 2","model":"claude","date":"2026-12-25"}
+{"key":"d6f5a8fc54c431a0","sense":"fa:کنار|noun|3c7fc911","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"43a6a2873ca97638","sense":"fa:کنار|noun|4bad331f","pick":"wk_06945cdd9f08","side":"gemini","reason":"nearest to the gloss: coast, option 6","model":"claude","date":"2026-12-25"}
+{"key":"412465b9f1712f13","sense":"fa:کنار|noun|86237512","pick":"wk_d23130c30252","side":"workers","reason":"nearest to the gloss: embrace, option 4","model":"claude","date":"2026-12-25"}
+{"key":"87a5f22ebacd125e","sense":"fa:کند|adj|57e8a777","pick":"wk_4d695cf701b4","side":"gemini","reason":"nearest to the gloss: slow, option 3","model":"claude","date":"2026-12-25"}
+{"key":"eda2af9750bd9354","sense":"fa:کند|adj|738a85cf","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"a034deb1ed17f58f","sense":"fa:کند|noun|6dcb77c8","pick":"wk_521cfc6587ca","side":"gemini","reason":"nearest to the gloss: ass, option 3","model":"claude","date":"2026-12-25"}
+{"key":"eed4b227162dcf62","sense":"fa:کند|noun|8bdf2e11","pick":"wk_b1fb905d9bd6","side":"gemini","reason":"nearest to the gloss: fetter, option 6","model":"claude","date":"2026-12-25"}
+{"key":"5f72e3b0a7031fce","sense":"fa:کندر|noun|f4b830b0","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"ee4aa3faf427c305","sense":"fa:کنده|noun|41e50081","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"6f6de778a695830a","sense":"fa:کندو|noun|cf145aa0","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"24e4f68e8a6747c4","sense":"fa:کوتوله|adj|982eff9c","pick":"wk_d517d90d1229","side":"gemini","reason":"nearest to the gloss: dwarf, option 4","model":"claude","date":"2026-12-25"}
+{"key":"45413d5ba204381e","sense":"fa:کوشش|noun|0b8c568d","pick":"wk_f93e1f0b0246","side":"gemini","reason":"nearest to the gloss: endeavor, option 1","model":"claude","date":"2026-12-25"}
+{"key":"c6e738b2ca1edbc5","sense":"fa:کول|noun|5f4fb936","pick":"wk_f8d38f5874a6","side":"gemini","reason":"nearest to the gloss: reservoir, option 4","model":"claude","date":"2026-12-25"}
+{"key":"ddadfab897ce707d","sense":"fa:کون|noun|5afe575e","pick":"wk_2aea984f7a5a","side":"own","reason":"all that exists, not the act of making something","model":"claude","date":"2026-12-25"}
+{"key":"56687cbdaf00c524","sense":"fa:کونلی|name|b1d27d43","pick":"wk_182012e650bf","side":"gemini","reason":"nearest to the gloss: Conley, option 1","model":"claude","date":"2026-12-25"}
+{"key":"68f632f6d7303f83","sense":"fa:کونی|noun|0391a1e5","pick":"wk_d92f7dda48fb","side":"gemini","reason":"nearest to the gloss: fag, option 1","model":"claude","date":"2026-12-25"}
+{"key":"d424325e319745fe","sense":"fa:کوچ کردن|verb|076fada0","pick":"wk_48aeb62b51ec","side":"gemini","reason":"nearest to the gloss: migrate, option 2","model":"claude","date":"2026-12-25"}
+{"key":"db4a6fbefd779c85","sense":"fa:کٹه|adj|9ef26a95","pick":"wk_1bc6c23e3a31","side":"gemini","reason":"nearest to the gloss: big, option 1","model":"claude","date":"2026-12-25"}
+{"key":"5d79f81b9e4df100","sense":"fa:کټه|adj|9ef26a95","pick":"wk_1bc6c23e3a31","side":"gemini","reason":"nearest to the gloss: big, option 1","model":"claude","date":"2026-12-25"}
+{"key":"79ee064f35dbd587","sense":"fa:کپ|noun|87d17825","pick":"wk_e31370a6cb2e","side":"gemini","reason":"nearest to the gloss: mouth, option 4","model":"claude","date":"2026-12-25"}
+{"key":"c279d4b41478f778","sense":"fa:کپل|noun|847d0a86","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"b6aab6eeaf600872","sense":"fa:کپی|noun|27ce4ded","pick":"wk_2e3b120595a5","side":"workers","reason":"nearest to the gloss: monkey, option 2","model":"claude","date":"2026-12-25"}
+{"key":"7aa25f952566eaac","sense":"fa:کیف|noun|59ea4ada","pick":"wk_7303a19311fe","side":"gemini","reason":"nearest to the gloss: pleasure, option 5","model":"claude","date":"2026-12-25"}
+{"key":"15008ca1ecc9eeeb","sense":"fa:گاز|noun|6a20d919","pick":"wk_797f46817ab2","side":"gemini","reason":"nearest to the gloss: bite, option 4","model":"claude","date":"2026-12-25"}
+{"key":"fc90e381c7e16a16","sense":"fa:گام|noun|60020d1b","pick":"wk_88d3ae58a334","side":"gemini","reason":"nearest to the gloss: scale, option 4","model":"claude","date":"2026-12-25"}
+{"key":"1310a5947663acc2","sense":"fa:گاه|noun|2c5ad655","pick":"wk_52098e8ee7d9","side":"own","reason":"a post someone holds, not a location","model":"claude","date":"2026-12-25"}
+{"key":"29f31c6830df6ca0","sense":"fa:گاه|noun|49bb8e40","pick":"wk_483853863731","side":"gemini","reason":"nearest to the gloss: throne, option 3","model":"claude","date":"2026-12-25"}
+{"key":"164aaca280525853","sense":"fa:گاه|noun|a927379e","pick":"wk_466c3bba1159","side":"gemini","reason":"nearest to the gloss: place, option 3","model":"claude","date":"2026-12-25"}
+{"key":"8bf3ed6c938fc8af","sense":"fa:گاه|noun|e476e2ec","pick":"wk_3d86f1b291a8","side":"gemini","reason":"nearest to the gloss: status, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a92f311f260d51eb","sense":"fa:گذشتن|verb|3590d2ba","pick":"wk_e8b4b9e3b28f","side":"gemini","reason":"nearest to the gloss: surpass, option 5","model":"claude","date":"2026-12-25"}
+{"key":"7170c23ca061706b","sense":"fa:گذشتن|verb|eaf21307","pick":"wk_ba22839885d7","side":"gemini","reason":"nearest to the gloss: pass away, option 3","model":"claude","date":"2026-12-25"}
+{"key":"3c1d70cbbe154238","sense":"fa:گذشته|noun|481e95e1","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"45b1d163c380fcbf","sense":"fa:گر|noun|be00b8cd","pick":"wk_fa1265005398","side":"gemini","reason":"nearest to the gloss: burn, option 5","model":"claude","date":"2026-12-25"}
+{"key":"6da70c46df14b428","sense":"fa:گرایش|noun|8f046aa0","pick":"wk_169923c81b6f","side":"gemini","reason":"nearest to the gloss: sexual orientation, option 5","model":"claude","date":"2026-12-25"}
+{"key":"5eaf0d413e479c83","sense":"fa:گردش|noun|4c16d48d","pick":null,"side":"own","reason":"turning in general, not machining or fast spinning","model":"claude","date":"2026-12-25"}
+{"key":"1544463b22ac4211","sense":"fa:گرس|noun|9d6e658c","pick":"wk_17c863a816ab","side":"gemini","reason":"nearest to the gloss: braid, option 4","model":"claude","date":"2026-12-25"}
+{"key":"5e484845ca109a84","sense":"fa:گرس|noun|e0b0ba1b","pick":"wk_705b4483d0ad","side":"workers","reason":"nearest to the gloss: curl, option 3","model":"claude","date":"2026-12-25"}
+{"key":"2136696ff2462656","sense":"fa:گرم|adj|37191d1c","pick":"wk_45c1342b2814","side":"workers","reason":"nearest to the gloss: passionate, option 2","model":"claude","date":"2026-12-25"}
+{"key":"f08a69ab22d5c216","sense":"fa:گشتن|verb|52eba2c1","pick":"wk_53240b6fc604","side":"workers","reason":"nearest to the gloss: wander, option 1","model":"claude","date":"2026-12-25"}
+{"key":"6b8c97bed08db8f3","sense":"fa:گل کردن|verb|b3ae0cbe","pick":"wk_2fbbde5b8c38","side":"workers","reason":"nearest to the gloss: extinguish, option 4","model":"claude","date":"2026-12-25"}
+{"key":"460baa62c0d0da89","sense":"fa:گل کردن|verb|d0f92a70","pick":"wk_35dc807571dd","side":"gemini","reason":"nearest to the gloss: turn off, option 3","model":"claude","date":"2026-12-25"}
+{"key":"f0d7fa9e770d7798","sense":"fa:گل|noun|2ab5de21","pick":"wk_1466404a5e4a","side":"gemini","reason":"nearest to the gloss: lair, option 5","model":"claude","date":"2026-12-25"}
+{"key":"7774b4ac58d3af6a","sense":"fa:گورکانی|noun|74bdbcfb","pick":"wk_4dea74cb80fb","side":"gemini","reason":"nearest to the gloss: Moghul, option 1","model":"claude","date":"2026-12-25"}
+{"key":"597c134ce6c912fe","sense":"fa:گوشه|noun|11a9215e","pick":"wk_3b7e6addbe53","side":"gemini","reason":"nearest to the gloss: angle, option 6","model":"claude","date":"2026-12-25"}
+{"key":"65ce8d4d43b92e69","sense":"fa:گون|noun|79d41a47","pick":"wd_Q1075","side":"gemini","reason":"nearest to the gloss: colour, option 2","model":"claude","date":"2026-12-25"}
+{"key":"db7672a1f273e8de","sense":"fa:گوناگون|adj|70ab12ee","pick":"wk_effd91db517f","side":"gemini","reason":"nearest to the gloss: diverse, option 2","model":"claude","date":"2026-12-25"}
+{"key":"4d4dfb9c0c1b9edd","sense":"fa:گویا|adj|4c3eef13","pick":null,"side":"own","reason":"able to speak, not chatty","model":"claude","date":"2026-12-25"}
+{"key":"eafeed26f85e6f82","sense":"fa:گیر|noun|e0fd627f","pick":"wk_bfb5a476af2b","side":"gemini","reason":"nearest to the gloss: grasp, option 4","model":"claude","date":"2026-12-25"}
+{"key":"a70b2eaf9bc73bc3","sense":"fa:گیس|noun|8989b594","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"3e9b5d4ea22ee689","sense":"fa:یاس|noun|acb7c796","pick":"wk_df6f9693efbb","side":"gemini","reason":"nearest to the gloss: lilac, option 6","model":"claude","date":"2026-12-25"}
+{"key":"753f83f4abda046d","sense":"fa:یحیی|name|327b1050","pick":"wk_50500ab671fa","side":"gemini","reason":"nearest to the gloss: John, option 1","model":"claude","date":"2026-12-25"}
+{"key":"bf430341b0717ef7","sense":"fa:یعقوب|name|7296377e","pick":null,"side":"workers","reason":"no option carries this meaning","model":"claude","date":"2026-12-25"}
+{"key":"99fd3901a55b59a4","sense":"fa:یوسف|name|49f19194","pick":null,"side":"own","reason":"a different Joseph","model":"claude","date":"2026-12-25"}
+{"key":"03810d6d0b26e0c2","sense":"fa:نگاه کردن|verb|0adc1516","pick":"nel_801","side":"workers","reason":"nearest to the gloss: look at, option 1","model":"claude","date":"2026-12-25","carried_from":"a7b1207361cb8b77"}
+{"key":"f5e4f87404bf13e9","sense":"fa:نگاه کردن|verb|1b0f43e7","pick":"wk_4d0fac7828ba","side":"gemini","reason":"nearest to the gloss: take care, option 6","model":"claude","date":"2026-12-25","carried_from":"8ce4b096e2cb41fe"}

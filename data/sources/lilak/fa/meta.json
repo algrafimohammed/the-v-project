@@ -1,0 +1,18 @@
+{
+  "source": "Lilak",
+  "license": "Apache 2.0 (Lilak, Mostafa Sedaghat Joo)",
+  "lang": "fa",
+  "url": "https://raw.githubusercontent.com/b00f/lilak/4f1f426113e764ea099865232fd5e0fa34563c60/src/data/",
+  "words": 40646,
+  "with_forms": 41366,
+  "verbs_with_forms": 408,
+  "forms": 815870,
+  "entries": 43844,
+  "files": [
+    {
+      "name": "fa-001.jsonl",
+      "bytes": 21590636,
+      "rows": 43844
+    }
+  ]
+}

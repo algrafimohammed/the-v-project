@@ -1,0 +1,20 @@
+{
+  "source": "Morph-it!",
+  "license": "CC BY-SA 2.0, used under CC BY-SA 4.0 as it allows (Morph-it!, Marco Baroni and Eros Zanchetta); also LGPL",
+  "lang": "it",
+  "url": "https://docs.sslmit.unibo.it/lib/exe/fetch.php?media=resources:morph-it.tgz",
+  "version": "0.4.8",
+  "forms": 297564,
+  "left_out": {
+    "joined_pronoun_forms": 11366,
+    "past_form_cap": 56937
+  },
+  "entries": 27570,
+  "files": [
+    {
+      "name": "it-001.jsonl",
+      "bytes": 5574991,
+      "rows": 27570
+    }
+  ]
+}

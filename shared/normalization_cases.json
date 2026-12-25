@@ -1,0 +1,23 @@
+{
+  "description": "Search-key cases shared by the Python pipeline and the web app. Both must give the same key for every input.",
+  "cases": [
+    {"input": "عَيْن", "key": "عين", "why": "Arabic diacritics are removed"},
+    {"input": "العــين", "key": "العين", "why": "tatweel is removed"},
+    {"input": "أرض", "key": "ارض", "why": "hamza on alef folds to alef"},
+    {"input": "إسلام", "key": "اسلام", "why": "hamza under alef folds to alef"},
+    {"input": "آب", "key": "اب", "why": "madda alef folds to alef"},
+    {"input": "مستشفى", "key": "مستشفي", "why": "alef maqsura folds to yeh"},
+    {"input": "مدرسة", "key": "مدرسه", "why": "teh marbuta folds to heh"},
+    {"input": "رِسالة", "key": "رساله", "why": "diacritics and teh marbuta together"},
+    {"input": "کلید", "key": "كليد", "why": "Persian keheh and yeh fold to the same key as Arabic kaf and yeh"},
+    {"input": "كليد", "key": "كليد", "why": "Arabic kaf and yeh typed for a Persian word give the same key"},
+    {"input": "چشم‌ها", "key": "چشمها", "why": "Persian half-space (ZWNJ) is removed"},
+    {"input": "لطفاً", "key": "لطفا", "why": "tanwin is removed"},
+    {"input": "perché", "key": "perche", "why": "Italian accents are removed"},
+    {"input": "Città", "key": "citta", "why": "accents removed and lower case"},
+    {"input": "  Buon   Appetito! ", "key": "buon appetito", "why": "punctuation and extra spaces are removed"},
+    {"input": "ʿayn", "key": "ayn", "why": "transliteration marks are removed"},
+    {"input": "šams", "key": "sams", "why": "transliteration letters fold to plain Latin"},
+    {"input": "؟تفضّلْ", "key": "تفضل", "why": "Arabic question mark and shadda are removed"}
+  ]
+}

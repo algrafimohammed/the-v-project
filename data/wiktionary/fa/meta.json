@@ -1,0 +1,15 @@
+{
+  "lang": "fa",
+  "source": "https://kaikki.org/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl",
+  "license": "CC BY-SA 4.0 and GFDL (Wiktionary), extracted with wiktextract (MIT) by kaikki.org",
+  "entries_read": 20350,
+  "entries_kept": 20308,
+  "words": 15470,
+  "form_pointers": 2433,
+  "files": [
+    {
+      "name": "fa-001.jsonl",
+      "bytes": 5978367
+    }
+  ]
+}

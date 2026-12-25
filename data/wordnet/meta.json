@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "pwn": {
+      "name": "Princeton WordNet 3.0",
+      "license": "WordNet 3.0 license",
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip",
+      "home": "https://wordnet.princeton.edu/"
+    },
+    "oewn": {
+      "name": "Open English Wordnet 2026",
+      "license": "CC BY 4.0 (and the WordNet license for what it keeps from Princeton)",
+      "url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/31eff7383c1e4e23e795047ee6ffa5299cc21155/src/yaml/",
+      "home": "https://en-word.net/",
+      "ili_map": "https://raw.githubusercontent.com/globalwordnet/cili/a895d7ecb18019dda3443f98901e59d81ce8722b/ili-map-pwn30.tab"
+    },
+    "awn": {
+      "name": "Arabic WordNet",
+      "license": "CC BY-SA 3.0",
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/arb/wn-data-arb.tab",
+      "home": "http://globalwordnet.org/resources/arabic-wordnet/",
+      "lang": "ar"
+    },
+    "mwn": {
+      "name": "MultiWordNet",
+      "license": "CC BY 3.0",
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/ita/wn-data-ita.tab",
+      "home": "https://multiwordnet.fbk.eu/",
+      "lang": "it"
+    },
+    "iwn": {
+      "name": "ItalWordNet",
+      "license": "ODC-BY 1.0",
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/iwn/wn-data-ita.tab",
+      "home": "http://www.ilc.cnr.it/en/content/italwordnet",
+      "lang": "it"
+    },
+    "fwn": {
+      "name": "Persian WordNet",
+      "license": "no formal licence (author: free to use anywhere)",
+      "url": "https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/fas/wn-data-fas.tab",
+      "home": "http://www.pwn.ir",
+      "lang": "fa"
+    }
+  },
+  "counts": {
+    "awn:lemmas": 37303,
+    "awn:skipped-lemma": 30,
+    "fwn:lemmas": 30461,
+    "iwn:lemmas": 24127,
+    "iwn:skipped-lemma": 8,
+    "mwn:lemmas": 62051,
+    "mwn:skipped-lemma": 1082,
+    "oewn:same": 96743,
+    "oewn:updated": 3984,
+    "synsets": 47216,
+    "synsets:ar": 9912,
+    "synsets:fa": 17759,
+    "synsets:it": 38294,
+    "words:ar": 17751,
+    "words:fa": 17560,
+    "words:it": 46888
+  },
+  "files": [
+    {
+      "name": "synsets-001.jsonl",
+      "bytes": 12421310,
+      "rows": 47216
+    }
+  ]
+}

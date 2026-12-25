@@ -1,0 +1,28 @@
+{
+  "source": "wordfreq",
+  "version": "",
+  "license": "CC BY-SA 4.0 (wordfreq data, Robyn Speer and contributors)",
+  "url": "https://github.com/rspeer/wordfreq",
+  "langs": {
+    "ar": {
+      "wordlist": "large",
+      "words": 125119,
+      "bytes": 5652781
+    },
+    "en": {
+      "wordlist": "large",
+      "words": 89695,
+      "bytes": 3762820
+    },
+    "it": {
+      "wordlist": "large",
+      "words": 165723,
+      "bytes": 7198098
+    },
+    "fa": {
+      "wordlist": "small",
+      "words": 21863,
+      "bytes": 964152
+    }
+  }
+}

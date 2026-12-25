@@ -1,0 +1,38 @@
+name: review-main
+
+# Every 3 hours: puts the code that reached main since the last CodeRabbit review on one standing draft pull
+# request, and leaves a note there. The note wakes Claude, which asks CodeRabbit for the review: CodeRabbit
+# doesn't answer GitHub's own bot. With no new code it does nothing. It never changes main (.github/REVIEWS.md).
+
+on:
+  schedule:
+    - cron: "20 */3 * * *"
+  push:                 # and once when this job itself changes, which also makes its branches the first time
+    branches: [main]
+    paths: [.github/workflows/review-main.yml]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only say what it would do"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write        # the two coderabbit/ branches
+  pull-requests: write   # the note
+  checks: read           # whether the last review is finished
+
+concurrency:
+  group: review-main
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send main's new code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/review_main.py send ${{ inputs.dry_run && '--dry-run' || '' }}

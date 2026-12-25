@@ -1,0 +1,393 @@
+{
+  "source": "Wiktionary via kaikki.org (data/wiktionary/), the open wordnets (data/wordnet/), Wikidata lexemes and the Italian Wiktionary (data/sources/)",
+  "wiktionary_files": {
+    "ar": "https://kaikki.org/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl",
+    "en": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl",
+    "it": "https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl",
+    "fa": "https://kaikki.org/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl"
+  },
+  "license": "CC BY-SA 4.0 and GFDL (Wiktionary contributors); wordnets: see data/wordnet/README.md; Wikidata: CC0",
+  "confidence": {
+    "en:table-on-sense": 0.95,
+    "en:only-sense": 0.9,
+    "en:label": 0.75,
+    "en:table-on-word": 0.85,
+    "table+gloss": 0.9,
+    "table+gloss+label": 0.8,
+    "table+gloss-plain": 0.75,
+    "table+only-sense": 0.7,
+    "table+label": 0.6,
+    "gloss-names-word": 0.6,
+    "table-word-only": 0.8,
+    "wordnet+gloss": 0.85,
+    "wordnet+gloss+label": 0.75,
+    "wordnet+gloss-plain": 0.7,
+    "wordnet+only-sense": 0.7,
+    "wordnet+label": 0.55,
+    "wordnet-word-only": 0.75,
+    "en:wordnet-sense": 0.8,
+    "wikidata+gloss": 0.85,
+    "wikidata+gloss+label": 0.75,
+    "wikidata+gloss-plain": 0.7,
+    "wikidata+only-sense": 0.7,
+    "wikidata+label": 0.55,
+    "wikidata-word-only": 0.75,
+    "en:wikidata-sense": 0.8,
+    "northeuralex+gloss": 0.85,
+    "northeuralex+gloss+label": 0.75,
+    "northeuralex+gloss-plain": 0.7,
+    "northeuralex+only-sense": 0.7,
+    "northeuralex+label": 0.55,
+    "northeuralex-word-only": 0.75,
+    "en:northeuralex-sense": 0.8,
+    "itwikt+gloss": 0.8,
+    "itwikt+gloss+label": 0.7,
+    "itwikt+gloss-plain": 0.65,
+    "itwikt+only-sense": 0.65,
+    "itwikt+label": 0.5,
+    "itwikt-word-only": 0.7,
+    "en:itwikt-sense": 0.75,
+    "wikidata-sense": 0.85,
+    "northeuralex-sense": 0.85,
+    "itwikt+it-label": 0.65,
+    "itwikt+it-only-sense": 0.6
+  },
+  "wordnet_agrees": 0.05,
+  "source_penalty": {
+    "Arabic WordNet": 0.1,
+    "Persian WordNet": 0.25
+  },
+  "form_penalty": 0.1,
+  "coverage": {
+    "ar": {
+      "linked": 17640,
+      "links": 52180,
+      "method:gloss-names-word": 1346,
+      "method:itwikt+gloss": 5,
+      "method:itwikt+label": 2,
+      "method:itwikt+only-sense": 1,
+      "method:itwikt-word-only": 84,
+      "method:northeuralex+gloss": 232,
+      "method:northeuralex+gloss-plain": 11,
+      "method:northeuralex+label": 22,
+      "method:northeuralex+only-sense": 6,
+      "method:northeuralex-sense": 74,
+      "method:table+gloss": 14500,
+      "method:table+gloss+label": 407,
+      "method:table+gloss-plain": 174,
+      "method:table+label": 1696,
+      "method:table+only-sense": 1476,
+      "method:table-word-only": 16039,
+      "method:wikidata+gloss": 155,
+      "method:wikidata+gloss+label": 8,
+      "method:wikidata+gloss-plain": 3,
+      "method:wikidata+label": 20,
+      "method:wikidata+only-sense": 7,
+      "method:wikidata-sense": 33,
+      "method:wordnet+gloss": 4612,
+      "method:wordnet+gloss+label": 53,
+      "method:wordnet+gloss-plain": 80,
+      "method:wordnet+label": 1747,
+      "method:wordnet+only-sense": 468,
+      "method:wordnet-word-only": 8919,
+      "queue:ambiguous": 11199,
+      "queue:no-translation": 35953,
+      "senses": 64792,
+      "skipped:alternative-spelling": 1137,
+      "skipped:form-of": 34,
+      "skipped:pos": 174,
+      "word-links": 25042
+    },
+    "en": {
+      "linked": 83631,
+      "links": 96644,
+      "method:en:itwikt-sense": 529,
+      "method:en:label": 1401,
+      "method:en:northeuralex-sense": 255,
+      "method:en:only-sense": 24,
+      "method:en:table-on-sense": 74537,
+      "method:en:table-on-word": 3869,
+      "method:en:wikidata-sense": 3384,
+      "method:en:wordnet-sense": 12645,
+      "queue:no-table": 103640,
+      "senses": 187271,
+      "skipped:alternative-spelling": 1911,
+      "skipped:form-of": 37,
+      "skipped:pos": 1367,
+      "word-links": 3869
+    },
+    "it": {
+      "linked": 67842,
+      "links": 124151,
+      "method:gloss-names-word": 5470,
+      "method:itwikt+gloss": 834,
+      "method:itwikt+gloss-plain": 12,
+      "method:itwikt+it-label": 35,
+      "method:itwikt+it-only-sense": 332,
+      "method:itwikt+label": 83,
+      "method:itwikt+only-sense": 63,
+      "method:itwikt-word-only": 6,
+      "method:northeuralex+gloss": 300,
+      "method:northeuralex+gloss+label": 1,
+      "method:northeuralex+gloss-plain": 23,
+      "method:northeuralex+label": 20,
+      "method:northeuralex+only-sense": 12,
+      "method:northeuralex-sense": 35,
+      "method:table+gloss": 50796,
+      "method:table+gloss+label": 1191,
+      "method:table+gloss-plain": 496,
+      "method:table+label": 5150,
+      "method:table+only-sense": 5531,
+      "method:table-word-only": 14468,
+      "method:wikidata+gloss": 2701,
+      "method:wikidata+gloss+label": 51,
+      "method:wikidata+gloss-plain": 57,
+      "method:wikidata+label": 189,
+      "method:wikidata+only-sense": 239,
+      "method:wikidata-sense": 37,
+      "method:wikidata-word-only": 324,
+      "method:wordnet+gloss": 19887,
+      "method:wordnet+gloss+label": 303,
+      "method:wordnet+gloss-plain": 235,
+      "method:wordnet+label": 2621,
+      "method:wordnet+only-sense": 2061,
+      "method:wordnet-word-only": 10588,
+      "queue:ambiguous": 15401,
+      "queue:no-translation": 105217,
+      "senses": 188460,
+      "skipped:alternative-spelling": 8495,
+      "skipped:form-of": 33670,
+      "skipped:pos": 2504,
+      "word-links": 25386
+    },
+    "fa": {
+      "linked": 12139,
+      "links": 43821,
+      "method:gloss-names-word": 2383,
+      "method:itwikt+gloss": 16,
+      "method:itwikt+label": 1,
+      "method:itwikt-word-only": 59,
+      "method:northeuralex+gloss": 333,
+      "method:northeuralex+gloss-plain": 5,
+      "method:northeuralex+label": 21,
+      "method:northeuralex+only-sense": 20,
+      "method:northeuralex-sense": 223,
+      "method:table+gloss": 6961,
+      "method:table+gloss+label": 189,
+      "method:table+gloss-plain": 47,
+      "method:table+label": 518,
+      "method:table+only-sense": 701,
+      "method:table-word-only": 11341,
+      "method:wikidata+gloss": 37,
+      "method:wikidata+gloss+label": 1,
+      "method:wikidata+label": 3,
+      "method:wikidata+only-sense": 4,
+      "method:wikidata-sense": 393,
+      "method:wordnet+gloss": 2878,
+      "method:wordnet+gloss+label": 12,
+      "method:wordnet+gloss-plain": 6,
+      "method:wordnet+label": 664,
+      "method:wordnet+only-sense": 559,
+      "method:wordnet-word-only": 16446,
+      "queue:ambiguous": 3629,
+      "queue:no-translation": 23050,
+      "senses": 38818,
+      "skipped:alternative-spelling": 967,
+      "skipped:form-of": 84,
+      "skipped:pos": 258,
+      "word-links": 27846
+    }
+  },
+  "concepts": 104481,
+  "concepts_by_languages": {
+    "1": 6508,
+    "2": 65351,
+    "3": 21278,
+    "4": 11344
+  },
+  "translation_items": {
+    "items-ambiguous:ar": 4994,
+    "items-ambiguous:fa": 1803,
+    "items-ambiguous:it": 15993,
+    "items-unmatched:ar": 2068,
+    "items-unmatched:fa": 804,
+    "items-unmatched:it": 3180,
+    "items-word-only:ar": 16197,
+    "items-word-only:fa": 11349,
+    "items-word-only:it": 14468,
+    "items:ar": 42565,
+    "items:fa": 22716,
+    "items:it": 97490
+  },
+  "northeuralex": {
+    "added:ar": 345,
+    "added:en": 255,
+    "added:fa": 602,
+    "added:it": 391,
+    "ambiguous:ar": 251,
+    "ambiguous:fa": 176,
+    "ambiguous:it": 272,
+    "confirmed:ar": 542,
+    "confirmed:en": 24,
+    "confirmed:fa": 445,
+    "confirmed:it": 590,
+    "groups": 1016,
+    "matched-concepts": 651,
+    "new-concepts": 354
+  },
+  "wordnet": {
+    "added:ar": 15879,
+    "added:en": 12645,
+    "added:fa": 20565,
+    "added:it": 35695,
+    "ambiguous:ar": 13251,
+    "ambiguous:fa": 5992,
+    "ambiguous:it": 17105,
+    "confirmed:ar": 3145,
+    "confirmed:en": 13789,
+    "confirmed:fa": 1754,
+    "confirmed:it": 16911,
+    "groups": 47216,
+    "matched-concepts": 22765,
+    "new-concepts": 21105,
+    "unmatched:ar": 1295,
+    "unmatched:fa": 626,
+    "unmatched:it": 1956
+  },
+  "wikidata": {
+    "added:ar": 226,
+    "added:en": 3384,
+    "added:fa": 438,
+    "added:it": 3598,
+    "ambiguous:ar": 126,
+    "ambiguous:fa": 43,
+    "ambiguous:it": 1484,
+    "confirmed:ar": 371,
+    "confirmed:en": 4711,
+    "confirmed:fa": 195,
+    "confirmed:it": 6408,
+    "groups": 10691,
+    "matched-concepts": 6871,
+    "new-concepts": 3191,
+    "unmatched:it": 72
+  },
+  "itwikt": {
+    "added:ar": 92,
+    "added:en": 529,
+    "added:fa": 76,
+    "added:it": 1365,
+    "ambiguous:ar": 44,
+    "ambiguous:fa": 14,
+    "ambiguous:it": 2407,
+    "confirmed:ar": 183,
+    "confirmed:en": 4091,
+    "confirmed:fa": 138,
+    "confirmed:it": 11675,
+    "groups": 39095,
+    "matched-concepts": 16266,
+    "unmatched-groups": 22829,
+    "unmatched:ar": 25,
+    "unmatched:fa": 21,
+    "unmatched:it": 21
+  },
+  "new_words": {
+    "ar": {
+      "entries": 7760,
+      "senses": 14489,
+      "by_source": {
+        "northeuralex": 95,
+        "wikidata": 7665
+      }
+    },
+    "en": {
+      "entries": 21220,
+      "senses": 24993,
+      "by_source": {
+        "northeuralex": 56,
+        "wikidata": 21164
+      }
+    },
+    "it": {
+      "entries": 19571,
+      "senses": 21543,
+      "by_source": {
+        "itwikt": 17054,
+        "northeuralex": 167,
+        "wikidata": 2350
+      }
+    },
+    "fa": {
+      "entries": 13339,
+      "senses": 14366,
+      "by_source": {
+        "northeuralex": 230,
+        "wikidata": 13109
+      }
+    }
+  },
+  "files": {
+    "concepts": [
+      {
+        "name": "concepts-001.jsonl",
+        "bytes": 33256351,
+        "rows": 104481
+      }
+    ],
+    "ar/links": [
+      {
+        "name": "links-001.jsonl",
+        "bytes": 12536344,
+        "rows": 52180
+      }
+    ],
+    "ar/queue": [
+      {
+        "name": "queue-001.jsonl",
+        "bytes": 8167405,
+        "rows": 47152
+      }
+    ],
+    "en/links": [
+      {
+        "name": "links-001.jsonl",
+        "bytes": 27640285,
+        "rows": 96644
+      }
+    ],
+    "en/queue": [
+      {
+        "name": "queue-001.jsonl",
+        "bytes": 17384636,
+        "rows": 103640
+      }
+    ],
+    "it/links": [
+      {
+        "name": "links-001.jsonl",
+        "bytes": 28833025,
+        "rows": 124151
+      }
+    ],
+    "it/queue": [
+      {
+        "name": "queue-001.jsonl",
+        "bytes": 18039362,
+        "rows": 120618
+      }
+    ],
+    "fa/links": [
+      {
+        "name": "links-001.jsonl",
+        "bytes": 9776045,
+        "rows": 43821
+      }
+    ],
+    "fa/queue": [
+      {
+        "name": "queue-001.jsonl",
+        "bytes": 4106302,
+        "rows": 26679
+      }
+    ]
+  }
+}

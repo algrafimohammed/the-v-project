@@ -1,0 +1,2998 @@
+{
+  "pos": {
+    "label": {
+      "ar": "القسم النحوي",
+      "en": "Grammar",
+      "it": "Grammatica",
+      "fa": "نقش دستوری"
+    },
+    "values": {
+      "noun": {
+        "ar": "اسم",
+        "en": "noun",
+        "it": "nome",
+        "fa": "اسم"
+      },
+      "verb": {
+        "ar": "فعل",
+        "en": "verb",
+        "it": "verbo",
+        "fa": "فعل"
+      },
+      "adj": {
+        "ar": "صفة",
+        "en": "adjective",
+        "it": "aggettivo",
+        "fa": "صفت"
+      },
+      "adv": {
+        "ar": "ظرف",
+        "en": "adverb",
+        "it": "avverbio",
+        "fa": "قید"
+      },
+      "name": {
+        "ar": "اسم علم",
+        "en": "proper noun",
+        "it": "nome proprio",
+        "fa": "اسم خاص"
+      },
+      "pron": {
+        "ar": "ضمير",
+        "en": "pronoun",
+        "it": "pronome",
+        "fa": "ضمیر"
+      },
+      "prep": {
+        "ar": "حرف جر",
+        "en": "preposition",
+        "it": "preposizione",
+        "fa": "حرف اضافه"
+      },
+      "postp": {
+        "ar": "أداة لاحقة",
+        "en": "postposition",
+        "it": "posposizione",
+        "fa": "حرف اضافهٔ پسین"
+      },
+      "conj": {
+        "ar": "حرف عطف",
+        "en": "conjunction",
+        "it": "congiunzione",
+        "fa": "حرف ربط"
+      },
+      "intj": {
+        "ar": "أداة تعجّب",
+        "en": "interjection",
+        "it": "interiezione",
+        "fa": "صوت"
+      },
+      "num": {
+        "ar": "عدد",
+        "en": "numeral",
+        "it": "numerale",
+        "fa": "عدد"
+      },
+      "det": {
+        "ar": "مُحدِّد",
+        "en": "determiner",
+        "it": "determinante",
+        "fa": "تعیین‌کننده"
+      },
+      "article": {
+        "ar": "أداة تعريف",
+        "en": "article",
+        "it": "articolo",
+        "fa": "حرف تعریف"
+      },
+      "particle": {
+        "ar": "حرف",
+        "en": "particle",
+        "it": "particella",
+        "fa": "ادات"
+      },
+      "phrase": {
+        "ar": "عبارة",
+        "en": "phrase",
+        "it": "locuzione",
+        "fa": "عبارت"
+      },
+      "prep_phrase": {
+        "ar": "شبه جملة",
+        "en": "prepositional phrase",
+        "it": "locuzione preposizionale",
+        "fa": "گروه حرف اضافه‌ای"
+      },
+      "proverb": {
+        "ar": "مَثَل",
+        "en": "proverb",
+        "it": "proverbio",
+        "fa": "ضرب‌المثل"
+      },
+      "prefix": {
+        "ar": "سابقة",
+        "en": "prefix",
+        "it": "prefisso",
+        "fa": "پیشوند"
+      },
+      "suffix": {
+        "ar": "لاحقة",
+        "en": "suffix",
+        "it": "suffisso",
+        "fa": "پسوند"
+      },
+      "contraction": {
+        "ar": "صيغة مختصرة",
+        "en": "contraction",
+        "it": "contrazione",
+        "fa": "شکل کوتاه‌شده"
+      },
+      "symbol": {
+        "ar": "رمز",
+        "en": "symbol",
+        "it": "simbolo",
+        "fa": "نماد"
+      },
+      "other": {
+        "ar": "أخرى",
+        "en": "other",
+        "it": "altro",
+        "fa": "دیگر"
+      }
+    }
+  },
+  "usage": {
+    "label": {
+      "ar": "الاستعمال",
+      "en": "Use",
+      "it": "Uso",
+      "fa": "کاربرد"
+    },
+    "values": {
+      "everyday": {
+        "ar": "استعمال يومي",
+        "en": "everyday use",
+        "it": "uso quotidiano",
+        "fa": "کاربرد روزمره"
+      },
+      "informal": {
+        "ar": "كلام غير رسمي",
+        "en": "informal talk",
+        "it": "parlato informale",
+        "fa": "گفتار غیررسمی"
+      },
+      "formal": {
+        "ar": "كلام رسمي",
+        "en": "formal talk",
+        "it": "linguaggio formale",
+        "fa": "گفتار رسمی"
+      },
+      "workplace": {
+        "ar": "لغة العمل والاختصاص",
+        "en": "workplace talk",
+        "it": "linguaggio professionale",
+        "fa": "زبان کاری و تخصصی"
+      },
+      "literary": {
+        "ar": "كتابة أدبية",
+        "en": "literary writing",
+        "it": "scrittura letteraria",
+        "fa": "نوشتار ادبی"
+      },
+      "poetic": {
+        "ar": "كتابة شعرية",
+        "en": "poetic writing",
+        "it": "scrittura poetica",
+        "fa": "نوشتار شاعرانه"
+      },
+      "old": {
+        "ar": "قديم الاستعمال",
+        "en": "old-fashioned",
+        "it": "antiquato",
+        "fa": "قدیمی"
+      },
+      "dead": {
+        "ar": "معنى مُمات",
+        "en": "dead meaning",
+        "it": "significato morto",
+        "fa": "معنای منسوخ"
+      },
+      "rare": {
+        "ar": "نادر",
+        "en": "rare",
+        "it": "raro",
+        "fa": "کم‌کاربرد"
+      },
+      "offensive": {
+        "ar": "مسيء",
+        "en": "offensive",
+        "it": "offensivo",
+        "fa": "توهین‌آمیز"
+      }
+    }
+  },
+  "region": {
+    "label": {
+      "ar": "المنطقة / اللهجة",
+      "en": "Region / variety",
+      "it": "Area / varietà",
+      "fa": "منطقه / گونه"
+    },
+    "values": {
+      "msa": {
+        "ar": "الفصحى المعاصرة",
+        "en": "Modern Standard Arabic",
+        "it": "arabo standard moderno",
+        "fa": "عربی معیار"
+      },
+      "uk": {
+        "ar": "بريطانيا",
+        "en": "UK",
+        "it": "Regno Unito",
+        "fa": "بریتانیا"
+      },
+      "us": {
+        "ar": "الولايات المتحدة",
+        "en": "US",
+        "it": "Stati Uniti",
+        "fa": "آمریکا"
+      }
+    }
+  },
+  "period": {
+    "label": {
+      "ar": "الحقبة",
+      "en": "Period",
+      "it": "Epoca",
+      "fa": "دوره"
+    },
+    "values": {
+      "classical": {
+        "ar": "فصيح قديم",
+        "en": "classical",
+        "it": "classico",
+        "fa": "کلاسیک"
+      },
+      "archaic": {
+        "ar": "مهجور",
+        "en": "archaic",
+        "it": "arcaico",
+        "fa": "کهن"
+      },
+      "dated": {
+        "ar": "قديم الاستعمال",
+        "en": "dated",
+        "it": "datato",
+        "fa": "قدیمی"
+      },
+      "obsolete": {
+        "ar": "مُمات",
+        "en": "obsolete",
+        "it": "obsoleto",
+        "fa": "منسوخ"
+      }
+    }
+  },
+  "register": {
+    "label": {
+      "ar": "المستوى",
+      "en": "Register",
+      "it": "Registro",
+      "fa": "سطح زبان"
+    },
+    "values": {
+      "formal": {
+        "ar": "رسمي",
+        "en": "formal",
+        "it": "formale",
+        "fa": "رسمی"
+      },
+      "literary": {
+        "ar": "أدبي",
+        "en": "literary",
+        "it": "letterario",
+        "fa": "ادبی"
+      },
+      "poetic": {
+        "ar": "شعري",
+        "en": "poetic",
+        "it": "poetico",
+        "fa": "شاعرانه"
+      },
+      "informal": {
+        "ar": "غير رسمي",
+        "en": "informal",
+        "it": "informale",
+        "fa": "غیررسمی"
+      },
+      "colloquial": {
+        "ar": "عامّي",
+        "en": "colloquial",
+        "it": "colloquiale",
+        "fa": "محاوره‌ای"
+      },
+      "slang": {
+        "ar": "عامية دارجة",
+        "en": "slang",
+        "it": "gergale",
+        "fa": "عامیانه"
+      },
+      "vulgar": {
+        "ar": "مبتذل",
+        "en": "vulgar",
+        "it": "volgare",
+        "fa": "رکیک"
+      }
+    }
+  },
+  "domain": {
+    "label": {
+      "ar": "المجال",
+      "en": "Field",
+      "it": "Ambito",
+      "fa": "حوزه"
+    },
+    "values": {
+      "religious": {
+        "ar": "ديني",
+        "en": "religion",
+        "it": "religione",
+        "fa": "دینی"
+      },
+      "sport": {
+        "ar": "رياضة",
+        "en": "sport",
+        "it": "sport",
+        "fa": "ورزش"
+      },
+      "music": {
+        "ar": "موسيقى",
+        "en": "music",
+        "it": "musica",
+        "fa": "موسیقی"
+      },
+      "computing": {
+        "ar": "حوسبة",
+        "en": "computing",
+        "it": "informatica",
+        "fa": "رایانه"
+      },
+      "games": {
+        "ar": "ألعاب",
+        "en": "games",
+        "it": "giochi",
+        "fa": "بازی"
+      },
+      "chess": {
+        "ar": "شطرنج",
+        "en": "chess",
+        "it": "scacchi",
+        "fa": "شطرنج"
+      },
+      "botany": {
+        "ar": "علم النبات",
+        "en": "botany",
+        "it": "botanica",
+        "fa": "گیاه‌شناسی"
+      },
+      "astronomy": {
+        "ar": "فلك",
+        "en": "astronomy",
+        "it": "astronomia",
+        "fa": "نجوم"
+      },
+      "meteorology": {
+        "ar": "أرصاد جوية",
+        "en": "weather",
+        "it": "meteorologia",
+        "fa": "هواشناسی"
+      },
+      "geography": {
+        "ar": "جغرافيا",
+        "en": "geography",
+        "it": "geografia",
+        "fa": "جغرافیا"
+      },
+      "grammar": {
+        "ar": "نحو",
+        "en": "grammar",
+        "it": "grammatica",
+        "fa": "دستور زبان"
+      },
+      "linguistics": {
+        "ar": "لسانيات",
+        "en": "linguistics",
+        "it": "linguistica",
+        "fa": "زبان‌شناسی"
+      },
+      "literature": {
+        "ar": "أدب",
+        "en": "literature",
+        "it": "letteratura",
+        "fa": "ادبیات"
+      },
+      "education": {
+        "ar": "تعليم",
+        "en": "education",
+        "it": "istruzione",
+        "fa": "آموزش"
+      },
+      "electricity": {
+        "ar": "كهرباء",
+        "en": "electricity",
+        "it": "elettricità",
+        "fa": "برق"
+      },
+      "optics": {
+        "ar": "بصريات",
+        "en": "optics",
+        "it": "ottica",
+        "fa": "نورشناسی"
+      },
+      "chemistry": {
+        "ar": "كيمياء",
+        "en": "chemistry",
+        "it": "chimica",
+        "fa": "شیمی"
+      },
+      "medicine": {
+        "ar": "طب",
+        "en": "medicine",
+        "it": "medicina",
+        "fa": "پزشکی"
+      },
+      "cooking": {
+        "ar": "طبخ",
+        "en": "cooking",
+        "it": "cucina",
+        "fa": "آشپزی"
+      },
+      "finance": {
+        "ar": "مالية",
+        "en": "finance",
+        "it": "finanza",
+        "fa": "مالی"
+      },
+      "law": {
+        "ar": "قانون",
+        "en": "law",
+        "it": "diritto",
+        "fa": "حقوق"
+      },
+      "politics": {
+        "ar": "سياسة",
+        "en": "politics",
+        "it": "politica",
+        "fa": "سیاست"
+      },
+      "sciences": {
+        "ar": "العلوم",
+        "en": "sciences",
+        "it": "scienze",
+        "fa": "علوم"
+      },
+      "natural-sciences": {
+        "ar": "العلوم الطبيعية",
+        "en": "natural sciences",
+        "it": "scienze naturali",
+        "fa": "علوم طبیعی"
+      },
+      "physical-sciences": {
+        "ar": "العلوم الفيزيائية",
+        "en": "physical sciences",
+        "it": "scienze fisiche",
+        "fa": "علوم فیزیکی"
+      },
+      "lifestyle": {
+        "ar": "أسلوب الحياة",
+        "en": "lifestyle",
+        "it": "stile di vita",
+        "fa": "سبک زندگی"
+      },
+      "biology": {
+        "ar": "الأحياء",
+        "en": "biology",
+        "it": "biologia",
+        "fa": "زیست‌شناسی"
+      },
+      "mathematics": {
+        "ar": "الرياضيات",
+        "en": "mathematics",
+        "it": "matematica",
+        "fa": "ریاضیات"
+      },
+      "human-sciences": {
+        "ar": "العلوم الإنسانية",
+        "en": "human sciences",
+        "it": "scienze umane",
+        "fa": "علوم انسانی"
+      },
+      "engineering": {
+        "ar": "الهندسة",
+        "en": "engineering",
+        "it": "ingegneria",
+        "fa": "مهندسی"
+      },
+      "hobbies": {
+        "ar": "الهوايات",
+        "en": "hobbies",
+        "it": "hobby",
+        "fa": "سرگرمی‌ها"
+      },
+      "government": {
+        "ar": "الحكومة",
+        "en": "government",
+        "it": "governo",
+        "fa": "دولت"
+      },
+      "business": {
+        "ar": "الأعمال",
+        "en": "business",
+        "it": "affari",
+        "fa": "کسب‌وکار"
+      },
+      "transport": {
+        "ar": "النقل",
+        "en": "transport",
+        "it": "trasporti",
+        "fa": "حمل‌ونقل"
+      },
+      "anatomy": {
+        "ar": "التشريح",
+        "en": "anatomy",
+        "it": "anatomia",
+        "fa": "کالبدشناسی"
+      },
+      "physics": {
+        "ar": "الفيزياء",
+        "en": "physics",
+        "it": "fisica",
+        "fa": "فیزیک"
+      },
+      "entertainment": {
+        "ar": "الترفيه",
+        "en": "entertainment",
+        "it": "intrattenimento",
+        "fa": "سرگرمی"
+      },
+      "nautical": {
+        "ar": "الملاحة البحرية",
+        "en": "nautical",
+        "it": "nautica",
+        "fa": "دریانوردی"
+      },
+      "philosophy": {
+        "ar": "الفلسفة",
+        "en": "philosophy",
+        "it": "filosofia",
+        "fa": "فلسفه"
+      },
+      "pathology": {
+        "ar": "علم الأمراض",
+        "en": "pathology",
+        "it": "patologia",
+        "fa": "آسیب‌شناسی"
+      },
+      "organic-chemistry": {
+        "ar": "الكيمياء العضوية",
+        "en": "organic chemistry",
+        "it": "chimica organica",
+        "fa": "شیمی آلی"
+      },
+      "war": {
+        "ar": "الحرب",
+        "en": "war",
+        "it": "guerra",
+        "fa": "جنگ"
+      },
+      "military": {
+        "ar": "العسكرية",
+        "en": "military",
+        "it": "militare",
+        "fa": "نظامی"
+      },
+      "media": {
+        "ar": "الإعلام",
+        "en": "media",
+        "it": "media",
+        "fa": "رسانه"
+      },
+      "geology": {
+        "ar": "الجيولوجيا",
+        "en": "geology",
+        "it": "geologia",
+        "fa": "زمین‌شناسی"
+      },
+      "microbiology": {
+        "ar": "الأحياء الدقيقة",
+        "en": "microbiology",
+        "it": "microbiologia",
+        "fa": "میکروب‌شناسی"
+      },
+      "biochemistry": {
+        "ar": "الكيمياء الحيوية",
+        "en": "biochemistry",
+        "it": "biochimica",
+        "fa": "زیست‌شیمی"
+      },
+      "ball-games": {
+        "ar": "ألعاب الكرة",
+        "en": "ball games",
+        "it": "giochi con la palla",
+        "fa": "بازی‌های توپی"
+      },
+      "mysticism": {
+        "ar": "التصوف",
+        "en": "mysticism",
+        "it": "misticismo",
+        "fa": "عرفان"
+      },
+      "publishing": {
+        "ar": "النشر",
+        "en": "publishing",
+        "it": "editoria",
+        "fa": "نشر"
+      },
+      "zoology": {
+        "ar": "علم الحيوان",
+        "en": "zoology",
+        "it": "zoologia",
+        "fa": "جانورشناسی"
+      },
+      "christianity": {
+        "ar": "المسيحية",
+        "en": "Christianity",
+        "it": "cristianesimo",
+        "fa": "مسیحیت"
+      },
+      "mythology": {
+        "ar": "الأساطير",
+        "en": "mythology",
+        "it": "mitologia",
+        "fa": "اسطوره‌شناسی"
+      },
+      "islam": {
+        "ar": "الإسلام",
+        "en": "Islam",
+        "it": "islam",
+        "fa": "اسلام"
+      },
+      "arts": {
+        "ar": "الفنون",
+        "en": "arts",
+        "it": "arti",
+        "fa": "هنرها"
+      },
+      "architecture": {
+        "ar": "العمارة",
+        "en": "architecture",
+        "it": "architettura",
+        "fa": "معماری"
+      },
+      "inorganic-chemistry": {
+        "ar": "الكيمياء غير العضوية",
+        "en": "inorganic chemistry",
+        "it": "chimica inorganica",
+        "fa": "شیمی معدنی"
+      },
+      "geometry": {
+        "ar": "الهندسة الرياضية",
+        "en": "geometry",
+        "it": "geometria",
+        "fa": "هندسه"
+      },
+      "manufacturing": {
+        "ar": "التصنيع",
+        "en": "manufacturing",
+        "it": "manifattura",
+        "fa": "تولید"
+      },
+      "electrical-engineering": {
+        "ar": "الهندسة الكهربائية",
+        "en": "electrical engineering",
+        "it": "ingegneria elettrica",
+        "fa": "مهندسی برق"
+      },
+      "mineralogy": {
+        "ar": "علم المعادن",
+        "en": "mineralogy",
+        "it": "mineralogia",
+        "fa": "کانی‌شناسی"
+      },
+      "broadcasting": {
+        "ar": "البث",
+        "en": "broadcasting",
+        "it": "radiodiffusione",
+        "fa": "پخش"
+      },
+      "food": {
+        "ar": "الطعام",
+        "en": "food",
+        "it": "cibo",
+        "fa": "غذا"
+      },
+      "history": {
+        "ar": "التاريخ",
+        "en": "history",
+        "it": "storia",
+        "fa": "تاریخ"
+      },
+      "surgery": {
+        "ar": "الجراحة",
+        "en": "surgery",
+        "it": "chirurgia",
+        "fa": "جراحی"
+      },
+      "phonology": {
+        "ar": "علم الأصوات",
+        "en": "phonology",
+        "it": "fonologia",
+        "fa": "واج‌شناسی"
+      },
+      "economics": {
+        "ar": "الاقتصاد",
+        "en": "economics",
+        "it": "economia",
+        "fa": "اقتصاد"
+      },
+      "agriculture": {
+        "ar": "الزراعة",
+        "en": "agriculture",
+        "it": "agricoltura",
+        "fa": "کشاورزی"
+      },
+      "psychology": {
+        "ar": "علم النفس",
+        "en": "psychology",
+        "it": "psicologia",
+        "fa": "روان‌شناسی"
+      },
+      "art": {
+        "ar": "الفن",
+        "en": "art",
+        "it": "arte",
+        "fa": "هنر"
+      },
+      "fashion": {
+        "ar": "الأزياء",
+        "en": "fashion",
+        "it": "moda",
+        "fa": "مد"
+      },
+      "internet": {
+        "ar": "الإنترنت",
+        "en": "internet",
+        "it": "internet",
+        "fa": "اینترنت"
+      },
+      "technology": {
+        "ar": "تقنية",
+        "en": "technology",
+        "it": "tecnologia",
+        "fa": "فناوری"
+      },
+      "heraldry": {
+        "ar": "علم الشعارات",
+        "en": "heraldry",
+        "it": "araldica",
+        "fa": "نشان‌شناسی"
+      },
+      "pharmacology": {
+        "ar": "علم الأدوية",
+        "en": "pharmacology",
+        "it": "farmacologia",
+        "fa": "داروشناسی"
+      },
+      "electronics": {
+        "ar": "إلكترونيات",
+        "en": "electronics",
+        "it": "elettronica",
+        "fa": "الکترونیک"
+      },
+      "mechanics": {
+        "ar": "ميكانيكا",
+        "en": "mechanics",
+        "it": "meccanica",
+        "fa": "مکانیک"
+      },
+      "commerce": {
+        "ar": "تجارة",
+        "en": "commerce",
+        "it": "commercio",
+        "fa": "بازرگانی"
+      },
+      "physiology": {
+        "ar": "علم وظائف الأعضاء",
+        "en": "physiology",
+        "it": "fisiologia",
+        "fa": "فیزیولوژی"
+      },
+      "sociology": {
+        "ar": "علم الاجتماع",
+        "en": "sociology",
+        "it": "sociologia",
+        "fa": "جامعه‌شناسی"
+      },
+      "aeronautics": {
+        "ar": "طيران",
+        "en": "aviation",
+        "it": "aeronautica",
+        "fa": "هوانوردی"
+      },
+      "ornithology": {
+        "ar": "علم الطيور",
+        "en": "ornithology",
+        "it": "ornitologia",
+        "fa": "پرنده‌شناسی"
+      },
+      "statistics": {
+        "ar": "إحصاء",
+        "en": "statistics",
+        "it": "statistica",
+        "fa": "آمار"
+      },
+      "construction": {
+        "ar": "بناء",
+        "en": "construction",
+        "it": "edilizia",
+        "fa": "ساختمان"
+      },
+      "soccer": {
+        "ar": "كرة القدم",
+        "en": "football (soccer)",
+        "it": "calcio",
+        "fa": "فوتبال"
+      },
+      "entomology": {
+        "ar": "علم الحشرات",
+        "en": "entomology",
+        "it": "entomologia",
+        "fa": "حشره‌شناسی"
+      },
+      "card-games": {
+        "ar": "ألعاب الورق",
+        "en": "card games",
+        "it": "giochi di carte",
+        "fa": "بازی‌های ورق"
+      },
+      "navy": {
+        "ar": "بحرية حربية",
+        "en": "navy",
+        "it": "marina militare",
+        "fa": "نیروی دریایی"
+      },
+      "television": {
+        "ar": "تلفاز",
+        "en": "television",
+        "it": "televisione",
+        "fa": "تلویزیون"
+      },
+      "textiles": {
+        "ar": "منسوجات",
+        "en": "textiles",
+        "it": "tessili",
+        "fa": "نساجی"
+      },
+      "aerospace": {
+        "ar": "فضاء جوي",
+        "en": "aerospace",
+        "it": "aerospaziale",
+        "fa": "هوافضا"
+      },
+      "communications": {
+        "ar": "اتصالات",
+        "en": "communications",
+        "it": "comunicazioni",
+        "fa": "ارتباطات"
+      },
+      "biblical": {
+        "ar": "الكتاب المقدس",
+        "en": "Bible",
+        "it": "Bibbia",
+        "fa": "کتاب مقدس"
+      },
+      "electromagnetism": {
+        "ar": "كهرومغناطيسية",
+        "en": "electromagnetism",
+        "it": "elettromagnetismo",
+        "fa": "الکترومغناطیس"
+      },
+      "monarchy": {
+        "ar": "ملكية",
+        "en": "monarchy",
+        "it": "monarchia",
+        "fa": "پادشاهی"
+      },
+      "energy": {
+        "ar": "طاقة",
+        "en": "energy",
+        "it": "energia",
+        "fa": "انرژی"
+      },
+      "nobility": {
+        "ar": "نبالة",
+        "en": "nobility",
+        "it": "nobiltà",
+        "fa": "اشراف"
+      },
+      "clothing": {
+        "ar": "ملابس",
+        "en": "clothing",
+        "it": "abbigliamento",
+        "fa": "پوشاک"
+      },
+      "genetics": {
+        "ar": "علم الوراثة",
+        "en": "genetics",
+        "it": "genetica",
+        "fa": "ژنتیک"
+      },
+      "mammalogy": {
+        "ar": "علم الثدييات",
+        "en": "mammals",
+        "it": "teriologia",
+        "fa": "پستاندارشناسی"
+      },
+      "sexuality": {
+        "ar": "جنس",
+        "en": "sexuality",
+        "it": "sessualità",
+        "fa": "جنسی"
+      },
+      "anthropology": {
+        "ar": "علم الإنسان",
+        "en": "anthropology",
+        "it": "antropologia",
+        "fa": "انسان‌شناسی"
+      },
+      "weaponry": {
+        "ar": "أسلحة",
+        "en": "weapons",
+        "it": "armi",
+        "fa": "جنگ‌افزار"
+      },
+      "theater": {
+        "ar": "مسرح",
+        "en": "theatre",
+        "it": "teatro",
+        "fa": "تئاتر"
+      },
+      "metallurgy": {
+        "ar": "علم المعادن الفلزية",
+        "en": "metallurgy",
+        "it": "metallurgia",
+        "fa": "متالورژی"
+      },
+      "journalism": {
+        "ar": "صحافة",
+        "en": "journalism",
+        "it": "giornalismo",
+        "fa": "روزنامه‌نگاری"
+      },
+      "typography": {
+        "ar": "طباعة وخطوط",
+        "en": "typography",
+        "it": "tipografia",
+        "fa": "تایپوگرافی"
+      },
+      "cricket": {
+        "ar": "كريكت",
+        "en": "cricket",
+        "it": "cricket",
+        "fa": "کریکت"
+      },
+      "film": {
+        "ar": "سينما",
+        "en": "film",
+        "it": "cinema",
+        "fa": "سینما"
+      },
+      "programming": {
+        "ar": "برمجة",
+        "en": "programming",
+        "it": "programmazione",
+        "fa": "برنامه‌نویسی"
+      },
+      "phonetics": {
+        "ar": "صوتيات",
+        "en": "phonetics",
+        "it": "fonetica",
+        "fa": "آواشناسی"
+      },
+      "vehicles": {
+        "ar": "مركبات",
+        "en": "vehicles",
+        "it": "veicoli",
+        "fa": "وسایل نقلیه"
+      },
+      "photography": {
+        "ar": "تصوير",
+        "en": "photography",
+        "it": "fotografia",
+        "fa": "عکاسی"
+      },
+      "psychiatry": {
+        "ar": "طب نفسي",
+        "en": "psychiatry",
+        "it": "psichiatria",
+        "fa": "روان‌پزشکی"
+      },
+      "climatology": {
+        "ar": "علم المناخ",
+        "en": "climate",
+        "it": "climatologia",
+        "fa": "اقلیم‌شناسی"
+      },
+      "video-games": {
+        "ar": "ألعاب الفيديو",
+        "en": "video games",
+        "it": "videogiochi",
+        "fa": "بازی‌های ویدئویی"
+      },
+      "baseball": {
+        "ar": "بيسبول",
+        "en": "baseball",
+        "it": "baseball",
+        "fa": "بیسبال"
+      },
+      "automotive": {
+        "ar": "سيارات",
+        "en": "cars",
+        "it": "automobili",
+        "fa": "خودرو"
+      },
+      "ecology": {
+        "ar": "علم البيئة",
+        "en": "ecology",
+        "it": "ecologia",
+        "fa": "بوم‌شناسی"
+      },
+      "board-games": {
+        "ar": "ألعاب الطاولة",
+        "en": "board games",
+        "it": "giochi da tavolo",
+        "fa": "بازی‌های رومیزی"
+      },
+      "martial-arts": {
+        "ar": "فنون قتالية",
+        "en": "martial arts",
+        "it": "arti marziali",
+        "fa": "هنرهای رزمی"
+      },
+      "writing": {
+        "ar": "كتابة",
+        "en": "writing",
+        "it": "scrittura",
+        "fa": "نگارش"
+      },
+      "archaeology": {
+        "ar": "علم الآثار",
+        "en": "archaeology",
+        "it": "archeologia",
+        "fa": "باستان‌شناسی"
+      },
+      "tools": {
+        "ar": "أدوات",
+        "en": "tools",
+        "it": "attrezzi",
+        "fa": "ابزار"
+      },
+      "rail-transport": {
+        "ar": "سكك حديدية",
+        "en": "railways",
+        "it": "ferrovie",
+        "fa": "راه‌آهن"
+      },
+      "logic": {
+        "ar": "منطق",
+        "en": "logic",
+        "it": "logica",
+        "fa": "منطق"
+      },
+      "mining": {
+        "ar": "تعدين",
+        "en": "mining",
+        "it": "estrazione mineraria",
+        "fa": "معدن‌کاری"
+      },
+      "printing": {
+        "ar": "طباعة",
+        "en": "printing",
+        "it": "stampa",
+        "fa": "چاپ"
+      },
+      "arithmetic": {
+        "ar": "حساب",
+        "en": "arithmetic",
+        "it": "aritmetica",
+        "fa": "حساب"
+      },
+      "poetry": {
+        "ar": "شعر",
+        "en": "poetry",
+        "it": "poesia",
+        "fa": "شعر"
+      },
+      "cytology": {
+        "ar": "علم الخلايا",
+        "en": "cell biology",
+        "it": "citologia",
+        "fa": "یاخته‌شناسی"
+      },
+      "paleontology": {
+        "ar": "علم الأحافير",
+        "en": "fossils",
+        "it": "paleontologia",
+        "fa": "دیرینه‌شناسی"
+      },
+      "color": {
+        "ar": "ألوان",
+        "en": "colours",
+        "it": "colori",
+        "fa": "رنگ‌ها"
+      },
+      "algebra": {
+        "ar": "جبر",
+        "en": "algebra",
+        "it": "algebra",
+        "fa": "جبر"
+      },
+      "catholicism": {
+        "ar": "كاثوليكية",
+        "en": "Catholicism",
+        "it": "cattolicesimo",
+        "fa": "کاتولیک"
+      },
+      "astrology": {
+        "ar": "تنجيم",
+        "en": "astrology",
+        "it": "astrologia",
+        "fa": "طالع‌بینی"
+      },
+      "mechanical-engineering": {
+        "ar": "هندسة ميكانيكية",
+        "en": "mechanical engineering",
+        "it": "ingegneria meccanica",
+        "fa": "مهندسی مکانیک"
+      },
+      "telecommunications": {
+        "ar": "اتصالات عن بعد",
+        "en": "telecommunications",
+        "it": "telecomunicazioni",
+        "fa": "مخابرات"
+      },
+      "psychoanalysis": {
+        "ar": "تحليل نفسي",
+        "en": "psychoanalysis",
+        "it": "psicoanalisi",
+        "fa": "روان‌کاوی"
+      },
+      "ichthyology": {
+        "ar": "علم الأسماك",
+        "en": "fish",
+        "it": "ittiologia",
+        "fa": "ماهی‌شناسی"
+      },
+      "taxonomy": {
+        "ar": "تصنيف الأحياء",
+        "en": "taxonomy",
+        "it": "tassonomia",
+        "fa": "رده‌بندی"
+      },
+      "immunology": {
+        "ar": "علم المناعة",
+        "en": "immunology",
+        "it": "immunologia",
+        "fa": "ایمنی‌شناسی"
+      },
+      "social-science": {
+        "ar": "علوم اجتماعية",
+        "en": "social sciences",
+        "it": "scienze sociali",
+        "fa": "علوم اجتماعی"
+      },
+      "theology": {
+        "ar": "لاهوت وعقيدة",
+        "en": "theology",
+        "it": "teologia",
+        "fa": "الهیات"
+      },
+      "poker": {
+        "ar": "بوكر",
+        "en": "poker",
+        "it": "poker",
+        "fa": "پوکر"
+      },
+      "firearms": {
+        "ar": "أسلحة نارية",
+        "en": "firearms",
+        "it": "armi da fuoco",
+        "fa": "سلاح گرم"
+      },
+      "numismatics": {
+        "ar": "علم العملات",
+        "en": "coins",
+        "it": "numismatica",
+        "fa": "سکه‌شناسی"
+      },
+      "crafts": {
+        "ar": "حرف يدوية",
+        "en": "crafts",
+        "it": "artigianato",
+        "fa": "صنایع دستی"
+      },
+      "neuroscience": {
+        "ar": "علم الأعصاب",
+        "en": "neuroscience",
+        "it": "neuroscienze",
+        "fa": "علوم اعصاب"
+      },
+      "science-fiction": {
+        "ar": "خيال علمي",
+        "en": "science fiction",
+        "it": "fantascienza",
+        "fa": "علمی‌تخیلی"
+      },
+      "racing": {
+        "ar": "سباقات",
+        "en": "racing",
+        "it": "corse",
+        "fa": "مسابقه"
+      },
+      "carpentry": {
+        "ar": "نجارة",
+        "en": "carpentry",
+        "it": "falegnameria",
+        "fa": "نجاری"
+      },
+      "horses": {
+        "ar": "خيل",
+        "en": "horses",
+        "it": "cavalli",
+        "fa": "اسب"
+      },
+      "pets": {
+        "ar": "حيوانات أليفة",
+        "en": "pets",
+        "it": "animali domestici",
+        "fa": "حیوان خانگی"
+      },
+      "software": {
+        "ar": "برمجيات",
+        "en": "software",
+        "it": "software",
+        "fa": "نرم‌افزار"
+      },
+      "neurology": {
+        "ar": "طب الأعصاب",
+        "en": "neurology",
+        "it": "neurologia",
+        "fa": "مغز و اعصاب"
+      },
+      "dance": {
+        "ar": "رقص",
+        "en": "dance",
+        "it": "danza",
+        "fa": "رقص"
+      },
+      "mycology": {
+        "ar": "علم الفطريات",
+        "en": "fungi",
+        "it": "micologia",
+        "fa": "قارچ‌شناسی"
+      },
+      "graph-theory": {
+        "ar": "نظرية المخططات",
+        "en": "graph theory",
+        "it": "teoria dei grafi",
+        "fa": "نظریهٔ گراف"
+      },
+      "topology": {
+        "ar": "طوبولوجيا",
+        "en": "topology",
+        "it": "topologia",
+        "fa": "توپولوژی"
+      },
+      "law-enforcement": {
+        "ar": "شرطة",
+        "en": "police",
+        "it": "forze dell’ordine",
+        "fa": "پلیس"
+      },
+      "golf": {
+        "ar": "غولف",
+        "en": "golf",
+        "it": "golf",
+        "fa": "گلف"
+      },
+      "american-football": {
+        "ar": "كرة القدم الأمريكية",
+        "en": "American football",
+        "it": "football americano",
+        "fa": "فوتبال آمریکایی"
+      },
+      "cycling": {
+        "ar": "دراجات",
+        "en": "cycling",
+        "it": "ciclismo",
+        "fa": "دوچرخه‌سواری"
+      },
+      "athletics": {
+        "ar": "ألعاب القوى",
+        "en": "athletics",
+        "it": "atletica",
+        "fa": "دوومیدانی"
+      },
+      "fishing": {
+        "ar": "صيد السمك",
+        "en": "fishing",
+        "it": "pesca",
+        "fa": "ماهیگیری"
+      },
+      "basketball": {
+        "ar": "كرة السلة",
+        "en": "basketball",
+        "it": "pallacanestro",
+        "fa": "بسکتبال"
+      },
+      "graphical-user-interface": {
+        "ar": "واجهات الحاسوب",
+        "en": "computer screens",
+        "it": "interfacce grafiche",
+        "fa": "رابط گرافیکی"
+      },
+      "herpetology": {
+        "ar": "علم الزواحف",
+        "en": "reptiles",
+        "it": "erpetologia",
+        "fa": "خزنده‌شناسی"
+      },
+      "oncology": {
+        "ar": "طب الأورام",
+        "en": "cancer medicine",
+        "it": "oncologia",
+        "fa": "سرطان‌شناسی"
+      },
+      "veterinary": {
+        "ar": "طب بيطري",
+        "en": "veterinary medicine",
+        "it": "veterinaria",
+        "fa": "دامپزشکی"
+      },
+      "set-theory": {
+        "ar": "نظرية المجموعات",
+        "en": "set theory",
+        "it": "teoria degli insiemi",
+        "fa": "نظریهٔ مجموعه‌ها"
+      },
+      "accounting": {
+        "ar": "محاسبة",
+        "en": "accounting",
+        "it": "contabilità",
+        "fa": "حسابداری"
+      },
+      "marketing": {
+        "ar": "تسويق",
+        "en": "marketing",
+        "it": "marketing",
+        "fa": "بازاریابی"
+      },
+      "furniture": {
+        "ar": "أثاث",
+        "en": "furniture",
+        "it": "mobili",
+        "fa": "مبلمان"
+      },
+      "hunting": {
+        "ar": "صيد",
+        "en": "hunting",
+        "it": "caccia",
+        "fa": "شکار"
+      },
+      "banking": {
+        "ar": "مصارف",
+        "en": "banking",
+        "it": "banca",
+        "fa": "بانکداری"
+      },
+      "prosody": {
+        "ar": "عروض",
+        "en": "prosody",
+        "it": "metrica",
+        "fa": "عروض"
+      },
+      "fantasy": {
+        "ar": "خيال",
+        "en": "fantasy",
+        "it": "fantasy",
+        "fa": "فانتزی"
+      },
+      "ethnology": {
+        "ar": "علم الأعراق",
+        "en": "ethnology",
+        "it": "etnologia",
+        "fa": "قوم‌شناسی"
+      },
+      "tennis": {
+        "ar": "تنس",
+        "en": "tennis",
+        "it": "tennis",
+        "fa": "تنیس"
+      },
+      "pseudoscience": {
+        "ar": "علوم زائفة",
+        "en": "pseudoscience",
+        "it": "pseudoscienza",
+        "fa": "شبه‌علم"
+      },
+      "mathematical-analysis": {
+        "ar": "تحليل رياضي",
+        "en": "mathematical analysis",
+        "it": "analisi matematica",
+        "fa": "آنالیز ریاضی"
+      },
+      "gambling": {
+        "ar": "قمار",
+        "en": "gambling",
+        "it": "gioco d’azzardo",
+        "fa": "قمار"
+      },
+      "fencing": {
+        "ar": "مبارزة بالسيف",
+        "en": "fencing",
+        "it": "scherma",
+        "fa": "شمشیربازی"
+      },
+      "rugby": {
+        "ar": "رغبي",
+        "en": "rugby",
+        "it": "rugby",
+        "fa": "راگبی"
+      },
+      "neuroanatomy": {
+        "ar": "تشريح الجهاز العصبي",
+        "en": "neuroanatomy",
+        "it": "neuroanatomia",
+        "fa": "کالبدشناسی اعصاب"
+      },
+      "billiards": {
+        "ar": "بلياردو",
+        "en": "billiards",
+        "it": "biliardo",
+        "fa": "بیلیارد"
+      },
+      "zootomy": {
+        "ar": "تشريح الحيوان",
+        "en": "animal anatomy",
+        "it": "zootomia",
+        "fa": "کالبدشناسی جانوری"
+      },
+      "ecclesiastical": {
+        "ar": "شؤون الكنيسة",
+        "en": "church",
+        "it": "ecclesiastico",
+        "fa": "کلیسایی"
+      },
+      "dentistry": {
+        "ar": "طب الأسنان",
+        "en": "dentistry",
+        "it": "odontoiatria",
+        "fa": "دندان‌پزشکی"
+      },
+      "radio": {
+        "ar": "إذاعة",
+        "en": "radio",
+        "it": "radio",
+        "fa": "رادیو"
+      },
+      "horticulture": {
+        "ar": "بستنة",
+        "en": "gardening",
+        "it": "orticoltura",
+        "fa": "باغبانی"
+      },
+      "networking": {
+        "ar": "شبكات الحاسوب",
+        "en": "computer networks",
+        "it": "reti informatiche",
+        "fa": "شبکهٔ رایانه‌ای"
+      },
+      "horse-racing": {
+        "ar": "سباق الخيل",
+        "en": "horse racing",
+        "it": "ippica",
+        "fa": "اسب‌دوانی"
+      },
+      "climbing": {
+        "ar": "تسلق",
+        "en": "climbing",
+        "it": "arrampicata",
+        "fa": "کوه‌نوردی و صخره‌نوردی"
+      },
+      "beverages": {
+        "ar": "مشروبات",
+        "en": "drinks",
+        "it": "bevande",
+        "fa": "نوشیدنی‌ها"
+      },
+      "skating": {
+        "ar": "تزلج بالأحذية",
+        "en": "skating",
+        "it": "pattinaggio",
+        "fa": "اسکیت"
+      },
+      "boxing": {
+        "ar": "ملاكمة",
+        "en": "boxing",
+        "it": "pugilato",
+        "fa": "بوکس"
+      },
+      "motor-racing": {
+        "ar": "سباق السيارات",
+        "en": "motor racing",
+        "it": "automobilismo",
+        "fa": "اتومبیل‌رانی"
+      },
+      "number-theory": {
+        "ar": "نظرية الأعداد",
+        "en": "number theory",
+        "it": "teoria dei numeri",
+        "fa": "نظریهٔ اعداد"
+      },
+      "wrestling": {
+        "ar": "مصارعة",
+        "en": "wrestling",
+        "it": "lotta",
+        "fa": "کشتی"
+      },
+      "hydraulics": {
+        "ar": "هيدروليكا",
+        "en": "hydraulics",
+        "it": "idraulica",
+        "fa": "هیدرولیک"
+      },
+      "semantics": {
+        "ar": "علم الدلالة",
+        "en": "semantics",
+        "it": "semantica",
+        "fa": "معناشناسی"
+      },
+      "databases": {
+        "ar": "قواعد البيانات",
+        "en": "databases",
+        "it": "basi di dati",
+        "fa": "پایگاه داده"
+      },
+      "fiction": {
+        "ar": "أدب قصصي",
+        "en": "fiction",
+        "it": "narrativa",
+        "fa": "داستان"
+      },
+      "linear-algebra": {
+        "ar": "جبر خطي",
+        "en": "linear algebra",
+        "it": "algebra lineare",
+        "fa": "جبر خطی"
+      },
+      "bodybuilding": {
+        "ar": "كمال الأجسام",
+        "en": "bodybuilding",
+        "it": "culturismo",
+        "fa": "بدن‌سازی"
+      },
+      "ice-hockey": {
+        "ar": "هوكي الجليد",
+        "en": "ice hockey",
+        "it": "hockey su ghiaccio",
+        "fa": "هاکی روی یخ"
+      },
+      "computer-graphics": {
+        "ar": "رسوميات الحاسوب",
+        "en": "computer graphics",
+        "it": "grafica computerizzata",
+        "fa": "گرافیک رایانه‌ای"
+      },
+      "gymnastics": {
+        "ar": "جمباز",
+        "en": "gymnastics",
+        "it": "ginnastica",
+        "fa": "ژیمناستیک"
+      },
+      "computer-hardware": {
+        "ar": "عتاد الحاسوب",
+        "en": "computer hardware",
+        "it": "hardware",
+        "fa": "سخت‌افزار"
+      },
+      "cardiology": {
+        "ar": "طب القلب",
+        "en": "heart medicine",
+        "it": "cardiologia",
+        "fa": "قلب‌شناسی"
+      },
+      "category-theory": {
+        "ar": "نظرية الأصناف",
+        "en": "category theory",
+        "it": "teoria delle categorie",
+        "fa": "نظریهٔ رسته‌ها"
+      },
+      "zoroastrianism": {
+        "ar": "زرادشتية",
+        "en": "Zoroastrianism",
+        "it": "zoroastrismo",
+        "fa": "زرتشتی"
+      },
+      "calculus": {
+        "ar": "حساب التفاضل والتكامل",
+        "en": "calculus",
+        "it": "calcolo infinitesimale",
+        "fa": "حسابان"
+      },
+      "wine": {
+        "ar": "نبيذ",
+        "en": "wine",
+        "it": "enologia",
+        "fa": "شراب‌شناسی"
+      },
+      "weaving": {
+        "ar": "نسيج",
+        "en": "weaving",
+        "it": "tessitura",
+        "fa": "بافندگی"
+      },
+      "telephony": {
+        "ar": "هاتف",
+        "en": "telephones",
+        "it": "telefonia",
+        "fa": "تلفن"
+      },
+      "skiing": {
+        "ar": "تزلج على الثلج",
+        "en": "skiing",
+        "it": "sci",
+        "fa": "اسکی"
+      },
+      "biotechnology": {
+        "ar": "تقنية حيوية",
+        "en": "biotechnology",
+        "it": "biotecnologia",
+        "fa": "زیست‌فناوری"
+      },
+      "surfing": {
+        "ar": "ركوب الأمواج",
+        "en": "surfing",
+        "it": "surf",
+        "fa": "موج‌سواری"
+      },
+      "rowing": {
+        "ar": "تجديف",
+        "en": "rowing",
+        "it": "canottaggio",
+        "fa": "قایقرانی"
+      },
+      "trigonometry": {
+        "ar": "حساب المثلثات",
+        "en": "trigonometry",
+        "it": "trigonometria",
+        "fa": "مثلثات"
+      },
+      "cryptography": {
+        "ar": "تشفير",
+        "en": "cryptography",
+        "it": "crittografia",
+        "fa": "رمزنگاری"
+      },
+      "bridge": {
+        "ar": "بريدج",
+        "en": "bridge",
+        "it": "bridge",
+        "fa": "بریج"
+      },
+      "computing-theory": {
+        "ar": "نظرية الحوسبة",
+        "en": "theory of computing",
+        "it": "teoria della computazione",
+        "fa": "نظریهٔ محاسبات"
+      },
+      "metrology": {
+        "ar": "قياس",
+        "en": "measurement",
+        "it": "metrologia",
+        "fa": "اندازه‌شناسی"
+      },
+      "firefighting": {
+        "ar": "إطفاء الحرائق",
+        "en": "firefighting",
+        "it": "antincendio",
+        "fa": "آتش‌نشانی"
+      },
+      "road": {
+        "ar": "طرق",
+        "en": "roads",
+        "it": "strade",
+        "fa": "راه و جاده"
+      },
+      "buddhism": {
+        "ar": "بوذية",
+        "en": "Buddhism",
+        "it": "buddismo",
+        "fa": "بودایی"
+      },
+      "sewing": {
+        "ar": "خياطة",
+        "en": "sewing",
+        "it": "cucito",
+        "fa": "خیاطی"
+      },
+      "sufism": {
+        "ar": "تصوف",
+        "en": "Sufism",
+        "it": "sufismo",
+        "fa": "تصوف"
+      },
+      "folklore": {
+        "ar": "فلكلور",
+        "en": "folklore",
+        "it": "folclore",
+        "fa": "فرهنگ عامه"
+      },
+      "petrology": {
+        "ar": "علم الصخور",
+        "en": "rocks",
+        "it": "petrologia",
+        "fa": "سنگ‌شناسی"
+      },
+      "weightlifting": {
+        "ar": "رفع الأثقال",
+        "en": "weightlifting",
+        "it": "sollevamento pesi",
+        "fa": "وزنه‌برداری"
+      },
+      "orthography": {
+        "ar": "إملاء",
+        "en": "spelling",
+        "it": "ortografia",
+        "fa": "املا"
+      },
+      "philately": {
+        "ar": "طوابع",
+        "en": "stamps",
+        "it": "filatelia",
+        "fa": "تمبرشناسی"
+      },
+      "cellular-automata": {
+        "ar": "آليات خلوية",
+        "en": "cellular automata",
+        "it": "automi cellulari",
+        "fa": "اتوماتای یاخته‌ای"
+      },
+      "ophthalmology": {
+        "ar": "طب العيون",
+        "en": "eye medicine",
+        "it": "oculistica",
+        "fa": "چشم‌پزشکی"
+      },
+      "bdsm": {
+        "ar": "بي دي إس إم",
+        "en": "BDSM",
+        "it": "BDSM",
+        "fa": "بی‌دی‌اس‌ام"
+      },
+      "equestrianism": {
+        "ar": "فروسية",
+        "en": "horse riding",
+        "it": "equitazione",
+        "fa": "سوارکاری"
+      },
+      "cartography": {
+        "ar": "رسم الخرائط",
+        "en": "maps",
+        "it": "cartografia",
+        "fa": "نقشه‌نگاری"
+      },
+      "alchemy": {
+        "ar": "خيمياء",
+        "en": "alchemy",
+        "it": "alchimia",
+        "fa": "کیمیاگری"
+      },
+      "insurance": {
+        "ar": "تأمين",
+        "en": "insurance",
+        "it": "assicurazioni",
+        "fa": "بیمه"
+      },
+      "professional-wrestling": {
+        "ar": "مصارعة المحترفين",
+        "en": "professional wrestling",
+        "it": "wrestling",
+        "fa": "کشتی کج"
+      },
+      "dermatology": {
+        "ar": "طب الجلد",
+        "en": "skin medicine",
+        "it": "dermatologia",
+        "fa": "پوست‌شناسی"
+      },
+      "metalworking": {
+        "ar": "تشغيل المعادن",
+        "en": "metalworking",
+        "it": "lavorazione dei metalli",
+        "fa": "فلزکاری"
+      },
+      "hydrology": {
+        "ar": "علم المياه",
+        "en": "hydrology",
+        "it": "idrologia",
+        "fa": "آب‌شناسی"
+      },
+      "curling": {
+        "ar": "كيرلنغ",
+        "en": "curling",
+        "it": "curling",
+        "fa": "کرلینگ"
+      },
+      "comics": {
+        "ar": "قصص مصورة",
+        "en": "comics",
+        "it": "fumetti",
+        "fa": "کمیک"
+      },
+      "algebraic-geometry": {
+        "ar": "هندسة جبرية",
+        "en": "algebraic geometry",
+        "it": "geometria algebrica",
+        "fa": "هندسهٔ جبری"
+      },
+      "narratology": {
+        "ar": "علم السرد",
+        "en": "storytelling",
+        "it": "narratologia",
+        "fa": "روایت‌شناسی"
+      },
+      "crystallography": {
+        "ar": "علم البلورات",
+        "en": "crystals",
+        "it": "cristallografia",
+        "fa": "بلورشناسی"
+      },
+      "parapsychology": {
+        "ar": "ما وراء علم النفس",
+        "en": "parapsychology",
+        "it": "parapsicologia",
+        "fa": "فراروان‌شناسی"
+      },
+      "surveying": {
+        "ar": "مساحة",
+        "en": "surveying",
+        "it": "topografia",
+        "fa": "نقشه‌برداری"
+      },
+      "malacology": {
+        "ar": "علم الرخويات",
+        "en": "molluscs",
+        "it": "malacologia",
+        "fa": "نرم‌تن‌شناسی"
+      },
+      "virology": {
+        "ar": "علم الفيروسات",
+        "en": "viruses",
+        "it": "virologia",
+        "fa": "ویروس‌شناسی"
+      },
+      "translation-studies": {
+        "ar": "ترجمة",
+        "en": "translation",
+        "it": "traduttologia",
+        "fa": "ترجمه‌شناسی"
+      },
+      "management": {
+        "ar": "إدارة",
+        "en": "management",
+        "it": "gestione aziendale",
+        "fa": "مدیریت"
+      },
+      "embryology": {
+        "ar": "علم الأجنة",
+        "en": "embryology",
+        "it": "embriologia",
+        "fa": "جنین‌شناسی"
+      },
+      "tourism": {
+        "ar": "سفر وسياحة",
+        "en": "travel",
+        "it": "turismo",
+        "fa": "سفر و گردشگری"
+      },
+      "cartomancy": {
+        "ar": "قراءة الورق",
+        "en": "tarot and card reading",
+        "it": "cartomanzia",
+        "fa": "فال ورق"
+      },
+      "swimming": {
+        "ar": "سباحة",
+        "en": "swimming",
+        "it": "nuoto",
+        "fa": "شنا"
+      },
+      "advertising": {
+        "ar": "إعلان",
+        "en": "advertising",
+        "it": "pubblicità",
+        "fa": "تبلیغات"
+      },
+      "masonry": {
+        "ar": "بناء بالحجر",
+        "en": "masonry",
+        "it": "muratura",
+        "fa": "بنایی"
+      },
+      "volleyball": {
+        "ar": "كرة الطائرة",
+        "en": "volleyball",
+        "it": "pallavolo",
+        "fa": "والیبال"
+      },
+      "espionage": {
+        "ar": "تجسس",
+        "en": "espionage",
+        "it": "spionaggio",
+        "fa": "جاسوسی"
+      },
+      "falconry": {
+        "ar": "صقارة",
+        "en": "falconry",
+        "it": "falconeria",
+        "fa": "بازداری"
+      },
+      "forestry": {
+        "ar": "حراجة",
+        "en": "forestry",
+        "it": "selvicoltura",
+        "fa": "جنگل‌داری"
+      },
+      "officialese": {
+        "ar": "لغة إدارية",
+        "en": "official language",
+        "it": "burocratese",
+        "fa": "زبان اداری"
+      },
+      "astrophysics": {
+        "ar": "فيزياء فلكية",
+        "en": "astrophysics",
+        "it": "astrofisica",
+        "fa": "اخترفیزیک"
+      },
+      "epidemiology": {
+        "ar": "علم الأوبئة",
+        "en": "epidemics",
+        "it": "epidemiologia",
+        "fa": "همه‌گیرشناسی"
+      },
+      "ideology": {
+        "ar": "أيديولوجيا",
+        "en": "ideology",
+        "it": "ideologia",
+        "fa": "ایدئولوژی"
+      },
+      "oceanography": {
+        "ar": "علم المحيطات",
+        "en": "oceans",
+        "it": "oceanografia",
+        "fa": "اقیانوس‌شناسی"
+      },
+      "lexicography": {
+        "ar": "صناعة المعاجم",
+        "en": "dictionaries",
+        "it": "lessicografia",
+        "fa": "فرهنگ‌نویسی"
+      },
+      "lutherie": {
+        "ar": "صناعة الآلات الوترية",
+        "en": "instrument making",
+        "it": "liuteria",
+        "fa": "سازسازی"
+      },
+      "bowling": {
+        "ar": "بولينغ",
+        "en": "bowling",
+        "it": "bowling",
+        "fa": "بولینگ"
+      },
+      "group-theory": {
+        "ar": "نظرية الزمر",
+        "en": "group theory",
+        "it": "teoria dei gruppi",
+        "fa": "نظریهٔ گروه‌ها"
+      },
+      "ethics": {
+        "ar": "أخلاق",
+        "en": "ethics",
+        "it": "etica",
+        "fa": "اخلاق"
+      },
+      "probability": {
+        "ar": "احتمالات",
+        "en": "probability",
+        "it": "probabilità",
+        "fa": "احتمالات"
+      },
+      "geopolitics": {
+        "ar": "جغرافيا سياسية",
+        "en": "geopolitics",
+        "it": "geopolitica",
+        "fa": "ژئوپلیتیک"
+      },
+      "cryptocurrency": {
+        "ar": "عملات رقمية",
+        "en": "cryptocurrency",
+        "it": "criptovalute",
+        "fa": "رمزارز"
+      },
+      "backgammon": {
+        "ar": "طاولة الزهر",
+        "en": "backgammon",
+        "it": "backgammon",
+        "fa": "تخته‌نرد"
+      },
+      "authorship": {
+        "ar": "تأليف",
+        "en": "authorship",
+        "it": "paternità letteraria",
+        "fa": "نویسندگی"
+      },
+      "knitting": {
+        "ar": "حياكة",
+        "en": "knitting",
+        "it": "lavoro a maglia",
+        "fa": "بافتنی"
+      },
+      "archery": {
+        "ar": "رماية بالقوس",
+        "en": "archery",
+        "it": "tiro con l’arco",
+        "fa": "تیراندازی با کمان"
+      },
+      "sailing": {
+        "ar": "إبحار",
+        "en": "sailing",
+        "it": "vela",
+        "fa": "قایق بادبانی"
+      },
+      "topography": {
+        "ar": "تضاريس",
+        "en": "land forms",
+        "it": "topografia del terreno",
+        "fa": "توپوگرافی"
+      },
+      "hematology": {
+        "ar": "طب الدم",
+        "en": "blood medicine",
+        "it": "ematologia",
+        "fa": "خون‌شناسی"
+      },
+      "acting": {
+        "ar": "تمثيل",
+        "en": "acting",
+        "it": "recitazione",
+        "fa": "بازیگری"
+      },
+      "glassblowing": {
+        "ar": "صناعة الزجاج",
+        "en": "glassmaking",
+        "it": "lavorazione del vetro",
+        "fa": "شیشه‌گری"
+      },
+      "shipbuilding": {
+        "ar": "بناء السفن",
+        "en": "shipbuilding",
+        "it": "costruzione navale",
+        "fa": "کشتی‌سازی"
+      },
+      "units-of-measure": {
+        "ar": "وحدات القياس",
+        "en": "units of measure",
+        "it": "unità di misura",
+        "fa": "یکاهای اندازه‌گیری"
+      },
+      "exercise": {
+        "ar": "تمارين",
+        "en": "exercise",
+        "it": "esercizio fisico",
+        "fa": "ورزش و تمرین"
+      },
+      "dice": {
+        "ar": "نرد",
+        "en": "dice",
+        "it": "dadi",
+        "fa": "تاس"
+      },
+      "teratology": {
+        "ar": "علم التشوهات",
+        "en": "birth defects",
+        "it": "teratologia",
+        "fa": "ناهنجاری‌شناسی"
+      },
+      "morphology": {
+        "ar": "صرف",
+        "en": "word structure",
+        "it": "morfologia",
+        "fa": "ساخت‌واژه"
+      },
+      "property": {
+        "ar": "ملكية العقار",
+        "en": "property",
+        "it": "proprietà",
+        "fa": "املاک"
+      },
+      "diving": {
+        "ar": "غوص",
+        "en": "diving",
+        "it": "immersioni",
+        "fa": "غواصی"
+      },
+      "juggling": {
+        "ar": "ألعاب الخفة",
+        "en": "juggling",
+        "it": "giocoleria",
+        "fa": "شعبده با گوی"
+      },
+      "jewelry": {
+        "ar": "حلي",
+        "en": "jewellery",
+        "it": "gioielleria",
+        "fa": "جواهرسازی"
+      },
+      "dramaturgy": {
+        "ar": "فن المسرحية",
+        "en": "drama",
+        "it": "drammaturgia",
+        "fa": "نمایش‌نامه‌نویسی"
+      },
+      "obstetrics": {
+        "ar": "طب التوليد",
+        "en": "childbirth medicine",
+        "it": "ostetricia",
+        "fa": "مامایی"
+      },
+      "phytopathology": {
+        "ar": "أمراض النبات",
+        "en": "plant diseases",
+        "it": "fitopatologia",
+        "fa": "بیماری گیاهان"
+      },
+      "planetology": {
+        "ar": "علم الكواكب",
+        "en": "planets",
+        "it": "planetologia",
+        "fa": "سیاره‌شناسی"
+      },
+      "volcanology": {
+        "ar": "علم البراكين",
+        "en": "volcanoes",
+        "it": "vulcanologia",
+        "fa": "آتشفشان‌شناسی"
+      },
+      "alternative-medicine": {
+        "ar": "طب بديل",
+        "en": "alternative medicine",
+        "it": "medicina alternativa",
+        "fa": "طب جایگزین"
+      },
+      "urology": {
+        "ar": "طب المسالك البولية",
+        "en": "urology",
+        "it": "urologia",
+        "fa": "اورولوژی"
+      },
+      "cosmetics": {
+        "ar": "تجميل",
+        "en": "cosmetics",
+        "it": "cosmetica",
+        "fa": "آرایشی"
+      },
+      "thermodynamics": {
+        "ar": "ديناميكا حرارية",
+        "en": "thermodynamics",
+        "it": "termodinamica",
+        "fa": "ترمودینامیک"
+      },
+      "farriery": {
+        "ar": "بيطرة الحوافر",
+        "en": "horseshoeing",
+        "it": "mascalcia",
+        "fa": "نعل‌بندی"
+      },
+      "paganism": {
+        "ar": "وثنية",
+        "en": "paganism",
+        "it": "paganesimo",
+        "fa": "پاگانیسم"
+      },
+      "intellectual-property": {
+        "ar": "ملكية فكرية",
+        "en": "intellectual property",
+        "it": "proprietà intellettuale",
+        "fa": "مالکیت فکری"
+      },
+      "signal-processing": {
+        "ar": "معالجة الإشارات",
+        "en": "signal processing",
+        "it": "elaborazione dei segnali",
+        "fa": "پردازش سیگنال"
+      },
+      "cosmology": {
+        "ar": "علم الكون",
+        "en": "cosmology",
+        "it": "cosmologia",
+        "fa": "کیهان‌شناسی"
+      },
+      "horology": {
+        "ar": "صناعة الساعات",
+        "en": "clocks",
+        "it": "orologeria",
+        "fa": "ساعت‌سازی"
+      },
+      "order-theory": {
+        "ar": "نظرية الترتيب",
+        "en": "order theory",
+        "it": "teoria degli ordini",
+        "fa": "نظریهٔ ترتیب"
+      },
+      "toxicology": {
+        "ar": "علم السموم",
+        "en": "poisons",
+        "it": "tossicologia",
+        "fa": "سم‌شناسی"
+      },
+      "lgbt": {
+        "ar": "إل جي بي تي",
+        "en": "LGBT",
+        "it": "LGBT",
+        "fa": "ال‌جی‌بی‌تی"
+      },
+      "birdwatching": {
+        "ar": "مراقبة الطيور",
+        "en": "birdwatching",
+        "it": "birdwatching",
+        "fa": "پرنده‌نگری"
+      },
+      "criminology": {
+        "ar": "علم الجريمة",
+        "en": "criminology",
+        "it": "criminologia",
+        "fa": "جرم‌شناسی"
+      },
+      "bookbinding": {
+        "ar": "تجليد الكتب",
+        "en": "bookbinding",
+        "it": "legatoria",
+        "fa": "صحافی کتاب"
+      },
+      "baking": {
+        "ar": "خبز",
+        "en": "baking",
+        "it": "panificazione",
+        "fa": "نانوایی"
+      },
+      "trading": {
+        "ar": "تداول",
+        "en": "trading",
+        "it": "trading",
+        "fa": "داد و ستد"
+      },
+      "gnosticism": {
+        "ar": "غنوصية",
+        "en": "Gnosticism",
+        "it": "gnosticismo",
+        "fa": "گنوسی"
+      },
+      "anime": {
+        "ar": "أنمي",
+        "en": "anime",
+        "it": "anime",
+        "fa": "انیمه"
+      },
+      "diplomacy": {
+        "ar": "دبلوماسية",
+        "en": "diplomacy",
+        "it": "diplomazia",
+        "fa": "دیپلماسی"
+      },
+      "academia": {
+        "ar": "حياة أكاديمية",
+        "en": "academic life",
+        "it": "mondo accademico",
+        "fa": "دانشگاهی"
+      },
+      "lichenology": {
+        "ar": "علم الأشنات",
+        "en": "lichens",
+        "it": "lichenologia",
+        "fa": "گلسنگ‌شناسی"
+      },
+      "lacrosse": {
+        "ar": "لاكروس",
+        "en": "lacrosse",
+        "it": "lacrosse",
+        "fa": "لاکراس"
+      },
+      "geomorphology": {
+        "ar": "علم شكل الأرض",
+        "en": "geomorphology",
+        "it": "geomorfologia",
+        "fa": "زمین‌ریخت‌شناسی"
+      },
+      "comedy": {
+        "ar": "كوميديا",
+        "en": "comedy",
+        "it": "commedia",
+        "fa": "کمدی"
+      },
+      "ceramics": {
+        "ar": "خزف",
+        "en": "ceramics",
+        "it": "ceramica",
+        "fa": "سرامیک"
+      },
+      "retail": {
+        "ar": "بيع بالتجزئة",
+        "en": "shops",
+        "it": "commercio al dettaglio",
+        "fa": "خرده‌فروشی"
+      },
+      "sociolinguistics": {
+        "ar": "لسانيات اجتماعية",
+        "en": "sociolinguistics",
+        "it": "sociolinguistica",
+        "fa": "جامعه‌شناسی زبان"
+      },
+      "snowboarding": {
+        "ar": "تزلج على اللوح",
+        "en": "snowboarding",
+        "it": "snowboard",
+        "fa": "اسنوبرد"
+      },
+      "information-science": {
+        "ar": "علم المعلومات",
+        "en": "information science",
+        "it": "scienza dell’informazione",
+        "fa": "علم اطلاعات"
+      },
+      "drugs": {
+        "ar": "مخدرات",
+        "en": "drugs",
+        "it": "droghe",
+        "fa": "مواد مخدر"
+      },
+      "complex-analysis": {
+        "ar": "تحليل مركب",
+        "en": "complex analysis",
+        "it": "analisi complessa",
+        "fa": "آنالیز مختلط"
+      },
+      "copyright": {
+        "ar": "حقوق النشر",
+        "en": "copyright",
+        "it": "diritto d’autore",
+        "fa": "حق نشر"
+      },
+      "money": {
+        "ar": "نقود",
+        "en": "money",
+        "it": "denaro",
+        "fa": "پول"
+      },
+      "healthcare": {
+        "ar": "رعاية صحية",
+        "en": "health care",
+        "it": "sanità",
+        "fa": "بهداشت و درمان"
+      },
+      "pornography": {
+        "ar": "إباحية",
+        "en": "pornography",
+        "it": "pornografia",
+        "fa": "هرزه‌نگاری"
+      },
+      "petrochemistry": {
+        "ar": "بتروكيماويات",
+        "en": "petrochemistry",
+        "it": "petrolchimica",
+        "fa": "پتروشیمی"
+      },
+      "taxation": {
+        "ar": "ضرائب",
+        "en": "taxes",
+        "it": "fisco",
+        "fa": "مالیات"
+      },
+      "game-theory": {
+        "ar": "نظرية الألعاب",
+        "en": "game theory",
+        "it": "teoria dei giochi",
+        "fa": "نظریهٔ بازی‌ها"
+      },
+      "roofing": {
+        "ar": "تسقيف",
+        "en": "roofing",
+        "it": "coperture edili",
+        "fa": "سقف‌سازی"
+      },
+      "communism": {
+        "ar": "شيوعية",
+        "en": "communism",
+        "it": "comunismo",
+        "fa": "کمونیسم"
+      },
+      "manga": {
+        "ar": "مانغا",
+        "en": "manga",
+        "it": "manga",
+        "fa": "مانگا"
+      },
+      "ufology": {
+        "ar": "أجسام طائرة مجهولة",
+        "en": "UFOs",
+        "it": "ufologia",
+        "fa": "یوفوشناسی"
+      },
+      "rocketry": {
+        "ar": "صواريخ",
+        "en": "rockets",
+        "it": "missilistica",
+        "fa": "موشک‌سازی"
+      },
+      "wicca": {
+        "ar": "ويكا",
+        "en": "Wicca",
+        "it": "Wicca",
+        "fa": "ویکا"
+      },
+      "seismology": {
+        "ar": "علم الزلازل",
+        "en": "earthquakes",
+        "it": "sismologia",
+        "fa": "زلزله‌شناسی"
+      },
+      "stock-market": {
+        "ar": "سوق الأسهم",
+        "en": "stock market",
+        "it": "borsa",
+        "fa": "بازار سهام"
+      },
+      "calligraphy": {
+        "ar": "خط",
+        "en": "calligraphy",
+        "it": "calligrafia",
+        "fa": "خوشنویسی"
+      },
+      "design": {
+        "ar": "تصميم",
+        "en": "design",
+        "it": "design",
+        "fa": "طراحی"
+      },
+      "protestantism": {
+        "ar": "بروتستانتية",
+        "en": "Protestantism",
+        "it": "protestantesimo",
+        "fa": "پروتستان"
+      },
+      "historiography": {
+        "ar": "كتابة التاريخ",
+        "en": "historiography",
+        "it": "storiografia",
+        "fa": "تاریخ‌نگاری"
+      },
+      "epigraphy": {
+        "ar": "علم النقوش",
+        "en": "inscriptions",
+        "it": "epigrafia",
+        "fa": "کتیبه‌شناسی"
+      },
+      "syntax": {
+        "ar": "نحو",
+        "en": "syntax",
+        "it": "sintassi",
+        "fa": "نحو"
+      },
+      "freemasonry": {
+        "ar": "ماسونية",
+        "en": "Freemasonry",
+        "it": "massoneria",
+        "fa": "فراماسونری"
+      },
+      "civil-engineering": {
+        "ar": "هندسة مدنية",
+        "en": "civil engineering",
+        "it": "ingegneria civile",
+        "fa": "مهندسی عمران"
+      },
+      "textual-criticism": {
+        "ar": "نقد النصوص",
+        "en": "textual criticism",
+        "it": "critica testuale",
+        "fa": "نقد متن"
+      },
+      "demography": {
+        "ar": "علم السكان",
+        "en": "demography",
+        "it": "demografia",
+        "fa": "جمعیت‌شناسی"
+      },
+      "plumbing": {
+        "ar": "سباكة",
+        "en": "plumbing",
+        "it": "impianti idraulici",
+        "fa": "لوله‌کشی"
+      },
+      "machining": {
+        "ar": "خراطة",
+        "en": "machining",
+        "it": "lavorazioni meccaniche",
+        "fa": "ماشین‌کاری"
+      },
+      "bacteriology": {
+        "ar": "علم البكتيريا",
+        "en": "bacteria",
+        "it": "batteriologia",
+        "fa": "باکتری‌شناسی"
+      },
+      "occult": {
+        "ar": "علوم خفية",
+        "en": "occult",
+        "it": "occulto",
+        "fa": "علوم غریبه"
+      },
+      "brewing": {
+        "ar": "صناعة الجعة",
+        "en": "brewing",
+        "it": "birrificazione",
+        "fa": "آبجوسازی"
+      },
+      "darts": {
+        "ar": "رمي السهام",
+        "en": "darts",
+        "it": "freccette",
+        "fa": "دارت"
+      },
+      "bullfighting": {
+        "ar": "مصارعة الثيران",
+        "en": "bullfighting",
+        "it": "tauromachia",
+        "fa": "گاوبازی"
+      },
+      "graffiti": {
+        "ar": "غرافيتي",
+        "en": "graffiti",
+        "it": "graffiti",
+        "fa": "گرافیتی"
+      },
+      "egyptology": {
+        "ar": "علم المصريات",
+        "en": "ancient Egypt",
+        "it": "egittologia",
+        "fa": "مصرشناسی"
+      },
+      "cryptozoology": {
+        "ar": "علم الحيوانات الخفية",
+        "en": "cryptozoology",
+        "it": "criptozoologia",
+        "fa": "نهان‌جانورشناسی"
+      },
+      "hip-hop": {
+        "ar": "هيب هوب",
+        "en": "hip-hop",
+        "it": "hip hop",
+        "fa": "هیپ‌هاپ"
+      },
+      "softball": {
+        "ar": "سوفتبول",
+        "en": "softball",
+        "it": "softball",
+        "fa": "سافت‌بال"
+      },
+      "mahjong": {
+        "ar": "ماه جونغ",
+        "en": "mahjong",
+        "it": "mahjong",
+        "fa": "ماژونگ"
+      },
+      "motorcycling": {
+        "ar": "دراجات نارية",
+        "en": "motorcycling",
+        "it": "motociclismo",
+        "fa": "موتورسواری"
+      },
+      "fortification": {
+        "ar": "تحصينات",
+        "en": "fortification",
+        "it": "fortificazioni",
+        "fa": "استحکامات"
+      },
+      "algebraic-topology": {
+        "ar": "طوبولوجيا جبرية",
+        "en": "algebraic topology",
+        "it": "topologia algebrica",
+        "fa": "توپولوژی جبری"
+      },
+      "epistemology": {
+        "ar": "نظرية المعرفة",
+        "en": "theory of knowledge",
+        "it": "epistemologia",
+        "fa": "معرفت‌شناسی"
+      },
+      "gynaecology": {
+        "ar": "طب النساء",
+        "en": "women’s medicine",
+        "it": "ginecologia",
+        "fa": "بیماری‌های زنان"
+      },
+      "fascism": {
+        "ar": "فاشية",
+        "en": "fascism",
+        "it": "fascismo",
+        "fa": "فاشیسم"
+      },
+      "web-design": {
+        "ar": "تصميم المواقع",
+        "en": "web design",
+        "it": "web design",
+        "fa": "طراحی وب"
+      },
+      "palaeography": {
+        "ar": "علم الخطوط القديمة",
+        "en": "old handwriting",
+        "it": "paleografia",
+        "fa": "خط‌شناسی کهن"
+      },
+      "paleogeography": {
+        "ar": "جغرافيا قديمة",
+        "en": "ancient geography of the Earth",
+        "it": "paleogeografia",
+        "fa": "جغرافیای دیرینه"
+      },
+      "xiangqi": {
+        "ar": "شطرنج صيني",
+        "en": "Chinese chess",
+        "it": "scacchi cinesi",
+        "fa": "شطرنج چینی"
+      },
+      "measure-theory": {
+        "ar": "نظرية القياس",
+        "en": "measure theory",
+        "it": "teoria della misura",
+        "fa": "نظریهٔ اندازه"
+      },
+      "scientology": {
+        "ar": "ساينتولوجيا",
+        "en": "Scientology",
+        "it": "Scientology",
+        "fa": "ساینتولوژی"
+      },
+      "shipping": {
+        "ar": "شحن",
+        "en": "shipping",
+        "it": "spedizioni",
+        "fa": "حمل و نقل کالا"
+      },
+      "information-theory": {
+        "ar": "نظرية المعلومات",
+        "en": "information theory",
+        "it": "teoria dell’informazione",
+        "fa": "نظریهٔ اطلاعات"
+      },
+      "dominoes": {
+        "ar": "دومينو",
+        "en": "dominoes",
+        "it": "domino",
+        "fa": "دومینو"
+      },
+      "squash": {
+        "ar": "إسكواش",
+        "en": "squash",
+        "it": "squash",
+        "fa": "اسکواش"
+      },
+      "shinto": {
+        "ar": "شنتوية",
+        "en": "Shinto",
+        "it": "shintoismo",
+        "fa": "شینتو"
+      },
+      "skateboarding": {
+        "ar": "تزلج بلوح ذي عجلات",
+        "en": "skateboarding",
+        "it": "skateboard",
+        "fa": "اسکیت‌برد"
+      },
+      "combinatorics": {
+        "ar": "توافقيات",
+        "en": "combinatorics",
+        "it": "combinatoria",
+        "fa": "ترکیبیات"
+      },
+      "systems-theory": {
+        "ar": "نظرية الأنظمة",
+        "en": "systems theory",
+        "it": "teoria dei sistemi",
+        "fa": "نظریهٔ سیستم‌ها"
+      },
+      "semiotics": {
+        "ar": "سيميائية",
+        "en": "signs and symbols",
+        "it": "semiotica",
+        "fa": "نشانه‌شناسی علائم"
+      },
+      "beekeeping": {
+        "ar": "تربية النحل",
+        "en": "beekeeping",
+        "it": "apicoltura",
+        "fa": "زنبورداری"
+      },
+      "telegraphy": {
+        "ar": "تلغراف",
+        "en": "telegraph",
+        "it": "telegrafia",
+        "fa": "تلگراف"
+      },
+      "histology": {
+        "ar": "علم الأنسجة",
+        "en": "body tissues",
+        "it": "istologia",
+        "fa": "بافت‌شناسی"
+      },
+      "endocrinology": {
+        "ar": "علم الغدد الصماء",
+        "en": "hormones",
+        "it": "endocrinologia",
+        "fa": "غدد درون‌ریز"
+      },
+      "audio": {
+        "ar": "صوت",
+        "en": "sound recording",
+        "it": "audio",
+        "fa": "صدا"
+      },
+      "emergency-medicine": {
+        "ar": "طب الطوارئ",
+        "en": "emergency medicine",
+        "it": "medicina d’urgenza",
+        "fa": "طب اورژانس"
+      },
+      "classical-studies": {
+        "ar": "دراسات كلاسيكية",
+        "en": "ancient Greece and Rome",
+        "it": "studi classici",
+        "fa": "مطالعات کلاسیک"
+      },
+      "smoking": {
+        "ar": "تدخين",
+        "en": "smoking",
+        "it": "fumo",
+        "fa": "دخانیات"
+      },
+      "ballistics": {
+        "ar": "علم المقذوفات",
+        "en": "ballistics",
+        "it": "balistica",
+        "fa": "پرتابه‌شناسی"
+      },
+      "engraving": {
+        "ar": "نقش وحفر",
+        "en": "engraving",
+        "it": "incisione",
+        "fa": "حکاکی"
+      },
+      "acrobatics": {
+        "ar": "ألعاب بهلوانية",
+        "en": "acrobatics",
+        "it": "acrobatica",
+        "fa": "آکروبات"
+      },
+      "caving": {
+        "ar": "استكشاف الكهوف",
+        "en": "caving",
+        "it": "speleologia",
+        "fa": "غارنوردی"
+      },
+      "handball": {
+        "ar": "كرة اليد",
+        "en": "handball",
+        "it": "pallamano",
+        "fa": "هندبال"
+      },
+      "dyeing": {
+        "ar": "صباغة",
+        "en": "dyeing",
+        "it": "tintura",
+        "fa": "رنگرزی"
+      },
+      "papermaking": {
+        "ar": "صناعة الورق",
+        "en": "papermaking",
+        "it": "fabbricazione della carta",
+        "fa": "کاغذسازی"
+      },
+      "socialism": {
+        "ar": "اشتراكية",
+        "en": "socialism",
+        "it": "socialismo",
+        "fa": "سوسیالیسم"
+      },
+      "phycology": {
+        "ar": "علم الطحالب",
+        "en": "algae",
+        "it": "ficologia",
+        "fa": "جلبک‌شناسی"
+      },
+      "radiology": {
+        "ar": "أشعة",
+        "en": "medical imaging",
+        "it": "radiologia",
+        "fa": "پرتوشناسی"
+      },
+      "arachnology": {
+        "ar": "علم العنكبيات",
+        "en": "spiders",
+        "it": "aracnologia",
+        "fa": "عنکبوت‌شناسی"
+      },
+      "pragmatics": {
+        "ar": "تداولية",
+        "en": "pragmatics",
+        "it": "pragmatica",
+        "fa": "کاربردشناسی زبان"
+      },
+      "gastroenterology": {
+        "ar": "طب الجهاز الهضمي",
+        "en": "digestive medicine",
+        "it": "gastroenterologia",
+        "fa": "گوارش"
+      },
+      "bibliography": {
+        "ar": "ببليوغرافيا",
+        "en": "bibliography",
+        "it": "bibliografia",
+        "fa": "کتاب‌شناسی"
+      },
+      "gerontology": {
+        "ar": "علم الشيخوخة",
+        "en": "ageing",
+        "it": "gerontologia",
+        "fa": "پیری‌شناسی"
+      },
+      "palynology": {
+        "ar": "علم حبوب اللقاح",
+        "en": "pollen",
+        "it": "palinologia",
+        "fa": "گرده‌شناسی"
+      },
+      "homeopathy": {
+        "ar": "معالجة مثلية",
+        "en": "homeopathy",
+        "it": "omeopatia",
+        "fa": "هومیوپاتی"
+      },
+      "vexillology": {
+        "ar": "علم الأعلام",
+        "en": "flags",
+        "it": "vessillologia",
+        "fa": "پرچم‌شناسی"
+      },
+      "gemology": {
+        "ar": "علم الأحجار الكريمة",
+        "en": "gems",
+        "it": "gemmologia",
+        "fa": "گوهرشناسی"
+      },
+      "nanotechnology": {
+        "ar": "تقنية النانو",
+        "en": "nanotechnology",
+        "it": "nanotecnologia",
+        "fa": "نانوفناوری"
+      },
+      "circus": {
+        "ar": "سيرك",
+        "en": "circus",
+        "it": "circo",
+        "fa": "سیرک"
+      },
+      "robotics": {
+        "ar": "روبوتات",
+        "en": "robotics",
+        "it": "robotica",
+        "fa": "رباتیک"
+      }
+    }
+  },
+  "function": {
+    "label": {
+      "ar": "الوظيفة",
+      "en": "Purpose",
+      "it": "Funzione",
+      "fa": "کارکرد"
+    },
+    "values": {
+      "greeting": {
+        "ar": "تحية",
+        "en": "greeting",
+        "it": "saluto",
+        "fa": "سلام و احوالپرسی"
+      },
+      "blessing": {
+        "ar": "دعاء",
+        "en": "blessing",
+        "it": "benedizione",
+        "fa": "دعای خیر"
+      },
+      "politeness": {
+        "ar": "مجاملة وأدب",
+        "en": "politeness",
+        "it": "cortesia",
+        "fa": "ادب و تعارف"
+      },
+      "intensifier": {
+        "ar": "تقوية للمعنى",
+        "en": "intensifier",
+        "it": "rafforzativo",
+        "fa": "تأکیدی"
+      },
+      "interjection": {
+        "ar": "تعجّب ونداء",
+        "en": "exclamation",
+        "it": "esclamazione",
+        "fa": "حرف ندا"
+      }
+    }
+  },
+  "source": {
+    "label": {
+      "ar": "المصدر",
+      "en": "Source",
+      "it": "Fonte",
+      "fa": "منبع"
+    },
+    "values": {
+      "ai_unreviewed": {
+        "ar": "ذكاء اصطناعي، لم يُراجَع",
+        "en": "AI unreviewed",
+        "it": "IA, non revisionato",
+        "fa": "هوش مصنوعی، بازبینی‌نشده"
+      },
+      "ai_reviewed": {
+        "ar": "ذكاء اصطناعي، رُوجِع",
+        "en": "AI reviewed",
+        "it": "IA, revisionato",
+        "fa": "هوش مصنوعی، بازبینی‌شده"
+      },
+      "dictionary": {
+        "ar": "معجم",
+        "en": "Dictionary",
+        "it": "dizionario",
+        "fa": "فرهنگ لغت"
+      },
+      "user": {
+        "ar": "إدخال مستخدم",
+        "en": "User input",
+        "it": "inserito da un utente",
+        "fa": "ورودی کاربر"
+      },
+      "author": {
+        "ar": "المؤلفون",
+        "en": "Authors",
+        "it": "autori",
+        "fa": "نویسندگان"
+      },
+      "unlinked": {
+        "ar": "لم يُربط بعد",
+        "en": "Not linked yet",
+        "it": "non ancora collegato",
+        "fa": "هنوز پیوند نخورده"
+      }
+    }
+  }
+}

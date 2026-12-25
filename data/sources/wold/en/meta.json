@@ -1,0 +1,24 @@
+{
+  "source": "World Loanword Database (WOLD)",
+  "license": "CC BY 4.0 (lexibank CLDF edition of WOLD, Haspelmath and Tadmor, eds.)",
+  "lang": "en",
+  "url": "https://raw.githubusercontent.com/lexibank/wold/1df62b9bdc7292b35982aea49b4d5bd1951f6f3e/cldf/",
+  "words": 1473,
+  "borrowed": 649,
+  "unmapped_languages": [
+    "Dharuk",
+    "Eastern Abenaki",
+    "French (Walloon)",
+    "Gaelic (Scottish)",
+    "Middle North Germanic",
+    "Narragansett"
+  ],
+  "entries": 1516,
+  "files": [
+    {
+      "name": "en-001.jsonl",
+      "bytes": 272033,
+      "rows": 1516
+    }
+  ]
+}

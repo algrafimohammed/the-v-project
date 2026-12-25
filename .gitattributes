@@ -1,0 +1,13 @@
+# Keep line endings as LF everywhere, so data files hash the same on Windows,
+# macOS and Linux and the pipeline's in-place edits make one-line diffs.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+
+# The AI review's files. A daily run commits its results after hours of work, and other changes
+# may reach main meanwhile. Append-only vote, check and translation files keep both sides' lines;
+# meta.json and quality.json keep main's copy and usage.json the run's. The run then rebuilds the files ai-decide writes (see the workflow).
+data/ai/**/*.jsonl merge=union
+data/ai/**/meta.json merge=ours
+data/ai/**/quality.json merge=ours
+data/ai/usage.json merge=mine

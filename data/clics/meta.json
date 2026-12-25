@@ -1,0 +1,14 @@
+{
+  "source": "CLICS⁴ v1.0",
+  "license": "CC BY 4.0 (CLICS⁴, Tjuka, Forkel, Rzymski and List 2026, https://doi.org/10.5281/zenodo.16900179)",
+  "url": "https://raw.githubusercontent.com/clics/clics4/1ddece619d026d7fc11a4dcab3fa71ecd059efe7/cldf/",
+  "min_families": 2,
+  "concepts": 1730,
+  "colexifications": 8458,
+  "in_our_languages": {
+    "ar": 41,
+    "en": 90,
+    "it": 70,
+    "fa": 199
+  }
+}

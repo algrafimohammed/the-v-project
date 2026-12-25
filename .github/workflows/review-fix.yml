@@ -1,0 +1,102 @@
+name: review-fix
+
+# The gate for small fixes from the regular reviews (branches named claude/review-fix-..., see .github/REVIEWS.md).
+# A fix goes into main by itself only when it cannot change anything a visitor gets:
+#   gate       it touches only code and tests, adds no file, weakens no test, and leaves the pipeline's work as it is
+#   same-site  the site built with it is the same, file for file, as the site built without it
+#   merge      every other check passed too
+# Anything else stops here and waits for the owner. The scripts always come from main, not from the fix.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-fix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    if: startsWith(github.head_ref, 'claude/review-fix-') && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+      - name: Only changes that need no question
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch -q origin "$HEAD_SHA"
+          python3 .github/scripts/review_main.py gate origin/main "$HEAD_SHA" --pull ${{ github.event.pull_request.number }}
+
+  same-site:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          path: with
+      - name: The same code without the fix
+        run: |
+          git -C with fetch -q origin main
+          git -C with worktree add -q ../without "$(git -C with merge-base origin/main HEAD)"
+          cp without/.github/scripts/still-clock.mjs "$RUNNER_TEMP/"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: with/web/package-lock.json
+      # Built once, for both sides: the gate has already made sure that the pipeline works as before.
+      - name: The word data
+        run: |
+          pip install -q -r without/pipeline/requirements.txt
+          (cd without/web && npm run data)
+          mkdir -p with/web/static
+          cp -al without/web/static/data with/web/static/data
+          cp -al without/build with/build
+      - name: Build both and compare
+        run: |
+          for side in with without; do
+            (cd $side/web && npm ci --no-audit --no-fund && NODE_OPTIONS="--import $RUNNER_TEMP/still-clock.mjs" npx vite build) || exit 1
+          done
+          diff -rq without/web/build with/web/build && echo "The built site is the same."
+
+  merge:
+    needs: [gate, same-site]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+      - name: Merge when every check passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWN_JOBS: gate,same-site,merge
+        run: python3 .github/scripts/review_main.py merge ${{ github.event.pull_request.number }} ${{ github.event.pull_request.head.sha }}

@@ -1,0 +1,1225 @@
+{"w":"آب","pos":"noun","src":"northeuralex","ipa":"/ɒːb/","s":[{"g":"water","gl":"en","item":"nel:63"}],"concepticon":"948"}
+{"w":"آب شدن","pos":"verb","src":"northeuralex","ipa":"/ɒːb_ʃodæn/","s":[{"g":"thaw","gl":"en","item":"nel:701"}],"concepticon":"2887"}
+{"w":"آب شدن","pos":"verb","src":"northeuralex","ipa":"/ɒːb_ʃodæn/","s":[{"g":"melt","gl":"en","item":"nel:702"}],"concepticon":"2334"}
+{"w":"آبی","pos":"adj","src":"northeuralex","ipa":"/ɒːbi/","s":[{"g":"blue","gl":"en","item":"nel:528"}],"concepticon":"837"}
+{"w":"آتش","pos":"noun","src":"northeuralex","ipa":"/ɒːtæʃ/","s":[{"g":"fire","gl":"en","item":"nel:70"}],"concepticon":"221"}
+{"w":"آتش","pos":"noun","src":"northeuralex","ipa":"/ɒːtæʃ/","s":[{"g":"campfire","gl":"en","item":"nel:291"}],"concepticon":"2986"}
+{"w":"آخر","pos":"adj","src":"northeuralex","ipa":"/ɒːxeɾ/","s":[{"g":"last","gl":"en","item":"nel:582"}],"concepticon":"1529"}
+{"w":"آخر","pos":"noun","src":"northeuralex","ipa":"/ɒːxeɾ/","s":[{"g":"end","gl":"en","item":"nel:276"}],"concepticon":"742"}
+{"w":"آدم","pos":"noun","src":"northeuralex","ipa":"/ɒːdæm/","s":[{"g":"human","gl":"en","item":"nel:192"}],"concepticon":"683"}
+{"w":"آرامش","pos":"noun","src":"northeuralex","ipa":"/ɒːɾɒːmeʃ/","s":[{"g":"calm","gl":"en","item":"nel:242"}],"concepticon":"3458"}
+{"w":"آرزو","pos":"noun","src":"northeuralex","ipa":"/ɒːɾezu/","s":[{"g":"wish","gl":"en","item":"nel:216"}]}
+{"w":"آرزو کردن","pos":"verb","src":"northeuralex","ipa":"/ɒːɾezu_kæɾdæn/","s":[{"g":"wish","gl":"en","item":"nel:902"}]}
+{"w":"آرنج","pos":"noun","src":"northeuralex","ipa":"/ɒːɾænd͡ʒ/","s":[{"g":"elbow","gl":"en","item":"nel:27"}],"concepticon":"981"}
+{"w":"آرواره","pos":"noun","src":"northeuralex","ipa":"/ɒːɾwɒːɾe/","s":[{"g":"jaw","gl":"en","item":"nel:15"}],"concepticon":"798"}
+{"w":"آستین","pos":"noun","src":"northeuralex","ipa":"/ɒːstin/","s":[{"g":"sleeve","gl":"en","item":"nel:374"}],"concepticon":"2953"}
+{"w":"آسمان","pos":"noun","src":"northeuralex","ipa":"/ɒːsmɒːn/","s":[{"g":"sky","gl":"en","item":"nel:56"}],"concepticon":"1732"}
+{"w":"آسیب","pos":"noun","src":"northeuralex","ipa":"/ɒːsib/","s":[{"g":"damage","gl":"en","item":"nel:444"}],"concepticon":"2947"}
+{"w":"آش","pos":"noun","src":"northeuralex","ipa":"/ɒːʃ/","s":[{"g":"soup","gl":"en","item":"nel:359"}],"concepticon":"1547"}
+{"w":"آشنا","pos":"adj","src":"northeuralex","ipa":"/ɒːʃnɒː/","s":[{"g":"familiar","gl":"en","item":"nel:570"}],"concepticon":"3005"}
+{"w":"آشپزی کردن","pos":"verb","src":"northeuralex","ipa":"/ɒːʃpæzi_kæɾdæn/","s":[{"g":"boil","gl":"en","item":"nel:961"}],"concepticon":"2492"}
+{"w":"آفتاب","pos":"noun","src":"northeuralex","ipa":"/ɒːftɒːb/","s":[{"g":"sun","gl":"en","item":"nel:57"}],"concepticon":"1343"}
+{"w":"آلوده","pos":"adj","src":"northeuralex","ipa":"/ɒːlude/","s":[{"g":"dirty","gl":"en","item":"nel:515"}],"concepticon":"1230"}
+{"w":"آماده کردن","pos":"verb","src":"northeuralex","ipa":"/ɒːmɒːde_kæɾdæn/","s":[{"g":"prepare","gl":"en","item":"nel:788"}],"concepticon":"2909"}
+{"w":"آماده کردن","pos":"verb","src":"northeuralex","ipa":"/ɒːmɒːde_kæɾdæn/","s":[{"g":"cook","gl":"en","item":"nel:960"}],"concepticon":"1100"}
+{"w":"آمدن","pos":"verb","src":"northeuralex","ipa":"/ɒːmædæn/","s":[{"g":"come","gl":"en","item":"nel:779"}],"concepticon":"1446"}
+{"w":"آموختن","pos":"verb","src":"northeuralex","ipa":"/ɒːmuxtæn/","s":[{"g":"teach","gl":"en","item":"nel:910"}],"concepticon":"709"}
+{"w":"آموختن","pos":"verb","src":"northeuralex","ipa":"/ɒːmuxtæn/","s":[{"g":"learn","gl":"en","item":"nel:999"}],"concepticon":"504"}
+{"w":"آموزگار","pos":"noun","src":"northeuralex","ipa":"/ɒːmuzɡɒːɾ/","s":[{"g":"teacher","gl":"en","item":"nel:421"}],"concepticon":"1038"}
+{"w":"آن","pos":"pron","src":"northeuralex","ipa":"/ɒːn/","s":[{"g":"that","gl":"en","item":"nel:638"}],"concepticon":"78"}
+{"w":"آنجا","pos":"adv","src":"northeuralex","ipa":"/ɒːnd͡ʒɒː/","s":[{"g":"there","gl":"en","item":"nel:609"}],"concepticon":"1937"}
+{"w":"آنزمان","pos":"adv","src":"northeuralex","ipa":"/ɒːnzæmɒːn/","s":[{"g":"at that time","gl":"en","item":"nel:597"}],"concepticon":"2922"}
+{"w":"آنها","pos":"pron","src":"northeuralex","ipa":"/ɒːnhɒː/","s":[{"g":"they","gl":"en","item":"nel:645"}],"concepticon":"817"}
+{"w":"آنوقت","pos":"adv","src":"northeuralex","ipa":"/ɒːnwæɣt/","s":[{"g":"then","gl":"en","item":"nel:594"}],"concepticon":"2921"}
+{"w":"آنوقت","pos":"adv","src":"northeuralex","ipa":"/ɒːnwæɣt/","s":[{"g":"at that time","gl":"en","item":"nel:597"}],"concepticon":"2922"}
+{"w":"آهن","pos":"noun","src":"northeuralex","ipa":"/ɒːhæn/","s":[{"g":"iron","gl":"en","item":"nel:185"}],"concepticon":"621"}
+{"w":"آهنگ","pos":"noun","src":"northeuralex","ipa":"/ɒːhænɡ/","s":[{"g":"tone","gl":"en","item":"nel:240"}],"concepticon":"2995"}
+{"w":"آواز","pos":"noun","src":"northeuralex","ipa":"/ɒːwɒːz/","s":[{"g":"song","gl":"en","item":"nel:241"}],"concepticon":"1096"}
+{"w":"آواز خواندن","pos":"verb","src":"northeuralex","ipa":"/ɒːwɒːz_xɒːndæn/","s":[{"g":"sing","gl":"en","item":"nel:922"}],"concepticon":"1261"}
+{"w":"آوردن","pos":"verb","src":"northeuralex","ipa":"/ɒːwæɾdæn/","s":[{"g":"bring","gl":"en","item":"nel:883"}],"concepticon":"692"}
+{"w":"آوریل","pos":"noun","src":"northeuralex","ipa":"/ɒːwɾil/","s":[{"g":"April","gl":"en","item":"nel:465"}],"concepticon":"2847"}
+{"w":"آویختن","pos":"verb","src":"northeuralex","ipa":"/ɒːwixtæn/","s":[{"g":"hang up","gl":"en","item":"nel:828"}],"concepticon":"357"}
+{"w":"آویزان بودن","pos":"verb","src":"northeuralex","ipa":"/ɒːwizɒːn_budæn/","s":[{"g":"hang","gl":"en","item":"nel:680"}],"concepticon":"2884"}
+{"w":"آینه","pos":"noun","src":"northeuralex","ipa":"/ɒːjæne/","s":[{"g":"mirror","gl":"en","item":"nel:383"}],"concepticon":"1171"}
+{"w":"ابتداء","pos":"adv","src":"northeuralex","ipa":"/ebtedɒːʔ/","s":[{"g":"at first","gl":"en","item":"nel:600"}],"concepticon":"2915"}
+{"w":"ابر","pos":"noun","src":"northeuralex","ipa":"/æbɾ/","s":[{"g":"cloud","gl":"en","item":"nel:75"}],"concepticon":"1489"}
+{"w":"اتفاق افتادن","pos":"verb","src":"northeuralex","ipa":"/etːefɒːɣ_oftɒːdæn/","s":[{"g":"happen","gl":"en","item":"nel:682"}],"concepticon":"248"}
+{"w":"احساس کردن","pos":"verb","src":"northeuralex","ipa":"/ehsɒːs_kæɾdæn/","s":[{"g":"feel","gl":"en","item":"nel:807"}],"concepticon":"2559"}
+{"w":"احمق","pos":"adj","src":"northeuralex","ipa":"/æhmæɣ/","s":[{"g":"stupid","gl":"en","item":"nel:544"}],"concepticon":"1518"}
+{"w":"اختیار","pos":"noun","src":"northeuralex","ipa":"/extijɒːɾ/","s":[{"g":"power","gl":"en","item":"nel:433"}],"concepticon":"2526"}
+{"w":"اداره کردن","pos":"verb","src":"northeuralex","ipa":"/edɒːɾe_kæɾdæn/","s":[{"g":"lead","gl":"en","item":"nel:913"}],"concepticon":"43"}
+{"w":"اردک","pos":"noun","src":"northeuralex","ipa":"/oɾdæk/","s":[{"g":"duck","gl":"en","item":"nel:154"}],"concepticon":"1360"}
+{"w":"اردک ماهی","pos":"noun","src":"northeuralex","ipa":"/oɾdæke_mɒːhiː/","s":[{"g":"pike","gl":"en","item":"nel:162"}],"concepticon":"2967"}
+{"w":"ارزان","pos":"adj","src":"northeuralex","ipa":"/æɾzɒːn/","s":[{"g":"cheap","gl":"en","item":"nel:532"}],"concepticon":"1887"}
+{"w":"ارسال کردن","pos":"verb","src":"northeuralex","ipa":"/eɾsɒːl_kæɾdæn/","s":[{"g":"send","gl":"en","item":"nel:882"}],"concepticon":"1127"}
+{"w":"از اینجا","pos":"adv","src":"northeuralex","ipa":"/æz_ind͡ʒɒː/","s":[{"g":"hence","gl":"en","item":"nel:608"}],"concepticon":"2927"}
+{"w":"از بین بردن","pos":"verb","src":"northeuralex","ipa":"/æz_bejn_boɾdæn/","s":[{"g":"spoil","gl":"en","item":"nel:892"}],"concepticon":"92"}
+{"w":"از بین رفتن","pos":"verb","src":"northeuralex","ipa":"/æz_bejn_ɾæftæn/","s":[{"g":"disappear","gl":"en","item":"nel:711"}],"concepticon":"485"}
+{"w":"از خواب بیدار شدن","pos":"verb","src":"northeuralex","ipa":"/æz_xɒːb_bidɒːɾ_ʃodæn/","s":[{"g":"wake up","gl":"en","item":"nel:742"}],"concepticon":"1602"}
+{"w":"از میان","pos":"prep","src":"northeuralex","ipa":"/æz_mijɒːne/","s":[{"g":"through","gl":"en","item":"nel:633"}],"concepticon":"97"}
+{"w":"از وسط","pos":"prep","src":"northeuralex","ipa":"/æz_wæsæte/","s":[{"g":"through","gl":"en","item":"nel:633"}],"concepticon":"97"}
+{"w":"اسب","pos":"noun","src":"northeuralex","ipa":"/æsb/","s":[{"g":"horse","gl":"en","item":"nel:136"}],"concepticon":"615"}
+{"w":"استاد","pos":"noun","src":"northeuralex","ipa":"/ostɒːd/","s":[{"g":"master","gl":"en","item":"nel:419"}]}
+{"w":"استخوان","pos":"noun","src":"northeuralex","ipa":"/ostoxɒːn/","s":[{"g":"bone","gl":"en","item":"nel:44"}],"concepticon":"1394"}
+{"w":"استراحت کردن","pos":"verb","src":"northeuralex","ipa":"/esteɾɒːhæt_kæɾdæn/","s":[{"g":"relax","gl":"en","item":"nel:744"}],"concepticon":"168"}
+{"w":"اسم","pos":"noun","src":"northeuralex","ipa":"/esm/","s":[{"g":"name","gl":"en","item":"nel:230"}],"concepticon":"1405"}
+{"w":"اسکی","pos":"noun","src":"northeuralex","ipa":"/eski/","s":[{"g":"ski","gl":"en","item":"nel:290"}],"concepticon":"2991"}
+{"w":"اشتباه","pos":"noun","src":"northeuralex","ipa":"/eʃtebɒːh/","s":[{"g":"mistake","gl":"en","item":"nel:442"}],"concepticon":"1293"}
+{"w":"اشک","pos":"noun","src":"northeuralex","ipa":"/æʃk/","s":[{"g":"tear","gl":"en","item":"nel:51"}],"concepticon":"1651"}
+{"w":"اضافه کردن","pos":"verb","src":"northeuralex","ipa":"/ezɒːfe_kæɾdæn/","s":[{"g":"add","gl":"en","item":"nel:884"}],"concepticon":"2882"}
+{"w":"اغلب","pos":"adv","src":"northeuralex","ipa":"/æɣlæb/","s":[{"g":"often","gl":"en","item":"nel:603"}],"concepticon":"1852"}
+{"w":"افتادن","pos":"verb","src":"northeuralex","ipa":"/oftɒːdæn/","s":[{"g":"fall","gl":"en","item":"nel:696"}],"concepticon":"1280"}
+{"w":"افزودن","pos":"verb","src":"northeuralex","ipa":"/æfzudæn/","s":[{"g":"add","gl":"en","item":"nel:884"}],"concepticon":"2882"}
+{"w":"افسانه","pos":"noun","src":"northeuralex","ipa":"/æfsɒːne/","s":[{"g":"fairy tale","gl":"en","item":"nel:226"}],"concepticon":"2937"}
+{"w":"اقبال","pos":"noun","src":"northeuralex","ipa":"/eɣbɒːl/","s":[{"g":"happiness","gl":"en","item":"nel:214"}],"concepticon":"2941"}
+{"w":"امتیاز","pos":"noun","src":"northeuralex","ipa":"/emtijɒːz/","s":[{"g":"benefit","gl":"en","item":"nel:427"}],"concepticon":"2929"}
+{"w":"امر","pos":"noun","src":"northeuralex","ipa":"/æmɾ/","s":[{"g":"matter","gl":"en","item":"nel:253"}],"concepticon":"2214"}
+{"w":"امروز","pos":"adv","src":"northeuralex","ipa":"/emɾuz/","s":[{"g":"today","gl":"en","item":"nel:591"}],"concepticon":"1283"}
+{"w":"انبوه","pos":"adj","src":"northeuralex","ipa":"/æmbuh/","s":[{"g":"dense","gl":"en","item":"nel:487"}],"concepticon":"2239"}
+{"w":"انتخاب کردن","pos":"verb","src":"northeuralex","ipa":"/entexɒːb_kæɾdæn/","s":[{"g":"choose","gl":"en","item":"nel:888"}],"concepticon":"1750"}
+{"w":"انتظار داشتن","pos":"verb","src":"northeuralex","ipa":"/entezɒːɾ_dɒːʃtæn/","s":[{"g":"await","gl":"en","item":"nel:784"}]}
+{"w":"انتها","pos":"noun","src":"northeuralex","ipa":"/entehɒː/","s":[{"g":"end","gl":"en","item":"nel:448"}],"concepticon":"743"}
+{"w":"انداختن","pos":"verb","src":"northeuralex","ipa":"/ændɒːxtæn/","s":[{"g":"drop","gl":"en","item":"nel:833"}],"concepticon":"2866"}
+{"w":"انداختن","pos":"verb","src":"northeuralex","ipa":"/ændɒːxtæn/","s":[{"g":"throw","gl":"en","item":"nel:877"}],"concepticon":"1456"}
+{"w":"اندازه","pos":"noun","src":"northeuralex","ipa":"/ændɒːze/","s":[{"g":"amount","gl":"en","item":"nel:284"}],"concepticon":"2987"}
+{"w":"اندازه گرفتن","pos":"verb","src":"northeuralex","ipa":"/ændɒːze_ɡeɾeftæn/","s":[{"g":"measure","gl":"en","item":"nel:1003"}],"concepticon":"1506"}
+{"w":"انسان","pos":"noun","src":"northeuralex","ipa":"/ensɒːn/","s":[{"g":"human","gl":"en","item":"nel:192"}],"concepticon":"683"}
+{"w":"انگشت","pos":"noun","src":"northeuralex","ipa":"/ænɡoʃt/","s":[{"g":"finger","gl":"en","item":"nel:30"}],"concepticon":"1303"}
+{"w":"انگشت پا","pos":"noun","src":"northeuralex","ipa":"/ænɡoʃte_pɒː/","s":[{"g":"toe","gl":"en","item":"nel:33"}],"concepticon":"1389"}
+{"w":"انگشتر","pos":"noun","src":"northeuralex","ipa":"/ænɡoʃtæɾ/","s":[{"g":"ring","gl":"en","item":"nel:380"}],"concepticon":"1374"}
+{"w":"او","pos":"pron","src":"northeuralex","ipa":"/u/","s":[{"g":"he","gl":"en","item":"nel:642"}],"concepticon":"1211"}
+{"w":"اوت","pos":"noun","src":"northeuralex","ipa":"/ut/","s":[{"g":"August","gl":"en","item":"nel:469"}],"concepticon":"2851"}
+{"w":"اول","pos":"adj","src":"northeuralex","ipa":"/æwːæl/","s":[{"g":"first","gl":"en","item":"nel:579"}],"concepticon":"728"}
+{"w":"اول","pos":"adv","src":"northeuralex","ipa":"/æwːæl/","s":[{"g":"at first","gl":"en","item":"nel:600"}],"concepticon":"2915"}
+{"w":"اکتبر","pos":"noun","src":"northeuralex","ipa":"/oktobɾ/","s":[{"g":"October","gl":"en","item":"nel:471"}],"concepticon":"2853"}
+{"w":"اکنون","pos":"adv","src":"northeuralex","ipa":"/æknun/","s":[{"g":"now","gl":"en","item":"nel:590"}],"concepticon":"1376"}
+{"w":"ایست کردن","pos":"verb","src":"northeuralex","ipa":"/ist_kæɾdæn/","s":[{"g":"stop","gl":"en","item":"nel:776"}],"concepticon":"2880"}
+{"w":"ایستادن","pos":"verb","src":"northeuralex","ipa":"/istɒːdæn/","s":[{"g":"stand","gl":"en","item":"nel:677"}],"concepticon":"1442"}
+{"w":"این","pos":"pron","src":"northeuralex","ipa":"/in/","s":[{"g":"this","gl":"en","item":"nel:637"}],"concepticon":"1214"}
+{"w":"اینجا","pos":"adv","src":"northeuralex","ipa":"/ind͡ʒɒː/","s":[{"g":"here","gl":"en","item":"nel:606"}],"concepticon":"136"}
+{"w":"اینطور","pos":"adv","src":"northeuralex","ipa":"/intouɾ/","s":[{"g":"so","gl":"en","item":"nel:624"}],"concepticon":"2336"}
+{"w":"باتلاق","pos":"noun","src":"northeuralex","ipa":"/bɒːtlɒːɣ/","s":[{"g":"swamp","gl":"en","item":"nel:90"}],"concepticon":"1145"}
+{"w":"باتلاق","pos":"noun","src":"northeuralex","ipa":"/bɒːtlɒːɣ/","s":[{"g":"moor","gl":"en","item":"nel:91"}],"concepticon":"2962"}
+{"w":"باد","pos":"noun","src":"northeuralex","ipa":"/bɒːd/","s":[{"g":"wind","gl":"en","item":"nel:61"}],"concepticon":"960"}
+{"w":"بار","pos":"noun","src":"northeuralex","ipa":"/bɒːɾ/","s":[{"g":"load","gl":"en","item":"nel:292"}],"concepticon":"1679"}
+{"w":"باران","pos":"noun","src":"northeuralex","ipa":"/bɒːɾɒːn/","s":[{"g":"rain","gl":"en","item":"nel:76"}],"concepticon":"658"}
+{"w":"باران آمدن","pos":"verb","src":"northeuralex","ipa":"/bɒːɾɒːn_ɒːmædæn/","s":[{"g":"rain","gl":"en","item":"nel:699"}],"concepticon":"1253"}
+{"w":"باریک","pos":"adj","src":"northeuralex","ipa":"/bɒːɾik/","s":[{"g":"delicate, fine","gl":"en","item":"nel:490"}],"concepticon":"2157"}
+{"w":"باریک‌اندام","pos":"adj","src":"northeuralex","ipa":"/bɒːɾikændɒːm/","s":[{"g":"slim","gl":"en","item":"nel:541"}],"concepticon":"1400"}
+{"w":"باز","pos":"adj","src":"northeuralex","ipa":"/bɒːz/","s":[{"g":"open","gl":"en","item":"nel:512"}],"concepticon":"3235"}
+{"w":"باز","pos":"adv","src":"northeuralex","ipa":"/bɒːz/","s":[{"g":"again","gl":"en","item":"nel:628"}],"concepticon":"204"}
+{"w":"باز کردن","pos":"verb","src":"northeuralex","ipa":"/bɒːz_kæɾdæn/","s":[{"g":"open","gl":"en","item":"nel:820"}],"concepticon":"1156"}
+{"w":"بازو","pos":"noun","src":"northeuralex","ipa":"/bɒːzu/","s":[{"g":"arm","gl":"en","item":"nel:26"}],"concepticon":"1673"}
+{"w":"بازی","pos":"noun","src":"northeuralex","ipa":"/bɒːzi/","s":[{"g":"game","gl":"en","item":"nel:248"}],"concepticon":"2467"}
+{"w":"بازی کردن","pos":"verb","src":"northeuralex","ipa":"/bɒːzi_kæɾdæn/","s":[{"g":"play","gl":"en","item":"nel:921"}],"concepticon":"1413"}
+{"w":"بافتن","pos":"verb","src":"northeuralex","ipa":"/bɒːftæn/","s":[{"g":"knit","gl":"en","item":"nel:965"}],"concepticon":"2905"}
+{"w":"بال","pos":"noun","src":"northeuralex","ipa":"/bɒːl/","s":[{"g":"wing","gl":"en","item":"nel:125"}],"concepticon":"1257"}
+{"w":"بالا","pos":"adv","src":"northeuralex","ipa":"/bɒːlɒː/","s":[{"g":"above","gl":"en","item":"nel:617"}],"concepticon":"1265"}
+{"w":"بالا رفتن","pos":"verb","src":"northeuralex","ipa":"/bɒːlɒː_ɾæftæn/","s":[{"g":"rise","gl":"en","item":"nel:715"}]}
+{"w":"بالا رفتن","pos":"verb","src":"northeuralex","ipa":"/bɒːlɒː_ɾæftæn/","s":[{"g":"climb","gl":"en","item":"nel:765"}],"concepticon":"1102"}
+{"w":"بالش","pos":"noun","src":"northeuralex","ipa":"/bɒːleʃ/","s":[{"g":"pillow","gl":"en","item":"nel:388"}],"concepticon":"1044"}
+{"w":"بالعکس","pos":"adv","src":"northeuralex","ipa":"/belæks/","s":[{"g":"back","gl":"en","item":"nel:614"}],"concepticon":"2910"}
+{"w":"بام","pos":"noun","src":"northeuralex","ipa":"/bɒːm/","s":[{"g":"roof","gl":"en","item":"nel:321"}],"concepticon":"769"}
+{"w":"باهم","pos":"adv","src":"northeuralex","ipa":"/bɒːhæm/","s":[{"g":"together","gl":"en","item":"nel:585"}],"concepticon":"2482"}
+{"w":"باهوش","pos":"adj","src":"northeuralex","ipa":"/bɒːhuʃ/","s":[{"g":"clever","gl":"en","item":"nel:548"}],"concepticon":"1310"}
+{"w":"باور کردن","pos":"verb","src":"northeuralex","ipa":"/bɒːwæɾ_kæɾdæn/","s":[{"g":"believe","gl":"en","item":"nel:994"}],"concepticon":"1890"}
+{"w":"بخاری","pos":"noun","src":"northeuralex","ipa":"/boxɒːɾi/","s":[{"g":"stove","gl":"en","item":"nel:309"}],"concepticon":"859"}
+{"w":"بخاطر","pos":"prep","src":"northeuralex","ipa":"/bexɒːteɾe/","s":[{"g":"because of","gl":"en","item":"nel:636"}],"concepticon":"2918"}
+{"w":"بخش","pos":"noun","src":"northeuralex","ipa":"/bæxʃ/","s":[{"g":"part","gl":"en","item":"nel:257"}],"concepticon":"779"}
+{"w":"بد","pos":"adj","src":"northeuralex","ipa":"/bæd/","s":[{"g":"evil","gl":"en","item":"nel:543"}],"concepticon":"45"}
+{"w":"بد","pos":"adj","src":"northeuralex","ipa":"/bæd/","s":[{"g":"bad","gl":"en","item":"nel:559"}],"concepticon":"1292"}
+{"w":"بدن","pos":"noun","src":"northeuralex","ipa":"/bædæn/","s":[{"g":"body","gl":"en","item":"nel:39"}],"concepticon":"1480"}
+{"w":"بذر","pos":"noun","src":"northeuralex","ipa":"/bæzɾ/","s":[{"g":"seed","gl":"en","item":"nel:175"}],"concepticon":"714"}
+{"w":"برآمدن","pos":"verb","src":"northeuralex","ipa":"/bæɾɒːmædæn/","s":[{"g":"rise","gl":"en","item":"nel:686"}],"concepticon":"568"}
+{"w":"برآوردن","pos":"verb","src":"northeuralex","ipa":"/bæɾɒːwæɾdæn/","s":[{"g":"lift","gl":"en","item":"nel:847"}],"concepticon":"501"}
+{"w":"برادر","pos":"noun","src":"northeuralex","ipa":"/bæɾɒːdæɾ/","s":[{"g":"brother","gl":"en","item":"nel:206"}],"concepticon":"1262"}
+{"w":"برای","pos":"prep","src":"northeuralex","ipa":"/bæɾɒːje/","s":[{"g":"because of","gl":"en","item":"nel:636"}],"concepticon":"2918"}
+{"w":"برای چه","pos":"adv","src":"northeuralex","ipa":"/bæɾɒːje_t͡ʃe/","s":[{"g":"why","gl":"en","item":"nel:651"}],"concepticon":"1270"}
+{"w":"برخواستن","pos":"verb","src":"northeuralex","ipa":"/bæɾxɒːstæn/","s":[{"g":"stand up","gl":"en","item":"nel:754"}],"concepticon":"570"}
+{"w":"برداشتن","pos":"verb","src":"northeuralex","ipa":"/bæɾdɒːʃtæn/","s":[{"g":"pick up","gl":"en","item":"nel:830"}],"concepticon":"371"}
+{"w":"برداشتن","pos":"verb","src":"northeuralex","ipa":"/bæɾdɒːʃtæn/","s":[{"g":"raise","gl":"en","item":"nel:846"}]}
+{"w":"برداشتن","pos":"verb","src":"northeuralex","ipa":"/bæɾdɒːʃtæn/","s":[{"g":"take","gl":"en","item":"nel:887"}],"concepticon":"1749"}
+{"w":"بردن","pos":"verb","src":"northeuralex","ipa":"/boɾdæn/","s":[{"g":"carry","gl":"en","item":"nel:873"}],"concepticon":"700"}
+{"w":"برف","pos":"noun","src":"northeuralex","ipa":"/bæɾf/","s":[{"g":"snow","gl":"en","item":"nel:77"}],"concepticon":"784"}
+{"w":"برف ریزه","pos":"noun","src":"northeuralex","ipa":"/bæɾfe_ɾize/","s":[{"g":"hoarfrost","gl":"en","item":"nel:82"}],"concepticon":"2942"}
+{"w":"برق زدن","pos":"verb","src":"northeuralex","ipa":"/bæɾɣ_zædæn/","s":[{"g":"shine","gl":"en","item":"nel:717"}]}
+{"w":"برنده","pos":"adj","src":"northeuralex","ipa":"/borænde/","s":[{"g":"sharp","gl":"en","item":"nel:498"}],"concepticon":"1396"}
+{"w":"برهنه","pos":"adj","src":"northeuralex","ipa":"/beɾehne/","s":[{"g":"naked","gl":"en","item":"nel:555"}],"concepticon":"590"}
+{"w":"برگ","pos":"noun","src":"northeuralex","ipa":"/bæɾɡ/","s":[{"g":"leaf","gl":"en","item":"nel:117"}],"concepticon":"628"}
+{"w":"برگرداندن","pos":"verb","src":"northeuralex","ipa":"/bæɾɡæɾdɒːndæn/","s":[{"g":"turn over","gl":"en","item":"nel:844"}],"concepticon":"1445"}
+{"w":"برگرداندن","pos":"verb","src":"northeuralex","ipa":"/bæɾɡæɾdɒːndæn/","s":[{"g":"turn, turn around","gl":"en","item":"nel:845"}]}
+{"w":"برگزیدن","pos":"verb","src":"northeuralex","ipa":"/bæɾɡozidæn/","s":[{"g":"select","gl":"en","item":"nel:889"}]}
+{"w":"برگشتن","pos":"verb","src":"northeuralex","ipa":"/bæɾɡæʃtæn/","s":[{"g":"come back","gl":"en","item":"nel:781"}],"concepticon":"581"}
+{"w":"بریدن","pos":"verb","src":"northeuralex","ipa":"/boɾidæn/","s":[{"g":"cut off","gl":"en","item":"nel:856"}]}
+{"w":"بریدن","pos":"verb","src":"northeuralex","ipa":"/boɾidæn/","s":[{"g":"cut","gl":"en","item":"nel:866"}],"concepticon":"1432"}
+{"w":"بزرگ","pos":"adj","src":"northeuralex","ipa":"/bozoɾɡ/","s":[{"g":"big","gl":"en","item":"nel:481"}],"concepticon":"1202"}
+{"w":"بزرگی","pos":"noun","src":"northeuralex","ipa":"/bozoɾɡi/","s":[{"g":"size","gl":"en","item":"nel:280"}],"concepticon":"2845"}
+{"w":"بزه","pos":"noun","src":"northeuralex","ipa":"/bezeh/","s":[{"g":"sin","gl":"en","item":"nel:415"}],"concepticon":"2971"}
+{"w":"بزودی","pos":"adv","src":"northeuralex","ipa":"/bezudi/","s":[{"g":"soon","gl":"en","item":"nel:593"}],"concepticon":"703"}
+{"w":"بستن","pos":"verb","src":"northeuralex","ipa":"/bæstæn/","s":[{"g":"close","gl":"en","item":"nel:821"}],"concepticon":"1046"}
+{"w":"بستن","pos":"verb","src":"northeuralex","ipa":"/bæstæn/","s":[{"g":"tie","gl":"en","item":"nel:857"}],"concepticon":"1917"}
+{"w":"بسته","pos":"adj","src":"northeuralex","ipa":"/bæste/","s":[{"g":"closed","gl":"en","item":"nel:513"}],"concepticon":"589"}
+{"w":"بسته","pos":"noun","src":"northeuralex","ipa":"/bæste/","s":[{"g":"bundle","gl":"en","item":"nel:338"}],"concepticon":"2943"}
+{"w":"بسیار","pos":"adv","src":"northeuralex","ipa":"/besjɒːɾ/","s":[{"g":"very","gl":"en","item":"nel:623"}],"concepticon":"1311"}
+{"w":"بعد","pos":"adv","src":"northeuralex","ipa":"/bæʔd/","s":[{"g":"afterwards","gl":"en","item":"nel:598"}],"concepticon":"2093"}
+{"w":"بعدها","pos":"adv","src":"northeuralex","ipa":"/bæʔdhɒː/","s":[{"g":"later","gl":"en","item":"nel:589"}]}
+{"w":"بعضی اوقات","pos":"adv","src":"northeuralex","ipa":"/bæʔzi_ouɣɒːt/","s":[{"g":"sometimes","gl":"en","item":"nel:602"}],"concepticon":"1544"}
+{"w":"بلا","pos":"noun","src":"northeuralex","ipa":"/bælɒː/","s":[{"g":"misfortune","gl":"en","item":"nel:445"}],"concepticon":"56"}
+{"w":"بلعیدن","pos":"verb","src":"northeuralex","ipa":"/bælʔidæn/","s":[{"g":"swallow","gl":"en","item":"nel:738"}],"concepticon":"897"}
+{"w":"بلند","pos":"adj","src":"northeuralex","ipa":"/bolænd/","s":[{"g":"long","gl":"en","item":"nel:483"}],"concepticon":"1203"}
+{"w":"بلند کردن","pos":"verb","src":"northeuralex","ipa":"/bolænd_kæɾdæn/","s":[{"g":"pick up","gl":"en","item":"nel:830"}],"concepticon":"371"}
+{"w":"بلند کردن","pos":"verb","src":"northeuralex","ipa":"/bolænd_kæɾdæn/","s":[{"g":"lift","gl":"en","item":"nel:847"}],"concepticon":"501"}
+{"w":"بلندی","pos":"noun","src":"northeuralex","ipa":"/bolændi/","s":[{"g":"elevation","gl":"en","item":"nel:95"}],"concepticon":"2936"}
+{"w":"بلندی","pos":"noun","src":"northeuralex","ipa":"/bolændi/","s":[{"g":"height","gl":"en","item":"nel:282"}],"concepticon":"2985"}
+{"w":"بنا","pos":"noun","src":"northeuralex","ipa":"/bænɒː/","s":[{"g":"lair","gl":"en","item":"nel:131"}],"concepticon":"2949"}
+{"w":"بنا کردن","pos":"verb","src":"northeuralex","ipa":"/bænɒː_kæɾdæn/","s":[{"g":"build","gl":"en","item":"nel:836"}],"concepticon":"1840"}
+{"w":"بنظر آمدن","pos":"verb","src":"northeuralex","ipa":"/benæzæɾ_ɒːmædæn/","s":[{"g":"seem","gl":"en","item":"nel:808"}],"concepticon":"1521"}
+{"w":"به آنجا","pos":"adv","src":"northeuralex","ipa":"/be_ɒːnd͡ʒɒː/","s":[{"g":"thither","gl":"en","item":"nel:610"}],"concepticon":"2923"}
+{"w":"به این زودی","pos":"adv","src":"northeuralex","ipa":"/be_in_zudi/","s":[{"g":"already","gl":"en","item":"nel:627"}],"concepticon":"2576"}
+{"w":"به اینجا","pos":"adv","src":"northeuralex","ipa":"/be_ind͡ʒɒː/","s":[{"g":"hither","gl":"en","item":"nel:607"}],"concepticon":"2925"}
+{"w":"به بالا","pos":"adv","src":"northeuralex","ipa":"/be_bɒːlɒː/","s":[{"g":"up","gl":"en","item":"nel:618"}],"concepticon":"1591"}
+{"w":"به رقت آوردن","pos":"verb","src":"northeuralex","ipa":"/be_ɾeɣːæt_ɒːwæɾdæn/","s":[{"g":"move","gl":"en","item":"nel:792"}],"concepticon":"2873"}
+{"w":"به سختی","pos":"adv","src":"northeuralex","ipa":"/be_sæxti/","s":[{"g":"hardly","gl":"en","item":"nel:622"}],"concepticon":"2926"}
+{"w":"به پایین","pos":"adv","src":"northeuralex","ipa":"/be_pɒːjin/","s":[{"g":"down","gl":"en","item":"nel:616"}],"concepticon":"1326"}
+{"w":"به پیش","pos":"adv","src":"northeuralex","ipa":"/be_piʃ/","s":[{"g":"forward","gl":"en","item":"nel:612"}],"concepticon":"2912"}
+{"w":"به یاد آوردن","pos":"verb","src":"northeuralex","ipa":"/be_jɒːd_ɒːwæɾdæn/","s":[{"g":"remember","gl":"en","item":"nel:1001"}],"concepticon":"707"}
+{"w":"بها","pos":"noun","src":"northeuralex","ipa":"/bæhɒː/","s":[{"g":"price","gl":"en","item":"nel:425"}],"concepticon":"657"}
+{"w":"بهار","pos":"noun","src":"northeuralex","ipa":"/bæhɒːɾ/","s":[{"g":"spring","gl":"en","item":"nel:458"}],"concepticon":"1537"}
+{"w":"بهبود یافتن","pos":"verb","src":"northeuralex","ipa":"/behbud_jɒːftæn/","s":[{"g":"recover","gl":"en","item":"nel:749"}],"concepticon":"1978"}
+{"w":"بهتر کردن","pos":"verb","src":"northeuralex","ipa":"/behtæɾ_kæɾdæn/","s":[{"g":"improve","gl":"en","item":"nel:838"}],"concepticon":"2872"}
+{"w":"بو","pos":"noun","src":"northeuralex","ipa":"/bu/","s":[{"g":"odour","gl":"en","item":"nel:53"}],"concepticon":"3704"}
+{"w":"بو کردن","pos":"verb","src":"northeuralex","ipa":"/bu_kæɾdæn/","s":[{"g":"smell","gl":"en","item":"nel:806"}],"concepticon":"1586"}
+{"w":"بوسیدن","pos":"verb","src":"northeuralex","ipa":"/busidæn/","s":[{"g":"kiss","gl":"en","item":"nel:904"}],"concepticon":"578"}
+{"w":"بوییدن","pos":"verb","src":"northeuralex","ipa":"/bujidæn/","s":[{"g":"smell","gl":"en","item":"nel:806"}],"concepticon":"1586"}
+{"w":"بچه","pos":"noun","src":"northeuralex","ipa":"/bætt͡ʃe/","s":[{"g":"child","gl":"en","item":"nel:195"}],"concepticon":"1304"}
+{"w":"بکجا","pos":"adv","src":"northeuralex","ipa":"/bekod͡ʒɒː/","s":[{"g":"where to","gl":"en","item":"nel:649"}],"concepticon":"2928"}
+{"w":"بید","pos":"noun","src":"northeuralex","ipa":"/bid/","s":[{"g":"willow","gl":"en","item":"nel:120"}],"concepticon":"818"}
+{"w":"بیدار شدن","pos":"verb","src":"northeuralex","ipa":"/bidɒːɾ_ʃodæn/","s":[{"g":"get up","gl":"en","item":"nel:743"}]}
+{"w":"بیدار کردن","pos":"verb","src":"northeuralex","ipa":"/bidɒːɾ_kæɾdæn/","s":[{"g":"wake","gl":"en","item":"nel:907"}],"concepticon":"3174"}
+{"w":"بیزنس","pos":"noun","src":"northeuralex","ipa":"/biznes/","s":[{"g":"business","gl":"en","item":"nel:423"}],"concepticon":"2931"}
+{"w":"بیست","pos":"num","src":"northeuralex","ipa":"/bist/","s":[{"g":"twenty","gl":"en","item":"nel:665"}],"concepticon":"1710"}
+{"w":"بیل","pos":"noun","src":"northeuralex","ipa":"/bil/","s":[{"g":"spade","gl":"en","item":"nel:324"}],"concepticon":"1176"}
+{"w":"بیل","pos":"noun","src":"northeuralex","ipa":"/bil/","s":[{"g":"shovel","gl":"en","item":"nel:325"}],"concepticon":"1901"}
+{"w":"بیمار","pos":"adj","src":"northeuralex","ipa":"/bimɒːɾ/","s":[{"g":"sick, ill","gl":"en","item":"nel:554"}],"concepticon":"1847"}
+{"w":"بیمار بودن","pos":"verb","src":"northeuralex","ipa":"/bimɒːɾ_budæn/","s":[{"g":"be ill","gl":"en","item":"nel:746"}]}
+{"w":"بیماری","pos":"noun","src":"northeuralex","ipa":"/bimɒːɾi/","s":[{"g":"illness","gl":"en","item":"nel:394"}],"concepticon":"1986"}
+{"w":"بین","pos":"prep","src":"northeuralex","ipa":"/bejne/","s":[{"g":"between","gl":"en","item":"nel:635"}],"concepticon":"689"}
+{"w":"بینی","pos":"noun","src":"northeuralex","ipa":"/bini/","s":[{"g":"nose","gl":"en","item":"nel:3"}],"concepticon":"1221"}
+{"w":"بیهوده","pos":"adv","src":"northeuralex","ipa":"/bihude/","s":[{"g":"in vain","gl":"en","item":"nel:629"}],"concepticon":"1765"}
+{"w":"بیگانه","pos":"adj","src":"northeuralex","ipa":"/biɡɒːne/","s":[{"g":"foreign","gl":"en","item":"nel:572"}],"concepticon":"109"}
+{"w":"تاب خوردن","pos":"verb","src":"northeuralex","ipa":"/tɒːb_xoɾdæn/","s":[{"g":"swing","gl":"en","item":"nel:695"}],"concepticon":"2871"}
+{"w":"تاب خوردن","pos":"verb","src":"northeuralex","ipa":"/tɒːb_xoɾdæn/","s":[{"g":"seesaw","gl":"en","item":"nel:766"}]}
+{"w":"تاب دادن","pos":"verb","src":"northeuralex","ipa":"/tɒːb_dɒːdæn/","s":[{"g":"swing","gl":"en","item":"nel:869"}],"concepticon":"2901"}
+{"w":"تابستان","pos":"noun","src":"northeuralex","ipa":"/tɒːbestɒːn/","s":[{"g":"summer","gl":"en","item":"nel:459"}],"concepticon":"1342"}
+{"w":"تابیدن","pos":"verb","src":"northeuralex","ipa":"/tɒːbidæn/","s":[{"g":"shine","gl":"en","item":"nel:688"}],"concepticon":"708"}
+{"w":"تاریک","pos":"adj","src":"northeuralex","ipa":"/tɒːɾik/","s":[{"g":"dark","gl":"en","item":"nel:523"}],"concepticon":"706"}
+{"w":"تازه","pos":"adj","src":"northeuralex","ipa":"/tɒːze/","s":[{"g":"fresh","gl":"en","item":"nel:506"}],"concepticon":"243"}
+{"w":"تب","pos":"noun","src":"northeuralex","ipa":"/tæb/","s":[{"g":"fever","gl":"en","item":"nel:397"}],"concepticon":"1534"}
+{"w":"تحت","pos":"prep","src":"northeuralex","ipa":"/tæhte/","s":[{"g":"under","gl":"en","item":"nel:632"}],"concepticon":"1485"}
+{"w":"تحمل کردن","pos":"verb","src":"northeuralex","ipa":"/tæhæmːol_kæɾdæn/","s":[{"g":"endure","gl":"en","item":"nel:1016"}],"concepticon":"833"}
+{"w":"تختخواب","pos":"noun","src":"northeuralex","ipa":"/tæxtexɒːb/","s":[{"g":"bed","gl":"en","item":"nel:314"}],"concepticon":"1663"}
+{"w":"تخته","pos":"noun","src":"northeuralex","ipa":"/tæxte/","s":[{"g":"board","gl":"en","item":"nel:300"}],"concepticon":"1227"}
+{"w":"تخم","pos":"noun","src":"northeuralex","ipa":"/toxm/","s":[{"g":"egg","gl":"en","item":"nel:129"}],"concepticon":"744"}
+{"w":"تخم","pos":"noun","src":"northeuralex","ipa":"/toxm/","s":[{"g":"grain","gl":"en","item":"nel:176"}],"concepticon":"605"}
+{"w":"تدریس کردن","pos":"verb","src":"northeuralex","ipa":"/tædɾis_kæɾdæn/","s":[{"g":"instruct","gl":"en","item":"nel:911"}]}
+{"w":"تر","pos":"adj","src":"northeuralex","ipa":"/tæɾ/","s":[{"g":"wet","gl":"en","item":"nel:508"}],"concepticon":"1726"}
+{"w":"ترانه","pos":"noun","src":"northeuralex","ipa":"/tæɾɒːne/","s":[{"g":"song","gl":"en","item":"nel:241"}],"concepticon":"1096"}
+{"w":"تربیت کردن","pos":"verb","src":"northeuralex","ipa":"/tæɾbijæt_kæɾdæn/","s":[{"g":"bring up","gl":"en","item":"nel:912"}],"concepticon":"2134"}
+{"w":"ترجمه کردن","pos":"verb","src":"northeuralex","ipa":"/tæɾd͡ʒome_kæɾdæn/","s":[{"g":"translate","gl":"en","item":"nel:992"}],"concepticon":"2906"}
+{"w":"ترسیدن","pos":"verb","src":"northeuralex","ipa":"/tæɾsidæn/","s":[{"g":"be afraid of","gl":"en","item":"nel:797"}]}
+{"w":"ترش","pos":"adj","src":"northeuralex","ipa":"/toɾʃ/","s":[{"g":"sour","gl":"en","item":"nel:521"}],"concepticon":"1906"}
+{"w":"ترک کردن","pos":"verb","src":"northeuralex","ipa":"/tæɾk_kæɾdæn/","s":[{"g":"leave","gl":"en","item":"nel:925"}]}
+{"w":"تسمه","pos":"noun","src":"northeuralex","ipa":"/tæsme/","s":[{"g":"strap","gl":"en","item":"nel:384"}],"concepticon":"2973"}
+{"w":"تشخیص دادن","pos":"verb","src":"northeuralex","ipa":"/tæʃxis_dɒːdæn/","s":[{"g":"recognize","gl":"en","item":"nel:996"}],"concepticon":"2870"}
+{"w":"تصویر","pos":"noun","src":"northeuralex","ipa":"/tæswiɾ/","s":[{"g":"picture","gl":"en","item":"nel:334"}],"concepticon":"3303"}
+{"w":"تعمیر کردن","pos":"verb","src":"northeuralex","ipa":"/tæʔmiɾ_kæɾdæn/","s":[{"g":"repair, mend","gl":"en","item":"nel:837"}],"concepticon":"2243"}
+{"w":"تغییر دادن","pos":"verb","src":"northeuralex","ipa":"/tæɣjiɾ_dɒːdæn/","s":[{"g":"alter","gl":"en","item":"nel:839"}],"concepticon":"1264"}
+{"w":"تفنگ","pos":"noun","src":"northeuralex","ipa":"/tofænɡ/","s":[{"g":"gun","gl":"en","item":"nel:441"}],"concepticon":"1566"}
+{"w":"تقسیم کردن","pos":"verb","src":"northeuralex","ipa":"/tæɣsim_kæɾdæn/","s":[{"g":"divide","gl":"en","item":"nel:881"}],"concepticon":"1119"}
+{"w":"تقصیر","pos":"noun","src":"northeuralex","ipa":"/tæɣsiɾ/","s":[{"g":"fault","gl":"en","item":"nel:446"}],"concepticon":"134"}
+{"w":"تل","pos":"noun","src":"northeuralex","ipa":"/tæl/","s":[{"g":"hill","gl":"en","item":"nel:94"}],"concepticon":"614"}
+{"w":"تلخ","pos":"adj","src":"northeuralex","ipa":"/tælx/","s":[{"g":"bitter","gl":"en","item":"nel:520"}],"concepticon":"887"}
+{"w":"تماشا کردن","pos":"verb","src":"northeuralex","ipa":"/tæmɒːʃɒː_kæɾdæn/","s":[{"g":"watch","gl":"en","item":"nel:802"}],"concepticon":"1650"}
+{"w":"تمام","pos":"pron","src":"northeuralex","ipa":"/tæmɒːm/","s":[{"g":"everything","gl":"en","item":"nel:639"}],"concepticon":"98"}
+{"w":"تمام شدن","pos":"verb","src":"northeuralex","ipa":"/tæmɒːm_ʃodæn/","s":[{"g":"end","gl":"en","item":"nel:684"}],"concepticon":"1928"}
+{"w":"تمام کردن","pos":"verb","src":"northeuralex","ipa":"/tæmɒːm_kæɾdæn/","s":[{"g":"finish","gl":"en","item":"nel:816"}],"concepticon":"1766"}
+{"w":"تمیز","pos":"adj","src":"northeuralex","ipa":"/tæmiz/","s":[{"g":"clean","gl":"en","item":"nel:514"}],"concepticon":"704"}
+{"w":"تمیز کردن","pos":"verb","src":"northeuralex","ipa":"/tæmiz_kæɾdæn/","s":[{"g":"clean","gl":"en","item":"nel:968"}],"concepticon":"2235"}
+{"w":"تن","pos":"noun","src":"northeuralex","ipa":"/tæn/","s":[{"g":"body","gl":"en","item":"nel:39"}],"concepticon":"1480"}
+{"w":"تنبل","pos":"adj","src":"northeuralex","ipa":"/tæmbæl/","s":[{"g":"lazy","gl":"en","item":"nel:545"}],"concepticon":"1564"}
+{"w":"تندرستی","pos":"noun","src":"northeuralex","ipa":"/tændoɾosti/","s":[{"g":"health","gl":"en","item":"nel:393"}],"concepticon":"1364"}
+{"w":"تندیس","pos":"noun","src":"northeuralex","ipa":"/tændis/","s":[{"g":"figure","gl":"en","item":"nel:335"}],"concepticon":"1945"}
+{"w":"تنفس کردن","pos":"verb","src":"northeuralex","ipa":"/tænæfːos_kæɾdæn/","s":[{"g":"breathe","gl":"en","item":"nel:735"}],"concepticon":"1407"}
+{"w":"تنه","pos":"noun","src":"northeuralex","ipa":"/tæne/","s":[{"g":"trunk","gl":"en","item":"nel:113"}],"concepticon":"344"}
+{"w":"تنها","pos":"adv","src":"northeuralex","ipa":"/tænhɒː/","s":[{"g":"alone","gl":"en","item":"nel:583"}],"concepticon":"1964"}
+{"w":"تنها","pos":"adv","src":"northeuralex","ipa":"/tænhɒː/","s":[{"g":"only","gl":"en","item":"nel:626"}],"concepticon":"1580"}
+{"w":"تنگ","pos":"adj","src":"northeuralex","ipa":"/tænɡ/","s":[{"g":"narrow","gl":"en","item":"nel:486"}],"concepticon":"1267"}
+{"w":"ته","pos":"noun","src":"northeuralex","ipa":"/tæh/","s":[{"g":"end","gl":"en","item":"nel:276"}],"concepticon":"742"}
+{"w":"تو","pos":"pron","src":"northeuralex","ipa":"/to/","s":[{"g":"thou","gl":"en","item":"nel:641"}],"concepticon":"1215"}
+{"w":"توانستن","pos":"verb","src":"northeuralex","ipa":"/tæwɒːnestæn/","s":[{"g":"can","gl":"en","item":"nel:813"}],"concepticon":"972"}
+{"w":"توده","pos":"noun","src":"northeuralex","ipa":"/tude/","s":[{"g":"heap","gl":"en","item":"nel:285"}],"concepticon":"2984"}
+{"w":"تور","pos":"noun","src":"northeuralex","ipa":"/tuɾ/","s":[{"g":"net","gl":"en","item":"nel:330"}],"concepticon":"2963"}
+{"w":"تولید کردن","pos":"verb","src":"northeuralex","ipa":"/toulid_kæɾdæn/","s":[{"g":"produce","gl":"en","item":"nel:835"}],"concepticon":"2886"}
+{"w":"توژ","pos":"noun","src":"northeuralex","ipa":"/tuʒ/","s":[{"g":"bark","gl":"en","item":"nel:114"}],"concepticon":"1204"}
+{"w":"تپه","pos":"noun","src":"northeuralex","ipa":"/tæpːe/","s":[{"g":"hill","gl":"en","item":"nel:94"}],"concepticon":"614"}
+{"w":"تکان خوردن","pos":"verb","src":"northeuralex","ipa":"/tækɒːn_xoɾdæn/","s":[{"g":"budge","gl":"en","item":"nel:753"}],"concepticon":"2861"}
+{"w":"تکان دادن","pos":"verb","src":"northeuralex","ipa":"/tækɒːn_dɒːdæn/","s":[{"g":"jog","gl":"en","item":"nel:867"}],"concepticon":"2899"}
+{"w":"تکان دادن","pos":"verb","src":"northeuralex","ipa":"/tækɒːn_dɒːdæn/","s":[{"g":"shake","gl":"en","item":"nel:868"}],"concepticon":"1909"}
+{"w":"تکه","pos":"noun","src":"northeuralex","ipa":"/tekːe/","s":[{"g":"piece","gl":"en","item":"nel:256"}],"concepticon":"594"}
+{"w":"تکیه","pos":"noun","src":"northeuralex","ipa":"/tækije/","s":[{"g":"support, rest","gl":"en","item":"nel:302"}],"concepticon":"2994"}
+{"w":"تیر","pos":"noun","src":"northeuralex","ipa":"/tiɾ/","s":[{"g":"arrow","gl":"en","item":"nel:440"}],"concepticon":"977"}
+{"w":"تیر زدن","pos":"verb","src":"northeuralex","ipa":"/tiɾ_zædæn/","s":[{"g":"shoot","gl":"en","item":"nel:931"}],"concepticon":"1172"}
+{"w":"تیز","pos":"adj","src":"northeuralex","ipa":"/tiz/","s":[{"g":"pointed","gl":"en","item":"nel:497"}],"concepticon":"372"}
+{"w":"تیز","pos":"adj","src":"northeuralex","ipa":"/tiz/","s":[{"g":"sharp","gl":"en","item":"nel:498"}],"concepticon":"1396"}
+{"w":"تیز کردن","pos":"verb","src":"northeuralex","ipa":"/tiz_kæɾdæn/","s":[{"g":"sharpen","gl":"en","item":"nel:865"}],"concepticon":"251"}
+{"w":"ثروت","pos":"noun","src":"northeuralex","ipa":"/sæɾwæt/","s":[{"g":"wealth","gl":"en","item":"nel:428"}],"concepticon":"2996"}
+{"w":"ثروتمند","pos":"adj","src":"northeuralex","ipa":"/sæɾwætmænd/","s":[{"g":"rich","gl":"en","item":"nel:569"}],"concepticon":"712"}
+{"w":"جا","pos":"noun","src":"northeuralex","ipa":"/d͡ʒɒː/","s":[{"g":"place","gl":"en","item":"nel:267"}],"concepticon":"723"}
+{"w":"جاده","pos":"noun","src":"northeuralex","ipa":"/d͡ʒɒːdːe/","s":[{"g":"road","gl":"en","item":"nel:404"}],"concepticon":"667"}
+{"w":"جارو","pos":"noun","src":"northeuralex","ipa":"/d͡ʒɒːɾu/","s":[{"g":"broom","gl":"en","item":"nel:323"}],"concepticon":"245"}
+{"w":"جارو کردن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒɒːɾu_kæɾdæn/","s":[{"g":"sweep","gl":"en","item":"nel:972"}],"concepticon":"230"}
+{"w":"جارو کردن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒɒːɾu_kæɾdæn/","s":[{"g":"sweep","gl":"en","item":"nel:973"}]}
+{"w":"جدا شدن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒodɒː_ʃodæn/","s":[{"g":"separate","gl":"en","item":"nel:924"}],"concepticon":"1359"}
+{"w":"جرقه","pos":"noun","src":"northeuralex","ipa":"/d͡ʒæræɣe/","s":[{"g":"spark","gl":"en","item":"nel:69"}],"concepticon":"518"}
+{"w":"جرقه زدن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒæræɣe_zædæn/","s":[{"g":"sparkle, twinkle","gl":"en","item":"nel:718"}],"concepticon":"2889"}
+{"w":"جرنگ جرنگ صدا کردن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒæɾænɡ_d͡ʒæɾænɡ_sedɒː_kæɾdæn/","s":[{"g":"tinkle","gl":"en","item":"nel:722"}],"concepticon":"2888"}
+{"w":"جریان","pos":"noun","src":"northeuralex","ipa":"/d͡ʒæɾæjɒːn/","s":[{"g":"current","gl":"en","item":"nel:85"}],"concepticon":"2935"}
+{"w":"جزیره","pos":"noun","src":"northeuralex","ipa":"/d͡ʒæziɾe/","s":[{"g":"island","gl":"en","item":"nel:108"}],"concepticon":"622"}
+{"w":"جستجو کردن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒostod͡ʒu_kæɾdæn/","s":[{"g":"look for","gl":"en","item":"nel:785"}],"concepticon":"1468"}
+{"w":"جغد","pos":"noun","src":"northeuralex","ipa":"/d͡ʒoɣd/","s":[{"g":"owl","gl":"en","item":"nel:155"}],"concepticon":"735"}
+{"w":"جلو","pos":"adv","src":"northeuralex","ipa":"/d͡ʒelou/","s":[{"g":"forward","gl":"en","item":"nel:612"}],"concepticon":"2912"}
+{"w":"جمع شدن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒæmʔ_ʃodæn/","s":[{"g":"assemble","gl":"en","item":"nel:920"}],"concepticon":"3638"}
+{"w":"جمع کردن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒæmʔ_kæɾdæn/","s":[{"g":"gather","gl":"en","item":"nel:947"}],"concepticon":"7"}
+{"w":"جمعه","pos":"noun","src":"northeuralex","ipa":"/d͡ʒomʔe/","s":[{"g":"Friday","gl":"en","item":"nel:478"}],"concepticon":"1692"}
+{"w":"جمعیت","pos":"noun","src":"northeuralex","ipa":"/d͡ʒæmʔijæt/","s":[{"g":"company","gl":"en","item":"nel:249"}],"concepticon":"2983"}
+{"w":"جنس","pos":"noun","src":"northeuralex","ipa":"/d͡ʒens/","s":[{"g":"ware","gl":"en","item":"nel:426"}],"concepticon":"2957"}
+{"w":"جنوب","pos":"noun","src":"northeuralex","ipa":"/d͡ʒænub/","s":[{"g":"south","gl":"en","item":"nel:296"}],"concepticon":"1595"}
+{"w":"جنگ","pos":"noun","src":"northeuralex","ipa":"/d͡ʒænɡ/","s":[{"g":"war","gl":"en","item":"nel:435"}],"concepticon":"935"}
+{"w":"جنگل","pos":"noun","src":"northeuralex","ipa":"/d͡ʒænɡæl/","s":[{"g":"forest","gl":"en","item":"nel:93"}],"concepticon":"420"}
+{"w":"جوان","pos":"adj","src":"northeuralex","ipa":"/d͡ʒæwɒːn/","s":[{"g":"young","gl":"en","item":"nel:567"}],"concepticon":"1207"}
+{"w":"جوشیدن","pos":"verb","src":"northeuralex","ipa":"/d͡ʒuʃidæn/","s":[{"g":"boil","gl":"en","item":"nel:704"}],"concepticon":"792"}
+{"w":"حاشیه","pos":"noun","src":"northeuralex","ipa":"/hɒːʃije/","s":[{"g":"fringe","gl":"en","item":"nel:272"}],"concepticon":"2989"}
+{"w":"حافظه","pos":"noun","src":"northeuralex","ipa":"/hɒːfeze/","s":[{"g":"memory","gl":"en","item":"nel:220"}],"concepticon":"1018"}
+{"w":"حالا","pos":"adv","src":"northeuralex","ipa":"/hɒːlɒː/","s":[{"g":"now","gl":"en","item":"nel:590"}],"concepticon":"1376"}
+{"w":"حرارت","pos":"noun","src":"northeuralex","ipa":"/hæɾɒːɾæt/","s":[{"g":"heat","gl":"en","item":"nel:81"}],"concepticon":"612"}
+{"w":"حراست کردن","pos":"verb","src":"northeuralex","ipa":"/hæɾɒːsæt_kæɾdæn/","s":[{"g":"guard","gl":"en","item":"nel:927"}]}
+{"w":"حرف","pos":"noun","src":"northeuralex","ipa":"/hæɾf/","s":[{"g":"character","gl":"en","item":"nel:409"}],"concepticon":"1024"}
+{"w":"حرف زدن","pos":"verb","src":"northeuralex","ipa":"/hæɾf_zædæn/","s":[{"g":"speak","gl":"en","item":"nel:982"}],"concepticon":"1623"}
+{"w":"حرف زدن","pos":"verb","src":"northeuralex","ipa":"/hæɾf_zædæn/","s":[{"g":"talk","gl":"en","item":"nel:983"}],"concepticon":"2708"}
+{"w":"حرکت کردن","pos":"verb","src":"northeuralex","ipa":"/hæɾækæt_kæɾdæn/","s":[{"g":"move","gl":"en","item":"nel:752"}],"concepticon":"2874"}
+{"w":"حرکت کردن","pos":"verb","src":"northeuralex","ipa":"/hæɾækæt_kæɾdæn/","s":[{"g":"depart","gl":"en","item":"nel:775"}]}
+{"w":"حریره","pos":"noun","src":"northeuralex","ipa":"/hæɾiɾe/","s":[{"g":"mush","gl":"en","item":"nel:352"}],"concepticon":"3651"}
+{"w":"حساب کردن","pos":"verb","src":"northeuralex","ipa":"/hesɒːb_kæɾdæn/","s":[{"g":"calculate","gl":"en","item":"nel:1005"}],"concepticon":"2867"}
+{"w":"حصار","pos":"noun","src":"northeuralex","ipa":"/hesɒːɾ/","s":[{"g":"fence","gl":"en","item":"nel:320"}],"concepticon":"1690"}
+{"w":"حفاظت کردن","pos":"verb","src":"northeuralex","ipa":"/hefɒːzæt_kæɾdæn/","s":[{"g":"preserve","gl":"en","item":"nel:890"}],"concepticon":"1997"}
+{"w":"حفظ کردن","pos":"verb","src":"northeuralex","ipa":"/hefz_kæɾdæn/","s":[{"g":"preserve","gl":"en","item":"nel:890"}],"concepticon":"1997"}
+{"w":"حفظ کردن","pos":"verb","src":"northeuralex","ipa":"/hefz_kæɾdæn/","s":[{"g":"protect","gl":"en","item":"nel:928"}],"concepticon":"2900"}
+{"w":"حقیقت","pos":"noun","src":"northeuralex","ipa":"/hæɣiɣæt/","s":[{"g":"truth","gl":"en","item":"nel:224"}],"concepticon":"1638"}
+{"w":"حقیقی","pos":"adj","src":"northeuralex","ipa":"/hæɣiɣi/","s":[{"g":"true","gl":"en","item":"nel:562"}],"concepticon":"1657"}
+{"w":"حلق","pos":"noun","src":"northeuralex","ipa":"/hælɣ/","s":[{"g":"throat","gl":"en","item":"nel:16"}],"concepticon":"1346"}
+{"w":"حلقه","pos":"noun","src":"northeuralex","ipa":"/hælɣe/","s":[{"g":"noose","gl":"en","item":"nel:181"}],"concepticon":"2604"}
+{"w":"حلقه","pos":"noun","src":"northeuralex","ipa":"/hælɣe/","s":[{"g":"circle","gl":"en","item":"nel:259"}],"concepticon":"1467"}
+{"w":"حلقه","pos":"noun","src":"northeuralex","ipa":"/hælɣe/","s":[{"g":"ring","gl":"en","item":"nel:380"}],"concepticon":"1374"}
+{"w":"حمام کردن","pos":"verb","src":"northeuralex","ipa":"/hæmːɒːm_kæɾdæn/","s":[{"g":"bath","gl":"en","item":"nel:974"}],"concepticon":"138"}
+{"w":"حمل کردن","pos":"verb","src":"northeuralex","ipa":"/hæml_kæɾdæn/","s":[{"g":"carry","gl":"en","item":"nel:873"}],"concepticon":"700"}
+{"w":"حوله","pos":"noun","src":"northeuralex","ipa":"/houle/","s":[{"g":"towel","gl":"en","item":"nel:390"}],"concepticon":"1021"}
+{"w":"حکایت کردن","pos":"verb","src":"northeuralex","ipa":"/hekɒːjæt_kæɾdæn/","s":[{"g":"tell","gl":"en","item":"nel:987"}],"concepticon":"1711"}
+{"w":"خارجی","pos":"adj","src":"northeuralex","ipa":"/xɒːɾed͡ʒi/","s":[{"g":"foreign","gl":"en","item":"nel:572"}],"concepticon":"109"}
+{"w":"خاریدن","pos":"verb","src":"northeuralex","ipa":"/xɒːɾidæn/","s":[{"g":"scrape","gl":"en","item":"nel:852"}],"concepticon":"1767"}
+{"w":"خاله","pos":"noun","src":"northeuralex","ipa":"/xɒːle/","s":[{"g":"aunt","gl":"en","item":"nel:209"}],"concepticon":"1272"}
+{"w":"خالی","pos":"adj","src":"northeuralex","ipa":"/xɒːli/","s":[{"g":"empty","gl":"en","item":"nel:511"}],"concepticon":"1624"}
+{"w":"خام","pos":"adj","src":"northeuralex","ipa":"/xɒːm/","s":[{"g":"raw","gl":"en","item":"nel:516"}],"concepticon":"1959"}
+{"w":"خانه","pos":"noun","src":"northeuralex","ipa":"/xɒːne/","s":[{"g":"home","gl":"en","item":"nel:308"}],"concepticon":"2406"}
+{"w":"خانواده","pos":"noun","src":"northeuralex","ipa":"/xɒːnewɒːde/","s":[{"g":"family","gl":"en","item":"nel:198"}],"concepticon":"194"}
+{"w":"خاک","pos":"noun","src":"northeuralex","ipa":"/xɒːk/","s":[{"g":"earth","gl":"en","item":"nel:66"}],"concepticon":"1228"}
+{"w":"خاکستر","pos":"noun","src":"northeuralex","ipa":"/xɒːkestæɾ/","s":[{"g":"ash","gl":"en","item":"nel:183"}],"concepticon":"646"}
+{"w":"خاکستری","pos":"adj","src":"northeuralex","ipa":"/xɒːkestæɾi/","s":[{"g":"grey","gl":"en","item":"nel:530"}],"concepticon":"153"}
+{"w":"خبر","pos":"noun","src":"northeuralex","ipa":"/xæbæɾ/","s":[{"g":"message","gl":"en","item":"nel:228"}],"concepticon":"2961"}
+{"w":"خبر تازه","pos":"noun","src":"northeuralex","ipa":"/xæbæɾe_tɒːze/","s":[{"g":"news","gl":"en","item":"nel:229"}],"concepticon":"2964"}
+{"w":"خبر دادن","pos":"verb","src":"northeuralex","ipa":"/xæbæɾ_dɒːdæn/","s":[{"g":"convey","gl":"en","item":"nel:988"}],"concepticon":"2898"}
+{"w":"خدا","pos":"noun","src":"northeuralex","ipa":"/xodɒː/","s":[{"g":"god","gl":"en","item":"nel:416"}],"concepticon":"3231"}
+{"w":"خراب کردن","pos":"verb","src":"northeuralex","ipa":"/xæɾɒːb_kæɾdæn/","s":[{"g":"destroy","gl":"en","item":"nel:896"}],"concepticon":"681"}
+{"w":"خرد کردن","pos":"verb","src":"northeuralex","ipa":"/xoɾd_kæɾdæn/","s":[{"g":"chop","gl":"en","item":"nel:957"}],"concepticon":"2149"}
+{"w":"خرس","pos":"noun","src":"northeuralex","ipa":"/xeɾs/","s":[{"g":"bear","gl":"en","item":"nel:141"}],"concepticon":"1820"}
+{"w":"خروس","pos":"noun","src":"northeuralex","ipa":"/xoɾus/","s":[{"g":"cock","gl":"en","item":"nel:151"}],"concepticon":"1511"}
+{"w":"خرگوش","pos":"noun","src":"northeuralex","ipa":"/xæɾɡuʃ/","s":[{"g":"hare","gl":"en","item":"nel:145"}],"concepticon":"1190"}
+{"w":"خرید کردن","pos":"verb","src":"northeuralex","ipa":"/xæɾid_kæɾdæn/","s":[{"g":"buy","gl":"en","item":"nel:1011"}],"concepticon":"1869"}
+{"w":"خریدن","pos":"verb","src":"northeuralex","ipa":"/xæɾidæn/","s":[{"g":"buy","gl":"en","item":"nel:1011"}],"concepticon":"1869"}
+{"w":"خز","pos":"noun","src":"northeuralex","ipa":"/xæz/","s":[{"g":"fur","gl":"en","item":"nel:124"}],"concepticon":"580"}
+{"w":"خزیدن","pos":"verb","src":"northeuralex","ipa":"/xæzidæn/","s":[{"g":"creep","gl":"en","item":"nel:767"}],"concepticon":"3215"}
+{"w":"خسارت","pos":"noun","src":"northeuralex","ipa":"/xesɒːɾæt/","s":[{"g":"damage","gl":"en","item":"nel:444"}],"concepticon":"2947"}
+{"w":"خسته شدن","pos":"verb","src":"northeuralex","ipa":"/xæste_ʃodæn/","s":[{"g":"get tired","gl":"en","item":"nel:739"}],"concepticon":"1996"}
+{"w":"خسیس","pos":"adj","src":"northeuralex","ipa":"/xæsis/","s":[{"g":"stingy","gl":"en","item":"nel:547"}],"concepticon":"1774"}
+{"w":"خشونت","pos":"noun","src":"northeuralex","ipa":"/xoʃunæt/","s":[{"g":"violence","gl":"en","item":"nel:437"}],"concepticon":"2976"}
+{"w":"خشک","pos":"adj","src":"northeuralex","ipa":"/xoʃk/","s":[{"g":"dry","gl":"en","item":"nel:509"}],"concepticon":"1398"}
+{"w":"خشک شدن","pos":"verb","src":"northeuralex","ipa":"/xoʃk_ʃodæn/","s":[{"g":"dry","gl":"en","item":"nel:703"}],"concepticon":"1786"}
+{"w":"خشکی","pos":"noun","src":"northeuralex","ipa":"/xoʃki/","s":[{"g":"land","gl":"en","item":"nel:105"}],"concepticon":"166"}
+{"w":"خش‌خش کردن","pos":"verb","src":"northeuralex","ipa":"/xeʃxeʃ_kæɾdæn/","s":[{"g":"rustle","gl":"en","item":"nel:724"}],"concepticon":"2877"}
+{"w":"خط","pos":"noun","src":"northeuralex","ipa":"/xætː/","s":[{"g":"line","gl":"en","item":"nel:261"}],"concepticon":"1048"}
+{"w":"خط","pos":"noun","src":"northeuralex","ipa":"/xætː/","s":[{"g":"stroke","gl":"en","item":"nel:262"}],"concepticon":"2993"}
+{"w":"خلق","pos":"noun","src":"northeuralex","ipa":"/xælɣ/","s":[{"g":"nation","gl":"en","item":"nel:244"}],"concepticon":"789"}
+{"w":"خلیج","pos":"noun","src":"northeuralex","ipa":"/xælid͡ʒ/","s":[{"g":"cove, bay","gl":"en","item":"nel:107"}],"concepticon":"663"}
+{"w":"خم و راست شدن","pos":"verb","src":"northeuralex","ipa":"/xæm_o_ɾæst_ʃodæn/","s":[{"g":"sway","gl":"en","item":"nel:694"}],"concepticon":"573"}
+{"w":"خم کردن","pos":"verb","src":"northeuralex","ipa":"/xæm_kæɾdæn/","s":[{"g":"bend","gl":"en","item":"nel:842"}],"concepticon":"2224"}
+{"w":"خنده","pos":"noun","src":"northeuralex","ipa":"/xænde/","s":[{"g":"laughter","gl":"en","item":"nel:213"}],"concepticon":"2958"}
+{"w":"خندیدن","pos":"verb","src":"northeuralex","ipa":"/xændidæn/","s":[{"g":"laugh","gl":"en","item":"nel:791"}],"concepticon":"1355"}
+{"w":"خنک","pos":"adj","src":"northeuralex","ipa":"/xonok/","s":[{"g":"cool","gl":"en","item":"nel:505"}],"concepticon":"2483"}
+{"w":"خواب","pos":"noun","src":"northeuralex","ipa":"/xɒːb/","s":[{"g":"sleep","gl":"en","item":"nel:54"}],"concepticon":"2972"}
+{"w":"خواب رفتن","pos":"verb","src":"northeuralex","ipa":"/xɒːb_ɾæftæn/","s":[{"g":"fall asleep","gl":"en","item":"nel:740"}],"concepticon":"1106"}
+{"w":"خوابیدن","pos":"verb","src":"northeuralex","ipa":"/xɒːbidæn/","s":[{"g":"lie","gl":"en","item":"nel:679"}],"concepticon":"1411"}
+{"w":"خوابیدن","pos":"verb","src":"northeuralex","ipa":"/xɒːbidæn/","s":[{"g":"sleep","gl":"en","item":"nel:741"}],"concepticon":"1585"}
+{"w":"خواستن","pos":"verb","src":"northeuralex","ipa":"/xɒːstæn/","s":[{"g":"want","gl":"en","item":"nel:814"}],"concepticon":"1784"}
+{"w":"خواندن","pos":"verb","src":"northeuralex","ipa":"/xɒːndæn/","s":[{"g":"read","gl":"en","item":"nel:1006"}],"concepticon":"724"}
+{"w":"خواهر","pos":"noun","src":"northeuralex","ipa":"/xɒːhæɾ/","s":[{"g":"sister","gl":"en","item":"nel:207"}],"concepticon":"1263"}
+{"w":"خواهش کردن","pos":"verb","src":"northeuralex","ipa":"/xɒːheʃ_kæɾdæn/","s":[{"g":"request","gl":"en","item":"nel:986"}],"concepticon":"1828"}
+{"w":"خوب","pos":"adj","src":"northeuralex","ipa":"/xub/","s":[{"g":"good","gl":"en","item":"nel:558"}],"concepticon":"1035"}
+{"w":"خوراک","pos":"noun","src":"northeuralex","ipa":"/xoɾɒːk/","s":[{"g":"meal","gl":"en","item":"nel:347"}],"concepticon":"1526"}
+{"w":"خوراک","pos":"noun","src":"northeuralex","ipa":"/xoɾɒːk/","s":[{"g":"dish","gl":"en","item":"nel:349"}]}
+{"w":"خوردن","pos":"verb","src":"northeuralex","ipa":"/xoɾdæn/","s":[{"g":"eat","gl":"en","item":"nel:737"}],"concepticon":"1336"}
+{"w":"خورشید","pos":"noun","src":"northeuralex","ipa":"/xoɾʃid/","s":[{"g":"sun","gl":"en","item":"nel:57"}],"concepticon":"1343"}
+{"w":"خوشحال","pos":"adj","src":"northeuralex","ipa":"/xoʃhɒːl/","s":[{"g":"merry","gl":"en","item":"nel:551"}],"concepticon":"1976"}
+{"w":"خوشمزه","pos":"adj","src":"northeuralex","ipa":"/xoʃmæze/","s":[{"g":"delicious","gl":"en","item":"nel:518"}],"concepticon":"1813"}
+{"w":"خوشگل","pos":"adj","src":"northeuralex","ipa":"/xoʃɡel/","s":[{"g":"pretty","gl":"en","item":"nel:542"}],"concepticon":"2410"}
+{"w":"خون","pos":"noun","src":"northeuralex","ipa":"/xun/","s":[{"g":"blood","gl":"en","item":"nel:41"}],"concepticon":"946"}
+{"w":"خوک","pos":"noun","src":"northeuralex","ipa":"/xuk/","s":[{"g":"pig","gl":"en","item":"nel:138"}],"concepticon":"1337"}
+{"w":"خیش","pos":"adj","src":"northeuralex","ipa":"/xiʃ/","s":[{"g":"wet","gl":"en","item":"nel:508"}],"concepticon":"1726"}
+{"w":"خیلی","pos":"adv","src":"northeuralex","ipa":"/xejli/","s":[{"g":"very","gl":"en","item":"nel:623"}],"concepticon":"1311"}
+{"w":"داخل شدن","pos":"verb","src":"northeuralex","ipa":"/dɒːxel_ʃodæn/","s":[{"g":"go in","gl":"en","item":"nel:777"}],"concepticon":"749"}
+{"w":"دادن","pos":"verb","src":"northeuralex","ipa":"/dɒːdæn/","s":[{"g":"give","gl":"en","item":"nel:898"}],"concepticon":"1447"}
+{"w":"دادن","pos":"verb","src":"northeuralex","ipa":"/dɒːdæn/","s":[{"g":"hand","gl":"en","item":"nel:899"}]}
+{"w":"دارو","pos":"noun","src":"northeuralex","ipa":"/dɒːɾu/","s":[{"g":"medicine","gl":"en","item":"nel:398"}],"concepticon":"1372"}
+{"w":"داستان","pos":"noun","src":"northeuralex","ipa":"/dɒːstɒːn/","s":[{"g":"story","gl":"en","item":"nel:227"}],"concepticon":"2060"}
+{"w":"داشتن","pos":"verb","src":"northeuralex","ipa":"/dɒːʃtæn/","s":[{"g":"own","gl":"en","item":"nel:1010"}],"concepticon":"684"}
+{"w":"داغ","pos":"adj","src":"northeuralex","ipa":"/dɒːɣ/","s":[{"g":"hot","gl":"en","item":"nel:502"}],"concepticon":"1286"}
+{"w":"دام","pos":"noun","src":"northeuralex","ipa":"/dɒːm/","s":[{"g":"trap","gl":"en","item":"nel:180"}],"concepticon":"1075"}
+{"w":"دانستن","pos":"verb","src":"northeuralex","ipa":"/dɒːnestæn/","s":[{"g":"know","gl":"en","item":"nel:1000"}],"concepticon":"1410"}
+{"w":"دانه","pos":"noun","src":"northeuralex","ipa":"/dɒːne/","s":[{"g":"grain","gl":"en","item":"nel:176"}],"concepticon":"605"}
+{"w":"دایره","pos":"noun","src":"northeuralex","ipa":"/dɒːjeɾe/","s":[{"g":"circle","gl":"en","item":"nel:259"}],"concepticon":"1467"}
+{"w":"دایی","pos":"noun","src":"northeuralex","ipa":"/dɒːji/","s":[{"g":"uncle","gl":"en","item":"nel:208"}],"concepticon":"1327"}
+{"w":"دختر","pos":"noun","src":"northeuralex","ipa":"/doxtæɾ/","s":[{"g":"girl","gl":"en","item":"nel:197"}],"concepticon":"1646"}
+{"w":"دختر","pos":"noun","src":"northeuralex","ipa":"/doxtæɾ/","s":[{"g":"daughter","gl":"en","item":"nel:205"}],"concepticon":"1357"}
+{"w":"در","pos":"noun","src":"northeuralex","ipa":"/dæɾ/","s":[{"g":"door","gl":"en","item":"nel:318"}],"concepticon":"1567"}
+{"w":"در","pos":"noun","src":"northeuralex","ipa":"/dæɾ/","s":[{"g":"cover, lid","gl":"en","item":"nel:341"}],"concepticon":"2319"}
+{"w":"در جلوی","pos":"prep","src":"northeuralex","ipa":"/dæɾ_d͡ʒelouje/","s":[{"g":"in front of","gl":"en","item":"nel:630"}],"concepticon":"1883"}
+{"w":"درآوردن","pos":"verb","src":"northeuralex","ipa":"/dæɾɒːwæɾdæn/","s":[{"g":"take off","gl":"en","item":"nel:976"}],"concepticon":"1755"}
+{"w":"دراز کشیدن","pos":"verb","src":"northeuralex","ipa":"/deɾɒːz_keʃidæn/","s":[{"g":"lie","gl":"en","item":"nel:679"}],"concepticon":"1411"}
+{"w":"درب","pos":"noun","src":"northeuralex","ipa":"/dæɾb/","s":[{"g":"door","gl":"en","item":"nel:318"}],"concepticon":"1567"}
+{"w":"درخت","pos":"noun","src":"northeuralex","ipa":"/deɾæxt/","s":[{"g":"tree","gl":"en","item":"nel:112"}],"concepticon":"906"}
+{"w":"درخواست کردن","pos":"verb","src":"northeuralex","ipa":"/dæɾxɒːst_kæɾdæn/","s":[{"g":"request","gl":"en","item":"nel:986"}],"concepticon":"1828"}
+{"w":"درد","pos":"noun","src":"northeuralex","ipa":"/dæɾd/","s":[{"g":"pain","gl":"en","item":"nel:395"}],"concepticon":"1783"}
+{"w":"درد کردن","pos":"verb","src":"northeuralex","ipa":"/dæɾd_kæɾdæn/","s":[{"g":"ache","gl":"en","item":"nel:747"}],"concepticon":"1815"}
+{"w":"درس دادن","pos":"verb","src":"northeuralex","ipa":"/dæɾs_dɒːdæn/","s":[{"g":"instruct","gl":"en","item":"nel:911"}]}
+{"w":"درست","pos":"adj","src":"northeuralex","ipa":"/doɾost/","s":[{"g":"correct","gl":"en","item":"nel:560"}],"concepticon":"1725"}
+{"w":"درست","pos":"adj","src":"northeuralex","ipa":"/doɾost/","s":[{"g":"true","gl":"en","item":"nel:562"}],"concepticon":"1657"}
+{"w":"درست کردن","pos":"verb","src":"northeuralex","ipa":"/doɾost_kæɾdæn/","s":[{"g":"repair, mend","gl":"en","item":"nel:837"}],"concepticon":"2243"}
+{"w":"درنا","pos":"noun","src":"northeuralex","ipa":"/duɾnɒː/","s":[{"g":"crane","gl":"en","item":"nel:156"}],"concepticon":"1830"}
+{"w":"دروازه","pos":"noun","src":"northeuralex","ipa":"/dæɾwɒːze/","s":[{"g":"gate","gl":"en","item":"nel:319"}],"concepticon":"2940"}
+{"w":"دروغ","pos":"noun","src":"northeuralex","ipa":"/doɾuɣ/","s":[{"g":"lie","gl":"en","item":"nel:443"}],"concepticon":"2826"}
+{"w":"درک کردن","pos":"verb","src":"northeuralex","ipa":"/dæɾk_kæɾdæn/","s":[{"g":"grasp","gl":"en","item":"nel:997"}]}
+{"w":"دریا","pos":"noun","src":"northeuralex","ipa":"/dæɾjɒː/","s":[{"g":"sea","gl":"en","item":"nel:106"}],"concepticon":"1474"}
+{"w":"دریافت کردن","pos":"verb","src":"northeuralex","ipa":"/dæɾjɒːft_kæɾdæn/","s":[{"g":"receive","gl":"en","item":"nel:886"}],"concepticon":"694"}
+{"w":"دریاچه","pos":"noun","src":"northeuralex","ipa":"/dæɾjɒːt͡ʃe/","s":[{"g":"lake","gl":"en","item":"nel:89"}],"concepticon":"624"}
+{"w":"دریدن","pos":"verb","src":"northeuralex","ipa":"/dæɾidæn/","s":[{"g":"tear","gl":"en","item":"nel:895"}],"concepticon":"1735"}
+{"w":"دزدیدن","pos":"verb","src":"northeuralex","ipa":"/dozdidæn/","s":[{"g":"steal","gl":"en","item":"nel:938"}],"concepticon":"713"}
+{"w":"دسامبر","pos":"noun","src":"northeuralex","ipa":"/desɒːmbɾ/","s":[{"g":"December","gl":"en","item":"nel:473"}],"concepticon":"2855"}
+{"w":"دست","pos":"noun","src":"northeuralex","ipa":"/dæst/","s":[{"g":"hand","gl":"en","item":"nel:28"}],"concepticon":"1277"}
+{"w":"دست زدن","pos":"verb","src":"northeuralex","ipa":"/dæst_zædæn/","s":[{"g":"touch","gl":"en","item":"nel:825"}],"concepticon":"1892"}
+{"w":"دست کشیدن","pos":"verb","src":"northeuralex","ipa":"/dæst_keʃidæn/","s":[{"g":"stop","gl":"en","item":"nel:817"}]}
+{"w":"دسته","pos":"noun","src":"northeuralex","ipa":"/dæste/","s":[{"g":"swarm","gl":"en","item":"nel:149"}],"concepticon":"2974"}
+{"w":"دسته","pos":"noun","src":"northeuralex","ipa":"/dæste/","s":[{"g":"handle","gl":"en","item":"nel:332"}],"concepticon":"1254"}
+{"w":"دشمن","pos":"noun","src":"northeuralex","ipa":"/doʃmæn/","s":[{"g":"enemy","gl":"en","item":"nel:436"}],"concepticon":"1358"}
+{"w":"دعوت کردن","pos":"verb","src":"northeuralex","ipa":"/dæʔwæt_kæɾdæn/","s":[{"g":"invite","gl":"en","item":"nel:916"}],"concepticon":"1611"}
+{"w":"دفاع کردن","pos":"verb","src":"northeuralex","ipa":"/defɒːʔ_kæɾdæn_æz/","s":[{"g":"defend","gl":"en","item":"nel:929"}],"concepticon":"1330"}
+{"w":"دل","pos":"noun","src":"northeuralex","ipa":"/del/","s":[{"g":"heart","gl":"en","item":"nel:46"}],"concepticon":"1223"}
+{"w":"دلیل","pos":"noun","src":"northeuralex","ipa":"/dælil/","s":[{"g":"reason","gl":"en","item":"nel:223"}],"concepticon":"2968"}
+{"w":"دم","pos":"noun","src":"northeuralex","ipa":"/dom/","s":[{"g":"tail","gl":"en","item":"nel:128"}],"concepticon":"1220"}
+{"w":"دمیدن","pos":"verb","src":"northeuralex","ipa":"/dæmidæn/","s":[{"g":"blow","gl":"en","item":"nel:690"}],"concepticon":"175"}
+{"w":"دندان","pos":"noun","src":"northeuralex","ipa":"/dændɒːn/","s":[{"g":"tooth","gl":"en","item":"nel:5"}],"concepticon":"1380"}
+{"w":"دنیا","pos":"noun","src":"northeuralex","ipa":"/donjɒː/","s":[{"g":"world","gl":"en","item":"nel:429"}],"concepticon":"965"}
+{"w":"ده","pos":"noun","src":"northeuralex","ipa":"/deh/","s":[{"g":"village","gl":"en","item":"nel:405"}],"concepticon":"930"}
+{"w":"ده","pos":"num","src":"northeuralex","ipa":"/dæh/","s":[{"g":"ten","gl":"en","item":"nel:662"}],"concepticon":"1515"}
+{"w":"دهان","pos":"noun","src":"northeuralex","ipa":"/dæhɒːn/","s":[{"g":"mouth","gl":"en","item":"nel:4"}],"concepticon":"674"}
+{"w":"دو","pos":"num","src":"northeuralex","ipa":"/do/","s":[{"g":"two","gl":"en","item":"nel:654"}],"concepticon":"1498"}
+{"w":"دوازده","pos":"num","src":"northeuralex","ipa":"/dæwɒːzdæh/","s":[{"g":"twelve","gl":"en","item":"nel:664"}],"concepticon":"1707"}
+{"w":"دوباره","pos":"adv","src":"northeuralex","ipa":"/dobɒːɾe/","s":[{"g":"again","gl":"en","item":"nel:628"}],"concepticon":"204"}
+{"w":"دوختن","pos":"verb","src":"northeuralex","ipa":"/duxtæn/","s":[{"g":"sew","gl":"en","item":"nel:966"}],"concepticon":"1457"}
+{"w":"دود","pos":"noun","src":"northeuralex","ipa":"/dud/","s":[{"g":"smoke","gl":"en","item":"nel:68"}],"concepticon":"778"}
+{"w":"دود کردن","pos":"verb","src":"northeuralex","ipa":"/dud_kæɾdæn/","s":[{"g":"smoke","gl":"en","item":"nel:698"}],"concepticon":"2859"}
+{"w":"دور","pos":"adj","src":"northeuralex","ipa":"/duɾ/","s":[{"g":"far","gl":"en","item":"nel:575"}],"concepticon":"1406"}
+{"w":"دوست","pos":"noun","src":"northeuralex","ipa":"/dust/","s":[{"g":"friend","gl":"en","item":"nel:251"}],"concepticon":"1325"}
+{"w":"دوست داشتن","pos":"verb","src":"northeuralex","ipa":"/dust_dɒːʃtæn/","s":[{"g":"like","gl":"en","item":"nel:790"}],"concepticon":"1117"}
+{"w":"دوش","pos":"noun","src":"northeuralex","ipa":"/duʃ/","s":[{"g":"shoulder","gl":"en","item":"nel:25"}],"concepticon":"1482"}
+{"w":"دوشیدن","pos":"verb","src":"northeuralex","ipa":"/duʃidæn/","s":[{"g":"milk","gl":"en","item":"nel:956"}],"concepticon":"93"}
+{"w":"دولت","pos":"noun","src":"northeuralex","ipa":"/doulæt/","s":[{"g":"state","gl":"en","item":"nel:431"}],"concepticon":"2955"}
+{"w":"دوم","pos":"adj","src":"northeuralex","ipa":"/dowːom/","s":[{"g":"second","gl":"en","item":"nel:580"}],"concepticon":"1384"}
+{"w":"دویدن","pos":"verb","src":"northeuralex","ipa":"/dæwidæn/","s":[{"g":"run","gl":"en","item":"nel:763"}],"concepticon":"1519"}
+{"w":"دو‌شنبه","pos":"noun","src":"northeuralex","ipa":"/doʃæmbe/","s":[{"g":"Monday","gl":"en","item":"nel:474"}],"concepticon":"1697"}
+{"w":"دکان","pos":"noun","src":"northeuralex","ipa":"/dokːɒːn/","s":[{"g":"shop","gl":"en","item":"nel:424"}],"concepticon":"746"}
+{"w":"دکمه","pos":"noun","src":"northeuralex","ipa":"/dokme/","s":[{"g":"button","gl":"en","item":"nel:368"}],"concepticon":"757"}
+{"w":"دیدار کردن","pos":"verb","src":"northeuralex","ipa":"/didɒːɾ_kæɾdæn/","s":[{"g":"visit","gl":"en","item":"nel:918"}],"concepticon":"1377"}
+{"w":"دیدن","pos":"verb","src":"northeuralex","ipa":"/didæn/","s":[{"g":"see","gl":"en","item":"nel:800"}],"concepticon":"1409"}
+{"w":"دیده شدن","pos":"verb","src":"northeuralex","ipa":"/dide_ʃodæn/","s":[{"g":"show","gl":"en","item":"nel:809"}],"concepticon":"1868"}
+{"w":"دیروز","pos":"adv","src":"northeuralex","ipa":"/diɾuz/","s":[{"g":"yesterday","gl":"en","item":"nel:595"}],"concepticon":"1174"}
+{"w":"دیگ","pos":"noun","src":"northeuralex","ipa":"/diɡ/","s":[{"g":"pot","gl":"en","item":"nel:345"}],"concepticon":"1462"}
+{"w":"دیگ","pos":"noun","src":"northeuralex","ipa":"/diɡ/","s":[{"g":"kettle","gl":"en","item":"nel:346"}],"concepticon":"854"}
+{"w":"دیگر","pos":"adj","src":"northeuralex","ipa":"/diɡæɾ/","s":[{"g":"other","gl":"en","item":"nel:578"}],"concepticon":"197"}
+{"w":"رؤیا","pos":"noun","src":"northeuralex","ipa":"/ɾoʔjɒː/","s":[{"g":"dream","gl":"en","item":"nel:55"}],"concepticon":"2374"}
+{"w":"رئیس","pos":"noun","src":"northeuralex","ipa":"/ɾæʔis/","s":[{"g":"boss","gl":"en","item":"nel:418"}],"concepticon":"2930"}
+{"w":"راست","pos":"adj","src":"northeuralex","ipa":"/ɾɒːst/","s":[{"g":"right","gl":"en","item":"nel:577"}],"concepticon":"1019"}
+{"w":"راست","pos":"adv","src":"northeuralex","ipa":"/ɾɒːst/","s":[{"g":"ahead","gl":"en","item":"nel:611"}]}
+{"w":"ران","pos":"noun","src":"northeuralex","ipa":"/ɾɒːn/","s":[{"g":"thigh","gl":"en","item":"nel:37"}],"concepticon":"471"}
+{"w":"راندن","pos":"verb","src":"northeuralex","ipa":"/ɾɒːndæn/","s":[{"g":"drive","gl":"en","item":"nel:953"}],"concepticon":"2868"}
+{"w":"راه","pos":"noun","src":"northeuralex","ipa":"/ɾɒːh/","s":[{"g":"path","gl":"en","item":"nel:402"}],"concepticon":"2252"}
+{"w":"راه","pos":"noun","src":"northeuralex","ipa":"/ɾɒːh/","s":[{"g":"way","gl":"en","item":"nel:403"}],"concepticon":"2457"}
+{"w":"راه","pos":"noun","src":"northeuralex","ipa":"/ɾɒːh/","s":[{"g":"road","gl":"en","item":"nel:404"}],"concepticon":"667"}
+{"w":"راه رفتن","pos":"noun","src":"northeuralex","ipa":"/ɾɒːh_ɾæftæn/","s":[{"g":"walk","gl":"en","item":"nel:293"}],"concepticon":"2979"}
+{"w":"رد","pos":"noun","src":"northeuralex","ipa":"/ɾædː/","s":[{"g":"track","gl":"en","item":"nel:182"}],"concepticon":"318"}
+{"w":"ردیف","pos":"noun","src":"northeuralex","ipa":"/ɾædif/","s":[{"g":"row","gl":"en","item":"nel:286"}]}
+{"w":"رسم کردن","pos":"verb","src":"northeuralex","ipa":"/ɾæsm_kæɾdæn/","s":[{"g":"draw","gl":"en","item":"nel:1008"}]}
+{"w":"رسیدن","pos":"verb","src":"northeuralex","ipa":"/ɾæsidæn/","s":[{"g":"arrive","gl":"en","item":"nel:780"}],"concepticon":"1387"}
+{"w":"رسیدن","pos":"verb","src":"northeuralex","ipa":"/ɾæsidæn/","s":[{"g":"ripen","gl":"en","item":"nel:959"}],"concepticon":"179"}
+{"w":"رسیده","pos":"adj","src":"northeuralex","ipa":"/ɾæside/","s":[{"g":"ripe","gl":"en","item":"nel:517"}],"concepticon":"178"}
+{"w":"رعد","pos":"noun","src":"northeuralex","ipa":"/ɾæʔd/","s":[{"g":"thunder","gl":"en","item":"nel:84"}],"concepticon":"1150"}
+{"w":"رعد زدن","pos":"verb","src":"northeuralex","ipa":"/ɾæʔd_zædæn/","s":[{"g":"thunder","gl":"en","item":"nel:689"}],"concepticon":"2378"}
+{"w":"رفتن","pos":"verb","src":"northeuralex","ipa":"/ɾæftæn/","s":[{"g":"go","gl":"en","item":"nel:773"}],"concepticon":"695"}
+{"w":"رفتن","pos":"verb","src":"northeuralex","ipa":"/ɾæftæn/","s":[{"g":"go away","gl":"en","item":"nel:774"}],"concepticon":"1752"}
+{"w":"رفیق","pos":"noun","src":"northeuralex","ipa":"/ɾæfiɣ/","s":[{"g":"companion","gl":"en","item":"nel:252"}],"concepticon":"3978"}
+{"w":"رقصیدن","pos":"verb","src":"northeuralex","ipa":"/ɾæɣsidæn/","s":[{"g":"dance","gl":"en","item":"nel:923"}],"concepticon":"1879"}
+{"w":"رمه","pos":"noun","src":"northeuralex","ipa":"/ɾæme/","s":[{"g":"flock","gl":"en","item":"nel:133"}],"concepticon":"2939"}
+{"w":"رنگ","pos":"noun","src":"northeuralex","ipa":"/ɾænɡ/","s":[{"g":"paint","gl":"en","item":"nel:370"}],"concepticon":"647"}
+{"w":"رنگ زدن","pos":"verb","src":"northeuralex","ipa":"/ɾænɡ_zædæn/","s":[{"g":"dye","gl":"en","item":"nel:967"}],"concepticon":"157"}
+{"w":"رنگارنگ","pos":"adj","src":"northeuralex","ipa":"/ɾænɡɒːɾænɡ/","s":[{"g":"colourful","gl":"en","item":"nel:531"}],"concepticon":"2997"}
+{"w":"رنگین‌کمان","pos":"noun","src":"northeuralex","ipa":"/ɾænɡinkæmɒːn/","s":[{"g":"rainbow","gl":"en","item":"nel:83"}],"concepticon":"1733"}
+{"w":"رهنمائی کردن","pos":"verb","src":"northeuralex","ipa":"/ɾæhnæmɒːʔi_kæɾdæn/","s":[{"g":"guide","gl":"en","item":"nel:909"}],"concepticon":"43"}
+{"w":"رو","pos":"noun","src":"northeuralex","ipa":"/ɾu/","s":[{"g":"face","gl":"en","item":"nel:9"}],"concepticon":"1560"}
+{"w":"روان شدن","pos":"verb","src":"northeuralex","ipa":"/ɾæwɒːn_ʃodæn/","s":[{"g":"stream","gl":"en","item":"nel:691"}],"concepticon":"2858"}
+{"w":"روان شدن","pos":"verb","src":"northeuralex","ipa":"/ɾæwɒːn_ʃodæn/","s":[{"g":"flow","gl":"en","item":"nel:692"}],"concepticon":"2003"}
+{"w":"روبان","pos":"noun","src":"northeuralex","ipa":"/ɾubɒːn/","s":[{"g":"ribbon","gl":"en","item":"nel:381"}],"concepticon":"2969"}
+{"w":"روباه","pos":"noun","src":"northeuralex","ipa":"/ɾubɒːh/","s":[{"g":"fox","gl":"en","item":"nel:144"}],"concepticon":"1312"}
+{"w":"روح","pos":"noun","src":"northeuralex","ipa":"/ɾuh/","s":[{"g":"spirit","gl":"en","item":"nel:218"}],"concepticon":"53"}
+{"w":"رود","pos":"noun","src":"northeuralex","ipa":"/ɾud/","s":[{"g":"river","gl":"en","item":"nel:102"}],"concepticon":"666"}
+{"w":"روز","pos":"noun","src":"northeuralex","ipa":"/ɾuz/","s":[{"g":"day","gl":"en","item":"nel:450"}],"concepticon":"1225"}
+{"w":"روزنامه","pos":"noun","src":"northeuralex","ipa":"/ɾuznɒːme/","s":[{"g":"newspaper","gl":"en","item":"nel:410"}],"concepticon":"1298"}
+{"w":"روستا","pos":"noun","src":"northeuralex","ipa":"/ɾustɒː/","s":[{"g":"village","gl":"en","item":"nel:405"}],"concepticon":"930"}
+{"w":"روشن","pos":"adj","src":"northeuralex","ipa":"/ɾouʃæn/","s":[{"g":"bright","gl":"en","item":"nel:522"}],"concepticon":"679"}
+{"w":"روشنی","pos":"noun","src":"northeuralex","ipa":"/ɾouʃæni/","s":[{"g":"light","gl":"en","item":"nel:71"}],"concepticon":"630"}
+{"w":"روغن","pos":"noun","src":"northeuralex","ipa":"/ɾouɣæn/","s":[{"g":"oil","gl":"en","item":"nel:357"}],"concepticon":"1484"}
+{"w":"رگ","pos":"noun","src":"northeuralex","ipa":"/ɾæɡ/","s":[{"g":"vein","gl":"en","item":"nel:42"}],"concepticon":"1924"}
+{"w":"ریختن","pos":"verb","src":"northeuralex","ipa":"/ɾixtæn/","s":[{"g":"pour","gl":"en","item":"nel:870"}],"concepticon":"1487"}
+{"w":"ریختن","pos":"verb","src":"northeuralex","ipa":"/ɾixtæn/","s":[{"g":"water","gl":"en","item":"nel:958"}],"concepticon":"3078"}
+{"w":"ریز","pos":"adj","src":"northeuralex","ipa":"/ɾiz/","s":[{"g":"delicate, fine","gl":"en","item":"nel:490"}],"concepticon":"2157"}
+{"w":"ریسمان","pos":"noun","src":"northeuralex","ipa":"/ɾismɒːn/","s":[{"g":"string","gl":"en","item":"nel:385"}],"concepticon":"362"}
+{"w":"ریش","pos":"noun","src":"northeuralex","ipa":"/ɾiʃ/","s":[{"g":"beard","gl":"en","item":"nel:13"}],"concepticon":"678"}
+{"w":"ریشه","pos":"noun","src":"northeuralex","ipa":"/ɾiʃe/","s":[{"g":"root","gl":"en","item":"nel:111"}],"concepticon":"670"}
+{"w":"زاغ","pos":"noun","src":"northeuralex","ipa":"/zɒːɣ/","s":[{"g":"crow","gl":"en","item":"nel:157"}],"concepticon":"913"}
+{"w":"زانو","pos":"noun","src":"northeuralex","ipa":"/zɒːnu/","s":[{"g":"knee","gl":"en","item":"nel:36"}],"concepticon":"1371"}
+{"w":"زبان","pos":"noun","src":"northeuralex","ipa":"/zæbɒːn/","s":[{"g":"tongue","gl":"en","item":"nel:6"}],"concepticon":"1205"}
+{"w":"زبان","pos":"noun","src":"northeuralex","ipa":"/zæbɒːn/","s":[{"g":"language","gl":"en","item":"nel:233"}],"concepticon":"1307"}
+{"w":"زحمت دادن","pos":"verb","src":"northeuralex","ipa":"/zæhmæt_dɒːdæn/","s":[{"g":"bother","gl":"en","item":"nel:940"}],"concepticon":"2869"}
+{"w":"زخم","pos":"noun","src":"northeuralex","ipa":"/zæxm/","s":[{"g":"wound","gl":"en","item":"nel:396"}],"concepticon":"1109"}
+{"w":"زدن","pos":"verb","src":"northeuralex","ipa":"/zædæn/","s":[{"g":"hit","gl":"en","item":"nel:861"}],"concepticon":"3309"}
+{"w":"زدن","pos":"verb","src":"northeuralex","ipa":"/zædæn/","s":[{"g":"beat","gl":"en","item":"nel:934"}],"concepticon":"3308"}
+{"w":"زدودن","pos":"verb","src":"northeuralex","ipa":"/zodudæn/","s":[{"g":"wipe","gl":"en","item":"nel:970"}],"concepticon":"1454"}
+{"w":"زر","pos":"noun","src":"northeuralex","ipa":"/zæɾ/","s":[{"g":"gold","gl":"en","item":"nel:186"}],"concepticon":"1369"}
+{"w":"زرد","pos":"adj","src":"northeuralex","ipa":"/zæɾd/","s":[{"g":"yellow","gl":"en","item":"nel:527"}],"concepticon":"1424"}
+{"w":"زردپی","pos":"noun","src":"northeuralex","ipa":"/zæɾdpej/","s":[{"g":"sinew","gl":"en","item":"nel:43"}],"concepticon":"1137"}
+{"w":"زرنگ","pos":"adj","src":"northeuralex","ipa":"/zeɾænɡ/","s":[{"g":"diligent","gl":"en","item":"nel:546"}],"concepticon":"2077"}
+{"w":"زغال","pos":"noun","src":"northeuralex","ipa":"/zoɣɒːl/","s":[{"g":"coal","gl":"en","item":"nel:188"}],"concepticon":"2658"}
+{"w":"زمان","pos":"noun","src":"northeuralex","ipa":"/zæmɒːn/","s":[{"g":"time","gl":"en","item":"nel:449"}],"concepticon":"892"}
+{"w":"زمانی","pos":"adv","src":"northeuralex","ipa":"/zæmɒːni/","s":[{"g":"once","gl":"en","item":"nel:596"}],"concepticon":"2914"}
+{"w":"زمستان","pos":"noun","src":"northeuralex","ipa":"/zemestɒːn/","s":[{"g":"winter","gl":"en","item":"nel:461"}],"concepticon":"1471"}
+{"w":"زمین","pos":"noun","src":"northeuralex","ipa":"/zæmin/","s":[{"g":"ground","gl":"en","item":"nel:65"}],"concepticon":"2159"}
+{"w":"زمین","pos":"noun","src":"northeuralex","ipa":"/zæmin/","s":[{"g":"earth","gl":"en","item":"nel:66"}],"concepticon":"1228"}
+{"w":"زمین خوردن","pos":"verb","src":"northeuralex","ipa":"/zæmin_xoɾdæn/","s":[{"g":"tumble","gl":"en","item":"nel:756"}],"concepticon":"2894"}
+{"w":"زن","pos":"noun","src":"northeuralex","ipa":"/zæn/","s":[{"g":"woman","gl":"en","item":"nel:194"}],"concepticon":"962"}
+{"w":"زنده","pos":"adj","src":"northeuralex","ipa":"/zende/","s":[{"g":"living","gl":"en","item":"nel:557"}],"concepticon":"1422"}
+{"w":"زندگی","pos":"noun","src":"northeuralex","ipa":"/zendeɡi/","s":[{"g":"life","gl":"en","item":"nel:411"}],"concepticon":"210"}
+{"w":"زندگی کردن","pos":"verb","src":"northeuralex","ipa":"/zendeɡi_kæɾdæn/","s":[{"g":"live","gl":"en","item":"nel:733"}],"concepticon":"1422"}
+{"w":"زنگ زدن","pos":"verb","src":"northeuralex","ipa":"/zænɡ_zædæn/","s":[{"g":"chime","gl":"en","item":"nel:720"}],"concepticon":"2897"}
+{"w":"زنگ زدن","pos":"verb","src":"northeuralex","ipa":"/zænɡ_zædæn/","s":[{"g":"ring","gl":"en","item":"nel:721"}],"concepticon":"2875"}
+{"w":"زود","pos":"adv","src":"northeuralex","ipa":"/zud/","s":[{"g":"soon","gl":"en","item":"nel:593"}],"concepticon":"703"}
+{"w":"زور","pos":"noun","src":"northeuralex","ipa":"/zuɾ/","s":[{"g":"strength","gl":"en","item":"nel:392"}],"concepticon":"202"}
+{"w":"زور","pos":"noun","src":"northeuralex","ipa":"/zuɾ/","s":[{"g":"violence","gl":"en","item":"nel:437"}],"concepticon":"2976"}
+{"w":"زوزه کشیدن","pos":"verb","src":"northeuralex","ipa":"/zuze_keʃidæn/","s":[{"g":"howl","gl":"en","item":"nel:727"}],"concepticon":"526"}
+{"w":"زیاد شدن","pos":"verb","src":"northeuralex","ipa":"/zijɒːd_ʃodæn/","s":[{"g":"increase","gl":"en","item":"nel:714"}],"concepticon":"1041"}
+{"w":"زیبا","pos":"adj","src":"northeuralex","ipa":"/zibɒː/","s":[{"g":"beautiful","gl":"en","item":"nel:501"}],"concepticon":"1427"}
+{"w":"زیر","pos":"adv","src":"northeuralex","ipa":"/ziɾ/","s":[{"g":"below","gl":"en","item":"nel:615"}],"concepticon":"721"}
+{"w":"زیستن","pos":"verb","src":"northeuralex","ipa":"/zistæn/","s":[{"g":"live","gl":"en","item":"nel:733"}],"concepticon":"1422"}
+{"w":"زینت دادن","pos":"verb","src":"northeuralex","ipa":"/zinæt_dɒːdæn/","s":[{"g":"decorate","gl":"en","item":"nel:980"}],"concepticon":"1739"}
+{"w":"سؤال کردن","pos":"verb","src":"northeuralex","ipa":"/soʔɒːl_kæɾdæn/","s":[{"g":"ask","gl":"en","item":"nel:985"}],"concepticon":"1309"}
+{"w":"ساحل","pos":"noun","src":"northeuralex","ipa":"/sɒːhel/","s":[{"g":"shore","gl":"en","item":"nel:103"}],"concepticon":"3464"}
+{"w":"ساحل","pos":"noun","src":"northeuralex","ipa":"/sɒːhel/","s":[{"g":"coast","gl":"en","item":"nel:104"}],"concepticon":"1525"}
+{"w":"ساختمان","pos":"noun","src":"northeuralex","ipa":"/sɒːxtemɒːn/","s":[{"g":"lair","gl":"en","item":"nel:131"}],"concepticon":"2949"}
+{"w":"ساختن","pos":"verb","src":"northeuralex","ipa":"/sɒːxtæn/","s":[{"g":"make","gl":"en","item":"nel:834"}],"concepticon":"734"}
+{"w":"ساختن","pos":"verb","src":"northeuralex","ipa":"/sɒːxtæn/","s":[{"g":"produce","gl":"en","item":"nel:835"}],"concepticon":"2886"}
+{"w":"ساختن","pos":"verb","src":"northeuralex","ipa":"/sɒːxtæn/","s":[{"g":"build","gl":"en","item":"nel:836"}],"concepticon":"1840"}
+{"w":"سال","pos":"noun","src":"northeuralex","ipa":"/sɒːl/","s":[{"g":"year","gl":"en","item":"nel:457"}],"concepticon":"1226"}
+{"w":"سایه","pos":"noun","src":"northeuralex","ipa":"/sɒːje/","s":[{"g":"shadow","gl":"en","item":"nel:72"}],"concepticon":"1388"}
+{"w":"سبب","pos":"noun","src":"northeuralex","ipa":"/sæbæb/","s":[{"g":"reason","gl":"en","item":"nel:223"}],"concepticon":"2968"}
+{"w":"سبز","pos":"adj","src":"northeuralex","ipa":"/sæbz/","s":[{"g":"green","gl":"en","item":"nel:529"}],"concepticon":"1425"}
+{"w":"سبیل","pos":"noun","src":"northeuralex","ipa":"/sebil/","s":[{"g":"moustache","gl":"en","item":"nel:12"}],"concepticon":"1165"}
+{"w":"ستاره","pos":"noun","src":"northeuralex","ipa":"/setɒːɾe/","s":[{"g":"star","gl":"en","item":"nel:59"}],"concepticon":"1430"}
+{"w":"ستایش کردن","pos":"verb","src":"northeuralex","ipa":"/setɒːjeʃ_kæɾdæn/","s":[{"g":"praise","gl":"en","item":"nel:903"}],"concepticon":"3455"}
+{"w":"سخن","pos":"noun","src":"northeuralex","ipa":"/soxæn/","s":[{"g":"speech","gl":"en","item":"nel:232"}],"concepticon":"1115"}
+{"w":"سر","pos":"noun","src":"northeuralex","ipa":"/sæɾ/","s":[{"g":"head","gl":"en","item":"nel:19"}],"concepticon":"1256"}
+{"w":"سر","pos":"noun","src":"northeuralex","ipa":"/sæɾ/","s":[{"g":"tip","gl":"en","item":"nel:275"}],"concepticon":"2992"}
+{"w":"سرازیری","pos":"noun","src":"northeuralex","ipa":"/sæɾɒːziɾi/","s":[{"g":"slope","gl":"en","item":"nel:99"}],"concepticon":"3076"}
+{"w":"سرخ","pos":"adj","src":"northeuralex","ipa":"/soɾx/","s":[{"g":"red","gl":"en","item":"nel:526"}],"concepticon":"156"}
+{"w":"سرخ کردن","pos":"verb","src":"northeuralex","ipa":"/soɾx_kæɾdæn/","s":[{"g":"fry","gl":"en","item":"nel:963"}],"concepticon":"991"}
+{"w":"سرد","pos":"adj","src":"northeuralex","ipa":"/sæɾd/","s":[{"g":"cold","gl":"en","item":"nel:504"}],"concepticon":"1287"}
+{"w":"سرد بودن","pos":"verb","src":"northeuralex","ipa":"/sæɾd_budæn/","s":[{"g":"be cold","gl":"en","item":"nel:811"}]}
+{"w":"سرفه کردن","pos":"verb","src":"northeuralex","ipa":"/soɾfe_kæɾdæn/","s":[{"g":"cough","gl":"en","item":"nel:748"}],"concepticon":"879"}
+{"w":"سرما","pos":"noun","src":"northeuralex","ipa":"/sæɾmɒː/","s":[{"g":"chill","gl":"en","item":"nel:80"}],"concepticon":"2932"}
+{"w":"سطر","pos":"noun","src":"northeuralex","ipa":"/sætɾ/","s":[{"g":"line","gl":"en","item":"nel:261"}],"concepticon":"1048"}
+{"w":"سطل","pos":"noun","src":"northeuralex","ipa":"/sætl/","s":[{"g":"bucket","gl":"en","item":"nel:340"}],"concepticon":"2052"}
+{"w":"سعی کردن","pos":"verb","src":"northeuralex","ipa":"/sæʔj_kæɾdæn/","s":[{"g":"try","gl":"en","item":"nel:787"}],"concepticon":"1812"}
+{"w":"سفت","pos":"adj","src":"northeuralex","ipa":"/seft/","s":[{"g":"hard","gl":"en","item":"nel:494"}],"concepticon":"1884"}
+{"w":"سفید","pos":"adj","src":"northeuralex","ipa":"/sefid/","s":[{"g":"white","gl":"en","item":"nel:525"}],"concepticon":"1335"}
+{"w":"سقوط کردن","pos":"verb","src":"northeuralex","ipa":"/soɣut_kæɾdæn/","s":[{"g":"fall","gl":"en","item":"nel:696"}],"concepticon":"1280"}
+{"w":"سلامتی","pos":"noun","src":"northeuralex","ipa":"/sælɒːmæti/","s":[{"g":"health","gl":"en","item":"nel:393"}],"concepticon":"1364"}
+{"w":"سن","pos":"noun","src":"northeuralex","ipa":"/senː/","s":[{"g":"age","gl":"en","item":"nel:447"}],"concepticon":"1789"}
+{"w":"سنجاب","pos":"noun","src":"northeuralex","ipa":"/sænd͡ʒɒːb/","s":[{"g":"squirrel","gl":"en","item":"nel:142"}],"concepticon":"1628"}
+{"w":"سنگ","pos":"noun","src":"northeuralex","ipa":"/sænɡ/","s":[{"g":"stone","gl":"en","item":"nel:64"}],"concepticon":"857"}
+{"w":"سنگین","pos":"adj","src":"northeuralex","ipa":"/sænɡin/","s":[{"g":"heavy","gl":"en","item":"nel:500"}],"concepticon":"1210"}
+{"w":"سنگینی","pos":"noun","src":"northeuralex","ipa":"/sænɡini/","s":[{"g":"load","gl":"en","item":"nel:292"}],"concepticon":"1679"}
+{"w":"سه","pos":"num","src":"northeuralex","ipa":"/se/","s":[{"g":"three","gl":"en","item":"nel:655"}],"concepticon":"492"}
+{"w":"سه‌شنبه","pos":"noun","src":"northeuralex","ipa":"/seʃæmbe/","s":[{"g":"Tuesday","gl":"en","item":"nel:475"}],"concepticon":"1695"}
+{"w":"سواره رفتن","pos":"verb","src":"northeuralex","ipa":"/sæwɒːɾe_ɾæftæn/","s":[{"g":"drive","gl":"en","item":"nel:771"}],"concepticon":"741"}
+{"w":"سوت زدن","pos":"verb","src":"northeuralex","ipa":"/sut_zædæn/","s":[{"g":"whistle","gl":"en","item":"nel:729"}],"concepticon":"1025"}
+{"w":"سوراخ","pos":"noun","src":"northeuralex","ipa":"/suɾɒːx/","s":[{"g":"hole","gl":"en","item":"nel:277"}],"concepticon":"1667"}
+{"w":"سورتمه","pos":"noun","src":"northeuralex","ipa":"/suɾtme/","s":[{"g":"sleigh","gl":"en","item":"nel:289"}],"concepticon":"16"}
+{"w":"سوزاندن","pos":"verb","src":"northeuralex","ipa":"/suzɒːndæn/","s":[{"g":"burn","gl":"en","item":"nel:697"}],"concepticon":"1428"}
+{"w":"سوزاندن","pos":"verb","src":"northeuralex","ipa":"/suzɒːndæn/","s":[{"g":"light","gl":"en","item":"nel:829"}],"concepticon":"737"}
+{"w":"سوزاندن","pos":"verb","src":"northeuralex","ipa":"/suzɒːndæn/","s":[{"g":"burn","gl":"en","item":"nel:897"}],"concepticon":"141"}
+{"w":"سوزن","pos":"noun","src":"northeuralex","ipa":"/suzæn/","s":[{"g":"needle","gl":"en","item":"nel:366"}],"concepticon":"1382"}
+{"w":"سوم","pos":"adj","src":"northeuralex","ipa":"/sewːom/","s":[{"g":"third","gl":"en","item":"nel:581"}],"concepticon":"1859"}
+{"w":"سوپ","pos":"noun","src":"northeuralex","ipa":"/sup/","s":[{"g":"soup","gl":"en","item":"nel:359"}],"concepticon":"1547"}
+{"w":"سپتامبر","pos":"noun","src":"northeuralex","ipa":"/septɒːmbɾ/","s":[{"g":"September","gl":"en","item":"nel:470"}],"concepticon":"2852"}
+{"w":"سپس","pos":"adv","src":"northeuralex","ipa":"/sepæs/","s":[{"g":"then","gl":"en","item":"nel:594"}],"concepticon":"2921"}
+{"w":"سکونت داشتن","pos":"verb","src":"northeuralex","ipa":"/sokunæt_dɒːʃtæn/","s":[{"g":"dwell","gl":"en","item":"nel:945"}],"concepticon":"363"}
+{"w":"سگ","pos":"noun","src":"northeuralex","ipa":"/sæɡ/","s":[{"g":"dog","gl":"en","item":"nel:139"}],"concepticon":"2009"}
+{"w":"سی","pos":"num","src":"northeuralex","ipa":"/si/","s":[{"g":"thirty","gl":"en","item":"nel:666"}],"concepticon":"1715"}
+{"w":"سیاه","pos":"adj","src":"northeuralex","ipa":"/sijɒːh/","s":[{"g":"black","gl":"en","item":"nel:524"}],"concepticon":"163"}
+{"w":"سیب","pos":"noun","src":"northeuralex","ipa":"/sib/","s":[{"g":"apple","gl":"en","item":"nel:172"}],"concepticon":"1320"}
+{"w":"سینه","pos":"noun","src":"northeuralex","ipa":"/sine/","s":[{"g":"breast","gl":"en","item":"nel:24"}],"concepticon":"1592"}
+{"w":"شاخ","pos":"noun","src":"northeuralex","ipa":"/ʃɒːx/","s":[{"g":"horn","gl":"en","item":"nel:122"}],"concepticon":"1393"}
+{"w":"شاخه","pos":"noun","src":"northeuralex","ipa":"/ʃɒːxe/","s":[{"g":"limb","gl":"en","item":"nel:115"}],"concepticon":"1531"}
+{"w":"شاخه","pos":"noun","src":"northeuralex","ipa":"/ʃɒːxe/","s":[{"g":"twig","gl":"en","item":"nel:116"}],"concepticon":"3222"}
+{"w":"شاد","pos":"adj","src":"northeuralex","ipa":"/ʃɒːd/","s":[{"g":"merry","gl":"en","item":"nel:551"}],"concepticon":"1976"}
+{"w":"شادی","pos":"noun","src":"northeuralex","ipa":"/ʃɒːdi/","s":[{"g":"joy","gl":"en","item":"nel:212"}],"concepticon":"2524"}
+{"w":"شال","pos":"noun","src":"northeuralex","ipa":"/ʃɒːl/","s":[{"g":"scarf","gl":"en","item":"nel:389"}]}
+{"w":"شانه","pos":"noun","src":"northeuralex","ipa":"/ʃɒːne/","s":[{"g":"shoulder","gl":"en","item":"nel:25"}],"concepticon":"1482"}
+{"w":"شانه","pos":"noun","src":"northeuralex","ipa":"/ʃɒːne/","s":[{"g":"comb","gl":"en","item":"nel:382"}],"concepticon":"1475"}
+{"w":"شانه زدن","pos":"verb","src":"northeuralex","ipa":"/ʃɒːne_zædæn/","s":[{"g":"comb","gl":"en","item":"nel:979"}],"concepticon":"2070"}
+{"w":"شاه","pos":"noun","src":"northeuralex","ipa":"/ʃɒːh/","s":[{"g":"king","gl":"en","item":"nel:432"}],"concepticon":"1508"}
+{"w":"شب","pos":"noun","src":"northeuralex","ipa":"/ʃæb/","s":[{"g":"evening","gl":"en","item":"nel:453"}],"concepticon":"1629"}
+{"w":"شب","pos":"noun","src":"northeuralex","ipa":"/ʃæb/","s":[{"g":"night","gl":"en","item":"nel:454"}],"concepticon":"1233"}
+{"w":"شبکه","pos":"noun","src":"northeuralex","ipa":"/ʃæbæke/","s":[{"g":"net","gl":"en","item":"nel:330"}],"concepticon":"2963"}
+{"w":"شتاب کردن","pos":"verb","src":"northeuralex","ipa":"/ʃetɒːb_kæɾdæn/","s":[{"g":"rush","gl":"en","item":"nel:760"}],"concepticon":"2860"}
+{"w":"شدن","pos":"verb","src":"northeuralex","ipa":"/ʃodæn/","s":[{"g":"become","gl":"en","item":"nel:681"}],"concepticon":"1990"}
+{"w":"شرق","pos":"noun","src":"northeuralex","ipa":"/ʃæɾɣ/","s":[{"g":"east","gl":"en","item":"nel:298"}],"concepticon":"1877"}
+{"w":"شروع شدن","pos":"verb","src":"northeuralex","ipa":"/ʃoɾuʔ_ʃodæn/","s":[{"g":"begin","gl":"en","item":"nel:683"}]}
+{"w":"شروع کردن","pos":"verb","src":"northeuralex","ipa":"/ʃoɾuʔ_kæɾdæn/","s":[{"g":"start","gl":"en","item":"nel:815"}],"concepticon":"1806"}
+{"w":"شستشو کردن","pos":"verb","src":"northeuralex","ipa":"/ʃostoʃu_kæɾdæn/","s":[{"g":"wash","gl":"en","item":"nel:975"}],"concepticon":"3371"}
+{"w":"شستن","pos":"verb","src":"northeuralex","ipa":"/ʃostæn/","s":[{"g":"wash","gl":"en","item":"nel:969"}],"concepticon":"1453"}
+{"w":"شستن","pos":"verb","src":"northeuralex","ipa":"/ʃostæn/","s":[{"g":"rinse","gl":"en","item":"nel:971"}],"concepticon":"2904"}
+{"w":"شش","pos":"num","src":"northeuralex","ipa":"/ʃeʃ/","s":[{"g":"six","gl":"en","item":"nel:658"}],"concepticon":"1703"}
+{"w":"شصت","pos":"num","src":"northeuralex","ipa":"/ʃæst/","s":[{"g":"sixty","gl":"en","item":"nel:669"}],"concepticon":"1718"}
+{"w":"شلوار","pos":"noun","src":"northeuralex","ipa":"/ʃælwɒːɾ/","s":[{"g":"trousers","gl":"en","item":"nel:375"}],"concepticon":"809"}
+{"w":"شلوغ کردن","pos":"verb","src":"northeuralex","ipa":"/ʃoluɣ_kæɾdæn/","s":[{"g":"be noisy","gl":"en","item":"nel:719"}]}
+{"w":"شما","pos":"pron","src":"northeuralex","ipa":"/ʃomɒː/","s":[{"g":"you","gl":"en","item":"nel:644"}],"concepticon":"1213"}
+{"w":"شمار","pos":"noun","src":"northeuralex","ipa":"/ʃomɒːɾ/","s":[{"g":"count","gl":"en","item":"nel:254"}],"concepticon":"2945"}
+{"w":"شمال","pos":"noun","src":"northeuralex","ipa":"/ʃemɒːl/","s":[{"g":"north","gl":"en","item":"nel:295"}],"concepticon":"1598"}
+{"w":"شمردن","pos":"verb","src":"northeuralex","ipa":"/ʃemoɾdæn/","s":[{"g":"count","gl":"en","item":"nel:1004"}],"concepticon":"1420"}
+{"w":"شن","pos":"noun","src":"northeuralex","ipa":"/ʃen/","s":[{"g":"sand","gl":"en","item":"nel:191"}],"concepticon":"671"}
+{"w":"شنا کردن","pos":"verb","src":"northeuralex","ipa":"/ʃenɒː_kæɾdæn/","s":[{"g":"swim","gl":"en","item":"nel:768"}],"concepticon":"1439"}
+{"w":"شنا کردن","pos":"verb","src":"northeuralex","ipa":"/ʃenɒː_kæɾdæn/","s":[{"g":"bath","gl":"en","item":"nel:974"}],"concepticon":"138"}
+{"w":"شناختن","pos":"verb","src":"northeuralex","ipa":"/ʃenɒːxtæn/","s":[{"g":"recognize","gl":"en","item":"nel:996"}],"concepticon":"2870"}
+{"w":"شنبه","pos":"noun","src":"northeuralex","ipa":"/ʃæmbe/","s":[{"g":"Saturday","gl":"en","item":"nel:479"}],"concepticon":"1700"}
+{"w":"شنیدن","pos":"verb","src":"northeuralex","ipa":"/ʃenidæn/","s":[{"g":"hear","gl":"en","item":"nel:803"}],"concepticon":"1408"}
+{"w":"شنیدن","pos":"verb","src":"northeuralex","ipa":"/ʃenidæn/","s":[{"g":"hear","gl":"en","item":"nel:810"}]}
+{"w":"شهر","pos":"noun","src":"northeuralex","ipa":"/ʃæhɾ/","s":[{"g":"town","gl":"en","item":"nel:406"}],"concepticon":"1391"}
+{"w":"شپش","pos":"noun","src":"northeuralex","ipa":"/ʃepeʃ/","s":[{"g":"louse","gl":"en","item":"nel:167"}],"concepticon":"1392"}
+{"w":"شکار کردن","pos":"verb","src":"northeuralex","ipa":"/ʃekɒːɾ_kæɾdæn/","s":[{"g":"hunt","gl":"en","item":"nel:949"}],"concepticon":"1435"}
+{"w":"شکستن","pos":"verb","src":"northeuralex","ipa":"/ʃekæstæn/","s":[{"g":"break","gl":"en","item":"nel:859"}],"concepticon":"680"}
+{"w":"شکستن","pos":"verb","src":"northeuralex","ipa":"/ʃekæstæn/","s":[{"g":"break","gl":"en","item":"nel:894"}],"concepticon":"2558"}
+{"w":"شکم","pos":"noun","src":"northeuralex","ipa":"/ʃekæm/","s":[{"g":"belly","gl":"en","item":"nel:21"}],"concepticon":"1251"}
+{"w":"شیر","pos":"noun","src":"northeuralex","ipa":"/ʃiɾ/","s":[{"g":"milk","gl":"en","item":"nel:361"}],"concepticon":"635"}
+{"w":"شیرین","pos":"adj","src":"northeuralex","ipa":"/ʃiɾin/","s":[{"g":"sweet","gl":"en","item":"nel:519"}],"concepticon":"717"}
+{"w":"شیشه","pos":"noun","src":"northeuralex","ipa":"/ʃiʃe/","s":[{"g":"glass","gl":"en","item":"nel:189"}],"concepticon":"604"}
+{"w":"صاف","pos":"adj","src":"northeuralex","ipa":"/sɒːf/","s":[{"g":"flat","gl":"en","item":"nel:492"}],"concepticon":"1633"}
+{"w":"صبح","pos":"noun","src":"northeuralex","ipa":"/sobh/","s":[{"g":"morning","gl":"en","item":"nel:451"}],"concepticon":"1339"}
+{"w":"صحبت","pos":"noun","src":"northeuralex","ipa":"/sohbæt/","s":[{"g":"talk","gl":"en","item":"nel:225"}],"concepticon":"2933"}
+{"w":"صحبت کردن","pos":"verb","src":"northeuralex","ipa":"/sohbæt_kæɾdæn/","s":[{"g":"speak","gl":"en","item":"nel:982"}],"concepticon":"1623"}
+{"w":"صحبت کردن","pos":"verb","src":"northeuralex","ipa":"/sohbæt_kæɾdæn/","s":[{"g":"talk","gl":"en","item":"nel:983"}],"concepticon":"2708"}
+{"w":"صد","pos":"num","src":"northeuralex","ipa":"/sæd/","s":[{"g":"a hundred","gl":"en","item":"nel:673"}],"concepticon":"1634"}
+{"w":"صدا","pos":"noun","src":"northeuralex","ipa":"/sedɒː/","s":[{"g":"voice","gl":"en","item":"nel:234"}],"concepticon":"1363"}
+{"w":"صدا","pos":"noun","src":"northeuralex","ipa":"/sedɒː/","s":[{"g":"call","gl":"en","item":"nel:237"}],"concepticon":"2944"}
+{"w":"صدا","pos":"noun","src":"northeuralex","ipa":"/sedɒː/","s":[{"g":"sound","gl":"en","item":"nel:239"}],"concepticon":"1811"}
+{"w":"صدا دادن","pos":"verb","src":"northeuralex","ipa":"/sedɒː_dɒːdæn/","s":[{"g":"sound","gl":"en","item":"nel:725"}],"concepticon":"2879"}
+{"w":"صدا کردن","pos":"verb","src":"northeuralex","ipa":"/sedɒː_kæɾdæn/","s":[{"g":"call","gl":"en","item":"nel:990"}],"concepticon":"1084"}
+{"w":"صدمه زدن","pos":"verb","src":"northeuralex","ipa":"/sædæme_zædæn/","s":[{"g":"damage","gl":"en","item":"nel:893"}],"concepticon":"1116"}
+{"w":"صفحه","pos":"noun","src":"northeuralex","ipa":"/sæfhe/","s":[{"g":"slab","gl":"en","item":"nel:301"}],"concepticon":"2952"}
+{"w":"صفیر کشیدن","pos":"verb","src":"northeuralex","ipa":"/sæfiɾ_keʃidæn/","s":[{"g":"dash","gl":"en","item":"nel:762"}],"concepticon":"2863"}
+{"w":"صلیب","pos":"noun","src":"northeuralex","ipa":"/sælib/","s":[{"g":"cross","gl":"en","item":"nel:260"}],"concepticon":"1367"}
+{"w":"صندلی","pos":"noun","src":"northeuralex","ipa":"/sændæli/","s":[{"g":"chair","gl":"en","item":"nel:312"}],"concepticon":"1476"}
+{"w":"صندوق","pos":"noun","src":"northeuralex","ipa":"/sænduɣ/","s":[{"g":"box","gl":"en","item":"nel:316"}],"concepticon":"1465"}
+{"w":"صنوبر","pos":"noun","src":"northeuralex","ipa":"/senoubæɾ/","s":[{"g":"fir","gl":"en","item":"nel:121"}],"concepticon":"1915"}
+{"w":"صید کردن","pos":"verb","src":"northeuralex","ipa":"/sejd_kæɾdæn/","s":[{"g":"fish","gl":"en","item":"nel:950"}],"concepticon":"2638"}
+{"w":"ضخیم","pos":"adj","src":"northeuralex","ipa":"/zæxim/","s":[{"g":"thick","gl":"en","item":"nel:488"}],"concepticon":"1244"}
+{"w":"ضعیف","pos":"adj","src":"northeuralex","ipa":"/zæʔif/","s":[{"g":"weak","gl":"en","item":"nel:539"}],"concepticon":"1601"}
+{"w":"طبخ کردن","pos":"verb","src":"northeuralex","ipa":"/tæbx_kæɾdæn/","s":[{"g":"cook","gl":"en","item":"nel:960"}],"concepticon":"1100"}
+{"w":"طرف","pos":"noun","src":"northeuralex","ipa":"/tæɾæf/","s":[{"g":"side","gl":"en","item":"nel:268"}],"concepticon":"682"}
+{"w":"طریق","pos":"noun","src":"northeuralex","ipa":"/tæɾiɣ/","s":[{"g":"way","gl":"en","item":"nel:403"}],"concepticon":"2457"}
+{"w":"طلا","pos":"noun","src":"northeuralex","ipa":"/tælɒː/","s":[{"g":"gold","gl":"en","item":"nel:186"}],"concepticon":"1369"}
+{"w":"طلوع کردن","pos":"verb","src":"northeuralex","ipa":"/toluʔ_kæɾdæn/","s":[{"g":"rise","gl":"en","item":"nel:686"}],"concepticon":"568"}
+{"w":"طوسی","pos":"adj","src":"northeuralex","ipa":"/tusi/","s":[{"g":"grey","gl":"en","item":"nel:530"}],"concepticon":"153"}
+{"w":"طوفانی بودن","pos":"verb","src":"northeuralex","ipa":"/tufɒːni_budæn/","s":[{"g":"roar","gl":"en","item":"nel:723"}],"concepticon":"2876"}
+{"w":"طول","pos":"noun","src":"northeuralex","ipa":"/tul/","s":[{"g":"length","gl":"en","item":"nel:281"}],"concepticon":"2537"}
+{"w":"ظاهر شدن","pos":"verb","src":"northeuralex","ipa":"/zɒːheɾ_ʃodæn/","s":[{"g":"appear","gl":"en","item":"nel:710"}],"concepticon":"1076"}
+{"w":"ظرف","pos":"noun","src":"northeuralex","ipa":"/zæɾf/","s":[{"g":"dishes","gl":"en","item":"nel:342"}],"concepticon":"481"}
+{"w":"ظهر","pos":"noun","src":"northeuralex","ipa":"/zohɾ/","s":[{"g":"noon","gl":"en","item":"nel:452"}],"concepticon":"12"}
+{"w":"عاشق بودن","pos":"verb","src":"northeuralex","ipa":"/ɒːʃeɣ_budæn/","s":[{"g":"love","gl":"en","item":"nel:789"}],"concepticon":"923"}
+{"w":"عاقل","pos":"adj","src":"northeuralex","ipa":"/ɒːɣel/","s":[{"g":"clever","gl":"en","item":"nel:548"}],"concepticon":"1310"}
+{"w":"عجله دادن","pos":"verb","src":"northeuralex","ipa":"/æd͡ʒæle_dɒːdæn/","s":[{"g":"urge","gl":"en","item":"nel:914"}],"concepticon":"2881"}
+{"w":"عجله کردن","pos":"verb","src":"northeuralex","ipa":"/æd͡ʒæle_kæɾdæn/","s":[{"g":"hurry","gl":"en","item":"nel:761"}],"concepticon":"754"}
+{"w":"عده","pos":"noun","src":"northeuralex","ipa":"/edːe/","s":[{"g":"count","gl":"en","item":"nel:254"}],"concepticon":"2945"}
+{"w":"عروسک","pos":"noun","src":"northeuralex","ipa":"/æɾusæk/","s":[{"g":"doll","gl":"en","item":"nel:336"}],"concepticon":"1659"}
+{"w":"عزیز","pos":"adj","src":"northeuralex","ipa":"/æziz/","s":[{"g":"dear","gl":"en","item":"nel:550"}],"concepticon":"2470"}
+{"w":"عسل","pos":"noun","src":"northeuralex","ipa":"/æsæl/","s":[{"g":"honey","gl":"en","item":"nel:360"}],"concepticon":"942"}
+{"w":"عصا","pos":"noun","src":"northeuralex","ipa":"/æsɒː/","s":[{"g":"staff","gl":"en","item":"nel:305"}]}
+{"w":"عصر","pos":"noun","src":"northeuralex","ipa":"/æsɾ/","s":[{"g":"evening","gl":"en","item":"nel:453"}],"concepticon":"1629"}
+{"w":"عقاب","pos":"noun","src":"northeuralex","ipa":"/oɣɒːb/","s":[{"g":"eagle","gl":"en","item":"nel:153"}],"concepticon":"1905"}
+{"w":"عقب","pos":"adv","src":"northeuralex","ipa":"/æɣæb/","s":[{"g":"backward","gl":"en","item":"nel:613"}],"concepticon":"2911"}
+{"w":"عقب","pos":"adv","src":"northeuralex","ipa":"/æɣæb/","s":[{"g":"back","gl":"en","item":"nel:614"}],"concepticon":"2910"}
+{"w":"عقیده داشتن","pos":"verb","src":"northeuralex","ipa":"/æɣide_dɒːʃtæn/","s":[{"g":"believe","gl":"en","item":"nel:994"}],"concepticon":"1890"}
+{"w":"علامت","pos":"noun","src":"northeuralex","ipa":"/ælɒːmæt/","s":[{"g":"sign","gl":"en","item":"nel:236"}],"concepticon":"1720"}
+{"w":"علف","pos":"noun","src":"northeuralex","ipa":"/ælæf/","s":[{"g":"grass","gl":"en","item":"nel:110"}],"concepticon":"606"}
+{"w":"علف خشک","pos":"noun","src":"northeuralex","ipa":"/ælæfe_xoʃk/","s":[{"g":"hay","gl":"en","item":"nel:177"}],"concepticon":"342"}
+{"w":"عمر","pos":"noun","src":"northeuralex","ipa":"/omɾ/","s":[{"g":"life","gl":"en","item":"nel:411"}],"concepticon":"210"}
+{"w":"عمر","pos":"noun","src":"northeuralex","ipa":"/omɾ/","s":[{"g":"age","gl":"en","item":"nel:447"}],"concepticon":"1789"}
+{"w":"عمه","pos":"noun","src":"northeuralex","ipa":"/æmːe/","s":[{"g":"aunt","gl":"en","item":"nel:209"}],"concepticon":"1272"}
+{"w":"عمو","pos":"noun","src":"northeuralex","ipa":"/æmu/","s":[{"g":"uncle","gl":"en","item":"nel:208"}],"concepticon":"1327"}
+{"w":"عنکبوت","pos":"noun","src":"northeuralex","ipa":"/ænkæbut/","s":[{"g":"spider","gl":"en","item":"nel:165"}],"concepticon":"843"}
+{"w":"عوض شدن","pos":"verb","src":"northeuralex","ipa":"/æwæz_ʃodæn/","s":[{"g":"change","gl":"en","item":"nel:685"}],"concepticon":"2857"}
+{"w":"عوعو کردن","pos":"verb","src":"northeuralex","ipa":"/ouou_kæɾdæn/","s":[{"g":"bark","gl":"en","item":"nel:726"}],"concepticon":"1206"}
+{"w":"عکس","pos":"noun","src":"northeuralex","ipa":"/æks/","s":[{"g":"picture","gl":"en","item":"nel:334"}],"concepticon":"3303"}
+{"w":"غار","pos":"noun","src":"northeuralex","ipa":"/ɣɒːɾ/","s":[{"g":"cave","gl":"en","item":"nel:98"}],"concepticon":"1155"}
+{"w":"غاز","pos":"noun","src":"northeuralex","ipa":"/ɣɒːz/","s":[{"g":"goose","gl":"en","item":"nel:152"}],"concepticon":"1187"}
+{"w":"غان","pos":"noun","src":"northeuralex","ipa":"/ɣɒːn/","s":[{"g":"birch","gl":"en","item":"nel:118"}],"concepticon":"1855"}
+{"w":"غبار","pos":"noun","src":"northeuralex","ipa":"/ɣobɒːɾ/","s":[{"g":"dust","gl":"en","item":"nel:67"}],"concepticon":"2"}
+{"w":"غذا","pos":"noun","src":"northeuralex","ipa":"/ɣæzɒː/","s":[{"g":"food","gl":"en","item":"nel:348"}],"concepticon":"256"}
+{"w":"غذا دادن","pos":"verb","src":"northeuralex","ipa":"/ɣæzɒː_dɒːdæn/","s":[{"g":"feed","gl":"en","item":"nel:955"}],"concepticon":"739"}
+{"w":"غرب","pos":"noun","src":"northeuralex","ipa":"/ɣæɾb/","s":[{"g":"west","gl":"en","item":"nel:297"}],"concepticon":"1817"}
+{"w":"غرق شدن","pos":"verb","src":"northeuralex","ipa":"/ɣæɾɣ_ʃodæn/","s":[{"g":"sink","gl":"en","item":"nel:708"}],"concepticon":"1088"}
+{"w":"غروب کردن","pos":"verb","src":"northeuralex","ipa":"/ɣoɾub_kæɾdæn/","s":[{"g":"set","gl":"en","item":"nel:687"}],"concepticon":"160"}
+{"w":"غصه","pos":"noun","src":"northeuralex","ipa":"/ɣosːe/","s":[{"g":"grief","gl":"en","item":"nel:215"}],"concepticon":"1668"}
+{"w":"غلط","pos":"noun","src":"northeuralex","ipa":"/ɣælæt/","s":[{"g":"mistake","gl":"en","item":"nel:442"}],"concepticon":"1293"}
+{"w":"غله","pos":"noun","src":"northeuralex","ipa":"/ɣælːe/","s":[{"g":"corn","gl":"en","item":"nel:351"}]}
+{"w":"غم","pos":"noun","src":"northeuralex","ipa":"/ɣæm/","s":[{"g":"grief","gl":"en","item":"nel:215"}],"concepticon":"1668"}
+{"w":"غمگین","pos":"adj","src":"northeuralex","ipa":"/ɣæmɡin/","s":[{"g":"sad","gl":"en","item":"nel:556"}],"concepticon":"699"}
+{"w":"غواصی کردن","pos":"verb","src":"northeuralex","ipa":"/ɣæwːɒːsi_kæɾdæn/","s":[{"g":"dive","gl":"en","item":"nel:769"}],"concepticon":"119"}
+{"w":"فاخته","pos":"noun","src":"northeuralex","ipa":"/fɒːxte/","s":[{"g":"cuckoo","gl":"en","item":"nel:158"}],"concepticon":"2934"}
+{"w":"فاسد شدن","pos":"verb","src":"northeuralex","ipa":"/fɒːsed_ʃodæn/","s":[{"g":"rot","gl":"en","item":"nel:705"}],"concepticon":"569"}
+{"w":"فاصله","pos":"noun","src":"northeuralex","ipa":"/fɒːsele/","s":[{"g":"gap","gl":"en","item":"nel:263"}],"concepticon":"2948"}
+{"w":"فامیل","pos":"noun","src":"northeuralex","ipa":"/fɒːmil/","s":[{"g":"family","gl":"en","item":"nel:198"}],"concepticon":"194"}
+{"w":"فحاشی کردن","pos":"verb","src":"northeuralex","ipa":"/fæhːɒːʃi_kæɾdæn/","s":[{"g":"grumble","gl":"en","item":"nel:794"}]}
+{"w":"فرار کردن","pos":"verb","src":"northeuralex","ipa":"/fæɾɒːɾ_kæɾdæn/","s":[{"g":"escape","gl":"en","item":"nel:799"}],"concepticon":"1615"}
+{"w":"فراموش کردن","pos":"verb","src":"northeuralex","ipa":"/fæɾɒːmuʃ_kæɾdæn/","s":[{"g":"forget","gl":"en","item":"nel:1002"}],"concepticon":"1523"}
+{"w":"فردا","pos":"adv","src":"northeuralex","ipa":"/fæɾdɒː/","s":[{"g":"tomorrow","gl":"en","item":"nel:592"}],"concepticon":"1329"}
+{"w":"فرستادن","pos":"verb","src":"northeuralex","ipa":"/feɾestɒːdæn/","s":[{"g":"send","gl":"en","item":"nel:882"}],"concepticon":"1127"}
+{"w":"فرنی","pos":"noun","src":"northeuralex","ipa":"/feɾeni/","s":[{"g":"mush","gl":"en","item":"nel:352"}],"concepticon":"3651"}
+{"w":"فرو کردن","pos":"verb","src":"northeuralex","ipa":"/foɾu_kæɾdæn/","s":[{"g":"stick","gl":"en","item":"nel:858"}]}
+{"w":"فروختن","pos":"verb","src":"northeuralex","ipa":"/foɾuxtæn/","s":[{"g":"sell","gl":"en","item":"nel:1012"}],"concepticon":"1571"}
+{"w":"فریاد زدن","pos":"verb","src":"northeuralex","ipa":"/fæɾjɒːd_zædæn/","s":[{"g":"shout","gl":"en","item":"nel:730"}],"concepticon":"715"}
+{"w":"فریب دادن","pos":"verb","src":"northeuralex","ipa":"/fæɾib_dɒːdæn/","s":[{"g":"deceive","gl":"en","item":"nel:942"}],"concepticon":"3230"}
+{"w":"فریب دادن","pos":"verb","src":"northeuralex","ipa":"/fæɾib_dɒːdæn/","s":[{"g":"cheat","gl":"en","item":"nel:943"}],"concepticon":"3055"}
+{"w":"فشار آوردن","pos":"verb","src":"northeuralex","ipa":"/feʃɒːɾ_ɒːwæɾdæn/","s":[{"g":"press","gl":"en","item":"nel:850"}],"concepticon":"1913"}
+{"w":"فشار دادن","pos":"verb","src":"northeuralex","ipa":"/feʃɒːɾ_dɒːdæn/","s":[{"g":"press","gl":"en","item":"nel:850"}],"concepticon":"1913"}
+{"w":"فقط","pos":"adv","src":"northeuralex","ipa":"/fæɣæt/","s":[{"g":"only","gl":"en","item":"nel:626"}],"concepticon":"1580"}
+{"w":"فقیر","pos":"adj","src":"northeuralex","ipa":"/fæɣiɾ/","s":[{"g":"poor","gl":"en","item":"nel:568"}],"concepticon":"1674"}
+{"w":"فلک","pos":"noun","src":"northeuralex","ipa":"/fælæk/","s":[{"g":"sky","gl":"en","item":"nel:56"}],"concepticon":"1732"}
+{"w":"فنجان","pos":"noun","src":"northeuralex","ipa":"/fend͡ʒɒːn/","s":[{"g":"cup","gl":"en","item":"nel:344"}],"concepticon":"476"}
+{"w":"فهمیدن","pos":"verb","src":"northeuralex","ipa":"/fæhmidæn/","s":[{"g":"grasp","gl":"en","item":"nel:997"}]}
+{"w":"فهمیدن","pos":"verb","src":"northeuralex","ipa":"/fæhmidæn/","s":[{"g":"understand","gl":"en","item":"nel:998"}],"concepticon":"1536"}
+{"w":"فوت کردن","pos":"verb","src":"northeuralex","ipa":"/fut_kæɾdæn/","s":[{"g":"blow","gl":"en","item":"nel:728"}],"concepticon":"176"}
+{"w":"فورا","pos":"adv","src":"northeuralex","ipa":"/fouɾæn/","s":[{"g":"instantly","gl":"en","item":"nel:588"}],"concepticon":"2916","v":"فوراً"}
+{"w":"فوریه","pos":"noun","src":"northeuralex","ipa":"/fewɾije/","s":[{"g":"February","gl":"en","item":"nel:463"}],"concepticon":"2037"}
+{"w":"فک","pos":"noun","src":"northeuralex","ipa":"/fækː/","s":[{"g":"jaw","gl":"en","item":"nel:15"}],"concepticon":"798"}
+{"w":"فکر","pos":"noun","src":"northeuralex","ipa":"/fekɾ/","s":[{"g":"thought","gl":"en","item":"nel:219"}],"concepticon":"2975"}
+{"w":"فکر کردن","pos":"verb","src":"northeuralex","ipa":"/fekɾ_kæɾdæn/","s":[{"g":"think","gl":"en","item":"nel:993"}],"concepticon":"1415"}
+{"w":"قابلمه","pos":"noun","src":"northeuralex","ipa":"/ɣɒːblæme/","s":[{"g":"pot","gl":"en","item":"nel:345"}],"concepticon":"1462"}
+{"w":"قارچ","pos":"noun","src":"northeuralex","ipa":"/ɣɒːɾt͡ʃ/","s":[{"g":"mushroom","gl":"en","item":"nel:173"}],"concepticon":"641"}
+{"w":"قاشق","pos":"noun","src":"northeuralex","ipa":"/ɣɒːʃoɣ/","s":[{"g":"spoon","gl":"en","item":"nel:327"}],"concepticon":"1378"}
+{"w":"قاه‌قاه","pos":"noun","src":"northeuralex","ipa":"/ɣɒːhɣɒːh/","s":[{"g":"laughter","gl":"en","item":"nel:213"}],"concepticon":"2958"}
+{"w":"قاچ","pos":"noun","src":"northeuralex","ipa":"/ɣɒːt͡ʃ/","s":[{"g":"slice","gl":"en","item":"nel:354"}],"concepticon":"2954"}
+{"w":"قایق","pos":"noun","src":"northeuralex","ipa":"/ɣɒːjeɣ/","s":[{"g":"boat","gl":"en","item":"nel:287"}],"concepticon":"1844"}
+{"w":"قایم کردن","pos":"verb","src":"northeuralex","ipa":"/ɣɒːjem_kæɾdæn/","s":[{"g":"hide","gl":"en","item":"nel:880"}],"concepticon":"2485"}
+{"w":"قبلا","pos":"adv","src":"northeuralex","ipa":"/ɣæblæn/","s":[{"g":"before","gl":"en","item":"nel:599"}],"concepticon":"1882","v":"قبلاً"}
+{"w":"قبلا","pos":"adv","src":"northeuralex","ipa":"/ɣæblæn/","s":[{"g":"already","gl":"en","item":"nel:627"}],"concepticon":"2576","v":"قبلاً"}
+{"w":"قبلی","pos":"adj","src":"northeuralex","ipa":"/ɣebli/","s":[{"g":"former","gl":"en","item":"nel:565"}],"concepticon":"3004"}
+{"w":"قد","pos":"noun","src":"northeuralex","ipa":"/ɣædː/","s":[{"g":"size","gl":"en","item":"nel:280"}],"concepticon":"2845"}
+{"w":"قد کشیدن","pos":"verb","src":"northeuralex","ipa":"/ɣædː_keʃidæn/","s":[{"g":"grow","gl":"en","item":"nel:716"}],"concepticon":"479"}
+{"w":"قدرت","pos":"noun","src":"northeuralex","ipa":"/ɣodɾæt/","s":[{"g":"power","gl":"en","item":"nel:433"}],"concepticon":"2526"}
+{"w":"قدم","pos":"noun","src":"northeuralex","ipa":"/ɣædæm/","s":[{"g":"step","gl":"en","item":"nel:294"}]}
+{"w":"قدم زدن","pos":"verb","src":"northeuralex","ipa":"/ɣædæm_zædæn/","s":[{"g":"step","gl":"en","item":"nel:758"}],"concepticon":"2065"}
+{"w":"قرمز","pos":"adj","src":"northeuralex","ipa":"/ɣeɾmez/","s":[{"g":"red","gl":"en","item":"nel:526"}],"concepticon":"156"}
+{"w":"قسمت","pos":"noun","src":"northeuralex","ipa":"/ɣesmæt/","s":[{"g":"part","gl":"en","item":"nel:257"}],"concepticon":"779"}
+{"w":"قسمت کردن","pos":"verb","src":"northeuralex","ipa":"/ɣesmæt_kæɾdæn/","s":[{"g":"divide","gl":"en","item":"nel:881"}],"concepticon":"1119"}
+{"w":"قشنگ","pos":"adj","src":"northeuralex","ipa":"/ɣæʃænɡ/","s":[{"g":"pretty","gl":"en","item":"nel:542"}],"concepticon":"2410"}
+{"w":"قصه","pos":"noun","src":"northeuralex","ipa":"/ɣesːe/","s":[{"g":"fairy tale","gl":"en","item":"nel:226"}],"concepticon":"2937"}
+{"w":"قضیه","pos":"noun","src":"northeuralex","ipa":"/ɣæzije/","s":[{"g":"matter","gl":"en","item":"nel:253"}],"concepticon":"2214"}
+{"w":"قطره","pos":"noun","src":"northeuralex","ipa":"/ɣætɾe/","s":[{"g":"drop","gl":"en","item":"nel:86"}],"concepticon":"3748"}
+{"w":"قطع کردن","pos":"verb","src":"northeuralex","ipa":"/ɣætʔ_kæɾdæn/","s":[{"g":"cut off","gl":"en","item":"nel:856"}]}
+{"w":"قطعه","pos":"noun","src":"northeuralex","ipa":"/ɣetʔe/","s":[{"g":"piece","gl":"en","item":"nel:256"}],"concepticon":"594"}
+{"w":"قفسه","pos":"noun","src":"northeuralex","ipa":"/ɣæfæse/","s":[{"g":"shelf","gl":"en","item":"nel:315"}],"concepticon":"745"}
+{"w":"قفل","pos":"noun","src":"northeuralex","ipa":"/ɣofl/","s":[{"g":"lock","gl":"en","item":"nel:333"}],"concepticon":"1596"}
+{"w":"قفل کردن","pos":"verb","src":"northeuralex","ipa":"/ɣofl_kæɾdæn/","s":[{"g":"close","gl":"en","item":"nel:821"}],"concepticon":"1046"}
+{"w":"قلاب","pos":"noun","src":"northeuralex","ipa":"/ɣolːɒːb/","s":[{"g":"hook","gl":"en","item":"nel:331"}],"concepticon":"1071"}
+{"w":"قلاده","pos":"noun","src":"northeuralex","ipa":"/ɣælːɒːde/","s":[{"g":"leash","gl":"en","item":"nel:386"}],"concepticon":"2959"}
+{"w":"قلب","pos":"noun","src":"northeuralex","ipa":"/ɣælb/","s":[{"g":"heart","gl":"en","item":"nel:46"}],"concepticon":"1223"}
+{"w":"قله","pos":"noun","src":"northeuralex","ipa":"/ɣolːe/","s":[{"g":"summit","gl":"en","item":"nel:97"}],"concepticon":"1614"}
+{"w":"قو","pos":"noun","src":"northeuralex","ipa":"/ɣu/","s":[{"g":"swan","gl":"en","item":"nel:159"}],"concepticon":"2837"}
+{"w":"قورت دادن","pos":"verb","src":"northeuralex","ipa":"/ɣuɾt_dɒːdæn/","s":[{"g":"swallow","gl":"en","item":"nel:738"}],"concepticon":"897"}
+{"w":"قول دادن","pos":"verb","src":"northeuralex","ipa":"/ɣoul_dɒːdæn/","s":[{"g":"promise","gl":"en","item":"nel:901"}],"concepticon":"1675"}
+{"w":"قوی","pos":"adj","src":"northeuralex","ipa":"/ɣæwi/","s":[{"g":"powerful","gl":"en","item":"nel:537"}],"concepticon":"3001"}
+{"w":"قوی","pos":"adj","src":"northeuralex","ipa":"/ɣæwi/","s":[{"g":"strong","gl":"en","item":"nel:538"}],"concepticon":"785"}
+{"w":"قیمت","pos":"noun","src":"northeuralex","ipa":"/ɣimæt/","s":[{"g":"price","gl":"en","item":"nel:425"}],"concepticon":"657"}
+{"w":"قیمتی","pos":"adj","src":"northeuralex","ipa":"/ɣimæti/","s":[{"g":"precious","gl":"en","item":"nel:534"}],"concepticon":"3002"}
+{"w":"لانه","pos":"noun","src":"northeuralex","ipa":"/lɒːne/","s":[{"g":"nest","gl":"en","item":"nel:130"}],"concepticon":"539"}
+{"w":"لب","pos":"noun","src":"northeuralex","ipa":"/læb/","s":[{"g":"lip","gl":"en","item":"nel:7"}],"concepticon":"478"}
+{"w":"لباس","pos":"noun","src":"northeuralex","ipa":"/lebɒːs/","s":[{"g":"clothes","gl":"en","item":"nel:371"}],"concepticon":"1895"}
+{"w":"لباس پوشیدن","pos":"verb","src":"northeuralex","ipa":"/lebɒːs_puʃidæn/","s":[{"g":"get dressed","gl":"en","item":"nel:978"}],"concepticon":"814"}
+{"w":"لبه","pos":"noun","src":"northeuralex","ipa":"/læbe/","s":[{"g":"edge","gl":"en","item":"nel:273"}],"concepticon":"863"}
+{"w":"لخت","pos":"adj","src":"northeuralex","ipa":"/loxt/","s":[{"g":"naked","gl":"en","item":"nel:555"}],"concepticon":"590"}
+{"w":"لذیذ","pos":"adj","src":"northeuralex","ipa":"/læziz/","s":[{"g":"delicious","gl":"en","item":"nel:518"}],"concepticon":"1813"}
+{"w":"لرزاندن","pos":"verb","src":"northeuralex","ipa":"/læɾzɒːndæn/","s":[{"g":"jog","gl":"en","item":"nel:867"}],"concepticon":"2899"}
+{"w":"لرزیدن","pos":"verb","src":"northeuralex","ipa":"/læɾzidæn/","s":[{"g":"tremble","gl":"en","item":"nel:732"}],"concepticon":"52"}
+{"w":"لزگه","pos":"noun","src":"northeuralex","ipa":"/læzɡe/","s":[{"g":"slice","gl":"en","item":"nel:354"}],"concepticon":"2954"}
+{"w":"لش","pos":"adj","src":"northeuralex","ipa":"/læʃ/","s":[{"g":"lazy","gl":"en","item":"nel:545"}],"concepticon":"1564"}
+{"w":"لطیف","pos":"adj","src":"northeuralex","ipa":"/lætif/","s":[{"g":"gentle","gl":"en","item":"nel:552"}],"concepticon":"1954"}
+{"w":"لمس کردن","pos":"verb","src":"northeuralex","ipa":"/læms_kæɾdæn/","s":[{"g":"touch","gl":"en","item":"nel:825"}],"concepticon":"1892"}
+{"w":"لنگ","pos":"noun","src":"northeuralex","ipa":"/lenɡ/","s":[{"g":"leg","gl":"en","item":"nel:38"}],"concepticon":"1297"}
+{"w":"لوله","pos":"noun","src":"northeuralex","ipa":"/lule/","s":[{"g":"pipe","gl":"en","item":"nel:306"}],"concepticon":"2956"}
+{"w":"لپ","pos":"noun","src":"northeuralex","ipa":"/lop/","s":[{"g":"cheek","gl":"en","item":"nel:8"}],"concepticon":"1730"}
+{"w":"لگد زدن","pos":"verb","src":"northeuralex","ipa":"/læɡæd_zædæn/","s":[{"g":"kick","gl":"en","item":"nel:935"}],"concepticon":"1135"}
+{"w":"لیز","pos":"adj","src":"northeuralex","ipa":"/liz/","s":[{"g":"smooth","gl":"en","item":"nel:493"}],"concepticon":"1234"}
+{"w":"لیسیدن","pos":"verb","src":"northeuralex","ipa":"/lisidæn/","s":[{"g":"lick","gl":"en","item":"nel:853"}],"concepticon":"319"}
+{"w":"ما","pos":"pron","src":"northeuralex","ipa":"/mɒː/","s":[{"g":"we","gl":"en","item":"nel:643"}],"concepticon":"1212"}
+{"w":"مادر","pos":"noun","src":"northeuralex","ipa":"/mɒːdæɾ/","s":[{"g":"mother","gl":"en","item":"nel:203"}],"concepticon":"1216"}
+{"w":"مادر‌بزرگ","pos":"noun","src":"northeuralex","ipa":"/mɒːdæɾbozoɾɡ/","s":[{"g":"grandmother","gl":"en","item":"nel:200"}],"concepticon":"1496"}
+{"w":"مار","pos":"noun","src":"northeuralex","ipa":"/mɒːɾ/","s":[{"g":"snake","gl":"en","item":"nel:163"}],"concepticon":"730"}
+{"w":"مارس","pos":"noun","src":"northeuralex","ipa":"/mɒːɾs/","s":[{"g":"March","gl":"en","item":"nel:464"}],"concepticon":"2846"}
+{"w":"ماسه","pos":"noun","src":"northeuralex","ipa":"/mɒːse/","s":[{"g":"sand","gl":"en","item":"nel:191"}],"concepticon":"671"}
+{"w":"مال","pos":"noun","src":"northeuralex","ipa":"/mɒːl/","s":[{"g":"wealth","gl":"en","item":"nel:428"}],"concepticon":"2996"}
+{"w":"مالش دادن","pos":"verb","src":"northeuralex","ipa":"/mɒːleʃ_dɒːdæn/","s":[{"g":"rub","gl":"en","item":"nel:863"}],"concepticon":"1449"}
+{"w":"مالیدن","pos":"verb","src":"northeuralex","ipa":"/mɒːlidæn/","s":[{"g":"spread","gl":"en","item":"nel:864"}],"concepticon":"38"}
+{"w":"ماندن","pos":"verb","src":"northeuralex","ipa":"/mɒːndæn/","s":[{"g":"stay","gl":"en","item":"nel:782"}],"concepticon":"987"}
+{"w":"مانع بودن","pos":"verb","src":"northeuralex","ipa":"/mɒːneʔ_budæn/","s":[{"g":"hinder","gl":"en","item":"nel:891"}],"concepticon":"554"}
+{"w":"ماه","pos":"noun","src":"northeuralex","ipa":"/mɒːh/","s":[{"g":"moon","gl":"en","item":"nel:58"}],"concepticon":"1313"}
+{"w":"ماه","pos":"noun","src":"northeuralex","ipa":"/mɒːh/","s":[{"g":"month","gl":"en","item":"nel:456"}],"concepticon":"1370"}
+{"w":"ماهر","pos":"adj","src":"northeuralex","ipa":"/mɒːheɾ/","s":[{"g":"skilful","gl":"en","item":"nel:549"}],"concepticon":"1824"}
+{"w":"ماهی","pos":"noun","src":"northeuralex","ipa":"/mɒːhi/","s":[{"g":"fish","gl":"en","item":"nel:160"}],"concepticon":"227"}
+{"w":"ماهی خاردار","pos":"noun","src":"northeuralex","ipa":"/mɒːhije_xɒːɾdɒːɾ/","s":[{"g":"perch","gl":"en","item":"nel:161"}],"concepticon":"2966"}
+{"w":"ماهی‌گیری کردن","pos":"verb","src":"northeuralex","ipa":"/mɒːhiɡiɾi_kæɾdæn/","s":[{"g":"fish","gl":"en","item":"nel:950"}],"concepticon":"2638"}
+{"w":"مبارزه","pos":"noun","src":"northeuralex","ipa":"/mobɒːɾeze/","s":[{"g":"fight","gl":"en","item":"nel:438"}]}
+{"w":"متحد کردن","pos":"verb","src":"northeuralex","ipa":"/motːæhed_kæɾdæn/","s":[{"g":"unite","gl":"en","item":"nel:917"}],"concepticon":"1743"}
+{"w":"متصل کردن","pos":"verb","src":"northeuralex","ipa":"/motæsel_kæɾdæn/","s":[{"g":"tie up","gl":"en","item":"nel:954"}],"concepticon":"2891"}
+{"w":"متفاوت","pos":"adj","src":"northeuralex","ipa":"/motæfɒːwet/","s":[{"g":"different","gl":"en","item":"nel:573"}],"concepticon":"2504"}
+{"w":"متوجه شدن","pos":"verb","src":"northeuralex","ipa":"/motæwædd͡ʒeh_ʃodæn/","s":[{"g":"notice","gl":"en","item":"nel:995"}],"concepticon":"2893"}
+{"w":"متولد شدن","pos":"verb","src":"northeuralex","ipa":"/motæwælːed_ʃodæn/","s":[{"g":"be born","gl":"en","item":"nel:734"}],"concepticon":"1090"}
+{"w":"محل","pos":"noun","src":"northeuralex","ipa":"/mæhælː/","s":[{"g":"place","gl":"en","item":"nel:267"}],"concepticon":"723"}
+{"w":"محکم","pos":"adj","src":"northeuralex","ipa":"/mohkæm/","s":[{"g":"firm, solid","gl":"en","item":"nel:491"}],"concepticon":"3003"}
+{"w":"مخ","pos":"noun","src":"northeuralex","ipa":"/mox/","s":[{"g":"brain","gl":"en","item":"nel:45"}],"concepticon":"1583"}
+{"w":"مختلف","pos":"adj","src":"northeuralex","ipa":"/moxtælef/","s":[{"g":"different","gl":"en","item":"nel:573"}],"concepticon":"2504"}
+{"w":"مدت زیادی","pos":"adv","src":"northeuralex","ipa":"/modːæte_zijɒːdi/","s":[{"g":"long","gl":"en","item":"nel:586"}],"concepticon":"418"}
+{"w":"مدت‌ها","pos":"adv","src":"northeuralex","ipa":"/modːæthɒː/","s":[{"g":"long","gl":"en","item":"nel:586"}],"concepticon":"418"}
+{"w":"مراقبت کردن","pos":"verb","src":"northeuralex","ipa":"/moɾɒːɣebæt_kæɾdæn/","s":[{"g":"herd","gl":"en","item":"nel:952"}],"concepticon":"2885"}
+{"w":"مرد","pos":"noun","src":"northeuralex","ipa":"/mæɾd/","s":[{"g":"man","gl":"en","item":"nel:193"}],"concepticon":"1554"}
+{"w":"مرداب","pos":"noun","src":"northeuralex","ipa":"/moɾdɒːb/","s":[{"g":"swamp","gl":"en","item":"nel:90"}],"concepticon":"1145"}
+{"w":"مردم","pos":"noun","src":"northeuralex","ipa":"/mæɾdom/","s":[{"g":"people","gl":"en","item":"nel:243"}]}
+{"w":"مردن","pos":"verb","src":"northeuralex","ipa":"/moɾdæn/","s":[{"g":"die","gl":"en","item":"nel:750"}],"concepticon":"1494"}
+{"w":"مرز","pos":"noun","src":"northeuralex","ipa":"/mæɾz/","s":[{"g":"border","gl":"en","item":"nel:434"}],"concepticon":"2546"}
+{"w":"مرطوب","pos":"adj","src":"northeuralex","ipa":"/mæɾtub/","s":[{"g":"damp","gl":"en","item":"nel:507"}],"concepticon":"2998"}
+{"w":"مرغ","pos":"noun","src":"northeuralex","ipa":"/moɾɣ/","s":[{"g":"chicken","gl":"en","item":"nel:150"}],"concepticon":"1318"}
+{"w":"مرغابی","pos":"noun","src":"northeuralex","ipa":"/moɾɣɒːbi/","s":[{"g":"duck","gl":"en","item":"nel:154"}],"concepticon":"1360"}
+{"w":"مرگ","pos":"noun","src":"northeuralex","ipa":"/mæɾɡ/","s":[{"g":"death","gl":"en","item":"nel:412"}],"concepticon":"910"}
+{"w":"مریض","pos":"adj","src":"northeuralex","ipa":"/mæɾiz/","s":[{"g":"sick, ill","gl":"en","item":"nel:554"}],"concepticon":"1847"}
+{"w":"مریض شدن","pos":"verb","src":"northeuralex","ipa":"/mæɾiz_ʃodæn/","s":[{"g":"fall ill","gl":"en","item":"nel:745"}],"concepticon":"2327"}
+{"w":"مزاحم شدن","pos":"verb","src":"northeuralex","ipa":"/mozɒːhem_ʃodæn/","s":[{"g":"disturb","gl":"en","item":"nel:939"}],"concepticon":"2883"}
+{"w":"مزار","pos":"noun","src":"northeuralex","ipa":"/mæzɒːɾ/","s":[{"g":"grave","gl":"en","item":"nel:413"}],"concepticon":"1773"}
+{"w":"مزه","pos":"noun","src":"northeuralex","ipa":"/mæze/","s":[{"g":"flavour","gl":"en","item":"nel:52"}],"concepticon":"2190"}
+{"w":"مزیت","pos":"noun","src":"northeuralex","ipa":"/mæzijːæt/","s":[{"g":"benefit","gl":"en","item":"nel:427"}],"concepticon":"2929"}
+{"w":"مسافت","pos":"noun","src":"northeuralex","ipa":"/mosɒːfæt/","s":[{"g":"distance","gl":"en","item":"nel:264"}],"concepticon":"2978"}
+{"w":"مسطح","pos":"adj","src":"northeuralex","ipa":"/mosætːæh/","s":[{"g":"flat","gl":"en","item":"nel:492"}],"concepticon":"1633"}
+{"w":"مسلط بودن","pos":"verb","src":"northeuralex","ipa":"/mosælːæt_budæn/","s":[{"g":"rule","gl":"en","item":"nel:1015"}],"concepticon":"1846"}
+{"w":"مشهور","pos":"adj","src":"northeuralex","ipa":"/mæʃhuɾ/","s":[{"g":"famous","gl":"en","item":"nel:571"}]}
+{"w":"معده","pos":"noun","src":"northeuralex","ipa":"/meʔde/","s":[{"g":"stomach","gl":"en","item":"nel:47"}],"concepticon":"819"}
+{"w":"معلم","pos":"noun","src":"northeuralex","ipa":"/moʔælːem/","s":[{"g":"teacher","gl":"en","item":"nel:421"}],"concepticon":"1038"}
+{"w":"معلوم","pos":"adj","src":"northeuralex","ipa":"/mæʔlum/","s":[{"g":"familiar","gl":"en","item":"nel:570"}],"concepticon":"3005"}
+{"w":"معما","pos":"noun","src":"northeuralex","ipa":"/moʔæmːɒː/","s":[{"g":"puzzle","gl":"en","item":"nel:231"}]}
+{"w":"معنا","pos":"noun","src":"northeuralex","ipa":"/mæʔnɒː/","s":[{"g":"meaning","gl":"en","item":"nel:222"}],"concepticon":"2950"}
+{"w":"مغازه","pos":"noun","src":"northeuralex","ipa":"/mæɣɒːze/","s":[{"g":"shop","gl":"en","item":"nel:424"}],"concepticon":"746"}
+{"w":"مغز","pos":"noun","src":"northeuralex","ipa":"/mæɣz/","s":[{"g":"brain","gl":"en","item":"nel:45"}],"concepticon":"1583"}
+{"w":"مفهوم","pos":"noun","src":"northeuralex","ipa":"/mæfhum/","s":[{"g":"meaning","gl":"en","item":"nel:222"}],"concepticon":"2950"}
+{"w":"مقدار","pos":"noun","src":"northeuralex","ipa":"/meɣdɒːɾ/","s":[{"g":"amount","gl":"en","item":"nel:284"}],"concepticon":"2987"}
+{"w":"ملاقات کردن","pos":"verb","src":"northeuralex","ipa":"/molɒːɣɒːt_kæɾdæn/","s":[{"g":"meet","gl":"en","item":"nel:919"}],"concepticon":"1831"}
+{"w":"ملایم","pos":"adj","src":"northeuralex","ipa":"/molɒːjem/","s":[{"g":"soft","gl":"en","item":"nel:495"}],"concepticon":"1856"}
+{"w":"مملکت","pos":"noun","src":"northeuralex","ipa":"/mæmlækæt/","s":[{"g":"country","gl":"en","item":"nel:430"}],"concepticon":"1300"}
+{"w":"من","pos":"pron","src":"northeuralex","ipa":"/mæn/","s":[{"g":"I","gl":"en","item":"nel:640"}],"concepticon":"1209"}
+{"w":"منتظر بودن","pos":"verb","src":"northeuralex","ipa":"/montæzeɾ_budæn/","s":[{"g":"wait","gl":"en","item":"nel:783"}],"concepticon":"1590"}
+{"w":"منزل","pos":"noun","src":"northeuralex","ipa":"/mænzel/","s":[{"g":"house","gl":"en","item":"nel:307"}],"concepticon":"1252"}
+{"w":"منزل داشتن","pos":"verb","src":"northeuralex","ipa":"/mænzel_dɒːʃtæn/","s":[{"g":"dwell","gl":"en","item":"nel:945"}],"concepticon":"363"}
+{"w":"منطقه","pos":"noun","src":"northeuralex","ipa":"/mæntæɣe/","s":[{"g":"area","gl":"en","item":"nel:265"}],"concepticon":"2980"}
+{"w":"مه","pos":"noun","src":"northeuralex","ipa":"/meh/","s":[{"g":"fog","gl":"en","item":"nel:74"}],"concepticon":"249"}
+{"w":"مه","pos":"noun","src":"northeuralex","ipa":"/me/","s":[{"g":"May","gl":"en","item":"nel:466"}],"concepticon":"2848"}
+{"w":"مهمان","pos":"noun","src":"northeuralex","ipa":"/mehmɒːn/","s":[{"g":"guest","gl":"en","item":"nel:246"}],"concepticon":"1782"}
+{"w":"مهمان کردن","pos":"verb","src":"northeuralex","ipa":"/mehmɒːn_kæɾdæn/","s":[{"g":"invite","gl":"en","item":"nel:916"}],"concepticon":"1611"}
+{"w":"مو","pos":"noun","src":"northeuralex","ipa":"/mu/","s":[{"g":"hair","gl":"en","item":"nel:11"}],"concepticon":"1040"}
+{"w":"موج","pos":"noun","src":"northeuralex","ipa":"/moud͡ʒ/","s":[{"g":"wave","gl":"en","item":"nel:62"}],"concepticon":"978"}
+{"w":"مورچه","pos":"noun","src":"northeuralex","ipa":"/muɾt͡ʃe/","s":[{"g":"ant","gl":"en","item":"nel:166"}],"concepticon":"587"}
+{"w":"موش","pos":"noun","src":"northeuralex","ipa":"/muʃ/","s":[{"g":"mouse","gl":"en","item":"nel:146"}],"concepticon":"1491"}
+{"w":"موفق شدن","pos":"verb","src":"northeuralex","ipa":"/mowæfːæɣ_ʃodæn/","s":[{"g":"succeed","gl":"en","item":"nel:818"}],"concepticon":"1112"}
+{"w":"مکان","pos":"noun","src":"northeuralex","ipa":"/mækɒːn/","s":[{"g":"place","gl":"en","item":"nel:267"}],"concepticon":"723"}
+{"w":"مگس","pos":"noun","src":"northeuralex","ipa":"/mæɡæs/","s":[{"g":"fly","gl":"en","item":"nel:169"}],"concepticon":"1504"}
+{"w":"میان","pos":"noun","src":"northeuralex","ipa":"/mijɒːn/","s":[{"g":"middle","gl":"en","item":"nel:269"}],"concepticon":"1093"}
+{"w":"میان","pos":"prep","src":"northeuralex","ipa":"/mijɒːne/","s":[{"g":"between","gl":"en","item":"nel:635"}],"concepticon":"689"}
+{"w":"میخ","pos":"noun","src":"northeuralex","ipa":"/mix/","s":[{"g":"nail","gl":"en","item":"nel:329"}],"concepticon":"502"}
+{"w":"میز","pos":"noun","src":"northeuralex","ipa":"/miz/","s":[{"g":"table","gl":"en","item":"nel:311"}],"concepticon":"1775"}
+{"w":"میل داشتن","pos":"verb","src":"northeuralex","ipa":"/mejl_dɒːʃtæn/","s":[{"g":"like","gl":"en","item":"nel:790"}],"concepticon":"1117"}
+{"w":"میله","pos":"noun","src":"northeuralex","ipa":"/mile/","s":[{"g":"pole","gl":"en","item":"nel:303"}],"concepticon":"281"}
+{"w":"نابینا","pos":"adj","src":"northeuralex","ipa":"/nɒːbinɒː/","s":[{"g":"blind","gl":"en","item":"nel:535"}],"concepticon":"1653"}
+{"w":"ناخن","pos":"noun","src":"northeuralex","ipa":"/nɒːxon/","s":[{"g":"nail","gl":"en","item":"nel:32"}],"concepticon":"1896"}
+{"w":"ناخن دست","pos":"noun","src":"northeuralex","ipa":"/nɒːxone_dæst/","s":[{"g":"fingernail","gl":"en","item":"nel:31"}],"concepticon":"1258"}
+{"w":"ناراحت شدن","pos":"verb","src":"northeuralex","ipa":"/nɒːɾɒːhæt_ʃodæn/","s":[{"g":"be annoyed","gl":"en","item":"nel:795"}],"concepticon":"2223"}
+{"w":"ناراحت کردن","pos":"verb","src":"northeuralex","ipa":"/nɒːɾɒːhæt_kæɾdæn/","s":[{"g":"annoy","gl":"en","item":"nel:933"}],"concepticon":"2892"}
+{"w":"نازک","pos":"adj","src":"northeuralex","ipa":"/nɒːzok/","s":[{"g":"narrow","gl":"en","item":"nel:486"}],"concepticon":"1267"}
+{"w":"نازک","pos":"adj","src":"northeuralex","ipa":"/nɒːzok/","s":[{"g":"thin","gl":"en","item":"nel:489"}],"concepticon":"2249"}
+{"w":"ناشنوا","pos":"adj","src":"northeuralex","ipa":"/nɒːʃenæwɒː/","s":[{"g":"deaf","gl":"en","item":"nel:536"}],"concepticon":"996"}
+{"w":"ناف","pos":"noun","src":"northeuralex","ipa":"/nɒːf/","s":[{"g":"navel","gl":"en","item":"nel:22"}],"concepticon":"1838"}
+{"w":"نالیدن","pos":"verb","src":"northeuralex","ipa":"/nɒːlidæn/","s":[{"g":"groan","gl":"en","item":"nel:731"}],"concepticon":"716"}
+{"w":"نامه","pos":"noun","src":"northeuralex","ipa":"/nɒːme/","s":[{"g":"letter","gl":"en","item":"nel:407"}],"concepticon":"1612"}
+{"w":"نامیدن","pos":"verb","src":"northeuralex","ipa":"/nɒːmidæn/","s":[{"g":"name","gl":"en","item":"nel:989"}],"concepticon":"180"}
+{"w":"نان","pos":"noun","src":"northeuralex","ipa":"/nɒːn/","s":[{"g":"bread","gl":"en","item":"nel:353"}],"concepticon":"1368"}
+{"w":"ناگهان","pos":"adv","src":"northeuralex","ipa":"/nɒːɡæhɒːn/","s":[{"g":"suddenly","gl":"en","item":"nel:587"}],"concepticon":"2920"}
+{"w":"نبرد","pos":"noun","src":"northeuralex","ipa":"/næbæɾd/","s":[{"g":"fight","gl":"en","item":"nel:438"}]}
+{"w":"نتیجه دادن","pos":"verb","src":"northeuralex","ipa":"/nætid͡ʒe_dɒːdæn/","s":[{"g":"turn out","gl":"en","item":"nel:819"}],"concepticon":"1723"}
+{"w":"نجات دادن","pos":"verb","src":"northeuralex","ipa":"/ned͡ʒɒːt_dɒːdæn/","s":[{"g":"rescue","gl":"en","item":"nel:926"}],"concepticon":"2008"}
+{"w":"نخ","pos":"noun","src":"northeuralex","ipa":"/næx/","s":[{"g":"thread","gl":"en","item":"nel:367"}],"concepticon":"1161"}
+{"w":"نردبان","pos":"noun","src":"northeuralex","ipa":"/næɾdbɒːn/","s":[{"g":"ladder","gl":"en","item":"nel:322"}],"concepticon":"1464"}
+{"w":"نرم","pos":"adj","src":"northeuralex","ipa":"/næɾm/","s":[{"g":"soft","gl":"en","item":"nel:495"}],"concepticon":"1856"}
+{"w":"نزدیک","pos":"adj","src":"northeuralex","ipa":"/næzdik/","s":[{"g":"near","gl":"en","item":"nel:574"}],"concepticon":"1942"}
+{"w":"نشان","pos":"noun","src":"northeuralex","ipa":"/neʃɒːn/","s":[{"g":"sign","gl":"en","item":"nel:236"}],"concepticon":"1720"}
+{"w":"نشان دادن","pos":"verb","src":"northeuralex","ipa":"/neʃɒːn_dɒːdæn/","s":[{"g":"show","gl":"en","item":"nel:908"}],"concepticon":"1039"}
+{"w":"نشاندن","pos":"verb","src":"northeuralex","ipa":"/neʃɒːndæn/","s":[{"g":"place","gl":"en","item":"nel:823"}]}
+{"w":"نشستن","pos":"verb","src":"northeuralex","ipa":"/neʃæstæn/","s":[{"g":"sit","gl":"en","item":"nel:678"}],"concepticon":"1416"}
+{"w":"نشستن","pos":"verb","src":"northeuralex","ipa":"/neʃæstæn/","s":[{"g":"sit down","gl":"en","item":"nel:755"}],"concepticon":"1649"}
+{"w":"نفس","pos":"noun","src":"northeuralex","ipa":"/næfæs/","s":[{"g":"breath","gl":"en","item":"nel:49"}],"concepticon":"870"}
+{"w":"نقاشی کردن","pos":"verb","src":"northeuralex","ipa":"/næɣːɒːʃi_kæɾdæn/","s":[{"g":"paint","gl":"en","item":"nel:1007"}],"concepticon":"2001"}
+{"w":"نقره","pos":"noun","src":"northeuralex","ipa":"/noɣɾe/","s":[{"g":"silver","gl":"en","item":"nel:187"}],"concepticon":"759"}
+{"w":"نقش","pos":"noun","src":"northeuralex","ipa":"/næɣʃ/","s":[{"g":"pattern","gl":"en","item":"nel:279"}],"concepticon":"2988"}
+{"w":"نقل کردن","pos":"verb","src":"northeuralex","ipa":"/næɣl_kæɾdæn/","s":[{"g":"tell","gl":"en","item":"nel:987"}],"concepticon":"1711"}
+{"w":"نمک","pos":"noun","src":"northeuralex","ipa":"/næmæk/","s":[{"g":"salt","gl":"en","item":"nel:358"}],"concepticon":"1274"}
+{"w":"نه","pos":"adv","src":"northeuralex","ipa":"/næ/","s":[{"g":"not","gl":"en","item":"nel:620"}],"concepticon":"1240"}
+{"w":"نه","pos":"num","src":"northeuralex","ipa":"/noh/","s":[{"g":"nine","gl":"en","item":"nel:661"}],"concepticon":"1483"}
+{"w":"نهر","pos":"noun","src":"northeuralex","ipa":"/næhɾ/","s":[{"g":"brook","gl":"en","item":"nel:101"}],"concepticon":"3821"}
+{"w":"نو","pos":"adj","src":"northeuralex","ipa":"/nou/","s":[{"g":"new","gl":"en","item":"nel:564"}],"concepticon":"1231"}
+{"w":"نوار","pos":"noun","src":"northeuralex","ipa":"/næwɒːɾ/","s":[{"g":"ribbon","gl":"en","item":"nel:381"}],"concepticon":"2969"}
+{"w":"نوامبر","pos":"noun","src":"northeuralex","ipa":"/nowɒːmbɾ/","s":[{"g":"November","gl":"en","item":"nel:472"}],"concepticon":"2854"}
+{"w":"نود","pos":"num","src":"northeuralex","ipa":"/næwæd/","s":[{"g":"ninety","gl":"en","item":"nel:672"}],"concepticon":"1724"}
+{"w":"نور","pos":"noun","src":"northeuralex","ipa":"/nuɾ/","s":[{"g":"light","gl":"en","item":"nel:71"}],"concepticon":"630"}
+{"w":"نوسان کردن","pos":"verb","src":"northeuralex","ipa":"/næwæsɒːn_kæɾdæn/","s":[{"g":"swing","gl":"en","item":"nel:695"}],"concepticon":"2871"}
+{"w":"نوسان کردن","pos":"verb","src":"northeuralex","ipa":"/næwæsɒːn_kæɾdæn/","s":[{"g":"rock","gl":"en","item":"nel:905"}]}
+{"w":"نوشتن","pos":"verb","src":"northeuralex","ipa":"/neweʃtæn/","s":[{"g":"write","gl":"en","item":"nel:1009"}],"concepticon":"1672"}
+{"w":"نوشیدن","pos":"verb","src":"northeuralex","ipa":"/nuʃidæn/","s":[{"g":"drink","gl":"en","item":"nel:736"}],"concepticon":"1401"}
+{"w":"نوع","pos":"noun","src":"northeuralex","ipa":"/nouʔ/","s":[{"g":"sort","gl":"en","item":"nel:255"}],"concepticon":"844"}
+{"w":"نوک","pos":"noun","src":"northeuralex","ipa":"/nok/","s":[{"g":"tip","gl":"en","item":"nel:275"}],"concepticon":"2992"}
+{"w":"نوک‌تیز","pos":"adj","src":"northeuralex","ipa":"/noktiz/","s":[{"g":"pointed","gl":"en","item":"nel:497"}],"concepticon":"372"}
+{"w":"نگاه داشتن","pos":"verb","src":"northeuralex","ipa":"/neɡɒːh_dɒːʃtæn/","s":[{"g":"hold","gl":"en","item":"nel:849"}],"concepticon":"1448"}
+{"w":"نگاه کردن","pos":"verb","src":"northeuralex","ipa":"/neɡɒːh_kæɾdæn/","s":[{"g":"look at","gl":"en","item":"nel:801"}],"concepticon":"1819"}
+{"w":"نگهداری کردن","pos":"verb","src":"northeuralex","ipa":"/neɡæhdɒːɾi_kæɾdæn/","s":[{"g":"keep","gl":"en","item":"nel:876"}],"concepticon":"1477"}
+{"w":"نیرو","pos":"noun","src":"northeuralex","ipa":"/niɾu/","s":[{"g":"force","gl":"en","item":"nel:391"}]}
+{"w":"نیرومند","pos":"adj","src":"northeuralex","ipa":"/niɾumænd/","s":[{"g":"strong","gl":"en","item":"nel:538"}],"concepticon":"785"}
+{"w":"نیم","pos":"noun","src":"northeuralex","ipa":"/nim/","s":[{"g":"half","gl":"en","item":"nel:258"}],"concepticon":"816"}
+{"w":"هدیه","pos":"noun","src":"northeuralex","ipa":"/hædije/","s":[{"g":"gift","gl":"en","item":"nel:247"}],"concepticon":"2982"}
+{"w":"هدیه دادن","pos":"verb","src":"northeuralex","ipa":"/hædije_dɒːdæn/","s":[{"g":"give","gl":"en","item":"nel:900"}],"concepticon":"196"}
+{"w":"هرگز","pos":"adv","src":"northeuralex","ipa":"/hæɾɡez/","s":[{"g":"never","gl":"en","item":"nel:605"}],"concepticon":"1656"}
+{"w":"هزار","pos":"num","src":"northeuralex","ipa":"/hæzɒːɾ/","s":[{"g":"a thousand","gl":"en","item":"nel:674"}],"concepticon":"1843"}
+{"w":"هشت","pos":"num","src":"northeuralex","ipa":"/hæʃt/","s":[{"g":"eight","gl":"en","item":"nel:660"}],"concepticon":"1705"}
+{"w":"هشتاد","pos":"num","src":"northeuralex","ipa":"/hæʃtɒːd/","s":[{"g":"eighty","gl":"en","item":"nel:671"}],"concepticon":"1722"}
+{"w":"هفت","pos":"num","src":"northeuralex","ipa":"/hæft/","s":[{"g":"seven","gl":"en","item":"nel:659"}],"concepticon":"1704"}
+{"w":"هفتاد","pos":"num","src":"northeuralex","ipa":"/hæftɒːd/","s":[{"g":"seventy","gl":"en","item":"nel:670"}],"concepticon":"1721"}
+{"w":"هفته","pos":"noun","src":"northeuralex","ipa":"/hæfte/","s":[{"g":"week","gl":"en","item":"nel:455"}],"concepticon":"1469"}
+{"w":"هل دادن","pos":"verb","src":"northeuralex","ipa":"/hol_dɒːdæn/","s":[{"g":"push","gl":"en","item":"nel:851"}],"concepticon":"1452"}
+{"w":"هل دادن","pos":"verb","src":"northeuralex","ipa":"/hol_dɒːdæn/","s":[{"g":"shove","gl":"en","item":"nel:937"}]}
+{"w":"هم زدن","pos":"verb","src":"northeuralex","ipa":"/hæm_zædæn/","s":[{"g":"stir","gl":"en","item":"nel:964"}],"concepticon":"696"}
+{"w":"همزمان","pos":"adv","src":"northeuralex","ipa":"/hæmzæmɒːn/","s":[{"g":"at once","gl":"en","item":"nel:584"}],"concepticon":"1963"}
+{"w":"همسر","pos":"noun","src":"northeuralex","ipa":"/hæmsæɾ/","s":[{"g":"husband","gl":"en","item":"nel:210"}],"concepticon":"1200"}
+{"w":"همسر","pos":"noun","src":"northeuralex","ipa":"/hæmsæɾ/","s":[{"g":"wife","gl":"en","item":"nel:211"}],"concepticon":"1199"}
+{"w":"همه‌جا","pos":"adv","src":"northeuralex","ipa":"/hæmed͡ʒɒː/","s":[{"g":"everywhere","gl":"en","item":"nel:619"}],"concepticon":"2999"}
+{"w":"همه‌چیر","pos":"pron","src":"northeuralex","ipa":"/hæmet͡ʃiz/","s":[{"g":"everything","gl":"en","item":"nel:639"}],"concepticon":"98"}
+{"w":"همیشه","pos":"adv","src":"northeuralex","ipa":"/hæmiʃe/","s":[{"g":"always","gl":"en","item":"nel:604"}],"concepticon":"1676"}
+{"w":"هنوز","pos":"adv","src":"northeuralex","ipa":"/hænuz/","s":[{"g":"still","gl":"en","item":"nel:625"}],"concepticon":"2919"}
+{"w":"هوا","pos":"noun","src":"northeuralex","ipa":"/hæwɒː/","s":[{"g":"air","gl":"en","item":"nel:60"}],"concepticon":"27"}
+{"w":"هوا","pos":"noun","src":"northeuralex","ipa":"/hæwɒː/","s":[{"g":"weather","gl":"en","item":"nel:73"}],"concepticon":"952"}
+{"w":"هوس","pos":"noun","src":"northeuralex","ipa":"/hæwæs/","s":[{"g":"desire","gl":"en","item":"nel:217"}],"concepticon":"2960"}
+{"w":"هوش","pos":"noun","src":"northeuralex","ipa":"/huʃ/","s":[{"g":"mind","gl":"en","item":"nel:221"}],"concepticon":"1562"}
+{"w":"هیاهو","pos":"noun","src":"northeuralex","ipa":"/hæjɒːhu/","s":[{"g":"noise","gl":"en","item":"nel:238"}],"concepticon":"1182"}
+{"w":"هیوان","pos":"noun","src":"northeuralex","ipa":"/hejwɒːn/","s":[{"g":"animal","gl":"en","item":"nel:132"}],"concepticon":"619"}
+{"w":"و","pos":"conj","src":"northeuralex","ipa":"/wæ/","s":[{"g":"and","gl":"en","item":"nel:675"}],"concepticon":"1577"}
+{"w":"وادار کردن","pos":"verb","src":"northeuralex","ipa":"/wɒːdɒːɾ_kæɾdæn/","s":[{"g":"let","gl":"en","item":"nel:915"}],"concepticon":"2896"}
+{"w":"وارد شدن","pos":"verb","src":"northeuralex","ipa":"/wɒːɾed_ʃodæn/","s":[{"g":"enter","gl":"en","item":"nel:778"}]}
+{"w":"والدین","pos":"noun","src":"northeuralex","ipa":"/wɒːledejn/","s":[{"g":"parents","gl":"en","item":"nel:201"}],"concepticon":"505"}
+{"w":"واهمه کردن","pos":"verb","src":"northeuralex","ipa":"/wɒːheme_kæɾdæn/","s":[{"g":"be afraid","gl":"en","item":"nel:796"}],"concepticon":"1419"}
+{"w":"وخیم","pos":"adj","src":"northeuralex","ipa":"/wæxim/","s":[{"g":"nasty, dire","gl":"en","item":"nel:561"}],"concepticon":"419"}
+{"w":"وزن","pos":"noun","src":"northeuralex","ipa":"/wæzn/","s":[{"g":"weight","gl":"en","item":"nel:283"}],"concepticon":"2466"}
+{"w":"وسط","pos":"noun","src":"northeuralex","ipa":"/wæsæt/","s":[{"g":"middle","gl":"en","item":"nel:269"}],"concepticon":"1093"}
+{"w":"وصل کردن","pos":"verb","src":"northeuralex","ipa":"/wæsl_kæɾdæn/","s":[{"g":"connect","gl":"en","item":"nel:826"}],"concepticon":"2862"}
+{"w":"وعده دادن","pos":"verb","src":"northeuralex","ipa":"/wæʔde_dɒːdæn/","s":[{"g":"promise","gl":"en","item":"nel:901"}],"concepticon":"1675"}
+{"w":"وقت","pos":"noun","src":"northeuralex","ipa":"/wæɣt/","s":[{"g":"time","gl":"en","item":"nel:449"}],"concepticon":"892"}
+{"w":"وقتی","pos":"adv","src":"northeuralex","ipa":"/wæɣti/","s":[{"g":"once","gl":"en","item":"nel:596"}],"concepticon":"2914"}
+{"w":"ویران کردن","pos":"verb","src":"northeuralex","ipa":"/wiɾɒːn_kæɾdæn/","s":[{"g":"destroy","gl":"en","item":"nel:896"}],"concepticon":"681"}
+{"w":"پا","pos":"noun","src":"northeuralex","ipa":"/pɒː/","s":[{"g":"foot","gl":"en","item":"nel:34"}],"concepticon":"1301"}
+{"w":"پا","pos":"noun","src":"northeuralex","ipa":"/pɒː/","s":[{"g":"leg","gl":"en","item":"nel:38"}],"concepticon":"1297"}
+{"w":"پادشاه","pos":"noun","src":"northeuralex","ipa":"/pɒːdeʃɒːh/","s":[{"g":"king","gl":"en","item":"nel:432"}],"concepticon":"1508"}
+{"w":"پاره شدن","pos":"verb","src":"northeuralex","ipa":"/pɒːɾe_ʃodæn/","s":[{"g":"snap","gl":"en","item":"nel:707"}],"concepticon":"460"}
+{"w":"پاره کردن","pos":"verb","src":"northeuralex","ipa":"/pɒːɾe_kæɾdæn/","s":[{"g":"tear off","gl":"en","item":"nel:855"}]}
+{"w":"پاره کردن","pos":"verb","src":"northeuralex","ipa":"/pɒːɾe_kæɾdæn/","s":[{"g":"tear","gl":"en","item":"nel:895"}],"concepticon":"1735"}
+{"w":"پارو","pos":"noun","src":"northeuralex","ipa":"/pɒːɾu/","s":[{"g":"oar","gl":"en","item":"nel:288"}],"concepticon":"3137"}
+{"w":"پارو","pos":"noun","src":"northeuralex","ipa":"/pɒːɾu/","s":[{"g":"shovel","gl":"en","item":"nel:325"}],"concepticon":"1901"}
+{"w":"پارو زدن","pos":"verb","src":"northeuralex","ipa":"/pɒːɾu_zædæn/","s":[{"g":"row","gl":"en","item":"nel:770"}],"concepticon":"1849"}
+{"w":"پارچه","pos":"noun","src":"northeuralex","ipa":"/pɒːɾt͡ʃe/","s":[{"g":"cloth","gl":"en","item":"nel:365"}],"concepticon":"1616"}
+{"w":"پاشنه","pos":"noun","src":"northeuralex","ipa":"/pɒːʃne/","s":[{"g":"heel","gl":"en","item":"nel:35"}],"concepticon":"980"}
+{"w":"پاک","pos":"adj","src":"northeuralex","ipa":"/pɒːk/","s":[{"g":"clean","gl":"en","item":"nel:514"}],"concepticon":"704"}
+{"w":"پاک کردن","pos":"verb","src":"northeuralex","ipa":"/pɒːk_kæɾdæn/","s":[{"g":"clean","gl":"en","item":"nel:968"}],"concepticon":"2235"}
+{"w":"پایان دادن","pos":"verb","src":"northeuralex","ipa":"/pɒːjɒːn_dɒːdæn/","s":[{"g":"finish","gl":"en","item":"nel:816"}],"concepticon":"1766"}
+{"w":"پاییز","pos":"noun","src":"northeuralex","ipa":"/pɒːjiz/","s":[{"g":"autumn","gl":"en","item":"nel:460"}],"concepticon":"1276"}
+{"w":"پایین","pos":"adv","src":"northeuralex","ipa":"/pɒːjin/","s":[{"g":"below","gl":"en","item":"nel:615"}],"concepticon":"721"}
+{"w":"پایین آمدن","pos":"verb","src":"northeuralex","ipa":"/pɒːjin_ɒːmædæn/","s":[{"g":"drop, descend","gl":"en","item":"nel:712"}]}
+{"w":"پتو","pos":"noun","src":"northeuralex","ipa":"/pætu/","s":[{"g":"blanket","gl":"en","item":"nel:387"}],"concepticon":"806"}
+{"w":"پختن","pos":"verb","src":"northeuralex","ipa":"/poxtæn/","s":[{"g":"boil","gl":"en","item":"nel:961"}],"concepticon":"2492"}
+{"w":"پختن","pos":"verb","src":"northeuralex","ipa":"/poxtæn/","s":[{"g":"bake","gl":"en","item":"nel:962"}],"concepticon":"183"}
+{"w":"پدر","pos":"noun","src":"northeuralex","ipa":"/pedæɾ/","s":[{"g":"father","gl":"en","item":"nel:202"}],"concepticon":"1217"}
+{"w":"پدربزرگ","pos":"noun","src":"northeuralex","ipa":"/pedæɾbozoɾɡ/","s":[{"g":"grandfather","gl":"en","item":"nel:199"}],"concepticon":"1383"}
+{"w":"پدر‌و‌مادر","pos":"noun","src":"northeuralex","ipa":"/pedæɾomɒːdæɾ/","s":[{"g":"parents","gl":"en","item":"nel:201"}],"concepticon":"505"}
+{"w":"پر","pos":"adj","src":"northeuralex","ipa":"/poɾ/","s":[{"g":"full","gl":"en","item":"nel:510"}],"concepticon":"1429"}
+{"w":"پر","pos":"noun","src":"northeuralex","ipa":"/pæɾ/","s":[{"g":"feather","gl":"en","item":"nel:123"}],"concepticon":"1201"}
+{"w":"پر","pos":"noun","src":"northeuralex","ipa":"/pæɾ/","s":[{"g":"wing","gl":"en","item":"nel:125"}],"concepticon":"1257"}
+{"w":"پر کردن","pos":"verb","src":"northeuralex","ipa":"/poɾ_kæɾdæn/","s":[{"g":"fill","gl":"en","item":"nel:871"}],"concepticon":"2006"}
+{"w":"پرتاب کردن","pos":"verb","src":"northeuralex","ipa":"/pæɾtɒːb_kæɾdæn/","s":[{"g":"throw","gl":"en","item":"nel:877"}],"concepticon":"1456"}
+{"w":"پرداخت کردن","pos":"verb","src":"northeuralex","ipa":"/pæɾdɒːxt_kæɾdæn/","s":[{"g":"pay","gl":"en","item":"nel:1014"}],"concepticon":"718"}
+{"w":"پرداختن","pos":"verb","src":"northeuralex","ipa":"/pæɾdɒːxtæn/","s":[{"g":"pay for","gl":"en","item":"nel:1013"}]}
+{"w":"پرسیدن","pos":"verb","src":"northeuralex","ipa":"/poɾsidæn/","s":[{"g":"ask","gl":"en","item":"nel:985"}],"concepticon":"1309"}
+{"w":"پرنده","pos":"noun","src":"northeuralex","ipa":"/pæɾænde/","s":[{"g":"bird","gl":"en","item":"nel:148"}],"concepticon":"937"}
+{"w":"پروانه","pos":"noun","src":"northeuralex","ipa":"/pæɾwɒːne/","s":[{"g":"butterfly","gl":"en","item":"nel:170"}],"concepticon":"1791"}
+{"w":"پریدن","pos":"verb","src":"northeuralex","ipa":"/pæɾidæn/","s":[{"g":"jump","gl":"en","item":"nel:764"}],"concepticon":"1829"}
+{"w":"پریدن","pos":"verb","src":"northeuralex","ipa":"/pæɾidæn/","s":[{"g":"fly","gl":"en","item":"nel:772"}],"concepticon":"1441"}
+{"w":"پز آمدن","pos":"verb","src":"northeuralex","ipa":"/poz_ɒːmædæn/","s":[{"g":"brag","gl":"en","item":"nel:991"}],"concepticon":"101"}
+{"w":"پزشک","pos":"noun","src":"northeuralex","ipa":"/pezeʃk/","s":[{"g":"doctor","gl":"en","item":"nel:420"}],"concepticon":"597"}
+{"w":"پس","pos":"adv","src":"northeuralex","ipa":"/pæs/","s":[{"g":"back","gl":"en","item":"nel:614"}],"concepticon":"2910"}
+{"w":"پستان","pos":"noun","src":"northeuralex","ipa":"/pestɒːn/","s":[{"g":"bosom","gl":"en","item":"nel:23"}],"concepticon":"1402"}
+{"w":"پسر","pos":"noun","src":"northeuralex","ipa":"/pesæɾ/","s":[{"g":"boy","gl":"en","item":"nel:196"}],"concepticon":"1366"}
+{"w":"پسر","pos":"noun","src":"northeuralex","ipa":"/pesæɾ/","s":[{"g":"son","gl":"en","item":"nel:204"}],"concepticon":"1620"}
+{"w":"پشت","pos":"noun","src":"northeuralex","ipa":"/poʃt/","s":[{"g":"back","gl":"en","item":"nel:20"}],"concepticon":"1291"}
+{"w":"پشت","pos":"prep","src":"northeuralex","ipa":"/poʃte/","s":[{"g":"behind","gl":"en","item":"nel:631"}],"concepticon":"1686"}
+{"w":"پشت گردن","pos":"noun","src":"northeuralex","ipa":"/poʃte_ɡæɾdæn/","s":[{"g":"nape","gl":"en","item":"nel:18"}],"concepticon":"1347"}
+{"w":"پشم","pos":"noun","src":"northeuralex","ipa":"/pæʃm/","s":[{"g":"wool","gl":"en","item":"nel:364"}],"concepticon":"964"}
+{"w":"پشه","pos":"noun","src":"northeuralex","ipa":"/pæʃːe/","s":[{"g":"gnat","gl":"en","item":"nel:168"}],"concepticon":"1509"}
+{"w":"پل","pos":"noun","src":"northeuralex","ipa":"/pol/","s":[{"g":"bridge","gl":"en","item":"nel:399"}],"concepticon":"1011"}
+{"w":"پنج","pos":"num","src":"northeuralex","ipa":"/pænd͡ʒ/","s":[{"g":"five","gl":"en","item":"nel:657"}],"concepticon":"493"}
+{"w":"پنج شنبه","pos":"noun","src":"northeuralex","ipa":"/pænd͡ʒʃæmbe/","s":[{"g":"Thursday","gl":"en","item":"nel:477"}],"concepticon":"1693"}
+{"w":"پنجاه","pos":"num","src":"northeuralex","ipa":"/pænd͡ʒɒːh/","s":[{"g":"fifty","gl":"en","item":"nel:668"}],"concepticon":"1717"}
+{"w":"پنجره","pos":"noun","src":"northeuralex","ipa":"/pænd͡ʒæɾe/","s":[{"g":"window","gl":"en","item":"nel:317"}],"concepticon":"1375"}
+{"w":"پنجه","pos":"noun","src":"northeuralex","ipa":"/pænd͡ʒe/","s":[{"g":"claw","gl":"en","item":"nel:126"}],"concepticon":"72"}
+{"w":"پنجه","pos":"noun","src":"northeuralex","ipa":"/pænd͡ʒe/","s":[{"g":"paw","gl":"en","item":"nel:127"}],"concepticon":"2965"}
+{"w":"پنهان کردن","pos":"verb","src":"northeuralex","ipa":"/penhɒːn_kæɾdæn/","s":[{"g":"hide","gl":"en","item":"nel:880"}],"concepticon":"2485"}
+{"w":"پنهان کردن","pos":"verb","src":"northeuralex","ipa":"/penhɒːn_kæɾdæn/","s":[{"g":"conceal","gl":"en","item":"nel:941"}],"concepticon":"602"}
+{"w":"پهلوی","pos":"prep","src":"northeuralex","ipa":"/pæhluje/","s":[{"g":"next to","gl":"en","item":"nel:634"}],"concepticon":"2917"}
+{"w":"پهن","pos":"adj","src":"northeuralex","ipa":"/pæhn/","s":[{"g":"wide","gl":"en","item":"nel:485"}],"concepticon":"1243"}
+{"w":"پوست","pos":"noun","src":"northeuralex","ipa":"/pust/","s":[{"g":"skin","gl":"en","item":"nel:40"}],"concepticon":"763"}
+{"w":"پوست","pos":"noun","src":"northeuralex","ipa":"/pust/","s":[{"g":"bark","gl":"en","item":"nel:114"}],"concepticon":"1204"}
+{"w":"پوست","pos":"noun","src":"northeuralex","ipa":"/pust/","s":[{"g":"peel, husk","gl":"en","item":"nel:178"}],"concepticon":"2373"}
+{"w":"پوسیدن","pos":"verb","src":"northeuralex","ipa":"/pusidæn/","s":[{"g":"decay","gl":"en","item":"nel:706"}],"concepticon":"2907"}
+{"w":"پوشاندن","pos":"verb","src":"northeuralex","ipa":"/puʃɒːndæn/","s":[{"g":"cover","gl":"en","item":"nel:827"}],"concepticon":"761"}
+{"w":"پوشاندن","pos":"verb","src":"northeuralex","ipa":"/puʃɒːndæn/","s":[{"g":"cover","gl":"en","item":"nel:906"}]}
+{"w":"پوشاک","pos":"noun","src":"northeuralex","ipa":"/puʃɒːk/","s":[{"g":"clothes","gl":"en","item":"nel:371"}],"concepticon":"1895"}
+{"w":"پوشیدن","pos":"verb","src":"northeuralex","ipa":"/puʃidæn/","s":[{"g":"put on","gl":"en","item":"nel:977"}],"concepticon":"158"}
+{"w":"پول","pos":"noun","src":"northeuralex","ipa":"/pul/","s":[{"g":"money","gl":"en","item":"nel:422"}],"concepticon":"1559"}
+{"w":"پولدار","pos":"adj","src":"northeuralex","ipa":"/puldɒːɾ/","s":[{"g":"rich","gl":"en","item":"nel:569"}],"concepticon":"712"}
+{"w":"پیاده رفتن","pos":"verb","src":"northeuralex","ipa":"/pijɒːde_ɾæftæn/","s":[{"g":"walk","gl":"en","item":"nel:757"}],"concepticon":"1443"}
+{"w":"پیاز","pos":"noun","src":"northeuralex","ipa":"/pijɒːz/","s":[{"g":"onion","gl":"en","item":"nel:174"}],"concepticon":"2366"}
+{"w":"پیدا کردن","pos":"verb","src":"northeuralex","ipa":"/pejdɒː_kæɾdæn/","s":[{"g":"find","gl":"en","item":"nel:786"}],"concepticon":"719"}
+{"w":"پیر","pos":"adj","src":"northeuralex","ipa":"/piɾ/","s":[{"g":"aged, old","gl":"en","item":"nel:566"}],"concepticon":"2112"}
+{"w":"پیراهن","pos":"noun","src":"northeuralex","ipa":"/piɾɒːhæn/","s":[{"g":"shirt","gl":"en","item":"nel:372"}],"concepticon":"1622"}
+{"w":"پیروز شدن","pos":"verb","src":"northeuralex","ipa":"/piɾuz_ʃodæn/","s":[{"g":"win","gl":"en","item":"nel:932"}],"concepticon":"866"}
+{"w":"پیشانی","pos":"noun","src":"northeuralex","ipa":"/piʃɒːni/","s":[{"g":"forehead","gl":"en","item":"nel:10"}],"concepticon":"123"}
+{"w":"پیچیدن","pos":"verb","src":"northeuralex","ipa":"/pit͡ʃidæn/","s":[{"g":"wrap","gl":"en","item":"nel:872"}],"concepticon":"1113"}
+{"w":"چاقو زدن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃɒːɣu_zædæn/","s":[{"g":"sting","gl":"en","item":"nel:936"}],"concepticon":"571"}
+{"w":"چانه","pos":"noun","src":"northeuralex","ipa":"/t͡ʃɒːne/","s":[{"g":"chin","gl":"en","item":"nel:14"}],"concepticon":"1510"}
+{"w":"چاه","pos":"noun","src":"northeuralex","ipa":"/t͡ʃɒːh/","s":[{"g":"well","gl":"en","item":"nel:400"}],"concepticon":"954"}
+{"w":"چای","pos":"noun","src":"northeuralex","ipa":"/t͡ʃɒːj/","s":[{"g":"tea","gl":"en","item":"nel:362"}],"concepticon":"1373"}
+{"w":"چرا","pos":"adv","src":"northeuralex","ipa":"/t͡ʃeɾɒː/","s":[{"g":"why","gl":"en","item":"nel:651"}],"concepticon":"1270"}
+{"w":"چراندن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃæɾɒːndæn/","s":[{"g":"herd","gl":"en","item":"nel:952"}],"concepticon":"2885"}
+{"w":"چراگاه","pos":"noun","src":"northeuralex","ipa":"/t͡ʃeɾɒːɡɒːh/","s":[{"g":"pasture","gl":"en","item":"nel:401"}],"concepticon":"649"}
+{"w":"چرب","pos":"adj","src":"northeuralex","ipa":"/t͡ʃæɾb/","s":[{"g":"fat","gl":"en","item":"nel:540"}],"concepticon":"1279"}
+{"w":"چربی","pos":"noun","src":"northeuralex","ipa":"/t͡ʃæɾbi/","s":[{"g":"fat","gl":"en","item":"nel:355"}],"concepticon":"323"}
+{"w":"چرخاندن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃæɾxɒːndæn/","s":[{"g":"spin","gl":"en","item":"nel:843"}]}
+{"w":"چرخیدن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃæɾxidæn/","s":[{"g":"revolve","gl":"en","item":"nel:693"}]}
+{"w":"چرم","pos":"noun","src":"northeuralex","ipa":"/t͡ʃæɾm/","s":[{"g":"leather","gl":"en","item":"nel:363"}],"concepticon":"629"}
+{"w":"چسباندن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃæsbɒːndæn/","s":[{"g":"glue","gl":"en","item":"nel:862"}],"concepticon":"1069"}
+{"w":"چشم","pos":"noun","src":"northeuralex","ipa":"/t͡ʃæʃm/","s":[{"g":"eye","gl":"en","item":"nel:1"}],"concepticon":"1248"}
+{"w":"چشمه","pos":"noun","src":"northeuralex","ipa":"/t͡ʃeʃme/","s":[{"g":"source","gl":"en","item":"nel:100"}],"concepticon":"849"}
+{"w":"چشیدن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃeʃidæn/","s":[{"g":"taste","gl":"en","item":"nel:805"}],"concepticon":"21"}
+{"w":"چطور","pos":"adv","src":"northeuralex","ipa":"/t͡ʃetouɾ/","s":[{"g":"how","gl":"en","item":"nel:650"}],"concepticon":"1239"}
+{"w":"چقدر","pos":"num","src":"northeuralex","ipa":"/t͡ʃeɣædɾ/","s":[{"g":"how much","gl":"en","item":"nel:652"}],"concepticon":"822"}
+{"w":"چمن","pos":"noun","src":"northeuralex","ipa":"/t͡ʃæmæn/","s":[{"g":"meadow","gl":"en","item":"nel:92"}],"concepticon":"2819"}
+{"w":"چند","pos":"num","src":"northeuralex","ipa":"/t͡ʃænd/","s":[{"g":"how much","gl":"en","item":"nel:652"}],"concepticon":"822"}
+{"w":"چنگ","pos":"noun","src":"northeuralex","ipa":"/t͡ʃænɡ/","s":[{"g":"claw","gl":"en","item":"nel:126"}],"concepticon":"72"}
+{"w":"چنگال","pos":"noun","src":"northeuralex","ipa":"/t͡ʃænɡɒːl/","s":[{"g":"fork","gl":"en","item":"nel:326"}],"concepticon":"1302"}
+{"w":"چنین","pos":"adv","src":"northeuralex","ipa":"/t͡ʃenin/","s":[{"g":"so","gl":"en","item":"nel:624"}],"concepticon":"2336"}
+{"w":"چه","pos":"pron","src":"northeuralex","ipa":"/t͡ʃe/","s":[{"g":"what","gl":"en","item":"nel:646"}],"concepticon":"1236"}
+{"w":"چهار","pos":"num","src":"northeuralex","ipa":"/t͡ʃæhɒːɾ/","s":[{"g":"four","gl":"en","item":"nel:656"}],"concepticon":"1500"}
+{"w":"چهار‌شنبه","pos":"noun","src":"northeuralex","ipa":"/t͡ʃæhɒːɾʃæmbe/","s":[{"g":"Wednesday","gl":"en","item":"nel:476"}],"concepticon":"1694"}
+{"w":"چهره","pos":"noun","src":"northeuralex","ipa":"/t͡ʃehɾe/","s":[{"g":"face","gl":"en","item":"nel:9"}],"concepticon":"1560"}
+{"w":"چهل","pos":"num","src":"northeuralex","ipa":"/t͡ʃehel/","s":[{"g":"forty","gl":"en","item":"nel:667"}],"concepticon":"1716"}
+{"w":"چوب","pos":"noun","src":"northeuralex","ipa":"/t͡ʃub/","s":[{"g":"wood","gl":"en","item":"nel:299"}],"concepticon":"1803"}
+{"w":"چوب","pos":"noun","src":"northeuralex","ipa":"/t͡ʃub/","s":[{"g":"stick","gl":"en","item":"nel:304"}],"concepticon":"1295"}
+{"w":"چپ","pos":"adj","src":"northeuralex","ipa":"/t͡ʃæp/","s":[{"g":"left","gl":"en","item":"nel:576"}],"concepticon":"244"}
+{"w":"چکمه","pos":"noun","src":"northeuralex","ipa":"/t͡ʃækme/","s":[{"g":"boot","gl":"en","item":"nel:379"}],"concepticon":"585"}
+{"w":"چگال","pos":"adj","src":"northeuralex","ipa":"/t͡ʃeɡɒːl/","s":[{"g":"dense","gl":"en","item":"nel:487"}],"concepticon":"2239"}
+{"w":"چگونه","pos":"adv","src":"northeuralex","ipa":"/t͡ʃeɡune/","s":[{"g":"how","gl":"en","item":"nel:650"}],"concepticon":"1239"}
+{"w":"چیدن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃidæn/","s":[{"g":"cut","gl":"en","item":"nel:866"}],"concepticon":"1432"}
+{"w":"چیدن","pos":"verb","src":"northeuralex","ipa":"/t͡ʃidæn/","s":[{"g":"pick","gl":"en","item":"nel:948"}],"concepticon":"2148"}
+{"w":"چیز","pos":"noun","src":"northeuralex","ipa":"/t͡ʃiz/","s":[{"g":"item","gl":"en","item":"nel:270"}],"concepticon":"2981"}
+{"w":"چیز","pos":"noun","src":"northeuralex","ipa":"/t͡ʃiz/","s":[{"g":"thing","gl":"en","item":"nel:271"}],"concepticon":"738"}
+{"w":"ژانویه","pos":"noun","src":"northeuralex","ipa":"/ʒɒːnwije/","s":[{"g":"January","gl":"en","item":"nel:462"}],"concepticon":"2036"}
+{"w":"ژوئن","pos":"noun","src":"northeuralex","ipa":"/ʒuʔæn/","s":[{"g":"June","gl":"en","item":"nel:467"}],"concepticon":"2849"}
+{"w":"ژویه","pos":"noun","src":"northeuralex","ipa":"/ʒuje/","s":[{"g":"July","gl":"en","item":"nel:468"}],"concepticon":"2850"}
+{"w":"کاج","pos":"noun","src":"northeuralex","ipa":"/kɒːd͡ʒ/","s":[{"g":"pine","gl":"en","item":"nel:119"}],"concepticon":"1740"}
+{"w":"کار","pos":"noun","src":"northeuralex","ipa":"/kɒːɾ/","s":[{"g":"work","gl":"en","item":"nel:245"}],"concepticon":"984"}
+{"w":"کار","pos":"noun","src":"northeuralex","ipa":"/kɒːɾ/","s":[{"g":"business","gl":"en","item":"nel:423"}],"concepticon":"2931"}
+{"w":"کار کردن","pos":"verb","src":"northeuralex","ipa":"/kɒːɾ_kæɾdæn/","s":[{"g":"work","gl":"en","item":"nel:946"}],"concepticon":"1086"}
+{"w":"کارد","pos":"noun","src":"northeuralex","ipa":"/kɒːɾd/","s":[{"g":"knife","gl":"en","item":"nel:328"}],"concepticon":"1352"}
+{"w":"کارگر","pos":"noun","src":"northeuralex","ipa":"/kɒːɾɡæɾ/","s":[{"g":"worker","gl":"en","item":"nel:417"}],"concepticon":"2977"}
+{"w":"کاشانه","pos":"noun","src":"northeuralex","ipa":"/kɒːʃɒːne/","s":[{"g":"home","gl":"en","item":"nel:308"}],"concepticon":"2406"}
+{"w":"کالا","pos":"noun","src":"northeuralex","ipa":"/kɒːlɒː/","s":[{"g":"ware","gl":"en","item":"nel:426"}],"concepticon":"2957"}
+{"w":"کبد","pos":"noun","src":"northeuralex","ipa":"/kæbed/","s":[{"g":"liver","gl":"en","item":"nel:48"}],"concepticon":"1224"}
+{"w":"کتاب","pos":"noun","src":"northeuralex","ipa":"/ketɒːb/","s":[{"g":"book","gl":"en","item":"nel:408"}],"concepticon":"963"}
+{"w":"کتک‌کاری کردن","pos":"verb","src":"northeuralex","ipa":"/kotækkɒːɾi_kæɾdæn/","s":[{"g":"brawl","gl":"en","item":"nel:930"}],"concepticon":"2902"}
+{"w":"کثافت","pos":"noun","src":"northeuralex","ipa":"/kesɒːfæt/","s":[{"g":"dirt","gl":"en","item":"nel:88"}],"concepticon":"25"}
+{"w":"کثافت","pos":"noun","src":"northeuralex","ipa":"/kesɒːfæt/","s":[{"g":"filth","gl":"en","item":"nel:184"}]}
+{"w":"کثیف","pos":"adj","src":"northeuralex","ipa":"/kæsif/","s":[{"g":"dirty","gl":"en","item":"nel:515"}],"concepticon":"1230"}
+{"w":"کج کردن","pos":"verb","src":"northeuralex","ipa":"/kæd͡ʒ_kæɾdæn/","s":[{"g":"bow","gl":"en","item":"nel:841"}]}
+{"w":"کجا","pos":"adv","src":"northeuralex","ipa":"/kod͡ʒɒː/","s":[{"g":"where","gl":"en","item":"nel:648"}],"concepticon":"1237"}
+{"w":"کر","pos":"adj","src":"northeuralex","ipa":"/kæɾ/","s":[{"g":"deaf","gl":"en","item":"nel:536"}],"concepticon":"996"}
+{"w":"کرانه","pos":"noun","src":"northeuralex","ipa":"/kæɾɒːne/","s":[{"g":"shore","gl":"en","item":"nel:103"}],"concepticon":"3464"}
+{"w":"کردن","pos":"verb","src":"northeuralex","ipa":"/kæɾdæn/","s":[{"g":"do","gl":"en","item":"nel:812"}],"concepticon":"813"}
+{"w":"کردن","pos":"verb","src":"northeuralex","ipa":"/kæɾdæn/","s":[{"g":"make","gl":"en","item":"nel:834"}],"concepticon":"734"}
+{"w":"کرم","pos":"noun","src":"northeuralex","ipa":"/keɾm/","s":[{"g":"worm","gl":"en","item":"nel:164"}],"concepticon":"1219"}
+{"w":"کره","pos":"noun","src":"northeuralex","ipa":"/kæɾe/","s":[{"g":"butter","gl":"en","item":"nel:356"}],"concepticon":"1245"}
+{"w":"کشتن","pos":"verb","src":"northeuralex","ipa":"/koʃtæn/","s":[{"g":"kill","gl":"en","item":"nel:944"}],"concepticon":"1417"}
+{"w":"کشته شدن","pos":"verb","src":"northeuralex","ipa":"/koʃte_ʃodæn/","s":[{"g":"perish","gl":"en","item":"nel:751"}],"concepticon":"2865"}
+{"w":"کشور","pos":"noun","src":"northeuralex","ipa":"/keʃwæɾ/","s":[{"g":"country","gl":"en","item":"nel:430"}],"concepticon":"1300"}
+{"w":"کشیدن","pos":"verb","src":"northeuralex","ipa":"/keʃidæn/","s":[{"g":"drag","gl":"en","item":"nel:874"}],"concepticon":"2030"}
+{"w":"کشیدن","pos":"verb","src":"northeuralex","ipa":"/keʃidæn/","s":[{"g":"pull","gl":"en","item":"nel:875"}],"concepticon":"1455"}
+{"w":"کشیدن","pos":"verb","src":"northeuralex","ipa":"/keʃidæn/","s":[{"g":"draw","gl":"en","item":"nel:1008"}]}
+{"w":"کف","pos":"noun","src":"northeuralex","ipa":"/kæf/","s":[{"g":"foam","gl":"en","item":"nel:87"}],"concepticon":"1768"}
+{"w":"کف اتاق","pos":"noun","src":"northeuralex","ipa":"/kæfe_otɒːɣ/","s":[{"g":"floor","gl":"en","item":"nel:310"}],"concepticon":"1632"}
+{"w":"کف دست","pos":"noun","src":"northeuralex","ipa":"/kæfe_dæst/","s":[{"g":"palm","gl":"en","item":"nel:29"}],"concepticon":"1183"}
+{"w":"کفش","pos":"noun","src":"northeuralex","ipa":"/kæfʃ/","s":[{"g":"shoe","gl":"en","item":"nel:378"}],"concepticon":"1381"}
+{"w":"کلاغ","pos":"noun","src":"northeuralex","ipa":"/kælɒːɣ/","s":[{"g":"crow","gl":"en","item":"nel:157"}],"concepticon":"913"}
+{"w":"کلاه","pos":"noun","src":"northeuralex","ipa":"/kolɒːh/","s":[{"g":"cap","gl":"en","item":"nel:377"}],"concepticon":"1288"}
+{"w":"کلمه","pos":"noun","src":"northeuralex","ipa":"/kæleme/","s":[{"g":"word","gl":"en","item":"nel:235"}],"concepticon":"1599"}
+{"w":"کله","pos":"noun","src":"northeuralex","ipa":"/kælːe/","s":[{"g":"head","gl":"en","item":"nel:19"}],"concepticon":"1256"}
+{"w":"کلیسا","pos":"noun","src":"northeuralex","ipa":"/kelisɒː/","s":[{"g":"church","gl":"en","item":"nel:414"}],"concepticon":"1349"}
+{"w":"کم شدن","pos":"verb","src":"northeuralex","ipa":"/kæm_ʃodæn/","s":[{"g":"decrease","gl":"en","item":"nel:713"}],"concepticon":"2864"}
+{"w":"کمان","pos":"noun","src":"northeuralex","ipa":"/kæmɒːn/","s":[{"g":"bow","gl":"en","item":"nel:439"}],"concepticon":"994"}
+{"w":"کمر‌بند","pos":"noun","src":"northeuralex","ipa":"/kæmæɾbænd/","s":[{"g":"belt","gl":"en","item":"nel:376"}],"concepticon":"772"}
+{"w":"کمک","pos":"noun","src":"northeuralex","ipa":"/komæk/","s":[{"g":"help","gl":"en","item":"nel:250"}],"concepticon":"3467"}
+{"w":"کمی","pos":"adv","src":"northeuralex","ipa":"/kæmi/","s":[{"g":"a little","gl":"en","item":"nel:621"}],"concepticon":"2924"}
+{"w":"کنار","pos":"noun","src":"northeuralex","ipa":"/kenɒːɾ/","s":[{"g":"fringe","gl":"en","item":"nel:272"}],"concepticon":"2989"}
+{"w":"کنار","pos":"prep","src":"northeuralex","ipa":"/kenɒːɾe/","s":[{"g":"next to","gl":"en","item":"nel:634"}],"concepticon":"2917"}
+{"w":"کنج","pos":"noun","src":"northeuralex","ipa":"/kond͡ʒ/","s":[{"g":"angle","gl":"en","item":"nel:278"}]}
+{"w":"کند","pos":"adj","src":"northeuralex","ipa":"/kond/","s":[{"g":"blunt","gl":"en","item":"nel:499"}],"concepticon":"379"}
+{"w":"کندن","pos":"verb","src":"northeuralex","ipa":"/kændæn/","s":[{"g":"dig","gl":"en","item":"nel:840"}],"concepticon":"1418"}
+{"w":"کهنه","pos":"adj","src":"northeuralex","ipa":"/kohne/","s":[{"g":"old","gl":"en","item":"nel:563"}],"concepticon":"1229"}
+{"w":"کوبیدن","pos":"verb","src":"northeuralex","ipa":"/kubidæn/","s":[{"g":"knock","gl":"en","item":"nel:860"}],"concepticon":"2396"}
+{"w":"کوبیدن","pos":"verb","src":"northeuralex","ipa":"/kubidæn/","s":[{"g":"beat","gl":"en","item":"nel:934"}],"concepticon":"3308"}
+{"w":"کوتاه","pos":"adj","src":"northeuralex","ipa":"/kutɒːh/","s":[{"g":"short","gl":"en","item":"nel:484"}],"concepticon":"1645"}
+{"w":"کودک","pos":"noun","src":"northeuralex","ipa":"/kudæk/","s":[{"g":"child","gl":"en","item":"nel:195"}],"concepticon":"1304"}
+{"w":"کور","pos":"adj","src":"northeuralex","ipa":"/kuɾ/","s":[{"g":"blind","gl":"en","item":"nel:535"}],"concepticon":"1653"}
+{"w":"کوشش کردن","pos":"verb","src":"northeuralex","ipa":"/kuʃeʃ_kæɾdæn/","s":[{"g":"try","gl":"en","item":"nel:787"}],"concepticon":"1812"}
+{"w":"کوه","pos":"noun","src":"northeuralex","ipa":"/kuh/","s":[{"g":"mountain","gl":"en","item":"nel:96"}],"concepticon":"639"}
+{"w":"کوچک","pos":"adj","src":"northeuralex","ipa":"/kut͡ʃæk/","s":[{"g":"little","gl":"en","item":"nel:482"}],"concepticon":"1246"}
+{"w":"کی","pos":"pron","src":"northeuralex","ipa":"/ki/","s":[{"g":"who","gl":"en","item":"nel:647"}],"concepticon":"1235"}
+{"w":"کیسه","pos":"noun","src":"northeuralex","ipa":"/kise/","s":[{"g":"pouch","gl":"en","item":"nel:337"}],"concepticon":"2951"}
+{"w":"کیف","pos":"noun","src":"northeuralex","ipa":"/kif/","s":[{"g":"bag","gl":"en","item":"nel:339"}],"concepticon":"2468"}
+{"w":"گاز زدن","pos":"verb","src":"northeuralex","ipa":"/ɡɒːz_zædæn/","s":[{"g":"bite","gl":"en","item":"nel:854"}],"concepticon":"1403"}
+{"w":"گاهی","pos":"adv","src":"northeuralex","ipa":"/ɡɒːhi/","s":[{"g":"sometimes","gl":"en","item":"nel:602"}],"concepticon":"1544"}
+{"w":"گاو","pos":"noun","src":"northeuralex","ipa":"/ɡɒːw/","s":[{"g":"cow","gl":"en","item":"nel:134"}],"concepticon":"1007"}
+{"w":"گاو نر","pos":"noun","src":"northeuralex","ipa":"/ɡɒːwe_næɾ/","s":[{"g":"bull","gl":"en","item":"nel:135"}],"concepticon":"1008"}
+{"w":"گذاردن","pos":"verb","src":"northeuralex","ipa":"/ɡozɒːɾdæn/","s":[{"g":"put","gl":"en","item":"nel:822"}]}
+{"w":"گذاشتن","pos":"verb","src":"northeuralex","ipa":"/ɡozɒːʃtæn/","s":[{"g":"lay","gl":"en","item":"nel:824"}],"concepticon":"2071"}
+{"w":"گذاشتن","pos":"verb","src":"northeuralex","ipa":"/ɡozɒːʃtæn/","s":[{"g":"leave","gl":"en","item":"nel:831"}]}
+{"w":"گذشتن","pos":"verb","src":"northeuralex","ipa":"/ɡozæʃtæn/","s":[{"g":"happen","gl":"en","item":"nel:682"}],"concepticon":"248"}
+{"w":"گذشتن","pos":"verb","src":"northeuralex","ipa":"/ɡozæʃtæn/","s":[{"g":"pass","gl":"en","item":"nel:709"}],"concepticon":"1951"}
+{"w":"گران","pos":"adj","src":"northeuralex","ipa":"/ɡeɾɒːn/","s":[{"g":"expensive","gl":"en","item":"nel:533"}],"concepticon":"1426"}
+{"w":"گرانبها","pos":"adj","src":"northeuralex","ipa":"/ɡeɾɒːnbæhɒː/","s":[{"g":"precious","gl":"en","item":"nel:534"}],"concepticon":"3002"}
+{"w":"گربه","pos":"noun","src":"northeuralex","ipa":"/ɡoɾbe/","s":[{"g":"cat","gl":"en","item":"nel:140"}],"concepticon":"1208"}
+{"w":"گرد","pos":"adj","src":"northeuralex","ipa":"/ɡeɾd/","s":[{"g":"round","gl":"en","item":"nel:496"}],"concepticon":"1395"}
+{"w":"گرد","pos":"noun","src":"northeuralex","ipa":"/ɡæɾd/","s":[{"g":"dust","gl":"en","item":"nel:67"}],"concepticon":"2"}
+{"w":"گردش رفتن","pos":"verb","src":"northeuralex","ipa":"/ɡæɾdeʃ_ɾæftæn/","s":[{"g":"take a walk","gl":"en","item":"nel:759"}],"concepticon":"2890"}
+{"w":"گردن","pos":"noun","src":"northeuralex","ipa":"/ɡæɾdæn/","s":[{"g":"neck","gl":"en","item":"nel:17"}],"concepticon":"1333"}
+{"w":"گرسنه","pos":"adj","src":"northeuralex","ipa":"/ɡoɾosne/","s":[{"g":"hungry","gl":"en","item":"nel:553"}],"concepticon":"1533"}
+{"w":"گرسنگی","pos":"noun","src":"northeuralex","ipa":"/ɡoɾosneɡi/","s":[{"g":"hunger","gl":"en","item":"nel:50"}],"concepticon":"1864"}
+{"w":"گرفتن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾeftæn/","s":[{"g":"seize","gl":"en","item":"nel:848"}],"concepticon":"855"}
+{"w":"گرفتن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾeftæn/","s":[{"g":"catch","gl":"en","item":"nel:878"}],"concepticon":"702"}
+{"w":"گرفتن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾeftæn/","s":[{"g":"grab","gl":"en","item":"nel:879"}]}
+{"w":"گرفتن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾeftæn/","s":[{"g":"get","gl":"en","item":"nel:885"}]}
+{"w":"گرفتن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾeftæn/","s":[{"g":"take","gl":"en","item":"nel:887"}],"concepticon":"1749"}
+{"w":"گرفتن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾeftæn/","s":[{"g":"catch","gl":"en","item":"nel:951"}]}
+{"w":"گرم","pos":"adj","src":"northeuralex","ipa":"/ɡæɾm/","s":[{"g":"warm","gl":"en","item":"nel:503"}],"concepticon":"1232"}
+{"w":"گرما","pos":"noun","src":"northeuralex","ipa":"/ɡæɾmɒː/","s":[{"g":"heat","gl":"en","item":"nel:81"}],"concepticon":"612"}
+{"w":"گره","pos":"noun","src":"northeuralex","ipa":"/ɡeɾeh/","s":[{"g":"knot","gl":"en","item":"nel:369"}],"concepticon":"760"}
+{"w":"گرگ","pos":"noun","src":"northeuralex","ipa":"/ɡoɾɡ/","s":[{"g":"wolf","gl":"en","item":"nel:147"}],"concepticon":"522"}
+{"w":"گریختن","pos":"verb","src":"northeuralex","ipa":"/ɡoɾixtæn/","s":[{"g":"flee","gl":"en","item":"nel:798"}],"concepticon":"956"}
+{"w":"گریه کردن","pos":"verb","src":"northeuralex","ipa":"/ɡeɾje_kæɾdæn/","s":[{"g":"weep, cry","gl":"en","item":"nel:793"}],"concepticon":"1839"}
+{"w":"گشودن","pos":"verb","src":"northeuralex","ipa":"/ɡoʃudæn/","s":[{"g":"open","gl":"en","item":"nel:820"}],"concepticon":"1156"}
+{"w":"گفتن","pos":"verb","src":"northeuralex","ipa":"/ɡoftæn/","s":[{"g":"say","gl":"en","item":"nel:981"}],"concepticon":"1458"}
+{"w":"گفتگو","pos":"noun","src":"northeuralex","ipa":"/ɡoftoɡu/","s":[{"g":"talk","gl":"en","item":"nel:225"}],"concepticon":"2933"}
+{"w":"گل","pos":"noun","src":"northeuralex","ipa":"/ɡel/","s":[{"g":"dirt","gl":"en","item":"nel:88"}],"concepticon":"25"}
+{"w":"گل","pos":"noun","src":"northeuralex","ipa":"/ɡol/","s":[{"g":"flower","gl":"en","item":"nel:109"}],"concepticon":"239"}
+{"w":"گل","pos":"noun","src":"northeuralex","ipa":"/ɡel/","s":[{"g":"clay","gl":"en","item":"nel:190"}],"concepticon":"1399"}
+{"w":"گم شدن","pos":"verb","src":"northeuralex","ipa":"/ɡom_ʃodæn/","s":[{"g":"disappear","gl":"en","item":"nel:711"}],"concepticon":"485"}
+{"w":"گم کردن","pos":"verb","src":"northeuralex","ipa":"/ɡom_kæɾdæn/","s":[{"g":"lose","gl":"en","item":"nel:832"}],"concepticon":"3072"}
+{"w":"گناه","pos":"noun","src":"northeuralex","ipa":"/ɡonɒːh/","s":[{"g":"sin","gl":"en","item":"nel:415"}],"concepticon":"2971"}
+{"w":"گناه","pos":"noun","src":"northeuralex","ipa":"/ɡonɒːh/","s":[{"g":"fault","gl":"en","item":"nel:446"}],"concepticon":"134"}
+{"w":"گنجایش","pos":"noun","src":"northeuralex","ipa":"/ɡond͡ʒɒːjeʃ/","s":[{"g":"space","gl":"en","item":"nel:266"}],"concepticon":"3006"}
+{"w":"گهواره","pos":"noun","src":"northeuralex","ipa":"/ɡæhwɒːɾe/","s":[{"g":"cradle","gl":"en","item":"nel:313"}],"concepticon":"2946"}
+{"w":"گود کردن","pos":"verb","src":"northeuralex","ipa":"/ɡoud_kæɾdæn/","s":[{"g":"dig","gl":"en","item":"nel:840"}],"concepticon":"1418"}
+{"w":"گودال","pos":"noun","src":"northeuralex","ipa":"/ɡoudɒːl/","s":[{"g":"pit","gl":"en","item":"nel:179"}],"concepticon":"2539"}
+{"w":"گور","pos":"noun","src":"northeuralex","ipa":"/ɡuɾ/","s":[{"g":"grave","gl":"en","item":"nel:413"}],"concepticon":"1773"}
+{"w":"گوزن شمالی","pos":"noun","src":"northeuralex","ipa":"/ɡæwæzne_ʃemɒːli/","s":[{"g":"elk","gl":"en","item":"nel:143"}],"concepticon":"1772"}
+{"w":"گوسفند","pos":"noun","src":"northeuralex","ipa":"/ɡusfænd/","s":[{"g":"sheep","gl":"en","item":"nel:137"}],"concepticon":"1331"}
+{"w":"گوش","pos":"noun","src":"northeuralex","ipa":"/ɡuʃ/","s":[{"g":"ear","gl":"en","item":"nel:2"}],"concepticon":"1247"}
+{"w":"گوش دادن","pos":"verb","src":"northeuralex","ipa":"/ɡuʃ_dɒːdæn/","s":[{"g":"listen","gl":"en","item":"nel:804"}],"concepticon":"1608"}
+{"w":"گوشت","pos":"noun","src":"northeuralex","ipa":"/ɡuʃt/","s":[{"g":"meat","gl":"en","item":"nel:350"}],"concepticon":"634"}
+{"w":"گوشه","pos":"noun","src":"northeuralex","ipa":"/ɡuʃe/","s":[{"g":"corner","gl":"en","item":"nel:274"}],"concepticon":"192"}
+{"w":"گول زدن","pos":"verb","src":"northeuralex","ipa":"/ɡul_zædæn/","s":[{"g":"deceive","gl":"en","item":"nel:942"}],"concepticon":"3230"}
+{"w":"گول زدن","pos":"verb","src":"northeuralex","ipa":"/ɡul_zædæn/","s":[{"g":"cheat","gl":"en","item":"nel:943"}],"concepticon":"3055"}
+{"w":"گونی","pos":"noun","src":"northeuralex","ipa":"/ɡuni/","s":[{"g":"sack","gl":"en","item":"nel:343"}],"concepticon":"2990"}
+{"w":"گپ زدن","pos":"verb","src":"northeuralex","ipa":"/ɡæp_zædæn/","s":[{"g":"chat","gl":"en","item":"nel:984"}],"concepticon":"2903"}
+{"w":"گیله","pos":"noun","src":"northeuralex","ipa":"/ɡile/","s":[{"g":"berry","gl":"en","item":"nel:171"}],"concepticon":"904"}
+{"w":"یا","pos":"conj","src":"northeuralex","ipa":"/jɒː/","s":[{"g":"or","gl":"en","item":"nel:676"}],"concepticon":"1014"}
+{"w":"یاد دادن","pos":"verb","src":"northeuralex","ipa":"/jɒːd_dɒːdæn/","s":[{"g":"teach","gl":"en","item":"nel:910"}],"concepticon":"709"}
+{"w":"یاد گرفتن","pos":"verb","src":"northeuralex","ipa":"/jɒːd_ɡeɾeftæn/","s":[{"g":"learn","gl":"en","item":"nel:999"}],"concepticon":"504"}
+{"w":"یازده","pos":"num","src":"northeuralex","ipa":"/jɒːzdæh/","s":[{"g":"eleven","gl":"en","item":"nel:663"}],"concepticon":"1706"}
+{"w":"یافتن","pos":"verb","src":"northeuralex","ipa":"/jɒːftæn/","s":[{"g":"find","gl":"en","item":"nel:786"}],"concepticon":"719"}
+{"w":"یخ","pos":"noun","src":"northeuralex","ipa":"/jæx/","s":[{"g":"ice","gl":"en","item":"nel:78"}],"concepticon":"617"}
+{"w":"یخ بستن","pos":"verb","src":"northeuralex","ipa":"/jæx_bæstæn/","s":[{"g":"freeze","gl":"en","item":"nel:700"}],"concepticon":"1431"}
+{"w":"یخبندان","pos":"noun","src":"northeuralex","ipa":"/jæxbændɒːn/","s":[{"g":"frost","gl":"en","item":"nel:79"}],"concepticon":"2034"}
+{"w":"یقه","pos":"noun","src":"northeuralex","ipa":"/jæɣe/","s":[{"g":"collar","gl":"en","item":"nel:373"}],"concepticon":"2012"}
+{"w":"یک","pos":"num","src":"northeuralex","ipa":"/jek/","s":[{"g":"one","gl":"en","item":"nel:653"}],"concepticon":"1493"}
+{"w":"یکدفعه","pos":"adv","src":"northeuralex","ipa":"/jekdæfʔe/","s":[{"g":"once","gl":"en","item":"nel:601"}],"concepticon":"374"}
+{"w":"یکشنبه","pos":"noun","src":"northeuralex","ipa":"/jekʃæmbe/","s":[{"g":"Sunday","gl":"en","item":"nel:480"}],"concepticon":"1699"}
+{"w":"یکی کردن","pos":"verb","src":"northeuralex","ipa":"/jeki_kæɾdæn/","s":[{"g":"unite","gl":"en","item":"nel:917"}],"concepticon":"1743"}

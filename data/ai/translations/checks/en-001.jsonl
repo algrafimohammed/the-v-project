@@ -1,0 +1,56 @@
+{"key":"322a8e4b6e4755b7","lang":"en","gloss":"The man made a niche: dug a niche.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-23","version":"1"}
+{"key":"c03518871e394bc1","lang":"en","gloss":"people, humans, mortals","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-23","version":"1"}
+{"key":"f1fa535c833d9441","lang":"en","gloss":"well-mannered, polite","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-23","version":"1"}
+{"key":"0521d8fc33315f6e","lang":"en","gloss":"to become sweet","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-23","version":"1"}
+{"key":"88bdba2653008f6d","lang":"en","gloss":"to be a doorkeeper for someone","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-23","version":"1"}
+{"key":"2a3d73d1facbb600","lang":"en","gloss":"warmly","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-23","version":"1"}
+{"key":"6492ee562c3c69f6","lang":"en","gloss":"swiftly","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"ef514c975345ffd9","lang":"en","gloss":"decisively","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1","reason":"meaning changed to decisive, not swift","better":"swiftly"}
+{"key":"f46b871345dd223d","lang":"en","gloss":"lightning-fast","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"ee12e923d6e9eff4","lang":"en","gloss":"a noisy flatulence","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-23","version":"1"}
+{"key":"4d268330ed03a9fa","lang":"en","gloss":"ordine di sparare","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"a60592c9d5efe6b3","lang":"en","gloss":"nature, habit, method","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-23","version":"1"}
+{"key":"846de2ccdb587655","lang":"en","gloss":"an individual prayer consisting of only one rak'ah","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-23","version":"1"}
+{"key":"64b49b8a2ee9453a","lang":"en","gloss":"young child","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-23","version":"1"}
+{"key":"1128b75f28b3b76a","lang":"en","gloss":"pertaining to the portal vein in the human body, which transports blood from the intestine to the liver","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-23","version":"1"}
+{"key":"251e9d7e37f228c0","lang":"en","gloss":"drinks","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"b7c3a2a87e91495d","lang":"en","gloss":"act of drinking","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"e6afbe4301dc60c5","lang":"en","gloss":"alcohol addiction or abuse","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"7062f12aff353818","lang":"en","gloss":"flashing, gleaming","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"b09c682fbf6da0ab","lang":"en","gloss":"electrical","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"bd7423dcfc1e3c44","lang":"en","gloss":"lightning","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"f42d83d4293c0c73","lang":"en","gloss":"electric","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"53fb4b2fd332b33a","lang":"en","gloss":"expression of courtesy","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-23","version":"1"}
+{"key":"b8905738e020dfc0","lang":"en","gloss":"anything resembling a tooth","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-23","version":"1"}
+{"key":"3c17f24153e268de","lang":"en","gloss":"so-and-so became a doorkeeper for someone","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-24","version":"2","sig":"ab90b519"}
+{"key":"ba50fbb181e6b932","lang":"en","gloss":"The man made a niche: he dug a small window","ok":true,"model":"openrouter/z-ai/glm-5.3:free","date":"2026-12-24","version":"2","sig":"a710fd87"}
+{"key":"c77f1adc60863336","lang":"en","gloss":"people, humanity, humans, mankind, people","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-24","version":"2","sig":"ab90b519"}
+{"key":"e2cbd7f5ae6265f2","lang":"en","gloss":"well-mannered, polite","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-24","version":"2","sig":"ab90b519"}
+{"key":"8cfc8ed69d2d8189","lang":"en","gloss":"The thing became sweet and possessed sweetness.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-25","version":"2","sig":"f258b7a9"}
+{"key":"84a47280aa531984","lang":"en","gloss":"decisive","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"417b43df"}
+{"key":"8986ebd22ab593f9","lang":"en","gloss":"quickly","ok":false,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"417b43df","problem":"other","reason":"gloss means skin, not quickly","better":"skin"}
+{"key":"cbceea0436b4fdc7","lang":"en","gloss":"lightning-fast","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"417b43df"}
+{"key":"edb08f27066468c7","lang":"en","gloss":"passionately","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"417b43df"}
+{"key":"5bf21615d13e06ef","lang":"en","gloss":"to assign, to allocate","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-25","version":"2","sig":"2a3b25d1","problem":"missing","reason":"missing part","better":"to assign, to allocate to a favor"}
+{"key":"7713eaa6462a6b9a","lang":"en","gloss":"bag, money bag","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-25","version":"2","sig":"e1c85c9b"}
+{"key":"e2c4f177ddb4b9f9","lang":"en","gloss":"joke, humor","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-25","version":"2","sig":"2a3b25d1"}
+{"key":"c3607e9eb003b1c4","lang":"en","gloss":"Madam, lady, used in addressing non-Muslim married women","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-25","version":"2","sig":"2a3b25d1"}
+{"key":"8b3daef97a184763","lang":"en","gloss":"secret, mystery","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-25","version":"2","sig":"6515711f"}
+{"key":"5666080124c24a68","lang":"en","gloss":"clearly, manifestly","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-25","version":"2","sig":"6515711f"}
+{"key":"c40316a1d2688898","lang":"en","gloss":"heretic","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"cdcb90529bd06371","lang":"en","gloss":"apostate","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"6704435afd561c6c","lang":"en","gloss":"pure wine","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"5cf80cd237ba0420","lang":"en","gloss":"a special perforated cloth or container used to filter liquids","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"2e3e3cf0eb93b8ce","lang":"en","gloss":"constriction","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"d0bf7610cb9bba13","lang":"en","gloss":"obstruction","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"ae37b67ca4bb5879","lang":"en","gloss":"to be certain of a matter: to know it and verify it","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"8d3f16f00dbddf0c","lang":"en","gloss":"to become important and have one's status raised","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"98409395e17c1d56","lang":"en","gloss":"to intend or aim for something","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"4e6530fb8c0f72b9","lang":"en","gloss":"a tool for grabbing and holding something","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"7e22a9b97fefaf2c","lang":"en","gloss":"to not feel or know about something, or to not care about it","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"d1b8f9bf578e3f75","lang":"en","gloss":"to spoil someone's affair and work to corrupt it","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"128fc72189e915ee","lang":"en","gloss":"heraldic attribute applied to:","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"b499cb024515d5d1","lang":"en","gloss":"from the southern constellations","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"57429a1c6aabd367","lang":"en","gloss":"part","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"6f1fb45cbd22b642","lang":"en","gloss":"section","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"9b782bcd5f3b29a6","lang":"en","gloss":"for","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}

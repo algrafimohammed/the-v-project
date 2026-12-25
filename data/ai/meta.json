@@ -1,0 +1,124 @@
+{
+  "rule": "Unlinked meanings: a link is approved when Gemini and the second checker (Workers AI, Groq or OpenRouter, named in each vote) pick the same concept; disagreements wait in disputed-*.jsonl for a person; Gemini's 'none' is final unless the run asks the second checker too. Dictionary links show in the app without waiting and are checked after the queue: one is removed (rejected/) only when both models, or a person, reject it. Disputes can be judged by Claude when Mohammed asks: it sides with one model (2 to 1), or, liking neither, chooses freely as a veto; every veto is listed in vetoes-*.jsonl for a person to check.",
+  "prompt_version": "1",
+  "spot_check_rate": 0.02,
+  "confidence": {
+    "ai-agree": 0.75,
+    "ai-judge": 0.7,
+    "ai-veto": 0.65,
+    "ai+human": 0.95
+  },
+  "models": {
+    "gemini": [
+      "gemini-flash-lite-latest"
+    ],
+    "workers": [
+      "@cf/google/gemma-4-26b-a4b-it",
+      "groq/openai/gpt-oss-120b",
+      "groq/openai/gpt-oss-20b",
+      "groq/qwen/qwen3.8-27b",
+      "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    ],
+    "claude": [
+      "claude"
+    ]
+  },
+  "spot_checks": {
+    "checked": 0,
+    "wrong": 0
+  },
+  "coverage": {
+    "ar": {
+      "check:links": 52180,
+      "check:waiting:gemini": 52180,
+      "judged": 2452,
+      "linked": 10326,
+      "no-candidates": 22823,
+      "none": 3854,
+      "queued": 47152,
+      "spotcheck-waiting": 209,
+      "vetoed": 270,
+      "waiting:gemini": 8563,
+      "waiting:workers": 1586,
+      "with-candidates": 24329
+    },
+    "en": {
+      "check:links": 96644,
+      "check:waiting:gemini": 96644,
+      "no-candidates": 17210,
+      "queued": 103640,
+      "waiting:gemini": 86430,
+      "with-candidates": 86430
+    },
+    "it": {
+      "check:links": 124151,
+      "check:waiting:gemini": 124151,
+      "judged": 1610,
+      "linked": 5343,
+      "no-candidates": 57475,
+      "none": 3899,
+      "queued": 120618,
+      "spotcheck-waiting": 114,
+      "vetoed": 180,
+      "waiting:gemini": 47987,
+      "waiting:workers": 5914,
+      "with-candidates": 63143
+    },
+    "fa": {
+      "check:links": 43821,
+      "check:waiting:gemini": 43821,
+      "judged": 784,
+      "linked": 2977,
+      "no-candidates": 11610,
+      "none": 576,
+      "queued": 26679,
+      "spotcheck-waiting": 70,
+      "vetoed": 84,
+      "waiting:gemini": 11516,
+      "with-candidates": 15069
+    }
+  },
+  "files": {
+    "links/ar": [
+      {
+        "name": "ar-001.jsonl",
+        "bytes": 7270958,
+        "rows": 10326
+      }
+    ],
+    "rejected/ar": [],
+    "links/en": [],
+    "rejected/en": [],
+    "links/it": [
+      {
+        "name": "it-001.jsonl",
+        "bytes": 3829147,
+        "rows": 5343
+      }
+    ],
+    "rejected/it": [],
+    "links/fa": [
+      {
+        "name": "fa-001.jsonl",
+        "bytes": 2102676,
+        "rows": 2977
+      }
+    ],
+    "rejected/fa": [],
+    "disputed": [],
+    "spotcheck": [
+      {
+        "name": "spotcheck-001.jsonl",
+        "bytes": 249763,
+        "rows": 393
+      }
+    ],
+    "vetoes": [
+      {
+        "name": "vetoes-001.jsonl",
+        "bytes": 808691,
+        "rows": 534
+      }
+    ]
+  }
+}

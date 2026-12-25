@@ -1,0 +1,19 @@
+{
+  "source": "Wikidata",
+  "license": "CC0 1.0 (Wikidata lexicographical data)",
+  "lang": "ar",
+  "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-lexemes.json.gz",
+  "words": 26587,
+  "senses": 22663,
+  "senses_with_item": 978,
+  "with_forms": 30629,
+  "with_ipa": 56,
+  "entries": 38202,
+  "files": [
+    {
+      "name": "ar-001.jsonl",
+      "bytes": 22221083,
+      "rows": 38202
+    }
+  ]
+}

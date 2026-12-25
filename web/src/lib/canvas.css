@@ -1,0 +1,1118 @@
+/* Shared look of the canvas pages: floating controls, zoom bar, help tip, status pills and list view. */
+.stage {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+}
+.stage .center {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 5.5rem 1rem 4.5rem;
+	pointer-events: none;
+}
+.stage .card {
+	pointer-events: auto;
+	max-width: 30rem;
+	padding: 1.25rem 1.5rem;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: calc(var(--radius) * 1.5);
+	box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+}
+.stage .ctl.primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	background: var(--accent);
+	color: var(--accent-text);
+	border-color: var(--accent);
+	font-weight: 700;
+}
+
+.stage .controls {
+	position: absolute;
+	inset-block-start: 0.75rem;
+	right: 0.75rem;
+	z-index: 15;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	max-width: calc(100% - 1.5rem);
+}
+.stage .cluster {
+	display: flex;
+	align-items: center;
+	gap: 0.15rem;
+	padding: 0.2rem;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: 999px;
+	box-shadow: 0 6px 20px var(--shadow);
+}
+.stage .ctl {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	min-width: 38px;
+	height: 38px;
+	padding-inline: 0.55rem;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-size: 0.92rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+/* Zoom and recenter: rarely needed, so smaller. */
+.stage .ctl.sm,
+.stage .zoom .ctl.icon.sm {
+	width: 34px;
+	min-width: 34px;
+	height: 34px;
+	padding: 0;
+}
+.stage .ctl.icon {
+	padding: 0;
+	width: 38px;
+}
+.stage .ctl.primary {
+	padding-inline: 0.9rem 1rem;
+}
+.stage .ctl:hover:not(:disabled) {
+	background: var(--chip-bg);
+}
+.stage .ctl.primary:hover:not(:disabled) {
+	background: var(--accent);
+	filter: brightness(1.1);
+}
+.stage .ctl[aria-pressed='true'],
+.stage .ctl[aria-expanded='true'] {
+	background: var(--chip-bg);
+	border-color: var(--accent);
+}
+.stage .ctl:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.stage .ctl-badge {
+	position: absolute;
+	inset-block-start: -2px;
+	right: -2px;
+	min-width: 1.25rem;
+	height: 1.25rem;
+	padding-inline: 0.25rem;
+	border-radius: 999px;
+	background: var(--b);
+	color: var(--surface);
+	font-size: 0.75rem;
+	line-height: 1.25rem;
+}
+/* Each control shows its name next to its icon. Zoom in and out,
+and every control on small screens,
+show it as a tooltip. */
+.stage .ctl.icon {
+	width: auto;
+	padding-inline: 0.6rem 0.8rem;
+}
+.stage .lbl {
+	font-size: 0.92rem;
+	white-space: nowrap;
+}
+
+/* Hidden on screen but still the button's name; shown as a tooltip on hover and keyboard focus. */
+.stage .zoom .ctl:not(.fit) .lbl {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.stage .zoom .ctl:not(.fit):hover .lbl,
+.stage .zoom .ctl:not(.fit):focus-visible .lbl {
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	position: absolute;
+	inset-block-start: calc(100% + 0.4rem);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 40;
+	padding: 0.25rem 0.6rem;
+	border-radius: 0.4rem;
+	background: var(--text);
+	color: var(--bg);
+	font-size: 0.85rem;
+	pointer-events: none;
+}
+@media (max-width: 1000px) {
+	.stage .ctl.icon {
+		width: 38px;
+		padding: 0;
+	}
+	.stage .ctl.icon .lbl {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.stage .ctl.icon:hover .lbl,
+	.stage .ctl.icon:focus-visible .lbl {
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		position: absolute;
+		inset-block-start: calc(100% + 0.4rem);
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 40;
+		padding: 0.25rem 0.6rem;
+		border-radius: 0.4rem;
+		background: var(--text);
+		color: var(--bg);
+		font-size: 0.85rem;
+		pointer-events: none;
+	}
+}
+/* The filter panel hangs from the whole control bar,
+so it stays on screen on phones. */
+.stage .filter-wrap {
+	position: static;
+}
+.stage .popover {
+	position: absolute;
+	inset-block-start: calc(100% + 0.6rem);
+	right: 0;
+	z-index: 30;
+	width: min(20rem, 100%);
+	padding: 0.75rem;
+	background: var(--surface);
+	border: 2px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+}
+.stage .popover-title {
+	margin: 0 0 0.4rem;
+	font-weight: 700;
+}
+.stage .filter-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+.stage .filter-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	padding-inline: 0.7rem;
+	border: 2px solid var(--border);
+	border-radius: 999px;
+	cursor: pointer;
+}
+.stage .filter-chip:has(input:checked) {
+	background: var(--chip-bg);
+	border-color: var(--accent);
+	font-weight: 650;
+}
+.stage .filter-chip input {
+	width: 1.15rem;
+	height: 1.15rem;
+	accent-color: var(--accent);
+}
+.stage .filter-status {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.6rem 0 0;
+}
+
+.stage .status-row {
+	position: absolute;
+	inset-block-end: 0.75rem;
+	left: 0.75rem;
+	right: 18rem;
+	z-index: 12;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.5rem;
+	pointer-events: none;
+}
+.stage .pill {
+	pointer-events: auto;
+	margin: 0;
+	max-width: 40rem;
+	padding: 0.4rem 0.9rem;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: 1.2rem;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+	font-size: 0.95rem;
+}
+.stage .pill.hidden {
+	visibility: hidden;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+}
+/* The zoom bar sits at the bottom,
+so its tooltips open upwards. */
+.stage .zoom .lbl {
+	inset-block-start: auto !important;
+	inset-block-end: calc(100% + 0.4rem);
+}
+.stage .zoom {
+	position: absolute;
+	inset-block-end: 0.75rem;
+	right: 0.75rem;
+	z-index: 15;
+}
+.stage .toast {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.stage .list-view {
+	position: absolute;
+	inset: 0;
+	overflow-y: auto;
+	padding: 5rem clamp(1rem, 3vw, 2.5rem) 5rem;
+}
+/* The list view: each diagram as a row of columns (only in one word, shared, only in the other),
+   words across and meanings as tables. */
+.stage .list-row {
+	margin-block-end: 2rem;
+}
+.stage .list-head {
+	margin: 0 0 0.75rem;
+	font-size: 1.15rem;
+}
+.stage .list-cols {
+	display: grid;
+	grid-template-columns: repeat(var(--cols), minmax(14rem, 1fr));
+	gap: 0.75rem;
+	overflow-x: auto;
+}
+/* One part alone uses the width there is: its meanings run in columns side by side. */
+.stage .list-cols.one ul {
+	columns: 21rem auto;
+	column-gap: 2rem;
+	column-rule: 1px solid var(--hairline);
+}
+.stage .list-cols.one li {
+	break-inside: avoid;
+}
+.stage .list-col {
+	padding: 0.75rem 0.9rem;
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius);
+	background: var(--surface);
+}
+.stage .list-col.shared {
+	border-color: var(--both);
+	background: color-mix(in srgb, var(--both) 8%, var(--surface));
+}
+.stage .list-col h3 {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin: 0 0 0.5rem;
+	font-size: 0.98rem;
+}
+.stage .list-col .count {
+	color: var(--muted);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.stage .list-col ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.stage .list-col li {
+	padding: 0.45rem 0;
+	border-block-start: 1px solid var(--hairline);
+	line-height: 1.45;
+}
+.stage .list-col li:first-child {
+	border-block-start: 0;
+}
+.stage .li-gloss {
+	font-weight: 600;
+}
+.stage .li-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin-block-start: 0.25rem;
+}
+.stage .li-tag {
+	padding: 0 0.45rem;
+	border-radius: 999px;
+	background: var(--chip-bg);
+	color: var(--chip-text);
+	font-size: 0.78rem;
+	line-height: 1.6;
+}
+.stage .list-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius);
+}
+.stage .list-table th,
+.stage .list-table td {
+	padding: 0.5rem 0.75rem;
+	border-block-end: 1px solid var(--hairline);
+	text-align: start;
+	vertical-align: top;
+}
+.stage .list-table thead th {
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.stage .lbl-main {
+	white-space: nowrap;
+}
+.stage .ctl svg {
+	flex: none;
+}
+@media (max-width: 640px) {
+	.stage .status-row {
+		right: 0.75rem;
+		inset-block-end: 4.6rem;
+	}
+	.stage .pill {
+		font-size: 0.88rem;
+	}
+	.stage .controls {
+		inset-block-start: 0.5rem;
+		right: 0.5rem;
+		max-width: calc(100% - 1rem);
+	}
+	.stage .controls .cluster {
+		gap: 0;
+	}
+	.stage .controls .ctl.icon {
+		width: 38px;
+	}
+	.stage .ctl.primary {
+		padding-inline: 0.7rem 0.8rem;
+	}
+	.stage .list-view {
+		padding-block-start: 7.5rem;
+	}
+}
+
+/* The tip under Add +: one small line, gone once two words are on the canvas. */
+.stage .start-tip {
+	position: absolute;
+	inset-block-start: 3.6rem;
+	right: 0.75rem;
+	z-index: 14;
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	max-width: min(42rem, calc(100% - 1.5rem));
+	margin: 0;
+	padding: 0.25rem 0.3rem 0.25rem 0.75rem;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: 1.25rem;
+	box-shadow: 0 4px 14px var(--shadow);
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+.stage .start-tip a {
+	white-space: nowrap;
+	font-weight: 650;
+	color: var(--link);
+	text-decoration: none;
+}
+.stage .start-tip a:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+.stage .start-tip-x {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+}
+.stage .start-tip-x:hover {
+	background: var(--chip-bg);
+	color: var(--text);
+}
+.stage .fgroup {
+	margin: 0 0 0.6rem;
+	padding: 0;
+	border: 0;
+}
+.stage .fgroup legend {
+	padding: 0;
+	margin-block-end: 0.3rem;
+	font-size: 0.85rem;
+	font-weight: 650;
+	color: var(--muted);
+}
+.stage .filter-chip {
+	min-height: 36px;
+	font-size: 0.9rem;
+}
+.stage .popover {
+	max-height: calc(100dvh - 8rem);
+	overflow-y: auto;
+}
+
+/* Canvas screen: Add with its list of what to add, and the hint while choosing where it goes. */
+.stage .add-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 1px;
+}
+.stage .ctl.primary.split {
+	border-start-end-radius: 0.35rem;
+	border-end-end-radius: 0.35rem;
+}
+.stage .ctl.primary.arrow {
+	min-width: 32px;
+	width: 32px;
+	padding: 0;
+	border-start-start-radius: 0.35rem;
+	border-end-start-radius: 0.35rem;
+}
+.stage .add-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	/* The same width whatever else is beside Add, so the list always looks the same. */
+	width: 16rem;
+	max-width: calc(100vw - 2rem);
+	box-sizing: border-box;
+	padding: 0.35rem;
+}
+.stage .add-kind {
+	white-space: nowrap;
+	min-height: 40px;
+	padding: 0 0.75rem;
+	border: 0;
+	border-radius: 0.4rem;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+}
+.stage .add-kind:hover,
+.stage .add-kind[aria-pressed='true'] {
+	background: var(--chip-bg);
+}
+.stage .add-kind:focus-visible {
+	outline: 3px solid var(--focus);
+}
+.stage.placing .plane {
+	cursor: crosshair;
+}
+.stage .place-hint {
+	position: absolute;
+	inset-block-start: 4.4rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 16;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	border-color: var(--accent);
+}
+/* Quick settings beside the zoom buttons, in the bottom corner. */
+.stage .corner {
+	position: absolute;
+	inset-block-end: 0.75rem;
+	right: 0.75rem;
+	z-index: 15;
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+}
+.stage .corner .zoom {
+	position: static;
+}
+
+/* An etymology tree sits in the world like the notes and shapes. */
+.ety-host {
+	display: contents;
+}
+
+/* On a narrow screen the icon buttons keep their full size; only Add's own words give way. */
+.stage .cluster {
+	min-width: 0;
+}
+.stage .cluster > .ctl.icon,
+.stage .filter-wrap,
+.stage .ctl.primary.arrow {
+	flex-shrink: 0;
+}
+.stage .add-group {
+	min-width: 0;
+}
+.stage .ctl.primary:not(.arrow) {
+	min-width: 0;
+	flex-shrink: 1;
+}
+.stage .ctl.primary .lbl-main {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Save and Clear show only their icons; the name is a tooltip on hover and keyboard focus. */
+.stage .ctl.icon.only {
+	width: 38px;
+	padding: 0;
+}
+.stage .ctl.only .lbl {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.stage .ctl.only:hover .lbl,
+.stage .ctl.only:focus-visible .lbl {
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	inset-block-start: calc(100% + 0.4rem);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 40;
+	padding: 0.25rem 0.6rem;
+	border-radius: 0.4rem;
+	background: var(--text);
+	color: var(--bg);
+	font-size: 0.85rem;
+	pointer-events: none;
+}
+.stage .ctl.done {
+	color: var(--accent);
+}
+.stage .controls .history {
+	flex-shrink: 0;
+}
+/* The key of the markers on the canvas (machine translated, …). */
+.stage .corner .marker-key {
+	display: flex;
+	gap: 0.8rem;
+	margin: 0;
+	padding: 0.25rem 0.6rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--muted);
+	font-size: 0.8rem;
+	/* It comes and goes with the pointer: over the controls, never moving them. */
+	position: absolute;
+	inset-block-end: calc(100% + 0.4rem);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* One template for every card (CardShell.svelte: a meaning, a word, a root): the same head, size,
+   frame and spacing, never taller than the canvas, its body scrolling when long. */
+.hcard {
+	position: absolute;
+	z-index: 20;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	width: min(20rem, calc(100% - 1.5rem));
+	max-width: calc(100% - 1rem);
+	max-height: min(var(--card-room, 100%), calc(100% - 1rem));
+	overflow: hidden;
+	background: var(--surface);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: 0 10px 30px var(--shadow);
+	font-size: 0.9rem;
+	line-height: 1.45;
+	text-align: start;
+}
+.hcard.fixed {
+	position: fixed;
+	z-index: 60;
+}
+.hcard.pinned {
+	border-color: var(--accent);
+	box-shadow:
+		0 0 0 1px var(--accent),
+		0 10px 30px var(--shadow);
+}
+/* On the canvas: sized by its own numbers, since the plane it lies on has no size. */
+.card-host {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 7;
+	transform-origin: 0 0;
+	pointer-events: auto;
+}
+.card-host.front {
+	z-index: 8;
+}
+.hcard.world {
+	position: relative;
+	z-index: auto;
+	max-width: none;
+	max-height: none;
+}
+.hcard.world:not(:focus-within, .picked) {
+	border-color: var(--border);
+	box-shadow: 0 6px 18px var(--shadow);
+}
+.hcard.world.picked {
+	outline: 5px solid color-mix(in srgb, var(--accent) 65%, transparent);
+	outline-offset: 2px;
+}
+.hcard.world .hc-body {
+	touch-action: pan-y;
+	cursor: auto;
+}
+/* Its text can be copied, unlike the canvas around it. */
+.hcard.world .hc-title,
+.hcard.world .hc-body {
+	user-select: text;
+	-webkit-user-select: text;
+}
+.hcard.addable .hc-body {
+	cursor: copy;
+}
+.hc-head {
+	display: flex;
+	flex: none;
+	align-items: flex-start;
+	gap: 0.35rem;
+	padding: 0.5rem 0.5rem 0.45rem 0.45rem;
+	border-block-end: 1px solid var(--hairline);
+	cursor: grab;
+	touch-action: none;
+}
+.hcard.held .hc-head {
+	cursor: grabbing;
+}
+.hc-head .hold {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: calc(var(--radius) * 0.6);
+	background: none;
+	color: var(--muted);
+	cursor: inherit;
+}
+.hc-title {
+	flex: 1;
+	min-width: 0;
+	align-self: center;
+	margin: 0;
+}
+.hc-title:focus {
+	outline: none;
+}
+.hc-title:focus-visible {
+	outline: 3px solid var(--focus);
+}
+.hc-x {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+}
+.hc-x:hover {
+	background: var(--chip-bg);
+	color: var(--text);
+}
+.hc-body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.7rem 0.85rem 0.85rem;
+}
+/* The parts of a card stand apart, each under a hairline; everything in them starts at the same edge. */
+.hc-body > * {
+	margin: 0;
+}
+.hc-body > * + * {
+	margin-block-start: 0.8rem;
+}
+.hc-body > * + .hc-part {
+	padding-block-start: 0.8rem;
+	border-block-start: 1px solid var(--hairline);
+}
+.hc-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.45rem;
+}
+.hc-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 34px;
+	padding: 0 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+.hc-btn:hover {
+	background: var(--chip-bg);
+}
+.hc-btn.main {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--accent-text);
+	font-weight: 700;
+}
+.hc-btn.main:hover {
+	filter: brightness(1.1);
+}
+.hc-btn.done {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.hc-note {
+	color: var(--muted);
+	font-size: 0.82em;
+}
+.hc-note a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.hc-size {
+	position: absolute;
+	inset-inline-end: 0;
+	bottom: 0;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	cursor: nwse-resize;
+	touch-action: none;
+}
+.hcard[dir='rtl'] .hc-size {
+	cursor: nesw-resize;
+}
+.hcard[dir='rtl'] .hc-size svg {
+	scale: -1 1;
+}
+
+/* The small + a double click leaves on the canvas; pressing it opens the add list there. */
+.plus-here {
+	position: absolute;
+	z-index: 25;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	translate: -50% -50%;
+	border: 0;
+	border-radius: 50%;
+	background: var(--accent);
+	color: var(--accent-text);
+	box-shadow: 0 4px 14px var(--shadow);
+	cursor: pointer;
+}
+/* The menu a right click opens on a canvas. */
+.ctx {
+	position: absolute;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	min-width: 13rem;
+	max-width: 18rem;
+	padding: 0.3rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: 0 10px 30px var(--shadow);
+}
+.ctx button {
+	padding: 0.5rem 0.7rem;
+	border: 0;
+	border-radius: calc(var(--radius) * 0.7);
+	background: none;
+	color: var(--text);
+	font: inherit;
+	font-size: 0.92rem;
+	text-align: start;
+	cursor: pointer;
+}
+.ctx button:hover,
+.ctx button:focus-visible {
+	background: var(--chip-bg);
+	outline: none;
+}
+.ctx button.danger {
+	color: var(--danger, #e5484d);
+}
+
+/* A pointer on the edge of the canvas to something out of view; a press brings it into view. */
+.edge-ptr {
+	position: absolute;
+	z-index: 6;
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+	max-width: 11rem;
+	padding: 0.2rem 0.55rem 0.2rem 0.35rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--surface) 88%, transparent);
+	color: var(--text);
+	font: inherit;
+	font-size: 0.78rem;
+	box-shadow: 0 4px 14px var(--shadow);
+	cursor: pointer;
+	opacity: 0.85;
+}
+/* Each pointer sits right against the edge its thing is past. */
+.edge-ptr.at-left {
+	translate: 0 -50%;
+}
+.edge-ptr.at-right {
+	flex-direction: row-reverse;
+	padding-inline: 0.55rem 0.35rem;
+	translate: -100% -50%;
+}
+.edge-ptr.at-top {
+	translate: -50% 0;
+}
+.edge-ptr.at-bottom {
+	translate: -50% -100%;
+}
+.edge-ptr:hover,
+.edge-ptr:focus-visible {
+	opacity: 1;
+}
+.edge-ptr svg {
+	flex: none;
+}
+.edge-lbl {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The link mark on a linked thing: a press unlinks it, and hovering shows the cross that says so. */
+.chain-btn {
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--accent);
+	cursor: pointer;
+}
+.chain-btn .c-x {
+	display: none;
+}
+.chain-btn:hover,
+.chain-btn:focus-visible {
+	background: var(--chip-bg);
+	color: var(--danger, #e5484d);
+}
+.chain-btn:hover .c-ic,
+.chain-btn:focus-visible .c-ic {
+	display: none;
+}
+.chain-btn:hover .c-x,
+.chain-btn:focus-visible .c-x {
+	display: block;
+}
+
+/* How much the buttons at the top right say (settings, look.svelte.ts). Full: every button shows
+   its name, also on narrow screens. None: icons only; the name is a tooltip on hover and focus. */
+:root[data-button-words='full'] .stage .controls .ctl.icon {
+	width: auto;
+	padding-inline: 0.6rem 0.8rem;
+}
+:root[data-button-words='full'] .stage .controls .ctl.icon .lbl {
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	transform: none;
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-size: 0.92rem;
+}
+:root[data-button-words='none'] .stage .controls .ctl.icon {
+	width: 38px;
+	padding: 0;
+}
+:root[data-button-words='none'] .stage .controls .ctl.icon .lbl {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+:root[data-button-words='none'] .stage .controls .ctl.icon:hover .lbl,
+:root[data-button-words='none'] .stage .controls .ctl.icon:focus-visible .lbl {
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	inset-block-start: calc(100% + 0.4rem);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 40;
+	padding: 0.25rem 0.6rem;
+	border-radius: 0.4rem;
+	background: var(--text);
+	color: var(--bg);
+	font-size: 0.85rem;
+	pointer-events: none;
+}
+
+/* The zoom buttons at their fullest: the zoom level between − and +, and Recenter's name. */
+.stage .zoom .zoom-level {
+	min-width: 3.2rem;
+	text-align: center;
+	font-size: 0.85rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+.stage .zoom.full .ctl.fit {
+	width: auto;
+	padding-inline: 0.5rem 0.7rem;
+	gap: 0.35rem;
+}
+.stage .zoom .fit-name {
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+
+/* Icon buttons with no name are square, their icon in the middle (picture note 38). */
+.stage .ctl.icon.sm {
+	width: 34px;
+	padding: 0;
+}
+.stage .ctl.icon.sm.named {
+	width: auto;
+	padding-inline: 0.55rem 0.7rem;
+}
+/* The options on the canvas in the middle of its bottom edge (a choice in the settings). */
+.stage .quick-center {
+	position: absolute;
+	inset-block-end: 0.75rem;
+	left: 50%;
+	z-index: 15;
+	max-width: calc(100% - 26rem);
+	translate: -50% 0;
+}
+.stage .quick-center .quick-wrap {
+	align-items: center;
+}
+@media (max-width: 1000px) {
+	.stage .quick-center {
+		inset-block-end: 3.8rem;
+		max-width: calc(100% - 1.5rem);
+		width: max-content;
+	}
+}
+
+/* The title of the sort panel, and at its end whether the picked tags show or hide (note 27). */
+.stage .filter-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.6rem;
+	margin-bottom: 0.4rem;
+}
+.stage .filter-top .popover-title {
+	margin: 0;
+	line-height: 1.35;
+}
+.stage .filter-switch {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+.stage .drop-rare {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 36px;
+	margin-bottom: 0.5rem;
+	padding: 0 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.stage .drop-rare[aria-pressed='true'] {
+	border-color: var(--accent);
+	background: var(--chip-bg);
+	color: var(--accent);
+}
+.stage .drop-rare:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}

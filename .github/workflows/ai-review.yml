@@ -1,0 +1,174 @@
+name: ai-review
+
+# Two-model AI review of the meanings the dictionaries left unlinked (see data/ai/README.md).
+# Needs the repository secret GEMINI_API_KEY for the first vote, and for the second vote at least
+# one of: CLOUDFLARE_ACCOUNT_ID with CLOUDFLARE_API_TOKEN (Workers AI), GROQ_API_KEY (Groq),
+# OPENROUTER_API_KEY (OpenRouter). A checker without its secret is skipped; with none at all it
+# does nothing and succeeds. The repository variable SECOND_CHECKERS sets their order and caps;
+# TRANSLATION_CHECKERS (default all three) sets which of them check Gemini's translations first.
+#
+# - Run it by hand from the Actions tab ("Run workflow"), e.g. with a small limit to test.
+# - The contributions Worker will start it with a repository_dispatch of type "review-entries"
+#   when user entries wait.
+# - Four times a day it works through the backlog with that day's free quota. Delete the schedule
+#   block below once the backlog is done if you only want the other two.
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Ask Gemini about at most this many meanings (0 = as many as the quota allows)"
+        default: "0"
+      langs:
+        description: "Languages, space separated"
+        default: "ar fa it en"
+      gemini_requests:
+        description: "Stop Gemini after this many requests (0 = until its daily quota says stop)"
+        default: "0"
+      workers_neurons:
+        description: "Stop Workers AI after about this many neurons (free allowance: 10000 a day)"
+        default: "9000"
+      second_opinion_on_none:
+        description: "Ask Workers AI also when Gemini finds no match"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Don't commit the results (they are kept as a run artifact instead)"
+        type: boolean
+        default: false
+      show_votes:
+        description: "Print what each model said in the run's log and summary"
+        type: boolean
+        default: false
+      workers_model:
+        description: "Workers AI model for this run only (empty = the WORKERS_AI_MODEL variable or the default)"
+        default: ""
+      probe:
+        description: "Only send a few small test requests to each service and print what they answer (changes nothing)"
+        type: boolean
+        default: false
+      checkers:
+        description: "Second checkers for this run, in order, e.g. workers,groq:30,openrouter:1000 (empty = the SECOND_CHECKERS variable, else workers,groq,openrouter)"
+        default: ""
+  repository_dispatch:
+    types: [review-entries]
+  schedule:
+    # Four runs a day, 6 hours apart (05:30, 11:30, 17:30 and 23:30 Riyadh time). One run's 290
+    # minutes ran out before every checker had its turn; Gemini, Groq and OpenRouter stop when their
+    # day is used up, and Workers AI's free neurons are counted across runs in data/ai/usage.json.
+    - cron: "30 2,8,14,20 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ inputs.probe && 'ai-probe' || 'ai-review' }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The newest commit, not the one from when the run was queued: a run that waits for the one before
+          # it must start from that one's results (on Dec 24 it didn't: it asked again and couldn't be saved).
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the pipeline
+        working-directory: pipeline
+        run: pip install -r requirements.txt
+
+      - name: Ask the models
+        working-directory: pipeline
+        timeout-minutes: 310
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # Optional repository variables (Settings > Secrets and variables > Actions > Variables)
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_RPM: ${{ vars.GEMINI_RPM }}
+          WORKERS_AI_MODEL: ${{ inputs.workers_model || vars.WORKERS_AI_MODEL }}
+          GEMINI_TRANSLATE_MODEL: ${{ vars.GEMINI_TRANSLATE_MODEL }}
+          GEMINI_TRANSLATE_LIGHT: ${{ vars.GEMINI_TRANSLATE_LIGHT }}
+          OPENROUTER_LINES: ${{ vars.OPENROUTER_LINES }}
+          # "on" starts writing meanings for the Arabic words that have none (off until their word list is settled)
+          AI_MEANINGS: ${{ vars.AI_MEANINGS }}
+          # "off" stops finding roots for the Arabic words that have none (its turn comes after linking)
+          AI_ROOTS: ${{ vars.AI_ROOTS }}
+          WORKERS_AI_NEURONS_IN: ${{ vars.WORKERS_AI_NEURONS_IN }}
+          WORKERS_AI_NEURONS_OUT: ${{ vars.WORKERS_AI_NEURONS_OUT }}
+          SECOND_CHECKERS: ${{ inputs.checkers || vars.SECOND_CHECKERS }}
+          TRANSLATION_CHECKERS: ${{ vars.TRANSLATION_CHECKERS }}
+          GROQ_MODELS: ${{ vars.GROQ_MODELS }}
+          GROQ_DAILY_TOKENS: ${{ vars.GROQ_DAILY_TOKENS }}
+          GROQ_REQUESTS: ${{ vars.GROQ_REQUESTS }}
+          GROQ_BATCH: ${{ vars.GROQ_BATCH }}
+          OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+          OPENROUTER_REQUESTS: ${{ vars.OPENROUTER_REQUESTS }}
+          LIMIT: ${{ inputs.limit || '0' }}
+          LANGS: ${{ inputs.langs || 'ar fa it en' }}
+          GEMINI_REQUESTS: ${{ inputs.gemini_requests || '0' }}
+          WORKERS_NEURONS: ${{ inputs.workers_neurons || '9000' }}
+          SECOND: ${{ inputs.second_opinion_on_none && '--second-opinion-on-none' || '' }}
+          SHOW: ${{ inputs.show_votes && '--show-votes' || '' }}
+        run: |
+          if [ "${{ inputs.probe }}" = "true" ]; then PROBE_ONLY="${{ inputs.langs != 'ar fa it en' && inputs.langs || '' }}" python -m wordpipe ai-probe; exit 0; fi
+          python -m wordpipe ai-review --langs $LANGS --limit "$LIMIT" \
+            --gemini-requests "$GEMINI_REQUESTS" --workers-neurons "$WORKERS_NEURONS" \
+            --max-minutes 290 $SECOND $SHOW
+
+      - name: Keep the results as an artifact
+        if: always() && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-review
+          path: data/ai/
+          if-no-files-found: ignore
+
+      - name: Commit the votes and results
+        if: always() && !inputs.dry_run && !inputs.probe
+        run: |
+          git add data/ai
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config merge.ours.driver true     # meta.json keeps main's copy when both changed (see .gitattributes)
+          git config merge.mine.driver 'cp -f -- "%B" "%A"'    # usage.json keeps this run's: runs never overlap, so it is the newest
+          git commit -q -m "AI review: new votes and results"
+          for i in 1 2 3; do
+            mine=$(git rev-parse HEAD)
+            if git pull -q --rebase origin "$GITHUB_REF_NAME"; then
+              # When main's AI review files changed during the run, rebuild the queues from all the votes.
+              if ! git diff --quiet "$mine~1" HEAD~1 -- data/ai; then
+                (cd pipeline && python -m wordpipe ai-decide)
+                git add data/ai
+                git diff --cached --quiet || git commit -q -m "AI review: rebuild the queues with main's latest changes"
+              fi
+              git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            else
+              git rebase --abort || true
+            fi
+            sleep 15
+          done
+          echo "Could not push the results; they are kept as the run's ai-review-unsaved artifact." && exit 1
+
+      - name: Keep the results if they could not be saved
+        if: failure() && !inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-review-unsaved
+          path: data/ai/
+          retention-days: 30
+          if-no-files-found: ignore

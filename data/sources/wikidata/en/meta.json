@@ -1,0 +1,19 @@
+{
+  "source": "Wikidata",
+  "license": "CC0 1.0 (Wikidata lexicographical data)",
+  "lang": "en",
+  "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-lexemes.json.gz",
+  "words": 55937,
+  "senses": 60182,
+  "senses_with_item": 34943,
+  "with_forms": 51244,
+  "with_ipa": 603,
+  "entries": 62572,
+  "files": [
+    {
+      "name": "en-001.jsonl",
+      "bytes": 11115345,
+      "rows": 62572
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "lang": "ar",
+  "source": "https://kaikki.org/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl",
+  "license": "CC BY-SA 4.0 and GFDL (Wiktionary), extracted with wiktextract (MIT) by kaikki.org",
+  "entries_read": 233417,
+  "entries_kept": 232421,
+  "words": 21558,
+  "form_pointers": 203911,
+  "files": [
+    {
+      "name": "ar-001.jsonl",
+      "bytes": 27301778
+    }
+  ]
+}

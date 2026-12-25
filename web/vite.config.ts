@@ -1,0 +1,49 @@
+import adapter from '@sveltejs/adapter-static';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { defineConfig } from 'vitest/config';
+
+/**
+ * The hashes of the inline scripts in src/app.html (the theme and the front page's way on, before the first paint),
+ * so the content security policy allows exactly those and no other inline code. Read from the
+ * file itself, so editing one can never leave a page without it.
+ */
+function appHtmlScriptHashes() {
+	const html = readFileSync(new URL('./src/app.html', import.meta.url), 'utf8');
+	const scripts = html.split('<script>').slice(1).map((rest) => rest.slice(0, rest.indexOf('</script>')));
+	return scripts.map((text) => `sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}` as const);
+}
+
+export default defineConfig({
+	plugins: [
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter({ fallback: undefined, strict: true }),
+			// Started by src/routes/[locale]/+layout.svelte, once the page has what it needs.
+			serviceWorker: { register: false },
+			// Written into every page as a <meta> tag with the hashes of SvelteKit's own inline scripts.
+			// The other rules (framing, HTTPS, the rest of the policy) are response headers: static/_headers.
+			csp: {
+				mode: 'hash',
+				directives: {
+					'script-src': ['self', 'wasm-unsafe-eval', ...appHtmlScriptHashes()],
+					'object-src': ['none'],
+					'base-uri': ['self']
+				}
+			},
+			prerender: {
+				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/'],
+				handleHttpError: 'fail',
+				handleMissingId: 'fail'
+			}
+		})
+	],
+	// SQLite (WASM) loads its .wasm file next to itself: keep it out of dependency pre-bundling.
+	optimizeDeps: { exclude: ['@sqlite.org/sqlite-wasm'] },
+	worker: { format: 'es' },
+	test: {
+		include: ['src/**/*.test.ts']
+	}
+});

@@ -1,0 +1,133 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** The fixes from the Dec 20 review: undo and redo, the save button, show-only filters, linking, moving a meaning, pocket words. */
+
+const EYE_PAIR = '/en/?w=ar%3A%D8%B9%D9%8A%D9%86,en%3Aeye'; // عين and eye
+
+async function ready(page: Page, path = EYE_PAIR) {
+	await page.goto(path);
+	await page.waitForLoadState('networkidle');
+	await expect(page.locator('.controls').getByRole('button', { name: 'Add +' })).toBeEnabled();
+}
+
+const controls = (page: Page) => page.locator('.controls');
+
+test('undo and redo sit first in the toolbar and step through changes', async ({ page }) => {
+	await ready(page);
+	await controls(page).getByRole('button', { name: 'Clear the diagram' }).click();
+	await expect(page.locator('.bigword')).toHaveCount(0);
+	const undo = controls(page).getByRole('button', { name: 'Undo the last change' });
+	const redo = controls(page).getByRole('button', { name: 'Redo the change' });
+	await undo.click();
+	await expect(page.locator('.bigword')).toHaveCount(2);
+	await expect(redo).toBeEnabled();
+	await redo.click();
+	await expect(page.locator('.bigword')).toHaveCount(0);
+	// The keyboard does the same.
+	await page.locator('main').first().click({ position: { x: 5, y: 5 }, force: true });
+	await page.keyboard.press('ControlOrMeta+z');
+	await expect(page.locator('.bigword')).toHaveCount(2);
+	// Redo comes before Undo, and both before save and delete.
+	const labels = await controls(page).locator('button[aria-label]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+	const at = (name: string) => labels.findIndex((l) => l?.startsWith(name));
+	expect(at('Redo the change')).toBeLessThan(at('Undo the last change'));
+	expect(at('Undo the last change')).toBeLessThan(at('Save this diagram'));
+	expect(at('Save this diagram')).toBeLessThan(at('Clear the diagram'));
+});
+
+test('the save button fills once saved, and goes back after a change', async ({ page }) => {
+	await ready(page, '/en/?w=en%3Aeye');
+	await controls(page).getByRole('button', { name: 'Save this diagram' }).click();
+	const saved = controls(page).getByRole('button', { name: /^Saved/ });
+	await expect(saved).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('button', { name: 'Move eye', exact: true }).focus();
+	await page.keyboard.press('ArrowRight');
+	await expect(controls(page).getByRole('button', { name: 'Save this diagram' })).toHaveAttribute('aria-pressed', 'false');
+	// Undo brings back the saved canvas, and the button shows it is saved again.
+	await controls(page).getByRole('button', { name: 'Undo the last change' }).click();
+	await expect(saved).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Sort shows only the meanings with the picked tag, with no strike line', async ({ page }) => {
+	await ready(page);
+	const count = await page.locator('.meaning').count();
+	await controls(page).getByRole('button', { name: 'Sort' }).click();
+	const panel = page.locator('#filter-panel');
+	const box = panel.getByRole('checkbox').first();
+	await box.check();
+	await expect(box).toBeChecked();
+	await expect.poll(() => page.locator('.meaning').count()).toBeLessThan(count);
+	const label = panel.locator('label.filter-chip').first();
+	expect(await label.evaluate((el) => getComputedStyle(el).textDecorationLine)).not.toContain('line-through');
+	await panel.getByRole('button', { name: 'Show all' }).click();
+	await expect(box).not.toBeChecked();
+	await expect.poll(() => page.locator('.meaning').count()).toBe(count);
+});
+
+test('linked circles move together', async ({ page }) => {
+	await ready(page);
+	await controls(page).getByRole('button', { name: 'Link things' }).click();
+	for (const name of ['Pick عَيْن to link', 'Pick eye to link']) {
+		await page.getByRole('button', { name, exact: true }).focus();
+		await page.keyboard.press('Enter');
+	}
+	await page.getByRole('button', { name: 'Link them' }).click();
+	const other = page.locator('.bigword').nth(0);
+	const before = (await other.boundingBox())!;
+	await page.getByRole('button', { name: 'Move eye', exact: true }).focus();
+	for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+	await expect.poll(async () => (await other.boundingBox())!.y).toBeGreaterThan(before.y + 10);
+});
+
+test('a meaning moves after a hold, inside its own part of the diagram', async ({ page }) => {
+	await ready(page);
+	// The first meaning that nothing covers (on a phone the menu can sit over the left edge).
+	const all = page.locator('button.meaning:not(.shared)');
+	const free = await all.evaluateAll((els) =>
+		els.findIndex((e) => {
+			const r = e.getBoundingClientRect();
+			return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+		})
+	);
+	const m = all.nth(free);
+	const text = (await m.textContent())!.trim();
+	const b = (await m.boundingBox())!;
+	await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+	await page.mouse.down();
+	await page.waitForTimeout(500);
+	await page.mouse.move(b.x + b.width / 2 + 12, b.y + b.height / 2 + 16, { steps: 6 });
+	await expect(page.locator('.held')).toHaveCount(1);
+	await page.mouse.up();
+	await expect(page.locator('.held')).toHaveCount(0);
+	// The same meaning is still there, and no card opened from the hold, nor from the mouse resting on it after the drop.
+	await page.waitForTimeout(500);
+	await expect(page.locator('button.meaning', { hasText: text }).first()).toBeVisible();
+	await expect(page.locator('#card-panel:not([inert])')).toBeHidden();
+});
+
+test('words in a pocket stand one under another, not on top of each other', async ({ page }) => {
+	await ready(page, '/en/across/?x=ar%3A%D8%A8%D9%82%D8%B1~fa');
+	const words = page.locator('.pk-words > li');
+	await expect.poll(() => words.count()).toBeGreaterThan(1);
+	const lists = await page.locator('.pk-words').evaluateAll((els) =>
+		els.map((ul) => [...ul.children].map((li) => li.getBoundingClientRect()).map((r) => [r.top, r.bottom]))
+	);
+	for (const rows of lists) for (let i = 1; i < rows.length; i++) expect(rows[i][0]).toBeGreaterThanOrEqual(rows[i - 1][1] - 1);
+});
+
+test('the quick-setting hint closes on the first click', async ({ page, isMobile }) => {
+	await ready(page, '/en/?w=en%3Aeye');
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
+	await dialog.getByRole('switch', { name: 'IPA under each word' }).check();
+	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
+	await page.keyboard.press('Escape');
+	if (isMobile) await page.keyboard.press('Escape');
+	const hint = page.getByText('is now on the canvas', { exact: false });
+	await expect(hint).toBeVisible();
+	const quick = page.getByRole('group', { name: 'Quick settings' });
+	await quick.getByRole('button', { name: 'IPA under each word', exact: true }).click();
+	await expect(hint).toBeHidden();
+	await expect(quick.getByRole('button', { name: 'IPA under each word', exact: true })).toHaveAttribute('aria-pressed', 'false');
+});

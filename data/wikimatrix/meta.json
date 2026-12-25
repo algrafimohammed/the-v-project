@@ -1,0 +1,57 @@
+{
+  "source": "WikiMatrix",
+  "license": "CC BY-SA (WikiMatrix, Schwenk et al. 2019, from Wikipedia)",
+  "url": "https://dl.fbaipublicfiles.com/laser/WikiMatrix/v1/",
+  "min_score": 1.04,
+  "top_words": 20000,
+  "pairs": {
+    "ar-en": 462130,
+    "ar-it": 63840,
+    "ar-fa": 34134,
+    "en-it": 921002,
+    "en-fa": 159181,
+    "fa-it": 42641
+  },
+  "langs": {
+    "ar": {
+      "words": 5010,
+      "files": [
+        {
+          "name": "wikimatrix-001.jsonl",
+          "bytes": 3260878,
+          "rows": 5010
+        }
+      ]
+    },
+    "en": {
+      "words": 11009,
+      "files": [
+        {
+          "name": "wikimatrix-001.jsonl",
+          "bytes": 5593356,
+          "rows": 11009
+        }
+      ]
+    },
+    "it": {
+      "words": 8919,
+      "files": [
+        {
+          "name": "wikimatrix-001.jsonl",
+          "bytes": 4270961,
+          "rows": 8919
+        }
+      ]
+    },
+    "fa": {
+      "words": 5382,
+      "files": [
+        {
+          "name": "wikimatrix-001.jsonl",
+          "bytes": 3147452,
+          "rows": 5382
+        }
+      ]
+    }
+  }
+}

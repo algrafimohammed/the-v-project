@@ -1,0 +1,596 @@
+{"key":"c03518871e394bc1","from":"fa","text":"مردم، آدمی، آدمیان، اِنْس، ناس","lang":"ar","gloss":"بشر، ناس، آدميون","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"c03518871e394bc1","from":"fa","text":"مردم، آدمی، آدمیان، اِنْس، ناس","lang":"en","gloss":"people, humans, mortals","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"c03518871e394bc1","from":"fa","text":"مردم، آدمی، آدمیان، اِنْس، ناس","lang":"it","gloss":"gente, uomini, esseri umani","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f1fa535c833d9441","from":"fa","text":"نیک تربیت شده، مؤدب","lang":"ar","gloss":"حسن التربية، مؤدب","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f1fa535c833d9441","from":"fa","text":"نیک تربیت شده، مؤدب","lang":"en","gloss":"well-mannered, polite","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f1fa535c833d9441","from":"fa","text":"نیک تربیت شده، مؤدب","lang":"it","gloss":"ben educato, educato","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"2a3d73d1facbb600","from":"fa","text":"باحرارت","lang":"ar","gloss":"بحرارة","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"2a3d73d1facbb600","from":"fa","text":"باحرارت","lang":"en","gloss":"warmly","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"2a3d73d1facbb600","from":"fa","text":"باحرارت","lang":"it","gloss":"caldamente","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"6492ee562c3c69f6","from":"fa","text":"جلد","lang":"ar","gloss":"بسرعة","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"6492ee562c3c69f6","from":"fa","text":"جلد","lang":"en","gloss":"swiftly","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"6492ee562c3c69f6","from":"fa","text":"جلد","lang":"it","gloss":"rapidamente","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"ef514c975345ffd9","from":"fa","text":"قاطع","lang":"ar","gloss":"بصورة قاطعة","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"ef514c975345ffd9","from":"fa","text":"قاطع","lang":"en","gloss":"decisively","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"ef514c975345ffd9","from":"fa","text":"قاطع","lang":"it","gloss":"decisamente","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f46b871345dd223d","from":"fa","text":"برق‌آسا","lang":"ar","gloss":"برقياً، كالبرق","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f46b871345dd223d","from":"fa","text":"برق‌آسا","lang":"en","gloss":"lightning-fast","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f46b871345dd223d","from":"fa","text":"برق‌آسا","lang":"it","gloss":"fulmineamente","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"ee12e923d6e9eff4","from":"fa","text":"باد صداداری که از مقعد خارج شود","lang":"ar","gloss":"ضراط صوتي","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"ee12e923d6e9eff4","from":"fa","text":"باد صداداری که از مقعد خارج شود","lang":"en","gloss":"a noisy flatulence","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"ee12e923d6e9eff4","from":"fa","text":"باد صداداری که از مقعد خارج شود","lang":"it","gloss":"peto rumoroso","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"a60592c9d5efe6b3","from":"fa","text":"خوی، عادت، روش","lang":"ar","gloss":"طبيعة، عادة، طرقة","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"a60592c9d5efe6b3","from":"fa","text":"خوی، عادت، روش","lang":"en","gloss":"nature, habit, method","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"a60592c9d5efe6b3","from":"fa","text":"خوی، عادت، روش","lang":"it","gloss":"natura, abitudine, metodo","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"846de2ccdb587655","from":"fa","text":"قسمی از نماز فرد که فقط یک رکعت دارد","lang":"ar","gloss":"صلاة فردية من ركعة واحدة","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"846de2ccdb587655","from":"fa","text":"قسمی از نماز فرد که فقط یک رکعت دارد","lang":"en","gloss":"an individual prayer consisting of only one rak'ah","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"846de2ccdb587655","from":"fa","text":"قسمی از نماز فرد که فقط یک رکعت دارد","lang":"it","gloss":"preghiera individuale composta da una sola rak'ah","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"7062f12aff353818","from":"fa","text":"بارقه","lang":"ar","gloss":"بارق، لامع","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"7062f12aff353818","from":"fa","text":"بارقه","lang":"en","gloss":"flashing, gleaming","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"7062f12aff353818","from":"fa","text":"بارقه","lang":"it","gloss":"fulgente, scintillante","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"b09c682fbf6da0ab","from":"fa","text":"الکتریسیته","lang":"ar","gloss":"كهربائي","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"b09c682fbf6da0ab","from":"fa","text":"الکتریسیته","lang":"en","gloss":"electrical","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"b09c682fbf6da0ab","from":"fa","text":"الکتریسیته","lang":"it","gloss":"elettrico","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"bd7423dcfc1e3c44","from":"fa","text":"آذرخش","lang":"ar","gloss":"برق","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"bd7423dcfc1e3c44","from":"fa","text":"آذرخش","lang":"en","gloss":"lightning","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"bd7423dcfc1e3c44","from":"fa","text":"آذرخش","lang":"it","gloss":"fulmine","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f42d83d4293c0c73","from":"fa","text":"الکتریک","lang":"ar","gloss":"كهربائي","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f42d83d4293c0c73","from":"fa","text":"الکتریک","lang":"en","gloss":"electric","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"f42d83d4293c0c73","from":"fa","text":"الکتریک","lang":"it","gloss":"elettrico","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"b8905738e020dfc0","from":"fa","text":"هر چیز شبیه به دندان","lang":"ar","gloss":"أي شيء يشبه السن","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"b8905738e020dfc0","from":"fa","text":"هر چیز شبیه به دندان","lang":"en","gloss":"anything resembling a tooth","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"b8905738e020dfc0","from":"fa","text":"هر چیز شبیه به دندان","lang":"it","gloss":"qualsiasi cosa che assomigli a un dente","model":"gemini-flash-lite-latest","date":"2026-12-23"}
+{"key":"c77f1adc60863336","from":"fa","text":"مردم، آدمی، آدمیان، اِنْس، ناس","lang":"ar","gloss":"الناس، البشر، الآدميون، الإنس، الناس","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"c77f1adc60863336","from":"fa","text":"مردم، آدمی، آدمیان، اِنْس، ناس","lang":"en","gloss":"people, humanity, humans, mankind, people","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"c77f1adc60863336","from":"fa","text":"مردم، آدمی، آدمیان، اِنْس، ناس","lang":"it","gloss":"gente, umanità, esseri umani, uomini, gente","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"e2cbd7f5ae6265f2","from":"fa","text":"نیک تربیت شده، مؤدب","lang":"ar","gloss":"حسن التربية، مؤدب","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"e2cbd7f5ae6265f2","from":"fa","text":"نیک تربیت شده، مؤدب","lang":"en","gloss":"well-mannered, polite","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"e2cbd7f5ae6265f2","from":"fa","text":"نیک تربیت شده، مؤدب","lang":"it","gloss":"ben educato, educato","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"84a47280aa531984","from":"fa","text":"قاطع","lang":"ar","gloss":"قاطع","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"84a47280aa531984","from":"fa","text":"قاطع","lang":"en","gloss":"decisive","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"84a47280aa531984","from":"fa","text":"قاطع","lang":"it","gloss":"deciso","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"8986ebd22ab593f9","from":"fa","text":"جلد","lang":"ar","gloss":"بسرعة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"8986ebd22ab593f9","from":"fa","text":"جلد","lang":"en","gloss":"quickly","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"8986ebd22ab593f9","from":"fa","text":"جلد","lang":"it","gloss":"rapidamente","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"cbceea0436b4fdc7","from":"fa","text":"برق‌آسا","lang":"ar","gloss":"برق آسا","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"cbceea0436b4fdc7","from":"fa","text":"برق‌آسا","lang":"en","gloss":"lightning-fast","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"cbceea0436b4fdc7","from":"fa","text":"برق‌آسا","lang":"it","gloss":"fulmineo","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"edb08f27066468c7","from":"fa","text":"باحرارت","lang":"ar","gloss":"بحماسة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"edb08f27066468c7","from":"fa","text":"باحرارت","lang":"en","gloss":"passionately","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"edb08f27066468c7","from":"fa","text":"باحرارت","lang":"it","gloss":"con calore","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"40b02e944c960329","from":"fa","text":"باد صداداری که از مقعد خارج شود","lang":"ar","gloss":"رِيح صَوتِيَّة تخرُج مِن الدُّبُر","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"40b02e944c960329","from":"fa","text":"باد صداداری که از مقعد خارج شود","lang":"it","gloss":"peto rumoroso emesso dall'ano","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"75f20c793a1a82dc","from":"fa","text":"خوی، عادت، روش","lang":"ar","gloss":"خلق، عادة، طريقة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"75f20c793a1a82dc","from":"fa","text":"خوی، عادت، روش","lang":"en","gloss":"nature, habit, method","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"75f20c793a1a82dc","from":"fa","text":"خوی، عادت، روش","lang":"it","gloss":"indole, abitudine, metodo","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"639a837762ae33e3","from":"fa","text":"کلیهٔ دعاهای مختصر که زرتشیتان آهسته به زبان می‌رانند واج و واژ و باژ نیز گویند","lang":"ar","gloss":"كليه الدعوات المختصرة التي يرتلها الزرادشتيون بصمت وتسمى أيضاً واج، واژ، وباح.","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"639a837762ae33e3","from":"fa","text":"کلیهٔ دعاهای مختصر که زرتشیتان آهسته به زبان می‌رانند واج و واژ و باژ نیز گویند","lang":"en","gloss":"All the brief prayers that Zoroastrians murmur softly, also called wāj, wāž and bāj.","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"639a837762ae33e3","from":"fa","text":"کلیهٔ دعاهای مختصر که زرتشیتان آهسته به زبان می‌رانند واج و واژ و باژ نیز گویند","lang":"it","gloss":"Tutte le brevi preghiere che i zoroastriani recitano a bassa voce, chiamate anche wāj, wāž e bāj.","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"338c86ec98cd50f1","from":"fa","text":"قسمی از نماز فرد که فقط یک رکعت دارد","lang":"ar","gloss":"نوع من صلاة النافل الفردية التي تتكون من ركعة واحدة فقط","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"338c86ec98cd50f1","from":"fa","text":"قسمی از نماز فرد که فقط یک رکعت دارد","lang":"en","gloss":"a type of individual optional prayer that has only one rakah","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"338c86ec98cd50f1","from":"fa","text":"قسمی از نماز فرد که فقط یک رکعت دارد","lang":"it","gloss":"un tipo di preghiera volontaria individuale che ha una sola rak'a","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"076c669dbe6e6555","from":"fa","text":"آذرخش","lang":"ar","gloss":"صاعقة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"076c669dbe6e6555","from":"fa","text":"آذرخش","lang":"en","gloss":"lightning","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"076c669dbe6e6555","from":"fa","text":"آذرخش","lang":"it","gloss":"fulmine","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"2e41b5a99ecb8ff4","from":"fa","text":"الکتریسیته","lang":"ar","gloss":"كهرباء","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"2e41b5a99ecb8ff4","from":"fa","text":"الکتریسیته","lang":"en","gloss":"electricity","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"2e41b5a99ecb8ff4","from":"fa","text":"الکتریسیته","lang":"it","gloss":"elettricità","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"3100d8ba39ce3874","from":"fa","text":"الکتریک","lang":"ar","gloss":"كهربائي","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"3100d8ba39ce3874","from":"fa","text":"الکتریک","lang":"en","gloss":"electric","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"3100d8ba39ce3874","from":"fa","text":"الکتریک","lang":"it","gloss":"elettrico","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"37ab236472cf711b","from":"fa","text":"بارقه","lang":"ar","gloss":"بارقة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"37ab236472cf711b","from":"fa","text":"بارقه","lang":"en","gloss":"flashing","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"37ab236472cf711b","from":"fa","text":"بارقه","lang":"it","gloss":"lampeggiante","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"59fe121013913930","from":"fa","text":"هر چیز شبیه به دندان","lang":"ar","gloss":"كل شيء شبيه بالسن","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"59fe121013913930","from":"fa","text":"هر چیز شبیه به دندان","lang":"en","gloss":"anything tooth-like","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"59fe121013913930","from":"fa","text":"هر چیز شبیه به دندان","lang":"it","gloss":"ogni cosa simile a un dente","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"26c78143b20738dc","from":"fa","text":"سوزانیدن","lang":"ar","gloss":"أحرق","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"26c78143b20738dc","from":"fa","text":"سوزانیدن","lang":"en","gloss":"to burn","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"26c78143b20738dc","from":"fa","text":"سوزانیدن","lang":"it","gloss":"bruciare","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"ee4514a0943cc549","from":"fa","text":"کام، آرزو","lang":"ar","gloss":"أمنية، رغبة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"ee4514a0943cc549","from":"fa","text":"کام، آرزو","lang":"en","gloss":"desire, wish","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"ee4514a0943cc549","from":"fa","text":"کام، آرزو","lang":"it","gloss":"desiderio, brama","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"11da8e6795856b84","from":"fa","text":"افسون","lang":"ar","gloss":"سحر","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"11da8e6795856b84","from":"fa","text":"افسون","lang":"en","gloss":"magic","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"11da8e6795856b84","from":"fa","text":"افسون","lang":"it","gloss":"incantesimo","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"430eab50fa2cdbc7","from":"fa","text":"جادوشده","lang":"ar","gloss":"مسحور","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"430eab50fa2cdbc7","from":"fa","text":"جادوشده","lang":"en","gloss":"bewitched","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"430eab50fa2cdbc7","from":"fa","text":"جادوشده","lang":"it","gloss":"incantato","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"7c9ed23fa5f270b1","from":"fa","text":"قیر","lang":"ar","gloss":"قير","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"7c9ed23fa5f270b1","from":"fa","text":"قیر","lang":"en","gloss":"tar","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"7c9ed23fa5f270b1","from":"fa","text":"قیر","lang":"it","gloss":"catrame","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"77cbf35dd804cbfe","from":"fa","text":"حمل","lang":"ar","gloss":"حمل","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"77cbf35dd804cbfe","from":"fa","text":"حمل","lang":"en","gloss":"lamb","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"77cbf35dd804cbfe","from":"fa","text":"حمل","lang":"it","gloss":"agnello","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"79aed6ef1305539b","from":"fa","text":"نوزاد گوسفند","lang":"ar","gloss":"صغير الضأن","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"79aed6ef1305539b","from":"fa","text":"نوزاد گوسفند","lang":"en","gloss":"sheep's newborn","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"79aed6ef1305539b","from":"fa","text":"نوزاد گوسفند","lang":"it","gloss":"agnello","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"e0238b6a551dc0fe","from":"fa","text":"آهوبچه","lang":"ar","gloss":"مهر","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"e0238b6a551dc0fe","from":"fa","text":"آهوبچه","lang":"en","gloss":"faun","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"e0238b6a551dc0fe","from":"fa","text":"آهوبچه","lang":"it","gloss":"cerbiatto","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"f1dceddb613e6dc0","from":"fa","text":"مطیع","lang":"ar","gloss":"مطيع","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"f1dceddb613e6dc0","from":"fa","text":"مطیع","lang":"en","gloss":"obedient","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"f1dceddb613e6dc0","from":"fa","text":"مطیع","lang":"it","gloss":"obbediente","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"67dbfaccced065e2","from":"fa","text":"حرام‌زاده","lang":"ar","gloss":"ابن حرام","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"67dbfaccced065e2","from":"fa","text":"حرام‌زاده","lang":"en","gloss":"bastard","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"67dbfaccced065e2","from":"fa","text":"حرام‌زاده","lang":"it","gloss":"figlio di nessuno","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"9b9990a98bdea28f","from":"fa","text":"بچه‌نامشروع","lang":"ar","gloss":"طفل غير شرعي","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"9b9990a98bdea28f","from":"fa","text":"بچه‌نامشروع","lang":"en","gloss":"illegitimate child","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"9b9990a98bdea28f","from":"fa","text":"بچه‌نامشروع","lang":"it","gloss":"figlio illegittimo","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"151b6952"}
+{"key":"40b02e944c960329","from":"fa","text":"باد صداداری که از مقعد خارج شود","lang":"en","gloss":"noisy intestinal gas released through the anus","model":"gemini-3.6-flash","date":"2026-12-24","sig":"4525bf7e"}
+{"key":"6bae5ce1b1644427","from":"fa","text":"اداره","lang":"ar","gloss":"إدارة","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"6bae5ce1b1644427","from":"fa","text":"اداره","lang":"en","gloss":"administration","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"6bae5ce1b1644427","from":"fa","text":"اداره","lang":"it","gloss":"amministrazione","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"751e1aa1ef6b3e20","from":"fa","text":"اقلیم","lang":"ar","gloss":"إقليم","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"751e1aa1ef6b3e20","from":"fa","text":"اقلیم","lang":"en","gloss":"region","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"751e1aa1ef6b3e20","from":"fa","text":"اقلیم","lang":"it","gloss":"regione","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"d9729e921f542125","from":"fa","text":"جانب","lang":"ar","gloss":"جانب","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"d9729e921f542125","from":"fa","text":"جانب","lang":"en","gloss":"side","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"d9729e921f542125","from":"fa","text":"جانب","lang":"it","gloss":"lato","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"da0b439ba4b90ce4","from":"fa","text":"مرکز","lang":"ar","gloss":"مركز","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"da0b439ba4b90ce4","from":"fa","text":"مرکز","lang":"en","gloss":"centre","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"da0b439ba4b90ce4","from":"fa","text":"مرکز","lang":"it","gloss":"centro","model":"gemini-flash-lite-latest","date":"2026-12-24","sig":"3259b73f"}
+{"key":"0d7a158140de9860","from":"fa","text":"پرده","lang":"ar","gloss":"ستارة","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"0d7a158140de9860","from":"fa","text":"پرده","lang":"en","gloss":"curtain","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"0d7a158140de9860","from":"fa","text":"پرده","lang":"it","gloss":"tenda","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"5daf9fdbf8202d72","from":"fa","text":"رشته","lang":"ar","gloss":"رشته","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"5daf9fdbf8202d72","from":"fa","text":"رشته","lang":"en","gloss":"string","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"5daf9fdbf8202d72","from":"fa","text":"رشته","lang":"it","gloss":"filo","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"d3022fae2df9638e","from":"fa","text":"اندرون","lang":"ar","gloss":"داخل","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"d3022fae2df9638e","from":"fa","text":"اندرون","lang":"en","gloss":"inside","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"d3022fae2df9638e","from":"fa","text":"اندرون","lang":"it","gloss":"dentro","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3bfb6b28a1660bdf","from":"fa","text":"غران","lang":"ar","gloss":"غران","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3bfb6b28a1660bdf","from":"fa","text":"غران","lang":"en","gloss":"roaring","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3bfb6b28a1660bdf","from":"fa","text":"غران","lang":"it","gloss":"ruggente","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e5c6b4b9d9ec9784","from":"fa","text":"باد","lang":"ar","gloss":"رياح","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e5c6b4b9d9ec9784","from":"fa","text":"باد","lang":"en","gloss":"wind","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e5c6b4b9d9ec9784","from":"fa","text":"باد","lang":"it","gloss":"vento","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"881cfbb69abb468b","from":"fa","text":"سوراخ، رخنه","lang":"ar","gloss":"ثقب، خرق","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"881cfbb69abb468b","from":"fa","text":"سوراخ، رخنه","lang":"en","gloss":"hole, breach","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"881cfbb69abb468b","from":"fa","text":"سوراخ، رخنه","lang":"it","gloss":"foro, breccia","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"b37dcb061e82cf81","from":"fa","text":"کشتی‌های جنگی، مجموعه‌ای از ناوها","lang":"ar","gloss":"السفن الحربية، مجموعة من القطع البحرية","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"b37dcb061e82cf81","from":"fa","text":"کشتی‌های جنگی، مجموعه‌ای از ناوها","lang":"en","gloss":"warships, a collection of vessels","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"b37dcb061e82cf81","from":"fa","text":"کشتی‌های جنگی، مجموعه‌ای از ناوها","lang":"it","gloss":"navi da guerra, un insieme di navi","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"1275e4f68eca58db","from":"fa","text":"خسیس","lang":"ar","gloss":"بخيل","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"1275e4f68eca58db","from":"fa","text":"خسیس","lang":"en","gloss":"stingy","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"1275e4f68eca58db","from":"fa","text":"خسیس","lang":"it","gloss":"spilorcio","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3c5c305fb28da790","from":"fa","text":"ماده‌گرا","lang":"ar","gloss":"مادي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3c5c305fb28da790","from":"fa","text":"ماده‌گرا","lang":"en","gloss":"materialist","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3c5c305fb28da790","from":"fa","text":"ماده‌گرا","lang":"it","gloss":"materialista","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"88db577ab9fb01be","from":"fa","text":"پول‌پرست","lang":"ar","gloss":"مادي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"88db577ab9fb01be","from":"fa","text":"پول‌پرست","lang":"en","gloss":"materialistic","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"88db577ab9fb01be","from":"fa","text":"پول‌پرست","lang":"it","gloss":"materialista","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e88f67f203afe44e","from":"fa","text":"مادنژاد","lang":"ar","gloss":"مادي النسل، من عرق مادي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e88f67f203afe44e","from":"fa","text":"مادنژاد","lang":"en","gloss":"Median race","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e88f67f203afe44e","from":"fa","text":"مادنژاد","lang":"it","gloss":"di stirpe medea","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"440e6a3e2e7442a8","from":"fa","text":"کاغذ یا پارچه‌ای که با آن چیزی را بپوشانند","lang":"ar","gloss":"ورق أو قماش يغطي به شيء ما","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"440e6a3e2e7442a8","from":"fa","text":"کاغذ یا پارچه‌ای که با آن چیزی را بپوشانند","lang":"en","gloss":"paper or fabric with which something is covered","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"440e6a3e2e7442a8","from":"fa","text":"کاغذ یا پارچه‌ای که با آن چیزی را بپوشانند","lang":"it","gloss":"carta o tessuto con cui si copre qualcosa","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6052a17dbfbf53dd","from":"fa","text":"نام سیارهٔ مشتری","lang":"ar","gloss":"اسم كوكب المشتري","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6052a17dbfbf53dd","from":"fa","text":"نام سیارهٔ مشتری","lang":"en","gloss":"name of the planet Jupiter","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6052a17dbfbf53dd","from":"fa","text":"نام سیارهٔ مشتری","lang":"it","gloss":"nome del pianeta Giove","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7c78916b30ab4bf1","from":"fa","text":"نام خدا","lang":"ar","gloss":"اسم الله","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7c78916b30ab4bf1","from":"fa","text":"نام خدا","lang":"en","gloss":"name of God","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7c78916b30ab4bf1","from":"fa","text":"نام خدا","lang":"it","gloss":"nome di Dio","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"c2431cbda06da799","from":"fa","text":"نام روز اول از هر ماه خورشیدی","lang":"ar","gloss":"اسم اليوم الأول من كل شهر شمسي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"c2431cbda06da799","from":"fa","text":"نام روز اول از هر ماه خورشیدی","lang":"en","gloss":"name of the first day of each solar month","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"c2431cbda06da799","from":"fa","text":"نام روز اول از هر ماه خورشیدی","lang":"it","gloss":"nome del primo giorno di ogni mese solare","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"8b3daef97a184763","from":"fa","text":"راز، سرّ","lang":"ar","gloss":"راز، سرّ","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"8b3daef97a184763","from":"fa","text":"راز، سرّ","lang":"it","gloss":"segreto, mistero","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"2c58abf1b28f4fee","from":"fa","text":"وجیه المله","lang":"ar","gloss":"وجيه الملة","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"2c58abf1b28f4fee","from":"fa","text":"وجیه المله","lang":"en","gloss":"prominent of the community","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"2c58abf1b28f4fee","from":"fa","text":"وجیه المله","lang":"it","gloss":"illustre della comunità","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6d1b8d856a73d859","from":"fa","text":"جانان","lang":"ar","gloss":"جنان","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6d1b8d856a73d859","from":"fa","text":"جانان","lang":"en","gloss":"beloved","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6d1b8d856a73d859","from":"fa","text":"جانان","lang":"it","gloss":"amata","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"f1ee66bc87d7c2db","from":"fa","text":"دوست‌داشتنی","lang":"ar","gloss":"محبوب","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"f1ee66bc87d7c2db","from":"fa","text":"دوست‌داشتنی","lang":"en","gloss":"lovable","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"f1ee66bc87d7c2db","from":"fa","text":"دوست‌داشتنی","lang":"it","gloss":"amabile","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"812b05cecfc177dc","from":"fa","text":"گیج","lang":"ar","gloss":"حائر","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"812b05cecfc177dc","from":"fa","text":"گیج","lang":"en","gloss":"confused","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"812b05cecfc177dc","from":"fa","text":"گیج","lang":"it","gloss":"confuso","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"8bcbb26b8904be10","from":"fa","text":"چرس","lang":"ar","gloss":"قنب هندي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"8bcbb26b8904be10","from":"fa","text":"چرس","lang":"en","gloss":"charas","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"8bcbb26b8904be10","from":"fa","text":"چرس","lang":"it","gloss":"charas","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"1d386f40d35efde7","from":"fa","text":"منصرف‌شدن","lang":"ar","gloss":"التراجع عن أمر، الانسحاب، العدول","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"1d386f40d35efde7","from":"fa","text":"منصرف‌شدن","lang":"en","gloss":"to withdraw, to desist, to change one's mind","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"1d386f40d35efde7","from":"fa","text":"منصرف‌شدن","lang":"it","gloss":"ritirarsi, desistere, cambiare idea","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"26a9abd3ed507ad9","from":"fa","text":"بازآمدن","lang":"ar","gloss":"العودة، الرجوع، المجيء مرة أخرى","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"26a9abd3ed507ad9","from":"fa","text":"بازآمدن","lang":"en","gloss":"to return, to come back","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"26a9abd3ed507ad9","from":"fa","text":"بازآمدن","lang":"it","gloss":"ritornare, tornare indietro","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"a15fa309b9a23ecd","from":"fa","text":"رجعت‌کردن","lang":"ar","gloss":"الرجوع، الأوبة، العودة","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"a15fa309b9a23ecd","from":"fa","text":"رجعت‌کردن","lang":"en","gloss":"to return, to turn back, to revert","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"a15fa309b9a23ecd","from":"fa","text":"رجعت‌کردن","lang":"it","gloss":"ritornare, fare ritorno, rientrare","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"fd3d5a014fb7f5f4","from":"fa","text":"سرنگون‌شدن","lang":"ar","gloss":"انقلب","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"fd3d5a014fb7f5f4","from":"fa","text":"سرنگون‌شدن","lang":"en","gloss":"to overturn","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"fd3d5a014fb7f5f4","from":"fa","text":"سرنگون‌شدن","lang":"it","gloss":"capovolgersi","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3e014d41f00896e0","from":"fa","text":"لگام، زمام، افسار","lang":"ar","gloss":"لگام، زمام، افسار","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3e014d41f00896e0","from":"fa","text":"لگام، زمام، افسار","lang":"en","gloss":"reins, bridle","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"3e014d41f00896e0","from":"fa","text":"لگام، زمام، افسار","lang":"it","gloss":"briglie, redini","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bfe6c58dd4fabe33","from":"fa","text":"عسل (در طب قدیم مستعمل است)","lang":"ar","gloss":"عسل (يُستخدم في الطب القديم)","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bfe6c58dd4fabe33","from":"fa","text":"عسل (در طب قدیم مستعمل است)","lang":"en","gloss":"honey (used in traditional medicine)","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bfe6c58dd4fabe33","from":"fa","text":"عسل (در طب قدیم مستعمل است)","lang":"it","gloss":"miele (usato nella medicina antica)","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"23dfba1d8f1382ed","from":"fa","text":"قطعه‌ای فلزی که در یا پنجره را به چهارچوبه وصل کند","lang":"ar","gloss":"قطعة معدنية تصل الباب أو النافذة بإطارها","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"23dfba1d8f1382ed","from":"fa","text":"قطعه‌ای فلزی که در یا پنجره را به چهارچوبه وصل کند","lang":"en","gloss":"a metal piece that connects a door or window to its frame","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"23dfba1d8f1382ed","from":"fa","text":"قطعه‌ای فلزی که در یا پنجره را به چهارچوبه وصل کند","lang":"it","gloss":"pezzo di metallo che collega una porta o una finestra al suo telaio","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"71cbc5af589118bf","from":"fa","text":"تبلیغاتچی","lang":"ar","gloss":"داعية","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"71cbc5af589118bf","from":"fa","text":"تبلیغاتچی","lang":"en","gloss":"propagandist","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"71cbc5af589118bf","from":"fa","text":"تبلیغاتچی","lang":"it","gloss":"propagandista","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"82ffc59b0e4a362a","from":"fa","text":"رساننده","lang":"ar","gloss":"مبلغ","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"82ffc59b0e4a362a","from":"fa","text":"رساننده","lang":"en","gloss":"deliverer","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"82ffc59b0e4a362a","from":"fa","text":"رساننده","lang":"it","gloss":"propagatore","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bdd922479ad9bee6","from":"fa","text":"تبلیغ‌کننده","lang":"ar","gloss":"مبلغ، داعية","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bdd922479ad9bee6","from":"fa","text":"تبلیغ‌کننده","lang":"en","gloss":"propagator, missionary","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bdd922479ad9bee6","from":"fa","text":"تبلیغ‌کننده","lang":"it","gloss":"propagandista, missionario","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"833f69f103dba7e7","from":"fa","text":"گمان، پندار","lang":"ar","gloss":"ظن، توهم","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"833f69f103dba7e7","from":"fa","text":"گمان، پندار","lang":"en","gloss":"supposition, illusion","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"833f69f103dba7e7","from":"fa","text":"گمان، پندار","lang":"it","gloss":"supposizione, illusione","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"ef996c30946525b8","from":"fa","text":"طرح ناتمام","lang":"ar","gloss":"طرح غير مكتمل","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"ef996c30946525b8","from":"fa","text":"طرح ناتمام","lang":"en","gloss":"unfinished draft","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"ef996c30946525b8","from":"fa","text":"طرح ناتمام","lang":"it","gloss":"bozza incompiuta","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e6ddfdd622783a17","from":"fa","text":"سبزی‌ای که در غایت تری و طراوت باشد فرزد، فریز، فریس، فرزه، پریز، فریژ و فریج نیز گفته می‌شود","lang":"ar","gloss":"البقلة التي تكون في غاية الرطوبة والنضارة، وتُسمى أيضاً فرزد وفريز وفريس وفرزه وبريز وفرينج وفريدج","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e6ddfdd622783a17","from":"fa","text":"سبزی‌ای که در غایت تری و طراوت باشد فرزد، فریز، فریس، فرزه، پریز، فریژ و فریج نیز گفته می‌شود","lang":"en","gloss":"a vegetable that is extremely fresh and moist, also called farzad, fariz, faris, farza, pariz, farij and farij","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e6ddfdd622783a17","from":"fa","text":"سبزی‌ای که در غایت تری و طراوت باشد فرزد، فریز، فریس، فرزه، پریز، فریژ و فریج نیز گفته می‌شود","lang":"it","gloss":"un ortaggio estremamente fresco e umido, chiamato anche farzad, fariz, faris, farza, pariz, farij e farij","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7713eaa6462a6b9a","from":"fa","text":"کیسه، کیسهٔ پول","lang":"ar","gloss":"كيس، كيس نقود","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7713eaa6462a6b9a","from":"fa","text":"کیسه، کیسهٔ پول","lang":"it","gloss":"borsa, borsa di soldi","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bebca45ce98c68c7","from":"fa","text":"بیراه","lang":"ar","gloss":"ضال","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bebca45ce98c68c7","from":"fa","text":"بیراه","lang":"en","gloss":"astray","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"bebca45ce98c68c7","from":"fa","text":"بیراه","lang":"it","gloss":"fuorviato","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6f6173d89a0784cf","from":"fa","text":"زخم عفونی شده روی پوست که ورم کرده و در آن چرک و خونابه باشد","lang":"ar","gloss":"تقرح عفن على الجلد متورم ويحتوي على الصديد والصديد المدمي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6f6173d89a0784cf","from":"fa","text":"زخم عفونی شده روی پوست که ورم کرده و در آن چرک و خونابه باشد","lang":"en","gloss":"infected sore on the skin that is swollen and contains pus and serosanguineous fluid","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"6f6173d89a0784cf","from":"fa","text":"زخم عفونی شده روی پوست که ورم کرده و در آن چرک و خونابه باشد","lang":"it","gloss":"ferita infetta sulla pelle che è gonfia e contiene pus e liquido sierosanguinolento","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e2c4f177ddb4b9f9","from":"fa","text":"شوخی، خوش طبعی","lang":"ar","gloss":"مُزاح، دعابة، خفة دم.","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"e2c4f177ddb4b9f9","from":"fa","text":"شوخی، خوش طبعی","lang":"it","gloss":"scherzo, piacevolezza, umorismo.","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"0a8d228ac1776096","from":"fa","text":"مقتصد","lang":"ar","gloss":"مقتصد","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"0a8d228ac1776096","from":"fa","text":"مقتصد","lang":"en","gloss":"economical","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"0a8d228ac1776096","from":"fa","text":"مقتصد","lang":"it","gloss":"economo","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"b4aec1f3bed16867","from":"fa","text":"منطقی","lang":"ar","gloss":"منطقي","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"b4aec1f3bed16867","from":"fa","text":"منطقی","lang":"en","gloss":"logical","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"b4aec1f3bed16867","from":"fa","text":"منطقی","lang":"it","gloss":"logico","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"eefa503bac9b44aa","from":"fa","text":"حسابدان","lang":"ar","gloss":"محاسب","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"eefa503bac9b44aa","from":"fa","text":"حسابدان","lang":"en","gloss":"accountant","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"eefa503bac9b44aa","from":"fa","text":"حسابدان","lang":"it","gloss":"contabile","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"f988b77461dd17a9","from":"fa","text":"حسیب","lang":"ar","gloss":"حاسب","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"f988b77461dd17a9","from":"fa","text":"حسیب","lang":"en","gloss":"accountant","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"f988b77461dd17a9","from":"fa","text":"حسیب","lang":"it","gloss":"contabile","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"311e2b75716d5e20","from":"fa","text":"ادپتور","lang":"ar","gloss":"مبدل","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"311e2b75716d5e20","from":"fa","text":"ادپتور","lang":"en","gloss":"adapter","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"311e2b75716d5e20","from":"fa","text":"ادپتور","lang":"it","gloss":"adattatore","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"32f619fa995c46a0","from":"fa","text":"تبدیل","lang":"ar","gloss":"تحويل","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"32f619fa995c46a0","from":"fa","text":"تبدیل","lang":"en","gloss":"conversion","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"32f619fa995c46a0","from":"fa","text":"تبدیل","lang":"it","gloss":"conversione","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7dd2fbc31ffd16b3","from":"fa","text":"تبدیل‌کننده","lang":"ar","gloss":"محول","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7dd2fbc31ffd16b3","from":"fa","text":"تبدیل‌کننده","lang":"en","gloss":"converter","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"7dd2fbc31ffd16b3","from":"fa","text":"تبدیل‌کننده","lang":"it","gloss":"convertitore","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"929b03990f4af140","from":"fa","text":"نشیب، گودی","lang":"ar","gloss":"انخفاض، منخفض","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"929b03990f4af140","from":"fa","text":"نشیب، گودی","lang":"en","gloss":"depression, hollow","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"929b03990f4af140","from":"fa","text":"نشیب، گودی","lang":"it","gloss":"avvallamento, conca","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"9a2b43dbadcac9b7","from":"fa","text":"تنگ چشمی، کوته نظری","lang":"ar","gloss":"ضيق العوُن، قصر النظر","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"9a2b43dbadcac9b7","from":"fa","text":"تنگ چشمی، کوته نظری","lang":"en","gloss":"narrow-mindedness, short-sightedness","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"9a2b43dbadcac9b7","from":"fa","text":"تنگ چشمی، کوته نظری","lang":"it","gloss":"strettezza di vedute, miopia","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"a39b308bb327c721","from":"fa","text":"خواری، ذلت","lang":"ar","gloss":"حقارة، ذلة","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"a39b308bb327c721","from":"fa","text":"خواری، ذلت","lang":"en","gloss":"abasement, humiliation","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"a39b308bb327c721","from":"fa","text":"خواری، ذلت","lang":"it","gloss":"viltà, umiliazione","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"c3607e9eb003b1c4","from":"fa","text":"خانم، بانو، در خطاب به بانوان شوهردار غیر مسلمان","lang":"ar","gloss":"السيدة، بانو، تُستخدم في مخاطبة النساء المتزوجات غير المسلمات","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"c3607e9eb003b1c4","from":"fa","text":"خانم، بانو، در خطاب به بانوان شوهردار غیر مسلمان","lang":"it","gloss":"Signora, donna, usato per rivolgersi a donne sposate non musulmane","model":"gemini-flash-lite-latest","date":"2026-12-25","sig":"8ea72089"}
+{"key":"8b3daef97a184763","from":"fa","text":"راز، سرّ","lang":"en","gloss":"secret, mystery","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7713eaa6462a6b9a","from":"fa","text":"کیسه، کیسهٔ پول","lang":"en","gloss":"bag, money bag","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e2c4f177ddb4b9f9","from":"fa","text":"شوخی، خوش طبعی","lang":"en","gloss":"joke, humor","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c3607e9eb003b1c4","from":"fa","text":"خانم، بانو، در خطاب به بانوان شوهردار غیر مسلمان","lang":"en","gloss":"Madam, lady, used in addressing non-Muslim married women","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c40316a1d2688898","from":"fa","text":"زندیق","lang":"ar","gloss":"زنديق","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c40316a1d2688898","from":"fa","text":"زندیق","lang":"en","gloss":"heretic","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c40316a1d2688898","from":"fa","text":"زندیق","lang":"it","gloss":"eretico","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"cdcb90529bd06371","from":"fa","text":"ازدین‌برگشته","lang":"ar","gloss":"مرتد","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"cdcb90529bd06371","from":"fa","text":"ازدین‌برگشته","lang":"en","gloss":"apostate","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"cdcb90529bd06371","from":"fa","text":"ازدین‌برگشته","lang":"it","gloss":"apostata","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"162ccccf2bb6bf94","from":"fa","text":"زمینی که از بسیاری آمد و شد خاک آن کوفته و نرم شده باشد","lang":"ar","gloss":"أرض دُكَّت وصارت لينة من كثرة المشي عليها","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"162ccccf2bb6bf94","from":"fa","text":"زمینی که از بسیاری آمد و شد خاک آن کوفته و نرم شده باشد","lang":"it","gloss":"terreno che è diventato compatto e morbido a causa del molto passaggio","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5cf80cd237ba0420","from":"fa","text":"پارچه یا ظرف مشبک مخصوصی که مایعات را از آن عبور داده صاف می‌کنند","lang":"ar","gloss":"وعاء أو قماش مثقب خاص تستخدم لتصفية السوائل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5cf80cd237ba0420","from":"fa","text":"پارچه یا ظرف مشبک مخصوصی که مایعات را از آن عبور داده صاف می‌کنند","lang":"en","gloss":"a special perforated cloth or container used to filter liquids","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5cf80cd237ba0420","from":"fa","text":"پارچه یا ظرف مشبک مخصوصی که مایعات را از آن عبور داده صاف می‌کنند","lang":"it","gloss":"un panno o contenitore forato speciale usato per filtrare i liquidi","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6704435afd561c6c","from":"fa","text":"شراب بی غش","lang":"ar","gloss":"شراب نقي","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6704435afd561c6c","from":"fa","text":"شراب بی غش","lang":"en","gloss":"pure wine","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6704435afd561c6c","from":"fa","text":"شراب بی غش","lang":"it","gloss":"vino puro","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2e3e3cf0eb93b8ce","from":"fa","text":"قبض","lang":"ar","gloss":"قبض","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2e3e3cf0eb93b8ce","from":"fa","text":"قبض","lang":"en","gloss":"constriction","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2e3e3cf0eb93b8ce","from":"fa","text":"قبض","lang":"it","gloss":"costrizione","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d0bf7610cb9bba13","from":"fa","text":"انسداد","lang":"ar","gloss":"انسداد","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d0bf7610cb9bba13","from":"fa","text":"انسداد","lang":"en","gloss":"obstruction","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d0bf7610cb9bba13","from":"fa","text":"انسداد","lang":"it","gloss":"ostruzione","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4e6530fb8c0f72b9","from":"fa","text":"وسیله‌ای برای گرفتن و نگه داشتن چیزی","lang":"ar","gloss":"أداة للإمساك بشيء ما وتثبيته.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4e6530fb8c0f72b9","from":"fa","text":"وسیله‌ای برای گرفتن و نگه داشتن چیزی","lang":"en","gloss":"a tool for grabbing and holding something","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4e6530fb8c0f72b9","from":"fa","text":"وسیله‌ای برای گرفتن و نگه داشتن چیزی","lang":"it","gloss":"uno strumento per afferrare e tenere qualcosa","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"9db8f9da3050508f","from":"fa","text":"درنوردیده","lang":"ar","gloss":"مُجتاز","model":"gemini-helium","date":"2026-12-25","sig":"28146a79"}
+{"key":"9db8f9da3050508f","from":"fa","text":"درنوردیده","lang":"en","gloss":"traversed","model":"gemini-helium","date":"2026-12-25","sig":"28146a79"}
+{"key":"9db8f9da3050508f","from":"fa","text":"درنوردیده","lang":"it","gloss":"percorso","model":"gemini-helium","date":"2026-12-25","sig":"28146a79"}
+{"key":"ceda17cd5a4a3d13","from":"fa","text":"امانت","lang":"ar","gloss":"أمانة","model":"gemini-helium","date":"2026-12-25","sig":"28146a79"}
+{"key":"ceda17cd5a4a3d13","from":"fa","text":"امانت","lang":"en","gloss":"deposit","model":"gemini-helium","date":"2026-12-25","sig":"28146a79"}
+{"key":"ceda17cd5a4a3d13","from":"fa","text":"امانت","lang":"it","gloss":"deposito","model":"gemini-helium","date":"2026-12-25","sig":"28146a79"}
+{"key":"2f8dee3bda425193","from":"fa","text":"محول","lang":"ar","gloss":"محول","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2f8dee3bda425193","from":"fa","text":"محول","lang":"it","gloss":"trasferito","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5050a701f2b55119","from":"fa","text":"سفارش","lang":"ar","gloss":"سفارش","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5050a701f2b55119","from":"fa","text":"سفارش","lang":"it","gloss":"ordine","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e0581c89c7064735","from":"fa","text":"ستارهٔ قطبی، ستاره‌ای در انتهای دُم خرس کوچک با اختلاف کمتر از درجه از محل واقعی قطب شمال میخگاه، سپاهبد و سپاهبدان هم گفته شده","lang":"ar","gloss":"النجم القطبي، نجم في طرف ذيل الدب الأصغر بفارق أقل من درجة عن الموقع الحقيقي للقطب الشمالي، وقد سُمّي أيضًا ميخغاه وسباهبد وسباهبدان","model":"gemini-4-hydrogen","date":"2026-12-25","sig":"f3b2f72c"}
+{"key":"5ea5a50a57bd29ed","from":"fa","text":"گل همیشه بهار","lang":"ar","gloss":"آذريون.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5ea5a50a57bd29ed","from":"fa","text":"گل همیشه بهار","lang":"it","gloss":"calendula.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b499cb024515d5d1","from":"fa","text":"از صورت‌های فلکی جنوبی","lang":"ar","gloss":"من الأبراج السماوية الجنوبية","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b499cb024515d5d1","from":"fa","text":"از صورت‌های فلکی جنوبی","lang":"en","gloss":"from the southern constellations","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b499cb024515d5d1","from":"fa","text":"از صورت‌های فلکی جنوبی","lang":"it","gloss":"dalle costellazioni meridionali","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"57429a1c6aabd367","from":"fa","text":"پاره","lang":"ar","gloss":"جزء","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"57429a1c6aabd367","from":"fa","text":"پاره","lang":"en","gloss":"part","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"57429a1c6aabd367","from":"fa","text":"پاره","lang":"it","gloss":"parte","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6f1fb45cbd22b642","from":"fa","text":"بخش","lang":"ar","gloss":"قسم","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6f1fb45cbd22b642","from":"fa","text":"بخش","lang":"en","gloss":"section","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6f1fb45cbd22b642","from":"fa","text":"بخش","lang":"it","gloss":"sezione","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"9b782bcd5f3b29a6","from":"fa","text":"برای","lang":"ar","gloss":"لأجل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"9b782bcd5f3b29a6","from":"fa","text":"برای","lang":"en","gloss":"for","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"9b782bcd5f3b29a6","from":"fa","text":"برای","lang":"it","gloss":"per","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"99a07e672f71dfa7","from":"fa","text":"بازنشست","lang":"ar","gloss":"متقاعد","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"99a07e672f71dfa7","from":"fa","text":"بازنشست","lang":"en","gloss":"retired","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"99a07e672f71dfa7","from":"fa","text":"بازنشست","lang":"it","gloss":"pensionato","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"12f7a8a81b928413","from":"fa","text":"افتخار کردن","lang":"ar","gloss":"افتخر","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"12f7a8a81b928413","from":"fa","text":"افتخار کردن","lang":"en","gloss":"to be proud","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"12f7a8a81b928413","from":"fa","text":"افتخار کردن","lang":"it","gloss":"vantarsi","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"80275c73b58de284","from":"fa","text":"قله، کوه","lang":"ar","gloss":"ارتفاع، جبل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"80275c73b58de284","from":"fa","text":"قله، کوه","lang":"en","gloss":"height, mountain","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"80275c73b58de284","from":"fa","text":"قله، کوه","lang":"it","gloss":"altezza, montagna","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f4d5360213d06513","from":"fa","text":"آتشدان حمام، گلخن","lang":"ar","gloss":"موقد الحمام، گلخن","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f4d5360213d06513","from":"fa","text":"آتشدان حمام، گلخن","lang":"it","gloss":"focolare del bagno turco, fornace","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4ad16efc08c20820","from":"fa","text":"سیره، پرنده‌ای است کوچک و خوش آواز شبیه بلبل با پرهای زرد و سبز","lang":"ar","gloss":"شرشور، طائر صغير شجيّ الغناء يشبه العندليب ذو ريش أصفر وأخضر","model":"gemini-3.8-flash","date":"2026-12-25","sig":"5148d4a4"}
+{"key":"4ad16efc08c20820","from":"fa","text":"سیره، پرنده‌ای است کوچک و خوش آواز شبیه بلبل با پرهای زرد و سبز","lang":"en","gloss":"finch, a small and melodious bird resembling a nightingale with yellow and green feathers","model":"gemini-3.8-flash","date":"2026-12-25","sig":"5148d4a4"}
+{"key":"4ad16efc08c20820","from":"fa","text":"سیره، پرنده‌ای است کوچک و خوش آواز شبیه بلبل با پرهای زرد و سبز","lang":"it","gloss":"fringuello, un uccello piccolo e melodioso simile a un usignolo con piume gialle e verdi","model":"gemini-3.8-flash","date":"2026-12-25","sig":"5148d4a4"}
+{"key":"6e9e3475bf3baac4","from":"fa","text":"خلاصه","lang":"ar","gloss":"ملخص","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6e9e3475bf3baac4","from":"fa","text":"خلاصه","lang":"en","gloss":"summary","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6e9e3475bf3baac4","from":"fa","text":"خلاصه","lang":"it","gloss":"riassunto","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0049458ee61e2cbf","from":"fa","text":"خبرنگار","lang":"ar","gloss":"مراسل صحفي","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0049458ee61e2cbf","from":"fa","text":"خبرنگار","lang":"en","gloss":"reporter","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0049458ee61e2cbf","from":"fa","text":"خبرنگار","lang":"it","gloss":"giornalista","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a25891d525904d71","from":"fa","text":"آگاه","lang":"ar","gloss":"مطلع","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a25891d525904d71","from":"fa","text":"آگاه","lang":"en","gloss":"informed","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a25891d525904d71","from":"fa","text":"آگاه","lang":"it","gloss":"informato","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e53d2637ca1ea180","from":"fa","text":"ناقد","lang":"ar","gloss":"منتقد","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e53d2637ca1ea180","from":"fa","text":"ناقد","lang":"en","gloss":"critic","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e53d2637ca1ea180","from":"fa","text":"ناقد","lang":"it","gloss":"critico","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f73bc27ba5b73689","from":"fa","text":"انتقادکننده","lang":"ar","gloss":"منتقد","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f73bc27ba5b73689","from":"fa","text":"انتقادکننده","lang":"en","gloss":"critic","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f73bc27ba5b73689","from":"fa","text":"انتقادکننده","lang":"it","gloss":"critico","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8c2e8eda4e66454f","from":"fa","text":"قمار","lang":"ar","gloss":"قمار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8c2e8eda4e66454f","from":"fa","text":"قمار","lang":"en","gloss":"gambling","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8c2e8eda4e66454f","from":"fa","text":"قمار","lang":"it","gloss":"gioco d'azzardo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ba7a7de32df737df","from":"fa","text":"سیارهٔ زحل","lang":"ar","gloss":"كوكب زحل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ba7a7de32df737df","from":"fa","text":"سیارهٔ زحل","lang":"en","gloss":"planet Saturn","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ba7a7de32df737df","from":"fa","text":"سیارهٔ زحل","lang":"it","gloss":"pianeta Saturno","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a17033c98574c148","from":"fa","text":"جنگ، ستیز","lang":"ar","gloss":"نزاع، خصام","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a17033c98574c148","from":"fa","text":"جنگ، ستیز","lang":"en","gloss":"conflict, dispute","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a17033c98574c148","from":"fa","text":"جنگ، ستیز","lang":"it","gloss":"conflitto, disputa","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"258602da1fb64032","from":"fa","text":"نهی، منع","lang":"ar","gloss":"نهي، منع","model":"gemini-4-hydrogen","date":"2026-12-25","sig":"f3b2f72c"}
+{"key":"258602da1fb64032","from":"fa","text":"نهی، منع","lang":"en","gloss":"prohibition, forbidding","model":"gemini-4-hydrogen","date":"2026-12-25","sig":"f3b2f72c"}
+{"key":"258602da1fb64032","from":"fa","text":"نهی، منع","lang":"it","gloss":"proibizione, divieto","model":"gemini-4-hydrogen","date":"2026-12-25","sig":"f3b2f72c"}
+{"key":"3320b0c22a68911e","from":"fa","text":"پیکارجو","lang":"ar","gloss":"مقاتل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"3320b0c22a68911e","from":"fa","text":"پیکارجو","lang":"en","gloss":"combative","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"3320b0c22a68911e","from":"fa","text":"پیکارجو","lang":"it","gloss":"combattivo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"341404cfa839e732","from":"fa","text":"به‌دست‌آمده","lang":"ar","gloss":"محصّل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"341404cfa839e732","from":"fa","text":"به‌دست‌آمده","lang":"en","gloss":"obtained","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"341404cfa839e732","from":"fa","text":"به‌دست‌آمده","lang":"it","gloss":"ottenuto","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0ba1f0da5aa19037","from":"fa","text":"دو جام شراب که پیاپی خورند","lang":"ar","gloss":"كأسان من الخمر يُشربان تباعاً","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0ba1f0da5aa19037","from":"fa","text":"دو جام شراب که پیاپی خورند","lang":"en","gloss":"two cups of wine drunk in succession","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0ba1f0da5aa19037","from":"fa","text":"دو جام شراب که پیاپی خورند","lang":"it","gloss":"due coppe di vino bevute in successione","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d1e69d7a3f990aad","from":"fa","text":"نوعی کباب مرکب از گوشت کوبیده و آرد نخودچی که در روغن سرخ کنند","lang":"ar","gloss":"نوع من الكباب يتكون من لحم مفروم ودقيق الحمص ويُقلى في الزيت.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d1e69d7a3f990aad","from":"fa","text":"نوعی کباب مرکب از گوشت کوبیده و آرد نخودچی که در روغن سرخ کنند","lang":"en","gloss":"A type of kebab made of minced meat and chickpea flour that is fried in oil.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d1e69d7a3f990aad","from":"fa","text":"نوعی کباب مرکب از گوشت کوبیده و آرد نخودچی که در روغن سرخ کنند","lang":"it","gloss":"Un tipo di kebab fatto di carne macinata e farina di ceci che viene fritto in olio.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"019823234a6af8cf","from":"fa","text":"هریک از میله‌‌های باریک فلزی که روی صفحهٔ ساعت نصب شده و با آن‌ها ساعت‌ها و دقیقه‌ها و ثانیه‌ها را شمارند","lang":"ar","gloss":"عقرب الساعة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"019823234a6af8cf","from":"fa","text":"هریک از میله‌‌های باریک فلزی که روی صفحهٔ ساعت نصب شده و با آن‌ها ساعت‌ها و دقیقه‌ها و ثانیه‌ها را شمارند","lang":"en","gloss":"clock hand","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"019823234a6af8cf","from":"fa","text":"هریک از میله‌‌های باریک فلزی که روی صفحهٔ ساعت نصب شده و با آن‌ها ساعت‌ها و دقیقه‌ها و ثانیه‌ها را شمارند","lang":"it","gloss":"lancetta dell'orologio","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b25f72f5dda755f3","from":"fa","text":"هر چیز سبک و پردار که توسط باد دور خود بچرخد،بادفر و فرفروک نیز گفته اند","lang":"ar","gloss":"أي شيء خفيف وذي ريش يدور حول نفسه بفعل الرياح، ويسمى أيضاً بادفر وفرفروك.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b25f72f5dda755f3","from":"fa","text":"هر چیز سبک و پردار که توسط باد دور خود بچرخد،بادفر و فرفروک نیز گفته اند","lang":"en","gloss":"Any light, feathery thing that spins around itself due to the wind; also called badfar and farfaruk.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b25f72f5dda755f3","from":"fa","text":"هر چیز سبک و پردار که توسط باد دور خود بچرخد،بادفر و فرفروک نیز گفته اند","lang":"it","gloss":"Qualsiasi cosa leggera e piumata che gira su se stessa a causa del vento; chiamata anche badfar e farfaruk.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8b03076d3502359a","from":"fa","text":"اعتراض‌کننده","lang":"ar","gloss":"معترض","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8b03076d3502359a","from":"fa","text":"اعتراض‌کننده","lang":"it","gloss":"oppositore","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"717226bd278b6668","from":"fa","text":"دستگاه گوارش و هضم غذا در بدن","lang":"ar","gloss":"الجهاز الهضمي في الجسم","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"717226bd278b6668","from":"fa","text":"دستگاه گوارش و هضم غذا در بدن","lang":"en","gloss":"digestive system in the body","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"717226bd278b6668","from":"fa","text":"دستگاه گوارش و هضم غذا در بدن","lang":"it","gloss":"apparato digerente nel corpo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2976fb1dbf18049e","from":"fa","text":"روغن، چربی","lang":"ar","gloss":"شحم، دهن","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2976fb1dbf18049e","from":"fa","text":"روغن، چربی","lang":"en","gloss":"grease, fat","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2976fb1dbf18049e","from":"fa","text":"روغن، چربی","lang":"it","gloss":"grasso, lubrificante","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"13845785d17585d5","from":"fa","text":"بیغوله","lang":"ar","gloss":"مكان مهجور","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"13845785d17585d5","from":"fa","text":"بیغوله","lang":"en","gloss":"ruin","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"13845785d17585d5","from":"fa","text":"بیغوله","lang":"it","gloss":"Rovina","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"3f8a79f41d97f3b8","from":"fa","text":"ویرانه، ویرانهٔ به جا مانده از آبادی","lang":"ar","gloss":"خراب، بقايا مكان كان مأهولاً","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"3f8a79f41d97f3b8","from":"fa","text":"ویرانه، ویرانهٔ به جا مانده از آبادی","lang":"en","gloss":"ruin","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"3f8a79f41d97f3b8","from":"fa","text":"ویرانه، ویرانهٔ به جا مانده از آبادی","lang":"it","gloss":"Rovina","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"efcfdb9601f3b396","from":"fa","text":"آثار","lang":"ar","gloss":"آثار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"efcfdb9601f3b396","from":"fa","text":"آثار","lang":"en","gloss":"ruins","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"efcfdb9601f3b396","from":"fa","text":"آثار","lang":"it","gloss":"Rovine","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4613c9903429288b","from":"fa","text":"کاهو","lang":"ar","gloss":"خس","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4613c9903429288b","from":"fa","text":"کاهو","lang":"en","gloss":"lettuce","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4613c9903429288b","from":"fa","text":"کاهو","lang":"it","gloss":"Lattuga","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"69841d646a288677","from":"fa","text":"پست","lang":"ar","gloss":"وضيع","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"69841d646a288677","from":"fa","text":"پست","lang":"en","gloss":"base","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"69841d646a288677","from":"fa","text":"پست","lang":"it","gloss":"Vile","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"aa671a24ce401ef6","from":"fa","text":"خار","lang":"ar","gloss":"شوك","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"aa671a24ce401ef6","from":"fa","text":"خار","lang":"en","gloss":"thorn","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"aa671a24ce401ef6","from":"fa","text":"خار","lang":"it","gloss":"spina","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7d90fa163b97c6b2","from":"fa","text":"کسی را خواب کردن، به خواب بردن","lang":"ar","gloss":"جعل شخص ينام، تنويم","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7d90fa163b97c6b2","from":"fa","text":"کسی را خواب کردن، به خواب بردن","lang":"en","gloss":"to put someone to sleep, to lull to sleep","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7d90fa163b97c6b2","from":"fa","text":"کسی را خواب کردن، به خواب بردن","lang":"it","gloss":"far dormire qualcuno, addormentare","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0839a7caf908ad6b","from":"fa","text":"خراطی‌شده","lang":"ar","gloss":"مخروط","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0839a7caf908ad6b","from":"fa","text":"خراطی‌شده","lang":"en","gloss":"turned (on a lathe)","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0839a7caf908ad6b","from":"fa","text":"خراطی‌شده","lang":"it","gloss":"tornito","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8aeaf9e716c3d3a9","from":"fa","text":"شکل‌هندسی مشابه کله قند","lang":"ar","gloss":"شكل هندسي يشبه قمع السكر","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8aeaf9e716c3d3a9","from":"fa","text":"شکل‌هندسی مشابه کله قند","lang":"en","gloss":"geometric shape similar to a sugar loaf","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"8aeaf9e716c3d3a9","from":"fa","text":"شکل‌هندسی مشابه کله قند","lang":"it","gloss":"forma geometrica simile a un pan di zucchero","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"bc5971780dd4b6a1","from":"fa","text":"از اشکال هندسی شبیه به کله قند که قائده اش دایره است و به نقطه‌ای در بالا که رأس نام دارد منتهی می‌شود","lang":"ar","gloss":"شكل هندسي يشبه قمع السكر، قاعدته دائرية وينتهي بنقطة في الأعلى تسمى الرأس","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"bc5971780dd4b6a1","from":"fa","text":"از اشکال هندسی شبیه به کله قند که قائده اش دایره است و به نقطه‌ای در بالا که رأس نام دارد منتهی می‌شود","lang":"en","gloss":"a geometric shape similar to a sugar loaf, with a circular base ending in a point at the top called the apex","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"bc5971780dd4b6a1","from":"fa","text":"از اشکال هندسی شبیه به کله قند که قائده اش دایره است و به نقطه‌ای در بالا که رأس نام دارد منتهی می‌شود","lang":"it","gloss":"una forma geometrica simile a un pan di zucchero, con base circolare che termina in un punto in alto chiamato vertice","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0cfb395796d5bdc8","from":"fa","text":"تماما","lang":"ar","gloss":"تماماً.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0cfb395796d5bdc8","from":"fa","text":"تماما","lang":"en","gloss":"completely.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"0cfb395796d5bdc8","from":"fa","text":"تماما","lang":"it","gloss":"completamente.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"99943a9b19fdb9cb","from":"fa","text":"اختتام","lang":"ar","gloss":"اختتام.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"99943a9b19fdb9cb","from":"fa","text":"اختتام","lang":"en","gloss":"conclusion.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"99943a9b19fdb9cb","from":"fa","text":"اختتام","lang":"it","gloss":"conclusione.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"cd33afbf3c2847ed","from":"fa","text":"جمله","lang":"ar","gloss":"جملة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"cd33afbf3c2847ed","from":"fa","text":"جمله","lang":"en","gloss":"sentence","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"cd33afbf3c2847ed","from":"fa","text":"جمله","lang":"it","gloss":"frase","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ce4e6fd55af56c08","from":"fa","text":"کل","lang":"ar","gloss":"كل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ce4e6fd55af56c08","from":"fa","text":"کل","lang":"en","gloss":"whole","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ce4e6fd55af56c08","from":"fa","text":"کل","lang":"it","gloss":"intero","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"870efdbb01fa0092","from":"fa","text":"سراشیب","lang":"ar","gloss":"منحدر.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"870efdbb01fa0092","from":"fa","text":"سراشیب","lang":"en","gloss":"Slope.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"870efdbb01fa0092","from":"fa","text":"سراشیب","lang":"it","gloss":"Pendio.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e99405e812b68846","from":"fa","text":"دستگاه رسانه‌ای مخفی برای جاسوسی و کنترل مخالفان","lang":"ar","gloss":"جهاز إعلامي سري للتجسس ومراقبة المعارضين","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e99405e812b68846","from":"fa","text":"دستگاه رسانه‌ای مخفی برای جاسوسی و کنترل مخالفان","lang":"en","gloss":"secret media apparatus for espionage and monitoring dissidents","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e99405e812b68846","from":"fa","text":"دستگاه رسانه‌ای مخفی برای جاسوسی و کنترل مخالفان","lang":"it","gloss":"apparato mediatico segreto per lo spionaggio e il monitoraggio dei dissidenti","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"122ad87a2bf366b8","from":"fa","text":"غارت، تاراج","lang":"ar","gloss":"نهب، سلب","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"122ad87a2bf366b8","from":"fa","text":"غارت، تاراج","lang":"en","gloss":"plunder, pillage","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"122ad87a2bf366b8","from":"fa","text":"غارت، تاراج","lang":"it","gloss":"saccheggio, depredazione","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"541291efacf7796e","from":"fa","text":"به‌جامانده","lang":"ar","gloss":"متبق","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"541291efacf7796e","from":"fa","text":"به‌جامانده","lang":"en","gloss":"remaining","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"541291efacf7796e","from":"fa","text":"به‌جامانده","lang":"it","gloss":"rimanente","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"57589061e03c8623","from":"fa","text":"به هدف نرسیده","lang":"ar","gloss":"لم يصل إلى الهدف","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"57589061e03c8623","from":"fa","text":"به هدف نرسیده","lang":"en","gloss":"not reached the goal","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"57589061e03c8623","from":"fa","text":"به هدف نرسیده","lang":"it","gloss":"non raggiunto l'obiettivo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a492d41e64a39227","from":"fa","text":"دنبال‌مانده","lang":"ar","gloss":"متأخر","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a492d41e64a39227","from":"fa","text":"دنبال‌مانده","lang":"en","gloss":"left behind","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a492d41e64a39227","from":"fa","text":"دنبال‌مانده","lang":"it","gloss":"lasciato indietro","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d77abde1b2c1445b","from":"fa","text":"خسته","lang":"ar","gloss":"متعب","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d77abde1b2c1445b","from":"fa","text":"خسته","lang":"en","gloss":"tired","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"d77abde1b2c1445b","from":"fa","text":"خسته","lang":"it","gloss":"stanco","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"50b559e7fa3b4f47","from":"fa","text":"جسمی","lang":"ar","gloss":"جسماني","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"50b559e7fa3b4f47","from":"fa","text":"جسمی","lang":"en","gloss":"physical","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"50b559e7fa3b4f47","from":"fa","text":"جسمی","lang":"it","gloss":"fisico","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6ac950b2dfd7aaa2","from":"fa","text":"کنه که بر گاو و دیگر جانوران چسبد","lang":"ar","gloss":"قرادة تلتصق بالأبقار والحيوانات الأخرى","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6ac950b2dfd7aaa2","from":"fa","text":"کنه که بر گاو و دیگر جانوران چسبد","lang":"en","gloss":"a tick that attaches to cows and other animals","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6ac950b2dfd7aaa2","from":"fa","text":"کنه که بر گاو و دیگر جانوران چسبد","lang":"it","gloss":"una zecca che si attacca alle mucche e ad altri animali","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ceedf174d52ea37f","from":"fa","text":"گرداگرد، پیرامون","lang":"ar","gloss":"المحيط، النواحي.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ceedf174d52ea37f","from":"fa","text":"گرداگرد، پیرامون","lang":"en","gloss":"surroundings, vicinity.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"ceedf174d52ea37f","from":"fa","text":"گرداگرد، پیرامون","lang":"it","gloss":"dintorni, vicinanze.","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7879bb8f957c8db6","from":"fa","text":"خالص، ناب، بدون ترکیب","lang":"ar","gloss":"خالص، نقيّ، بلا خليط","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7879bb8f957c8db6","from":"fa","text":"خالص، ناب، بدون ترکیب","lang":"en","gloss":"pure, unmixed","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7879bb8f957c8db6","from":"fa","text":"خالص، ناب، بدون ترکیب","lang":"it","gloss":"puro, non mescolato","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"860a08638667a255","from":"fa","text":"محل تبعید، تبعیدگاه","lang":"ar","gloss":"مكان النفي، منفى","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"860a08638667a255","from":"fa","text":"محل تبعید، تبعیدگاه","lang":"it","gloss":"luogo di esilio, esilio","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"adff65afc3db80b7","from":"fa","text":"هشتمین سیاره از منظومهٔ شمسی است","lang":"ar","gloss":"الكوكب الثامن من النظام الشمسي","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"adff65afc3db80b7","from":"fa","text":"هشتمین سیاره از منظومهٔ شمسی است","lang":"en","gloss":"the eighth planet from the solar system","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"adff65afc3db80b7","from":"fa","text":"هشتمین سیاره از منظومهٔ شمسی است","lang":"it","gloss":"l'ottavo pianeta del sistema solare","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4012a71b0990c816","from":"fa","text":"سرما خوردن، ناخوش شدن","lang":"ar","gloss":"أصيب بنزلة برد، مرض","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4012a71b0990c816","from":"fa","text":"سرما خوردن، ناخوش شدن","lang":"en","gloss":"to catch a cold, to become ill","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4012a71b0990c816","from":"fa","text":"سرما خوردن، ناخوش شدن","lang":"it","gloss":"prendere il raffreddore, ammalarsi","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"674efc79d3cf3fc1","from":"fa","text":"سالی که به جای ۳۶۵ روز ۳۶۶ روز باشد این اتفاق هر چهار سال یک بار می‌افتد","lang":"ar","gloss":"السنة التي تتكون من ٣٦٦ يوماً بدلاً من ٣٦٥ يوماً، ويحدث هذا كل أربع سنوات مرة واحدة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"674efc79d3cf3fc1","from":"fa","text":"سالی که به جای ۳۶۵ روز ۳۶۶ روز باشد این اتفاق هر چهار سال یک بار می‌افتد","lang":"en","gloss":"a year that has 366 days instead of 365, this happens once every four years","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"674efc79d3cf3fc1","from":"fa","text":"سالی که به جای ۳۶۵ روز ۳۶۶ روز باشد این اتفاق هر چهار سال یک بار می‌افتد","lang":"it","gloss":"un anno che ha 366 giorni invece di 365, questo accade una volta ogni quattro anni","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7078f0d544bbebc6","from":"fa","text":"نوعی از ابریشم خام","lang":"ar","gloss":"نوع من الحرير الخام","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7078f0d544bbebc6","from":"fa","text":"نوعی از ابریشم خام","lang":"en","gloss":"a type of raw silk","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7078f0d544bbebc6","from":"fa","text":"نوعی از ابریشم خام","lang":"it","gloss":"un tipo di seta grezza","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e4b496328c16cfab","from":"fa","text":"تکه، نواله، لقمه","lang":"ar","gloss":"قطعة، لقمة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e4b496328c16cfab","from":"fa","text":"تکه، نواله، لقمه","lang":"en","gloss":"piece, morsel, bite","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e4b496328c16cfab","from":"fa","text":"تکه، نواله، لقمه","lang":"it","gloss":"pezzo, boccone","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f11fdc7b43f2478d","from":"fa","text":"بیماری زردی، نوعی بیماری که در اثر اختلالات کبد به وجود می‌آید","lang":"ar","gloss":"اليرقان، نوع من الأمراض يحدث بسبب اضطرابات الكبد","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f11fdc7b43f2478d","from":"fa","text":"بیماری زردی، نوعی بیماری که در اثر اختلالات کبد به وجود می‌آید","lang":"en","gloss":"jaundice, a type of disease caused by liver disorders","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f11fdc7b43f2478d","from":"fa","text":"بیماری زردی، نوعی بیماری که در اثر اختلالات کبد به وجود می‌آید","lang":"it","gloss":"itterizia, un tipo di malattia causata da disturbi al fegato","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"487fe086a0390ad7","from":"fa","text":"نیرنگ‌باز","lang":"ar","gloss":"مخادع","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"487fe086a0390ad7","from":"fa","text":"نیرنگ‌باز","lang":"en","gloss":"deceptive","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"487fe086a0390ad7","from":"fa","text":"نیرنگ‌باز","lang":"it","gloss":"ingannevole","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5da0c621440e5b56","from":"fa","text":"آرتیست","lang":"ar","gloss":"فنان","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5da0c621440e5b56","from":"fa","text":"آرتیست","lang":"en","gloss":"artist","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5da0c621440e5b56","from":"fa","text":"آرتیست","lang":"it","gloss":"artista","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"94994c6b6c1bc4f8","from":"fa","text":"نقش‌پرداز","lang":"ar","gloss":"ممثل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"94994c6b6c1bc4f8","from":"fa","text":"نقش‌پرداز","lang":"en","gloss":"actor","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"94994c6b6c1bc4f8","from":"fa","text":"نقش‌پرداز","lang":"it","gloss":"attore","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a09d849aa5d1f8c9","from":"fa","text":"بازی‌کن","lang":"ar","gloss":"لاعب","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a09d849aa5d1f8c9","from":"fa","text":"بازی‌کن","lang":"en","gloss":"player","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a09d849aa5d1f8c9","from":"fa","text":"بازی‌کن","lang":"it","gloss":"giocatore","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7390806808d2a0da","from":"fa","text":"پوشش، پوششی برای اشیایی مانند کتاب، شمشیر و امثالهم","lang":"ar","gloss":"غلاف، غطاء لأشياء مثل الكتب والسيوف وما شابه","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7390806808d2a0da","from":"fa","text":"پوشش، پوششی برای اشیایی مانند کتاب، شمشیر و امثالهم","lang":"en","gloss":"sheath, a covering for objects such as books, swords, and the like","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"7390806808d2a0da","from":"fa","text":"پوشش، پوششی برای اشیایی مانند کتاب، شمشیر و امثالهم","lang":"it","gloss":"fodero, una copertura per oggetti come libri, spade e simili","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f3512e40907bc77d","from":"fa","text":"ماده‌ای که به چیزی بمالند، مانند کاهگل که روی بام یا دیوار مالند","lang":"ar","gloss":"مادة توضع على شيء، مثل الطين المخلوط بالقش الذي يوضع على السقف أو الجدار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f3512e40907bc77d","from":"fa","text":"ماده‌ای که به چیزی بمالند، مانند کاهگل که روی بام یا دیوار مالند","lang":"en","gloss":"a substance applied to something, such as mud mixed with straw applied to a roof or wall","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f3512e40907bc77d","from":"fa","text":"ماده‌ای که به چیزی بمالند، مانند کاهگل که روی بام یا دیوار مالند","lang":"it","gloss":"una sostanza applicata a qualcosa, come fango mescolato con paglia applicato su un tetto o una parete","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"380f71c3cbb03e69","from":"fa","text":"چاق","lang":"ar","gloss":"سمين","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"380f71c3cbb03e69","from":"fa","text":"چاق","lang":"en","gloss":"fat","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"380f71c3cbb03e69","from":"fa","text":"چاق","lang":"it","gloss":"grasso","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b45777aa23812229","from":"fa","text":"بی‌خیال","lang":"ar","gloss":"مبالي","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b45777aa23812229","from":"fa","text":"بی‌خیال","lang":"en","gloss":"carefree","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b45777aa23812229","from":"fa","text":"بی‌خیال","lang":"it","gloss":"spensierato","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c403fee53672002c","from":"fa","text":"خلط سینه","lang":"ar","gloss":"بلغم","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c403fee53672002c","from":"fa","text":"خلط سینه","lang":"en","gloss":"phlegm","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c403fee53672002c","from":"fa","text":"خلط سینه","lang":"it","gloss":"flemma","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5bdd77a1a1bdb941","from":"fa","text":"خوی، عادت","lang":"ar","gloss":"خلق، عادة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5bdd77a1a1bdb941","from":"fa","text":"خوی، عادت","lang":"en","gloss":"disposition, habit","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5bdd77a1a1bdb941","from":"fa","text":"خوی، عادت","lang":"it","gloss":"indole, abitudine","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a76cad482a89041e","from":"fa","text":"آن چه که در بین مردم پسندیده و متداول است","lang":"ar","gloss":"ما هو مقبول ومتداول بين الناس","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a76cad482a89041e","from":"fa","text":"آن چه که در بین مردم پسندیده و متداول است","lang":"en","gloss":"what is accepted and common among people","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"a76cad482a89041e","from":"fa","text":"آن چه که در بین مردم پسندیده و متداول است","lang":"it","gloss":"ciò che è accettato e comune tra le persone","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c45f4595155b10b8","from":"fa","text":"جدلی","lang":"ar","gloss":"جدلي","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c45f4595155b10b8","from":"fa","text":"جدلی","lang":"en","gloss":"polemical","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c45f4595155b10b8","from":"fa","text":"جدلی","lang":"it","gloss":"polemico","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e9458c8c5978f39d","from":"fa","text":"عقلایی","lang":"ar","gloss":"عقلاني","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e9458c8c5978f39d","from":"fa","text":"عقلایی","lang":"en","gloss":"rational","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e9458c8c5978f39d","from":"fa","text":"عقلایی","lang":"it","gloss":"razionale","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"eb0dacffd046156f","from":"fa","text":"روش‌شناس","lang":"ar","gloss":"منهجي","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"eb0dacffd046156f","from":"fa","text":"روش‌شناس","lang":"en","gloss":"methodological","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"eb0dacffd046156f","from":"fa","text":"روش‌شناس","lang":"it","gloss":"metodologico","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2267beaa725e9548","from":"fa","text":"رب‌النوع آسمان","lang":"ar","gloss":"إله السماء","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2267beaa725e9548","from":"fa","text":"رب‌النوع آسمان","lang":"it","gloss":"dio del cielo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c3020964570b3d9a","from":"fa","text":"هفتمین سیاره از لحاظ بعُد فاصله نسبت به خورشید","lang":"ar","gloss":"الكوكب السابع من حيث البعد عن الشمس","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"c3020964570b3d9a","from":"fa","text":"هفتمین سیاره از لحاظ بعُد فاصله نسبت به خورشید","lang":"it","gloss":"il settimo pianeta per distanza dal Sole","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"85bed231dc8bd5c5","from":"fa","text":"فسان، آنچه با آن کارد و مانند آن را تیز کنند","lang":"ar","gloss":"مِسَن، أداة تستخدم لشحذ السكاكين وما شابهها","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"85bed231dc8bd5c5","from":"fa","text":"فسان، آنچه با آن کارد و مانند آن را تیز کنند","lang":"en","gloss":"whetstone, a tool used to sharpen knives and the like","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"85bed231dc8bd5c5","from":"fa","text":"فسان، آنچه با آن کارد و مانند آن را تیز کنند","lang":"it","gloss":"cote, strumento usato per affilare coltelli e simili","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e82c964e666084df","from":"fa","text":"بزرگ‌سال","lang":"ar","gloss":"كبير السن","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e82c964e666084df","from":"fa","text":"بزرگ‌سال","lang":"en","gloss":"elderly","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e82c964e666084df","from":"fa","text":"بزرگ‌سال","lang":"it","gloss":"anziano","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"dd751bf36056ed2f","from":"fa","text":"ذوق، شوق","lang":"ar","gloss":"شوق، حماس","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"dd751bf36056ed2f","from":"fa","text":"ذوق، شوق","lang":"en","gloss":"zeal, enthusiasm","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"dd751bf36056ed2f","from":"fa","text":"ذوق، شوق","lang":"it","gloss":"entusiasmo, fervore","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"536b6e5341cbefcd","from":"fa","text":"زمین صاف و هموار","lang":"ar","gloss":"سهل","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"536b6e5341cbefcd","from":"fa","text":"زمین صاف و هموار","lang":"en","gloss":"plain","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"536b6e5341cbefcd","from":"fa","text":"زمین صاف و هموار","lang":"it","gloss":"pianura","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"35835ae7f58cdc24","from":"fa","text":"خراشیدن، خارش داشتن، خارش نمودن","lang":"ar","gloss":"حك","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"35835ae7f58cdc24","from":"fa","text":"خراشیدن، خارش داشتن، خارش نمودن","lang":"en","gloss":"to scratch","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"35835ae7f58cdc24","from":"fa","text":"خراشیدن، خارش داشتن، خارش نمودن","lang":"it","gloss":"grattare","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6c3f887dc6fd2a3b","from":"fa","text":"باجناق، دو مرد که با دو خواهر ازدواج کرده باشند","lang":"ar","gloss":"زوج الأخت","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6c3f887dc6fd2a3b","from":"fa","text":"باجناق، دو مرد که با دو خواهر ازدواج کرده باشند","lang":"en","gloss":"brother-in-law (husband of one's wife's sister)","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"6c3f887dc6fd2a3b","from":"fa","text":"باجناق، دو مرد که با دو خواهر ازدواج کرده باشند","lang":"it","gloss":"cognato (marito della sorella della propria moglie)","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4675117f29e9bb9f","from":"fa","text":"مهمانی شبانه همراه با رقص و موسیقی، شب نشینی مجلل","lang":"ar","gloss":"حفلة ليلية مع رقص وموسيقى، سهرة فاخرة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4675117f29e9bb9f","from":"fa","text":"مهمانی شبانه همراه با رقص و موسیقی، شب نشینی مجلل","lang":"en","gloss":"night party with dance and music, luxurious evening gathering","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4675117f29e9bb9f","from":"fa","text":"مهمانی شبانه همراه با رقص و موسیقی، شب نشینی مجلل","lang":"it","gloss":"festa notturna con ballo e musica, serata di gala","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f256eadbcf08e59a","from":"fa","text":"مسکن، جای اقامت","lang":"ar","gloss":"مسكن، مكان إقامة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f256eadbcf08e59a","from":"fa","text":"مسکن، جای اقامت","lang":"en","gloss":"dwelling, place of residence","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"f256eadbcf08e59a","from":"fa","text":"مسکن، جای اقامت","lang":"it","gloss":"abitazione, luogo di residenza","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5c6b9d42c11d89ff","from":"fa","text":"مرضی عفونی و واگیردار که موش صحرایی از عوامل انتقال آن به انسان است","lang":"ar","gloss":"مرض معدٍ وبائي ينتقل فيه الجرذان العوامل المسببة إلى الإنسان","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5c6b9d42c11d89ff","from":"fa","text":"مرضی عفونی و واگیردار که موش صحرایی از عوامل انتقال آن به انسان است","lang":"en","gloss":"an infectious and contagious disease in which rats transmit the agents to humans","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"5c6b9d42c11d89ff","from":"fa","text":"مرضی عفونی و واگیردار که موش صحرایی از عوامل انتقال آن به انسان است","lang":"it","gloss":"malattia infettiva e contagiosa in cui i ratti trasmettono gli agenti all'uomo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"057c236c6167e053","from":"fa","text":"دزدیدن","lang":"ar","gloss":"سرقة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"057c236c6167e053","from":"fa","text":"دزدیدن","lang":"en","gloss":"to steal","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"057c236c6167e053","from":"fa","text":"دزدیدن","lang":"it","gloss":"rubare","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"bc0cbb036297ef57","from":"fa","text":"نوعی کاغذ ضخیم که از آن برای ساختن جلد کتاب یا چیزهای دیگر استفاده می‌کنند","lang":"ar","gloss":"نوع من الورق السميك يستخدم لصنع أغلفة الكتب أو أشياء أخرى","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"bc0cbb036297ef57","from":"fa","text":"نوعی کاغذ ضخیم که از آن برای ساختن جلد کتاب یا چیزهای دیگر استفاده می‌کنند","lang":"en","gloss":"a type of thick paper used for making book covers or other things","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"bc0cbb036297ef57","from":"fa","text":"نوعی کاغذ ضخیم که از آن برای ساختن جلد کتاب یا چیزهای دیگر استفاده می‌کنند","lang":"it","gloss":"un tipo di carta spessa usata per fare copertine di libri o altre cose","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"00e690188a9732ac","from":"fa","text":"تفریق، کاهش (ریاضی)","lang":"ar","gloss":"طرح، تقليل (رياضيات)","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"00e690188a9732ac","from":"fa","text":"تفریق، کاهش (ریاضی)","lang":"en","gloss":"subtraction, reduction (mathematics)","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"00e690188a9732ac","from":"fa","text":"تفریق، کاهش (ریاضی)","lang":"it","gloss":"sottrazione, riduzione (matematica)","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"96dac6c830942f4b","from":"fa","text":"ناله کردن","lang":"ar","gloss":"أنين","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"96dac6c830942f4b","from":"fa","text":"ناله کردن","lang":"en","gloss":"to moan","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"96dac6c830942f4b","from":"fa","text":"ناله کردن","lang":"it","gloss":"lamentarsi","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b8cdc713434b3588","from":"fa","text":"دانه‌ای که در میان گندم روید و خوردن آن ضرر دارد","lang":"ar","gloss":"عشب ضار ينمو بين القمح ويضر أكله","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b8cdc713434b3588","from":"fa","text":"دانه‌ای که در میان گندم روید و خوردن آن ضرر دارد","lang":"en","gloss":"a weed that grows among wheat and is harmful to eat","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"b8cdc713434b3588","from":"fa","text":"دانه‌ای که در میان گندم روید و خوردن آن ضرر دارد","lang":"it","gloss":"un'erbaccia che cresce tra il grano e che è dannosa da mangiare","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"fd586d96fd1bc318","from":"fa","text":"شکافتن","lang":"ar","gloss":"شق","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"fd586d96fd1bc318","from":"fa","text":"شکافتن","lang":"en","gloss":"to split","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"fd586d96fd1bc318","from":"fa","text":"شکافتن","lang":"it","gloss":"spaccare","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"960b2e04fcefc416","from":"fa","text":"جغد","lang":"ar","gloss":"بومة","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"960b2e04fcefc416","from":"fa","text":"جغد","lang":"en","gloss":"owl","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"960b2e04fcefc416","from":"fa","text":"جغد","lang":"it","gloss":"gufo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2d22901cbeade4aa","from":"fa","text":"خیارزه","lang":"ar","gloss":"خيار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2d22901cbeade4aa","from":"fa","text":"خیارزه","lang":"en","gloss":"cucumber","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"2d22901cbeade4aa","from":"fa","text":"خیارزه","lang":"it","gloss":"cetriolo","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"32302e8c03da660b","from":"fa","text":"اختیار","lang":"ar","gloss":"حرية الاختيار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"32302e8c03da660b","from":"fa","text":"اختیار","lang":"en","gloss":"choice","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"32302e8c03da660b","from":"fa","text":"اختیار","lang":"it","gloss":"scelta","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"955f7bb9b67b00ac","from":"fa","text":"صاحب اختیار","lang":"ar","gloss":"صاحب القرار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"955f7bb9b67b00ac","from":"fa","text":"صاحب اختیار","lang":"en","gloss":"authority","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"955f7bb9b67b00ac","from":"fa","text":"صاحب اختیار","lang":"it","gloss":"autorità","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e4fa80c69ccd1cc5","from":"fa","text":"برگزیده","lang":"ar","gloss":"مختار","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e4fa80c69ccd1cc5","from":"fa","text":"برگزیده","lang":"en","gloss":"chosen","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"e4fa80c69ccd1cc5","from":"fa","text":"برگزیده","lang":"it","gloss":"scelto","model":"gemini-3.1-flash-lite","date":"2026-12-25","sig":"f4e8b1a6"}
+{"key":"4e6530fb8c0f72b9","from":"fa","text":"وسیله‌ای برای گرفتن و نگه داشتن چیزی","lang":"ar","gloss":"أداة للإمساك بشيء ما.","before":"أداة للإمساك بشيء ما وتثبيته.","hands":["gemini-3.1-flash-lite","openrouter/nvidia/nemotron-3.5-super-vl:free"],"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","sig":"bdcbc0b3"}

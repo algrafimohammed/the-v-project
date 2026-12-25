@@ -1,0 +1,72 @@
+{
+  "rule": "Glosses of the top words of each language, translated into the languages they lack, marked machine translated; a dictionary's own gloss always wins.",
+  "version": "2",
+  "top_words": 3000,
+  "glosses": 66827,
+  "glosses_done": 32219,
+  "translations": {
+    "ar": {
+      "done": 32198,
+      "asked": 66669
+    },
+    "en": {
+      "done": 279,
+      "asked": 472
+    },
+    "it": {
+      "done": 31054,
+      "asked": 65034
+    },
+    "fa": {
+      "done": 32067,
+      "asked": 66638
+    }
+  },
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
+    "gemini-flash-lite-latest",
+    "gemini-helium",
+    "groq/openai/gpt-oss-120b",
+    "groq/qwen/qwen3.8-27b",
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "checked": {
+    "ar": {
+      "acceptable": 5140,
+      "not_acceptable": 423
+    },
+    "en": {
+      "acceptable": 30,
+      "not_acceptable": 2
+    },
+    "it": {
+      "acceptable": 5018,
+      "not_acceptable": 219
+    },
+    "fa": {
+      "acceptable": 4848,
+      "not_acceptable": 612
+    }
+  },
+  "check_models": [
+    "groq/openai/gpt-oss-120b",
+    "groq/openai/gpt-oss-20b",
+    "groq/qwen/qwen3.8-27b",
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/z-ai/glm-5.3:free"
+  ],
+  "judged": {
+    "gemini": 277,
+    "checker": 254,
+    "veto": 158
+  },
+  "waiting_for_judge": 574,
+  "other_words": {
+    "glosses": 271630,
+    "glosses_done": 1170
+  }
+}

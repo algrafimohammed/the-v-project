@@ -1,0 +1,435 @@
+<script lang="ts">
+	import { tick } from 'svelte';
+	import { fill, t, type Lang, type Locale } from '#lib/i18n.ts';
+	import { displayLemma } from '#lib/data.ts';
+	import { glossOf } from '#lib/db/pack.ts';
+	import { dictionary } from '#lib/dictionary.svelte.ts';
+	import type { Hit } from '#lib/search.ts';
+	import type { Data, Entry } from '#lib/types.ts';
+	import Gloss from './Gloss.svelte';
+	import Marker from './Marker.svelte';
+	import MicButton from './MicButton.svelte';
+	import { settings } from '#lib/settings.svelte.ts';
+	import { rootView } from '#lib/rootview.svelte.ts';
+
+	/**
+	 * Editable combobox with a list popup (WAI-ARIA APG pattern, list autocomplete,
+	 * manual selection). Searches all four languages at once.
+	 */
+	let {
+		id,
+		label,
+		locale,
+		data,
+		value,
+		onselect,
+		langs,
+		hint
+	}: {
+		id: string;
+		label: string;
+		locale: Locale;
+		data: Data | null;
+		value: Entry | null;
+		onselect: (e: Entry | null) => void;
+		/** Search only these languages. */
+		langs?: Lang[];
+		/** Hint under the box; defaults to the four-language hint. */
+		hint?: string;
+	} = $props();
+
+	const m = $derived(t(locale));
+	let query = $state('');
+	let open = $state(false);
+	let active = $state(-1);
+	let editing = $state(false);
+	let announce = $state('');
+	let input: HTMLInputElement | undefined = $state();
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	// Show the chosen word in the box unless the person is typing.
+	$effect(() => {
+		if (!editing) query = value ? displayLemma(value) : '';
+	});
+
+	// Words come from the on-device dictionaries, so the list follows the typing a moment later.
+	let hits = $state<Hit[]>([]);
+	let rootHits = $state<{ root: string; v: string; pat: string | null; pos: string }[]>([]);
+	let searching = $state(false);
+	let searched = $state('');
+	/** Whether files the last search needed couldn't be reached. */
+	let missed = $state(false);
+	let pending: Promise<Hit[]> | null = null;
+	let seq = 0;
+	function runSearch(q: string): Promise<Hit[]> {
+		const mine = ++seq;
+		searching = true;
+		const p = dictionary.search(q, langs ?? undefined).then((got) => {
+			if (mine === seq) {
+				keepingRow(() => (hits = got.hits));
+				missed = got.missed;
+				searched = q;
+				searching = false;
+			}
+			return got.hits;
+		});
+		// An Arabic word the dictionaries don't have: its root, as the analyzer reads it.
+		const arabic = !langs || langs.includes('ar');
+		if (!arabic || q !== searched) rootHits = [];
+		if (arabic)
+			dictionary.rootsOf(q).then((r) => {
+				if (mine === seq) keepingRow(() => (rootHits = r.slice(0, 3)));
+			});
+		pending = p;
+		return p;
+	}
+	let debounce: ReturnType<typeof setTimeout> | undefined;
+	// Only whether words can be read matters here, not each word that arrives.
+	const haveData = $derived(!!data);
+	// A dictionary that finishes downloading may have more words: search again.
+	const dbs = $derived(Object.values(dictionary.langs).map((l) => l.db).join());
+	$effect(() => {
+		void dbs;
+		const q = query.trim();
+		if (!haveData || !editing || !q) {
+			seq++;
+			hits = [];
+			rootHits = [];
+			searched = '';
+			searching = false;
+			return;
+		}
+		clearTimeout(debounce);
+		debounce = setTimeout(() => runSearch(q), 90);
+		return () => clearTimeout(debounce);
+	});
+	/**
+	 * What the list shows. When a word fits what was typed exactly, words come first; when none does, the
+	 * root of the Arabic word typed is the closest thing there is, so it comes before the near matches.
+	 */
+	type Row = { hit: Hit; root?: undefined } | { root: (typeof rootHits)[number]; hit?: undefined };
+	const rows = $derived.by((): Row[] => {
+		const words = hits.map((hit): Row => ({ hit }));
+		const roots = rootHits.map((root): Row => ({ root }));
+		// A phrase that only has the word in it (ناطحة سحاب for ناطحة) is not that word.
+		const phrase = /\s/.test(searched);
+		return hits.some((h) => h.score >= 100 && (phrase || !/\s/.test(h.entry.lemma))) ? [...words, ...roots] : [...roots, ...words];
+	});
+	const total = $derived(rows.length);
+	const rowKey = (r: Row) => (r.hit ? r.hit.entry.id : `${r.root!.root}|${r.root!.v}|${r.root!.pat}`);
+	/** Words and roots arrive one after the other and can change places: the highlight stays on its own row. */
+	function keepingRow(change: () => void) {
+		const on = rows[active];
+		change();
+		if (on) active = rows.findIndex((r) => rowKey(r) === rowKey(on));
+	}
+	function take(row: Row | undefined) {
+		if (row?.hit) choose(row.hit.entry);
+		else if (row?.root) openRoot(row.root);
+	}
+	const expanded = $derived(open && total > 0);
+	const stillLoading = $derived(dictionary.downloading(langs ?? undefined));
+	const showNoResults = $derived(editing && !!data && !searching && searched === query.trim() && query.trim().length > 0 && total === 0);
+
+	function firstGloss(e: Entry) {
+		return glossOf(data?.concepts[e.senses[0]?.concept], locale, { original: settings.showOriginal });
+	}
+
+	/** Words spoken into the box are searched as if typed. */
+	function heard(text: string) {
+		if (input) input.value = text;
+		input?.dispatchEvent(new Event('input', { bubbles: true }));
+		input?.focus();
+	}
+
+	function oninput(ev: Event) {
+		query = (ev.currentTarget as HTMLInputElement).value;
+		editing = true;
+		open = true;
+		active = -1;
+		clearTimeout(timer);
+		// Wait for a pause in typing before announcing the count, so screen readers are not flooded.
+		timer = setTimeout(async () => {
+			const q = query.trim();
+			if (!q) return (announce = '');
+			const found = searched === q ? hits : await (pending ?? runSearch(q));
+			if (query.trim() === q) announce = found.length ? m.results(found.length) : missed ? m.loadError : m.noResults;
+		}, 500);
+	}
+
+	function choose(e: Entry) {
+		editing = false;
+		open = false;
+		active = -1;
+		announce = '';
+		onselect(e);
+		query = displayLemma(e);
+	}
+
+	export function focus() {
+		input?.focus();
+	}
+
+	/** Start with a suggested word typed in and highlighted; Enter takes it, typing replaces it. */
+	export async function suggest(e: Entry) {
+		query = displayLemma(e);
+		editing = true;
+		open = true;
+		await tick();
+		input?.focus();
+		input?.select();
+		announce = m.suggested(displayLemma(e));
+		// Highlight the suggestion once the list arrives, unless the person has typed on since.
+		const q = query.trim();
+		await runSearch(q);
+		if (editing && query.trim() === q) active = Math.max(0, rows.findIndex((r) => r.hit?.entry.id === e.id));
+	}
+
+	function openRoot(r: { root: string; v: string; pat: string | null; pos: string }) {
+		open = false;
+		active = -1;
+		rootView.open(r.root, { v: r.v, pat: r.pat, pos: r.pos }, input);
+	}
+
+	function clear() {
+		editing = false;
+		open = false;
+		query = '';
+		announce = '';
+		onselect(null);
+		input?.focus();
+	}
+
+	function onkeydown(ev: KeyboardEvent) {
+		switch (ev.key) {
+			case 'ArrowDown':
+				ev.preventDefault();
+				if (!editing && query) editing = true;
+				open = true;
+				if (!ev.altKey && total) active = (active + 1) % total;
+				break;
+			case 'ArrowUp':
+				ev.preventDefault();
+				open = true;
+				if (total) active = active <= 0 ? total - 1 : active - 1;
+				break;
+			case 'Enter': {
+				// Forgiving: with nothing highlighted, Enter takes the best match, also when the
+				// list hasn't caught up with the typing yet.
+				const q = query.trim();
+				if (!editing || !q) break;
+				ev.preventDefault();
+				if (searched === q && total) {
+					take(rows[expanded && active >= 0 ? active : 0]);
+					break;
+				}
+				runSearch(q).then((found) => {
+					if (found.length && editing && query.trim() === q) take(rows[0]);
+				});
+				break;
+			}
+			case 'Escape':
+				if (expanded) {
+					ev.preventDefault();
+					open = false;
+					active = -1;
+				} else if (editing) {
+					ev.preventDefault();
+					editing = false;
+					query = value ? displayLemma(value) : '';
+				}
+				break;
+			case 'Tab':
+				open = false;
+				break;
+		}
+	}
+
+	function onfocusout(ev: FocusEvent) {
+		const next = ev.relatedTarget as Node | null;
+		if (!next || !(ev.currentTarget as HTMLElement).contains(next)) {
+			open = false;
+			active = -1;
+		}
+	}
+
+	$effect(() => {
+		if (active >= 0) document.getElementById(`${id}-opt-${active}`)?.scrollIntoView({ block: 'nearest' });
+	});
+</script>
+
+<div class="picker" {onfocusout}>
+	<label class="field-label" for={id}>{label}</label>
+	<div class="box">
+		<input
+			{id}
+			bind:this={input}
+			type="text"
+			role="combobox"
+			dir="auto"
+			autocomplete="off"
+			autocapitalize="none"
+			spellcheck="false"
+			aria-autocomplete="list"
+			aria-expanded={expanded}
+			aria-controls="{id}-list"
+			aria-activedescendant={expanded && active >= 0 ? `${id}-opt-${active}` : undefined}
+			aria-describedby="{id}-hint{showNoResults ? ` ${id}-none` : ''}"
+			value={query}
+			{oninput}
+			{onkeydown}
+			onfocus={() => {
+				if (editing && hits.length) open = true;
+			}}
+		/>
+		<MicButton lang={langs?.length === 1 ? langs[0] : locale} {locale} ontext={heard} onstate={(s) => (announce = s)} />
+		{#if query || value}
+			<button type="button" class="clear" aria-label={m.clear(label)} onclick={clear}>
+				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+					<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+				</svg>
+			</button>
+		{/if}
+		<ul id="{id}-list" role="listbox" aria-label={label} class="list" hidden={!expanded}>
+			<!-- Options are reached from the text box with the arrow keys (aria-activedescendant), as in the APG combobox pattern, so they take clicks only. -->
+			{#each rows as row, i (row.hit ? row.hit.entry.id : `root:${row.root.root}:${row.root.v}:${row.root.pat ?? ''}`)}
+				<!-- svelte-ignore a11y_click_events_have_key_events -->
+				<li
+					id="{id}-opt-{i}"
+					role="option"
+					aria-selected={i === active}
+					class:rootopt={!!row.root}
+					class:active={i === active}
+					onmousedown={(ev) => ev.preventDefault()}
+					onclick={() => take(row)}
+				>
+					{#if row.hit}
+						{@const hit = row.hit}
+						{@const g = firstGloss(hit.entry)}
+						<span class="line1">
+							{#if hit.fuzzy}<span class="dym">{m.didYouMean}</span>{/if}
+							<bdi class="hw" lang={hit.entry.lang}>{displayLemma(hit.entry)}</bdi>
+							<span class="meta">{m.langName[hit.entry.lang]} · {m.pos[hit.entry.pos as keyof typeof m.pos] ?? hit.entry.pos}</span>
+						</span>
+						<span class="line2"><Gloss text={g.text} {locale} lang={g.lang} />{#each g.marks ?? [] as mk (mk)}<Marker kind={mk} {locale} />{/each}</span>
+					{:else}
+						{@const r = row.root}
+						<span class="line1">
+							<bdi class="hw" lang="ar" dir="rtl">{r.v}</bdi>
+							{#if r.pat}<bdi lang="ar" dir="rtl" class="rp">{r.pat}</bdi>{/if}
+							<span class="rm">{m.analyzerMark}</span>
+						</span>
+						<span class="line2 rr">{fill(m.showRoot, { r: '' })}<bdi lang="ar" dir="rtl">{r.root}</bdi></span>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	</div>
+	<p id="{id}-hint" class="hint">{hint ?? m.searchHint} <span class="sr-only">{m.comboHelp}</span></p>
+	{#if showNoResults}
+		<p id="{id}-none" class="none">
+			{#if missed}{m.loadError}
+				<button type="button" class="btn" onclick={() => runSearch(query.trim())}>{m.retry}</button>{:else}{m.noResults}{/if}{#if stillLoading.length}
+				{' '}{m.stillDownloading(stillLoading.map((l) => m.langName[l]))}{/if}
+		</p>
+	{/if}
+	<p class="sr-only" role="status">{announce}</p>
+</div>
+
+<style>
+	.picker {
+		min-width: 0;
+	}
+	.box {
+		position: relative;
+	}
+	input {
+		/* The text box follows the typed script (dir=auto), so keep room for the clear button on both sides. */
+		padding-left: 3rem;
+		padding-right: 3rem;
+		font-size: 1.1rem;
+	}
+	.clear {
+		position: absolute;
+		inset-inline-end: 2px;
+		inset-block-start: 2px;
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		border: 0;
+		background: transparent;
+		border-radius: var(--radius);
+		cursor: pointer;
+		color: var(--muted);
+	}
+	.clear:hover {
+		color: var(--text);
+		background: var(--chip-bg);
+	}
+	.list {
+		position: absolute;
+		z-index: 5;
+		inset-inline: 0;
+		inset-block-start: calc(100% + 4px);
+		max-height: min(22rem, 60vh);
+		overflow-y: auto;
+		margin: 0;
+		padding: 0.25rem;
+		list-style: none;
+		background: var(--surface);
+		border: 2px solid var(--border);
+		border-radius: var(--radius);
+		box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+	}
+	.list[hidden] {
+		display: none;
+	}
+	[role='option'] {
+		display: flex;
+		flex-direction: column;
+		min-height: 48px;
+		padding: 0.4rem 0.6rem;
+		border-radius: 0.4rem;
+		cursor: pointer;
+		border: 2px solid transparent;
+	}
+	[role='option']:hover {
+		background: var(--chip-bg);
+	}
+	[role='option'].active {
+		background: var(--chip-bg);
+		border-color: var(--focus);
+	}
+	.line1 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+	.meta,
+	.line2 {
+		color: var(--muted);
+		font-size: 0.9em;
+	}
+	.dym {
+		font-size: 0.85em;
+		font-weight: 700;
+		color: var(--use-text);
+	}
+	.none {
+		margin: 0.35rem 0 0;
+		font-weight: 600;
+	}
+	.rootopt:not(:first-child) {
+		border-top: 1px dashed var(--border);
+	}
+	.rp,
+	.rm {
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+	.rr {
+		color: var(--accent);
+	}
+</style>

@@ -1,0 +1,888 @@
+{
+  "description": "The prototype's 50 word groups. Each group lists the entries chosen in each language.",
+  "groups": [
+    {
+      "group": "eye",
+      "entries": {
+        "ar": [
+          "ar:عين"
+        ],
+        "en": [
+          "en:eye",
+          "en:spring"
+        ],
+        "it": [
+          "it:occhio",
+          "it:sorgente"
+        ],
+        "fa": [
+          "fa:چشم",
+          "fa:چشمه"
+        ]
+      }
+    },
+    {
+      "group": "hand",
+      "entries": {
+        "ar": [
+          "ar:يد"
+        ],
+        "en": [
+          "en:hand"
+        ],
+        "it": [
+          "it:mano"
+        ],
+        "fa": [
+          "fa:دست"
+        ]
+      }
+    },
+    {
+      "group": "head",
+      "entries": {
+        "ar": [
+          "ar:رأس"
+        ],
+        "en": [
+          "en:head"
+        ],
+        "it": [
+          "it:testa"
+        ],
+        "fa": [
+          "fa:سر"
+        ]
+      }
+    },
+    {
+      "group": "heart",
+      "entries": {
+        "ar": [
+          "ar:قلب"
+        ],
+        "en": [
+          "en:heart"
+        ],
+        "it": [
+          "it:cuore"
+        ],
+        "fa": [
+          "fa:دل",
+          "fa:قلب"
+        ]
+      }
+    },
+    {
+      "group": "tongue",
+      "entries": {
+        "ar": [
+          "ar:لسان"
+        ],
+        "en": [
+          "en:tongue"
+        ],
+        "it": [
+          "it:lingua"
+        ],
+        "fa": [
+          "fa:زبان"
+        ]
+      }
+    },
+    {
+      "group": "mouth",
+      "entries": {
+        "ar": [
+          "ar:فم"
+        ],
+        "en": [
+          "en:mouth"
+        ],
+        "it": [
+          "it:bocca"
+        ],
+        "fa": [
+          "fa:دهان"
+        ]
+      }
+    },
+    {
+      "group": "sun",
+      "entries": {
+        "ar": [
+          "ar:شمس"
+        ],
+        "en": [
+          "en:sun"
+        ],
+        "it": [
+          "it:sole"
+        ],
+        "fa": [
+          "fa:خورشید",
+          "fa:آفتاب"
+        ]
+      }
+    },
+    {
+      "group": "moon",
+      "entries": {
+        "ar": [
+          "ar:قمر"
+        ],
+        "en": [
+          "en:moon"
+        ],
+        "it": [
+          "it:luna"
+        ],
+        "fa": [
+          "fa:ماه"
+        ]
+      }
+    },
+    {
+      "group": "star",
+      "entries": {
+        "ar": [
+          "ar:نجم"
+        ],
+        "en": [
+          "en:star"
+        ],
+        "it": [
+          "it:stella"
+        ],
+        "fa": [
+          "fa:ستاره"
+        ]
+      }
+    },
+    {
+      "group": "sky",
+      "entries": {
+        "ar": [
+          "ar:سماء"
+        ],
+        "en": [
+          "en:sky"
+        ],
+        "it": [
+          "it:cielo"
+        ],
+        "fa": [
+          "fa:آسمان"
+        ]
+      }
+    },
+    {
+      "group": "earth",
+      "entries": {
+        "ar": [
+          "ar:أرض"
+        ],
+        "en": [
+          "en:earth"
+        ],
+        "it": [
+          "it:terra"
+        ],
+        "fa": [
+          "fa:زمین"
+        ]
+      }
+    },
+    {
+      "group": "water",
+      "entries": {
+        "ar": [
+          "ar:ماء"
+        ],
+        "en": [
+          "en:water"
+        ],
+        "it": [
+          "it:acqua"
+        ],
+        "fa": [
+          "fa:آب"
+        ]
+      }
+    },
+    {
+      "group": "fire",
+      "entries": {
+        "ar": [
+          "ar:نار"
+        ],
+        "en": [
+          "en:fire"
+        ],
+        "it": [
+          "it:fuoco"
+        ],
+        "fa": [
+          "fa:آتش"
+        ]
+      }
+    },
+    {
+      "group": "light",
+      "entries": {
+        "ar": [
+          "ar:نور",
+          "ar:ضوء"
+        ],
+        "en": [
+          "en:light"
+        ],
+        "it": [
+          "it:luce"
+        ],
+        "fa": [
+          "fa:نور"
+        ]
+      }
+    },
+    {
+      "group": "day",
+      "entries": {
+        "ar": [
+          "ar:يوم",
+          "ar:نهار"
+        ],
+        "en": [
+          "en:day"
+        ],
+        "it": [
+          "it:giorno"
+        ],
+        "fa": [
+          "fa:روز"
+        ]
+      }
+    },
+    {
+      "group": "time",
+      "entries": {
+        "ar": [
+          "ar:وقت"
+        ],
+        "en": [
+          "en:time"
+        ],
+        "it": [
+          "it:tempo"
+        ],
+        "fa": [
+          "fa:وقت",
+          "fa:زمان"
+        ]
+      }
+    },
+    {
+      "group": "house",
+      "entries": {
+        "ar": [
+          "ar:بيت"
+        ],
+        "en": [
+          "en:house"
+        ],
+        "it": [
+          "it:casa"
+        ],
+        "fa": [
+          "fa:خانه",
+          "fa:بیت"
+        ]
+      }
+    },
+    {
+      "group": "door",
+      "entries": {
+        "ar": [
+          "ar:باب"
+        ],
+        "en": [
+          "en:door"
+        ],
+        "it": [
+          "it:porta"
+        ],
+        "fa": [
+          "fa:در"
+        ]
+      }
+    },
+    {
+      "group": "way",
+      "entries": {
+        "ar": [
+          "ar:طريق"
+        ],
+        "en": [
+          "en:way"
+        ],
+        "it": [
+          "it:strada"
+        ],
+        "fa": [
+          "fa:راه"
+        ]
+      }
+    },
+    {
+      "group": "world",
+      "entries": {
+        "ar": [
+          "ar:عالم:1",
+          "ar:عالم:2"
+        ],
+        "en": [
+          "en:world"
+        ],
+        "it": [
+          "it:mondo"
+        ],
+        "fa": [
+          "fa:جهان",
+          "fa:دنیا"
+        ]
+      }
+    },
+    {
+      "group": "key",
+      "entries": {
+        "ar": [
+          "ar:مفتاح"
+        ],
+        "en": [
+          "en:key"
+        ],
+        "it": [
+          "it:chiave"
+        ],
+        "fa": [
+          "fa:کلید"
+        ]
+      }
+    },
+    {
+      "group": "letter",
+      "entries": {
+        "ar": [
+          "ar:حرف",
+          "ar:رسالة"
+        ],
+        "en": [
+          "en:letter"
+        ],
+        "it": [
+          "it:lettera"
+        ],
+        "fa": [
+          "fa:حرف",
+          "fa:نامه"
+        ]
+      }
+    },
+    {
+      "group": "word",
+      "entries": {
+        "ar": [
+          "ar:كلمة"
+        ],
+        "en": [
+          "en:word"
+        ],
+        "it": [
+          "it:parola"
+        ],
+        "fa": [
+          "fa:کلمه"
+        ]
+      }
+    },
+    {
+      "group": "book",
+      "entries": {
+        "ar": [
+          "ar:كتاب"
+        ],
+        "en": [
+          "en:book"
+        ],
+        "it": [
+          "it:libro"
+        ],
+        "fa": [
+          "fa:کتاب"
+        ]
+      }
+    },
+    {
+      "group": "paper",
+      "entries": {
+        "ar": [
+          "ar:ورق"
+        ],
+        "en": [
+          "en:paper"
+        ],
+        "it": [
+          "it:carta"
+        ],
+        "fa": [
+          "fa:کاغذ"
+        ]
+      }
+    },
+    {
+      "group": "leaf",
+      "entries": {
+        "ar": [
+          "ar:ورقة"
+        ],
+        "en": [
+          "en:leaf"
+        ],
+        "it": [
+          "it:foglia",
+          "it:foglio"
+        ],
+        "fa": [
+          "fa:برگ"
+        ]
+      }
+    },
+    {
+      "group": "school",
+      "entries": {
+        "ar": [
+          "ar:مدرسة"
+        ],
+        "en": [
+          "en:school"
+        ],
+        "it": [
+          "it:scuola"
+        ],
+        "fa": [
+          "fa:مدرسه"
+        ]
+      }
+    },
+    {
+      "group": "bread",
+      "entries": {
+        "ar": [
+          "ar:خبز"
+        ],
+        "en": [
+          "en:bread"
+        ],
+        "it": [
+          "it:pane"
+        ],
+        "fa": [
+          "fa:نان"
+        ]
+      }
+    },
+    {
+      "group": "salt",
+      "entries": {
+        "ar": [
+          "ar:ملح"
+        ],
+        "en": [
+          "en:salt"
+        ],
+        "it": [
+          "it:sale"
+        ],
+        "fa": [
+          "fa:نمک"
+        ]
+      }
+    },
+    {
+      "group": "sweet",
+      "entries": {
+        "ar": [
+          "ar:حلو"
+        ],
+        "en": [
+          "en:sweet"
+        ],
+        "it": [
+          "it:dolce"
+        ],
+        "fa": [
+          "fa:شیرین"
+        ]
+      }
+    },
+    {
+      "group": "bitter",
+      "entries": {
+        "ar": [
+          "ar:مر"
+        ],
+        "en": [
+          "en:bitter"
+        ],
+        "it": [
+          "it:amaro"
+        ],
+        "fa": [
+          "fa:تلخ"
+        ]
+      }
+    },
+    {
+      "group": "hot",
+      "entries": {
+        "ar": [
+          "ar:حار"
+        ],
+        "en": [
+          "en:hot"
+        ],
+        "it": [
+          "it:caldo"
+        ],
+        "fa": [
+          "fa:گرم:1",
+          "fa:گرم:2"
+        ]
+      }
+    },
+    {
+      "group": "cold",
+      "entries": {
+        "ar": [
+          "ar:بارد"
+        ],
+        "en": [
+          "en:cold"
+        ],
+        "it": [
+          "it:freddo"
+        ],
+        "fa": [
+          "fa:سرد"
+        ]
+      }
+    },
+    {
+      "group": "big",
+      "entries": {
+        "ar": [
+          "ar:كبير"
+        ],
+        "en": [
+          "en:big"
+        ],
+        "it": [
+          "it:grande"
+        ],
+        "fa": [
+          "fa:بزرگ"
+        ]
+      }
+    },
+    {
+      "group": "small",
+      "entries": {
+        "ar": [
+          "ar:صغير"
+        ],
+        "en": [
+          "en:small"
+        ],
+        "it": [
+          "it:piccolo"
+        ],
+        "fa": [
+          "fa:کوچک"
+        ]
+      }
+    },
+    {
+      "group": "good",
+      "entries": {
+        "ar": [
+          "ar:جيد",
+          "ar:حسن"
+        ],
+        "en": [
+          "en:good"
+        ],
+        "it": [
+          "it:buono"
+        ],
+        "fa": [
+          "fa:خوب"
+        ]
+      }
+    },
+    {
+      "group": "new",
+      "entries": {
+        "ar": [
+          "ar:جديد"
+        ],
+        "en": [
+          "en:new"
+        ],
+        "it": [
+          "it:nuovo"
+        ],
+        "fa": [
+          "fa:تازه",
+          "fa:نو"
+        ]
+      }
+    },
+    {
+      "group": "take",
+      "entries": {
+        "ar": [
+          "ar:أخذ"
+        ],
+        "en": [
+          "en:take"
+        ],
+        "it": [
+          "it:prendere"
+        ],
+        "fa": [
+          "fa:گرفتن"
+        ]
+      }
+    },
+    {
+      "group": "eat",
+      "entries": {
+        "ar": [
+          "ar:أكل"
+        ],
+        "en": [
+          "en:eat"
+        ],
+        "it": [
+          "it:mangiare"
+        ],
+        "fa": [
+          "fa:خوردن"
+        ]
+      }
+    },
+    {
+      "group": "drink",
+      "entries": {
+        "ar": [
+          "ar:شرب"
+        ],
+        "en": [
+          "en:drink"
+        ],
+        "it": [
+          "it:bere"
+        ],
+        "fa": [
+          "fa:نوشیدن"
+        ]
+      }
+    },
+    {
+      "group": "hear",
+      "entries": {
+        "ar": [
+          "ar:سمع"
+        ],
+        "en": [
+          "en:hear"
+        ],
+        "it": [
+          "it:sentire"
+        ],
+        "fa": [
+          "fa:شنیدن"
+        ]
+      }
+    },
+    {
+      "group": "know",
+      "entries": {
+        "ar": [
+          "ar:عرف",
+          "ar:علم"
+        ],
+        "en": [
+          "en:know"
+        ],
+        "it": [
+          "it:sapere",
+          "it:conoscere"
+        ],
+        "fa": [
+          "fa:دانستن",
+          "fa:شناختن"
+        ]
+      }
+    },
+    {
+      "group": "play",
+      "entries": {
+        "ar": [
+          "ar:لعب",
+          "ar:عزف"
+        ],
+        "en": [
+          "en:play"
+        ],
+        "it": [
+          "it:giocare",
+          "it:suonare"
+        ],
+        "fa": [
+          "fa:بازی کردن",
+          "fa:نواختن"
+        ]
+      }
+    },
+    {
+      "group": "glass",
+      "entries": {
+        "ar": [
+          "ar:زجاج"
+        ],
+        "en": [
+          "en:glass"
+        ],
+        "it": [
+          "it:vetro",
+          "it:bicchiere"
+        ],
+        "fa": [
+          "fa:شیشه"
+        ]
+      }
+    },
+    {
+      "group": "cup",
+      "entries": {
+        "ar": [
+          "ar:كأس"
+        ],
+        "en": [
+          "en:cup"
+        ],
+        "it": [
+          "it:tazza",
+          "it:coppa"
+        ],
+        "fa": [
+          "fa:فنجان",
+          "fa:جام"
+        ]
+      }
+    },
+    {
+      "group": "mother",
+      "entries": {
+        "ar": [
+          "ar:أم:1",
+          "ar:أم:2"
+        ],
+        "en": [
+          "en:mother"
+        ],
+        "it": [
+          "it:madre"
+        ],
+        "fa": [
+          "fa:مادر"
+        ]
+      }
+    },
+    {
+      "group": "friend",
+      "entries": {
+        "ar": [
+          "ar:صديق"
+        ],
+        "en": [
+          "en:friend"
+        ],
+        "it": [
+          "it:amico"
+        ],
+        "fa": [
+          "fa:دوست"
+        ]
+      }
+    },
+    {
+      "group": "peace",
+      "entries": {
+        "ar": [
+          "ar:سلام"
+        ],
+        "en": [
+          "en:peace",
+          "en:hello"
+        ],
+        "it": [
+          "it:pace",
+          "it:ciao"
+        ],
+        "fa": [
+          "fa:صلح",
+          "fa:سلام"
+        ]
+      }
+    },
+    {
+      "group": "meal",
+      "entries": {
+        "ar": [
+          "ar:بالهناء والشفاء"
+        ],
+        "en": [
+          "en:enjoy your meal"
+        ],
+        "it": [
+          "it:buon appetito"
+        ],
+        "fa": [
+          "fa:نوش جان"
+        ]
+      }
+    },
+    {
+      "group": "please",
+      "entries": {
+        "en": [
+          "en:please"
+        ],
+        "it": [
+          "it:prego",
+          "it:per favore"
+        ],
+        "ar": [
+          "ar:تفضل",
+          "ar:من فضلك"
+        ],
+        "fa": [
+          "fa:بفرمایید",
+          "fa:لطفاً"
+        ]
+      }
+    }
+  ]
+}

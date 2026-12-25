@@ -1,0 +1,702 @@
+<script lang="ts">
+	import { onMount, tick } from 'svelte';
+	import { page } from '$app/state';
+	import { siteBase } from '#lib/base.ts';
+	import { browser, dev } from '$app/env';
+	import { AUTONYM, LOCALES, LOCALE_DIR, t, type Locale } from '#lib/i18n.ts';
+	import { dictionary } from '#lib/dictionary.svelte.ts';
+	import { prefs, type Screen } from '#lib/prefs.svelte.ts';
+	import { saved } from '#lib/saved.svelte.ts';
+	import { settings } from '#lib/settings.svelte.ts';
+	import AdvancedSettings from '#lib/components/AdvancedSettings.svelte';
+	import RootCard from '#lib/components/RootCard.svelte';
+	import '@fontsource-variable/noto-naskh-arabic';
+	import '@fontsource-variable/vazirmatn';
+	// Fonts for the font choice in the settings; each downloads only when it is chosen.
+	import '@fontsource-variable/noto-sans-arabic';
+	import '@fontsource/amiri/400.css';
+	import '@fontsource/amiri/700.css';
+	import '@fontsource/atkinson-hyperlegible/400.css';
+	import '@fontsource/atkinson-hyperlegible/700.css';
+	import { look } from '#lib/look.svelte.ts';
+	import { emerge, pop } from '#lib/motion.ts';
+	import '../../app.css';
+	import '#lib/canvas.css';
+
+	const base = siteBase();
+
+	let { data, children } = $props();
+	const locale = $derived(data.locale as Locale);
+	const m = $derived(t(locale));
+	const dir = $derived(LOCALE_DIR[locale]);
+
+	// The page's own path, from its language on. (Not cut by the length of `base`: that is a relative path while the pages are prebuilt.)
+	const here = $derived(page.url.pathname.slice(page.url.pathname.indexOf(`/${locale}/`)));
+	// Path after the locale, so the language switch keeps you on the same page.
+	const rest = $derived(here.split('/').slice(2).join('/'));
+	const search = $derived(browser ? page.url.search : '');
+	// The three functions are canvas pages: no page padding, the plane fills the main area.
+	// A saved item open on its own screen is a canvas page too.
+	const isCanvas = $derived(
+		[`/${locale}/`, `/${locale}/across/`, `/${locale}/meaning/`, `/${locale}/canvas/`].includes(here) ||
+			(here === `/${locale}/saved/` && browser && (saved.held?.id ?? '') === page.url.searchParams.get('open')) ||
+			(here === `/${locale}/saved/` && browser && saved.items.some((x) => x.id === page.url.searchParams.get('open')))
+	);
+
+	type Item = { href: string; label: string; icon: string; screen?: Screen };
+	const nav = $derived<Item[][]>([
+		[
+			{ href: `/${locale}/`, label: m.navCompare, icon: 'compare', screen: 'compare' },
+			{ href: `/${locale}/across/`, label: m.navAcross, icon: 'across', screen: 'across' },
+			{ href: `/${locale}/canvas/`, label: m.navCanvas, icon: 'canvas', screen: 'canvas' }
+		],
+		[
+			{ href: `/${locale}/saved/`, label: m.navSaved, icon: 'saved' },
+			{ href: `/${locale}/languages/`, label: m.navLanguages, icon: 'languages' },
+			{ href: `/${locale}/about/`, label: m.navAbout, icon: 'about' }
+		]
+	]);
+	// Going back to a canvas brings back what was on it.
+	const linkFor = (item: Item) => `${base}${item.href}${item.screen && here !== item.href ? prefs.restore(item.screen) : ''}`;
+	let advanced: AdvancedSettings | undefined = $state();
+	let advBtn: HTMLButtonElement | undefined = $state();
+
+	// Collapsed: an icon rail. On small screens the open menu covers the page and closes after a choice.
+	// Known from the start in the browser, so the menu doesn't open and slide shut as the page loads; until this
+	// script has loaded, data-nav from app.html keeps it closed.
+	const NARROW = '(max-width: 640px)';
+	const keptShut = () => {
+		try {
+			return localStorage.getItem('nav-collapsed') === '1';
+		} catch {
+			return false; // private mode
+		}
+	};
+	let narrow = $state(browser && matchMedia(NARROW).matches);
+	let collapsed = $state(browser && (matchMedia(NARROW).matches || keptShut()));
+	let toggleBtn: HTMLButtonElement | undefined = $state();
+
+	onMount(() => {
+		delete document.documentElement.dataset.nav;
+		saved.load();
+		prefs.load();
+		settings.load();
+		look.load();
+		keepOffline();
+		const mq = matchMedia(NARROW);
+		const apply = () => {
+			narrow = mq.matches;
+			collapsed = narrow || keptShut();
+		};
+		mq.addEventListener('change', apply);
+		return () => mq.removeEventListener('change', apply);
+	});
+
+	/** Starts the service worker, which keeps the site on the device: after what the page itself needs, so it never waits behind it. */
+	async function keepOffline() {
+		if (dev || !('serviceWorker' in navigator)) return;
+		if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true }));
+		await dictionary.settled();
+		navigator.serviceWorker.register(`${base}/service-worker.js`, { type: 'module' }).catch(() => {});
+	}
+
+	function toggle() {
+		collapsed = !collapsed;
+		settingsOpen = false;
+		langsOpen = false;
+		if (!narrow) {
+			try {
+				localStorage.setItem('nav-collapsed', collapsed ? '1' : '0');
+			} catch {
+				/* private mode */
+			}
+		}
+	}
+
+	// Dark is the default; the choice is kept on this device. app.html applies it before the first paint.
+	const toggleTheme = () => look.setDark(!look.dark);
+
+	function closeOverlay() {
+		if (narrow && !collapsed) collapsed = true;
+	}
+
+	// The server sets <html lang dir>; after in-app navigation to another language, update them here.
+	// The page frame itself stays left to right in every language; only the text inside follows the language.
+	$effect(() => {
+		document.documentElement.lang = locale;
+		document.documentElement.dir = LOCALE_DIR[locale];
+	});
+
+	function remember(l: Locale) {
+		try {
+			localStorage.setItem('locale', l);
+		} catch {
+			/* private mode: nothing to keep */
+		}
+		settingsOpen = false;
+		langsOpen = false;
+		closeOverlay();
+	}
+
+	// Settings: three small buttons. The open menu shows them in a row; the collapsed rail has a gear that opens them.
+	let settingsOpen = $state(false);
+	let langsOpen = $state(false);
+	let gearBtn: HTMLButtonElement | undefined = $state();
+	let langBtn: HTMLButtonElement | undefined = $state();
+	let firstSetting: HTMLButtonElement | undefined = $state();
+	const siteLangs = $derived(prefs.shown(LOCALES).includes(locale) ? prefs.shown(LOCALES) : [locale, ...prefs.shown(LOCALES)]);
+
+	/** Where each settings button comes from: the gear, below them in the narrow menu and at the start of the row in the open one. */
+	const away = (i: number) => (collapsed ? { x: 0, y: (3 - i) * 46, i: 2 - i } : { x: -i * 60, y: 0, i });
+
+	async function toggleSettings() {
+		settingsOpen = !settingsOpen;
+		langsOpen = false;
+		if (settingsOpen) {
+			await tick();
+			firstSetting?.focus();
+		}
+	}
+	async function toggleLangs() {
+		langsOpen = !langsOpen;
+		if (langsOpen) {
+			await tick();
+			document.querySelector<HTMLElement>('#site-langs a')?.focus();
+		}
+	}
+	function onwindowkey(ev: KeyboardEvent) {
+		if (ev.key !== 'Escape') return;
+		if (langsOpen) {
+			langsOpen = false;
+			langBtn?.focus();
+		} else if (settingsOpen) {
+			settingsOpen = false;
+			gearBtn?.focus();
+		} else if (narrow && !collapsed) {
+			collapsed = true;
+			toggleBtn?.focus();
+		}
+	}
+	function onwindowdown(ev: PointerEvent) {
+		if ((settingsOpen || langsOpen) && !(ev.target as Element).closest('.settings, dialog')) {
+			settingsOpen = false;
+			langsOpen = false;
+		}
+	}
+</script>
+
+<svelte:head>
+	{#each LOCALES as l (l)}
+		<link rel="alternate" hreflang={l} href="{base}/{l}/{rest}" />
+	{/each}
+</svelte:head>
+
+<svelte:window onkeydown={onwindowkey} onpointerdown={onwindowdown} />
+
+<a class="skip" href="#main" {dir}>{m.skip}</a>
+
+<div class="shell" class:collapsed class:narrow dir="ltr">
+	<aside class="sidebar" aria-label={m.menu}>
+		<div class="brand-row">
+			<a class="brand" href="{base}/{locale}/" aria-label={collapsed ? m.siteName : undefined} onclick={closeOverlay}>
+				<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+					<circle cx="12" cy="16" r="9" />
+					<circle cx="20" cy="16" r="9" />
+				</svg>
+				<span class="label" {dir}>{m.siteName}</span>
+			</a>
+			<button
+				type="button"
+				class="rail-btn toggle"
+				bind:this={toggleBtn}
+				aria-expanded={!collapsed}
+				aria-label={collapsed ? m.expandNav : m.collapseNav}
+				onclick={toggle}
+			>
+				<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+					{#if collapsed}
+						<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+					{:else}
+						<path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+					{/if}
+				</svg>
+				<span class="tip" aria-hidden="true" {dir}>{collapsed ? m.expandNav : m.collapseNav}</span>
+			</button>
+		</div>
+
+		<nav aria-label={m.navLabel}>
+			{#each nav as list, gi (gi)}
+				<ul class="nav" class:more={gi > 0}>
+					{#each list as item (item.href)}
+						<li>
+							<a
+								href={linkFor(item)}
+								aria-current={here === item.href ? 'page' : undefined}
+								aria-label={collapsed ? item.label : undefined}
+								onclick={closeOverlay}
+							>
+								<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+									{#if item.icon === 'compare'}
+										<circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+										<circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+									{:else if item.icon === 'across'}
+										<circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
+										<circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7" />
+										<circle cx="20" cy="15.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7" />
+										<circle cx="4" cy="15.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7" />
+									{:else if item.icon === 'meaning'}
+										<circle cx="7.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+										<circle cx="16.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+										<circle cx="7.5" cy="16.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+										<circle cx="16.5" cy="16.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+										<circle cx="12" cy="12" r="2" fill="currentColor" />
+									{:else if item.icon === 'canvas'}
+										<!-- A study board on its stand, with a pinned note and a word circle linked to it. -->
+										<rect x="3" y="3" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9" />
+										<path d="M8.5 16l-2.5 5M15.5 16l2.5 5M12 16v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+										<rect x="6" y="6.5" width="5" height="4.5" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.6" />
+										<circle cx="8.5" cy="6.5" r="1" fill="currentColor" />
+										<circle cx="16" cy="9.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6" />
+										<path d="M11 8.8h2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+									{:else if item.icon === 'saved'}
+										<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+									{:else if item.icon === 'languages'}
+										<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 6.5M11 5c-.5 3-3 6-6.5 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+										<path d="M12.5 21l4-10 4 10M14 17.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+									{:else}
+										<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+										<path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+									{/if}
+								</svg>
+								<span class="label" {dir}>{item.label}</span>
+								<span class="tip" aria-hidden="true" {dir}>{item.label}</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/each}
+		</nav>
+
+		<div class="bottom settings">
+			{#if settingsOpen || !collapsed}
+				<!-- In the narrow menu the three come up out of the gear one by one, and go back into it. -->
+				<div id="settings-menu" class="settings-row" class:out={collapsed && !settingsOpen} role="group" aria-label={m.settings} transition:pop={{ from: collapsed ? 'bottom' : 'left bottom', duration: 220 }}>
+					<button type="button" class="rail-btn" transition:emerge|global={away(0)} role="switch" aria-checked={look.dark} aria-label={m.darkMode} bind:this={firstSetting} onclick={toggleTheme}>
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+							<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill={look.dark ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+						</svg>
+						<span class="tip up" aria-hidden="true" {dir}>{m.darkMode}</span>
+					</button>
+					<button
+						type="button"
+						class="rail-btn"
+						transition:emerge|global={away(1)}
+						bind:this={langBtn}
+						aria-label={m.siteLanguage}
+						aria-expanded={langsOpen}
+						aria-controls="site-langs"
+						onclick={toggleLangs}
+					>
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+							<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+							<path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" />
+						</svg>
+						<span class="tip up" aria-hidden="true" {dir}>{m.siteLanguage}</span>
+					</button>
+					<button
+						type="button"
+						class="rail-btn"
+						transition:emerge|global={away(2)}
+						aria-label={m.advanced}
+						aria-haspopup="dialog"
+						bind:this={advBtn}
+						onclick={() => advanced?.open()}
+					>
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+							<path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+							<circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+							<circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+						</svg>
+						<span class="tip up" aria-hidden="true" {dir}>{m.advanced}</span>
+					</button>
+					{#if langsOpen}
+						<ul id="site-langs" class="site-langs" aria-label={m.siteLanguage} transition:pop={{ from: collapsed ? 'left' : 'bottom' }}>
+							{#each siteLangs as l (l)}
+								<li>
+									<a
+										href="{base}/{l}/{rest}{search}"
+										lang={l}
+										dir={LOCALE_DIR[l]}
+										hreflang={l}
+										aria-current={l === locale ? 'true' : undefined}
+										onclick={() => remember(l)}>{AUTONYM[l]}</a
+									>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
+			{/if}
+			{#if collapsed}
+				<button
+					type="button"
+					class="rail-btn gear"
+					transition:pop={{ from: 'center', duration: 200 }}
+					bind:this={gearBtn}
+					aria-expanded={settingsOpen}
+					aria-controls="settings-menu"
+					aria-label={m.settings}
+					onclick={toggleSettings}
+				>
+					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+						<path
+							d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.7"
+						/>
+					</svg>
+					<span class="tip" aria-hidden="true" {dir}>{m.settings}</span>
+				</button>
+			{/if}
+		</div>
+	</aside>
+
+	{#if narrow && !collapsed}
+		<!-- A mouse and touch shortcut only: the menu button and Escape close it too. -->
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="scrim" aria-hidden="true" onclick={() => (collapsed = true)}></div>
+	{/if}
+
+	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
+	<RootCard {locale} />
+
+	<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
+		{#if isCanvas}
+			{@render children()}
+		{:else}
+			<div class="wrap page">
+				{@render children()}
+			</div>
+		{/if}
+	</main>
+</div>
+
+<style>
+	.shell {
+		--rail: 4.5rem;
+		--side: 15.5rem;
+		display: grid;
+		grid-template-columns: var(--side) minmax(0, 1fr);
+		height: 100dvh;
+		transition: grid-template-columns 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.shell {
+			transition: none;
+		}
+	}
+	.shell.collapsed {
+		grid-template-columns: var(--rail) minmax(0, 1fr);
+	}
+	.shell.narrow {
+		--rail: 3.75rem;
+		grid-template-columns: var(--rail) minmax(0, 1fr);
+	}
+
+	.sidebar {
+		position: relative;
+		z-index: 30;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		min-width: 0;
+		height: 100dvh;
+		padding: 0.75rem 0.6rem;
+		background: var(--surface);
+		border-inline-end: 1px solid var(--hairline);
+		overflow-y: auto;
+		overflow-x: hidden;
+	}
+	/* The icon rail lets its tooltips stick out past its edge. */
+	.collapsed .sidebar {
+		overflow: visible;
+	}
+	.narrow:not(.collapsed) .sidebar {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: min(var(--side), 85vw);
+		box-shadow: 0 0 40px rgb(0 0 0 / 0.3);
+	}
+	.scrim {
+		position: fixed;
+		inset: 0;
+		z-index: 25;
+		border: 0;
+		background: rgb(0 0 0 / 0.35);
+	}
+
+	.brand-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.25rem;
+	}
+	.collapsed .brand-row {
+		flex-direction: column;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding-inline: 0.35rem;
+		font-weight: 800;
+		font-size: 1.15rem;
+		color: var(--text);
+		text-decoration: none;
+	}
+	.brand-mark {
+		width: 2rem;
+		height: 2rem;
+		flex: none;
+	}
+	.brand-mark circle:first-child {
+		fill: var(--a);
+		opacity: 0.85;
+	}
+	.brand-mark circle:last-child {
+		fill: var(--b);
+		opacity: 0.85;
+	}
+
+	.rail-btn {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		flex: none;
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--text);
+		cursor: pointer;
+	}
+	.rail-btn:hover {
+		background: var(--chip-bg);
+	}
+
+	.nav {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.nav a {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 48px;
+		padding-inline: 0.75rem;
+		border-radius: var(--radius);
+		color: var(--text);
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.nav a svg {
+		flex: none;
+	}
+	.nav a:hover {
+		background: var(--chip-bg);
+	}
+	.nav a[aria-current='page'] {
+		background: var(--chip-bg);
+		box-shadow: inset 4px 0 0 var(--accent);
+		color: var(--accent);
+	}
+	.nav.more {
+		margin-block-start: 0.5rem;
+		padding-block-start: 0.5rem;
+		border-block-start: 1px solid var(--hairline);
+	}
+	.nav a .label {
+		line-height: 1.25;
+	}
+	.collapsed .nav a {
+		justify-content: center;
+		padding-inline: 0;
+	}
+
+	.bottom {
+		position: relative;
+		margin-block-start: auto;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.4rem;
+	}
+	.collapsed .bottom {
+		align-items: center;
+	}
+	.settings-row {
+		position: relative;
+		display: flex;
+		gap: 0.25rem;
+		padding: 0.25rem;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius);
+		background: var(--surface);
+		box-shadow: 0 6px 20px var(--shadow);
+	}
+	.collapsed .settings-row {
+		flex-direction: column;
+	}
+	/* On its way back into the gear it takes no room, so the gear stays where it is. */
+	.settings-row.out {
+		position: absolute;
+		bottom: 48px;
+	}
+	.gear :global(svg) {
+		transition: rotate 0.25s;
+	}
+	.gear[aria-expanded='true'] :global(svg) {
+		rotate: 60deg;
+	}
+	/* In the open menu the settings are part of the menu, not a pop-up. */
+	.shell:not(.collapsed) .settings-row {
+		width: 100%;
+		box-sizing: border-box;
+		justify-content: space-around;
+		background: transparent;
+		box-shadow: none;
+	}
+	.rail-btn[aria-checked='true'] {
+		color: var(--accent);
+	}
+	.site-langs {
+		position: absolute;
+		inset-block-end: calc(100% + 0.35rem);
+		inset-inline-start: 0;
+		z-index: 45;
+		list-style: none;
+		margin: 0;
+		padding: 0.25rem;
+		min-width: 9rem;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius);
+		background: var(--surface);
+		box-shadow: 0 6px 20px var(--shadow);
+	}
+	.collapsed .site-langs {
+		inset-block-end: auto;
+		inset-block-start: 0;
+		inset-inline-start: calc(100% + 0.5rem);
+	}
+	.site-langs a {
+		display: flex;
+		align-items: center;
+		min-height: 40px;
+		padding-inline: 0.75rem;
+		border-radius: 0.4rem;
+		color: var(--text);
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.site-langs a:hover {
+		background: var(--chip-bg);
+	}
+	.site-langs a[aria-current='true'] {
+		color: var(--accent);
+		box-shadow: inset 3px 0 0 var(--accent);
+	}
+	.collapsed .label {
+		display: none;
+	}
+
+	/* Tooltips for the icon rail, shown on hover and keyboard focus. The menu is always on the
+	   left, so side tips open to the right in every language. */
+	.tip {
+		display: none;
+	}
+	.collapsed .nav a:hover .tip,
+	.collapsed .nav a:focus-visible .tip,
+	.rail-btn:hover .tip,
+	.rail-btn:focus-visible .tip {
+		display: block;
+		position: absolute;
+		left: calc(100% + 0.5rem);
+		right: auto;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 40;
+		padding: 0.25rem 0.6rem;
+		border-radius: 0.4rem;
+		background: var(--text);
+		color: var(--bg);
+		font-size: 0.85rem;
+		font-weight: 600;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	/* In the open menu the settings tips sit above the settings row, inside the menu's width,
+	   and wrap when long, so none is cut off at the edge. */
+	:not(.collapsed) .settings-row .rail-btn {
+		position: static;
+	}
+	:not(.collapsed) .settings-row .rail-btn:hover .tip.up,
+	:not(.collapsed) .settings-row .rail-btn:focus-visible .tip.up {
+		left: 0;
+		top: auto;
+		bottom: calc(100% + 0.4rem);
+		transform: none;
+		width: max-content;
+		max-width: 13.5rem;
+		white-space: normal;
+		line-height: 1.35;
+	}
+	.narrow .sidebar .label {
+		unicode-bidi: plaintext;
+	}
+
+	/* A closed menu before this page's script has loaded (app.html sets data-nav): the same as .collapsed and .narrow. */
+	:global([data-nav]) .shell {
+		grid-template-columns: var(--rail) minmax(0, 1fr);
+	}
+	:global([data-nav='narrow']) .shell {
+		--rail: 3.75rem;
+	}
+	:global([data-nav]) .sidebar {
+		overflow: visible;
+	}
+	:global([data-nav]) .brand-row {
+		flex-direction: column;
+	}
+	:global([data-nav]) .nav a {
+		justify-content: center;
+		padding-inline: 0;
+	}
+	:global([data-nav]) .label,
+	:global([data-nav]) .settings-row {
+		display: none;
+	}
+
+	main {
+		position: relative;
+		min-width: 0;
+		height: 100dvh;
+		overflow-y: auto;
+	}
+	main:focus {
+		outline: none;
+	}
+	main.canvas {
+		overflow: hidden;
+	}
+	.page {
+		padding-block: 1.5rem 3rem;
+	}
+</style>

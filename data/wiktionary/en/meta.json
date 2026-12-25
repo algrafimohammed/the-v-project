@@ -1,0 +1,19 @@
+{
+  "lang": "en",
+  "source": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl",
+  "license": "CC BY-SA 4.0 and GFDL (Wiktionary), extracted with wiktextract (MIT) by kaikki.org",
+  "entries_read": 1499161,
+  "entries_kept": 63387,
+  "words": 58569,
+  "form_pointers": 0,
+  "files": [
+    {
+      "name": "en-001.jsonl",
+      "bytes": 44999771
+    },
+    {
+      "name": "en-002.jsonl",
+      "bytes": 3376118
+    }
+  ]
+}
