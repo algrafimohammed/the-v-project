@@ -104,9 +104,27 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:a11y -- --fully-parallel --shard=${{ matrix.part }}/4
 
+  # Ads are off in the site itself: this builds it with a made-up account and a stand-in for Google's code.
+  ads:
+    name: Ads, switched on for a made-up account
+    needs: words
+    runs-on: ubuntu-latest
+    env:
+      VITE_ADS_TRIAL: ca-pub-0000000000000000,1111111111,2222222222
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/app
+        with:
+          key: ${{ needs.words.outputs.key }}
+      - working-directory: web
+        run: |
+          npm run build
+          npx playwright install --with-deps chromium
+          npx playwright test -c playwright.ads.config.ts
+
   # One result for all of the above, under the name the one long job had.
   check:
-    needs: [words, links, app, browser]
+    needs: [words, links, app, browser, ads]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository)
     runs-on: ubuntu-latest
     steps:

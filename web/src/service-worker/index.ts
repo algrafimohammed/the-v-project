@@ -8,6 +8,8 @@ import { version } from '$app/env';
 import { assets, immutable, prerendered } from '$app/manifest';
 import { resolve } from '$app/paths';
 import { self as sw } from '$app/service-worker';
+import { adsOn } from '#lib/ads.ts';
+import { ADS_CACHE, ADS_FLAG, openForAds } from '#lib/ads-policy.ts';
 
 // The lists hold paths without the slash in front; requests are matched by the whole path.
 const at = (list: { path: string }[]) => list.map((f) => resolve('/') + f.path);
@@ -75,7 +77,7 @@ sw.addEventListener('activate', (event) => {
 	event.waitUntil(
 		handOver()
 			.then(() => caches.keys())
-			.then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== WORDS).map((k) => caches.delete(k))))
+			.then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== WORDS && !(k === ADS_CACHE && adsOn())).map((k) => caches.delete(k))))
 			.then(() => sw.clients.claim())
 			.then(() => void Promise.all([keepFonts(), dropOldWords()]).catch(() => {}))
 	);
@@ -116,6 +118,17 @@ async function cacheFirst(request: Request, cacheName: string): Promise<Response
 	return res;
 }
 
+/**
+ * A page, for someone who allowed ads: with the policy Google's code needs (ads-policy.ts). Everyone else
+ * gets it as the host sent it, and so does everyone on the Persian pages, which have no ads.
+ */
+async function forReader(page: Promise<Response>, path: string): Promise<Response> {
+	const res = await page;
+	if (/\/fa(\/|$)/.test(path)) return res;
+	const allowed = await caches.match(ADS_FLAG, { cacheName: ADS_CACHE }).catch(() => undefined);
+	return allowed ? openForAds(res) : res;
+}
+
 sw.addEventListener('fetch', (event) => {
 	const req = event.request;
 	if (req.method !== 'GET') return;
@@ -132,5 +145,6 @@ sw.addEventListener('fetch', (event) => {
 	// Files under _app/immutable never change. Any that the build list leaves out are kept the first time
 	// they load, so they still open offline once the browser's own cache has expired them.
 	if (build.includes(path) || path.startsWith('/_app/immutable/')) event.respondWith(cacheFirst(req, SHELL));
+	else if (adsOn() && req.mode === 'navigate') event.respondWith(forReader(networkFirst(event, SHELL), path));
 	else event.respondWith(networkFirst(event, SHELL));
 });

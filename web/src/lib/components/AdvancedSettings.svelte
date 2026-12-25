@@ -10,6 +10,9 @@
 	import MicHelp from './MicHelp.svelte';
 	import { fonts } from '#lib/fonts.svelte.ts';
 	import { fill } from '#lib/i18n.ts';
+	import { ads } from '#lib/ads.svelte.ts';
+	import { ADS_TEXT } from '#lib/i18n-ads.ts';
+	import AdsAbout from './AdsAbout.svelte';
 
 	const base = siteBase();
 
@@ -33,6 +36,7 @@
 	});
 	let tab = $state<Tab>('customization');
 	let dialog: HTMLDialogElement | undefined = $state();
+	let adsAbout: AdsAbout | undefined = $state();
 
 	export async function open() {
 		settings.load();
@@ -247,6 +251,24 @@
 						</label>
 						<p class="help" id="help-ondata">{m.fullOnDataHelp}</p>
 					</div>
+					{#if ads.ready}
+						<!-- Taking the yes back is as easy as giving it. -->
+						<div class="opt" class:on={ads.answer === 'yes'}>
+							<label class="row">
+								<span class="name">{ADS_TEXT[locale].setting}</span>
+								<input
+									type="checkbox"
+									role="switch"
+									class="switch"
+									checked={ads.answer === 'yes'}
+									onchange={(e) => ads.set(e.currentTarget.checked ? 'yes' : 'no')}
+									aria-describedby="help-ads"
+								/>
+							</label>
+							<p class="help" id="help-ads">{ADS_TEXT[locale].settingHelp}</p>
+							<p class="help"><button type="button" class="linkish" onclick={() => adsAbout?.show()}>{ADS_TEXT[locale].more}</button></p>
+						</div>
+					{/if}
 				</div>
 			{:else if tab === 'accessibility'}
 				<div class="grid">
@@ -303,8 +325,19 @@
 		</div>
 	</div>
 </dialog>
+{#if ads.ready}<AdsAbout bind:this={adsAbout} {locale} />{/if}
 
 <style>
+	.linkish {
+		padding: 0.2rem 0;
+		border: 0;
+		background: none;
+		color: var(--link);
+		font: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
 	/* One size for every tab, so the window doesn't jump when the tab changes; a long tab scrolls inside. */
 	dialog {
 		width: min(60rem, calc(100vw - 2rem));

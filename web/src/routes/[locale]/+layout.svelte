@@ -10,6 +10,9 @@
 	import { settings } from '#lib/settings.svelte.ts';
 	import AdvancedSettings from '#lib/components/AdvancedSettings.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
+	import AdStrip from '#lib/components/AdStrip.svelte';
+	import { adsOn, placeFor } from '#lib/ads.ts';
+	import { ads } from '#lib/ads.svelte.ts';
 	import '@fontsource-variable/noto-naskh-arabic';
 	import '@fontsource-variable/vazirmatn';
 	// Fonts for the font choice in the settings; each downloads only when it is chosen.
@@ -42,6 +45,11 @@
 			(here === `/${locale}/saved/` && browser && (saved.held?.id ?? '') === page.url.searchParams.get('open')) ||
 			(here === `/${locale}/saved/` && browser && saved.items.some((x) => x.id === page.url.searchParams.get('open')))
 	);
+
+	/** Where an ad may stand on this screen, if anywhere (ads.ts). */
+	let width = $state(0);
+	let height = $state(0);
+	const adPlace = $derived(browser && adsOn() ? placeFor({ locale, path: here, words: ads.words, width, height }) : null);
 
 	type Item = { href: string; label: string; icon: string; screen?: Screen };
 	const nav = $derived<Item[][]>([
@@ -82,6 +90,7 @@
 		prefs.load();
 		settings.load();
 		look.load();
+		ads.load();
 		keepOffline();
 		const mq = matchMedia(NARROW);
 		const apply = () => {
@@ -191,7 +200,7 @@
 	{/each}
 </svelte:head>
 
-<svelte:window onkeydown={onwindowkey} onpointerdown={onwindowdown} />
+<svelte:window onkeydown={onwindowkey} onpointerdown={onwindowdown} bind:innerWidth={width} bind:innerHeight={height} />
 
 <a class="skip" href="#main" {dir}>{m.skip}</a>
 
@@ -372,15 +381,19 @@
 	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
 	<RootCard {locale} />
 
-	<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
-		{#if isCanvas}
-			{@render children()}
-		{:else}
-			<div class="wrap page">
+	<div class="view">
+		<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
+			{#if isCanvas}
 				{@render children()}
-			</div>
-		{/if}
-	</main>
+			{:else}
+				<div class="wrap page">
+					{@render children()}
+					{#if adPlace === 'page'}<AdStrip {locale} place="page" path={here} />{/if}
+				</div>
+			{/if}
+		</main>
+		{#if adPlace === 'canvas'}<AdStrip {locale} place="canvas" path={here} />{/if}
+	</div>
 </div>
 
 <style>
@@ -684,10 +697,17 @@
 		display: none;
 	}
 
-	main {
-		position: relative;
+	/* The page, and under a canvas the strip an ad may have (AdStrip.svelte). */
+	.view {
+		display: flex;
+		flex-direction: column;
 		min-width: 0;
 		height: 100dvh;
+	}
+	main {
+		position: relative;
+		flex: 1;
+		min-height: 0;
 		overflow-y: auto;
 	}
 	main:focus {

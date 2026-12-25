@@ -59,8 +59,12 @@
 
 	export function fit(smooth = true) {
 		const { w, h } = size();
-		setView(bounds ? fitView(bounds, w, h, 24, insetTop, insetBottom) : { x: w / 2, y: h / 2, k: 1 }, smooth);
+		fitted = bounds ? fitView(bounds, w, h, 24, insetTop, insetBottom) : { x: w / 2, y: h / 2, k: 1 };
+		setView({ ...fitted }, smooth);
 	}
+	/** What fitting last gave: the person hasn't moved the plane since while the view is still that. */
+	let fitted: View | null = null;
+	const untouched = () => !!fitted && view.x === fitted.x && view.y === fitted.y && view.k === fitted.k;
 
 	export function zoomBy(factor: number) {
 		const { w, h } = size();
@@ -119,12 +123,17 @@
 	onMount(() => {
 		// When the plane's own size changes (a window resized, the menu opened or closed), what was in the
 		// middle stays in the middle, at the same zoom. The first report is only its starting size.
-		let last: { w: number; h: number } | null = null;
+		// When a strip under the plane comes or goes (AdStrip.svelte), the window staying as it is, everything
+		// stays where it is, or is fitted to the new room if the person hasn't moved it: a view kept for the
+		// next visit would otherwise slide a little further each time.
+		let last: { w: number; h: number; window: number } | null = null;
 		const ro = new ResizeObserver(() => {
 			const { w, h } = size();
 			if (last && !last.w) fit(false);
-			else if (last && (w !== last.w || h !== last.h)) setView({ ...view, x: view.x + (w - last.w) / 2, y: view.y + (h - last.h) / 2 });
-			last = { w, h };
+			else if (last && w === last.w && h !== last.h && innerHeight === last.window) {
+				if (untouched()) fit(false);
+			} else if (last && (w !== last.w || h !== last.h)) setView({ ...view, x: view.x + (w - last.w) / 2, y: view.y + (h - last.h) / 2 });
+			last = { w, h, window: innerHeight };
 		});
 		if (viewport) ro.observe(viewport);
 		return () => ro.disconnect();
