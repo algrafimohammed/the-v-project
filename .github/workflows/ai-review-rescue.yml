@@ -1,0 +1,59 @@
+name: ai-review-rescue
+
+# Saves the results of a review run that could not be committed. Such a run keeps its data/ai/ folder as the
+# artifact "ai-review-unsaved" for 30 days. Run this by hand with that run's number (from its address): it adds
+# the votes, translations and checks main lacks and rebuilds the links and queues from all of them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The number of the run whose results were not saved"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ai-review
+  cancel-in-progress: false
+
+jobs:
+  rescue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the pipeline
+        working-directory: pipeline
+        run: pip install -r requirements.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-review-unsaved
+          path: ${{ runner.temp }}/lost
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Add the lost results
+        working-directory: pipeline
+        run: |
+          python -m wordpipe ai-rescue "$RUNNER_TEMP/lost"
+          python -m wordpipe ai-decide
+
+      - name: Commit
+        run: |
+          git add data/ai
+          git diff --cached --quiet && { echo "Nothing new to commit."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "AI review: results of a run that could not be saved"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

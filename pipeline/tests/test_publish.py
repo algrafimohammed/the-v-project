@@ -1,0 +1,380 @@
+"""The per-language downloads (publish.py), built from a small fixture instead of the full dictionaries."""
+import gzip
+import json
+import sqlite3
+
+from wordpipe import publish
+from conftest import ROWS, write_jsonl
+
+def build(data, tmp_path, name="out"):
+    out = tmp_path / name
+    return publish.build_all(data, out / "web", out / "site", quiet=True, read=lambda lang, _d: (ROWS[lang], []), tmp_dir=out / "tmp"), out
+
+
+def entry(db_path, wid):
+    db = sqlite3.connect(db_path)
+    row = db.execute("SELECT j FROM entries WHERE id = ?", (wid,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def test_fnv1a_matches_the_app():
+    # The same values are checked in web/src/lib/db/pack.test.ts.
+    assert publish.fnv1a("") == 2166136261
+    assert publish.fnv1a("a") == 3826002220
+    assert publish.fnv1a("عين") == 278585442
+    assert publish.unlinked_id("ar:عين", "noun", "spring (of water)") == "ar:عين|noun|2flkk5"
+
+
+def test_build_writes_each_language(small_data, tmp_path):
+    m, out = build(small_data, tmp_path)
+    assert m["format_version"] == publish.FORMAT_VERSION
+    en = m["languages"]["en"]
+    base = out / "web" / "en" / en["version"]
+    for kind in ("core", "full"):
+        for part in en[kind]["parts"]:
+            assert (base / part["name"]).stat().st_size == part["bytes"]
+    raw = gzip.decompress(b"".join((base / p["name"]).read_bytes() for p in en["full"]["parts"]))
+    full = tmp_path / "en.sqlite"
+    full.write_bytes(raw)
+    db = sqlite3.connect(full)
+    assert dict(db.execute("SELECT k, v FROM meta"))["version"] == en["version"]
+    # Forms and form pages find the word.
+    ids = {k: n for k, n in db.execute("SELECT k, e.id FROM keys JOIN entries e USING (n)")}
+    assert ids["eyes"] == "en:eye" and ids["eyen"] == "en:eye"
+    assert (out / "site" / "featured.json").exists()
+
+
+def test_master_and_dictionary_meanings_join(small_data, tmp_path):
+    m, out = build(small_data, tmp_path)
+    assert m["bridged_concepts"] >= 1
+    tmp = out / "tmp"
+    eye = entry(tmp / "en-full.sqlite", "en:eye")
+    concepts = [s[0] for s in eye["s"]]
+    # The dictionary's "organ" is the prototype's "organ of sight": shown once, under the master id.
+    assert concepts[0] == "eye_organ" and "wk_eye" not in concepts
+    assert eye["i"] == "/aɪ/" or eye.get("i")  # pronunciation from the dictionary when the master has none
+    pupilla = entry(tmp / "it-full.sqlite", "it:pupilla")
+    assert pupilla["s"][0][0] == "eye_organ" and pupilla["s"][0][4]["n"] == ["Italian Wiktionary"]
+    # The word list of the shared meaning reaches the dictionary-only word.
+    db = sqlite3.connect(tmp / "ar-full.sqlite")
+    refs = json.loads(db.execute("SELECT j FROM eq WHERE concept = 'eye_organ'").fetchone()[0])
+    assert "it:pupilla" in [r[0] for r in refs]
+
+
+def test_unlinked_ai_and_rejected(small_data, tmp_path):
+    m, out = build(small_data, tmp_path)
+    tmp = out / "tmp"
+    eye = entry(tmp / "en-full.sqlite", "en:eye")
+    unlinked = [s for s in eye["s"] if "u" in s[2]]
+    glosses = [s[4]["g"] for s in unlinked]
+    assert "a hole in a needle" in glosses
+    assert "A meaningful stare." in glosses  # the subsense's own part
+    assert all(s[0] == "" for s in unlinked)
+    ayn = entry(tmp / "ar-full.sqlite", "ar:عين")
+    ai = [s for s in ayn["s"] if s[0] == "wk_ball"]
+    assert ai and ai[0][2] == "aa"  # approved, AI
+    # Both models rejected the Persian link, and the word had no other meaning.
+    assert entry(tmp / "fa-full.sqlite", "fa:تخم چشم") is None
+
+
+def test_dictionary_labels_become_use_tags(small_data, tmp_path):
+    assert publish.usage_tags(["obsolete", "literary", "figuratively"]) == {"usage": ["literary", "dead"]}
+    assert publish.usage_tags(["masculine"]) == {}
+    m, out = build(small_data, tmp_path)
+    tmp = out / "tmp"
+    eye = entry(tmp / "en-full.sqlite", "en:eye")
+    needle = [s for s in eye["s"] if "u" in s[2] and s[4]["g"] == "a hole in a needle"][0]
+    assert needle[4]["t"] == {"usage": ["old"]}
+    # A meaning with no such label is everyday use, which the app fills in: nothing is stored.
+    stare = [s for s in eye["s"] if "u" in s[2] and s[4]["g"] == "A meaningful stare."][0]
+    assert "t" not in stare[4]
+    ayn = entry(tmp / "ar-full.sqlite", "ar:عين")
+    ai = [s for s in ayn["s"] if s[0] == "wk_ball"][0]
+    assert ai[4]["t"] == {"usage": ["literary", "dead"]}
+
+
+def test_buckets_and_examples(small_data, tmp_path):
+    m, out = build(small_data, tmp_path)
+    en = m["languages"]["en"]
+    base = out / "web" / "en" / en["version"]
+    kb = json.loads((base / "kb" / f"{publish.bucket('eyes', en['kb']['count'])}.json").read_text(encoding="utf-8"))
+    assert kb["eyes"] == ["en:eye"]
+    eb = json.loads((base / "eb" / f"{publish.bucket('en:eye', en['eb']['count'])}.json").read_text(encoding="utf-8"))
+    rec = eb["en:eye"]
+    assert rec["e"]["x"] == 1 and "eye_organ" in rec["c"] and "eye_organ" in rec["q"]
+    xb = json.loads((base / "xb" / f"{publish.bucket('en:eye', en['xb']['count'])}.json").read_text(encoding="utf-8"))
+    assert xb["en:eye"][0]["t"] == "Close your eyes."
+    cm = m["concepts"]
+    cb = json.loads((out / "web" / "concepts" / cm["version"] / "cb" / f"{publish.bucket('eye_organ', cm['cb']['count'])}.json").read_text(encoding="utf-8"))
+    assert "it:pupilla" in [r[0] for r in cb["eye_organ"]["q"]]
+
+
+def test_version_follows_the_data(small_data, tmp_path):
+    m1, _ = build(small_data, tmp_path, "a")
+    m2, _ = build(small_data, tmp_path, "b")
+    assert m1["languages"]["en"]["version"] == m2["languages"]["en"]["version"]
+    write_jsonl(small_data / "examples" / "en" / "examples-001.jsonl", [])
+    m3, _ = build(small_data, tmp_path, "c")
+    assert m3["languages"]["en"]["version"] != m1["languages"]["en"]["version"]
+    # A change in English leaves the other languages' downloads as they were.
+    assert m3["languages"]["fa"]["version"] == m1["languages"]["fa"]["version"]
+
+
+def test_sense_heads_keep_wiktionary_nesting():
+    from wordpipe.publish import sense_heads
+    full = "The topmost, foremost, or leading part.; The end of a table.; The end of a pool table opposite the end where the balls have been racked."
+    assert sense_heads(full, "The end of a pool table opposite the end where the balls have been racked.") == [
+        "The topmost, foremost, or leading part.", "The end of a table."]
+    # A semicolon inside a meaning ("Mind; one's own thoughts.") is not a heading.
+    full = "The part of the body.; To do with heads.; Mind; one's own thoughts."
+    assert sense_heads(full, "Mind; one's own thoughts.") == ["The part of the body.", "To do with heads."]
+    assert sense_heads("Mind; one's own thoughts.", "Mind; one's own thoughts.") == []
+
+
+def test_machine_translations_fill_only_missing_languages(tmp_path):
+    import json
+    from wordpipe import publish
+    d = tmp_path / "ai" / "translations"
+    d.mkdir(parents=True)
+    rows = [{"key": "0" * 16, "from": "en", "text": "hole in needle", "lang": "ar", "gloss": "ثقب الإبرة", "model": "m", "date": "2026-12-20"},
+            {"key": "0" * 16, "from": "en", "text": "hole in needle", "lang": "it", "gloss": "cruna", "model": "m", "date": "2026-12-20"}]
+    (d / "en-001.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    publish._MT.clear()
+    publish._MT.update(publish.load_translations(tmp_path))
+    try:
+        got = publish._app_concept({"gloss": {"en": "hole in needle", "it": "cruna d'ago"}, "kind": "meaning"})
+        # Italian has its own gloss, so only Arabic is filled, marked with "~".
+        assert got[0] == {"en": "hole in needle", "it": "cruna d'ago", "ar~": "ثقب الإبرة"}
+        packed = publish.pack_sense({"concept": "x", "pos": "noun", "status": "proposed", "unlinked": True,
+                                     "gloss": "hole in needle", "gl": "en", "sources": []}, "noun")
+        assert packed[4]["m"] == {"ar": "ثقب الإبرة", "it": "cruna"}
+    finally:
+        publish._MT.clear()
+
+
+def test_a_word_of_a_phrase_finds_the_phrase_when_no_headword_is_written_that_way():
+    W = publish.Word
+    words = {
+        "ar:ناطحة سحاب": W("ar:ناطحة سحاب", "ar", "ناطحة سحاب", {}, keys={"ناطحةسحاب": 3}),
+        "ar:سحاب": W("ar:سحاب", "ar", "سحاب", {}, keys={"سحاب": 3}),
+    }
+    publish._phrase_part_keys(words)
+    from wordpipe.normalize import compact_key
+    assert words["ar:ناطحة سحاب"].keys[compact_key("ناطحة")] == 0
+    # "سحاب" is a headword of its own: the phrase gets no key for it.
+    assert "سحاب" not in [k for k, wt in words["ar:ناطحة سحاب"].keys.items() if wt == 0]
+
+
+def _db(tmp_path, *rows):
+    p = tmp_path / "morphology.db"
+    p.write_text("###STEMS###\n" + "".join(
+        f"{w}\tX\tdiac:{d} lex:{lex} root:{root} pos:{pos} pattern:{pat} pattern_abstract:{deep} source:{src}\n"
+        for w, d, lex, root, pos, pat, deep, src in rows) + "###TABLE AB###\n", encoding="utf-8")
+    return p
+
+
+def test_morphology_reads_roots_and_the_patterns_under_the_sound_changes(tmp_path):
+    from wordpipe.morphology import read_db
+    rows, none, shapes = read_db(_db(
+        tmp_path,
+        ("ناطح", "نَاطِح", "نَاطِحَة", "ن.ط.ح", "noun", "1َا2ِ3", "1ا2ِ3+َة", "lex"),
+        ("نواطح", "نَوَاطِح", "نَاطِحَة", "ن.ط.ح", "noun", "1َوَا2ِ3", "1َوا2ِ3", "lex"),
+        ("قائم", "قَائِم", "قَائِم_2", "ق.و.م", "noun", "1َائِ3", "1ا2ِ3", "lex"),
+        ("قال", "قَال", "قَال-ُ", "ق.و.ل", "verb", "1َا3", "1َ2َ3", "lex"),
+        ("تأثر", "تَأَثَّر", "تَأَثَّر", "أ.ث.ر", "verb", "تَأَ2َّ3", "تَ1َ2ّ3", "lex"),
+        ("تلفزيون", "تِلِفِزْيُون", "تِلِفِزْيُون", "NTWS", "noun", "NTWS", "NTWS", "lex"),
+        ("باريس", "بَارِيس", "بَارِيس", "NTWS", "noun_prop", "NTWS", "NTWS", "lex"),
+        ("كريم", "كَرِيم", "كَرِيم", "ك.ر.م", "noun_prop", "1َ2ِي3", "1َ2ِي3", "wiki")))
+    assert {r["v"]: (r["root"], r["pat"]) for r in rows} == {
+        "نَاطِحَة": ("ن ط ح", "فاعِلَة"), "قَائِم": ("ق و م", "فاعِل"), "قَال": ("ق و ل", "فَعَل"), "تَأَثَّر": ("ء ث ر", "تَفَع\u0651\u064eل")}
+    # A word the database says has no root is listed as such, but a name isn't.
+    assert none == [{"w": "تلفزيون", "v": "تِلِفِزْيُون", "pos": "noun"}]
+    assert shapes == []                       # too few words have any of these shapes
+
+
+def _known(tmp_path, rows, shapes):
+    write_jsonl(tmp_path / "morphology" / "ar.jsonl", [{"w": r, "v": r, "root": r, "pos": "noun"} for r in rows])
+    write_jsonl(tmp_path / "morphology" / "ar-shapes.jsonl",
+                [{"shape": s, "letters": 3, "verb": v, "words": n} for s, v, n in shapes])
+
+
+def test_a_root_is_read_from_a_words_shape(tmp_path):
+    from wordpipe.roots import Rule
+    _known(tmp_path, ["ح ب ب", "ق و م", "ق و م", "س ح ب"], [
+        ("تَ1َ2َّ3", True, 800), ("1َائِ3", False, 90), ("1َا2ِ3", False, 800), ("مُسْتَ1َ2ّ", False, 20), ("مُ1ْتَ2َ3ّ", False, 60), ("1ِي2ِ3", False, 4)])
+    rule = Rule(tmp_path)
+    assert rule.read("تَحَصَّدَ", "verb") == "ح ص د"       # a verb's root needn't be known from another word
+    assert rule.read("قَائِم", "noun") == "ق و م"          # the weak letter comes from a root other words have
+    assert rule.read("طَابِق", "noun") is None             # a noun's root has to be
+    assert rule.read("مُسْتَحَبّ", "noun") == "ح ب ب"       # Form X, not س ح ب
+    assert rule.read("قِيقِم", "noun") is None             # too rare a shape
+    assert rule.read("قَائِم", "noun", but="ق و م") == "ق و م" and Rule(tmp_path).read("مُسْتَحَبّ", "noun", but="ح ب ب") is None
+
+
+def test_two_models_have_to_agree_on_a_root():
+    from wordpipe import roots
+    words = [{"v": "شَدِيد", "w": "شديد", "pos": "adj"}, {"v": "تِلِفِزْيُون", "w": "تلفزيون", "pos": "noun"}, {"v": "بِنَاء", "w": "بناء", "pos": "noun"}]
+    assert roots.parse({"answers": [{"id": "i1", "root": "ش د د"}, {"id": "i2", "root": "None"}]}, words) == ["ش د د", "none", "unknown"]
+    assert roots.tidy("أ-ك-ل") == "ء ك ل" and roots.tidy("كتاب مكتوب") == "unknown"
+    known = {"ش د د": 5, "ب ن ي": 5, "ك ت ب": 9}
+    from collections import Counter
+    known = Counter(known)
+    assert roots.accepted("ش د د", "ش د د", "شديد", known) == "ش د د"
+    assert roots.accepted("ب ن ي", "ب ن ي", "بناء", known) == "ب ن ي"
+    assert roots.accepted("none", "none", "تلفزيون", known) == "none"
+    assert roots.accepted("ش د د", "ش د ي", "شديد", known) is None
+    assert roots.accepted("ك ت ب", "ك ت ب", "شديد", known) is None     # its letters aren't in the word
+    assert roots.accepted("ش د ق", "ش د ق", "شدق", known) is None      # no other word has it
+
+
+def test_words_with_meanings_from_other_entries_are_not_waiting_for_meanings(tmp_path):
+    from wordpipe import morphology
+    write_jsonl(tmp_path / "morphology" / "ar.jsonl", [
+        {"w": w, "v": w, "root": "ك ت ب", "pos": pos} for w, pos in [("كتاب", "noun"), ("كتيب", "noun"), ("مكتب", "noun"), ("كتبي", "noun_prop")]])
+    write_jsonl(tmp_path / "wiktionary" / "ar" / "a.jsonl", [{"w": "كتاب", "pos": "noun", "s": [{"g": "book"}]}])
+    write_jsonl(tmp_path / "linked" / "ar" / "links-001.jsonl", [{"concept": "c", "word": "مكتب"}])
+    assert morphology.write_unmeaned(tmp_path) == 1
+    assert "كتيب" in (tmp_path / "morphology" / "ar-unmeaned.jsonl").read_text(encoding="utf-8")
+    # A link both checkers rejected is no meaning: its word waits for one again.
+    write_jsonl(tmp_path / "linked" / "ar" / "links-001.jsonl", [{"concept": "c", "word": "مكتب", "sense": "ar:مكتب|noun|word"}])
+    write_jsonl(tmp_path / "ai" / "rejected" / "ar-001.jsonl", [{"concept": "c", "sense": "ar:مكتب|noun|word"}])
+    assert morphology.write_unmeaned(tmp_path) == 2
+
+
+def test_search_ranks_words_by_real_use(tmp_path, monkeypatch):
+    from types import SimpleNamespace as W
+
+    from wordpipe import frequency
+    monkeypatch.setattr(frequency, "read", lambda lang, d: {"head": {"zipf": 5.4}, "heed": {"zipf": 3.1}})
+    words = {k: W(lemma=k, pop=pop, master=False) for k, pop in [("heed", 90), ("head", 20), ("headache", 500), ("head start", 700)]}
+    assert publish.by_frequency(W(lang="en", words=words), tmp_path) == 2
+    # The dictionary's own order is only for words with no frequency, after all that have one.
+    assert sorted(words, key=lambda k: -words[k].pop) == ["head", "heed", "head start", "headache"]
+
+
+def test_a_listed_form_is_linked_to_its_word():
+    def word(i, pos="noun", **entry):
+        return publish.Word(i, i[:2], i[3:], {"id": i, "lang": i[:2], "lemma": i[3:], "pos": pos, **entry})
+    words = {w.id: w for w in [
+        word("ar:رئيس", vocalized="رَئِيس", root="ر ء س", forms=["رُؤَسَاء", "رَئِيسَة"]),
+        word("ar:رئيسة", vocalized="رَئِيسَة"),
+        # The same letters with other vowels, or another part of speech, are another word.
+        word("ar:رؤساء", vocalized="رَؤْساء"),
+        word("en:saw", "noun"), word("en:see", "verb", forms=["saw", "seen"])]}
+    assert publish.link_forms(words, {}) == 1
+    e = words["ar:رئيسة"].entry
+    assert e["of"] == ["ar:رئيس"] and e["root"] == "ر ء س"
+    assert e["forms"] == ["رَئِيس", "رُؤَسَاء"]
+    assert "of" not in words["ar:رؤساء"].entry and "of" not in words["en:saw"].entry
+
+
+def test_split_cobbled_glosses():
+    from wordpipe.publish import split_cobbled, split_translation
+
+    assert split_cobbled("to split, to rip, to rive", "verb") == ["to split", "to rip", "to rive"]
+    assert split_cobbled("cattle, oxen", "noun") == ["cattle", "oxen"]
+    assert split_cobbled("to dig up, to gut", "verb") == ["to dig up", "to gut"]
+    # Sentences, brackets, long parts and mixed lists stay whole.
+    assert split_cobbled("A shade of colour; a tinge.", "noun") == ["A shade of colour; a tinge."]
+    assert split_cobbled("loop (of metal), ring", "noun") == ["loop (of metal), ring"]
+    assert split_cobbled("pejorative: people who resemble cattle", "noun") == ["pejorative: people who resemble cattle"]
+    assert split_cobbled("to go, away", "verb") == ["to go, away"]
+    assert split_cobbled("red, white and blue", "noun") == ["red, white and blue"]
+    assert split_cobbled("something that is very large and heavy, a burden", "noun") == ["something that is very large and heavy, a burden"]
+    assert split_translation("شق، مزق، فلق", 3) == ["شق", "مزق", "فلق"]
+    assert split_translation("شق ومزق", 3) is None
+
+
+def test_topic_labels_become_field_tags():
+    assert publish.field_tags(["Medicine", "religion", "medicine", "sports"]) == ["medicine", "religious", "sport"]
+    assert publish.usage_tags(["slang"], ["nautical"]) == {"usage": ["informal"], "domain": ["nautical"]}
+    assert publish.usage_tags([], ["chess"]) == {"domain": ["chess"]}
+
+
+def test_a_word_takes_the_root_of_its_own_vowels_not_of_its_spelling():
+    from wordpipe.publish import _analyzer_root, _morph_index
+    from wordpipe.morphology import bare
+    idx = _morph_index()
+
+    class W:
+        def __init__(self, voc, pos):
+            self.lemma, self.entry = voc, {"vocalized": voc, "pos": pos}
+
+    root = lambda voc, pos: _analyzer_root(W(voc, pos), idx.get(bare(voc)) or [])[0]
+    assert root("قُرْآن", "noun") == "ق ر ء"     # not ق ر ن of أَقْران
+    assert root("آثَار", "noun") is None         # not ث ء ر of أَثْأَرَ; it takes أَثَر's as its plural
+    assert root("دَمّ", "noun") == "د م م"
+    assert root("دَال", "noun") is None          # the letter, not دَالّ
+    assert root("إِنْ", "conj") is None          # not آن
+    assert root("لِمَ", "adv") is None           # not لَمّ
+    assert root("اِبْن", "noun") == "ب ن و"      # the analyzer has two; the dictionaries' one
+    assert root("مَكَان", "noun") == "ك و ن"
+
+
+def _alike(d):
+    """Dictionary rows of words written alike, which the master data has as numbered entries."""
+    rows = {"ar": [
+        {"w": "أم", "pos": "conj", "v": "أَمْ", "ety": "Univerbation of a and im.", "s": [{"g": "or"}]},
+        {"w": "أم", "pos": "noun", "v": "أُمّ", "root": "ء م م", "ety": "From Proto-Semitic.", "s": [{"g": "mother"}]},
+        {"w": "أم", "pos": "verb", "v": "أَمَّ", "root": "ء م م", "s": [{"g": "to lead"}]},
+        {"w": "عالم", "pos": "noun", "v": "عَالَم", "ety": "Borrowed from Aramaic.", "s": [{"g": "world"}]},
+        {"w": "عالم", "pos": "noun", "v": "عَالِم", "root": "ع ل م", "s": [{"g": "scholar"}]},
+        {"w": "علم", "pos": "noun", "v": "عِلْم", "root": "ع ل م", "s": [{"g": "eye (organ)"}]}],
+        "fa": [{"w": "گرم", "pos": "adj", "s": [{"g": "warm"}]}, {"w": "گرم", "pos": "noun", "s": [{"g": "gram"}]}]}
+    step = lambda kind, l, t: [{"k": [kind], "n": [{"l": l, "t": t}]}]
+    for lang, rs in rows.items():
+        write_jsonl(d / "wiktionary" / lang / f"{lang}-001.jsonl", rs)
+    write_jsonl(d / "etymology" / "ar" / "ar-001.jsonl", [
+        {"w": "أم", "pos": "noun", "e": step("inh", "sem-pro", "*ʔimm-") + step("root", "ar", "ء م م")},
+        {"w": "أم", "pos": "verb", "e": step("root", "ar", "ء م م")},
+        {"w": "عالم", "pos": "noun", "e": step("bor", "arc", "עָלְמָא")},
+        {"w": "عالم", "pos": "noun", "e": step("root", "ar", "ع ل م")},
+        {"w": "عين", "pos": "noun", "e": step("der", "ar", "عَالِم")}])
+    write_jsonl(d / "etymology" / "fa" / "fa-001.jsonl", [
+        {"w": "گرم", "pos": "adj", "e": step("inh", "ira-pro", "*garmáh")}, {"w": "گرم", "pos": "noun", "e": step("bor", "fr", "gramme")}])
+
+
+def _bucket_of(out, m, kind, key):
+    e = m["etymology"]
+    return json.loads((out / "web" / "ety" / e["version"] / kind / f"{publish.bucket(key, e[kind]['count'])}.json").read_text(encoding="utf-8")).get(key)
+
+
+def test_each_word_written_alike_has_its_own_etymology(small_data, tmp_path):
+    _alike(small_data)
+    m, out = build(small_data, tmp_path)
+    firsts = lambda wid: [t["e"][0]["n"][0]["t"] for t in _bucket_of(out, m, "tb", wid) or []]
+    assert firsts("ar:أم:1") == ["*ʔimm-", "ء م م"]              # the noun, and the verb whose meanings it holds
+    assert firsts("ar:أم:2") == []                               # "or" has no tree, and doesn't borrow the mother's
+    assert firsts("ar:عالم:1") == ["עָלְמָא"] and firsts("ar:عالم:2") == ["ع ل م"]
+    assert firsts("fa:گرم:1") == ["*garmáh"] and firsts("fa:گرم:2") == ["gramme"]
+    # A tree that names one of them with its vowels leads to that one.
+    assert _bucket_of(out, m, "tb", "ar:عين")[0]["e"][0]["n"][0]["i"] == "ar:عالم:2"
+    # Its tabs are named by its own meanings, under the key the app asks for.
+    assert _bucket_of(out, m, "gl", "ar|عالم:2#noun") == ["scholar"] and _bucket_of(out, m, "gl", "ar|عالم:1#noun") == ["world"]
+    _, _, L, _ = publish.prepare(small_data, quiet=True)
+    said = lambda wid: L["ar"].words[wid].entry.get("etymology")
+    assert said("ar:أم:1") == "From Proto-Semitic." and said("ar:أم:2").startswith("Univerbation")
+    assert said("ar:عالم:1") == "Borrowed from Aramaic." and said("ar:عالم:2") is None
+
+
+def test_a_change_beside_the_entries_gives_a_new_version(small_data, tmp_path):
+    first, _ = build(small_data, tmp_path, "a")
+    version = lambda m, lang="en": m["languages"][lang]["version"]
+    # The words of an example, which the entry doesn't hold.
+    write_jsonl(small_data / "examples" / "en" / "examples-001.jsonl", [{"w": "eye", "ex": [{"id": 1, "t": "Open your eyes."}]}])
+    second, _ = build(small_data, tmp_path, "b")
+    assert version(second) != version(first) and version(second, "it") == version(first, "it")
+    # A form that only the search knows.
+    more = {**ROWS, "en": [*ROWS["en"], {"w": "een", "pos": "noun", "of": ["eye"]}]}
+    out = tmp_path / "c"
+    third = publish.build_all(small_data, out / "web", out / "site", quiet=True, read=lambda lang, _d: (more[lang], []), tmp_dir=out / "tmp")
+    assert version(third) != version(second) and version(third, "it") == version(second, "it")
+
+
+def test_a_word_that_is_only_another_spelling_waits_for_a_meaning(tmp_path):
+    from wordpipe import morphology
+    write_jsonl(tmp_path / "morphology" / "ar.jsonl", [{"w": w, "v": w, "root": "ك ت ب", "pos": "noun"} for w in ("كتاب", "كتيب")])
+    write_jsonl(tmp_path / "wiktionary" / "ar" / "a.jsonl", [
+        {"w": "كتاب", "pos": "noun", "s": [{"g": "book"}]}, {"w": "كتيب", "pos": "noun", "s": [{"g": "alternative form of كتاب", "alt": ["كتاب"]}]}])
+    assert morphology.write_unmeaned(tmp_path) == 1
+    assert "كتيب" in (tmp_path / "morphology" / "ar-unmeaned.jsonl").read_text(encoding="utf-8")

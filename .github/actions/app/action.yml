@@ -1,0 +1,28 @@
+name: Set the app up
+description: Node, the app's packages and the word data built by the "words" job
+inputs:
+  key:
+    description: What the word data is kept under
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: web/package-lock.json
+    - uses: actions/cache/restore@v4
+      with:
+        path: |
+          web/static/data
+          build/site
+          build/snapshots
+        key: ${{ inputs.key }}
+        fail-on-cache-miss: true
+    # Newer than the files just checked out, so `npm run build` doesn't take it for old data and build it again.
+    - shell: bash
+      run: touch web/static/data/manifest.json
+    - shell: bash
+      working-directory: web
+      run: npm ci
