@@ -318,6 +318,19 @@ def picked(out_dir: Path = OUT) -> dict[str, list[str]]:
     return out
 
 
+def refused(votes: dict[str, dict[str, dict]], human: dict[str, dict], aliases: dict[str, str] | None = None) -> dict[str, set[str]]:
+    """The concepts a person turned down for each meaning, by sense: what the models had picked when they answered "none".
+    It holds when the meaning's candidates change and its question gets a new key, until a person picks the concept."""
+    out: dict[str, set[str]] = defaultdict(set)
+    same = lambda c: (aliases or {}).get(c, c)
+    for key, h in human.items():                            # in the order they were made
+        if h["pick"]:
+            out[h["sense"]].discard(same(h["pick"]))
+        elif h.get("from") != "check":
+            out[h["sense"]] |= {same(v[key]["pick"]) for v in votes.values() if key in v and v[key]["pick"]}
+    return out
+
+
 def load_human(out_dir: Path = OUT) -> dict[str, dict]:
     p = out_dir / "human.jsonl"
     out: dict[str, dict] = {}
@@ -625,6 +638,7 @@ def decide(langs: Iterable[str] = LANGS, *, out_dir: Path = OUT, linked_dir: Pat
     carry_votes(items, out_dir, index.aliases)
     votes = load_votes(out_dir)
     human = load_human(out_dir)
+    no = refused(votes, human, index.aliases)
     links: dict[str, list[dict]] = {lang: [] for lang in langs}
     rejected: dict[str, list[dict]] = {lang: [] for lang in langs}
     disputed, spot, vetoes = [], [], []
@@ -699,6 +713,10 @@ def decide(langs: Iterable[str] = LANGS, *, out_dir: Path = OUT, linked_dir: Pat
                 st["linked"] += 1
             elif agreed:
                 st["spotcheck-rejected"] += 1
+            continue
+        chosen = g["pick"] if agreed else j["pick"] if j else None
+        if chosen in no.get(it.sense, ()):
+            st["refused-by-a-person"] += 1
             continue
         if not g:
             st["waiting:gemini"] += 1

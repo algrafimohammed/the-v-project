@@ -200,16 +200,17 @@ AI_TRANSLATION_SIGNATURE = {
         "instructions": {"type": "string", "pattern": r"^[0-9]+(-[a-z]+)?$"}, "items": {"type": "integer", "minimum": 1}, "run": TEXT, "date": _DAY,
     },
 }
+_TRANSLATED = {"type": "string", "minLength": 1, "maxLength": 900}      # ai_translate.LONGEST
 AI_TRANSLATION = {
     "type": "object",
     "required": ["key", "from", "text", "lang", "gloss", "model", "date"],
     "additionalProperties": False,
     "properties": {
         "key": _AI_KEY, "from": LANG, "text": {"type": "string", "minLength": 1, "maxLength": 300},
-        "lang": LANG, "gloss": {"type": "string", "minLength": 1, "maxLength": 300}, "model": TEXT, "date": _DAY,
+        "lang": LANG, "gloss": _TRANSLATED, "model": TEXT, "date": _DAY,
         "sig": _SIG,
         # a translation a checker mended: the text before, and every model that wrote it
-        "before": {"type": "string", "minLength": 1, "maxLength": 300}, "hands": {"type": "array", "items": TEXT, "minItems": 2},
+        "before": _TRANSLATED, "hands": {"type": "array", "items": TEXT, "minItems": 2},
     },
 }
 AI_TRANSLATION_MISS = {
@@ -223,9 +224,9 @@ AI_TRANSLATION_CHECK = {
     "required": ["key", "lang", "gloss", "ok", "model", "date", "version"],
     "additionalProperties": False,
     "properties": {
-        "key": _AI_KEY, "lang": LANG, "gloss": {"type": "string", "minLength": 1, "maxLength": 300},
+        "key": _AI_KEY, "lang": LANG, "gloss": _TRANSLATED,
         "ok": {"type": "boolean"}, "reason": {"type": "string", "maxLength": 160},
-        "better": {"type": "string", "minLength": 1, "maxLength": 300}, "model": TEXT, "date": _DAY,
+        "better": _TRANSLATED, "model": TEXT, "date": _DAY,
         "version": {"type": "string", "pattern": r"^[0-9]+$"}, "sig": _SIG,
         "problem": {"enum": ["missing", "added", "missing and added", "other"]},
     },
@@ -236,10 +237,10 @@ AI_TRANSLATION_HELD = {
     "additionalProperties": False,
     "properties": {
         "key": _AI_KEY, "from": LANG, "text": {"type": "string", "minLength": 1, "maxLength": 300},
-        "lang": LANG, "gloss": {"type": "string", "minLength": 1, "maxLength": 300}, "model": TEXT,
+        "lang": LANG, "gloss": _TRANSLATED, "model": TEXT,
         "checker": TEXT, "reason": {"type": "string", "maxLength": 160},
-        "better": {"type": "string", "minLength": 1, "maxLength": 300},
-        "before": {"type": "string", "minLength": 1, "maxLength": 300}, "hands": {"type": "array", "items": TEXT, "minItems": 2},
+        "better": _TRANSLATED,
+        "before": _TRANSLATED, "hands": {"type": "array", "items": TEXT, "minItems": 2},
     },
 }
 AI_TRANSLATION_JUDGED = {
@@ -247,8 +248,8 @@ AI_TRANSLATION_JUDGED = {
     "required": ["key", "lang", "gloss", "side", "final", "reason", "model", "date"],
     "additionalProperties": False,
     "properties": {
-        "key": _AI_KEY, "lang": LANG, "gloss": {"type": "string", "minLength": 1, "maxLength": 300},
-        "side": {"enum": ["gemini", "checker", "own"]}, "final": {"type": "string", "minLength": 1, "maxLength": 300},
+        "key": _AI_KEY, "lang": LANG, "gloss": _TRANSLATED,
+        "side": {"enum": ["gemini", "checker", "own"]}, "final": _TRANSLATED,
         "reason": {"type": "string", "maxLength": 160}, "model": TEXT, "date": _DAY, "sig": _SIG,
     },
 }

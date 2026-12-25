@@ -191,9 +191,9 @@ def parse_answers(obj, by_id: dict[str, Item], cand_ids: dict[str, dict[str, str
             continue
         iid = str(a.get("item", "")).strip()
         pick = str(a.get("pick", "")).strip()
-        if iid not in by_id or iid in votes:
+        if iid not in by_id or iid in votes or not pick:     # no pick at all isn't "none": it is asked again
             continue
-        if pick.casefold() in ("none", "null", ""):
+        if pick.casefold() in ("none", "null"):
             concept = None
         elif pick in cand_ids[iid]:
             concept = cand_ids[iid][pick]
@@ -300,10 +300,10 @@ class Reviewer:
     def ask_json(self, text: str, system: str, schema: dict, parse, tries: int = 3):
         """One request with fixed instructions (`system`) and data (`text`), parsed by `parse`;
         rate-limited, retried, and counted against the run's and the day's budget."""
-        self._precheck()
         delay = self.retry_delay
         unusable = 0
         for attempt in range(tries):
+            self._precheck()                  # a second try is a request of the budget too
             self._wait()
             self.usage.requests += 1
             try:
@@ -602,7 +602,7 @@ class OpenAIChat(Reviewer):
         for i in range(0, len(items), self.max_items):
             try:
                 got += super().review(items[i:i + self.max_items], tries)
-            except QuotaExhausted:
+            except (QuotaExhausted, ReviewError):
                 if got:
                     return got        # keep what this batch already got; the rest is asked again
                 raise
@@ -750,6 +750,7 @@ class OpenRouter(OpenAIChat):
             if i in self._out or self._resting.get(i, 0) > time.monotonic() + 1:
                 continue
             if asked:
+                self._precheck()
                 self.usage.requests += 1          # each model asked is a request of the day's 1,000
                 self._wait()
             asked += 1
@@ -950,7 +951,7 @@ class Capped(Reviewer):
             raise QuotaExhausted(self.stopped)
         before = (self.inner.usage.requests, self.inner.usage.failed, self.inner.usage.input_tokens, self.inner.usage.output_tokens)
         try:
-            out = self.inner.ask_json(text, system, schema, parse, tries)
+            out = self.inner.ask_json(text, system, schema, parse, min(tries, self.cap - self.usage.requests))
             self.answered = self.inner.answered
             return out
         finally:
@@ -1122,13 +1123,14 @@ def checkers_from_env(env=os.environ, max_requests: int = 0, neuron_budget: floa
     return _pool(second, rotate=True), _pool(tr, rotate=True)
 
 
-def side_by_side(members: list, take, save, *, failed=None, timed_out=lambda: False, job=lambda r: 0) -> tuple[dict[int, str], list]:
+def side_by_side(members: list, take, save, *, failed=None, timed_out=lambda: False, job=lambda r: 0,
+                 finished=lambda r: False) -> tuple[dict[int, str], list]:
     """Let every model work through the batches in a thread of its own, so a slow or busy one holds up no other.
 
     `members` is a list of (reviewer, ask), where ask(batch) returns that model's answers. `take(reviewer)` hands
     out the next batch (falsy: nothing for it now), `save(reviewer, batch, answers)` keeps the answers, and
     `failed(reviewer, batch, error)` hears of a failure; these run one at a time. A batch that fails goes to another
-    model with the same `job(reviewer)`, at most once to each. A model with nothing to do waits while any other
+    model with the same `job(reviewer)`, at most once to each, unless that one is `finished(reviewer)`. A model with nothing to do waits while any other
     works, since its answers may bring more. Returns {member number: why it stopped} and the batches nobody answered."""
     import threading
     cond = threading.Condition()
@@ -1144,7 +1146,7 @@ def side_by_side(members: list, take, save, *, failed=None, timed_out=lambda: Fa
                 with cond:
                     if timed_out() or broken:
                         return
-                    again = next((i for i, b in enumerate(back) if n not in b[1] and b[2] == job(reviewer)), None)
+                    again = None if finished(reviewer) else next((i for i, b in enumerate(back) if n not in b[1] and b[2] == job(reviewer)), None)
                     if again is not None:
                         batch, tried, _ = back.pop(again)
                     else:

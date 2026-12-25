@@ -150,8 +150,8 @@ jobs:
           for i in 1 2 3; do
             mine=$(git rev-parse HEAD)
             if git pull -q --rebase origin "$GITHUB_REF_NAME"; then
-              # When main's AI review files changed during the run, rebuild the queues from all the votes.
-              if ! git diff --quiet "$mine~1" HEAD~1 -- data/ai; then
+              # When main's AI review files or dictionary links changed during the run, rebuild the queues from all the votes.
+              if ! git diff --quiet "$mine~1" HEAD~1 -- data/ai data/linked; then
                 (cd pipeline && python -m wordpipe ai-decide)
                 git add data/ai
                 git diff --cached --quiet || git commit -q -m "AI review: rebuild the queues with main's latest changes"

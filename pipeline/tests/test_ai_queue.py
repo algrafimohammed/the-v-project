@@ -301,3 +301,24 @@ def test_the_shape_then_the_ai_give_the_app_a_root_and_forms_follow(tmp_path):
     by_root, _ = root_index(list(words.values()))
     assert [r[4] for r in by_root["ك ت ب"][:3]] == [2, 2, 0]              # the app's own words come first
 
+
+
+def test_limits_count_for_the_whole_run(linked, tmp_path):  # noqa: F811
+    top, rest = [_unit("gloss one"), _unit("gloss two")], [_unit("gloss three"), _unit("gloss four")]
+    g = _named("light", "gemini")
+    models = ai_queue.Models([(g, ai_translate.LIGHT)], [], None, None)
+    rep = _work(linked, tmp_path / "ai", models, ai_queue.Words(top, rest), translate_limit=3)
+    done = ai_translate.load_done(tmp_path / "ai" / "translations")
+    assert len(done) == 3 and all(u.key in done for u in top), rep.did
+
+
+def test_a_language_only_a_rarer_word_lacks_is_asked_for(monkeypatch):
+    one = _unit("shared gloss", ("ar", "fa"))
+    both = _unit("shared gloss", ("ar", "it", "fa"))
+    other = _unit("other gloss", ("it",))
+    from wordpipe import publish
+    monkeypatch.setattr(publish, "prepare", lambda **_k: (None, {}, {}, None))
+    monkeypatch.setattr(ai_translate, "units_from", lambda _l, _c, top: [one] if top else [both, other])
+    words = ai_queue.read_words(5)
+    assert [(u.key, u.targets) for u in words.rest] == [(both.key, ["it"]), (other.key, ["it"])]
+    assert both.targets == ["ar", "it", "fa"]
