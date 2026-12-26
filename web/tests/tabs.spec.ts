@@ -440,6 +440,16 @@ test.describe('one pool of saved items', () => {
 		await opened(a);
 		await a.getByRole('button', { name: 'Back to Saved' }).click();
 		await expect(a).toHaveURL(/\/en\/saved\/$/);
+		// Changes left out are gone when it opens again.
+		await tile(a, 'First note, longer').getByRole('link').click();
+		await opened(a);
+		await note.fill('Not to be kept');
+		await note.blur();
+		await a.getByRole('button', { name: 'Back to Saved' }).click();
+		await a.getByRole('dialog').getByRole('button', { name: 'Discard' }).click();
+		await tile(a, 'First note, longer').getByRole('link').click();
+		await opened(a);
+		await expect(note).toHaveValue('First note, longer');
 	});
 });
 

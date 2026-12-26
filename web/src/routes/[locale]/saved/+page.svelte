@@ -179,7 +179,9 @@
 			saved.update(openItem.id, now, both);
 		}
 		const x = saved.get(openItem.id);
-		if (x) holdOpen(x);
+		if (!x) return;
+		holdOpen(x);
+		prefs.setJSON(`saved-sig:${storeOf(x.id)}`, null);
 	}
 
 	/* Leaving with changes asks first: save them, leave them out, or stay. */
@@ -201,15 +203,20 @@
 	});
 
 	async function leave(choice: 'keep' | 'discard') {
+		if (choice === 'keep') {
+			// Asked right after a reload, there may be nothing on the canvas to keep yet: the question stays until there is.
+			if (board && !(await board.ready())) return;
+			keepChanges();
+		}
 		ask?.close();
-		if (choice === 'keep') keepChanges();
 		const id = openId;
 		const to = (pending ?? listHref)();
 		pending = null;
 		leaving = true;
 		await goto(to);
 		leaving = false;
-		if (id && id !== openId) prefs.forget(storeOf(id));
+		// From the address itself: this page may be gone by now, and what it works out no longer follows.
+		if (id && id !== page.url.searchParams.get('open')) prefs.forget(storeOf(id));
 	}
 	/** Leaves for another place, asking first if the item changed. */
 	function leaveFor(to: () => string) {
