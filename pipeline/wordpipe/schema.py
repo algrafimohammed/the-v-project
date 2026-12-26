@@ -207,6 +207,7 @@ AI_TRANSLATION = {
     "additionalProperties": False,
     "properties": {
         "key": _AI_KEY, "from": LANG, "text": {"type": "string", "minLength": 1, "maxLength": 300},
+        "pos": {"enum": ["noun", "verb"]},             # where the same text is a gloss of both
         "lang": LANG, "gloss": _TRANSLATED, "model": TEXT, "date": _DAY,
         "sig": _SIG,
         # a translation a checker mended: the text before, and every model that wrote it
@@ -237,6 +238,7 @@ AI_TRANSLATION_HELD = {
     "additionalProperties": False,
     "properties": {
         "key": _AI_KEY, "from": LANG, "text": {"type": "string", "minLength": 1, "maxLength": 300},
+        "pos": {"enum": ["noun", "verb"]},             # where the same text is a gloss of both
         "lang": LANG, "gloss": _TRANSLATED, "model": TEXT,
         "checker": TEXT, "reason": {"type": "string", "maxLength": 160},
         "better": _TRANSLATED,

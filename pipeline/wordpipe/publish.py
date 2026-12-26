@@ -917,7 +917,7 @@ def pack_sense(s: dict, entry_pos: str, heads: dict[str, int] | None = None) -> 
         extra["g"], gl = s["gloss"], s.get("gl", "en")
         if gl != "en":
             extra["gl"] = gl
-        mt = {k[:-1]: v for k, v in _translated({gl: s["gloss"]}).items()}
+        mt = {k[:-1]: v for k, v in _translated({gl: s["gloss"]}, s["pos"]).items()}
         if s.get("whole"):
             # A part of a cobbled gloss: its own translation, or its part of the whole one's.
             i, n = s["part"]
@@ -959,28 +959,37 @@ def _app_entry(w: Word) -> dict:
 # Machine translations of glosses (data/ai/translations/, written by the AI review's translation
 # job): (source language, source text) -> {language: translated gloss}. A dictionary's own gloss
 # in a language always wins; a translation only fills a language the meaning has no gloss in.
-_MT: dict[tuple[str, str], dict[str, str]] = {}
+_MT: dict[tuple[str, ...], dict[str, str]] = {}
+# The meanings whose gloss is a noun's in one and a verb's in another ("walk"): meaning -> which it is here.
+_KIND: dict[str, str] = {}
+_BOTH: set[tuple[str, str]] = set()
 LANG_ORDER = ("en", "ar", "it", "fa")
 
 
-def load_translations(data_dir: Path = DATA) -> dict[tuple[str, str], dict[str, str]]:
+def load_translations(data_dir: Path = DATA) -> dict[tuple[str, ...], dict[str, str]]:
     """The newest translation of each gloss, without those the check found wrong and the judge has not settled."""
     from .ai_translate import load_usable
     d = data_dir / "ai" / "translations"
     return load_usable(d) if d.exists() else {}
 
 
-def _translated(g: dict[str, str]) -> dict[str, str]:
-    """Machine translations for the languages this gloss lacks, keyed "<lang>~" (the app marks them)."""
+def _translated(g: dict[str, str], kind: str = "") -> dict[str, str]:
+    """Machine translations for the languages this gloss lacks, keyed "<lang>~" (the app marks them). `kind`: the
+    meaning's kind of word. Where nouns and verbs share the gloss, a translation of the other kind isn't used:
+    the original wording shows until this kind has its own."""
+    from .ai_translate import of_kind
     if not _MT or not g:
         return {}
     src = "en" if g.get("en") else next((l for l in LANG_ORDER if g.get(l)), None)
-    got = _MT.get((src, (g.get(src) or "").strip())) if src else None
+    text = (g.get(src) or "").strip() if src else ""
+    got = _MT.get((src, text)) if src else None
+    if (src, text) in _BOTH and kind in ("noun", "verb"):
+        got = {**of_kind(got or {}, kind), **_MT.get((src, text, kind), {})}
     return {f"{l}~": t for l, t in (got or {}).items() if l not in g and l in LANG_ORDER}
 
 
-def _app_concept(c: dict) -> list:
-    g = {l: plain(x) for l, x in {**c["gloss"], **_translated(c["gloss"])}.items()}
+def _app_concept(c: dict, kind: str = "") -> list:
+    g = {l: plain(x) for l, x in {**c["gloss"], **_translated(c["gloss"], kind)}.items()}
     gloss = g["en"] if list(g) == ["en"] else g
     out = [gloss, c.get("def") or 0, 1 if c["kind"] == "use" else 0]
     if c.get("status", "proposed") != "proposed":
@@ -1017,7 +1026,7 @@ def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict]
                 used.append(s["concept"])
     for n, cid in enumerate(used, 1):
         c = concepts[cid]
-        j = _dumps(_app_concept(c))
+        j = _dumps(_app_concept(c, _KIND.get(cid, "")))
         h.update(cid.encode() + j.encode())
         db.execute("INSERT INTO concepts VALUES (?,?,?)", (n, cid, j))
         db.execute("INSERT INTO gloss (rowid, text) VALUES (?,?)", (n, _gloss_text(c)))
@@ -1304,7 +1313,7 @@ def data_version_of(manifest_langs: dict) -> str:
 
 
 def _record(w: Word, concepts: dict[str, dict], eq: dict[str, list]) -> dict:
-    cs = {s["concept"]: _app_concept(concepts[s["concept"]]) for s in w.senses if not s.get("unlinked")}
+    cs = {s["concept"]: _app_concept(concepts[s["concept"]], _KIND.get(s["concept"], "")) for s in w.senses if not s.get("unlinked")}
     return {"e": _app_entry(w), "c": cs, "q": {c: eq[c] for c in cs if c in eq}}
 
 
@@ -1374,9 +1383,15 @@ def build_all(data_dir: Path = DATA, web_dir: Path = WEB_DATA, site_dir: Path = 
 
 
 def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs: tuple[str, ...], read, tmp_dir: Path | None) -> dict:
+    from .ai_translate import Kinds
     _MT.clear()
     _MT.update(load_translations(data_dir))
     ds, concepts, L, bridged = prepare(data_dir, langs, read, quiet)
+    kinds = Kinds(L, concepts)
+    _KIND.clear()
+    _KIND.update(kinds.concept)
+    _BOTH.clear()
+    _BOTH.update(kinds.both)
     for lg in L.values():
         lg.stats["no_frequency"] = by_frequency(lg, data_dir)
     old = add_old_etymologies(L, data_dir)
@@ -1471,7 +1486,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
     # Meanings by id, for a meaning opened on a device that has none of its languages yet.
     cdir = web_dir / "concepts" / data_version_of(manifest_langs)
     used_cs = {s["concept"] for lg in L.values() for w in lg.words.values() for s in w.senses if not s.get("unlinked")}
-    cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c]), "q": eq.get(c, [])} for c in sorted(used_cs)},
+    cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c], _KIND.get(c, "")), "q": eq.get(c, [])} for c in sorted(used_cs)},
                         _bucket_count(len(used_cs) * 60))
 
     # Prebuilt pages: the prototype's words (the most common words, step 5, join them later).
