@@ -435,7 +435,7 @@
 		return current === null ? changedBefore() : savedSig !== current;
 	}
 	/** Waits for the canvas to be back as it was left; false when it isn't after a while (no connection, say). */
-	export async function ready(): Promise<boolean> {
+	export async function whenBack(): Promise<boolean> {
 		for (let i = 0; current === null && i < 100; i++) await new Promise((r) => setTimeout(r, 50));
 		return current !== null;
 	}

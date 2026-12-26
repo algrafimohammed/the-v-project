@@ -205,7 +205,7 @@
 	async function leave(choice: 'keep' | 'discard') {
 		if (choice === 'keep') {
 			// Asked right after a reload, there may be nothing on the canvas to keep yet: the question stays until there is.
-			if (board && !(await board.ready())) return;
+			if (board && !(await board.whenBack())) return;
 			keepChanges();
 		}
 		ask?.close();
