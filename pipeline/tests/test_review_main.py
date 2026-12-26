@@ -276,13 +276,71 @@ def test_a_check_moved_or_softened_in_a_pipeline_test_is_asked_about():
         assert judge(path, old, old.replace(was, now) + "\n\ndef test_c():\n    assert 1\n    assert 2\n")
 
 
+TRICKY_SITE_TEST = """test('a', () => {
+	const list = rows.filter((r) => r / 2 > 1); // it's
+	if (list.length) expect(list[0]).toBe('a b');
+	expect(')').toBe(close(`${list.map((x) => `<${x}>`).join(' ')} )`));
+	expect(name).toMatch(/[)'/]+ x/);
+	expect(last).toBe(1);
+});
+"""
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        ("'a b'", "'ab'"),
+        ("join(' ')", "join('')"),
+        ("+ x/", "+x/"),
+        ("toBe(close(", "toBe(open("),
+        ("(list.length)", "(false)"),
+        ("	expect(last)", "	return;\n	expect(last)"),
+        ("	expect(last)", "	if (list) expect(last)"),
+        ("	expect(last)", "	list && expect(last)"),
+        ("	expect(last).toBe(1);", "	const later = () => { expect(last).toBe(1); };"),
+        ("	expect(last)", "	// expect(last)"),
+    ],
+)
+def test_a_site_test_that_checks_less_is_asked_about(change):
+    path = [("M", "web/src/lib/rings.test.ts")]
+    assert change[0] in TRICKY_SITE_TEST
+    assert judge(path, TRICKY_SITE_TEST, TRICKY_SITE_TEST.replace(*change))
+    assert judge(path, TRICKY_SITE_TEST, TRICKY_SITE_TEST.replace("; // it's", ";").replace("expect(last)", "expect(\n  last\n)")) == []
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        ("    x = f(1)\n", "    return\n    x = f(1)\n"),
+        ("    x = f(1)\n", "    x = f(1)\n    if not x:\n        return\n"),
+        ("    assert x == 'a b'\n", "    if x:\n        assert x == 'a b'\n"),
+        ("    assert x == 'a b'\n", "    try:\n        assert x == 'a b'\n    except AssertionError:\n        pass\n"),
+        ("    assert x == 'a b'\n", "    with suppress(AssertionError):\n        assert x == 'a b'\n"),
+        ("    assert x == 'a b'\n", "    def later():\n        assert x == 'a b'\n"),
+        ("    for y in x:\n", "    for y in []:\n"),
+        ("[1, 2]", "[]"),
+        ("\n\ndef test_b", "\n\ndef test_a():\n    pass\n\n\ndef test_b"),
+    ],
+)
+def test_a_pipeline_test_that_checks_less_is_asked_about(change):
+    path = [("M", "pipeline/tests/test_words.py")]
+    old = "@pytest.mark.parametrize('n', [1, 2])\ndef test_a(n):\n    x = f(1)\n    assert x == 'a b'\n    for y in x:\n        assert y\n\n\ndef test_b():\n    assert 1\n"
+    assert change[0] in old
+    assert judge(path, old, old.replace(*change))
+    assert judge(path, old, old.replace("    x = f(1)\n", "    x = f(1)\n    assert x\n")) == []
+
+
 def test_every_check_of_the_real_test_files_is_read():
     root = Path(rm.__file__).resolve().parents[2]
     files = [p for p in [*root.glob("web/src/**/*.test.ts"), *root.glob("web/tests/**/*.ts")]]
     for p in files:
         text = p.read_text(encoding="utf-8")
-        assert sum(sum(c.values()) for c in rm.script_checks(text).values()) == len(rm.EXPECT.findall(text)), p.name
+        code = rm.code_only(text)
+        assert len(code) == len(text) and code.count("(") == code.count(")") and code.count("{") == code.count("}"), p.name
+        kept = "".join(said for steps in rm.script_checks(text).values() for (_, said), check in steps if check)
+        assert len(rm.EXPECT.findall(kept)) == len(rm.EXPECT.findall(code)) > 0, p.name
         assert rm.weaker_tests(text, text, False) is None
+        assert rm.weaker_tests(text, text.replace("\t", "  "), False) is None, p.name
 
 
 def test_another_fix_to_the_same_file_counts_as_an_open_pull_request(monkeypatch):
@@ -293,9 +351,32 @@ def test_another_fix_to_the_same_file_counts_as_an_open_pull_request(monkeypatch
 
 def test_the_rules_come_from_main_and_the_fix_can_write_nothing():
     text = (Path(rm.__file__).resolve().parents[1] / "workflows" / "review-fix.yml").read_text(encoding="utf-8")
-    assert "pull_request_target:" in text and "ready_for_review" in text and "secrets." not in text and "cache:" not in text
-    runs_the_fix = text.split("  same-site:")[1].split("  merge:")[0]
-    assert "persist-credentials: false" in runs_the_fix and "write" not in runs_the_fix and "GH_TOKEN" not in runs_the_fix
+    setup, jobs = text.split("\njobs:\n")
+    # What GitHub starts from main's own copy of the file; the third such trigger is blocked in public repositories.
+    assert "  workflow_run:\n    workflows: [check]" in setup and "  pull_request" not in setup.split("\non:\n")[1]
+    assert "secrets." not in jobs and "cache:" not in jobs and jobs.count("ref: main") == 3
+    runs_the_fix = jobs.split("  build:\n")[1].split("  same-site:\n")[0]
+    assert runs_the_fix.count("persist-credentials: false") == 2 and "write" not in runs_the_fix and "GH_TOKEN" not in runs_the_fix
+    # A branch's name is somebody's text: it goes in as a variable, never into a command.
+    assert not any("${{ inputs" in line or "head_branch }}" in line for line in jobs.splitlines() if "run:" in line)
+
+
+def test_a_fix_is_found_by_its_branch(monkeypatch):
+    monkeypatch.setattr(rm, "repo", lambda: "me/app")
+    monkeypatch.setattr(rm, "git", lambda *a, **_k: "start\n" if a[0] == "merge-base" else "")
+
+    def pull(**kw):
+        return {"number": 7, "draft": False, "base": {"ref": "main"}, "head": {"ref": "claude/review-fix-1", "sha": "new", "repo": {"full_name": "me/app"}}, **kw}
+
+    def found(*pulls, branch="claude/review-fix-1", sha="new"):
+        monkeypatch.setattr(rm, "pages", lambda _path: list(pulls))
+        return rm.find(branch, sha)
+
+    assert found(pull()) == found(pull(), sha="") == {"pull": "7", "sha": "new", "base": "start"}
+    theirs = pull(head={"ref": "claude/review-fix-1", "sha": "new", "repo": {"full_name": "you/app"}})
+    for pulls, kw in [((), {}), ((pull(draft=True),), {}), ((pull(base={"ref": "other"}),), {}), ((theirs,), {}), ((pull(),), {"sha": "old"}), ((pull(),), {"branch": "claude/other"})]:
+        with pytest.raises(SystemExit):
+            found(*pulls, **kw)
 
 
 # --- merging ---

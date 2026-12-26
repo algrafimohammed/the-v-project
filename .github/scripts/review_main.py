@@ -9,6 +9,7 @@ Nothing here is ever merged into main. Commands:
 
   send      bring the copy up to date when main has new code, and leave a note that it is ready
   ask       ask CodeRabbit to review the copy, from the owner's account: it doesn't answer GitHub's own bot
+  find      the open pull request of a fix's branch, and the main it started from
   gate      check a fix: only files and changes that cannot change the site or the word data
   merge     wait for a fix's checks and merge it when every one of them passed
 """
@@ -301,49 +302,180 @@ TEST_CASE = re.compile(r"^\s*(?:async\s+)?def test_|\b(?:test|it)(?:\.each\([^\n
 TEST_NAME = re.compile(r"""^[ \t]*(?:test|it)(?:\.\w+(?:\([^\n]*?\))?)?\(\s*(?:'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`|([^\s,]+))""", re.M)
 EXPECT = re.compile(r"\bexpect\w*(?:\s*\.\w+)*\s*\(")
 TURNED_OFF = re.compile(r"\.(?:skip|only|fixme|todo|fails)\b|\bx(?:it|test|fail)\b|pytest\.(?:mark\.)?(?:skip|xfail)")
+# What decides whether the lines after it, or inside it, run at all.
+FLOW = re.compile(r"(?<![.\w$])(?:if|else|for|while|do|switch|case|return|throw|try|catch|finally|break|continue)\b(?!\s*:)|&&|\|\||\?\?|\?(?![.?:])")
+
+# One thing a test does, in order: how deep it stands and what stands there, and whether it is a check.
+Step = tuple[tuple, bool]
 
 
-def python_checks(text: str) -> dict[str, Counter]:
-    """Every function of a test file, with its asserts word for word, and its pytest.raises and the like."""
-    out: dict[str, Counter] = {}
+def python_checks(text: str) -> dict[str, list[Step]]:
+    """Every function of a test file, with its asserts, pytest.raises and the like word for word, what they stand
+    inside, and whatever can end or skip a part of it."""
+    out: dict[str, list[Step]] = {}
 
-    def walk(node, where: str) -> None:
-        for child in ast.iter_child_nodes(node):
-            inside = where
-            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                inside = f"{where}.{child.name}"
-                out.setdefault(inside, Counter())
-            elif isinstance(child, ast.Assert):
-                out.setdefault(inside, Counter())[ast.dump(child.test)] += 1
-            elif isinstance(child, (ast.With, ast.AsyncWith)):
-                for item in child.items:
-                    out.setdefault(inside, Counter())[ast.dump(item.context_expr)] += 1
-            walk(child, inside)
+    def walk(node, where: str, inside: tuple) -> None:
+        for field, value in ast.iter_fields(node):
+            for child in value if isinstance(value, list) else [value]:
+                if not isinstance(child, ast.AST):
+                    continue
+                name, around = where, inside
+                steps = out.setdefault(where, [])
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    name, around = f"{where}.{child.name}", ()
+                    # A second one of the same name would replace the first, and a decorator can leave cases out.
+                    out.setdefault(name, []).append((("def", *map(ast.dump, child.decorator_list)), False))
+                elif isinstance(child, ast.Assert):
+                    steps.append(((*inside, ast.dump(child.test)), True))
+                elif isinstance(child, (ast.With, ast.AsyncWith)):
+                    head = [ast.dump(i.context_expr) for i in child.items]
+                    steps += [((*inside, h), True) for h in head]
+                    around = (*inside, "with", *head)
+                elif isinstance(child, (ast.If, ast.While)):
+                    around = (*inside, type(child).__name__, ast.dump(child.test))
+                    steps.append((around, False))
+                elif isinstance(child, (ast.For, ast.AsyncFor)):
+                    around = (*inside, "for", ast.dump(child.target), ast.dump(child.iter))
+                    steps.append((around, False))
+                elif isinstance(child, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+                    steps.append(((*inside, ast.dump(child)), False))
+                elif isinstance(child, (ast.Try, ast.ExceptHandler, ast.Match, ast.match_case)):
+                    said = [ast.dump(x) for x in (getattr(child, k, None) for k in ("type", "subject", "pattern", "guard")) if x]
+                    around = (*inside, type(child).__name__, *said)
+                    steps.append((around, False))
+                elif around and field in ("orelse", "finalbody"):
+                    around = (*inside, field)
+                walk(child, name, around)
 
-    walk(ast.parse(text), "")
+    walk(ast.parse(text), "", ())
     return out
 
 
-def script_checks(text: str) -> dict[str, Counter]:
-    """Every test of a TypeScript file by its title, with its expect(...) statements word for word."""
-    starts = [(m.start(), next(g for g in m.groups() if g is not None)) for m in TEST_NAME.finditer(text)]
-    out: dict[str, Counter] = {}
+HIDDEN = "\x01"
+
+
+def code_only(text: str) -> str:
+    """TypeScript with every letter inside its strings and patterns hidden and its comments blank, place for place,
+    so a bracket or a word in them isn't taken for code."""
+    out, i, n = list(text), 0, len(text)
+    open_: list[int] = []        # for each template string we are in the code of: how many { of that code are open
+    last = ""                    # the last code before here, to tell a pattern from a division
+
+    def hide(a: int, b: int, with_: str = HIDDEN) -> None:
+        for k in range(a, min(b, n)):
+            if out[k] != "\n" or with_ == HIDDEN:
+                out[k] = with_
+
+    def template(k: int) -> int:
+        """From inside a template string to its end, or to the code in it."""
+        while k < n and text[k] != "`":
+            if text.startswith("${", k):
+                open_.append(0)
+                return k + 2
+            step = 2 if text[k] == "\\" else 1
+            hide(k, k + step)
+            k += step
+        return k + 1
+
+    while i < n:
+        c = text[i]
+        if c.isspace():
+            i += 1
+            continue
+        if text.startswith("//", i) or text.startswith("/*", i):
+            end = text.find("\n", i) if text[i + 1] == "/" else text.find("*/", i) + 2
+            end = n if end < i + 2 else end
+            hide(i, end, " ")
+            i = end
+            continue
+        if c in "'\"":
+            k = i + 1
+            while k < n and text[k] not in (c, "\n"):
+                k += 2 if text[k] == "\\" else 1
+            hide(i + 1, k)
+            i = k + 1
+        elif c == "`":
+            i = template(i + 1)
+        elif c == "}" and open_ and not open_[-1]:
+            open_.pop()
+            i = template(i + 1)
+        elif c == "/" and (not last or last[-1] in "(,=:[!&|?{};+-*%<>~^" or re.search(r"(?<![.\w$])(?:return|typeof|case|in|of|do|else)$", last)):
+            k, group = i + 1, False
+            while k < n and text[k] != "\n" and (group or text[k] != "/"):
+                group = text[k] == "[" or (group and text[k] != "]")
+                k += 2 if text[k] == "\\" else 1
+            hide(i + 1, k)
+            i = k + 1
+        else:
+            if open_ and c in "{}":
+                open_[-1] += 1 if c == "{" else -1
+            i += 1
+        last = (last + c)[-12:] if i < n and not text[i - 1].isspace() else last
+    return "".join(out)
+
+
+def without_layout(text: str, code: str) -> str:
+    """`text` without the spaces of its layout; those between two words, and those inside strings, stay."""
+    out: list[str] = []
+    gap = False
+    word = re.compile(r"[\w$]")
+    for t, c in zip(text, code):
+        if c != HIDDEN and c.isspace():
+            gap = True
+            continue
+        if gap and out and c != HIDDEN and word.match(c) and word.match(out[-1]):
+            out.append(" ")
+        gap = False
+        out.append(t)
+    return "".join(out)
+
+
+def script_checks(text: str) -> dict[str, list[Step]]:
+    """Every test of a TypeScript file by its title, with its expect(...) statements word for word, how deep each
+    stands, and whatever can end or skip a part of it."""
+    code = code_only(text)
+    depth, deep = 0, []
+    for c in code:
+        depth -= c in ")]}"
+        deep.append(depth)
+        depth += c in "([{"
+    deep.append(depth)
+
+    def said(a: int, b: int) -> str:
+        return without_layout(text[a:b], code[a:b])
+
+    def closing(i: int, end: int) -> int:
+        """Just past the bracket that closes the one at i."""
+        return next((k + 1 for k in range(i + 1, end) if deep[k] == deep[i] and code[k] in ")]}"), end)
+
+    starts = [(m.start(), next(g for g in m.groups() if g is not None)) for m in TEST_NAME.finditer(text) if code[m.start(): m.end()].strip()[:2] in ("te", "it")]
+    out: dict[str, list[Step]] = {}
     for (at, name), (end, _) in zip([(0, ""), *starts], [*starts, (len(text), "")]):
-        found = out.setdefault(name, Counter())
-        for m in EXPECT.finditer(text, at, end):
-            depth, i = 0, m.start()
-            while i < end:                      # to the end of the statement: expect(x).not.toBe(y)
-                depth += (text[i] in "([{") - (text[i] in ")]}")
-                i += 1
-                if depth < 0 or (depth == 0 and text[i - 1] in ")]}" and not re.match(r"\s*[.(]", text[i:end])):
-                    break
-            found[re.sub(r"\s+", "", text[m.start():i])] += 1
+        steps = out.setdefault(name, [])
+        done = at
+        for m in sorted([*EXPECT.finditer(code, at, end), *FLOW.finditer(code, at, end)], key=lambda m: m.start()):
+            i = m.start()
+            if i < done:
+                continue                                 # inside the check before it, which is kept whole
+            here = deep[i] - deep[at]
+            if m.re is EXPECT:
+                done = closing(m.end() - 1, end)
+                while more := re.compile(r"\s*(?:\.\s*\w+\s*)*\(").match(code, done, end):
+                    done = closing(more.end() - 1, end)  # to the end of the statement: expect(x).not.toBe(y)
+                steps.append(((here, said(i, done)), True))
+            else:
+                word, stop = m.group(), m.end()
+                if word in ("return", "throw", "case"):
+                    stop = next((k for k in range(stop, end) if code[k] in ";\n" or deep[k] < deep[i]), end)
+                elif head := re.compile(r"\s*\(").match(code, stop, end):
+                    stop = closing(head.end() - 1, end) if word.isalpha() else stop
+                steps.append(((here, said(i, stop)), False))
     return out
 
 
 def weaker_tests(before: str, after: str, python: bool) -> str | None:
-    """Why a changed test file may check less than before. Checks can only be added: one that reads differently
-    may be weaker, which the owner decides."""
+    """Why a changed test file may check less than before. Checks can only be added: one that reads differently, or
+    that something new can skip, may be weaker, which the owner decides."""
     checks = python_checks if python else script_checks
     try:
         old, new = checks(before), checks(after)
@@ -352,8 +484,16 @@ def weaker_tests(before: str, after: str, python: bool) -> str | None:
     if len(TEST_CASE.findall(after)) < len(TEST_CASE.findall(before)) or old.keys() - new.keys():
         return "takes a test away or renames it"
     for name, had in old.items():
-        if had - new[name]:
-            return f"changes or drops a check in \"{name.strip('.') or 'the shared part'}\""
+        where = name.strip(".") or "the shared part"
+        left = iter(had)
+        want = next(left, None)
+        for step in new[name]:
+            if step == want:
+                want = next(left, None)
+            elif not step[1]:
+                return f"changes when a part of \"{where}\" runs"
+        if want is not None:
+            return f"changes or drops a check in \"{where}\""
     if len(TURNED_OFF.findall(after)) > len(TURNED_OFF.findall(before)):
         return "turns a test off"
     return None
@@ -383,6 +523,26 @@ def objections(changes: list[tuple[str, str]], lines: int, read, elsewhere, busy
         elif not SITE_CODE.search(path):  # site code is proved by comparing the two built sites
             out.append(f"{path}: not a file a fix may change by itself.")
     return out
+
+
+FIX = "claude/review-fix-"
+
+
+def find(branch: str, sha: str = "") -> dict[str, str]:
+    """The open pull request of a fix, for the workflow. Its checks finish before anything here starts, so `sha`,
+    the commit they ran on, must still be its last one."""
+    if not branch.startswith(FIX):
+        raise SystemExit(f"Not a fix from the reviews: {branch}")
+    for pull in pages("pulls?state=open"):
+        head = pull["head"]
+        if head["ref"] == branch and (head["repo"] or {}).get("full_name") == repo() and pull["base"]["ref"] == "main":
+            if pull["draft"]:
+                raise SystemExit(f"Pull request {pull['number']} is a draft.")
+            if sha and head["sha"] != sha:
+                raise SystemExit(f"Pull request {pull['number']} has a newer commit: its own checks come first.")
+            git("fetch", "-q", "origin", "main", head["sha"])
+            return {"pull": str(pull["number"]), "sha": head["sha"], "base": git("merge-base", "origin/main", head["sha"]).strip()}
+    raise SystemExit(f"No open pull request from {branch} into main.")
 
 
 def files_in_open_pulls(but: int) -> dict[str, int]:
@@ -463,6 +623,9 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("send").add_argument("--dry-run", action="store_true")
     sub.add_parser("ask")
+    look = sub.add_parser("find")
+    look.add_argument("branch")
+    look.add_argument("--sha", default="")
     check = sub.add_parser("gate")
     check.add_argument("old")
     check.add_argument("new")
@@ -476,6 +639,8 @@ def main() -> None:
         print(send(args.dry_run))
     elif args.command == "ask":
         print(ask())
+    elif args.command == "find":
+        print("\n".join(f"{k}={v}" for k, v in find(args.branch, args.sha).items()))
     elif args.command == "merge":
         print(merge(args.pull, args.sha, args.minutes))
     else:
