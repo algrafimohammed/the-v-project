@@ -70,6 +70,7 @@
 							>{m.useBadge}<span class="sr-only"> ({m.useExplain})</span></span
 						>{/if}
 				</h3>
+				{#if item.sense.vocalized}<p class="read"><bdi class="hw" lang={entry.lang}>{item.sense.vocalized}</bdi></p>{/if}
 				<TagChips sense={item.sense} data={tagData} {locale} />
 				{#if item.others.length}
 					<dl class="others">
@@ -141,6 +142,10 @@
 	.gloss {
 		font-size: 1.05rem;
 		margin: 0;
+	}
+	.read {
+		margin: 0;
+		font-weight: 600;
 	}
 	.others {
 		display: grid;

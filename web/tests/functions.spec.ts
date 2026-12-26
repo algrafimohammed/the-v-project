@@ -111,6 +111,60 @@ test('a meaning card puts the words for that meaning on the same canvas', async 
 	await expect(page.getByRole('list', { name: /^organ of sight: / }).getByRole('button', { name: 'چشم Persian', exact: true })).toBeVisible();
 });
 
+/** What the card of a meaning says of its word. */
+async function cardWord(page: Page, concept: string) {
+	await page.locator(`[data-concept="${concept}"]`).first().focus();
+	const card = page.locator('#card-panel:not([inert])');
+	await expect(card.locator('.title')).toBeVisible();
+	return card.locator('.who');
+}
+
+test('words written alike are one circle, and each meaning has its own vowels on its card', async ({ page }) => {
+	await open(page, '/en/?w=ar%3Aعالم', 'Add +');
+	await expect(page.locator('.bigword')).toHaveText('عالم');
+	await expect(await cardWord(page, 'world')).toHaveText('عَالَم');
+	await expect(await cardWord(page, 'scholar')).toHaveText('عَالِم');
+	await open(page, '/en/?w=ar%3Aأم', 'Add +');
+	await expect(await cardWord(page, 'mother')).toHaveText('أُمّ');
+	await expect(await cardWord(page, 'or_question')).toHaveText('أَمْ');
+	// A word with one reading has its own vowels; a word of another language needs none.
+	await open(page, '/en/?w=ar%3Aعين', 'Add +');
+	await expect(await cardWord(page, 'spy')).toHaveText('عَيْن');
+	await open(page, '/en/?w=en%3Aeye', 'Add +');
+	await expect(await cardWord(page, 'eye_organ')).toHaveCount(0);
+});
+
+test('what was kept while عالم, أم and گرم had two circles each still opens', async ({ page }) => {
+	const circle = (uid: string, id: string, x: number) => ({ uid, kind: 'w', id, x, y: 0, s: 1 });
+	const saved = { type: 'canvas', screen: 'canvas', at: '2026-12-24T00:00:00Z' };
+	await page.addInitScript(
+		(items) => localStorage.setItem('saved-items', JSON.stringify(items)),
+		[
+			{ ...saved, id: 's1', title: 'World', query: '?w=ar%3A%D8%B9%D8%A7%D9%84%D9%85%3A1,en%3Aworld', layout: { circles: [circle('c1', 'ar:عالم:1', 0), circle('c2', 'en:world', 900)], lastUid: 'c2', extras: [] } },
+			{ ...saved, id: 's2', type: 'element', kind: 'word', screen: 'compare', title: 'أَمْ', lang: 'ar', query: '?w=ar%3A%D8%A3%D9%85%3A2' }
+		]
+	);
+	await page.goto('/en/saved/');
+	await page.locator('#saved-panel .tile-link', { hasText: 'أَمْ' }).click();
+	await expect(page.locator('.bigword')).toHaveText('أم');
+	await page.goto('/en/saved/');
+	await page.getByRole('tab', { name: /^Study boards/ }).click();
+	await page.locator('#saved-panel .tile-link', { hasText: 'World' }).click();
+	await expect(page.locator('.circle')).toHaveCount(2);
+	await expect(page.locator('.bigword').first()).toHaveText('عالم');
+	// Addresses shared before: both readings are the one circle, wherever they were.
+	await open(page, '/en/?w=ar%3Aعالم%3A1,ar%3Aعالم%3A2', 'Add +');
+	await expect(page.locator('.circle')).toHaveCount(1);
+	await expect(page.locator('.bigword')).toHaveText('عالم');
+	await open(page, '/en/across/?x=fa%3Aگرم%3A2~en', 'Add +');
+	await expect(page.locator('.bigword')).toHaveText('گرم');
+	// And the pages of each reading lead to the word's.
+	await page.goto(`/en/word/ar/${encodeURIComponent('عالم-2')}/`);
+	await expect(page).toHaveURL(new RegExp(`/en/word/ar/${encodeURIComponent('عالم')}/$`));
+	await expect(page.locator('h1')).toHaveText('عالم');
+	await expect(page.locator('.meaning').filter({ hasText: 'عَالِم' }).first()).toBeVisible();
+});
+
 test('screens keep their canvas when you leave and come back', async ({ page, isMobile }) => {
 	await open(page, '/en/?w=en%3Aeye', 'Add +');
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();

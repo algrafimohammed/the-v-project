@@ -44,10 +44,9 @@ ENTRY = {
     "required": ["id", "lang", "lemma", "pos", "kind"],
     "additionalProperties": False,
     "properties": {
-        "id": {"type": "string", "pattern": r"^(ar|en|it|fa):[^:]+(:[0-9]+)?$"},
+        "id": {"type": "string", "pattern": r"^(ar|en|it|fa):[^:]+$"},
         "lang": LANG,
         "lemma": TEXT,
-        "homograph": {"type": "integer", "minimum": 1},
         "vocalized": TEXT,
         "translit": TEXT,
         "pos": {"enum": ["noun", "verb", "adjective", "adverb", "preposition", "particle", "interjection", "phrase"]},
@@ -69,6 +68,7 @@ LINK = {
         "concept": {"type": "string"},
         "rank": {"type": "integer", "minimum": 1},
         "pos": ENTRY["properties"]["pos"],
+        "vocalized": TEXT,
         "tags": {
             "type": "object",
             "additionalProperties": False,

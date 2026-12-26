@@ -11,6 +11,8 @@ export interface Source {
 
 export interface Sense {
 	concept: string;
+	/** The word with the vowels it has in this meaning, when they aren't the entry's own. */
+	vocalized?: string;
 	pos: string;
 	status: Status;
 	sources: Source[];
@@ -33,7 +35,6 @@ export interface Entry {
 	lemma: string;
 	pos: string;
 	kind: 'word' | 'phrase';
-	homograph?: number;
 	vocalized?: string;
 	translit?: string;
 	variety?: string;

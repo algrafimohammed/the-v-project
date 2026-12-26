@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readAs } from '../data';
 import { bucketOf, expandConcept, expandEntry, fnv1a, glossOf, lemmaOf, stubEntry, unlinkedId, type PackedEntry } from './pack';
 
 describe('pack', () => {
@@ -37,12 +38,14 @@ describe('pack', () => {
 		expect(own['ar:عين|noun|2flkk5'].gloss.en).toBe('spring (of water)');
 	});
 
-	it('reads homograph ids and stubs', () => {
-		expect(lemmaOf('ar:عالم:2')).toBe('عالم');
+	it('reads ids and stubs, a word with the vowels it has in that meaning', () => {
+		expect(lemmaOf('ar:عالم')).toBe('عالم');
 		expect(lemmaOf('en:re:')).toBe('re:');
-		const s = stubEntry(['ar:عالم:2', 'عَالِم', 'noun', 'd'], 'wk_x');
-		expect(s).toMatchObject({ lemma: 'عالم', homograph: 2, vocalized: 'عَالِم', partial: true });
-		expect(s.senses[0]).toMatchObject({ concept: 'wk_x', status: 'proposed' });
+		const s = stubEntry(['ar:ملك', 'مَلِك', 'noun', 'd', 'مَلَك'], 'wk_x');
+		expect(s).toMatchObject({ lemma: 'ملك', vocalized: 'مَلِك', partial: true });
+		expect(s.senses[0]).toMatchObject({ concept: 'wk_x', status: 'proposed', vocalized: 'مَلَك' });
+		expect(readAs(s, s.senses[0])).toBe('مَلَك');
+		expect(readAs(s, { ...s.senses[0], vocalized: undefined })).toBe('مَلِك');
 	});
 
 	it('falls back to another language for a gloss', () => {

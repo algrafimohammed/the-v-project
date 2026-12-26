@@ -59,7 +59,7 @@ def validate(ds: Dataset) -> list[str]:
         e = ln.row
         if ln.path.parent.name != e["lang"]:
             errors.append(f"{_where(ln)}: entry language {e['lang']!r} is in the {ln.path.parent.name!r} folder")
-        expected = f"{e['lang']}:{e['lemma']}" + (f":{e['homograph']}" if e.get("homograph") else "")
+        expected = f"{e['lang']}:{e['lemma']}"
         if e["id"] != expected:
             errors.append(f"{_where(ln)}: id should be {expected!r}")
         for text in [e["lemma"], e.get("vocalized", ""), *e.get("forms", [])]:
@@ -67,13 +67,13 @@ def validate(ds: Dataset) -> list[str]:
             if bad:
                 errors.append(f"{_where(ln)}: {text!r} uses {' '.join(bad)}; {'Persian uses ی and ک' if e['lang'] == 'fa' else 'Arabic uses ي and ك'}")
 
-    # Homographs must be numbered when two entries share a lemma.
+    # Words written alike share one entry; each link says which reading its meaning belongs to.
     by_lemma = defaultdict(list)
     for ln in entries:
         by_lemma[(ln.row["lang"], ln.row["lemma"])].append(ln)
     for (lang, lemma), group in by_lemma.items():
-        if len(group) > 1 and any("homograph" not in ln.row for ln in group):
-            errors.append(f"{lang}/entries.jsonl: {lemma!r} appears {len(group)} times; give each a homograph number")
+        if len(group) > 1:
+            errors.append(f"{lang}/entries.jsonl: {lemma!r} appears {len(group)} times; words written alike share one entry")
 
     for ln in concepts:
         for lang in ("ar", "fa"):

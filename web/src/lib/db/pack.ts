@@ -21,6 +21,8 @@ export interface PackedExtra {
 	o?: number;
 	/** Its gloss machine translated, by language. */
 	m?: Partial<Record<Lang, string>>;
+	/** The word with the vowels it has in this meaning, when they aren't the entry's own. */
+	v?: string;
 }
 export interface PackedEntry {
 	p: string;
@@ -28,7 +30,6 @@ export interface PackedEntry {
 	v?: string;
 	t?: string;
 	k?: 'phrase';
-	h?: number;
 	r?: string;
 	f?: string[];
 	i?: string;
@@ -47,8 +48,8 @@ export interface PackedEntry {
 }
 /** Gloss keys: a language, or a language and "~" for a machine translation into it. */
 export type PackedConcept = [string | Partial<Record<Lang | `${Lang}~`, string>>, (string | 0)?, (1 | 0)?, Status?];
-/** A word in a meaning's list of words: id, the written form with vowels (or 0), part of speech, source and status. */
-export type WordRef = [string, string | 0, string, string];
+/** A word in a meaning's list of words: id, the written form with vowels (or 0), part of speech, source and status, and its vowels in this meaning when they are others. */
+export type WordRef = [string, string | 0, string, string, string?];
 /** One word as a bucket file and the prebuilt pages carry it: the word, its meanings' concepts and their words. */
 export interface WordRecord {
 	e: PackedEntry;
@@ -79,12 +80,8 @@ export const isUnlinked = (concept: string) => concept.includes('|');
 
 export const langOf = (id: string) => id.slice(0, 2) as Lang;
 
-/** The lemma an id gives: "ar:عين" → "عين"; a homograph number ("ar:عالم:2") is not part of it. */
-export function lemmaOf(id: string): string {
-	const rest = id.slice(3);
-	const m = /^(.*):(\d+)$/.exec(rest);
-	return m ? m[1] : rest;
-}
+/** The lemma an id gives: "ar:عين" → "عين". */
+export const lemmaOf = (id: string) => id.slice(3);
 
 function sourcesOf(flags: string, extra?: PackedExtra): Source[] {
 	if (extra?.src) return extra.src;
@@ -113,6 +110,7 @@ export function expandEntry(id: string, p: PackedEntry): { entry: Entry; own: Re
 		if (extra?.t) s.tags = extra.t;
 		if (extra?.e) s.example = extra.e;
 		if (extra?.y) s.history = extra.y;
+		if (extra?.v) s.vocalized = extra.v;
 		if (extra?.h?.length) s.heads = extra.h;
 		if (extra?.o !== undefined) s.isHead = extra.o;
 		return s;
@@ -120,7 +118,6 @@ export function expandEntry(id: string, p: PackedEntry): { entry: Entry; own: Re
 	const entry: Entry = { id, lang, lemma: p.w ?? lemmaOf(id), pos: p.p, kind: p.k ?? 'word', keys: [], senses };
 	if (p.v) entry.vocalized = p.v;
 	if (p.t) entry.translit = p.t;
-	if (p.h) entry.homograph = p.h;
 	if (p.r) entry.variety = p.r;
 	if (p.f) entry.forms = p.f;
 	if (p.i) entry.ipa = p.i;
@@ -163,11 +160,9 @@ const REF_SOURCE: Record<string, [Status, Source[]]> = {
  * partial until the whole word is read from its language's data.
  */
 export function stubEntry(ref: WordRef, concept: string): Entry {
-	const [id, voc, pos, code] = ref;
+	const [id, voc, pos, code, read] = ref;
 	const [status, sources] = REF_SOURCE[code] ?? REF_SOURCE.d;
-	const e: Entry = { id, lang: langOf(id), lemma: lemmaOf(id), pos, kind: 'word', keys: [], senses: [{ concept, pos, status, sources }], partial: true };
-	const hom = /:(\d+)$/.exec(id.slice(3));
-	if (hom) e.homograph = Number(hom[1]);
+	const e: Entry = { id, lang: langOf(id), lemma: lemmaOf(id), pos, kind: 'word', keys: [], senses: [{ concept, pos, status, sources, ...(read ? { vocalized: read } : {}) }], partial: true };
 	if (voc) e.vocalized = voc;
 	return e;
 }
