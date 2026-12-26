@@ -65,7 +65,11 @@
 			{:else if k === 'speaker'}<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
 			{:else if k === 'download'}<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
 			{:else if k === 'rename'}<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
-			{:else if k === 'toBoard'}<rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M12 8.5v7M8.5 12h7" />{/if}
+			{:else if k === 'toBoard'}<rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M12 8.5v7M8.5 12h7" />
+			{:else if k === 'heading'}<circle cx="12" cy="14" r="8" stroke-dasharray="2.6 2.6" /><rect x="4.5" y="2.5" width="15" height="6" rx="3" fill="var(--surface)" /><path d="M8 5.5h8" />
+			{:else if k === 'fold'}<circle cx="12" cy="10" r="7.5" /><circle cx="12" cy="18.5" r="4" fill="var(--surface)" /><path d="M13 16.9l-1.7 1.6 1.7 1.6" stroke-width="1.7" />
+			{:else if k === 'folded'}<circle cx="4" cy="12" r="3" fill="var(--ety-root-bg)" /><circle cx="20" cy="12" r="3" /><path d="M9.5 12h.01M12 12h.01M14.5 12h.01" stroke-width="2.6" />
+			{:else if k === 'turn'}<path d="M8 6l-6 6 6 6M16 6l6 6-6 6" />{/if}
 		</svg>
 	{/if}
 {/snippet}

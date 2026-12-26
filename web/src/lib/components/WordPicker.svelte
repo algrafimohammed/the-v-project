@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { fill, t, type Locale } from '#lib/i18n.ts';
 	import { displayLemma } from '#lib/data.ts';
 	import { glossOf } from '#lib/db/pack.ts';
@@ -9,10 +9,12 @@
 	import Gloss from './Gloss.svelte';
 	import Marker from './Marker.svelte';
 	import MicButton from './MicButton.svelte';
+	import { hints } from '#lib/hints.svelte.ts';
 	import MicLang, { micLang } from './MicLang.svelte';
 	import { formKey, languageName, stepId, stepKey, type StepHit } from '#lib/etymology.ts';
 	import { bareAr } from '#lib/patterns.ts';
-	import { settings } from '#lib/settings.svelte.ts';
+	import { OFFENSIVE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { allHidden, isHidden } from '#lib/tags.ts';
 	import { rootView } from '#lib/rootview.svelte.ts';
 
 	/**
@@ -79,6 +81,9 @@
 		const root = letters.join(' ');
 		return (await dictionary.root(root).catch(() => [])).some((w) => w.id) ? root : '';
 	}
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
+	/** A word with nothing but offensive meanings, when Advanced settings hide them. */
+	const tooRude = (e: Entry) => settings.hideOffensive && allHidden(e.senses, OFFENSIVE);
 	let searching = $state(false);
 	let searched = $state('');
 	/** Whether files the last search needed couldn't be reached. */
@@ -97,12 +102,12 @@
 		};
 		const p = dictionary.search(q, undefined, 12, guess).then((got) => {
 			if (mine === seq) {
-				keepingRow(() => (hits = got.hits));
+				keepingRow(() => (hits = got.hits.filter((h) => !tooRude(h.entry))));
 				missed = got.missed;
 				searched = q;
 				searching = false;
 			}
-			return got.hits;
+			return got.hits.filter((h) => !tooRude(h.entry));
 		});
 		pendingRoots = dictionary.rootsOf(q).then((r) => r.slice(0, 3));
 		if (onform)
@@ -188,7 +193,8 @@
 	const showNoResults = $derived(editing && !!data && !searching && searched === query.trim() && query.trim().length > 0 && total === 0);
 
 	function firstGloss(e: Entry) {
-		return glossOf(data?.concepts[e.senses[0]?.concept], locale, { original: settings.showOriginal });
+		const first = (settings.hideOffensive && e.senses.find((s) => !isHidden(s, OFFENSIVE))) || e.senses[0];
+		return glossOf(data?.concepts[first?.concept], locale, { original: settings.showOriginal });
 	}
 
 	/** Words spoken into the box are searched as if typed. */
@@ -213,7 +219,16 @@
 		}, 500);
 	}
 
+	/** What the box takes, said to someone new until they have found their first word with it. */
+	const TIP = 'search-hint-seen';
+	onMount(() => {
+		hints.ask(TIP);
+		return () => hints.drop(TIP);
+	});
+	const tip = $derived(hints.showing === TIP);
+
 	function choose(e: Entry) {
+		if (tip) hints.done(TIP);
 		editing = false;
 		open = false;
 		active = -1;
@@ -394,7 +409,7 @@
 			{/each}
 		</ul>
 	</div>
-	<p id="{id}-hint" class="hint">{m.searchHint} <span class="sr-only">{m.comboHelp}</span></p>
+	<p id="{id}-hint" class="hint">{#if tip}{m.searchHint} {/if}<span class="sr-only">{m.comboHelp}</span></p>
 	<MicLang {locale} />
 	{#if showNoResults}
 		<p id="{id}-none" class="none">

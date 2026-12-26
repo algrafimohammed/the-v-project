@@ -4,8 +4,8 @@ import { keepSetting, onServer, readSetting, watchSettings } from './settings-st
  * Advanced settings kept on this device, and which of them sit on the screen as quick settings.
  * Only options that change what the canvas shows can be put on the screen.
  */
-export type QuickOption = 'ipaUnder' | 'hideOld' | 'compactEty' | 'showOriginal' | 'fullTrees' | 'bubbles' | 'hideOffensive' | 'allStepMeanings' | 'ownPathOnly' | 'edgePointers' | 'markHelp';
-export const QUICK_OPTIONS: QuickOption[] = ['ipaUnder', 'hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers', 'markHelp'];
+export type QuickOption = 'ipaUnder' | 'hideOld' | 'compactEty' | 'showOriginal' | 'fullTrees' | 'bubbles' | 'hideOffensive' | 'allStepMeanings' | 'ownPathOnly' | 'edgePointers';
+export const QUICK_OPTIONS: QuickOption[] = ['ipaUnder', 'hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers'];
 /** Each option's value on a device that hasn't changed it. */
 const DEFAULTS: Record<QuickOption, boolean> = {
 	ipaUnder: false,
@@ -17,8 +17,7 @@ const DEFAULTS: Record<QuickOption, boolean> = {
 	hideOffensive: false,
 	allStepMeanings: true,
 	ownPathOnly: false,
-	edgePointers: true,
-	markHelp: true
+	edgePointers: true
 };
 
 /** Use tags that "Hide old and dead meanings" leaves out. */
@@ -63,8 +62,6 @@ class Settings {
 	ownPathOnly = $state(false);
 	/** Pointers on the canvas edge to things out of view. */
 	edgePointers = $state(true);
-	/** Pointing at a machine-translated meaning says what its letter stands for. */
-	markHelp = $state(true);
 	/** A speaker button beside words and meanings reads them aloud. */
 	readAloud = $state(false);
 	/** A microphone button in word search boxes. */

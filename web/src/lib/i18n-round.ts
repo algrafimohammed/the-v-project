@@ -21,6 +21,14 @@ export interface RoundText {
 	etyRootAll: string;
 	etyFormOf: string;
 	nearestTo: string;
+	markSome: string;
+	hintHelp: string;
+	hintHelpGo: string;
+	hintBoard: string;
+	hintBoardGo: string;
+	ipaAdd: string;
+	ipaEdit: string;
+	ipaMine: string;
 }
 
 const en: RoundText = {
@@ -42,7 +50,15 @@ const en: RoundText = {
 	micListens: 'The microphone listens for',
 	etyRootAll: 'The root, with the words that grew from it',
 	etyFormOf: 'In the etymology of {w}',
-	nearestTo: 'Closest to {w} in other languages'
+	nearestTo: 'Closest to {w} in other languages',
+	markSome: 'Some of these meanings are machine translated. Point at one to see whether it is.',
+	hintHelp: 'The Help page shows, in pictures, what each part of the app does.',
+	hintHelpGo: 'Open Help',
+	hintBoard: 'Try it yourself: on the study board you can put words, etymologies and notes side by side.',
+	hintBoardGo: 'Open the study board',
+	ipaAdd: 'Add pronunciation',
+	ipaEdit: 'Change pronunciation',
+	ipaMine: 'added by you'
 };
 
 const ar: RoundText = {
@@ -64,7 +80,15 @@ const ar: RoundText = {
 	micListens: 'الميكروفون يستمع إلى',
 	etyRootAll: 'الجذر والكلمات المتفرعة منه',
 	etyFormOf: 'في أصل {w}',
-	nearestTo: 'الأقرب إلى {w} في اللغات الأخرى'
+	nearestTo: 'الأقرب إلى {w} في اللغات الأخرى',
+	markSome: 'بعض هذه المعاني مترجم آليًا. أشر إلى معنى لتعرف إن كان منها.',
+	hintHelp: 'تشرح صفحة المساعدة بالصور ما يفعله كل جزء من التطبيق.',
+	hintHelpGo: 'افتح المساعدة',
+	hintBoard: 'جرّب بنفسك: على لوحة الدراسة تضع الكلمات والأصول والملاحظات جنبًا إلى جنب.',
+	hintBoardGo: 'افتح لوحة الدراسة',
+	ipaAdd: 'أضف النطق',
+	ipaEdit: 'غيّر النطق',
+	ipaMine: 'أضفته أنت'
 };
 
 const it: RoundText = {
@@ -86,7 +110,15 @@ const it: RoundText = {
 	micListens: 'Il microfono ascolta in',
 	etyRootAll: 'La radice, con le parole che ne derivano',
 	etyFormOf: 'Nell’etimologia di {w}',
-	nearestTo: 'I più vicini a {w} in altre lingue'
+	nearestTo: 'I più vicini a {w} in altre lingue',
+	markSome: 'Alcuni di questi significati sono tradotti automaticamente. Passa su uno per vedere se lo è.',
+	hintHelp: 'La pagina Guida mostra, con immagini, che cosa fa ogni parte dell’app.',
+	hintHelpGo: 'Apri la guida',
+	hintBoard: 'Prova tu: sulla lavagna di studio puoi mettere parole, etimologie e note una accanto all’altra.',
+	hintBoardGo: 'Apri la lavagna',
+	ipaAdd: 'Aggiungi la pronuncia',
+	ipaEdit: 'Cambia la pronuncia',
+	ipaMine: 'aggiunta da te'
 };
 
 const fa: RoundText = {
@@ -108,7 +140,15 @@ const fa: RoundText = {
 	micListens: 'میکروفون گوش می‌دهد به',
 	etyRootAll: 'ریشه و واژه‌های برآمده از آن',
 	etyFormOf: 'در ریشه‌شناسی {w}',
-	nearestTo: 'نزدیک‌ترین‌ها به {w} در زبان‌های دیگر'
+	nearestTo: 'نزدیک‌ترین‌ها به {w} در زبان‌های دیگر',
+	markSome: 'برخی از این معناها ترجمهٔ ماشینی‌اند. به هر کدام اشاره کنید تا ببینید از آن‌هاست یا نه.',
+	hintHelp: 'صفحهٔ راهنما با تصویر نشان می‌دهد هر بخش برنامه چه می‌کند.',
+	hintHelpGo: 'باز کردن راهنما',
+	hintBoard: 'خودتان امتحان کنید: روی تختهٔ مطالعه می‌توانید واژه‌ها، ریشه‌ها و یادداشت‌ها را کنار هم بگذارید.',
+	hintBoardGo: 'باز کردن تخته',
+	ipaAdd: 'افزودن تلفظ',
+	ipaEdit: 'تغییر تلفظ',
+	ipaMine: 'افزودهٔ شما'
 };
 
 export const ROUND_TEXT: Record<Locale, RoundText> = { ar, en, it, fa };

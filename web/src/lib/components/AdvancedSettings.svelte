@@ -71,7 +71,7 @@
 	}
 
 	const OPTIONS: Record<'preferences' | 'customization', QuickOption[]> = {
-		preferences: ['hideOld', 'hideOffensive', 'showOriginal', 'markHelp'],
+		preferences: ['hideOld', 'hideOffensive', 'showOriginal'],
 		customization: ['bubbles', 'ipaUnder', 'compactEty', 'fullTrees', 'allStepMeanings', 'ownPathOnly', 'edgePointers']
 	};
 	/** Choices that go from less to more, as sliders; their values from less to more. */
@@ -252,7 +252,7 @@
 			{:else}
 				<div class="grid">{#each OPTIONS.customization as o (o)}{@render option(o)}{/each}</div>
 				<h3 class="sect">{m.tabPreferences}</h3>
-				<div class="grid">{#each OPTIONS.preferences as o (o)}{@render option(o)}{/each}</div>
+				<div class="grid">{#each OPTIONS.preferences as o (o)}{@render option(o)}{/each}{@render slider('aiMarks')}</div>
 				<h3 class="sect">{m.lookTitle}</h3>
 				<div class="grid">
 					{#each SLIDERS as k (k)}{@render slider(k)}{/each}

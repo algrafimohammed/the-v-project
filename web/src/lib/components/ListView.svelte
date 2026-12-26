@@ -102,11 +102,10 @@
 
 <div class="list-view" dir={LOCALE_DIR[locale]} data-scroll>
 	<p class="list-top">
-		<button type="button" class="btn back" onclick={onback}>
-			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style={rtl ? 'transform: scaleX(-1)' : undefined}
+		<button type="button" class="btn back" aria-label={m.listBack} title={m.listBack} onclick={onback}>
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style={rtl ? 'transform: scaleX(-1)' : undefined}
 				><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg
 			>
-			{m.listBack}
 		</button>
 	</p>
 	{#each diagrams as d (d.key)}

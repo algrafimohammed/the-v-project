@@ -4,7 +4,8 @@
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import { glossOf } from '#lib/db/pack.ts';
 	import { displayLemma } from '#lib/data.ts';
-	import { settings } from '#lib/settings.svelte.ts';
+	import { OFFENSIVE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { allHidden } from '#lib/tags.ts';
 	import Gloss from '#lib/components/Gloss.svelte';
 	import Marker from '#lib/components/Marker.svelte';
 	import MicButton from '#lib/components/MicButton.svelte';
@@ -104,7 +105,7 @@
 		timer = setTimeout(async () => {
 			const got = await dictionary.search(q, LOCALES, 60, () => mine === seq);
 			if (mine === seq) {
-				hits = got.hits;
+				hits = got.hits.filter((h) => !(settings.hideOffensive && allHidden(h.entry.senses, new Set(OFFENSIVE_KEYS))));
 				missed = got.missed;
 				searched = q;
 			}

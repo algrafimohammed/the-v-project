@@ -148,7 +148,7 @@
 
 	{#if tr.original}
 		<p class="hc-part mark-line">
-			{#if showingOriginal}{fill(m.originalIn, { l: m.langName[tr.original.lang] })}{:else}<Marker kind="mt" {locale} />
+			{#if showingOriginal}{fill(m.originalIn, { l: m.langName[tr.original.lang] })}{:else}<Marker kind="mt" {locale} always />
 				{m.markers.mt.card}{/if}
 			·
 			<button type="button" class="flip" tabindex={tab} aria-pressed={showingOriginal} onclick={() => (chosen = { concept, original: !showingOriginal })}

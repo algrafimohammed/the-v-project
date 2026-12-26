@@ -20,6 +20,8 @@
 		name: string;
 		/** Text in the head: the word's language, or "This meaning". */
 		headText: string;
+		/** Whether some of its meanings are machine translated. */
+		marked: boolean;
 		/** The big text in the middle: a word, or a meaning's gloss. Its place is from the circle's own middle. */
 		centre: { x: number; y: number; w: number; h: number; font: number; text: string; lang?: string; sub?: string; card: string; gloss: boolean; ipa?: string };
 		/** Angle of the head on the edge; the resize knob sits a little further round. */
@@ -132,6 +134,7 @@
 	import { knobSize, MAX_SCALE } from '#lib/canvas.ts';
 	import Gloss from './Gloss.svelte';
 	import Marker from './Marker.svelte';
+	import { look } from '#lib/look.svelte.ts';
 
 	/**
 	 * The circles of a canvas, drawn in world units inside the plane. Every circle,
@@ -629,6 +632,7 @@
 			</svg>
 		</button>
 		<span class="h-lang" {dir}>{c.headText}</span>
+		{#if c.marked && look.aiMarks === 'some'}<Marker kind="mt" {locale} title={m.markSome} />{/if}
 		{#if c.link === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: c.name })} aria-label={fill(m.unlinkOne, { a: c.name })} onclick={() => onunlink?.(c.uid)}><svg class="c-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
 		{#if c.target}
 			<select

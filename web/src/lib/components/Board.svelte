@@ -48,6 +48,8 @@
 	import MeaningCard from './MeaningCard.svelte';
 	import WordCard from './WordCard.svelte';
 	import StepCard from './StepCard.svelte';
+	import { myIpa } from '#lib/myipa.svelte.ts';
+	import { hints } from '#lib/hints.svelte.ts';
 	import AddPopover from './AddPopover.svelte';
 	import MeaningDialog from './MeaningDialog.svelte';
 	import ZoomBar from './ZoomBar.svelte';
@@ -199,6 +201,7 @@
 	}
 
 	const RARE = new Set([...RARE_KEYS, ...OLD_KEYS]);
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 	/** Old and dead uses when Advanced settings hide them. */
 	const hiddenNow = $derived(new Set([...(settings.hideOld ? OLD_KEYS : []), ...(settings.hideOffensive ? OFFENSIVE_KEYS : [])]));
 	/** Meanings left by the filter: only the picked tags, and no old ones when those are hidden. */
@@ -219,7 +222,7 @@
 			.sort((a, b) => a.rank - b.rank)
 			.map(({ s }) => {
 				const text = gloss(s.concept);
-				const words = equivalents(data!, s.concept, l);
+				const words = wordsFor(s.concept, l);
 				const width = (textWidth(text) ?? [...text].length * 7.6) * 0.95;
 				const wide = words.slice(0, MAX_WORDS).map((w) => (textWidth(readFor(w, s.concept)) ?? [...readFor(w, s.concept)].length * 9) * 1.27);
 				return { concept: s.concept, sense: s, words, width, wide, ...pocketSize(width, words.length > MAX_WORDS ? [...wide, 30] : wide) };
@@ -239,8 +242,10 @@
 		return { pockets: pockets.map((x) => ({ ...x, x: at.get(x.concept)?.x ?? 0, y: at.get(x.concept)?.y ?? 0 })), R: got.r, font };
 	}
 
+	/** The words of a language for a meaning; not those offensive in it, when Advanced settings hide them. */
+	const wordsFor = (concept: string, l: Lang) => equivalents(data!, concept, l).filter((w) => !settings.hideOffensive || !w.senses.some((s) => s.concept === concept && isHidden(s, OFFENSIVE)));
 	/** The words for a meaning in the shown languages. */
-	const meaningWords = (concept: string) => prefs.shown(LOCALES).flatMap((l) => equivalents(data!, concept, l));
+	const meaningWords = (concept: string) => prefs.shown(LOCALES).flatMap((l) => wordsFor(concept, l));
 
 	// A meaning's box is sized from its text as the page draws it, once the fonts are in.
 	let fontsReady = $state(0);
@@ -849,11 +854,11 @@
 			} else if (it.kind === 'a') {
 				const text = displayLemma(sh.entry!);
 				const font = Math.round(sh.acr!.font * it.s);
-				const ipa = settings.ipaUnder ? (sh.entry!.ipa ?? NO_IPA) : undefined;
+				const ipa = settings.ipaUnder ? (sh.entry!.ipa ?? myIpa.get(sh.entry!.id) ?? NO_IPA) : undefined;
 				box = { x: c.x, y: c.y, w: Math.round([...text].length * font * 0.62 + 30), h: Math.round(font * 1.5 + 16 + (ipa ? font * 0.45 : 0)), font, text, lang: sh.entry!.lang, gloss: false, ipa };
 			} else {
 				const text = displayLemma(sh.entry!);
-				const ipa = settings.ipaUnder ? (sh.entry!.ipa ?? NO_IPA) : undefined;
+				const ipa = settings.ipaUnder ? (sh.entry!.ipa ?? myIpa.get(sh.entry!.id) ?? NO_IPA) : undefined;
 				const wb = wordBox(text, c.r);
 				const font = wordFont(c.r);
 				const h = wb.h + (ipa ? Math.round(font * 0.45) : 0);
@@ -1194,6 +1199,7 @@
 				color,
 				name: c.kind === 'c' ? gloss(c.id) : displayLemma(e!),
 				headText: c.kind === 'c' ? m.thisMeaning : c.kind === 'a' ? `${m.langName[e!.lang]} →` : m.langName[e!.lang],
+				marked: c.kind === 'c' ? !!glossMarks(c.id)?.length : visibleSenses(e!).some((s) => glossMarks(s.concept)?.length),
 				centre: { ...centre, x: centre.x - was.x, y: centre.y - was.y, card },
 				head: headAngle(was, model.words),
 				target,
@@ -1260,7 +1266,7 @@
 		}
 		return {
 			diagrams,
-			across: here.filter((c) => c.kind === 'a').map((c) => ({ uid: c.uid, entry: entry(c.uid), l: c.l!, pockets: visibleSenses(entry(c.uid)).map((s) => ({ concept: s.concept, sense: s, words: equivalents(data!, s.concept, c.l!) })) })),
+			across: here.filter((c) => c.kind === 'a').map((c) => ({ uid: c.uid, entry: entry(c.uid), l: c.l!, pockets: visibleSenses(entry(c.uid)).map((s) => ({ concept: s.concept, sense: s, words: wordsFor(s.concept, c.l!) })) })),
 			meanings: here.filter((c) => c.kind === 'c').map((c) => ({ uid: c.uid, concept: c.id, words: shapes.get(c.uid)!.words ?? [] })),
 			etymologies: etyItems.map((e) => ({ uid: e.uid, ety: e.ety })),
 			notes: extras.filter((e) => e.kind === 'note' && e.text?.trim()).map((e) => ({ uid: e.uid, text: e.text! }))
@@ -1283,7 +1289,7 @@
 	/** The marks of the meaning pointed at, or with the focus: their names show in the corner only then. A tap opens its card, which says it too. */
 	let marksHere = $state<MarkerKind[]>([]);
 	function lookAtMarks(ev: Event) {
-		const item = settings.markHelp ? (ev.target as Element).closest?.('.meaning, .pk-item') : null;
+		const item = look.aiMarks !== 'none' ? (ev.target as Element).closest?.('.meaning, .pk-item') : null;
 		const kinds = item ? [...item.querySelectorAll<HTMLElement>('[data-mark]')].map((x) => x.dataset.mark as MarkerKind) : [];
 		if (kinds.join() !== marksHere.join()) marksHere = markerOrder(kinds);
 	}
@@ -2881,23 +2887,18 @@
 	});
 
 	const HELP_KEY: Record<Screen, string> = { compare: 'help-seen', across: 'help-across-seen', meaning: 'help-meaning-seen', canvas: 'help-canvas-seen' };
-	let hintSeen = $state(true);
-	onMount(() => {
-		try {
-			hintSeen = localStorage.getItem(HELP_KEY[screen]) === '1';
-		} catch {
-			hintSeen = false;
-		}
+	// One hint at a time in the whole app (hints.svelte.ts): this one asks while there is little on the canvas.
+	const wantsHint = $derived(browser && !!data && !failed && !placing && !placingSaved && !editing && circles.length + extras.length < (screen === 'compare' ? 2 : 1));
+	$effect(() => {
+		const key = HELP_KEY[screen];
+		if (!wantsHint) return;
+		untrack(() => hints.ask(key));
+		return () => hints.drop(key);
 	});
-	const showHint = $derived(!!data && !failed && !hintSeen && !placing && !placingSaved && !editing && circles.length + extras.length < (screen === 'compare' ? 2 : 1));
+	const showHint = $derived(wantsHint && hints.showing === HELP_KEY[screen]);
 	function dismissHint(focus = true) {
-		if (hintSeen) return;
-		hintSeen = true;
-		try {
-			localStorage.setItem(HELP_KEY[screen], '1');
-		} catch {
-			/* private mode */
-		}
+		if (hints.seen(HELP_KEY[screen])) return;
+		hints.done(HELP_KEY[screen]);
 		if (focus) addBtn?.focus();
 	}
 
@@ -3466,7 +3467,7 @@
 			{#if marksHere.length}
 				<!-- Screen readers hear the name with the meaning itself. -->
 				<p class="marker-key" dir={rtl ? 'rtl' : 'ltr'} aria-hidden="true">
-					{#each marksHere as mk (mk)}<span><Marker kind={mk} {locale} quiet /> {m.markers[mk].label}</span>{/each}
+					{#each marksHere as mk (mk)}<span><Marker kind={mk} {locale} always /> {m.markers[mk].label}</span>{/each}
 				</p>
 			{/if}
 			{#if look.quickPlace !== 'center'}<QuickBar {locale} />{/if}

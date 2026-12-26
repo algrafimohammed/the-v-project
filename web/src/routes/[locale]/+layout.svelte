@@ -9,6 +9,8 @@
 	import { saved } from '#lib/saved.svelte.ts';
 	import { settings } from '#lib/settings.svelte.ts';
 	import AdvancedSettings from '#lib/components/AdvancedSettings.svelte';
+	import { myIpa } from '#lib/myipa.svelte.ts';
+	import NewHints from '#lib/components/NewHints.svelte';
 	import PageZoom from '#lib/components/PageZoom.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
 	import '@fontsource-variable/noto-naskh-arabic';
@@ -84,6 +86,7 @@
 		prefs.load();
 		settings.load();
 		look.load();
+		myIpa.load();
 		keepOffline();
 		const mq = matchMedia(NARROW);
 		const apply = () => {
@@ -389,6 +392,7 @@
 		{/if}
 	</main>
 </div>
+<NewHints {locale} {here} />
 
 <style>
 	/* Opening and closing: the frame slides, the names of the pages fade in beside their icons, which stay where they are. */
