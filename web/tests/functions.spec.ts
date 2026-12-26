@@ -580,7 +580,7 @@ test('saved languages come first in lists and are the only ones offered for the 
 test('the words list lives behind the About page and takes suggestions', async ({ page }) => {
 	await page.goto('/en/about/');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('link', { name: 'Every word in the data' }).click();
+	await page.getByRole('link', { name: /^Every word/ }).click();
 	await expect(page).toHaveURL(/\/en\/words\/$/);
 	const form = page.locator('form');
 	const submit = form.getByRole('button', { name: 'Add to my suggestions' });
