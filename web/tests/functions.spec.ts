@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** The screens beside Compare: one word in another language, words for a meaning, languages, words list. */
 
@@ -1409,9 +1409,16 @@ test('a saved word that is slow to open does not take over from a language picke
 	await expect(page.getByRole('dialog', { name: /^Translate .* into:/ })).toHaveCount(0);
 });
 
+/** A right click in the middle of something, whatever text a small screen draws over it. */
+const rightClick = (at: Locator) =>
+	at.evaluate((el) => {
+		const b = el.getBoundingClientRect();
+		el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 }));
+	});
+
 test('the card of a word being translated opens on a study board that has word circles too', async ({ page }) => {
 	await board(page, { circles: [{ uid: 'a1', kind: 'a', id: 'en:house', l: 'it', x: 0, y: 0, s: 1 }, word('c1', 'en:eye', 2200)] });
-	await open(page, '/en/canvas/', 'Word +');
+	await open(page, '/en/canvas/?w=en%3Aeye&x=en%3Ahouse~it', 'Word +');
 	await page.locator('.bigword', { hasText: 'house' }).focus();
 	await page.keyboard.press('Enter');
 	const card = page.locator('.hcard', { hasText: 'house' });
@@ -1420,15 +1427,14 @@ test('the card of a word being translated opens on a study board that has word c
 });
 
 test('the options of a right click fit a low screen: they scroll', async ({ page }) => {
-	await page.setViewportSize({ width: 900, height: 330 });
-	await board(page, {
-		circles: [word('c1', 'en:eye', 0, { g: 'g1' })],
-		extras: [{ uid: 'n1', kind: 'note', x: 900, y: 0, w: 240, h: 150, text: 'With the eye', g: 'g1' }]
-	});
-	await open(page, '/en/canvas/', 'Word +');
-	await page.locator('.bigword').first().click({ button: 'right' });
+	await page.setViewportSize({ width: 900, height: 300 });
+	await open(page, '/en/canvas/?w=en%3Aeye', 'Word +');
+	await page.waitForTimeout(400);
+	// On the empty canvas: everything that can be added there.
+	await rightClick(page.locator('.plane'));
 	const menu = page.getByRole('menu');
 	await expect(menu).toBeVisible();
+	await page.waitForTimeout(400);
 	const stage = (await page.locator('.stage').boundingBox())!;
 	const box = (await menu.boundingBox())!;
 	expect(box.y).toBeGreaterThanOrEqual(stage.y);
@@ -1456,8 +1462,9 @@ test('a linked group is saved with the sizes its circles had', async ({ page }) 
 	await board(page, {
 		circles: [word('c1', 'en:eye', 0, { g: 'g1' }), word('c2', 'en:head', 2000, { g: 'g1' }), word('c3', 'en:house', 4000)]
 	});
-	await open(page, '/en/canvas/', 'Word +');
-	await page.locator('.bigword', { hasText: 'eye' }).click({ button: 'right' });
+	await open(page, '/en/canvas/?w=en%3Aeye,en%3Ahead,en%3Ahouse', 'Word +');
+	await expect(page.locator('.circle')).toHaveCount(3);
+	await rightClick(page.locator('.bigword', { hasText: 'eye' }));
 	await page.getByRole('menuitem', { name: 'Save the linked group' }).click();
 	const [saved, kept] = await page.evaluate(() => {
 		const tab = sessionStorage.getItem('tab');
@@ -1486,7 +1493,7 @@ test('an arrow pulled far off its word is still in view when the whole canvas is
 
 test('while things are being linked, a card is resized by neither the mouse nor the keyboard', async ({ page }) => {
 	await board(page, { circles: [word('c1', 'en:eye', 0), word('c2', 'en:head', 2000)] });
-	await open(page, '/en/canvas/', 'Word +');
+	await open(page, '/en/canvas/?w=en%3Aeye,en%3Ahead', 'Word +');
 	await page.locator('.bigword', { hasText: 'eye' }).focus();
 	await page.keyboard.press('Enter');
 	const card = page.locator('.hcard.world');
@@ -1515,7 +1522,7 @@ test('circles dragged with a shape land apart even when a tree is still loading'
 	const kept = {
 		...rest,
 		circles: [word('c1', 'en:eye', 0, { g: 'g1' }), word('c2', 'en:head', 3000)],
-		extras: [{ ...lay.extras[0], x: 0, y: 2500 }, { uid: 'a', kind: 'square', x: 0, y: 900, w: 300, h: 300, g: 'g1' }],
+		extras: [{ ...lay.extras[0], x: 0, y: 3000 }, { uid: 'a', kind: 'square', x: 0, y: 1200, w: 300, h: 300, g: 'g1' }],
 		r0: {}
 	};
 	await page.addInitScript((v) => localStorage.setItem(`tab:${sessionStorage.getItem('tab')}:layout:canvas`, v), JSON.stringify(kept));
@@ -1526,7 +1533,7 @@ test('circles dragged with a shape land apart even when a tree is still loading'
 		await held;
 		await r.continue();
 	});
-	await page.goto('/en/canvas/');
+	await page.goto('/en/canvas/?w=en%3Aeye,en%3Ahead');
 	await expect(page.locator('.circle')).toHaveCount(2);
 	const frame = page.locator('.ety .frame');
 	await expect(frame).toHaveCount(1);
