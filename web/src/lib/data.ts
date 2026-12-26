@@ -8,13 +8,14 @@ export function equivalents(data: Data, concept: string, lang: Lang, exclude: st
 
 /**
  * The word in `lang` that best matches `from`: the one sharing the most meanings with it,
- * and on a tie the one sharing its earliest (most common) meaning.
+ * and on a tie the one sharing its earliest (most common) meaning. Only words that `shown` allows count.
  */
-export function bestMatch(data: Data, from: Entry, lang: Lang): Entry | null {
+export function bestMatch(data: Data, from: Entry, lang: Lang, shown: (e: Entry) => boolean = () => true): Entry | null {
 	if (from.lang === lang) return null;
 	const score = new Map<string, { e: Entry; n: number; first: number }>();
 	from.senses.forEach((s, i) => {
 		for (const e of equivalents(data, s.concept, lang)) {
+			if (!shown(e)) continue;
 			const cur = score.get(e.id) ?? { e, n: 0, first: i };
 			cur.n += 1;
 			score.set(e.id, cur);
@@ -44,6 +45,11 @@ export function readAs(e: Entry, s: Sense): string {
 export function readFor(e: Entry, concept: string): string {
 	const s = e.senses.find((x) => x.concept === concept);
 	return s ? readAs(e, s) : displayLemma(e);
+}
+
+/** The word's meaning `concept`: one of its own, or another word's that only names it. */
+export function senseOf(data: Data, e: Entry, concept: string): Sense | undefined {
+	return e.senses.find((s) => s.concept === concept) ?? namedBy(e, data.byConcept.get(concept) ?? []).find((s) => s.concept === concept);
 }
 
 /** Meanings of other words on the canvas that only name this one: "yes", a meaning of نعم, is the word yes too. */

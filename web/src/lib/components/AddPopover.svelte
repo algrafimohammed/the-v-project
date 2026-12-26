@@ -5,6 +5,8 @@
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import { pop } from '#lib/motion.ts';
 	import { prefs } from '#lib/prefs.svelte.ts';
+	import { OFFENSIVE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { allHidden } from '#lib/tags.ts';
 	import type { Data, Entry } from '#lib/types.ts';
 	import type { SavedItem } from '#lib/saved.svelte.ts';
 	import WordPicker from './WordPicker.svelte';
@@ -68,11 +70,12 @@
 	$effect(() => {
 		if (typing) turn++;
 	});
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 	/** The last word's nearest words, a language each, the person's own languages first. */
 	const near = $derived.by(() => {
 		if (!data || !source || asking) return [];
 		const [d, s] = [data, source];
-		return prefs.order().flatMap((l) => bestMatch(d, s, l) ?? []);
+		return prefs.order().flatMap((l) => bestMatch(d, s, l, (e) => !(settings.hideOffensive && allHidden(e.senses, OFFENSIVE))) ?? []);
 	});
 
 	/** Counts openings and picks: a saved item that arrives after either is no longer waited for here. */

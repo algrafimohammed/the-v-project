@@ -204,7 +204,7 @@
 <a class="skip" href="#main" {dir}>{m.skip}</a>
 
 <div class="shell" class:collapsed class:narrow class:text={!isCanvas} dir="ltr">
-	<button type="button" class="rail-btn float" bind:this={floatBtn} aria-expanded={!collapsed} aria-label={m.expandNav} onclick={toggle}>
+	<button type="button" class="rail-btn float" bind:this={floatBtn} inert={narrow && !collapsed} aria-expanded={!collapsed} aria-label={m.expandNav} onclick={toggle}>
 		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
 	</button>
 	<!-- Closed on a phone it is off the screen: nothing in it is to be reached. -->

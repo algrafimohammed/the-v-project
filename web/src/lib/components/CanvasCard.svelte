@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { senseOf } from '#lib/data.ts';
 	import { LOCALE_DIR, type Locale } from '#lib/i18n.ts';
 	import type { Data, Entry, Sense } from '#lib/types.ts';
 	import type { Extra } from './Extras.svelte';
@@ -83,7 +84,7 @@
 		c.k === 'meaning'
 			? [...new Set([...(c.words ?? []), ...also])].flatMap((id) => {
 					const w = data.entries.get(id);
-					const sense: Sense | undefined = w?.senses.find((s) => s.concept === c.id);
+					const sense: Sense | undefined = w && senseOf(data, w, c.id);
 					return w && sense ? [{ entry: w, sense }] : [];
 				})
 			: []
@@ -152,7 +153,7 @@
 			bind:card={node}
 			{...shared}
 			{entry}
-			sense={c.c ? entry.senses.find((s) => s.concept === c.c) : undefined}
+			sense={c.c ? senseOf(data, entry, c.c) : undefined}
 			{onadd}
 			onsave={onsaveword}
 			isSaved={wordSaved(entry.id)}

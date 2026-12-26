@@ -1198,6 +1198,9 @@ def _without_mark(steps: list[dict]) -> list[dict]:
 
 
 AFFIX = re.compile(r"^[-ـ]|[-ـ]$")
+# The same among earlier forms, where the hyphen of a rebuilt root like *pel- is only how roots are written.
+_STEP_AFFIX = re.compile(r"^\*?[-ـ]|^[^*].*[-ـ]$")
+_RUDE_TAGS = {"offensive", "derogatory", "slur", "ethnic", "vulgar"}
 MAX_KIN = 400
 
 
@@ -1224,24 +1227,30 @@ def step_key(text: str) -> str:
     return "".join(c for c in t if unicodedata.category(c)[0] in "LN")
 
 
-def step_index(trees: dict[str, list], gl: dict[str, list]) -> dict[str, list]:
+def step_index(trees: dict[str, list], gl: dict[str, list], rude: dict[str, set[str]] | None = None) -> dict[str, list]:
     """The first three letters of an earlier form (or of how it is read) -> the forms that start so.
 
     Each is [language, form, a word whose tree has it, in how many trees, how it is read, its first meaning].
-    The app's own words are left out: its search finds those."""
+    The app's own words are left out: its search finds those. A meaning the dictionary marks offensive
+    (`rude`) is not the one shown here: the list can't hide it when the settings ask for that."""
     from .etymology import form_key, walk_forms
     found: dict[tuple[str, str], list] = {}
     for wid, ts in trees.items():
         for t in ts:
+            # A form that stands on two branches of a tree is in one tree.
+            in_tree: set[tuple[str, str]] = set()
             for n in walk_forms(t["e"]):
-                if not n["t"] or n.get("i") or n.get("b") or AFFIX.search(n["t"]):
+                if not n["t"] or n.get("i") or n.get("b") or _STEP_AFFIX.search(n["t"]):
                     continue
                 row = found.setdefault((n["l"], n["t"]), [n["l"], n["t"], wid, 0, n.get("r") or 0])
-                row[3] += 1
+                if (n["l"], n["t"]) not in in_tree:
+                    in_tree.add((n["l"], n["t"]))
+                    row[3] += 1
                 row[4] = row[4] or n.get("r") or 0
     out: dict[str, list] = defaultdict(list)
     for (lang, term), row in sorted(found.items(), key=lambda x: (-x[1][3], x[0])):
-        g = next((x for x in gl.get(form_key(lang, term), []) if isinstance(x, str)), None)
+        k = form_key(lang, term)
+        g = next((x for x in gl.get(k, []) if isinstance(x, str) and x not in (rude or {}).get(k, ())), None)
         if g:
             row.append(g if len(g) <= 60 else g[:59].rsplit(" ", 1)[0] + "…")
         elif not row[4]:
@@ -1317,7 +1326,8 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
                         kin[node_key(n)].add(n["i"])
     # The words an earlier form leads to; a form only one word has tells nothing.
     kin_out = {k: sorted(v)[:MAX_KIN] for k, v in sorted(kin.items()) if len(v) > 1}
-    gl = _ety_meanings(trees, older, data_dir)
+    rude: dict[str, set[str]] = {}
+    gl = _ety_meanings(trees, older, data_dir, rude)
     # A word whose meanings come from other words' entries has them here too.
     for wid in trees:
         w = L[wid[:2]].words[wid] if concepts else None
@@ -1329,7 +1339,7 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     gl = dict(sorted(gl.items()))
     tb_body, kin_body, gl_body = _dumps(trees), _dumps(kin_out), _dumps(gl)
     names_body = _dumps(dict(sorted({**older_names(data_dir), **names(data_dir)}.items())))
-    st = step_index(trees, gl)
+    st = step_index(trees, gl, rude)
     st_body = _dumps(st)
     version = hashlib.sha256((tb_body + kin_body + gl_body + names_body + st_body).encode("utf-8")).hexdigest()[:12]
     out = web_dir / "ety" / version
@@ -1379,11 +1389,12 @@ def _no_loops(steps: list[dict], seen: frozenset) -> list[dict]:
     return out
 
 
-def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path) -> dict[str, list]:
+def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path, rude: dict[str, set[str]] | None = None) -> dict[str, list]:
     """formKey -> [meanings…] (and a final 1 when they only say what form it is) for every form shown.
 
     Older forms take theirs from their own Wiktionary entries (data/etymology/older/); forms in the
     app's own languages from data/wiktionary/, matched on the written form with or without vowel marks.
+    `rude` is given the meanings their dictionary marks offensive, by formKey.
     """
     from .etymology import MARKS, form_key, walk_forms
     from .wiktionary import read_lang as read_wikt
@@ -1412,6 +1423,7 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
         # سَكِر "drunk"). An exact match wins; the bare one is used only when nothing matches exactly.
         exact: dict[str, list[str]] = {}
         loose: dict[str, list[str]] = {}
+        bad: dict[str, set[str]] = defaultdict(set)
         bare_of: dict[str, list[str]] = defaultdict(list)
         for t in terms:
             bare_of[MARKS.sub("", t)].append(t)
@@ -1422,6 +1434,8 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
                 x = shorten(plain(s.get("g") or ""))
                 if x and x not in g and len(g) < 3:
                     g.append(x)
+                    if _RUDE_TAGS & set(s.get("tags") or []):
+                        bad[t].add(x)
 
         per_pos: dict[str, list[str]] = {}
         for r in read_wikt(l, data_dir / "wiktionary"):
@@ -1441,6 +1455,8 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
             g = exact.get(t) or loose.get(t)
             if g:
                 out[form_key(l, t)] = g
+                if rude is not None and bad.get(t):
+                    rude[form_key(l, t)] = bad[t]
         out.update({k: g for k, g in per_pos.items() if g})
     return dict(sorted(out.items()))
 

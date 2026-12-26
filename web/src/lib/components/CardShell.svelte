@@ -79,7 +79,7 @@
 		/** Taking hold of a preview keeps it open. */
 		onpin?: () => void;
 		/** A preview the person dragged or resized was let go there. */
-		ondrop?: (at: { x: number; y: number }, z: number) => void;
+		ondrop?: (at: { x: number; y: number }, z: number, sized?: boolean) => void;
 		/** A click on the body, outside its links and buttons. */
 		onbody?: () => void;
 		onpointerenter?: () => void;
@@ -104,7 +104,7 @@
 	let grown = $state<{ item: string; z: number } | null>(null);
 	const zoom = $derived(host ? 1 : grown && grown.item === item ? grown.z : fixed ? cardSize.z(kind) : z);
 
-	type Drag = { mode: 'move' | 'size'; pid: number; sx: number; sy: number; x: number; y: number; w: number; h: number; z: number };
+	type Drag = { mode: 'move' | 'size'; pid: number; sx: number; sy: number; x: number; y: number; w: number; h: number; z: number; px: number };
 	let drag = $state<Drag | null>(null);
 	/** A drag that ends over the body is not a click on it. */
 	let dragged = false;
@@ -120,7 +120,7 @@
 		host?.grab();
 		(ev.currentTarget as Element).setPointerCapture?.(ev.pointerId);
 		dragged = false;
-		drag = { mode, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, x: at.x, y: at.y, w: card.offsetWidth * zoom, h: card.offsetHeight * zoom, z: zoom };
+		drag = { mode, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, x: at.x, y: at.y, w: card.offsetWidth * zoom, h: card.offsetHeight * zoom, z: zoom, px: host?.px ?? 1 };
 	}
 	function placeAt(px: number, py: number) {
 		const b = bounds();
@@ -145,18 +145,19 @@
 			if (!pinned) onpin?.();
 		}
 		if (drag.mode === 'move') return host ? host.move(dx / host.px, dy / host.px) : placeAt(drag.x + dx, drag.y + dy);
-		// How far along its diagonal the corner went.
-		const [w, h] = host ? [drag.w * host.px, drag.h * host.px] : [drag.w, drag.h];
+		// How far along its diagonal the corner went, against its size when the drag began.
+		const [w, h] = host ? [drag.w * drag.px, drag.h * drag.px] : [drag.w, drag.h];
 		const f = Math.max(0.1, 1 + ((dir === 'rtl' ? -dx : dx) * w + dy * h) / (w * w + h * h));
 		if (host) host.scale(f);
 		else sizeTo(f, drag);
 	}
 	function end(ev: PointerEvent) {
 		if (!drag || ev.pointerId !== drag.pid) return;
-		if (drag.mode === 'size') cardSize.keep();
+		const sized = drag.mode === 'size';
+		if (sized) cardSize.keep();
 		drag = null;
 		if (host) host.drop();
-		else if (dragged) ondrop?.(at, zoom);
+		else if (dragged) ondrop?.(at, zoom, sized);
 		setTimeout(() => (dragged = false));
 	}
 	const STEP: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -209,7 +210,7 @@
 		onclose(true);
 	}}
 	onclick={(ev) => {
-		if (dragged || (ev.target as Element).closest('a, button, .hc-head, .hc-size')) return;
+		if (dragged || (ev.target as Element).closest('a, button, form, .hc-head, .hc-size')) return;
 		onbody?.();
 	}}
 	{onpointerenter}

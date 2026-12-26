@@ -42,7 +42,7 @@
 		card?: HTMLElement | null;
 		item: string;
 		onpin?: () => void;
-		ondrop?: (at: { x: number; y: number }, z: number) => void;
+		ondrop?: (at: { x: number; y: number }, z: number, sized?: boolean) => void;
 		host?: CardHost;
 		quick?: boolean;
 		/** Opens the step's own tree on the canvas. */

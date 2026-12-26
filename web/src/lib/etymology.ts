@@ -177,7 +177,8 @@ export class EtymologySource {
 	async steps(text: string, limit = 8): Promise<StepHit[]> {
 		const key = stepKey(text);
 		if (!key || !this.manifest()?.st) return [];
-		const three = key.slice(0, 3);
+		// Three letters as the build counts them: a letter of an old script can take two places in a string.
+		const three = [...key].slice(0, 3).join('');
 		const b = await this.file((m) => `st/${bucketOf(three, m.st?.count ?? 1)}.json`).catch(none);
 		const rows = (b[three] as [string, string, string, number, (string | 0)?, string?][] | undefined) ?? [];
 		const got = rows.flatMap(([l, t, word, n, r, g]) => {

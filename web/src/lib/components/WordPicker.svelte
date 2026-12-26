@@ -63,7 +63,7 @@
 	});
 
 	// Words come from the on-device dictionaries, so the list follows the typing a moment later.
-	let hits = $state<Hit[]>([]);
+	let found = $state.raw<Hit[]>([]);
 	type Root = { root: string; v: string; pat: string | null; pos: string };
 	/** An Arabic word the dictionaries don't have: its root, as the analyzer reads it, with what was typed for it. */
 	let rootHits = $state<{ q: string; list: Root[] }>({ q: '', list: [] });
@@ -84,6 +84,8 @@
 	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 	/** A word with nothing but offensive meanings, when Advanced settings hide them. */
 	const tooRude = (e: Entry) => settings.hideOffensive && allHidden(e.senses, OFFENSIVE);
+	/** The words found, as the setting is now. */
+	const hits = $derived(found.filter((h) => !tooRude(h.entry)));
 	let searching = $state(false);
 	let searched = $state('');
 	/** Whether files the last search needed couldn't be reached. */
@@ -91,6 +93,9 @@
 	let pending: Promise<Hit[]> | null = null;
 	/** The roots the last search asked for. */
 	let pendingRoots: Promise<Root[]> = Promise.resolve([]);
+	/** For an etymology: the earlier forms and the root it asked for. */
+	type Forms = { list: StepHit[]; root: string };
+	let pendingForms: Promise<Forms> = Promise.resolve({ list: [], root: '' });
 	let seq = 0;
 	/** `now` when the person waits for the answer (Enter): looking for words two typing mistakes away otherwise waits for a pause. */
 	function runSearch(q: string, now = false): Promise<Hit[]> {
@@ -102,18 +107,20 @@
 		};
 		const p = dictionary.search(q, undefined, 12, guess).then((got) => {
 			if (mine === seq) {
-				keepingRow(() => (hits = got.hits.filter((h) => !tooRude(h.entry))));
+				keepingRow(() => (found = got.hits));
 				missed = got.missed;
 				searched = q;
 				searching = false;
 			}
-			return got.hits.filter((h) => !tooRude(h.entry));
+			return got.hits;
 		});
 		pendingRoots = dictionary.rootsOf(q).then((r) => r.slice(0, 3));
-		if (onform)
-			Promise.all([dictionary.etymology.steps(q).catch(() => []), rootOf(q)]).then(([list, root]) => {
-				if (mine === seq) keepingRow(() => (stepHits = { q, list, root }));
+		if (onform) {
+			pendingForms = Promise.all([dictionary.etymology.steps(q).catch(() => []), rootOf(q)]).then(([list, root]) => ({ list, root }));
+			pendingForms.then((f) => {
+				if (mine === seq) keepingRow(() => (stepHits = { q, ...f }));
 			});
+		}
 		pendingRoots.then((r) => {
 			if (mine === seq) keepingRow(() => (rootHits = { q, list: r }));
 		});
@@ -130,7 +137,7 @@
 		const q = query.trim();
 		if (!haveData || !editing || !q) {
 			seq++;
-			hits = [];
+			found = [];
 			rootHits = { q: '', list: [] };
 			stepHits = { q: '', list: [], root: '' };
 			searched = '';
@@ -154,19 +161,20 @@
 		return fits(q, found) ? [...words, ...roots] : [...roots, ...words];
 	}
 	/** The root's own tree first, then what is spelled as typed, words before earlier forms, then the rest in the same order. */
-	const rows = $derived.by((): Row[] => {
-		const words = rowsOf(searched, hits, rootHits.q === searched ? rootHits.list : []);
-		if (stepHits.q !== searched) return words;
-		const there = new Set(hits.map((h) => formKey(h.entry.lang, h.entry.lemma)));
-		const key = stepKey(searched);
+	function allRows(q: string, found: Hit[], list: Root[], forms: Forms | null): Row[] {
+		const words = rowsOf(q, found, list);
+		if (!forms) return words;
+		const there = new Set(found.map((h) => formKey(h.entry.lang, h.entry.lemma)));
+		const key = stepKey(q);
 		const whole = (r: Row) => (r.form ? stepKey(r.form.t) === key : !!r.hit && r.hit.score >= 100 && stepKey(r.hit.entry.lemma) === key);
-		const all = [...words, ...stepHits.list.filter((s) => !there.has(formKey(s.l, s.t)) && !(stepHits.root && s.l === 'ar' && s.t === stepHits.root)).map((form): Row => ({ form }))];
+		const all = [...words, ...forms.list.filter((s) => !there.has(formKey(s.l, s.t)) && !(forms.root && s.l === 'ar' && s.t === forms.root)).map((form): Row => ({ form }))];
 		return [
-			...(stepHits.root ? [{ form: { l: 'ar', t: stepHits.root, word: '', n: 0, root: true } }] : []),
+			...(forms.root ? [{ form: { l: 'ar', t: forms.root, word: '', n: 0, root: true } }] : []),
 			...all.filter(whole),
 			...all.filter((r) => !whole(r))
 		];
-	});
+	}
+	const rows = $derived(allRows(searched, hits, rootHits.q === searched ? rootHits.list : [], stepHits.q === searched ? stepHits : null));
 	const total = $derived(rows.length);
 	// The etymologies of the first words listed are read after a pause in the typing, so one asked for next is there.
 	$effect(() => {
@@ -297,9 +305,11 @@
 				clearTimeout(debounce);
 				const words = runSearch(q, true);
 				const roots = pendingRoots;
-				words.then(async (found) => {
+				const forms = onform ? pendingForms : null;
+				words.then(async (all) => {
+					const found = all.filter((h) => !tooRude(h.entry));
 					// This search's own answer: the list can still show an earlier one's. Roots can come a moment later.
-					const first = rowsOf(q, found, fits(q, found) ? [] : await roots)[0];
+					const first = allRows(q, found, fits(q, found) ? [] : await roots, await forms)[0];
 					if (editing && query.trim() === q) take(first);
 				});
 				break;

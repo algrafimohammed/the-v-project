@@ -77,7 +77,7 @@
 		/** What the card is about, so that another word's card starts from its own place. */
 		item: string;
 		onpin?: () => void;
-		ondrop?: (at: { x: number; y: number }, z: number) => void;
+		ondrop?: (at: { x: number; y: number }, z: number, sized?: boolean) => void;
 		/** Set for a card that is a thing on the canvas. */
 		host?: CardHost;
 		quick?: boolean;

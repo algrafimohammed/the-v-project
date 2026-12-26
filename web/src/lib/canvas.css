@@ -774,7 +774,11 @@ so its tooltips open upwards. */
 .hcard.fixed {
 	max-height: calc((100% - 1rem) / var(--z, 1));
 }
-.hcard.fixed .hc-body {
+/* A preview is made smaller to fit, down to half its size: only what is still too long then scrolls. */
+.hcard:not(.world, .fixed) {
+	max-height: calc((100% - 1rem) * 2);
+}
+.hcard:not(.world) .hc-body {
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }

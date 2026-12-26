@@ -512,3 +512,12 @@ def test_an_earlier_form_is_found_without_its_marks_and_by_how_it_is_read():
              "it:pulire": [{"p": ["verb"], "e": [{"k": ["inh"], "n": [{"l": "la", "t": "poliō"}]}]}]}
     st = publish.step_index(trees, {"la|poliō": ["to polish, to smooth"]})
     assert st == {"pol": [["la", "poliō", "en:polish", 2, 0, "to polish, to smooth"]], "phi": [["grc", "φίλος", "en:polish", 1, "phílos"]], "φιλ": [["grc", "φίλος", "en:polish", 1, "phílos"]]}
+
+
+def test_rebuilt_roots_are_found_affixes_are_not_and_a_form_counts_once_in_a_tree():
+    root = {"l": "ine-pro", "t": "*pel-"}
+    trees = {"en:full": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}, {"l": "gem-pro", "t": "*-az"}, {"l": "la", "t": "re-"}]}, {"k": ["inh"], "n": [{**root}]}]}],
+             "it:pieno": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}]}]}]}
+    gl = {"ine-pro|*pel-": ["a rude word", "to fill"]}
+    st = publish.step_index(trees, gl, {"ine-pro|*pel-": {"a rude word"}})
+    assert st == {"pel": [["ine-pro", "*pel-", "en:full", 2, 0, "to fill"]]}

@@ -130,7 +130,7 @@
 <script lang="ts">
 	import { fill, LOCALE_DIR, t, type Lang as L, type Locale } from '#lib/i18n.ts';
 	import { readFor } from '#lib/data.ts';
-	import { roomy } from '#lib/cards.svelte.ts';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { knobSize, MAX_SCALE } from '#lib/canvas.ts';
 	import Gloss from './Gloss.svelte';
 	import Marker from './Marker.svelte';
@@ -257,7 +257,8 @@
 
 	/* ---- Hold a meaning, then drag it to a better place in its part of the diagram ---- */
 	/** On a phone meanings stay where they are: a finger on one moves the canvas, as anywhere else on it. */
-	const still = !roomy();
+	const phone = new MediaQuery('(pointer: coarse), (max-width: 640px)', false);
+	const still = $derived(phone.current);
 	const HOLD_MS = 350;
 	type Hold = { key: string; pid: number; gx: number; gy: number; sx: number; sy: number; ox: number; oy: number; on: boolean; t: ReturnType<typeof setTimeout> };
 	let hold: Hold | null = null;

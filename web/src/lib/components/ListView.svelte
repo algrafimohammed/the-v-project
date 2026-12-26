@@ -37,6 +37,7 @@
 		notes,
 		langs,
 		source,
+		rootWords,
 		glossOf,
 		meaningHref,
 		onmeaning,
@@ -52,6 +53,8 @@
 		/** The languages shown, in the person's order. */
 		langs: Lang[];
 		source: EtymologySource;
+		/** The app's words from an Arabic root, by id. */
+		rootWords: (root: string) => Promise<string[]>;
 		glossOf: (id: string) => { text: string; lang?: string; marks?: MarkerKind[] };
 		meaningHref: (id: string) => string;
 		onmeaning: (id: string) => void;
@@ -179,7 +182,7 @@
 	{#each etymologies as e (e.uid)}
 		<section class="list-row" aria-labelledby="lw-{e.uid}">
 			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {(m.langName as Record<string, string>)[e.ety.lang] ?? ''}</span></h2>
-			<div class="list-col"><EtyList ety={e.ety} {source} {locale} /></div>
+			<div class="list-col"><EtyList ety={e.ety} {source} {rootWords} {locale} /></div>
 		</section>
 	{/each}
 

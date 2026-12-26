@@ -566,6 +566,13 @@ class Dictionary {
 		const old = this.entries.get(id);
 		this.entries.set(id, entry);
 		if (old) {
+			// A meaning that named an English word and no longer does, or names another: that word leaves its list.
+			for (const s of old.senses) {
+				if (!s.names || entry.senses.some((x) => x.concept === s.concept && x.names === s.names)) continue;
+				const list = this.byConcept.get(s.concept);
+				const i = list?.findIndex((w) => w.id === s.names) ?? -1;
+				if (i >= 0) list!.splice(i, 1);
+			}
 			for (const [concept, list] of this.byConcept) {
 				const i = list.indexOf(old);
 				if (i < 0) continue;

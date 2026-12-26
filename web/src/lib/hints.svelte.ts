@@ -12,14 +12,14 @@ class Hints {
 		return this.queue[0];
 	}
 	seen(name: string): boolean {
-		if (onServer()) return true;
+		if (onServer() || this.gone.has(name)) return true;
 		try {
 			return localStorage.getItem(name) === '1';
 		} catch {
-			return this.gone.has(name);
+			return false;
 		}
 	}
-	/** Where nothing can be kept (a private window): for this visit. */
+	/** For this visit, wherever nothing can be kept: a private window, or a full store. */
 	private gone = new Set<string>();
 
 	ask(name: string) {

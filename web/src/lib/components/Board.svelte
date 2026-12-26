@@ -5,7 +5,7 @@
 	import { siteBase } from '#lib/base.ts';
 	import { browser } from '$app/env';
 	import { fill, LOCALES, LOCALE_DIR, num, t, type Lang, type Locale } from '#lib/i18n.ts';
-	import { displayLemma, equivalents, namedBy, readFor } from '#lib/data.ts';
+	import { displayLemma, equivalents, namedBy, readFor, senseOf } from '#lib/data.ts';
 	import { glossOf, isUnlinked } from '#lib/db/pack.ts';
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import {
@@ -829,7 +829,7 @@
 			for (const e of shapes.get(c.uid)!.words ?? []) {
 				const key = `${c.uid}|${e.id}`;
 				const text = readFor(e, concept);
-				const sense = e.senses.find((s) => s.concept === concept);
+				const sense = data && senseOf(data, e, concept);
 				if (!sense) continue;
 				const n = nth.get(e.lang) ?? 0;
 				nth.set(e.lang, n + 1);
@@ -1133,7 +1133,7 @@
 			const show = declutter(order, here, (x, y, w, h, l) => {
 				if (l.heading) return true;
 				const home = l.b ? homes.get(l.b) : undefined;
-				return home ? inRegion(x, y, w * 0.9, h * 0.88, [{ uid: 'b', x: home.x, y: home.y, r: home.r }], [], 0) : inRegion(x, y, w * 0.9, h * 0.88, gr.part.ins, gr.part.outs, 0);
+				return home ? inRegion(x, y, w, h, [{ uid: 'b', x: home.x, y: home.y, r: home.r }], [], 0) : inRegion(x, y, w, h, gr.part.ins, gr.part.outs, 0);
 			}, !whole);
 			for (const l of list) out.labels[l.key] = { e: show.get(l.key) ?? l.e, out: !show.has(l.key) };
 		}
@@ -2038,7 +2038,8 @@
 	const addEntry = (e: Entry) => (pendingEty ? spawnEty(e.id, displayLemma(e)) : add({ kind: 'w', id: e.id }, displayLemma(e)));
 	/** The app's words from an Arabic root, those with the most meanings first. */
 	async function rootWords(root: string): Promise<string[]> {
-		const ids = (await dictionary.root(root)).flatMap((w) => (w.id ? [w.id] : []));
+		// A word with several readings from the root is listed once for each.
+		const ids = [...new Set((await dictionary.root(root)).flatMap((w) => (w.id ? [w.id] : [])))];
 		await dictionary.ensureEntries(ids).catch(() => {});
 		const many = (id: string) => data?.entries.get(id)?.senses.length ?? 0;
 		return ids.sort((a, b) => many(b) - many(a));
@@ -2505,7 +2506,7 @@
 			if (!c) return null;
 			// One word for each language, so the card stays short.
 			const words = (shapes.get(c.uid)?.words ?? []).filter((e, i, all) => all.findIndex((x) => x.lang === e.lang) === i);
-			return { concept: c.id, sides: words.map((e) => ({ entry: e, sense: e.senses.find((s) => s.concept === c.id)! })), link: false };
+			return { concept: c.id, sides: words.flatMap((entry) => { const sense = data && senseOf(data, entry, c.id); return sense ? [{ entry, sense }] : []; }), link: false };
 		}
 		return null;
 	});
@@ -2522,7 +2523,7 @@
 		if (id.startsWith('v:')) {
 			const { concept, word } = cardIdParts(id);
 			const e = word ? data.entries.get(word) : undefined;
-			return e ? { entry: e, sense: e.senses.find((s) => s.concept === concept), add: true } : null;
+			return e ? { entry: e, sense: data && concept ? senseOf(data, e, concept) : undefined, add: true } : null;
 		}
 		return null;
 	});
@@ -2582,8 +2583,19 @@
 		frontCard = there.uid;
 		lastPicked = `x:${there.uid}`;
 		await tick();
+		// The same press picked the tree the step is in; Delete is for the card.
+		lastPicked = `x:${there.uid}`;
 		cardEls[there.uid]?.focus();
 		showCard(there.uid);
+	}
+
+	/** A card dragged by its head or its corner joins the canvas; sized by hand, the next one of its kind opens as large. */
+	function dropCard(at: { x: number; y: number }, z: number, sized = false) {
+		if (sized) {
+			cardSize.set(activeWord ? 'word' : activeStep ? 'step' : 'meaning', z / cardZoom(view.k));
+			cardSize.keep();
+		}
+		return keepCard(at, card.anchor, z);
 	}
 
 	/** Moves the view just enough for a card to be seen whole, its head clear of the buttons above. */
@@ -3032,6 +3044,7 @@
 			{...lists}
 			langs={prefs.shown(LOCALES)}
 			source={etySource}
+			{rootWords}
 			glossOf={glossTextOf}
 			{meaningHref}
 			onmeaning={(id) => ((listMode = false), addMeaning(id))}
@@ -3169,7 +3182,7 @@
 			id="card-panel"
 			item={card.active ?? ''}
 			onpin={card.hold}
-			ondrop={(at, z) => keepCard(at, card.anchor, z)}
+			ondrop={dropCard}
 			z={card.z}
 			quick={keeping}
 			concept={activeMeaning.concept}
@@ -3194,7 +3207,7 @@
 			id="card-panel"
 			item={card.active ?? ''}
 			onpin={card.hold}
-			ondrop={(at, z) => keepCard(at, card.anchor, z)}
+			ondrop={dropCard}
 			z={card.z}
 			quick={keeping}
 			entry={activeWord.entry}
@@ -3228,7 +3241,7 @@
 			z={card.z}
 			quick={keeping}
 			onpin={card.hold}
-			ondrop={(at, z) => keepCard(at, card.anchor, z)}
+			ondrop={dropCard}
 			onety={openStep}
 			onclose={card.close}
 			onpointerenter={card.keep}

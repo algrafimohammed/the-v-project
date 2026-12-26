@@ -51,8 +51,9 @@
 	// Whoever found the page has no need of the hint to it.
 	$effect(() => {
 		if (onHelp) hints.done(HELP);
+		// Gone where it says, the person has followed it; gone elsewhere, it can come again.
+		else if (onBoard && hints.showing === BOARD) hints.done(BOARD);
 		else hints.drop(BOARD);
-		if (onBoard && hints.showing === BOARD) hints.done(BOARD);
 	});
 	const now = $derived(
 		hints.showing === HELP

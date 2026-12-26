@@ -39,8 +39,8 @@ class MyIpa {
 	}
 }
 export function tidyIpa(text: string): string {
-	const t = text.replace(/\s+/g, ' ').trim().slice(0, LONGEST);
-	const bare = t.replace(/^[/[]+|[/\]]+$/g, '').trim();
-	return !bare ? '' : /^\[.*\]$/.test(t) ? t : `/${bare}/`;
+	const t = text.replace(/\s+/g, ' ').trim();
+	const bare = t.replace(/^[/[]+|[/\]]+$/g, '').trim().slice(0, LONGEST);
+	return !bare ? '' : /^\[.*\]$/.test(t) ? `[${bare}]` : `/${bare}/`;
 }
 export const myIpa = new MyIpa();

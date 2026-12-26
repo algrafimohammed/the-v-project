@@ -53,6 +53,9 @@ test('an Arabic root opens as a tree with its words around it', async ({ page })
 	const at = await tree.locator('.circ').evaluateAll((els) => els.map((e) => ((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, word: e.classList.contains('word') }))(e.getBoundingClientRect())));
 	const mid = at.find((p) => p.word)!;
 	for (const side of [(p: typeof mid) => p.x < mid.x - 5, (p: typeof mid) => p.x > mid.x + 5, (p: typeof mid) => p.y < mid.y - 5, (p: typeof mid) => p.y > mid.y + 5]) expect(at.some(side)).toBe(true);
+	// As a list, the root has the same words.
+	await page.locator('.controls').getByRole('button', { name: 'List', exact: true }).click();
+	await expect(page.locator('.ety-steps').getByText('كتاب', { exact: true })).toBeVisible();
 });
 
 test('an older form of any language is found by its letters, and opens its own tree', async ({ page }) => {
@@ -121,6 +124,41 @@ test('the card of an etymology’s step stays on the canvas, like any other card
 	await expect(page.locator('.ety')).toHaveCount(2);
 });
 
+test('Delete takes a step’s card pressed again, not the tree', async ({ page, isMobile }) => {
+	test.skip(!!isMobile, 'A phone has no Delete key');
+	await quiet(page);
+	await ready(page, '/en/canvas/?ety=en%3Aclean');
+	const step = page.getByRole('button', { name: 'Details of clene' });
+	const card = page.locator('.hcard.world');
+	await step.click();
+	await expect(card).toHaveCount(1);
+	// Out of the way of its step, then pressed again.
+	const hold = (await card.locator('.hc-head').boundingBox())!;
+	await page.mouse.move(hold.x + hold.width / 2, hold.y + 8);
+	await page.mouse.down();
+	await page.mouse.move(hold.x + hold.width / 2 + 40, hold.y + 220, { steps: 6 });
+	await page.mouse.up();
+	await step.click();
+	await expect(card.locator(':focus')).toHaveCount(1);
+	await page.keyboard.press('Delete');
+	await expect(card).toHaveCount(0);
+	await expect(page.locator('.ety')).toHaveCount(1);
+});
+
+test('a meaning that only names an English word has that word around it, and its card opens', async ({ page }) => {
+	await quiet(page);
+	await ready(page, '/en/?w=ar%3Aنعم');
+	const id = (await page.locator('li > .meaning', { hasText: /^yes/ }).first().getAttribute('data-concept'))!;
+	// The meaning as a circle of its own, as it opens from the Saved screen.
+	await ready(page, `/en/canvas/?c=${encodeURIComponent(id)}`);
+	const circle = page.locator('.circle');
+	await expect(circle).toHaveCount(1);
+	await expect(page.locator('li > .meaning').filter({ hasText: /^yes/ })).toHaveCount(1);
+	await page.locator('.bigword').first().focus();
+	await page.keyboard.press('Enter');
+	await expect(page.locator('.hcard').last()).toContainText('yes');
+});
+
 test('a step the dictionary gives no word for says so', async ({ page }) => {
 	await quiet(page);
 	await page.goto('/ar/canvas/?ety=ar%3Aبركان');
@@ -154,6 +192,9 @@ test('a card’s corner makes all of it larger, with nothing to scroll', async (
 	await page.mouse.move(a.x + a.width + 54, a.y + a.height + 54, { steps: 5 });
 	await page.mouse.up();
 	await expect.poll(async () => (await word.boundingBox())!.height).toBeGreaterThan(t.height * 1.1);
+	// The corner went as far as the pointer did.
+	const grown = (await card.boundingBox())!;
+	expect(Math.abs(grown.width / a.width - (1 + (60 * a.width + 60 * a.height) / (a.width ** 2 + a.height ** 2)))).toBeLessThan(0.08);
 	expect(await card.evaluate((e) => [e, ...e.querySelectorAll('*')].some((x) => /auto|scroll/.test(getComputedStyle(x).overflowY) && x.scrollHeight > x.clientHeight + 2))).toBe(false);
 });
 

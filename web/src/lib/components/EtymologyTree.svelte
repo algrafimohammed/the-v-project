@@ -220,7 +220,8 @@
 		const keys = [selfKey, ...formsOf(tr?.e ?? []).map((f) => f.key), ...ety.trees.flatMap((x) => x.p.map(posKey))];
 		for (const bs of Object.values(wide ? branchesOf(ids, t1) : {})) for (const b of bs) for (const p of b.path) if (p.form.t) keys.push(keyOf(p.form));
 		const m1 = await more(keys, means, async (k) => (await source.meanings(k)) ?? null);
-		[names, kinOf, kinTrees, means] = [nm, k1, t1, m1];
+		// Beside what another reading brought meanwhile.
+		[names, kinOf, kinTrees, means] = [nm, { ...kinOf, ...k1 }, { ...kinTrees, ...t1 }, { ...means, ...m1 }];
 	}
 	let turn = 0;
 	$effect(() => {
@@ -595,10 +596,15 @@
 	/** Which way the next tree comes in from. */
 	let slide = $state(0);
 	/** Another of the word's etymologies: read first, so that it comes whole. */
-	async function pick(to: number) {
-		const n = (to + ety.trees.length) % ety.trees.length;
+	/** The one on its way: a second press goes on from it, and only the last one asked for shows. */
+	let going: number | null = null;
+	async function pick(by: 1 | -1) {
+		const n = ((going ?? ety.n ?? 0) + by + ety.trees.length) % ety.trees.length;
+		going = n;
 		await gather(ety.trees[n]);
-		slide = to > (ety.n ?? 0) ? 1 : -1;
+		if (going !== n) return;
+		going = null;
+		slide = by;
 		onchange(e.uid, { ety: { ...ety, n, fold: {}, open: [], cut: [], moved: {} } });
 		oncommit();
 		say(`${fill(m.etyWhich, { n: num(locale, n + 1), m: num(locale, ety.trees.length) })}: ${tabLabel(ety.trees[n], n)}`);
@@ -736,10 +742,10 @@
 			{#if ety.trees.length > 1}
 				{@const at = ety.n ?? 0}
 				<div class="turn" role="group" aria-label={fill(m.etyWhich, { n: num(locale, at + 1), m: num(locale, ety.trees.length) })}>
-					<button type="button" class="round ety-t" aria-label={m.etyPrev} title={m.etyPrev} onclick={() => pick(at - 1)}><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+					<button type="button" class="round ety-t" aria-label={m.etyPrev} title={m.etyPrev} onclick={() => pick(-1)}><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
 					<span class="turn-n" dir="ltr">{num(locale, at + 1)}/{num(locale, ety.trees.length)}</span>
 					<span class="turn-t" dir="auto" title={tabLabel(ety.trees[at], at)}>{tabLabel(ety.trees[at], at)}</span>
-					<button type="button" class="round ety-t" aria-label={m.etyNext} title={m.etyNext} onclick={() => pick(at + 1)}><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+					<button type="button" class="round ety-t" aria-label={m.etyNext} title={m.etyNext} onclick={() => pick(1)}><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
 				</div>
 			{/if}
 			{#if changed}
@@ -788,7 +794,7 @@
 			{#snippet whichBtn()}
 				{@const at = ety.n ?? 0}
 				{@const next = (at + 1) % ety.trees.length}
-				<button type="button" class="which ety-t" dir={ldir} title={tabLabel(ety.trees[next], next)} aria-label={fill(m.etyWhich, { n: num(locale, at + 1), m: num(locale, ety.trees.length) })} onclick={() => pick(next)}
+				<button type="button" class="which ety-t" dir={ldir} title={tabLabel(ety.trees[next], next)} aria-label={fill(m.etyWhich, { n: num(locale, at + 1), m: num(locale, ety.trees.length) })} onclick={() => pick(1)}
 					>{num(locale, at + 1)} / {num(locale, ety.trees.length)} <span aria-hidden="true">{ldir === 'rtl' ? '‹' : '›'}</span></button
 				>
 			{/snippet}
