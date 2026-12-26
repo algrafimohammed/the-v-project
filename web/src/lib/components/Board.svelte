@@ -3093,6 +3093,7 @@
 							{locale}
 							k={view.k}
 							view={{ x: view.x, y: view.y }}
+							room={stageSize.w}
 							selected={selected === e.uid}
 							moving={treeMode?.uid === e.uid}
 							onmoved={() => (treeMode = null)}

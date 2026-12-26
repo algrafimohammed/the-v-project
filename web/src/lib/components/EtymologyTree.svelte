@@ -52,6 +52,7 @@
 		locale,
 		k,
 		view,
+		room = 0,
 		selected = false,
 		moving = false,
 		onmoved,
@@ -82,6 +83,8 @@
 		k: number;
 		/** Where the plane is, so the frame's bar stays in view on a tree larger than the screen. */
 		view: { x: number; y: number };
+		/** The plane's width on screen, so the bar ends inside it. */
+		room?: number;
 		/** Pressed: the frame, its bar and its corners show. */
 		selected?: boolean;
 		/** Move was chosen from the list: the next drag anywhere on the tree moves it, one on a corner resizes it. */
@@ -529,10 +532,16 @@
 	let barFocus = $state(false);
 	const framed = $derived((selected || barFocus || moving) && !onlink);
 	const FRAME_TOP = 64;
-	const BAR_H = 46;
+	let barW = $state(0);
+	let barH = $state(46);
 	/** Above the tree, or at the top of the screen while the tree's top is out of view; as large on screen at every zoom. */
-	const barTop = $derived(Math.min(Math.max(-(BAR_H + 6) / k, (FRAME_TOP - view.y) / k - e.y), e.h));
-	const barLeft = $derived(Math.min(Math.max(0, (12 - view.x) / k - e.x), e.w * 0.8));
+	const barTop = $derived(Math.min(Math.max(-(barH + 6) / k, (FRAME_TOP - view.y) / k - e.y), e.h));
+	const barLeft = $derived.by(() => {
+		const first = (12 - view.x) / k - e.x;
+		const last = room && barW ? Math.max(first, (room - 12 - barW - view.x) / k - e.x) : Infinity;
+		// With the tree itself off the screen, the bar goes with it.
+		return Math.max(Math.min(Math.max(0, first), e.w * 0.8, last), -barW / k);
+	});
 	const CORNERS: [string, number, number][] = [
 		['nw', 1, 1],
 		['ne', 0, 1],
@@ -699,6 +708,8 @@
 	<!-- Always there for the keyboard and for screen readers; seen while the tree is picked. -->
 	<div
 		class="bar"
+		bind:offsetWidth={barW}
+		bind:offsetHeight={barH}
 		class:on={(framed && !moving) || !!onlink}
 		data-no-pan
 		role="group"
@@ -1574,9 +1585,23 @@
 		white-space: normal;
 		text-align: center;
 	}
+	/* On a phone the bar takes two lines: which etymology it is, then the buttons. */
 	@media (max-width: 640px) {
+		.bar {
+			flex-wrap: wrap;
+			justify-content: center;
+			width: max-content;
+			max-width: min(19rem, 100vw - 24px);
+		}
+		.turn {
+			order: -1;
+			flex: 1 0 100%;
+		}
 		.turn-t {
-			width: 8.5rem;
+			flex: 1;
+			width: auto;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
 		}
 	}
 	button:focus-visible,
