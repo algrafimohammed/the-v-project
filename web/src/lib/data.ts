@@ -25,7 +25,7 @@ export function bestMatch(data: Data, from: Entry, lang: Lang): Entry | null {
 }
 
 /** Whether the word is read in more than one way, each with meanings of its own: عين is not one word but عَيْن and عَيَّنَ. */
-export const manyReadings = (e: Entry): boolean => e.senses.some((s) => s.vocalized && s.vocalized !== e.vocalized);
+export const manyReadings = (e: Entry): boolean => !!e.senses?.some((s) => s.vocalized && s.vocalized !== e.vocalized);
 
 /**
  * The form to show for a word: vocalized Arabic where we have it. A word whose meanings are read in
