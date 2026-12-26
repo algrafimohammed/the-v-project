@@ -1,0 +1,574 @@
+/* One stylesheet, logical properties throughout so RTL and LTR share every rule. */
+/* Dark is the default theme. A switch in the side menu sets data-theme="light" on <html>. */
+:root {
+	color-scheme: dark;
+	--bg: #121316;
+	--surface: #1b1c20;
+	--surface-2: #23252b;
+	--text: #ececf0;
+	--muted: #b9bac2;
+	--border: #8a8b93;
+	--hairline: #34363d;
+	--link: #93c1ff;
+	--accent: #93c1ff;
+	--accent-text: #0b1828;
+	--focus: #93c1ff;
+	--a: #79aefc;
+	--b: #f2a865;
+	--both: #c9a8ff;
+	/* One colour per language on the one-word and one-meaning canvases. */
+	--l-ar: #79aefc;
+	--l-en: #f2a865;
+	--l-it: #74cf98;
+	--l-fa: #f290b3;
+	--a-bg: rgb(121 174 252 / 0.1);
+	--b-bg: rgb(242 168 101 / 0.1);
+	--chip-bg: #2a2c33;
+	--chip-text: #e4e5eb;
+	--chip-hover: #262830;
+	--use-bg: #33284a;
+	--use-text: #ddcdff;
+	--note-bg: #2d2513;
+	--note-border: #e0b25a;
+	--plane-bg: #0f1013;
+	/* Etymology trees: the oldest form's colour and shadow, and uncertain steps. */
+	--ety-root: #e0b25a;
+	--ety-root-bg: #33290f;
+	--ety-root-shadow: rgb(224 178 90 / 0.35);
+	--ety-unsure: #f0d050;
+	--bubble: #c9a8ff;
+	--bubble-text: #e4d6ff;
+	--dot-strong: rgb(255 255 255 / 0.2);
+	--dot-soft: rgb(255 255 255 / 0.09);
+	--shadow: rgb(0 0 0 / 0.45);
+	--radius: 0.6rem;
+	--wrap: 72rem;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	font-size: 106.25%;
+	line-height: 1.6;
+	background: var(--bg);
+	color: var(--text);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+	--bg: #fbfaf7;
+	--surface: #ffffff;
+	--surface-2: #f3f2ee;
+	--text: #1c1b1f;
+	--muted: #4d4e56;
+	--border: #8f8e88;
+	--hairline: #d9d7d0;
+	--link: #0a56a4;
+	--accent: #0a56a4;
+	--accent-text: #ffffff;
+	--focus: #0a56a4;
+	--a: #1f63c4;
+	--b: #b4530b;
+	--both: #6a3cb4;
+	--l-ar: #1f63c4;
+	--l-en: #b4530b;
+	--l-it: #1b7a43;
+	--l-fa: #b02f68;
+	--a-bg: rgb(31 99 196 / 0.09);
+	--b-bg: rgb(217 115 26 / 0.11);
+	--chip-bg: #eceef3;
+	--chip-text: #2b2d33;
+	--chip-hover: #f2f5fb;
+	--use-bg: #ede4fb;
+	--use-text: #4a2a85;
+	--note-bg: #fff4d9;
+	--note-border: #9a6510;
+	--plane-bg: #f6f5f1;
+	--ety-root: #8a5a00;
+	--ety-root-bg: #fff1cf;
+	--ety-root-shadow: rgb(138 90 0 / 0.3);
+	--ety-unsure: #8a6d00;
+	--bubble: #7a4fd0;
+	--bubble-text: #4a2a99;
+	--dot-strong: rgb(0 0 0 / 0.2);
+	--dot-soft: rgb(0 0 0 / 0.09);
+	--shadow: rgb(0 0 0 / 0.14);
+}
+
+/* Arabic and Persian: fonts made for the script, a little larger, more line space for vowel marks. */
+:lang(ar) {
+	font-family: 'Noto Naskh Arabic Variable', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', serif;
+}
+:lang(fa) {
+	font-family: 'Vazirmatn Variable', Vazirmatn, Tahoma, 'Segoe UI', sans-serif;
+}
+:root:lang(ar),
+:root:lang(fa) {
+	font-size: 112.5%;
+	line-height: 1.9;
+}
+:lang(en),
+:lang(it) {
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* The look chosen in the settings (look.svelte.ts). The usual choice of each sets no attribute. */
+
+/* Fonts. Sans: Noto Sans Arabic for Arabic. Classic: Amiri for Arabic and Persian, a serif for
+   Latin. Easy to read: Vazirmatn for Arabic and Persian, Atkinson Hyperlegible for Latin. */
+:root[data-font='sans'] :lang(ar) {
+	font-family: 'Noto Sans Arabic Variable', 'Segoe UI', Tahoma, sans-serif;
+}
+:root[data-font='classic'] :lang(ar),
+:root[data-font='classic'] :lang(fa) {
+	font-family: Amiri, 'Noto Naskh Arabic Variable', serif;
+}
+:root[data-font='classic'] :lang(en),
+:root[data-font='classic'] :lang(it) {
+	font-family: Georgia, 'Times New Roman', serif;
+}
+:root[data-font='readable'] :lang(ar),
+:root[data-font='readable'] :lang(fa) {
+	font-family: 'Vazirmatn Variable', Vazirmatn, Tahoma, sans-serif;
+}
+:root[data-font='readable'] :lang(en),
+:root[data-font='readable'] :lang(it) {
+	font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* A font the person added comes first in every language; letters it lacks fall to the app's own. */
+:root[data-font='own'] :lang(ar) {
+	font-family: 'Own Font', 'Noto Naskh Arabic Variable', 'Geeza Pro', serif;
+}
+:root[data-font='own'] :lang(fa) {
+	font-family: 'Own Font', 'Vazirmatn Variable', Tahoma, sans-serif;
+}
+:root[data-font='own'] :lang(en),
+:root[data-font='own'] :lang(it) {
+	font-family: 'Own Font', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Shades of the dark theme. */
+:root:not([data-theme='light'])[data-dark-shade='gray'] {
+	--bg: #1f2024;
+	--surface: #292a2f;
+	--surface-2: #32343a;
+	--hairline: #42444c;
+	--chip-bg: #383a42;
+	--chip-hover: #33353c;
+	--plane-bg: #1c1d21;
+}
+:root:not([data-theme='light'])[data-dark-shade='black'] {
+	--bg: #000000;
+	--surface: #0c0c0e;
+	--surface-2: #161619;
+	--hairline: #26272c;
+	--chip-bg: #1c1d21;
+	--chip-hover: #18191c;
+	--plane-bg: #000000;
+}
+/* Shades of the light theme. */
+:root[data-theme='light'][data-light-shade='soft'] {
+	--bg: #e9e8e3;
+	--surface: #f5f4f0;
+	--surface-2: #e0ded8;
+	--hairline: #cbc9c1;
+	--chip-bg: #dcdde2;
+	--chip-hover: #e4e6ec;
+	--plane-bg: #e6e4de;
+}
+:root[data-theme='light'][data-light-shade='bright'] {
+	--bg: #ffffff;
+	--surface: #ffffff;
+	--surface-2: #f5f5f5;
+	--plane-bg: #ffffff;
+}
+
+/* Colours for colour blindness (Okabe and Ito's palette). Red-green: blue, orange, yellow and
+   purple stay apart. Blue-yellow: cyan, red, gray and pink stay apart. */
+:root[data-palette='redgreen'] {
+	--a: #56b4e9;
+	--b: #e69f00;
+	--both: #cc79a7;
+	--l-ar: #56b4e9;
+	--l-en: #e69f00;
+	--l-it: #f0e442;
+	--l-fa: #cc79a7;
+	--a-bg: rgb(86 180 233 / 0.12);
+	--b-bg: rgb(230 159 0 / 0.12);
+}
+:root[data-theme='light'][data-palette='redgreen'] {
+	--a: #0072b2;
+	--b: #a85d00;
+	--both: #8f3f72;
+	--l-ar: #0072b2;
+	--l-en: #a85d00;
+	--l-it: #6f6600;
+	--l-fa: #8f3f72;
+	--a-bg: rgb(0 114 178 / 0.1);
+	--b-bg: rgb(168 93 0 / 0.11);
+}
+:root[data-palette='blueyellow'] {
+	--a: #3cc8c8;
+	--b: #ff7070;
+	--both: #e8e8e8;
+	--l-ar: #3cc8c8;
+	--l-en: #ff7070;
+	--l-it: #c4c4c4;
+	--l-fa: #ff9fd6;
+	--a-bg: rgb(60 200 200 / 0.12);
+	--b-bg: rgb(255 112 112 / 0.12);
+}
+:root[data-theme='light'][data-palette='blueyellow'] {
+	--a: #007a7a;
+	--b: #c42b2b;
+	--both: #333333;
+	--l-ar: #007a7a;
+	--l-en: #c42b2b;
+	--l-it: #555555;
+	--l-fa: #b0337c;
+	--a-bg: rgb(0 122 122 / 0.1);
+	--b-bg: rgb(196 43 43 / 0.1);
+}
+
+/* Windows open with a small rise, unless the device asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+	dialog[open] {
+		animation: window-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	dialog[open]::backdrop {
+		animation: backdrop-in 180ms ease-out;
+	}
+}
+@keyframes window-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.98);
+	}
+}
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+/* The app shell fills the window and scrolls inside its own panes, so the page
+   itself never scrolls. Without this, a rounding of a pixel (for example at 125%
+   display scaling on Windows) shows the browser's scroll bars around the canvas. */
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	overflow: clip;
+}
+body {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+main {
+	flex: 1;
+}
+img,
+svg {
+	max-width: 100%;
+}
+h1,
+h2,
+h3 {
+	line-height: 1.3;
+	margin-block: 0 0.5em;
+}
+h1 {
+	font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+h2 {
+	font-size: 1.35rem;
+}
+h3 {
+	font-size: 1.1rem;
+}
+p {
+	margin-block: 0 1em;
+	max-width: 70ch;
+}
+a {
+	color: var(--link);
+	text-underline-offset: 0.2em;
+}
+a:hover {
+	text-decoration-thickness: 2px;
+}
+code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+.muted {
+	color: var(--muted);
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+main:focus {
+	outline: none;
+}
+
+.sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.wrap {
+	width: 100%;
+	max-width: var(--wrap);
+	margin-inline: auto;
+	padding-inline: 1rem;
+}
+
+.skip {
+	position: absolute;
+	inset-inline-start: 0.5rem;
+	inset-block-start: -10rem;
+	z-index: 10;
+	padding: 0.75rem 1rem;
+	background: var(--accent);
+	color: var(--accent-text);
+	border-radius: var(--radius);
+}
+.skip:focus {
+	inset-block-start: 0.5rem;
+}
+
+/* Headwords */
+.hw {
+	font-weight: 650;
+}
+.hw:lang(ar),
+.hw:lang(fa) {
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+/* Buttons and fields */
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	min-width: 44px;
+	padding: 0.4rem 0.9rem;
+	border: 2px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--surface);
+	cursor: pointer;
+	text-decoration: none;
+	color: var(--text);
+}
+.btn:hover {
+	border-color: var(--accent);
+}
+.btn-primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-text);
+}
+.field-label {
+	display: block;
+	font-weight: 700;
+	margin-block-end: 0.25rem;
+}
+.hint {
+	color: var(--muted);
+	font-size: 0.92em;
+	margin-block: 0.25rem 0;
+}
+input[type='search'],
+input[type='text'] {
+	width: 100%;
+	min-height: 48px;
+	padding: 0.5rem 0.75rem;
+	border: 2px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--surface);
+}
+input[type='search']::-webkit-search-cancel-button {
+	display: none;
+}
+
+/* Notes */
+.note {
+	border: 1px solid var(--note-border);
+	border-inline-start-width: 6px;
+	background: var(--note-bg);
+	border-radius: var(--radius);
+	padding: 0.75rem 1rem;
+	margin-block: 1rem;
+	max-width: none;
+}
+.note p {
+	margin: 0;
+}
+
+/* Tag chips */
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+	list-style: none;
+	margin: 0.35rem 0 0;
+	padding: 0;
+}
+.chip {
+	display: inline-block;
+	padding: 0 0.5rem;
+	border-radius: 999px;
+	background: var(--chip-bg);
+	color: var(--chip-text);
+	font-size: 0.85em;
+	line-height: 1.8;
+}
+.badge-use {
+	display: inline-block;
+	margin-inline-start: 0.4rem;
+	padding: 0 0.5rem;
+	border-radius: 0.35rem;
+	background: var(--use-bg);
+	color: var(--use-text);
+	font-size: 0.8em;
+	font-weight: 700;
+	vertical-align: 0.1em;
+	line-height: 1.7;
+}
+
+details > summary {
+	cursor: pointer;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	color: var(--link);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+details dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.15rem 0.75rem;
+	margin: 0 0 0.5rem;
+	font-size: 0.92em;
+}
+details dt {
+	color: var(--muted);
+}
+details dd {
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Root language picker */
+.root-picker {
+	max-width: 30rem;
+	margin: 15vh auto;
+	padding: 1rem;
+	text-align: center;
+}
+.root-langs {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 0.5rem;
+}
+.root-langs a {
+	display: block;
+	padding: 0.75rem;
+	border: 2px solid var(--border);
+	border-radius: var(--radius);
+	text-decoration: none;
+	font-size: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media (forced-colors: active) {
+	.chip,
+	.badge-use {
+		border: 1px solid CanvasText;
+	}
+}
+
+/* A switch drawn from the checkbox itself, so it stays a real switch for screen readers and keys. */
+.switch[type='checkbox'] {
+	flex: none;
+	appearance: none;
+	position: relative;
+	width: 40px;
+	height: 22px;
+	min-height: 0;
+	margin: 0.1rem 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--border);
+	cursor: pointer;
+	transition: background 0.15s;
+}
+.switch[type='checkbox']::after {
+	content: '';
+	position: absolute;
+	top: 3px;
+	inset-inline-start: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--surface);
+	transition: inset-inline-start 0.15s;
+}
+.switch[type='checkbox']:checked {
+	background: var(--accent);
+}
+.switch[type='checkbox']:checked::after {
+	inset-inline-start: 21px;
+}
+.switch[type='checkbox']:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.switch[type='checkbox'],
+	.switch[type='checkbox']::after {
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.switch[type='checkbox'] {
+		appearance: auto;
+	}
+}

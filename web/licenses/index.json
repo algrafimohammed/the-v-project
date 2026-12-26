@@ -1,0 +1,143 @@
+[
+	{
+		"license": "SIL Open Font License 1.1",
+		"file": "ofl-1.1.txt",
+		"covers": [
+			{
+				"name": "Noto Naskh Arabic",
+				"notice": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)",
+				"packages": [
+					"@fontsource-variable/noto-naskh-arabic"
+				]
+			},
+			{
+				"name": "Noto Sans Arabic",
+				"notice": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)",
+				"packages": [
+					"@fontsource-variable/noto-sans-arabic"
+				]
+			},
+			{
+				"name": "Vazirmatn",
+				"notice": "Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)",
+				"packages": [
+					"@fontsource-variable/vazirmatn"
+				]
+			},
+			{
+				"name": "Amiri",
+				"notice": "Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)",
+				"packages": [
+					"@fontsource/amiri"
+				]
+			},
+			{
+				"name": "Atkinson Hyperlegible",
+				"notice": "Copyright 2020 Braille Institute of America, Inc.",
+				"packages": [
+					"@fontsource/atkinson-hyperlegible"
+				]
+			}
+		]
+	},
+	{
+		"license": "MIT License",
+		"file": "mit.txt",
+		"covers": [
+			{
+				"name": "Svelte",
+				"notice": "Copyright (c) 2016-2026 Svelte Contributors (https://github.com/sveltejs/svelte/graphs/contributors)",
+				"packages": [
+					"svelte"
+				]
+			},
+			{
+				"name": "SvelteKit",
+				"notice": "Copyright (c) 2020 the SvelteKit contributors (https://github.com/sveltejs/kit/graphs/contributors)",
+				"packages": [
+					"@sveltejs/kit"
+				]
+			},
+			{
+				"name": "clsx",
+				"notice": "Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)",
+				"packages": [
+					"clsx"
+				]
+			},
+			{
+				"name": "devalue",
+				"notice": "Copyright (c) 2018-19 the devalue contributors (https://github.com/rich-harris/devalue/graphs/contributors)",
+				"packages": [
+					"devalue"
+				]
+			},
+			{
+				"name": "esm-env",
+				"notice": "Copyright 2022 Benjamin McCann",
+				"packages": [
+					"esm-env"
+				]
+			},
+			{
+				"name": "Vite",
+				"notice": "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors",
+				"packages": [
+					"vite"
+				]
+			},
+			{
+				"name": "Rolldown",
+				"notice": "Copyright (c) 2024-present VoidZero Inc. & Contributors",
+				"packages": [
+					"rolldown"
+				]
+			},
+			{
+				"name": "Emscripten",
+				"notice": "Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file."
+			},
+			{
+				"name": "ipa-dict",
+				"notice": "Copyright (c) 2016 dohliam"
+			}
+		]
+	},
+	{
+		"license": "Apache License 2.0",
+		"file": "apache-2.0.txt",
+		"covers": [
+			{
+				"name": "SQLite WebAssembly package",
+				"notice": "The package's wrapper code is under Apache 2.0. The SQLite code inside it is in the public domain (https://www.sqlite.org/copyright.html).",
+				"packages": [
+					"@sqlite.org/sqlite-wasm"
+				]
+			},
+			{
+				"name": "Lilak, Persian Spell Checking Dictionary",
+				"notice": "Copyright 2015 Lilak. Its word forms were selected and rewritten for this app."
+			}
+		]
+	},
+	{
+		"license": "WordNet 3.0 license",
+		"file": "wordnet-3.0.txt",
+		"covers": [
+			{
+				"name": "Princeton WordNet and Open English Wordnet",
+				"notice": "WordNet 3.0 Copyright 2006 by Princeton University. Open English WordNet Copyright (c) 2019-present, The Open English WordNet Team, under CC BY 4.0. Definitions and words were selected and linked for this app."
+			}
+		]
+	},
+	{
+		"license": "CMUdict license",
+		"file": "cmudict.txt",
+		"covers": [
+			{
+				"name": "CMUdict, the CMU Pronouncing Dictionary",
+				"notice": "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved."
+			}
+		]
+	}
+]

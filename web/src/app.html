@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="%lang%" dir="%dir%">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark light" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<meta name="referrer" content="same-origin" />
+		%sveltekit.head%
+		<script>
+			// Dark is the default. Apply a saved light choice before the first paint, so the page never flashes.
+			try {
+				if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+				// The look chosen in the settings (button names, zoom buttons, shades, colours, fonts).
+				var look = JSON.parse(localStorage.getItem('look') || '{}');
+				for (var k in look) if (/^[a-zA-Z]+$/.test(k) && /^[a-z]+$/.test(look[k])) document.documentElement.dataset[k] = look[k];
+			} catch (e) {}
+			// The side menu, closed from the first paint on a phone or when it was left closed, so it doesn't slide shut
+			// as the page loads. The same rule as in src/routes/[locale]/+layout.svelte, which takes over once it has loaded.
+			try {
+				var nav = matchMedia('(max-width: 640px)').matches ? 'narrow' : localStorage.getItem('nav-collapsed') === '1' ? 'shut' : '';
+				if (nav) document.documentElement.dataset.nav = nav;
+			} catch (e) {}
+		</script>
+		<script>
+			// The front page only: on to the app in the language chosen before, or the device's, or English, before anything is drawn.
+			// The same rule as deviceLocale() in src/lib/i18n.ts, which the page itself falls back to.
+			(function () {
+				var front = document.querySelector('meta[name="front-page"]');
+				if (!front) return;
+				var known = front.content.split(',');
+				var pick = null;
+				try {
+					pick = localStorage.getItem('locale');
+				} catch (e) {}
+				var ask = [pick].concat(navigator.languages || [navigator.language]);
+				for (var i = 0; i < ask.length; i++) {
+					var l = String(ask[i]).toLowerCase().split(/[-_]/)[0];
+					if (known.indexOf(l) >= 0) return location.replace(l + '/' + location.search);
+				}
+				location.replace('en/' + location.search);
+			})();
+		</script>
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
