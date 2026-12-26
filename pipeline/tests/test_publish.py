@@ -366,11 +366,12 @@ def test_words_written_alike_are_one_word_with_every_reading(small_data, tmp_pat
     assert {"alam", "alim"} <= {k.replace("ʿ", "") for k in ar["ar:عالم"].keys}
 
 
-def _said(own, readings, shown="مَلَك", kinds={}):
-    """What the card of a noun's meaning says of ملك when dictionaries give it `own` vowels there, of these `readings`."""
-    from wordpipe.roots import _norm
-    w = publish.Word("ar:ملك", "ar", "ملك", {"vocalized": shown}, [{"concept": "c", "pos": "noun"}])
-    publish._say_readings(w, {"c": {_norm(v): v for v in own}}, {_norm(v): (v, {kinds.get(v, "noun")}) for v in readings}, defaultdict(int))
+def _said(own, readings, shown="مَلَك", kinds={}, pos="noun"):
+    """What the card of a meaning says of ملك when dictionaries give it `own` vowels there, of these `readings`."""
+    w = publish.Word("ar:ملك", "ar", "ملك", {"vocalized": shown, "pos": "noun"}, [{"concept": "c", "pos": pos}])
+    kind = lambda v: kinds.get(v, "noun")
+    publish._say_readings(w, {"c": {publish._reading(v, kind(v)): v for v in own}},
+                          {publish._reading(v, kind(v)): (v, {kind(v)}) for v in readings}, defaultdict(int))
     return w.senses[0].get("vocalized")
 
 
@@ -382,6 +383,11 @@ def test_a_meaning_has_the_vowels_its_word_is_read_with_there():
     assert _said([], three[:1]) is None                          # it has one reading only
     assert _said(["مَلِك", "مُلْك"], three) == "مَلِك، مُلْك"      # dictionaries give the meaning to both
     assert _said([], ["رَامِح", "رَامَحَ"], "رَامَحَ", {"رَامَحَ": "verb"}) == "رَامِح"   # the only noun of the two
+    # The angel and the verb "to own" have the same vowels but the last.
+    verb = {"مَلَكَ": "verb", "مَلَّكَ": "verb"}
+    assert _said(["مَلَكَ"], ["مَلَك", "مَلَكَ"], kinds=verb, pos="verb") == "مَلَكَ" and _said(["مَلَك"], ["مَلَك", "مَلَكَ"], kinds=verb) is None
+    assert _said([], ["مَلَك", "مَلَكَ"], kinds=verb, pos="verb") == "مَلَكَ"
+    assert _said(["مِلْك", "مَلَّكَ"], ["مِلْك", "مَلَّكَ"], kinds=verb) == "مِلْك"    # said of a noun and of a verb: this one is the noun
     # The vowels left out are not another reading; other vowels are, and so is a letter that isn't doubled.
     assert _said([], ["تدنّى", "تَدَنَّى"], "تَدَنَّى") is None and _said(["تدنّى"], ["تدنّى", "تَدَنَّى"], "تَدَنَّى") is None
     assert _said(["قَدْر"], ["قَدْر", "قَدَر"], "قَدَر") == "قَدْر" and _said(["أَمْ"], ["أُمّ", "أَمْ", "أَمَّ"], "أُمّ") == "أَمْ"

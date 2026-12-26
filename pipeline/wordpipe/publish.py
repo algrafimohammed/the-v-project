@@ -323,7 +323,9 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
         src = r.get("src") or "wiktionary"
         said = r.get("tr") if lang == "fa" else r.get("v")
         if said and (lang == "fa" or _VOWELS.search(said) or "\u0651" in said):
-            reading = readings[r["w"]].setdefault(_norm(said), [said, None, set()])
+            reading = readings[r["w"]].setdefault(_reading(said, r.get("pos") or ""), [said, None, set()])
+            if len(said) > len(reading[0]) and _PAST.search(said):
+                reading[0] = said                   # the verb with its last vowel, where a source leaves it out
             reading[2].add(r.get("pos") or "")
             if r.get("ety") and src == "wiktionary" and not reading[1]:
                 reading[1] = clean_ety(r["ety"])
@@ -451,7 +453,7 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
                 if several and k == "ipa":
                     continue                            # the sound of one of them only
                 if several and k == "etymology":
-                    order = [_norm(s["vocalized"]) for s in w.senses if s.get("vocalized")]
+                    order = [_reading(s["vocalized"], s["pos"]) for s in w.senses if s.get("vocalized")]
                     said = " ".join(f"{v}: {ety}" for k, (v, ety, _) in
                                     sorted(readings[w.lemma].items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99) if ety)
                 if said and not w.entry.get(k):
@@ -469,11 +471,11 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
             _add_key(w, t, 1)
         # One meaning per concept, the first (the most common) kept.
         first: dict[str, dict] = {}
-        read_as: dict[str, dict[str, str]] = defaultdict(dict)
+        read_as: dict[str, dict[tuple, str]] = defaultdict(dict)
         for s in w.senses:
             first.setdefault(s["concept"], s)
             if v := s.pop("vocalized", ""):
-                read_as[s["concept"]].setdefault(_norm(v), v)
+                read_as[s["concept"]].setdefault(_reading(v, s["pos"]), v)
         w.senses = list(first.values())
         if lang == "ar":
             _say_readings(w, read_as, {k: (v, pos) for k, (v, _, pos) in readings.get(w.lemma, {}).items()}, stats)
@@ -496,31 +498,42 @@ def _readings_said(entry: dict) -> list[str]:
     return (entry.get("translit") or "").split(" / ")
 
 
-def _less(a: str, b: str) -> bool:
-    """Whether `a` is the reading `b` with its vowels left out and only its doubled letters kept (both by `_norm`):
-    تدنّى of تَدَنَّى. Any vowel, and it is a reading of its own: أَمْ is not أَمَّ, nor قَدْر قَدَر."""
-    return a != b and not _VOWELS.search(a.replace("\u0670", "")) and a == _VOWELS.sub("", b)
+_PAST = re.compile("\u064e\u0651?$")
 
 
-def _say_readings(w: "Word", read_as: dict[str, dict[str, str]], readings: dict[str, tuple[str, set[str]]], stats: dict) -> None:
+def _reading(vocalized: str, pos: str) -> tuple[str, bool]:
+    """What tells one reading of a spelling from another: its vowels, however a source writes them, and whether it
+    is a verb: مَلَك (angel) and مَلَكَ (to own) are two."""
+    from .roots import _norm
+    return _norm(vocalized), pos == "verb"
+
+
+def _less(a: tuple[str, bool], b: tuple[str, bool]) -> bool:
+    """Whether `a` is the reading `b` with its vowels left out and only its doubled letters kept: تدنّى of تَدَنَّى.
+    Any vowel, and it is a reading of its own: أَمْ is not أَمَّ, nor قَدْر قَدَر."""
+    return a != b and a[1] == b[1] and not _VOWELS.search(a[0].replace("\u0670", "")) and a[0] == _VOWELS.sub("", b[0])
+
+
+def _say_readings(w: "Word", read_as: dict[str, dict[tuple, str]], readings: dict[tuple, tuple[str, set[str]]], stats: dict) -> None:
     """The vowels each meaning's word is read with: ملك holds king (مَلِك), angel (مَلَك) and property (مِلْك). Kept only
     where they aren't the entry's own. Where no dictionary says, the only reading of that kind of word (رَامِح the
     noun, رَامَحَ the verb); where there are several, the plain spelling, never a guess."""
-    from .roots import _norm
     shown = w.entry.get("vocalized") or w.lemma
     whole = {k: v for k, v in readings.items() if not any(_less(k, o) for o in readings)}
 
-    def full(k: str) -> str:
+    def full(k: tuple) -> tuple:
         fuller = [o for o in whole if _less(k, o)]
         return fuller[0] if len(fuller) == 1 else k
 
     for s in w.senses:
-        said: dict[str, str] = {}
+        said: dict[tuple, str] = {}
         for k, v in read_as.get(s["concept"], {}).items():
             said.setdefault(full(k), whole.get(full(k), (v,))[0])
-        kind = [v for v, pos in whole.values() if s.get("pos") in pos]
+        # A meaning that a noun and a verb both have is shown as one of them, and so is its word.
+        mine = {k: v for k, v in said.items() if k[1] == (s["pos"] == "verb")}
+        kind = [v for v, pos in whole.values() if s["pos"] in pos]
         if said:
-            v = "، ".join(said.values())
+            v = "، ".join((mine or said).values())
         elif len(whole) < 2:
             v = shown
         elif len(kind) == 1:
@@ -528,7 +541,8 @@ def _say_readings(w: "Word", read_as: dict[str, dict[str, str]], readings: dict[
         else:
             v = w.lemma
             stats["reading unknown"] += 1
-        if v != shown and (shown == w.lemma or _norm(v) != full(_norm(shown))):
+        same = _reading(v, "")[0] == full(_reading(shown, w.entry.get("pos", "")))[0] and not (_PAST.search(v) and not _PAST.search(shown))
+        if v != shown and (shown == w.lemma or not same):
             s["vocalized"] = v
             stats["own reading"] += 1
 
