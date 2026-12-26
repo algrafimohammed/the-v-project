@@ -71,3 +71,17 @@
 {"id":"4cffc401","stage":"translate","service":"gemini","model":"gemini-3.6-flash","instructions":"2-strong","run":"51924217575","date":"2026-12-26","items":40}
 {"id":"580408cf","stage":"check","service":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","instructions":"2","run":"51924217575","date":"2026-12-26","asked":"openrouter/nvidia/nemotron-3.5-super-vl:free","items":15}
 {"id":"7a95c34b","stage":"repair","service":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","instructions":"2","run":"51924217575","date":"2026-12-26","asked":"openrouter/nvidia/nemotron-3.5-super-vl:free","items":15}
+{"id":"a6f1ba30","stage":"check","service":"groq","model":"openai/gpt-oss-20b","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"groq/openai/gpt-oss-20b","items":15}
+{"id":"c2aa8bd8","stage":"check","service":"groq","model":"openai/gpt-oss-120b","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"groq/openai/gpt-oss-120b","items":15}
+{"id":"bd7b34aa","stage":"repair","service":"groq","model":"openai/gpt-oss-120b","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"groq/openai/gpt-oss-120b","items":15}
+{"id":"90831ccd","stage":"check","service":"groq","model":"qwen/qwen3.8-27b","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"groq/qwen/qwen3.8-27b","items":15}
+{"id":"e5e30dc1","stage":"repair","service":"groq","model":"qwen/qwen3.8-27b","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"groq/qwen/qwen3.8-27b","items":15}
+{"id":"d1595615","stage":"translate","service":"gemini","model":"gemini-3.1-flash-lite","instructions":"2-verbs","run":"51993472054","date":"2026-12-26","items":40}
+{"id":"554082c4","stage":"translate","service":"gemini","model":"gemini-3.6-flash","instructions":"2-strong","run":"51993472054","date":"2026-12-26","items":40}
+{"id":"10d0c598","stage":"translate","service":"gemini","model":"gemini-helium","instructions":"2-strong","run":"51993472054","date":"2026-12-26","items":40}
+{"id":"5921bcec","stage":"translate","service":"gemini","model":"gemini-3.5-flash-lite","instructions":"2-verbs","run":"51993472054","date":"2026-12-26","asked":"gemini-flash-lite-latest","items":20}
+{"id":"0dc4dc86","stage":"check","service":"workers-ai","model":"@cf/google/gemma-4-26b-a4b-it","instructions":"2","run":"51993472054","date":"2026-12-26","items":15}
+{"id":"8ff8ccdf","stage":"repair","service":"workers-ai","model":"@cf/google/gemma-4-26b-a4b-it","instructions":"2","run":"51993472054","date":"2026-12-26","items":15}
+{"id":"c629b3fb","stage":"check","service":"openrouter","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","items":15}
+{"id":"ccf16e35","stage":"check","service":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"openrouter/nvidia/nemotron-3.5-super-vl:free","items":15}
+{"id":"6e5de2e9","stage":"repair","service":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","instructions":"2","run":"51993472054","date":"2026-12-26","asked":"openrouter/nvidia/nemotron-3.5-super-vl:free","items":15}
