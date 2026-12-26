@@ -28,6 +28,10 @@ def queue(data_dir: Path = DATA, out: Path = REPO / "build" / "review.md") -> in
 
 def set_status(entry: str, concept: str, status: str, by: str, note: str | None = None, data_dir: Path = DATA) -> int:
     """Approve or reject one link in place. The rest of the file is left byte for byte as it was."""
+    by = by.strip()
+    if not by:
+        print("Say who reviewed it: --by needs a name")
+        return 1
     lang = entry.split(":", 1)[0]
     if lang not in LANGS:
         print(f"Unknown language in entry id {entry!r}")

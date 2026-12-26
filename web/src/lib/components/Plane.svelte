@@ -44,6 +44,8 @@
 	const pointers = new Map<number, { x: number; y: number }>();
 	let pinchDist = 0;
 	let moved = 0;
+	/** The first finger, while something else moves with it (a picked circle): when a second one comes down, the two zoom. */
+	let given: { id: number; x: number; y: number } | null = null;
 
 	const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -152,6 +154,7 @@
 	/** Forgets every pointer: one whose release was missed (it ended over a dialog, outside the window…) would otherwise hold the plane still. */
 	function reset() {
 		pointers.clear();
+		given = null;
 		pinchDist = 0;
 		dragging = false;
 	}
@@ -164,8 +167,11 @@
 		if (ev.pointerType === 'mouse' || ev.isPrimary) reset();
 		if (ev.isPrimary && onpress(ev)) {
 			moved = 0;
+			given = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
 			return;
 		}
+		if (given && !pointers.size) pointers.set(given.id, { x: given.x, y: given.y });
+		given = null;
 		// Capturing would send the click to the plane, so a press on such a control captures only once it moves.
 		if (!(ev.target instanceof Element && ev.target.closest('[data-pan]'))) viewport?.setPointerCapture(ev.pointerId);
 		pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
@@ -179,6 +185,7 @@
 	}
 
 	function onpointermove(ev: PointerEvent) {
+		if (given?.id === ev.pointerId) given = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
 		const prev = pointers.get(ev.pointerId);
 		if (!prev) return;
 		// The button was let go where the plane didn't hear it.
@@ -204,6 +211,7 @@
 	/** Also when the plane loses the pointer. A button that hands it over to the plane, as a drag begins on it, loses it too: that drag goes on. */
 	function onpointerup(ev: PointerEvent) {
 		pointers.delete(ev.pointerId);
+		if (given?.id === ev.pointerId) given = null;
 		if (pointers.size < 2) pinchDist = 0;
 		if (pointers.size === 0) dragging = false;
 	}
@@ -267,9 +275,13 @@
 	onlostpointercapture={(ev) => ev.target === viewport && onpointerup(ev)}
 	{onkeydown}
 	onscroll={unscroll}
+	onpointerdowncapture={(ev) => {
+		// A finger's drag ends without a click, so the next press, on a control too, must not count as its end.
+		if (ev.isPrimary) moved = 0;
+	}}
 	onclickcapture={(ev) => {
-		// A drag that ends over a meaning should not also open it.
-		if (moved > 6) {
+		// A drag that ends over a meaning should not also open it. (A click from the keyboard ends no drag.)
+		if (moved > 6 && ev.detail > 0) {
 			ev.stopPropagation();
 			ev.preventDefault();
 			moved = 0;

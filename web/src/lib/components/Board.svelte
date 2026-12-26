@@ -1335,7 +1335,9 @@
 			} else {
 				pendingAt = at;
 				const id = new URLSearchParams(item.query).get('ety');
+				// It says itself how that went.
 				if (id) await spawnEty(id, title);
+				return;
 			}
 			say(fill(m.itemAdded, { a: title }));
 			return;
@@ -1659,7 +1661,11 @@
 			return;
 		}
 		say(m.etyLoading);
-		const trees = await etySource.trees(wordId);
+		const trees = await etySource.trees(wordId).catch(() => null);
+		if (!trees) {
+			say(m.etyFailed);
+			return;
+		}
 		if (!trees.length) {
 			say(fill(m.etyNone, { w: title }));
 			return;
@@ -1935,6 +1941,8 @@
 		cleared = false;
 		warn = '';
 		dismissHint(false);
+		// Its card's Etymology button is one press away.
+		if (r.kind !== 'c') etySource.early([r.id]);
 		// The same word across or meaning twice adds nothing new: show the one already there.
 		const same = r.kind !== 'w' ? circles.find((c) => refKey(c) === refKey(r)) : undefined;
 		if (same) {

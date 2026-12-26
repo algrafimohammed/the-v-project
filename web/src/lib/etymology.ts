@@ -59,7 +59,9 @@ export const formKey = (l: string, t: string) => `${l}|${t.normalize('NFC')}`;
 /** The key a form's meanings and family are kept under (pipeline/wordpipe/etymology.py node_key). */
 export const keyOf = (f: Pick<EtyForm, 'l' | 't' | 'b'>) => formKey(f.l, f.b ?? f.t);
 
-/** Fetches the build's files once each; a failed fetch is tried again next time. */
+const none = (): Record<string, unknown> => ({});
+
+/** Fetches the build's files once each. Every file asked for exists, so any other answer is a failure, and the next time asks again. */
 export class EtymologySource {
 	private files = new Recent<Promise<Record<string, unknown>>>(150);
 	constructor(
@@ -78,13 +80,17 @@ export class EtymologySource {
 		const url = `${this.base()}/data/ety/${m.version}/${path}`;
 		let p = this.files.get(url);
 		if (!p) {
-			p = this.fetcher(url).then((r) => (r.ok ? r.json() : {}));
+			p = this.fetcher(url).then((r) => {
+				if (!r.ok) throw new Error(String(r.status));
+				return r.json();
+			});
 			p.catch(() => this.files.delete(url));
 			this.files.set(url, p);
 		}
-		return p.catch(() => ({}));
+		return p;
 	}
 
+	/** A word's trees; none when the dictionary records no earlier forms. Throws when they can't be reached: that is not having none. */
 	async trees(wordId: string): Promise<EtyTree[]> {
 		const m = this.manifest();
 		if (!m) return [];
@@ -92,11 +98,17 @@ export class EtymologySource {
 		return (b[wordId] as EtyTree[] | undefined) ?? [];
 	}
 
+	/** Reads the trees of words the person may ask about next, about 10 KB each, unless the browser is told to save data. */
+	early(wordIds: string[]) {
+		if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+		for (const id of wordIds) this.trees(id).catch(() => {});
+	}
+
 	/** The app's words that have this earlier form in their trees (or are it). */
 	async kin(key: string): Promise<string[]> {
 		const m = this.manifest();
 		if (!m) return [];
-		const b = await this.file(`kin/${bucketOf(key, m.kin.count)}.json`);
+		const b = await this.file(`kin/${bucketOf(key, m.kin.count)}.json`).catch(none);
 		return (b[key] as string[] | undefined) ?? [];
 	}
 
@@ -104,12 +116,12 @@ export class EtymologySource {
 	async meanings(key: string): Promise<Meanings | undefined> {
 		const m = this.manifest();
 		if (!m?.gl) return undefined;
-		const b = await this.file(`gl/${bucketOf(key, m.gl.count)}.json`);
+		const b = await this.file(`gl/${bucketOf(key, m.gl.count)}.json`).catch(none);
 		return b[key] as Meanings | undefined;
 	}
 
 	async names(): Promise<Record<string, string>> {
-		return (await this.file('names.json')) as Record<string, string>;
+		return (await this.file('names.json').catch(none)) as Record<string, string>;
 	}
 }
 

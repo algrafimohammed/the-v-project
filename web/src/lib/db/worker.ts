@@ -67,6 +67,15 @@ async function startEngine(): Promise<Engine> {
 	return e;
 }
 
+/** The engine of a tab on its own. One that couldn't start (no connection, say) is started again for the next request. */
+function ownEngine(): Promise<Engine> {
+	if (engine) return engine;
+	const e = shared ? startEngine() : startEngine().then(async (x) => (await openFiles(x), x));
+	engine = e;
+	e.catch(() => engine === e && (engine = null));
+	return e;
+}
+
 /** Opens the files, or goes on in memory and keeps trying while another page has them. */
 async function openFiles(e: Engine) {
 	let got = await e.openFiles(PATIENCE);
@@ -84,7 +93,7 @@ async function openFiles(e: Engine) {
 async function work(req: Req): Promise<Res> {
 	jobs++;
 	try {
-		const e = await engine!;
+		const e = await (alone ? ownEngine() : engine!);
 		return { type: 'result', id: req.id, ok: true, result: await e.run(req.op, req.args) };
 	} catch (e) {
 		return { type: 'result', id: req.id, ok: false, error: e instanceof Error ? e.message : String(e) };
@@ -141,8 +150,7 @@ function watch() {
 function goAlone() {
 	alone = true;
 	holder = '';
-	engine ??= startEngine();
-	void engine.then((e) => alone && post({ type: 'state', ...e.state() }), () => {});
+	void ownEngine().then((e) => alone && post({ type: 'state', ...e.state() }), () => {});
 	passAll();
 }
 
@@ -205,8 +213,8 @@ if (channel) {
 	void line();
 	send({ t: 'who', from: me });
 } else {
-	engine = startEngine().then(async (e) => (await openFiles(e), e));
 	alone = true;
+	void ownEngine().catch(() => {});
 }
 
 /** The tabs that asked lately, each with its own channel. */

@@ -33,9 +33,13 @@ export function spreadPointers<T extends { label: string; side: Side4; x: number
 		for (const o of mine.reverse()) at = (o.y = Math.min(at, o.y)) - step;
 		for (const o of mine) o.x = side === 'left' ? GAP : w - GAP;
 	}
+	// Rows go as far in as the canvas is high, past the names at its two sides and the ones from the other edge.
+	const last = Math.max(0, Math.floor((h - 2 * GAP) / LINE) - 1);
+	const placed: Taken[] = all
+		.filter((o) => o.side === 'left' || o.side === 'right')
+		.map((o) => ({ x0: o.side === 'left' ? GAP : w - GAP - wide(o.label), x1: o.side === 'left' ? GAP + wide(o.label) : w - GAP, y0: o.y - LINE / 2, y1: o.y + LINE / 2 }));
 	for (const side of ['top', 'bottom'] as const) {
 		const mine = all.filter((o) => o.side === side);
-		const placed: Taken[] = [];
 		// The row against the edge first, then the next one in, when the controls and the others leave no room.
 		const free = (o: T, row: number): number | null => {
 			const half = wide(o.label) / 2;
@@ -58,7 +62,7 @@ export function spreadPointers<T extends { label: string; side: Side4; x: number
 			const half = wide(o.label) / 2;
 			let row = 0;
 			let x = free(o, 0);
-			while (x === null && row < 6) x = free(o, ++row);
+			while (x === null && row < last) x = free(o, ++row);
 			o.x = x ?? Math.max(half, Math.min(w - half, o.x));
 			const y0 = side === 'top' ? GAP + row * LINE : h - GAP - (row + 1) * LINE;
 			placed.push({ x0: o.x - half, x1: o.x + half, y0, y1: y0 + LINE - 1 });
