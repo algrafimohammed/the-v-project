@@ -411,7 +411,7 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
                 continue
             w.senses.append({"concept": l["concept"], "pos": l.get("pos") or w.entry["pos"], "status": "proposed",
                              "sources": _dict_sources(l), "confidence": l.get("confidence"),
-                             **({"vocalized": l0["vocalized"]} if lang == "ar" and l0.get("vocalized") else {})})
+                             **({"vocalized": l["vocalized"]} if lang == "ar" and l.get("vocalized") else {})})
             stats["word-level"] += 1
     stats["lost-links"] = sum(1 for sid in links if sid not in seen_senses and not sid.endswith("|word"))
 
@@ -514,12 +514,53 @@ def _less(a: tuple[str, bool], b: tuple[str, bool]) -> bool:
     return a != b and a[1] == b[1] and not _VOWELS.search(a[0].replace("\u0670", "")) and a[0] == _VOWELS.sub("", b[0])
 
 
+def _marks(text: str) -> list[tuple[str, str, bool]]:
+    """Each letter with its vowel (or the sukun) and whether it is doubled, the tanween before its alif."""
+    out: list[tuple[str, str, bool]] = []
+    for c in re.sub("(ا)(\u064b)", r"\2\1", text.replace("ٱ", "ا")):
+        if "\u064b" <= c <= "\u0652" and out:
+            letter, vowel, double = out[-1]
+            out[-1] = (letter, vowel, True) if c == "\u0651" else (letter, c, double)
+        elif c != "\u0670":
+            out.append((c, "", False))
+    return out
+
+
+def _fuller(a: str, b: str) -> bool:
+    """Whether `b` is the reading `a` with more of its vowels written: مُوَاجَهَة of مُواجهة. Every mark of `a` is in `b`,
+    and the same letters are doubled, but for the last ي (زَهْرِي) and a word without any mark, which says nothing."""
+    A, B = _marks(a), _marks(b)
+    if len(A) != len(B):
+        return False
+    bare = not any(v or d for _, v, d in A)
+    for i, ((x, v, d), (y, u, e)) in enumerate(zip(A, B)):
+        last = i + 1 == len(A) or A[i + 1][0] == " "
+        if x != y or (v and v != u) or (d != e and not (e and (bare or (last and x == "ي" and not v)))):
+            return False
+    return sum(bool(v) + d for _, v, d in B) > sum(bool(v) + d for _, v, d in A)
+
+
+def _fullest(v: str, written: set[str]) -> str:
+    """`v` with all its vowels, where only one reading of the word fits it: مُبْتكر could be مُبْتَكِر or مُبْتَكَر, and stays."""
+    fit = [x for x in written if _fuller(v, x)]
+    fit = [x for x in fit if not any(_fuller(x, y) for y in fit)]
+    return min(fit) if len({_reading(x, "") for x in fit}) == 1 else v
+
+
 def _say_readings(w: "Word", read_as: dict[str, dict[tuple, str]], readings: dict[tuple, tuple[str, set[str]]], stats: dict) -> None:
     """The vowels each meaning's word is read with: ملك holds king (مَلِك), angel (مَلَك) and property (مِلْك). Kept only
     where they aren't the entry's own. Where no dictionary says, the only reading of that kind of word (رَامِح the
     noun, رَامَحَ the verb); where there are several, the plain spelling, never a guess."""
     shown = w.entry.get("vocalized") or w.lemma
     whole = {k: v for k, v in readings.items() if not any(_less(k, o) for o in readings)}
+    # The word as each source writes it, by kind: one source leaves out vowels that another writes.
+    written: dict[bool, set[str]] = defaultdict(set)
+    written[w.entry.get("pos") == "verb"].add(shown)
+    for (_, verb), (v, _) in whole.items():
+        written[verb].add(v)
+    for said in read_as.values():
+        for (_, verb), v in said.items():
+            written[verb].add(v)
 
     def full(k: tuple) -> tuple:
         fuller = [o for o in whole if _less(k, o)]
@@ -542,7 +583,11 @@ def _say_readings(w: "Word", read_as: dict[str, dict[tuple, str]], readings: dic
             v = w.lemma
             stats["reading unknown"] += 1
         same = _reading(v, "")[0] == full(_reading(shown, w.entry.get("pos", "")))[0] and not (_PAST.search(v) and not _PAST.search(shown))
-        if v != shown and (shown == w.lemma or not same):
+        if v == shown or (same and shown != w.lemma):
+            continue
+        if said:
+            v = "، ".join(_fullest(x, written[s["pos"] == "verb"]) for x in v.split("، "))
+        if v != shown:
             s["vocalized"] = v
             stats["own reading"] += 1
 
@@ -987,7 +1032,7 @@ def _translated(g: dict[str, str], kind: str = "") -> dict[str, str]:
     if src and kind in ("noun", "verb"):
         # Its own kind's translation serves too once no other kind has the gloss any more.
         got = {**(of_kind(got or {}, kind) if (src, text) in _BOTH else got or {}), **_MT.get((src, text, kind), {})}
-    return {f"{l}~": t for l, t in (got or {}).items() if l not in g and l in LANG_ORDER}
+    return {f"{l}~": t for l, t in (got or {}).items() if t and l not in g and l in LANG_ORDER}
 
 
 def _app_concept(c: dict, kind: str = "") -> list:
@@ -1355,7 +1400,9 @@ def prepare(data_dir: Path = DATA, langs: tuple[str, ...] = LANGS, read=read_lan
                           [l for l in master_links if l["entry"].startswith(lang + ":")], concepts, data_dir,
                           read(lang, data_dir))
         for w in L[lang].words.values():
-            w.examples = examples[lang].get(search_key(w.lemma))
+            # "add on" is written like the key of add-on, whose sentences are found by its mark: a phrase has none of its own.
+            key = search_key(w.lemma)
+            w.examples = None if " " in key and " " in w.lemma.strip() else examples[lang].get(key)
     alias = bridge(L, master_concepts, concepts, definitions)
     apply_bridge(L, alias, concepts)
 
@@ -1421,12 +1468,14 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
                     refs.append(h[-1])
             eq[c] = refs
 
-    if web_dir.exists():
-        shutil.rmtree(web_dir)
-    web_dir.mkdir(parents=True)
     site_dir.mkdir(parents=True, exist_ok=True)
     tmp = tmp_dir or REPO / "build" / "snapshots"
     tmp.mkdir(parents=True, exist_ok=True)
+    # The new word data is made beside the old, which stays in use until all of it is there.
+    ready, web_dir = web_dir, tmp / "web-new"
+    if web_dir.exists():
+        shutil.rmtree(web_dir)
+    web_dir.mkdir()
 
     manifest_langs = {}
     side = ThreadPoolExecutor(1)
@@ -1497,7 +1546,6 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         for w in lg.words.values():
             if w.master:
                 featured[w.id] = _record(w, concepts, eq)
-    (site_dir / "featured.json").write_text(_dumps(featured), encoding="utf-8")
 
     ety = write_etymology(L, web_dir, data_dir, old, concepts)
 
@@ -1524,15 +1572,36 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
     }
     text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     (web_dir / "manifest.json").write_text(text, encoding="utf-8", newline="\n")
-    (site_dir / "manifest.json").write_text(text, encoding="utf-8", newline="\n")
     (web_dir / "tags.json").write_text(_dumps(ds.tags), encoding="utf-8")
+    _put_in_place(web_dir, ready)
+    (site_dir / "featured.json").write_text(_dumps(featured), encoding="utf-8")
+    (site_dir / "manifest.json").write_text(text, encoding="utf-8", newline="\n")
     if (data_dir / "wordlist.json").exists():
         shutil.copy(data_dir / "wordlist.json", site_dir / "wordlist.json")
-    shutil.copy(web_dir / "tags.json", site_dir / "tags.json")
+    shutil.copy(ready / "tags.json", site_dir / "tags.json")
 
     if not quiet:
         print(summary(manifest))
     return manifest
+
+
+def _put_in_place(new: Path, ready: Path) -> None:
+    """`new` becomes the folder `ready`; the one that was there goes only then, and comes back if that fails."""
+    old = new.with_name("web-old")
+    if old.exists():
+        shutil.rmtree(old)
+    ready.parent.mkdir(parents=True, exist_ok=True)
+    if ready.exists():
+        shutil.move(ready, old)
+    try:
+        shutil.move(new, ready)
+    except OSError:
+        if old.exists():
+            shutil.rmtree(ready, ignore_errors=True)
+            shutil.move(old, ready)
+        raise
+    if old.exists():
+        shutil.rmtree(old)
 
 
 def _mb(n: int) -> str:

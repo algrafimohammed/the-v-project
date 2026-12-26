@@ -1,6 +1,8 @@
 import bz2
 import json
 
+import pytest
+
 from wordpipe import itwiktionary, tatoeba, wikidata
 from wordpipe.linking import CONFIDENCE, link
 
@@ -123,8 +125,8 @@ def test_examples_match_words_and_forms_and_keep_translations(tmp_path, monkeypa
     for name in tatoeba.files_needed():
         if "_links" in name:
             _bz(src / name.split("/")[-1], ["1\t3"] if name.endswith("eng-ita_links.tsv.bz2") else ["0\t0"])
-    lex = {"it": ({"occhio", "dormire"}, {"occhi": {"occhio"}}), "en": ({"eye"}, {"eyes": {"eye"}}),
-           "ar": (set(), {}), "fa": (set(), {})}
+    lex = {"it": ({"occhio", "dormire"}, {"occhi": {"occhio"}}, {}), "en": ({"eye"}, {"eyes": {"eye"}}, {}),
+           "ar": (set(), {}, {}), "fa": (set(), {}, {})}
     monkeypatch.setattr(tatoeba, "lexicon", lambda lang: lex[lang])
     meta = tatoeba.build(src, tmp_path / "out")
     rows = [json.loads(x) for x in (tmp_path / "out" / "it" / "examples-001.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -135,3 +137,48 @@ def test_examples_match_words_and_forms_and_keep_translations(tmp_path, monkeypa
 def test_arabic_tokens_lose_joined_prefixes():
     assert "بيت" in tatoeba.keys_of("والبيت", "ar")
     assert tatoeba.tokens("Ho qualcosa nell'occhio.") == ["ho", "qualcosa", "nell", "occhio"]
+
+
+def test_words_with_a_mark_inside_find_their_sentences(tmp_path, monkeypatch):
+    src = tmp_path / "tat"
+    src.mkdir()
+    _bz(src / "eng_sentences.tsv.bz2", ["1\teng\tDon’t come before five o'clock.", "2\teng\tOn a side street we don t stop.",
+                                        "3\teng\tMy ex-mothers-in-law came along.", "7\teng\tIt was a one-off thing.", "8\teng\tDon't do it alone now."])
+    _bz(src / "ita_sentences.tsv.bz2", ["4\tita\tNon venire prima delle cinque.", "5\tita\tL'ex-moglie è arrivata ieri.", "6\tita\tSono venute le mie suocere."])
+    for name in tatoeba.files_needed():
+        p = src / name.split("/")[-1]
+        if not p.exists():
+            _bz(p, ["1\t4", "2\t4", "3\t6"] if name.endswith("eng-ita_links.tsv.bz2") else ["0\t0"])
+    rows = {"en": [{"w": w, "pos": "noun", "s": []} for w in ("don't", "o'clock", "A-side", "side", "one-off")]
+                  + [{"w": "mother-in-law", "pos": "noun", "forms": ["mothers-in-law"], "s": []}],
+            "it": [{"w": "ex-moglie", "pos": "noun", "s": []}, {"w": "L'Ex", "pos": "name", "s": []}]}
+    monkeypatch.setattr("wordpipe.wiktionary.read_lang", lambda lang: rows.get(lang, []))
+    monkeypatch.setattr("wordpipe.sources.read_all", lambda lang: [])
+    tatoeba.build(src, tmp_path / "out")
+    got = {l: {r["w"]: [e["id"] for e in r["ex"]] for p in (tmp_path / "out" / l).glob("*.jsonl")
+               for r in map(json.loads, p.read_text(encoding="utf-8").splitlines())} for l in ("en", "it")}
+    # Untranslated English only where there is no other (7, not 8), and a name only written as one.
+    # "A-side" is not "a side", nor "don t" "don't"; a plural written with its marks counts for its word.
+    assert got == {"en": {"don t": [1], "o clock": [1], "side": [2], "mother in law": [3], "one off": [7]}, "it": {"ex moglie": [5]}}
+    assert tatoeba.whole("'s-Hertogenbosch") == "s-hertogenbosch" and tatoeba.whole("c***o") == tatoeba.whole("house") == ""
+
+
+@pytest.mark.parametrize("module", ["clics", "lilak", "northeuralex", "wold", "tatoeba"])
+def test_a_download_cut_off_is_not_taken_for_the_file(tmp_path, monkeypatch, module):
+    import importlib
+    import io
+    from wordpipe import download
+    m = importlib.import_module(f"wordpipe.{module}")
+    get = getattr(m, "_get", None) or m._download
+
+    class Cut(io.BytesIO):
+        headers = {"Content-Length": "100"}
+    monkeypatch.setattr(download.urllib.request, "urlopen", lambda url, timeout: Cut(b"half of it"))
+    with pytest.raises(OSError):
+        get("a/file.csv" if module == "tatoeba" else "file.csv", tmp_path)
+    assert not (tmp_path / "file.csv").exists()
+
+    class Whole(io.BytesIO):
+        headers = {"Content-Length": "9"}
+    monkeypatch.setattr(download.urllib.request, "urlopen", lambda url, timeout: Whole(b"all of it"))
+    assert get("a/file.csv" if module == "tatoeba" else "file.csv", tmp_path).read_bytes() == b"all of it"

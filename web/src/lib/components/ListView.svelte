@@ -61,7 +61,8 @@
 	const m = $derived(t(locale));
 	const rtl = $derived(LOCALE_DIR[locale] === 'rtl');
 	const comma = $derived(rtl ? '، ' : ', ');
-	const names = (es: Entry[]) => es.map(displayLemma).join(rtl ? ' و' : ' & ');
+	const AND = $derived(rtl ? ' و' : ' & ');
+	const names = (es: Entry[]) => es.map(displayLemma).join(AND);
 	const tagsOf = (it: ListItem) => [
 		...new Set(
 			it.sides.flatMap((sd) => {
@@ -97,6 +98,8 @@
 	{/if}
 {/snippet}
 
+{#snippet named(es: Entry[], between: string)}{#each es as e, i (i)}{i ? between : ''}<bdi lang={e.lang}>{displayLemma(e)}</bdi>{/each}{/snippet}
+
 <div class="list-view" dir={LOCALE_DIR[locale]} data-scroll>
 	<p class="list-top">
 		<button type="button" class="btn back" onclick={onback}>
@@ -110,7 +113,7 @@
 		{@const v = view(d)}
 		<section class="list-row" aria-labelledby="lr-{d.key}">
 			<div class="list-title">
-				<h2 id="lr-{d.key}" class="list-head">{d.words.map(displayLemma).join(' · ')}</h2>
+				<h2 id="lr-{d.key}" class="list-head">{@render named(d.words, ' · ')}</h2>
 				{#if d.circles.length > 1}
 					<svg class="mini" viewBox="{v.x0} {v.y0} {v.w} {v.h}" role="img" aria-label={fill(m.listDiagram, { a: names(d.words) })}>
 						{#each d.circles as c (c.uid)}
@@ -124,7 +127,7 @@
 				{#each d.cols as col (col.key)}
 					<section class="list-col" class:shared={col.words.length > 1} aria-labelledby="lc-{col.key}">
 						<h3 id="lc-{col.key}">
-							{fill(col.words.length > 1 ? m.sharedBy : m.onlyInWord, { a: names(col.words) })} <span class="count">{num(locale, col.items.length)}</span>
+							{#each (col.words.length > 1 ? m.sharedBy : m.onlyInWord).split('{a}') as part, i (i)}{#if i}{@render named(col.words, AND)}{/if}{part}{/each} <span class="count">{num(locale, col.items.length)}</span>
 						</h3>
 						{#if col.items.length}
 							<ul>

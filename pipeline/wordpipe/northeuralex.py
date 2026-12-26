@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import csv
 import tempfile
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 from . import sources
+from .download import once
 from .normalize import clean_arabic, clean_persian
 from .wiktionary import MARKS
 
@@ -29,11 +29,7 @@ FIX = {"ar": clean_arabic, "fa": clean_persian, "en": lambda s: s, "it": lambda 
 
 
 def _get(name: str, dest: Path) -> Path:
-    p = dest / name
-    if not p.exists():
-        with urllib.request.urlopen(BASE + name, timeout=300) as r, p.open("wb") as f:
-            f.write(r.read())
-    return p
+    return once(BASE + name, dest / name)
 
 
 def trim(source_dir: Path | None = None) -> dict:
