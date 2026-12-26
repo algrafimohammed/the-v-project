@@ -128,8 +128,8 @@ npm run build && npx playwright install chromium && npm run test:a11y
 One JSON object per line. IDs never change and are never reused.
 
 - **Entry** `{"id":"ar:عين","lang":"ar","lemma":"عين","vocalized":"عَيْن","translit":"ʿayn","pos":"noun","kind":"word","forms":["عيون",…],"variety":"msa"}`.
-  Homographs that are pronounced differently get separate entries with a number:
-  `ar:عالم:1` (عالَم, world) and `ar:عالم:2` (عالِم, scholar).
+  Words written alike are one entry, whatever their readings: `ar:عالم` is both
+  عالَم (world) and عالِم (scholar), and a link's `vocalized` can say which.
 - **Concept** `{"id":"eye_organ","kind":"meaning","gloss":{"ar":…,"en":…,"it":…,"fa":…},"sources":[…],"status":"proposed"}`.
   `kind` is `meaning`, or `use` for set phrases and formulas (greetings, "enjoy your meal").
 - **Link** `{"entry":"ar:عين","concept":"eye_organ","rank":1,"pos":"noun","tags":{"register":["literary"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}`.

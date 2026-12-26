@@ -223,7 +223,7 @@ def own_gloss(g: str) -> str:
 
 def _master_entry(e: dict) -> dict:
     out = {k: e[k] for k in ("id", "lang", "lemma", "pos", "kind")}
-    for k in ("homograph", "vocalized", "translit", "variety", "forms", "ipa", "root", "etymology"):
+    for k in ("vocalized", "translit", "variety", "forms", "ipa", "root", "etymology"):
         if e.get(k):
             out[k] = e[k]
     return out
@@ -253,6 +253,7 @@ class Language:
 def collect(lang: str, master_entries: list[dict], master_links: list[dict], concepts: dict[str, dict],
             data_dir: Path = DATA, rows_extra=None) -> Language:
     """Every word of one language with its meanings, in dictionary order."""
+    from .roots import _norm
     rows, extra = rows_extra if rows_extra is not None else read_language(lang, data_dir)
     fix = _fix(lang)
     stats: dict[str, int] = defaultdict(int)
@@ -279,22 +280,25 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
     master_senses: dict[str, list[dict]] = defaultdict(list)
     for l in sorted(master_links, key=lambda x: x["rank"]):
         s = {"concept": l["concept"], "pos": l["pos"], "status": l["status"], "sources": l["sources"]}
-        for k in ("tags", "confidence", "example", "history"):
+        for k in ("tags", "confidence", "example", "history", "vocalized"):
             if l.get(k) is not None:
                 s[k] = l[k]
         master_senses[l["entry"]].append(s)
     for e in master_entries:
         w = Word(e["id"], lang, e["lemma"], _master_entry(e), list(master_senses.get(e["id"], [])), master=True)
-        for text, weight in [(e["lemma"], 3), (e.get("vocalized"), 3), *[(f, 2) for f in e.get("forms", [])], (e.get("translit"), 1)]:
+        for text, weight in [(e["lemma"], 3), (e.get("vocalized"), 3), *[(f, 2) for f in e.get("forms", [])],
+                             *[(t, 1) for t in _readings_said(e)]]:
             _add_key(w, text, weight)
+        if lang == "ar" and e.get("vocalized"):
+            for s in w.senses:
+                s.setdefault("vocalized", e["vocalized"])
         words[w.id] = w
 
     def word_for(lemma: str, vocalized: str, pos: str) -> Word:
         homs = master_by_lemma.get(fix(lemma))
         if homs:
-            # A word the prototype has: its dictionary meanings join it (the homograph with the same vowels).
-            same = [m for m in homs if vocalized and m.get("vocalized") == vocalized]
-            return words[(same or homs)[0]["id"]]
+            # A word the prototype has: its dictionary meanings join it.
+            return words[homs[0]["id"]]
         wid = f"{lang}:{lemma}"
         w = words.get(wid)
         if w is None:
@@ -309,22 +313,22 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
 
     # Facts for word cards, from the rows (Wiktionary first, then the extra dictionaries).
     facts: dict[str, dict] = {}
-    # For words written alike, only what is said of each one itself: mother (أُمّ) doesn't take the origin of "or" (أَمْ).
-    alike = numbered(words, lang)
-    own: dict[str, dict] = {w.id: {} for ws in alike.values() for w in ws}
+    # The readings of each spelling, عالَم and عالِم (in Persian garm and geram), each with the first origin given for it.
+    readings: dict[str, dict[str, list]] = defaultdict(dict)
     ipas: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
     for r in rows + extra:
         if "of" in r or not r.get("w"):
             continue
         f = facts.setdefault(r["w"], {"forms": [], "dict": []})
         src = r.get("src") or "wiktionary"
-        if hom := homograph(alike.get(r["w"], []), r.get("v") or "", r.get("pos") or ""):
-            mine = own[hom.id]
-            for k_row, k_fact in (("tr", "translit"), ("root", "root"), ("ipa", "ipa")):
-                if r.get(k_row):
-                    mine.setdefault(k_fact, r[k_row])
-            if r.get("ety") and src == "wiktionary" and (ety := clean_ety(r["ety"])):
-                mine.setdefault("etymology", ety)
+        said = r.get("tr") if lang == "fa" else r.get("v")
+        if said and (lang == "fa" or _VOWELS.search(said) or "\u0651" in said):
+            reading = readings[r["w"]].setdefault(_reading(said, r.get("pos") or ""), [said, None, set()])
+            if len(said) > len(reading[0]) and _PAST.search(said):
+                reading[0] = said                   # the verb with its last vowel, where a source leaves it out
+            reading[2].add(r.get("pos") or "")
+            if r.get("ety") and src == "wiktionary" and not reading[1]:
+                reading[1] = clean_ety(r["ety"])
         if src not in f["dict"]:
             f["dict"].append(src)
         for k_row, k_fact in (("tr", "translit"), ("root", "root")):
@@ -351,6 +355,7 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
     def add_dictionary_senses(entries, src_default: str) -> None:
         for e in entries:
             w = word_for(e.word, e.vocalized, e.pos)
+            read = {"vocalized": e.vocalized} if lang == "ar" and e.vocalized != e.word else {}
             for s in e.senses:
                 seen_senses.add(s.id)
                 if s.skip:
@@ -363,7 +368,7 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
                     # An Italian entry whose definition is only the start of an example ("es:").
                     stats["empty gloss"] += 1
                     continue
-                nest = {"own": own, **({"heads": sense_heads(s.gloss, own)} if s.src == "wiktionary" else {})}
+                nest = {"own": own, **read, **({"heads": sense_heads(s.gloss, own)} if s.src == "wiktionary" else {})}
                 for l in sorted(links.get(s.id, []), key=lambda x: -x.get("confidence", 0)):
                     if (s.id, l["concept"]) in rejected:
                         stats["rejected"] += 1
@@ -405,7 +410,8 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
             if (sid, l["concept"]) in rejected:
                 continue
             w.senses.append({"concept": l["concept"], "pos": l.get("pos") or w.entry["pos"], "status": "proposed",
-                             "sources": _dict_sources(l), "confidence": l.get("confidence")})
+                             "sources": _dict_sources(l), "confidence": l.get("confidence"),
+                             **({"vocalized": l0["vocalized"]} if lang == "ar" and l0.get("vocalized") else {})})
             stats["word-level"] += 1
     stats["lost-links"] = sum(1 for sid in links if sid not in seen_senses and not sid.endswith("|word"))
 
@@ -419,7 +425,7 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
                 continue                        # a dictionary has the word by now
             pos = ai_meanings.POS.get(r["pos"], "noun")
             w = word_for(ai_meanings.lemma(r), ai_meanings.vocalized(r), pos)
-            base = {"pos": pos, "status": "approved", "sources": [AI_SOURCE], "written": True, "own": m}
+            base = {"pos": pos, "status": "approved", "sources": [AI_SOURCE], "written": True, "own": m, "vocalized": ai_meanings.vocalized(r)}
             linked_to = ai_links.get(ai_meanings.sense_id(r, m), [])
             for l in linked_to:
                 w.senses.append({"concept": l["concept"], "confidence": l.get("confidence"), **base})
@@ -441,8 +447,15 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
         f = facts.get(w.lemma) or facts.get(fix(w.lemma))
         if f:
             got = []
+            several = len(_readings_said(w.entry)) > 1
             for k in ("translit", "ipa", "root", "etymology"):
-                said = own.get(w.id, f).get(k)
+                said = f.get(k)
+                if several and k == "ipa":
+                    continue                            # the sound of one of them only
+                if several and k == "etymology":
+                    order = [_reading(s["vocalized"], s["pos"]) for s in w.senses if s.get("vocalized")]
+                    said = " ".join(f"{v}: {ety}" for k, (v, ety, _) in
+                                    sorted(readings[w.lemma].items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99) if ety)
                 if said and not w.entry.get(k):
                     w.entry[k] = said
                     got.append(k)
@@ -454,15 +467,18 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
                     got.append("forms")
             if got:
                 w.entry["dict"] = [d for d in f["dict"]]
-        _add_key(w, w.entry.get("translit"), 1)
+        for t in _readings_said(w.entry):
+            _add_key(w, t, 1)
         # One meaning per concept, the first (the most common) kept.
-        seen: set[str] = set()
-        uniq = []
+        first: dict[str, dict] = {}
+        read_as: dict[str, dict[tuple, str]] = defaultdict(dict)
         for s in w.senses:
-            if s["concept"] not in seen:
-                seen.add(s["concept"])
-                uniq.append(s)
-        w.senses = uniq
+            first.setdefault(s["concept"], s)
+            if v := s.pop("vocalized", ""):
+                read_as[s["concept"]].setdefault(_reading(v, s["pos"]), v)
+        w.senses = list(first.values())
+        if lang == "ar":
+            _say_readings(w, read_as, {k: (v, pos) for k, (v, _, pos) in readings.get(w.lemma, {}).items()}, stats)
         if not w.senses:
             del words[w.id]
             stats["no-meanings"] += 1
@@ -477,22 +493,58 @@ def collect(lang: str, master_entries: list[dict], master_links: list[dict], con
     return Language(lang, words, concepts, dict(stats))
 
 
-def homograph(homs: list["Word"], vocalized: str, pos: str) -> "Word | None":
-    """Which of a word's numbered entries (ar:عالم:1 "world", ar:عالم:2 "scholar") a dictionary row is about:
-    the one with the same vowels, or else of the same kind. None when neither says."""
+def _readings_said(entry: dict) -> list[str]:
+    """The Latin spellings of an entry. One for several words written alike has one for each: "ʿālam / ʿālim"."""
+    return (entry.get("translit") or "").split(" / ")
+
+
+_PAST = re.compile("\u064e\u0651?$")
+
+
+def _reading(vocalized: str, pos: str) -> tuple[str, bool]:
+    """What tells one reading of a spelling from another: its vowels, however a source writes them, and whether it
+    is a verb: مَلَك (angel) and مَلَكَ (to own) are two."""
     from .roots import _norm
-    kind = lambda p: {"adjective": "adj"}.get(p, p)
-    same = [w for w in homs if vocalized and _norm(w.entry.get("vocalized") or "") == _norm(vocalized)]
-    return next(iter(same or [w for w in homs if pos and kind(w.entry.get("pos")) == kind(pos)]), None)
+    return _norm(vocalized), pos == "verb"
 
 
-def numbered(words: dict[str, "Word"], lang: str) -> dict[str, list["Word"]]:
-    """The entries whose id has a number after the word, by the word: several are written alike."""
-    out: dict[str, list[Word]] = defaultdict(list)
-    for w in words.values():
-        if w.master and w.id != f"{lang}:{w.lemma}":
-            out[w.lemma].append(w)
-    return out
+def _less(a: tuple[str, bool], b: tuple[str, bool]) -> bool:
+    """Whether `a` is the reading `b` with its vowels left out and only its doubled letters kept: تدنّى of تَدَنَّى.
+    Any vowel, and it is a reading of its own: أَمْ is not أَمَّ, nor قَدْر قَدَر."""
+    return a != b and a[1] == b[1] and not _VOWELS.search(a[0].replace("\u0670", "")) and a[0] == _VOWELS.sub("", b[0])
+
+
+def _say_readings(w: "Word", read_as: dict[str, dict[tuple, str]], readings: dict[tuple, tuple[str, set[str]]], stats: dict) -> None:
+    """The vowels each meaning's word is read with: ملك holds king (مَلِك), angel (مَلَك) and property (مِلْك). Kept only
+    where they aren't the entry's own. Where no dictionary says, the only reading of that kind of word (رَامِح the
+    noun, رَامَحَ the verb); where there are several, the plain spelling, never a guess."""
+    shown = w.entry.get("vocalized") or w.lemma
+    whole = {k: v for k, v in readings.items() if not any(_less(k, o) for o in readings)}
+
+    def full(k: tuple) -> tuple:
+        fuller = [o for o in whole if _less(k, o)]
+        return fuller[0] if len(fuller) == 1 else k
+
+    for s in w.senses:
+        said: dict[tuple, str] = {}
+        for k, v in read_as.get(s["concept"], {}).items():
+            said.setdefault(full(k), whole.get(full(k), (v,))[0])
+        # A meaning that a noun and a verb both have is shown as one of them, and so is its word.
+        mine = {k: v for k, v in said.items() if k[1] == (s["pos"] == "verb")}
+        kind = [v for v, pos in whole.values() if s["pos"] in pos]
+        if said:
+            v = "، ".join((mine or said).values())
+        elif len(whole) < 2:
+            v = shown
+        elif len(kind) == 1:
+            v = kind[0]
+        else:
+            v = w.lemma
+            stats["reading unknown"] += 1
+        same = _reading(v, "")[0] == full(_reading(shown, w.entry.get("pos", "")))[0] and not (_PAST.search(v) and not _PAST.search(shown))
+        if v != shown and (shown == w.lemma or not same):
+            s["vocalized"] = v
+            stats["own reading"] += 1
 
 
 MAX_BASES = 3
@@ -783,7 +835,7 @@ def by_frequency(L: Language, data_dir: Path = DATA) -> int:
 
 
 # The packed shapes below are read by web/src/lib/db/pack.ts (expandEntry, expandConcept).
-ENTRY_KEYS = {"vocalized": "v", "translit": "t", "kind": "k", "homograph": "h", "variety": "r", "forms": "f",
+ENTRY_KEYS = {"vocalized": "v", "translit": "t", "kind": "k", "variety": "r", "forms": "f",
               "ipa": "i", "root": "o", "etymology": "y", "dict": "d", "pattern": "pt", "rootBy": "ob", "of": "fo"}
 STATUS = {"proposed": "p", "approved": "a", "rejected": "r"}
 SOURCE = {"dictionary": "d", "ai": "a", "human": "h", "author": "c"}
@@ -851,7 +903,7 @@ def pack_sense(s: dict, entry_pos: str, heads: dict[str, int] | None = None) -> 
         extra["src"] = src
     elif names and names != ["Wiktionary"]:
         extra["n"] = names
-    for k_in, k_out in (("tags", "t"), ("example", "e"), ("history", "y")):
+    for k_in, k_out in (("tags", "t"), ("example", "e"), ("history", "y"), ("vocalized", "v")):
         if s.get(k_in):
             extra[k_out] = s[k_in]
     if heads:
@@ -865,7 +917,7 @@ def pack_sense(s: dict, entry_pos: str, heads: dict[str, int] | None = None) -> 
         extra["g"], gl = s["gloss"], s.get("gl", "en")
         if gl != "en":
             extra["gl"] = gl
-        mt = {k[:-1]: v for k, v in _translated({gl: s["gloss"]}).items()}
+        mt = {k[:-1]: v for k, v in _translated({gl: s["gloss"]}, s["pos"]).items()}
         if s.get("whole"):
             # A part of a cobbled gloss: its own translation, or its part of the whole one's.
             i, n = s["part"]
@@ -907,28 +959,39 @@ def _app_entry(w: Word) -> dict:
 # Machine translations of glosses (data/ai/translations/, written by the AI review's translation
 # job): (source language, source text) -> {language: translated gloss}. A dictionary's own gloss
 # in a language always wins; a translation only fills a language the meaning has no gloss in.
-_MT: dict[tuple[str, str], dict[str, str]] = {}
+_MT: dict[tuple[str, ...], dict[str, str]] = {}
+# Which kind of word a noun's or a verb's meaning is, and the glosses that are a noun's in one meaning and a
+# verb's in another ("walk").
+_KIND: dict[str, str] = {}
+_BOTH: set[tuple[str, str]] = set()
 LANG_ORDER = ("en", "ar", "it", "fa")
 
 
-def load_translations(data_dir: Path = DATA) -> dict[tuple[str, str], dict[str, str]]:
+def load_translations(data_dir: Path = DATA) -> dict[tuple[str, ...], dict[str, str]]:
     """The newest translation of each gloss, without those the check found wrong and the judge has not settled."""
     from .ai_translate import load_usable
     d = data_dir / "ai" / "translations"
     return load_usable(d) if d.exists() else {}
 
 
-def _translated(g: dict[str, str]) -> dict[str, str]:
-    """Machine translations for the languages this gloss lacks, keyed "<lang>~" (the app marks them)."""
+def _translated(g: dict[str, str], kind: str = "") -> dict[str, str]:
+    """Machine translations for the languages this gloss lacks, keyed "<lang>~" (the app marks them). `kind`: the
+    meaning's kind of word. Where nouns and verbs share the gloss, a translation of the other kind isn't used:
+    the original wording shows until this kind has its own."""
+    from .ai_translate import of_kind
     if not _MT or not g:
         return {}
     src = "en" if g.get("en") else next((l for l in LANG_ORDER if g.get(l)), None)
-    got = _MT.get((src, (g.get(src) or "").strip())) if src else None
+    text = (g.get(src) or "").strip() if src else ""
+    got = _MT.get((src, text)) if src else None
+    if src and kind in ("noun", "verb"):
+        # Its own kind's translation serves too once no other kind has the gloss any more.
+        got = {**(of_kind(got or {}, kind) if (src, text) in _BOTH else got or {}), **_MT.get((src, text, kind), {})}
     return {f"{l}~": t for l, t in (got or {}).items() if l not in g and l in LANG_ORDER}
 
 
-def _app_concept(c: dict) -> list:
-    g = {l: plain(x) for l, x in {**c["gloss"], **_translated(c["gloss"])}.items()}
+def _app_concept(c: dict, kind: str = "") -> list:
+    g = {l: plain(x) for l, x in {**c["gloss"], **_translated(c["gloss"], kind)}.items()}
     gloss = g["en"] if list(g) == ["en"] else g
     out = [gloss, c.get("def") or 0, 1 if c["kind"] == "use" else 0]
     if c.get("status", "proposed") != "proposed":
@@ -965,7 +1028,7 @@ def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict]
                 used.append(s["concept"])
     for n, cid in enumerate(used, 1):
         c = concepts[cid]
-        j = _dumps(_app_concept(c))
+        j = _dumps(_app_concept(c, _KIND.get(cid, "")))
         h.update(cid.encode() + j.encode())
         db.execute("INSERT INTO concepts VALUES (?,?,?)", (n, cid, j))
         db.execute("INSERT INTO gloss (rowid, text) VALUES (?,?)", (n, _gloss_text(c)))
@@ -1065,27 +1128,18 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     from .normalize import clean_arabic, clean_persian
     fold = {"ar": lambda t: clean_arabic(MARKS.sub("", t)), "fa": lambda t: clean_persian(MARKS.sub("", t))}
 
-    alike = {lang: numbered(lg.words, lang) for lang, lg in L.items()}
-
     def word_of(lang: str, term: str) -> str | None:
         lg = L.get(lang)
         if lg is None or not term or " " in term.strip():
             return None
-        bare = fold[lang](term) if lang in fold else term
-        if homs := alike[lang].get(bare):
-            return (homograph(homs, term, "") or homs[0]).id
-        wid = f"{lang}:{bare}"
+        wid = f"{lang}:{fold[lang](term) if lang in fold else term}"
         return wid if wid in lg.words else None
 
     trees: dict[str, list] = {}
     formed: dict[str, list] = {}
     for lang, lg in L.items():
-        vowels = _vowels_of(alike[lang], lang, data_dir)
         for r in read_lang(lang, data_dir):
             wid = f"{lang}:{r['w']}"
-            if homs := alike[lang].get(r["w"]):
-                # A kind of word that has no entry of its own is with the first (the verb أَمَّ with أُمّ), as its meanings are.
-                wid = (homograph(homs, vowels(r), r.get("pos") or "") or homs[0]).id
             if wid not in lg.words:
                 continue
             got = trees.setdefault(wid, [])
@@ -1119,10 +1173,6 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     kin: dict[str, set[str]] = defaultdict(set)
     for wid, ts in sorted(trees.items()):
         lang, w = wid.split(":", 1)
-        if alike[lang]:
-            entry = L[lang].words[wid]
-            if entry.lemma in alike[lang]:       # its id has a number: the family is of its own reading
-                w = entry.entry.get("vocalized") or (entry.lemma if word_of(lang, entry.lemma) == wid else w)
         kin[form_key(lang, w)].add(wid)
         for t in ts:
             _ety_link(t["e"], word_of)
@@ -1135,7 +1185,7 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
                         kin[node_key(n)].add(n["i"])
     # The words an earlier form leads to; a form only one word has tells nothing.
     kin_out = {k: sorted(v)[:MAX_KIN] for k, v in sorted(kin.items()) if len(v) > 1}
-    gl = _ety_meanings(trees, older, data_dir, alike)
+    gl = _ety_meanings(trees, older, data_dir)
     # A word whose meanings come from other words' entries has them here too.
     for wid in trees:
         w = L[wid[:2]].words[wid] if concepts else None
@@ -1154,19 +1204,6 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     gb = _write_buckets(out / "gl", gl, _bucket_count(len(gl_body.encode()) // 5))
     (out / "names.json").write_text(names_body, encoding="utf-8")
     return {"version": version, "words": len(trees), "tb": tb, "kin": kb, "gl": gb}
-
-
-def _vowels_of(alike: dict[str, list], lang: str, data_dir: Path):
-    """An etymology row doesn't say with which vowels its word is read: its root, or having none, tells which of
-    Wiktionary's rows of that word it belongs to. "" when more than one reading fits."""
-    from .wiktionary import read_lang as read_wikt
-    rows = [r for r in read_wikt(lang, data_dir / "wiktionary") if r.get("w") in alike and r.get("v")] if alike else []
-
-    def vowels(ety: dict) -> str:
-        root = next((n["t"] for s in ety["e"] if "root" in s["k"] for n in s["n"]), "")
-        fits = {r["v"] for r in rows if r["w"] == ety["w"] and r.get("pos") == ety.get("pos") and (r.get("root") or "") == root}
-        return fits.pop() if len(fits) == 1 else ""
-    return vowels
 
 
 MAX_GRAFT = 12
@@ -1207,7 +1244,7 @@ def _no_loops(steps: list[dict], seen: frozenset) -> list[dict]:
     return out
 
 
-def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path, alike: dict[str, dict[str, list]]) -> dict[str, list]:
+def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path) -> dict[str, list]:
     """formKey -> [meanings…] (and a final 1 when they only say what form it is) for every form shown.
 
     Older forms take theirs from their own Wiktionary entries (data/etymology/older/); forms in the
@@ -1254,11 +1291,9 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
         per_pos: dict[str, list[str]] = {}
         for r in read_wikt(l, data_dir / "wiktionary"):
             v, w = r.get("v") or "", r.get("w") or ""
-            homs = alike.get(l, {}).get(w)
-            named = (homograph(homs, v, r.get("pos") or "") or homs[0]).id.split(":", 1)[1] if homs else w
-            if named in words[l] and r.get("pos"):
+            if w in words[l] and r.get("pos"):
                 # A word's tabs name each tree by its part of speech and first meaning.
-                add(per_pos, f"{form_key(l, named)}#{r['pos']}", r)
+                add(per_pos, f"{form_key(l, w)}#{r['pos']}", r)
             hits = {x for x in (v, w) if x in terms}
             for t in hits:
                 add(exact, t, r)
@@ -1280,7 +1315,7 @@ def data_version_of(manifest_langs: dict) -> str:
 
 
 def _record(w: Word, concepts: dict[str, dict], eq: dict[str, list]) -> dict:
-    cs = {s["concept"]: _app_concept(concepts[s["concept"]]) for s in w.senses if not s.get("unlinked")}
+    cs = {s["concept"]: _app_concept(concepts[s["concept"]], _KIND.get(s["concept"], "")) for s in w.senses if not s.get("unlinked")}
     return {"e": _app_entry(w), "c": cs, "q": {c: eq[c] for c in cs if c in eq}}
 
 
@@ -1350,9 +1385,15 @@ def build_all(data_dir: Path = DATA, web_dir: Path = WEB_DATA, site_dir: Path = 
 
 
 def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs: tuple[str, ...], read, tmp_dir: Path | None) -> dict:
+    from .ai_translate import Kinds
     _MT.clear()
     _MT.update(load_translations(data_dir))
     ds, concepts, L, bridged = prepare(data_dir, langs, read, quiet)
+    kinds = Kinds(L, concepts)
+    _KIND.clear()
+    _KIND.update(kinds.every)
+    _BOTH.clear()
+    _BOTH.update(kinds.both)
     for lg in L.values():
         lg.stats["no_frequency"] = by_frequency(lg, data_dir)
     old = add_old_etymologies(L, data_dir)
@@ -1366,7 +1407,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
                     continue
                 src = s["sources"][0]["type"] if s.get("sources") else "dictionary"
                 code = CODE.get((src, s["status"]), "d")
-                ref = [w.id, w.entry.get("vocalized") or 0, s["pos"], code]
+                ref = [w.id, w.entry.get("vocalized") or 0, s["pos"], code, *([s["vocalized"]] if s.get("vocalized") else [])]
                 holders[s["concept"]].append((-(1 if w.master else 0), -(s.get("confidence") or 0), -w.pop, w.id, ref))
     eq: dict[str, list] = {}
     for c, hs in holders.items():
@@ -1447,7 +1488,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
     # Meanings by id, for a meaning opened on a device that has none of its languages yet.
     cdir = web_dir / "concepts" / data_version_of(manifest_langs)
     used_cs = {s["concept"] for lg in L.values() for w in lg.words.values() for s in w.senses if not s.get("unlinked")}
-    cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c]), "q": eq.get(c, [])} for c in sorted(used_cs)},
+    cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c], _KIND.get(c, "")), "q": eq.get(c, [])} for c in sorted(used_cs)},
                         _bucket_count(len(used_cs) * 60))
 
     # Prebuilt pages: the prototype's words (the most common words, step 5, join them later).

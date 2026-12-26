@@ -87,9 +87,11 @@ JUNK = re.compile(r"[0-9=()\[\]{}<>/|\\@#*+]")
 
 def _download(url: str, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(url, timeout=300) as r, dest.open("wb") as f:
+    part = dest.with_name(dest.name + ".part")      # its own name only once it is whole: a file that is there is used as it is
+    with urllib.request.urlopen(url, timeout=300) as r, part.open("wb") as f:
         while chunk := r.read(1 << 20):
             f.write(chunk)
+    part.replace(dest)
     return dest
 
 

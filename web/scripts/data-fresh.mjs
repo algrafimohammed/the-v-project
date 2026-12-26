@@ -15,7 +15,8 @@ function newest(path) {
 	if (!existsSync(path)) return 0;
 	const st = statSync(path);
 	if (!st.isDirectory()) return st.mtimeMs;
-	let t = 0;
+	// A folder's own date changes when a file in it is added or deleted.
+	let t = st.mtimeMs;
 	for (const name of readdirSync(path)) {
 		if (name === '__pycache__' || name.startsWith('.')) continue;
 		t = Math.max(t, newest(join(path, name)));

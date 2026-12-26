@@ -12,12 +12,14 @@ CodeRabbit reviews pull requests, not branches. So one standing **draft** pull r
 5. A fix that cannot change what the site does goes on a branch named `claude/review-fix-...`. The owner is asked about every
    other one first.
 
-`review-fix` merges such a branch by itself only when all of this holds:
+When the checks of such a branch have passed, `review-fix` merges its pull request by itself, but only when all of
+this holds (a pull request opened later needs a run by hand, with the branch's name):
 
 - It changes only existing code and test files, adds and deletes none, and stays small.
 - The site built with it is the same, file for file, as the site built without it.
 - In the pipeline, only comments, docstrings, type hints or code that nothing uses changed.
-- No test is taken away, renamed or turned off, and every check in it stays word for word. New ones may be added.
+- No test is taken away, renamed or turned off, every check in it stays word for word, and nothing new can skip one.
+  New ones may be added.
 - No other open pull request changes the same file.
 - Every other check passed, and main's code didn't change meanwhile.
 

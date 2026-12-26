@@ -59,7 +59,7 @@ def validate(ds: Dataset) -> list[str]:
         e = ln.row
         if ln.path.parent.name != e["lang"]:
             errors.append(f"{_where(ln)}: entry language {e['lang']!r} is in the {ln.path.parent.name!r} folder")
-        expected = f"{e['lang']}:{e['lemma']}" + (f":{e['homograph']}" if e.get("homograph") else "")
+        expected = f"{e['lang']}:{e['lemma']}"
         if e["id"] != expected:
             errors.append(f"{_where(ln)}: id should be {expected!r}")
         for text in [e["lemma"], e.get("vocalized", ""), *e.get("forms", [])]:
@@ -67,13 +67,13 @@ def validate(ds: Dataset) -> list[str]:
             if bad:
                 errors.append(f"{_where(ln)}: {text!r} uses {' '.join(bad)}; {'Persian uses ی and ک' if e['lang'] == 'fa' else 'Arabic uses ي and ك'}")
 
-    # Homographs must be numbered when two entries share a lemma.
+    # Words written alike share one entry; each link says which reading its meaning belongs to.
     by_lemma = defaultdict(list)
     for ln in entries:
         by_lemma[(ln.row["lang"], ln.row["lemma"])].append(ln)
     for (lang, lemma), group in by_lemma.items():
-        if len(group) > 1 and any("homograph" not in ln.row for ln in group):
-            errors.append(f"{lang}/entries.jsonl: {lemma!r} appears {len(group)} times; give each a homograph number")
+        if len(group) > 1:
+            errors.append(f"{lang}/entries.jsonl: {lemma!r} appears {len(group)} times; words written alike share one entry")
 
     for ln in concepts:
         for lang in ("ar", "fa"):
@@ -218,15 +218,17 @@ def validate_wordnet(wn_dir: Path) -> tuple[list[str], int]:
                 except json.JSONDecodeError as exc:
                     errors.append(f"{where}: not valid JSON ({exc.msg})")
                     continue
-                for e in list(v.iter_errors(row))[:3]:
+                errs = list(v.iter_errors(row))
+                for e in errs[:3]:
                     errors.append(f"{where}: {'/'.join(str(x) for x in e.path) or '(line)'}: {e.message}")
-                sid = row.get("id")
-                if sid in seen:
-                    errors.append(f"{where}: synset {sid!r} appears twice")
-                seen.add(sid)
-                for lang in ("ar", "fa"):
+                sid = row.get("id") if isinstance(row, dict) else None
+                if isinstance(sid, str):
+                    if sid in seen:
+                        errors.append(f"{where}: synset {sid!r} appears twice")
+                    seen.add(sid)
+                for lang in ("ar", "fa") if not errs else ():      # a row of another shape can't be read further
                     for x in row.get(lang, []):
-                        bad = wrong_script_letters(x.get("w", ""), lang)
+                        bad = wrong_script_letters(x["w"], lang)
                         if bad:
                             errors.append(f"{where}: {x['w']!r} uses {' '.join(bad)}")
                 if len(errors) > MAX_ERRORS:
@@ -256,6 +258,18 @@ def validate_rows(paths, validator, label: str) -> tuple[list[str], int]:
                 if len(errors) > MAX_ERRORS:
                     return errors[:MAX_ERRORS], n_rows
     return errors, n_rows
+
+
+def _concepts_in(path: Path, key: str):
+    """(line number, meaning's id) of each row that has one. The rows that don't are named by the shape checks."""
+    with path.open(encoding="utf-8") as f:
+        for n, raw in enumerate(f, 1):
+            try:
+                row = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(row, dict) and isinstance(row.get(key), str):
+                yield n, row[key]
 
 
 def validate_ai(ai_dir: Path, linked_dir: Path) -> tuple[list[str], int]:
@@ -290,19 +304,13 @@ def validate_ai(ai_dir: Path, linked_dir: Path) -> tuple[list[str], int]:
         n += rows
     link_paths = sorted((ai_dir / "links").glob("*-*.jsonl"))
     if link_paths and linked_dir.is_dir():
-        concepts = set()
-        for p in sorted(linked_dir.glob("concepts-*.jsonl")):
-            with p.open(encoding="utf-8") as f:
-                for raw in f:
-                    if raw.strip():
-                        concepts.add(json.loads(raw)["id"])
+        concepts = {c for p in sorted(linked_dir.glob("concepts-*.jsonl")) for _, c in _concepts_in(p, "id")}
         for p in link_paths:
-            with p.open(encoding="utf-8") as f:
-                for i, raw in enumerate(f, 1):
-                    if raw.strip() and json.loads(raw).get("concept") not in concepts:
-                        errors.append(f"ai/links/{p.name}:{i}: its concept is not in data/linked (run ai-decide again)")
-                        if len(errors) > MAX_ERRORS:
-                            return errors, n
+            for i, c in _concepts_in(p, "concept"):
+                if c not in concepts:
+                    errors.append(f"ai/links/{p.name}:{i}: its concept is not in data/linked (run ai-decide again)")
+                    if len(errors) > MAX_ERRORS:
+                        return errors, n
     return errors, n
 
 

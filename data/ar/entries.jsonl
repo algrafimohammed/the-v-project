@@ -19,8 +19,7 @@
 {"id":"ar:بيت","lang":"ar","lemma":"بيت","vocalized":"بَيْت","translit":"bayt","pos":"noun","kind":"word","forms":["بيوت","أبيات"],"variety":"msa"}
 {"id":"ar:باب","lang":"ar","lemma":"باب","vocalized":"باب","translit":"bāb","pos":"noun","kind":"word","forms":["أبواب"],"variety":"msa"}
 {"id":"ar:طريق","lang":"ar","lemma":"طريق","vocalized":"طَرِيق","translit":"ṭarīq","pos":"noun","kind":"word","forms":["طرق","طرقات"],"variety":"msa"}
-{"id":"ar:عالم:1","lang":"ar","lemma":"عالم","homograph":1,"vocalized":"عالَم","translit":"ʿālam","pos":"noun","kind":"word","forms":["عوالم","العالم"],"variety":"msa"}
-{"id":"ar:عالم:2","lang":"ar","lemma":"عالم","homograph":2,"vocalized":"عالِم","translit":"ʿālim","pos":"noun","kind":"word","forms":["علماء"],"variety":"msa"}
+{"id":"ar:عالم","lang":"ar","lemma":"عالم","translit":"ʿālam / ʿālim","pos":"noun","kind":"word","forms":["عوالم","العالم","علماء"],"variety":"msa"}
 {"id":"ar:مفتاح","lang":"ar","lemma":"مفتاح","vocalized":"مِفْتاح","translit":"miftāḥ","pos":"noun","kind":"word","forms":["مفاتيح"],"variety":"msa"}
 {"id":"ar:حرف","lang":"ar","lemma":"حرف","vocalized":"حَرْف","translit":"ḥarf","pos":"noun","kind":"word","forms":["حروف","أحرف"],"variety":"msa"}
 {"id":"ar:رسالة","lang":"ar","lemma":"رسالة","vocalized":"رِسالة","translit":"risāla","pos":"noun","kind":"word","forms":["رسائل"],"variety":"msa"}
@@ -50,8 +49,7 @@
 {"id":"ar:عزف","lang":"ar","lemma":"عزف","vocalized":"عَزَفَ","translit":"ʿazafa","pos":"verb","kind":"word","forms":["يعزف","عزفت"],"variety":"msa"}
 {"id":"ar:زجاج","lang":"ar","lemma":"زجاج","vocalized":"زُجاج","translit":"zujāj","pos":"noun","kind":"word","variety":"msa"}
 {"id":"ar:كأس","lang":"ar","lemma":"كأس","vocalized":"كَأْس","translit":"kaʾs","pos":"noun","kind":"word","forms":["كؤوس"],"variety":"msa"}
-{"id":"ar:أم:1","lang":"ar","lemma":"أم","homograph":1,"vocalized":"أُمّ","translit":"ʾumm","pos":"noun","kind":"word","forms":["أمهات"],"variety":"msa"}
-{"id":"ar:أم:2","lang":"ar","lemma":"أم","homograph":2,"vocalized":"أَمْ","translit":"ʾam","pos":"particle","kind":"word","variety":"msa"}
+{"id":"ar:أم","lang":"ar","lemma":"أم","translit":"ʾumm / ʾam","pos":"noun","kind":"word","forms":["أمهات"],"variety":"msa"}
 {"id":"ar:صديق","lang":"ar","lemma":"صديق","vocalized":"صَدِيق","translit":"ṣadīq","pos":"noun","kind":"word","forms":["أصدقاء","صديقة"],"variety":"msa"}
 {"id":"ar:سلام","lang":"ar","lemma":"سلام","vocalized":"سَلام","translit":"salām","pos":"noun","kind":"word","variety":"msa"}
 {"id":"ar:بالهناء والشفاء","lang":"ar","lemma":"بالهناء والشفاء","vocalized":"بِالهَناءِ وَالشِّفاء","translit":"bil-hanāʾ wa-š-šifāʾ","pos":"phrase","kind":"phrase","variety":"msa"}

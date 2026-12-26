@@ -29,3 +29,14 @@ def test_catches_broken_lines(data_copy):
     assert "not valid JSON" in errors
     assert "ranks for 'en:eye'" in errors
     assert "needs at least one usage tag" in errors
+
+
+def test_an_approval_says_who_and_when(data_copy):
+    links = data_copy / "en" / "links.jsonl"
+    row = {"entry": "en:eye", "concept": "spy", "rank": 5, "pos": "noun", "sources": [{"type": "ai"}], "status": "approved"}
+    for review in ({}, {"by": "Mohammed"}, {"by": "", "date": "2026-12-26"}):
+        _append(links, {**row, "review": review})
+    lines = links.read_text(encoding="utf-8").count("\n")
+    errors = validate(load(data_copy))
+    for n, missing in ((lines - 2, "'by' is a required"), (lines - 1, "'date' is a required"), (lines, "review/by")):
+        assert any(f"links.jsonl:{n}: " in e and missing in e for e in errors), (n, missing)

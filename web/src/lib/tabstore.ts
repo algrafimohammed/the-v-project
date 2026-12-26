@@ -6,6 +6,8 @@
  * from. When a tab closes, its canvases wait: the next tab opened without words in its address takes
  * over the last one closed, the one after it the one before, and so on.
  */
+import { nowIds } from './ids';
+
 interface Tab {
 	/** The page that has it open. */
 	owner: string;
@@ -186,7 +188,9 @@ export function onLost(tell: () => void) {
 /** A value kept on this device: this tab's own if it belongs to a canvas, every tab's otherwise. */
 export function readKept(key: string): string | null {
 	try {
-		return CANVAS.test(key) && start() ? local(`${TAB}${name}:${key}`) : local(key);
+		if (!CANVAS.test(key)) return local(key);
+		const kept = start() ? local(`${TAB}${name}:${key}`) : local(key);
+		return kept && nowIds(kept);
 	} catch {
 		return null;
 	}

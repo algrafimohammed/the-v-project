@@ -111,6 +111,60 @@ test('a meaning card puts the words for that meaning on the same canvas', async 
 	await expect(page.getByRole('list', { name: /^organ of sight: / }).getByRole('button', { name: 'چشم Persian', exact: true })).toBeVisible();
 });
 
+/** What the card of a meaning says of its word. */
+async function cardWord(page: Page, concept: string) {
+	await page.locator(`[data-concept="${concept}"]`).first().focus();
+	const card = page.locator('#card-panel:not([inert])');
+	await expect(card.locator('.title')).toBeVisible();
+	return card.locator('.who');
+}
+
+test('words written alike are one circle, and each meaning has its own vowels on its card', async ({ page }) => {
+	await open(page, '/en/?w=ar%3Aعالم', 'Add +');
+	await expect(page.locator('.bigword')).toHaveText('عالم');
+	await expect(await cardWord(page, 'world')).toHaveText('عَالَم');
+	await expect(await cardWord(page, 'scholar')).toHaveText('عَالِم');
+	await open(page, '/en/?w=ar%3Aأم', 'Add +');
+	await expect(await cardWord(page, 'mother')).toHaveText('أُمّ');
+	await expect(await cardWord(page, 'or_question')).toHaveText('أَمْ');
+	// A word with one reading has its own vowels; a word of another language needs none.
+	await open(page, '/en/?w=ar%3Aعين', 'Add +');
+	await expect(await cardWord(page, 'spy')).toHaveText('عَيْن');
+	await open(page, '/en/?w=en%3Aeye', 'Add +');
+	await expect(await cardWord(page, 'eye_organ')).toHaveCount(0);
+});
+
+test('what was kept while عالم, أم and گرم had two circles each still opens', async ({ page }) => {
+	const circle = (uid: string, id: string, x: number) => ({ uid, kind: 'w', id, x, y: 0, s: 1 });
+	const saved = { type: 'canvas', screen: 'canvas', at: '2026-12-24T00:00:00Z' };
+	await page.addInitScript(
+		(items) => localStorage.setItem('saved-items', JSON.stringify(items)),
+		[
+			{ ...saved, id: 's1', title: 'World', query: '?w=ar%3A%D8%B9%D8%A7%D9%84%D9%85%3A1,en%3Aworld', layout: { circles: [circle('c1', 'ar:عالم:1', 0), circle('c2', 'en:world', 900)], lastUid: 'c2', extras: [] } },
+			{ ...saved, id: 's2', type: 'element', kind: 'word', screen: 'compare', title: 'أَمْ', lang: 'ar', query: '?w=ar%3A%D8%A3%D9%85%3A2' }
+		]
+	);
+	await page.goto('/en/saved/');
+	await page.locator('#saved-panel .tile-link', { hasText: 'أَمْ' }).click();
+	await expect(page.locator('.bigword')).toHaveText('أم');
+	await page.goto('/en/saved/');
+	await page.getByRole('tab', { name: /^Study boards/ }).click();
+	await page.locator('#saved-panel .tile-link', { hasText: 'World' }).click();
+	await expect(page.locator('.circle')).toHaveCount(2);
+	await expect(page.locator('.bigword').first()).toHaveText('عالم');
+	// Addresses shared before: both readings are the one circle, wherever they were.
+	await open(page, '/en/?w=ar%3Aعالم%3A1,ar%3Aعالم%3A2', 'Add +');
+	await expect(page.locator('.circle')).toHaveCount(1);
+	await expect(page.locator('.bigword')).toHaveText('عالم');
+	await open(page, '/en/across/?x=fa%3Aگرم%3A2~en', 'Add +');
+	await expect(page.locator('.bigword')).toHaveText('گرم');
+	// And the pages of each reading lead to the word's.
+	await page.goto(`/en/word/ar/${encodeURIComponent('عالم-2')}/`);
+	await expect(page).toHaveURL(new RegExp(`/en/word/ar/${encodeURIComponent('عالم')}/$`));
+	await expect(page.locator('h1')).toHaveText('عالم');
+	await expect(page.locator('.meaning').filter({ hasText: 'عَالِم' }).first()).toBeVisible();
+});
+
 test('screens keep their canvas when you leave and come back', async ({ page, isMobile }) => {
 	await open(page, '/en/?w=en%3Aeye', 'Add +');
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
@@ -1189,4 +1243,168 @@ test('on a phone the menu is closed before the app has loaded', async ({ browser
 	await page.goto('/en/');
 	expect((await page.locator('.sidebar').boundingBox())!.width).toBeLessThan(80);
 	await ctx.close();
+});
+
+/** A study board kept from an earlier visit. */
+const board = (page: Page, layout: object) => page.addInitScript((l) => localStorage.setItem('layout:canvas', JSON.stringify(l)), { circles: [], lastUid: null, extras: [], ...layout });
+const word = (uid: string, id: string, x: number, more: object = {}) => ({ uid, kind: 'w', id, x, y: 0, s: 1, ...more });
+
+test('a word with commas in it is one word, added from the list or opened from its address', async ({ page }) => {
+	await open(page, '/en/', 'Add +');
+	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
+	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
+	await page.getByRole('combobox', { name: 'Search in English' }).fill('Washington, D.C.');
+	await expect(page.getByRole('option').first()).toContainText('Washington, D.C.');
+	await page.keyboard.press('Enter');
+	await expect(page.locator('.bigword')).toHaveText('Washington, D.C.');
+	await open(page, '/en/?w=en%3AWashington%2C%20D.C.,en%3Aeye', 'Add +');
+	await expect(page.locator('.bigword')).toHaveText(['Washington, D.C.', 'eye']);
+	// It comes back when the screen is opened again.
+	await open(page, '/en/', 'Add +');
+	await expect(page.locator('.bigword')).toHaveText(['Washington, D.C.', 'eye']);
+});
+
+test('every kind of circle keeps to its smallest and largest size when it is dragged', async ({ page }) => {
+	for (const [path, button] of [
+		['/en/across/?x=en%3Ahouse~it', 'Add +'],
+		['/en/meaning/?c=eye_organ', 'Add meaning +']
+	]) {
+		await open(page, path, button);
+		const knob = page.getByRole('slider', { name: /^Size of the circle/ });
+		await expect(knob).toHaveAttribute('aria-valuenow', '100');
+		const min = await knob.getAttribute('aria-valuemin');
+		const k = (await knob.boundingBox())!;
+		const c = (await page.locator('.circle').boundingBox())!;
+		await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(c.x + c.width / 2 + 2, c.y + c.height / 2 + 2, { steps: 8 });
+		await page.mouse.up();
+		await expect(knob).toHaveAttribute('aria-valuenow', min!);
+	}
+});
+
+test('a study board with only a note can be saved, and opens again', async ({ page }) => {
+	await board(page, { extras: [{ uid: 'n1', kind: 'note', x: 0, y: 0, w: 240, h: 150, text: 'Only this' }] });
+	await open(page, '/en/canvas/', 'Word +');
+	await expect(page.getByRole('textbox', { name: 'Note' })).toHaveValue('Only this');
+	await page.locator('.controls').getByRole('button', { name: 'Save this study board' }).click();
+	await expect(page.locator('.controls').getByRole('button', { name: 'Saved: no changes since' })).toBeVisible();
+	await page.goto('/en/saved/');
+	await page.getByRole('tab', { name: /^Study boards\s*1/ }).click();
+	await page.getByRole('tabpanel').getByRole('link').first().click();
+	await expect(page.getByRole('textbox', { name: 'Note' })).toHaveValue('Only this');
+});
+
+test('adding while the list is open goes back to the canvas, where the click says where', async ({ page }) => {
+	await board(page, { extras: [{ uid: 'n1', kind: 'note', x: 0, y: 0, w: 240, h: 150, text: 'A note' }] });
+	await open(page, '/en/canvas/', 'Word +');
+	await page.locator('.controls').getByRole('button', { name: 'List', exact: true }).click();
+	await expect(page.locator('.plane')).toHaveCount(0);
+	await page.getByRole('button', { name: 'Choose what to add' }).click();
+	await page.getByRole('group', { name: 'Add to the study board' }).getByRole('button', { name: 'Square' }).click();
+	await expect(page.locator('.plane')).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('button', { name: 'Move square', exact: true })).toBeVisible();
+});
+
+test('a linked group is saved with its meanings where they were moved to', async ({ page }) => {
+	const moves = { 'eye_organ|c1': { dx: 0.2, dy: 0.3 }, 'head_body|c2': { dx: 0.1, dy: 0.1 } };
+	await board(page, {
+		circles: [word('c1', 'en:eye', 0, { g: 'g1' }), word('c2', 'en:head', 2000)],
+		extras: [{ uid: 'n1', kind: 'note', x: 0, y: 700, w: 240, h: 150, text: 'With the eye', g: 'g1' }],
+		moves
+	});
+	await open(page, '/en/canvas/?w=en%3Aeye,en%3Ahead', 'Word +');
+	await page.getByRole('button', { name: 'Move Note', exact: true }).click({ button: 'right' });
+	await page.getByRole('menuitem', { name: 'Save the linked group' }).click();
+	const layout = await page.evaluate(() => JSON.parse(localStorage.getItem('saved-items')!)[0].layout);
+	expect(layout.circles.map((c: { uid: string }) => c.uid)).toEqual(['c1']);
+	// Its own circle's, and not the other one's.
+	expect(layout.moves).toEqual({ 'eye_organ|c1': moves['eye_organ|c1'] });
+});
+
+test('two circles moved one right after the other are two steps to undo', async ({ page }) => {
+	await board(page, { circles: [word('c1', 'en:eye', 0), word('c2', 'en:head', 1500)] });
+	await open(page, '/en/canvas/?w=en%3Aeye,en%3Ahead', 'Word +');
+	const places = () => page.locator('.circle').evaluateAll((els) => els.map((e) => (e as HTMLElement).style.transform));
+	await expect(page.locator('.circle')).toHaveCount(2);
+	const before = await places();
+	await page.evaluate(() => {
+		for (const name of ['Move eye', 'Move head']) {
+			const grip = document.querySelector<HTMLElement>(`button[aria-label="${name}"]`)!;
+			grip.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+		}
+	});
+	const left = async () => (await places()).filter((x, i) => x === before[i]).length;
+	await expect.poll(left).toBe(0);
+	const undo = page.getByRole('button', { name: 'Undo the last change' });
+	// Both are put down by now.
+	await page.waitForTimeout(500);
+	await undo.click();
+	await expect.poll(left).toBe(1);
+	await undo.click();
+	await expect.poll(left).toBe(2);
+});
+
+test('meanings found for one search are gone as soon as another is typed', async ({ page }) => {
+	await open(page, '/en/meaning/', 'Add meaning +');
+	await page.locator('.controls').getByRole('button', { name: 'Add meaning +' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Choose a meaning' });
+	const search = dialog.getByRole('searchbox', { name: 'Search meanings' });
+	await search.fill('lighthouse');
+	await expect(dialog.locator('.hit').first()).toBeVisible();
+	await expect(dialog.getByRole('status')).toHaveText(/\d/);
+	const left = await search.evaluate(async (input: HTMLInputElement) => {
+		input.value = 'zzzz';
+		input.dispatchEvent(new Event('input', { bubbles: true }));
+		await new Promise((r) => setTimeout(r, 30));
+		return input.closest('dialog')!.querySelectorAll('.hit').length;
+	});
+	expect(left).toBe(0);
+	await expect(dialog.getByText('No meaning matches that.')).toBeVisible();
+});
+
+test('a shape stops growing when the circle linked with it is at its largest, and they shrink together', async ({ page }) => {
+	await board(page, {
+		circles: [word('c1', 'en:eye', 0, { s: 3, g: 'g1' })],
+		extras: [{ uid: 'a', kind: 'square', x: 1800, y: 0, w: 200, h: 200, g: 'g1' }]
+	});
+	await open(page, '/en/canvas/?w=en%3Aeye', 'Word +');
+	const width = () => page.locator('.extras .box').evaluate((e) => (e as HTMLElement).style.width);
+	const circle = page.getByRole('slider', { name: 'Size of the circle for eye' });
+	await expect(circle).toHaveAttribute('aria-valuenow', '300');
+	await page.getByRole('button', { name: 'Size of square' }).focus();
+	await page.keyboard.press('ArrowRight');
+	await page.waitForTimeout(100);
+	expect(await width()).toBe('200px');
+	await page.keyboard.press('ArrowLeft');
+	await expect.poll(width).toBe('180px');
+	await expect(circle).toHaveAttribute('aria-valuenow', '270');
+});
+
+test('a saved word that is slow to open does not take over from a language picked meanwhile', async ({ page }) => {
+	let hold = false;
+	let go = () => {};
+	const held = new Promise<void>((r) => (go = r));
+	await page.context().route(/\/data\/en\/[^/]+\/eb\//, async (r) => {
+		if (hold) await held;
+		await r.continue();
+	});
+	await page.addInitScript(() =>
+		localStorage.setItem('saved-items', JSON.stringify([{ id: 's1', type: 'element', kind: 'word', screen: 'compare', title: 'lighthouse', lang: 'en', query: '?w=en%3Alighthouse', at: '2026-12-24T00:00:00Z' }]))
+	);
+	await open(page, '/en/across/', 'Add +');
+	hold = true;
+	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
+	const pop = page.getByRole('dialog');
+	const saved = page.getByRole('button', { name: 'lighthouse' });
+	if (!(await saved.isVisible())) await page.locator('#add-pop-saved').click();
+	await saved.click();
+	await pop.getByRole('button', { name: /العربية/ }).click();
+	const search = page.getByRole('combobox', { name: 'Search in Arabic' });
+	await expect(search).toBeVisible();
+	go();
+	await page.waitForTimeout(800);
+	await expect(search).toBeVisible();
+	await expect(page.getByRole('dialog', { name: /^Translate .* into:/ })).toHaveCount(0);
 });

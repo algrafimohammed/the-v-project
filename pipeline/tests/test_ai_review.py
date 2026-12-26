@@ -176,6 +176,17 @@ def test_validate_ai_catches_bad_rows(linked, tmp_path):
     assert any("not in data/linked" in e for e in errors)
 
 
+def test_validate_ai_lists_broken_lines_and_goes_on(linked, tmp_path):
+    from wordpipe.validate import validate_ai
+    out = tmp_path / "ai"
+    (out / "links").mkdir(parents=True)
+    (out / "links" / "ar-001.jsonl").write_text('{not json\n["a list"]\n{"concept":["x"]}\n{"concept":"wk_000000000000"}\n', encoding="utf-8")
+    (linked / "concepts-999.jsonl").write_text('{not json\nnull\n', encoding="utf-8")
+    errors, _ = validate_ai(out, linked)
+    assert {e.split(":")[1] for e in errors} == {"1", "2", "3", "4"} and any("not valid JSON" in e for e in errors)
+    assert [e for e in errors if "not in data/linked" in e] == ["ai/links/ar-001.jsonl:4: its concept is not in data/linked (run ai-decide again)"]
+
+
 def test_runs_resume_and_ask_nothing_twice(linked, tmp_path):
     out = tmp_path / "ai"
     _run(linked, out, Mock("gemini"), Mock("workers"), limit=1)

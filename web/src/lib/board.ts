@@ -1,4 +1,5 @@
 import { LOCALES, type Lang } from './i18n';
+import { nowIds } from './ids';
 import { adjacency, cliques, MAX_GROUP, overlaps, swallows, type Circle } from './canvas';
 
 /**
@@ -38,34 +39,58 @@ export const ADDS: Record<Screen, Kind> = { compare: 'w', across: 'a', meaning: 
 export const PATHS: Record<Screen, string> = { compare: '', across: 'across/', meaning: 'meaning/', canvas: 'canvas/' };
 
 const isLang = (l: string | null | undefined): l is Lang => !!l && (LOCALES as readonly string[]).includes(l);
-const list = (v: string | null) => (v ?? '').split(',').filter(Boolean);
+
+/**
+ * The ids in one part of an address. A few words have commas of their own ("en:Washington, D.C."), which an
+ * address gives like the commas between ids, so a piece that starts no id belongs to the one before it. A word's
+ * id starts with its language; a meaning only one word has starts with that word's id and ends after two |.
+ */
+function idsIn(v: string | null, meanings = false): string[] {
+	const ofWord = (id: string | undefined) => !!id && /^[a-z]{2}:/.test(id);
+	const out: string[] = [];
+	for (const piece of (v ?? '').split(',').filter(Boolean)) {
+		const last = out.at(-1);
+		if (ofWord(last) && (meanings ? !last!.includes('|') : !ofWord(piece))) out[out.length - 1] += `,${piece}`;
+		else out.push(piece);
+	}
+	return out;
+}
 
 /**
  * The circles in a canvas address: "w=" words, "x=" words across ("id~lang"), "c=" meanings.
  * Older addresses still open: "?a=&b=" on compare, and "?w=&l=" (one word across) on the across screen.
  */
 export function parseBoard(search: string | Pick<URLSearchParams, 'get' | 'has'>, screen: Screen): Ref[] {
-	const p = typeof search === 'string' ? new URLSearchParams(search) : search;
+	const seen = new Set<string>();
+	return refsIn(typeof search === 'string' ? new URLSearchParams(search) : search, screen).flatMap((was) => {
+		const r = { ...was, id: nowIds(was.id) };
+		// Two readings of one spelling were two circles: they are one word now.
+		if (r.id !== was.id && seen.has(refKey(r))) return [];
+		seen.add(refKey(r));
+		return [r];
+	});
+}
+
+function refsIn(p: Pick<URLSearchParams, 'get' | 'has'>, screen: Screen): Ref[] {
 	if (screen === 'across' && p.has('l') && p.has('w') && !p.has('x')) {
-		const id = list(p.get('w'))[0];
+		const id = idsIn(p.get('w'))[0];
 		const l = p.get('l');
 		return id ? [{ kind: 'a', id, l: isLang(l) ? l : undefined }] : [];
 	}
 	const out: Ref[] = [];
-	const w = list(p.get('w'));
+	const w = idsIn(p.get('w'));
 	if (w.length) out.push(...w.map((id) => ({ kind: 'w' as const, id })));
 	else for (const id of [p.get('a'), p.get('b')]) if (id) out.push({ kind: 'w', id });
-	for (const v of list(p.get('x'))) {
+	for (const v of idsIn(p.get('x'))) {
 		const i = v.lastIndexOf('~');
 		const id = i > 0 ? v.slice(0, i) : v;
 		const l = i > 0 ? v.slice(i + 1) : null;
 		out.push({ kind: 'a', id, l: isLang(l) ? l : undefined });
 	}
-	for (const id of list(p.get('c'))) out.push({ kind: 'c', id });
+	for (const id of idsIn(p.get('c'), true)) out.push({ kind: 'c', id });
 	return out;
 }
 
-/** The address of a canvas: words, then words across, then meanings. */
 /** What the tip on an empty canvas offers to try (words for a meaning take theirs from the data). */
 export const EXAMPLES: Partial<Record<Screen, Ref[]>> = {
 	compare: [{ kind: 'w', id: 'en:eye' }, { kind: 'w', id: 'ar:عين' }],
@@ -73,6 +98,7 @@ export const EXAMPLES: Partial<Record<Screen, Ref[]>> = {
 	across: [{ kind: 'a', id: 'ar:عين' }]
 };
 
+/** The address of a canvas: words, then words across, then meanings. */
 export function boardQuery(refs: Ref[]): string {
 	const enc = encodeURIComponent;
 	const parts: string[] = [];

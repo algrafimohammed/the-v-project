@@ -44,10 +44,9 @@ ENTRY = {
     "required": ["id", "lang", "lemma", "pos", "kind"],
     "additionalProperties": False,
     "properties": {
-        "id": {"type": "string", "pattern": r"^(ar|en|it|fa):[^:]+(:[0-9]+)?$"},
+        "id": {"type": "string", "pattern": r"^(ar|en|it|fa):[^:]+$"},
         "lang": LANG,
         "lemma": TEXT,
-        "homograph": {"type": "integer", "minimum": 1},
         "vocalized": TEXT,
         "translit": TEXT,
         "pos": {"enum": ["noun", "verb", "adjective", "adverb", "preposition", "particle", "interjection", "phrase"]},
@@ -69,6 +68,7 @@ LINK = {
         "concept": {"type": "string"},
         "rank": {"type": "integer", "minimum": 1},
         "pos": ENTRY["properties"]["pos"],
+        "vocalized": TEXT,
         "tags": {
             "type": "object",
             "additionalProperties": False,
@@ -89,10 +89,11 @@ LINK = {
         "confidence": {"type": "number", "minimum": 0, "maximum": 1},
         "review": {
             "type": "object",
+            "required": ["by", "date"],
             "additionalProperties": False,
             "properties": {
-                "by": {"type": "string"},
-                "date": {"type": "string"},
+                "by": TEXT,
+                "date": TEXT,
                 "votes": {"type": "array", "items": {"type": "object"}},
                 "note": {"type": "string"},
             },
@@ -207,6 +208,7 @@ AI_TRANSLATION = {
     "additionalProperties": False,
     "properties": {
         "key": _AI_KEY, "from": LANG, "text": {"type": "string", "minLength": 1, "maxLength": 300},
+        "pos": {"enum": ["noun", "verb"]},             # where the same text is a gloss of both
         "lang": LANG, "gloss": _TRANSLATED, "model": TEXT, "date": _DAY,
         "sig": _SIG,
         # a translation a checker mended: the text before, and every model that wrote it
@@ -237,6 +239,7 @@ AI_TRANSLATION_HELD = {
     "additionalProperties": False,
     "properties": {
         "key": _AI_KEY, "from": LANG, "text": {"type": "string", "minLength": 1, "maxLength": 300},
+        "pos": {"enum": ["noun", "verb"]},             # where the same text is a gloss of both
         "lang": LANG, "gloss": _TRANSLATED, "model": TEXT,
         "checker": TEXT, "reason": {"type": "string", "maxLength": 160},
         "better": _TRANSLATED,

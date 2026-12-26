@@ -19,7 +19,7 @@ WEB_DATA = REPO / "web" / "static" / "data"
 
 SCHEMA_SQL = """
 CREATE TABLE concepts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, gloss_ar TEXT, gloss_en TEXT, gloss_it TEXT, gloss_fa TEXT, status TEXT, sources TEXT);
-CREATE TABLE entries (id TEXT PRIMARY KEY, lang TEXT NOT NULL, lemma TEXT NOT NULL, homograph INTEGER, vocalized TEXT, translit TEXT, pos TEXT, kind TEXT, forms TEXT, variety TEXT);
+CREATE TABLE entries (id TEXT PRIMARY KEY, lang TEXT NOT NULL, lemma TEXT NOT NULL, vocalized TEXT, translit TEXT, pos TEXT, kind TEXT, forms TEXT, variety TEXT);
 CREATE TABLE links (entry TEXT NOT NULL REFERENCES entries(id), concept TEXT NOT NULL REFERENCES concepts(id), rank INTEGER, pos TEXT, tags TEXT, sources TEXT, status TEXT, confidence REAL, example TEXT, PRIMARY KEY (entry, concept));
 CREATE TABLE search (entry TEXT NOT NULL REFERENCES entries(id), key TEXT NOT NULL, compact TEXT NOT NULL, weight INTEGER NOT NULL);
 CREATE INDEX search_compact ON search(compact);
@@ -45,8 +45,8 @@ def _write_db(path: Path, concepts, entries, links) -> None:
     db.executemany("INSERT INTO concepts VALUES (?,?,?,?,?,?,?,?)", [
         (c["id"], c["kind"], c["gloss"]["ar"], c["gloss"]["en"], c["gloss"]["it"], c["gloss"]["fa"], c["status"], json.dumps(c["sources"], ensure_ascii=False))
         for c in concepts])
-    db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?)", [
-        (e["id"], e["lang"], e["lemma"], e.get("homograph"), e.get("vocalized"), e.get("translit"), e["pos"], e["kind"], json.dumps(e.get("forms", []), ensure_ascii=False), e.get("variety"))
+    db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?)", [
+        (e["id"], e["lang"], e["lemma"], e.get("vocalized"), e.get("translit"), e["pos"], e["kind"], json.dumps(e.get("forms", []), ensure_ascii=False), e.get("variety"))
         for e in entries])
     db.executemany("INSERT INTO links VALUES (?,?,?,?,?,?,?,?,?)", [
         (l["entry"], l["concept"], l["rank"], l["pos"], json.dumps(l.get("tags", {}), ensure_ascii=False), json.dumps(l["sources"], ensure_ascii=False), l["status"], l.get("confidence"), json.dumps(l.get("example"), ensure_ascii=False) if l.get("example") else None)
