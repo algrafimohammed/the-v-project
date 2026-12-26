@@ -36,6 +36,7 @@
 	import type { View } from '#lib/layout.ts';
 	import { bubbleFor, closedText, flattenSized, groupMeanings, openZoom, opensAt, scaleSized, sizeBubble, type Member, type SizedBubble } from '#lib/bubbles.ts';
 	import { declutter, enlarge, freeSpot, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
+	import { nowIds } from '#lib/ids.ts';
 	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
 	import { cardIdParts, cardKey, cardSize, CardState, clearOfCards, type CardItem } from '#lib/cards.svelte.ts';
 	import { prefs, addHref, type StoreKey } from '#lib/prefs.svelte.ts';
@@ -618,7 +619,7 @@
 		extrasLoaded = true;
 		// Opened from the Saved screen or a word card with an etymology to show: the canvas comes
 		// back as it was and the tree joins it in the middle.
-		const ety = screen === 'canvas' ? page.url.searchParams.get('ety') : null;
+		const ety = screen === 'canvas' ? nowIds(page.url.searchParams.get('ety') ?? '') : null;
 		// "Add to the study board" from a saved item: the board comes back as it was, and a click says where the item goes.
 		const place = screen === 'canvas' ? page.url.searchParams.get('place') : null;
 		const toPlace = place ? saved.get(place) : undefined;

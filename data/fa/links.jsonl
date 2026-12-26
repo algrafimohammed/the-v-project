@@ -106,9 +106,9 @@
 {"entry":"fa:تلخ","concept":"bitter_taste","rank":1,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
 {"entry":"fa:تلخ","concept":"painful","rank":2,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
 {"entry":"fa:تلخ","concept":"unsweetened","rank":3,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
-{"entry":"fa:گرم:1","concept":"hot_temp","rank":1,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
-{"entry":"fa:گرم:1","concept":"warm_welcome","rank":2,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
-{"entry":"fa:گرم:2","concept":"gram","rank":1,"pos":"noun","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
+{"entry":"fa:گرم","concept":"hot_temp","rank":1,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
+{"entry":"fa:گرم","concept":"warm_welcome","rank":2,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
+{"entry":"fa:گرم","concept":"gram","rank":3,"pos":"noun","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
 {"entry":"fa:سرد","concept":"cold_temp","rank":1,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
 {"entry":"fa:سرد","concept":"unfriendly","rank":2,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}
 {"entry":"fa:بزرگ","concept":"large","rank":1,"pos":"adjective","tags":{"usage":["everyday"]},"sources":[{"type":"ai","name":"Claude","date":"2026-12-17"}],"status":"proposed","confidence":0.9}

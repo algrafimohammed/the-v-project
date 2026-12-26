@@ -4,6 +4,7 @@
  * Opening one goes back to the screen it came from, as it was saved.
  */
 import type { Screen } from './board';
+import { nowIds } from './ids';
 import { keep } from './tabstore';
 
 export type SavedType = 'diagram' | 'canvas' | 'element' | 'etymology';
@@ -68,7 +69,7 @@ class Saved {
 	private read() {
 		try {
 			this.kept = localStorage.getItem(KEY);
-			this.items = JSON.parse(this.kept ?? '[]') as SavedItem[];
+			this.items = JSON.parse(nowIds(this.kept ?? '[]')) as SavedItem[];
 		} catch {
 			this.items = [];
 		}

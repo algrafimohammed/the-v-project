@@ -337,8 +337,7 @@
       "group": "world",
       "entries": {
         "ar": [
-          "ar:عالم:1",
-          "ar:عالم:2"
+          "ar:عالم"
         ],
         "en": [
           "en:world"
@@ -555,8 +554,7 @@
           "it:caldo"
         ],
         "fa": [
-          "fa:گرم:1",
-          "fa:گرم:2"
+          "fa:گرم"
         ]
       }
     },
@@ -796,8 +794,7 @@
       "group": "mother",
       "entries": {
         "ar": [
-          "ar:أم:1",
-          "ar:أم:2"
+          "ar:أم"
         ],
         "en": [
           "en:mother"

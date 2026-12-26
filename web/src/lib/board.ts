@@ -1,4 +1,5 @@
 import { LOCALES, type Lang } from './i18n';
+import { nowIds } from './ids';
 import { adjacency, cliques, MAX_GROUP, overlaps, swallows, type Circle } from './canvas';
 
 /**
@@ -45,7 +46,17 @@ const list = (v: string | null) => (v ?? '').split(',').filter(Boolean);
  * Older addresses still open: "?a=&b=" on compare, and "?w=&l=" (one word across) on the across screen.
  */
 export function parseBoard(search: string | Pick<URLSearchParams, 'get' | 'has'>, screen: Screen): Ref[] {
-	const p = typeof search === 'string' ? new URLSearchParams(search) : search;
+	const seen = new Set<string>();
+	return refsIn(typeof search === 'string' ? new URLSearchParams(search) : search, screen).flatMap((was) => {
+		const r = { ...was, id: nowIds(was.id) };
+		// Two readings of one spelling were two circles: they are one word now.
+		if (r.id !== was.id && seen.has(refKey(r))) return [];
+		seen.add(refKey(r));
+		return [r];
+	});
+}
+
+function refsIn(p: Pick<URLSearchParams, 'get' | 'has'>, screen: Screen): Ref[] {
 	if (screen === 'across' && p.has('l') && p.has('w') && !p.has('x')) {
 		const id = list(p.get('w'))[0];
 		const l = p.get('l');

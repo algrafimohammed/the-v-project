@@ -4,7 +4,7 @@
 	import { siteBase } from '#lib/base.ts';
 	import { goto } from '$app/navigation';
 	import { fill, t, type Locale } from '#lib/i18n.ts';
-	import { displayLemma } from '#lib/data.ts';
+	import { readAs } from '#lib/data.ts';
 	import { glossOf } from '#lib/db/pack.ts';
 	import { dictionaryNames, senseTagsByGroup, groupLabel, TAG_ROWS } from '#lib/tags.ts';
 	import { sourceUrl } from '#lib/cards.svelte.ts';
@@ -158,7 +158,8 @@
 	{#each sides as side (side.entry.id)}
 		{@const g = senseTagsByGroup(data, side.sense, locale)}
 		<div class="hc-part">
-			{#if sides.length > 1}<p class="who"><bdi class="hw" lang={side.entry.lang}>{displayLemma(side.entry)}</bdi></p>{/if}
+			<!-- Arabic is written alike for words read differently, so its word is always there, with the vowels it has here. -->
+			{#if sides.length > 1 || side.entry.lang === 'ar'}<p class="who"><bdi class="hw" lang={side.entry.lang}>{readAs(side.entry, side.sense)}</bdi></p>{/if}
 			{#each TAG_ROWS as row, ri (ri)}
 				<ul class="tags" class:second={ri > 0} aria-label={row.map((grp) => groupLabel(data, grp, locale)).join(', ')}>
 					{#each row as grp (grp)}

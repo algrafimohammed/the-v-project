@@ -1,7 +1,9 @@
 """The per-language downloads (publish.py), built from a small fixture instead of the full dictionaries."""
 import gzip
 import json
+import re
 import sqlite3
+from collections import defaultdict
 
 from wordpipe import publish
 from conftest import ROWS, write_jsonl
@@ -312,7 +314,7 @@ def test_a_word_takes_the_root_of_its_own_vowels_not_of_its_spelling():
 
 
 def _alike(d):
-    """Dictionary rows of words written alike, which the master data has as numbered entries."""
+    """Dictionary rows of words written alike, which are one word: عالَم and عالِم."""
     rows = {"ar": [
         {"w": "أم", "pos": "conj", "v": "أَمْ", "ety": "Univerbation of a and im.", "s": [{"g": "or"}]},
         {"w": "أم", "pos": "noun", "v": "أُمّ", "root": "ء م م", "ety": "From Proto-Semitic.", "s": [{"g": "mother"}]},
@@ -339,22 +341,50 @@ def _bucket_of(out, m, kind, key):
     return json.loads((out / "web" / "ety" / e["version"] / kind / f"{publish.bucket(key, e[kind]['count'])}.json").read_text(encoding="utf-8")).get(key)
 
 
-def test_each_word_written_alike_has_its_own_etymology(small_data, tmp_path):
+def test_words_written_alike_are_one_word_with_every_reading(small_data, tmp_path):
     _alike(small_data)
     m, out = build(small_data, tmp_path)
     firsts = lambda wid: [t["e"][0]["n"][0]["t"] for t in _bucket_of(out, m, "tb", wid) or []]
-    assert firsts("ar:أم:1") == ["*ʔimm-", "ء م م"]              # the noun, and the verb whose meanings it holds
-    assert firsts("ar:أم:2") == []                               # "or" has no tree, and doesn't borrow the mother's
-    assert firsts("ar:عالم:1") == ["עָלְמָא"] and firsts("ar:عالم:2") == ["ع ل م"]
-    assert firsts("fa:گرم:1") == ["*garmáh"] and firsts("fa:گرم:2") == ["gramme"]
-    # A tree that names one of them with its vowels leads to that one.
-    assert _bucket_of(out, m, "tb", "ar:عين")[0]["e"][0]["n"][0]["i"] == "ar:عالم:2"
-    # Its tabs are named by its own meanings, under the key the app asks for.
-    assert _bucket_of(out, m, "gl", "ar|عالم:2#noun") == ["scholar"] and _bucket_of(out, m, "gl", "ar|عالم:1#noun") == ["world"]
+    assert firsts("ar:أم") == ["*ʔimm-", "ء م م"] and firsts("ar:عالم") == ["עָלְמָא", "ع ل م"]
+    assert firsts("fa:گرم") == ["*garmáh", "gramme"]
+    # A tree that names one of them with its vowels leads to the word.
+    assert _bucket_of(out, m, "tb", "ar:عين")[0]["e"][0]["n"][0]["i"] == "ar:عالم"
+    assert _bucket_of(out, m, "gl", "ar|عالم#noun") == ["world", "scholar"]
     _, _, L, _ = publish.prepare(small_data, quiet=True)
-    said = lambda wid: L["ar"].words[wid].entry.get("etymology")
-    assert said("ar:أم:1") == "From Proto-Semitic." and said("ar:أم:2").startswith("Univerbation")
-    assert said("ar:عالم:1") == "Borrowed from Aramaic." and said("ar:عالم:2") is None
+    ar, fa = L["ar"].words, L["fa"].words
+    assert not [i for lg in L.values() for i in lg.words if re.search(r":\d+$", i)]
+    # Every reading's meanings are there, each with its own vowels, and the word itself has none.
+    read = lambda w: {s["concept"]: s.get("vocalized") for s in w.senses}
+    assert {"world": "عَالَم", "scholar": "عَالِم"}.items() <= read(ar["ar:عالم"]).items()
+    assert {"mother": "أُمّ", "or_question": "أَمْ"}.items() <= read(ar["ar:أم"]).items()
+    assert "أَمَّ" in read(ar["ar:أم"]).values() and not ar["ar:أم"].entry.get("vocalized")
+    assert {"hot_temp", "gram"} <= set(read(fa["fa:گرم"]))
+    # Both origins, each under its own reading; no one's sound; both Latin spellings are searched for.
+    assert ar["ar:أم"].entry["etymology"] == "أُمّ: From Proto-Semitic. أَمْ: Univerbation of a and im."
+    assert ar["ar:عالم"].entry["etymology"] == "عَالَم: Borrowed from Aramaic." and "ipa" not in ar["ar:عالم"].entry
+    assert set(ar["ar:عالم"].entry["forms"]) >= {"عوالم", "علماء"}
+    assert {"alam", "alim"} <= {k.replace("ʿ", "") for k in ar["ar:عالم"].keys}
+
+
+def _said(own, readings, shown="مَلَك", kinds={}):
+    """What the card of a noun's meaning says of ملك when dictionaries give it `own` vowels there, of these `readings`."""
+    from wordpipe.roots import _norm
+    w = publish.Word("ar:ملك", "ar", "ملك", {"vocalized": shown}, [{"concept": "c", "pos": "noun"}])
+    publish._say_readings(w, {"c": {_norm(v): v for v in own}}, {_norm(v): (v, {kinds.get(v, "noun")}) for v in readings}, defaultdict(int))
+    return w.senses[0].get("vocalized")
+
+
+def test_a_meaning_has_the_vowels_its_word_is_read_with_there():
+    three = ["مَلَك", "مَلِك", "مُلْك"]
+    assert _said(["مَلِك"], three) == "مَلِك"
+    assert _said(["مَلَكٌ"], three) is None                     # the entry's own, however it is written
+    assert _said([], three) == "ملك"                             # no dictionary says which: never a guess
+    assert _said([], three[:1]) is None                          # it has one reading only
+    assert _said(["مَلِك", "مُلْك"], three) == "مَلِك، مُلْك"      # dictionaries give the meaning to both
+    assert _said([], ["رَامِح", "رَامَحَ"], "رَامَحَ", {"رَامَحَ": "verb"}) == "رَامِح"   # the only noun of the two
+    # The vowels left out are not another reading; other vowels are, and so is a letter that isn't doubled.
+    assert _said([], ["تدنّى", "تَدَنَّى"], "تَدَنَّى") is None and _said(["تدنّى"], ["تدنّى", "تَدَنَّى"], "تَدَنَّى") is None
+    assert _said(["قَدْر"], ["قَدْر", "قَدَر"], "قَدَر") == "قَدْر" and _said(["أَمْ"], ["أُمّ", "أَمْ", "أَمَّ"], "أُمّ") == "أَمْ"
 
 
 def test_a_change_beside_the_entries_gives_a_new_version(small_data, tmp_path):

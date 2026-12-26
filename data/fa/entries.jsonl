@@ -36,8 +36,7 @@
 {"id":"fa:نمک","lang":"fa","lemma":"نمک","translit":"namak","pos":"noun","kind":"word"}
 {"id":"fa:شیرین","lang":"fa","lemma":"شیرین","translit":"širin","pos":"adjective","kind":"word"}
 {"id":"fa:تلخ","lang":"fa","lemma":"تلخ","translit":"talx","pos":"adjective","kind":"word"}
-{"id":"fa:گرم:1","lang":"fa","lemma":"گرم","homograph":1,"translit":"garm","pos":"adjective","kind":"word"}
-{"id":"fa:گرم:2","lang":"fa","lemma":"گرم","homograph":2,"translit":"geram","pos":"noun","kind":"word","forms":["گرم‌ها"]}
+{"id":"fa:گرم","lang":"fa","lemma":"گرم","translit":"garm / geram","pos":"adjective","kind":"word","forms":["گرم‌ها"]}
 {"id":"fa:سرد","lang":"fa","lemma":"سرد","translit":"sard","pos":"adjective","kind":"word"}
 {"id":"fa:بزرگ","lang":"fa","lemma":"بزرگ","translit":"bozorg","pos":"adjective","kind":"word","forms":["بزرگ‌تر"]}
 {"id":"fa:کوچک","lang":"fa","lemma":"کوچک","translit":"kučak","pos":"adjective","kind":"word","forms":["کوچک‌تر"]}
