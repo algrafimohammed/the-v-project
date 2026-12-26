@@ -177,8 +177,6 @@ export interface EtyState {
 	moved?: Record<string, { x: number; y: number } | { to: string }>;
 	/** Size, 1 = as built. */
 	s?: number;
-	/** Other trees this one is joined to: they scale together. */
-	links?: string[];
 }
 
 export type NodeKind = 'word' | 'form' | 'root' | 'stub' | 'more' | 'kin' | 'skip';

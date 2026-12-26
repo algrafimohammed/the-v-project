@@ -2,8 +2,9 @@ import { tick } from 'svelte';
 import { onServer } from './settings-store';
 
 export type CardKind = 'word' | 'meaning' | 'root';
-type Sizes = Partial<Record<CardKind, { w: number; h: number }>>;
-/** The size the person gave each kind of card, kept on this device; empty until they resize one. */
+/** How much larger than usual each kind of card is, 1 as built. */
+type Sizes = Partial<Record<CardKind, number>>;
+/** The size the person gave each kind of card, text and all, kept on this device; empty until they resize one. */
 class CardSize {
 	of = $state<Sizes>({});
 	/** Sizes being given in this tab, not kept yet. */
@@ -18,13 +19,18 @@ class CardSize {
 	}
 	private stored(): Sizes {
 		try {
-			return JSON.parse(localStorage.getItem('card-size') ?? '{}') ?? {};
+			// Before, a card's sides were kept instead; those say nothing of its text.
+			const got = JSON.parse(localStorage.getItem('card-size') ?? '{}') ?? {};
+			return Object.fromEntries(Object.entries(got).filter(([, z]) => typeof z === 'number' && z > 0));
 		} catch {
 			return {};
 		}
 	}
-	set(kind: CardKind, w: number, h: number) {
-		this.of[kind] = this.now[kind] = { w, h };
+	set(kind: CardKind, z: number) {
+		this.of[kind] = this.now[kind] = Math.round(Math.min(3, Math.max(0.5, z)) * 100) / 100;
+	}
+	z(kind: CardKind): number {
+		return this.of[kind] ?? 1;
 	}
 	keep() {
 		this.of = { ...this.stored(), ...this.now };
@@ -38,6 +44,11 @@ class CardSize {
 }
 export const cardSize = new CardSize();
 
+/** A card opens a little smaller on a canvas zoomed out and larger on one zoomed in, as what it is about is; always readable. */
+export const cardZoom = (k: number) => Math.min(1.35, Math.max(0.75, Math.sqrt(k)));
+/** A computer: a card shows all it says there. On a phone a long one scrolls. */
+export const roomy = () => typeof matchMedia !== 'undefined' && !matchMedia('(pointer: coarse), (max-width: 640px)').matches;
+
 /** What a card that stays on the canvas is about, and how it is drawn: kept with the canvas, so it is there without its circle. */
 export interface CardItem {
 	k: CardKind & ('word' | 'meaning');
@@ -49,7 +60,7 @@ export interface CardItem {
 	words?: string[];
 	/** World units for each of its own pixels: it is as large as it was when pressed open, at that zoom. */
 	s: number;
-	/** Its width, and its height once the person or the screen set one, in its own pixels. */
+	/** Its width, and on a phone the height the screen left it, in its own pixels. */
 	w: number;
 	h?: number;
 }
@@ -170,8 +181,13 @@ export class CardState {
 	constructor(
 		private stage: () => HTMLElement | undefined,
 		/** Screen point the card should face away from, for this item. */
-		private centreOf: (id: string, anchor: HTMLElement) => { x: number; y: number } | null
+		private centreOf: (id: string, anchor: HTMLElement) => { x: number; y: number } | null,
+		/** How large the card is to be at the zoom of now. */
+		private want: () => number = () => 1
 	) {}
+
+	/** How large it is: as wanted, or as much as the canvas has room for. */
+	z = $state(1);
 
 	#seen: HTMLElement | null = null;
 	#resize: ResizeObserver | null = null;
@@ -196,8 +212,11 @@ export class CardState {
 		const room = Math.max(an.top - st.top, within.bottom - an.bottom) - 18;
 		if (st.width < 600 && room > 220) stage.style.setProperty('--card-room', `${room}px`);
 		else stage.style.removeProperty('--card-room');
-		const w = card?.offsetWidth || 320;
-		const h = card?.offsetHeight || 200;
+		const w0 = card?.offsetWidth || 320;
+		const h0 = card?.offsetHeight || 200;
+		this.z = roomy() ? Math.max(0.5, Math.min(this.want(), (st.height - 16) / h0, (st.width - 16) / w0)) : 1;
+		const w = w0 * this.z;
+		const h = h0 * this.z;
 		this.pos = placeOutward(
 			an,
 			within,

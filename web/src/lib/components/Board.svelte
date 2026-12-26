@@ -36,10 +36,10 @@
 	} from '#lib/canvas.ts';
 	import type { View } from '#lib/layout.ts';
 	import { bubbleFor, closedText, flattenSized, groupMeanings, openZoom, opensAt, scaleSized, sizeBubble, type Member, type SizedBubble } from '#lib/bubbles.ts';
-	import { declutter, enlarge, freeSpot, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
+	import { declutter, enlarge, freeSpot, LEAST_TEXT, leaveZoom, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
 	import { nowIds } from '#lib/ids.ts';
 	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
-	import { cardIdParts, cardKey, cardSize, CardState, clearOfCards, type CardItem } from '#lib/cards.svelte.ts';
+	import { cardIdParts, cardKey, cardZoom, cardSize, CardState, clearOfCards, roomy, type CardItem } from '#lib/cards.svelte.ts';
 	import { prefs, addHref, type StoreKey } from '#lib/prefs.svelte.ts';
 	import { groupLabel, isHidden, keysInUse, lacksPicked, matchesPicked, prunePicked, senseTagsByGroup, tagLabel, TAG_GROUPS } from '#lib/tags.ts';
 	import type { Data, Entry, Sense } from '#lib/types.ts';
@@ -160,7 +160,8 @@
 	/** Shown under a word when IPA is on but no dictionary records one for it. */
 	const NO_IPA = '\u0000';
 	const PALETTE = ['var(--a)', 'var(--b)', 'var(--l-it)', 'var(--l-fa)', 'var(--both)'];
-	const MAX_WORDS = 5;
+	/** Words shown in one pocket of a word across; the meaning's card has them all. */
+	const MAX_WORDS = 12;
 	const EXAMPLE_MEANING_WORD = 'en:light';
 
 	let circles = $state<Item[]>([]);
@@ -220,7 +221,7 @@
 				const words = equivalents(data!, s.concept, l);
 				const width = (textWidth(text) ?? [...text].length * 7.6) * 0.95;
 				const wide = words.slice(0, MAX_WORDS).map((w) => (textWidth(displayLemma(w)) ?? [...displayLemma(w)].length * 9) * 1.27);
-				return { concept: s.concept, sense: s, words, width, wide, ...pocketSize(width, Math.min(MAX_WORDS, words.length) + (words.length > MAX_WORDS ? 1 : 0)) };
+				return { concept: s.concept, sense: s, words, width, wide, ...pocketSize(width, words.length > MAX_WORDS ? [...wide, 30] : wide) };
 			});
 		const text = displayLemma(e);
 		const guess = Math.sqrt(pockets.reduce((a, x) => a + (x.p + 7) ** 2, 0) * 1.4);
@@ -754,6 +755,8 @@
 	const stepK = $derived(zoomStep(settledK));
 
 	const WORD_MIN = 17;
+	/** How far the heading of a bubble stands out over its rim: kept free all around it. */
+	const HEAD_OUT = 18;
 	/** Size of a meaning's text at scale 1: the scripts written from the right are drawn a little larger. */
 	const textBase = $derived(rtl ? 16.5 : TEXT);
 
@@ -917,7 +920,7 @@
 				sortIn(b);
 				const sz = sizeBubble(b, 0, (k) => sizes.get(k) ?? { w: 120, h: 50 }, headText);
 				bubbleSized.set(b.id, sz);
-				items.push({ key: `b:${b.id}`, uids: [c.uid], w: sz.r * 2, h: sz.r * 2, lines: 1, first: true, round: true });
+				items.push({ key: `b:${b.id}`, uids: [c.uid], w: (sz.r + HEAD_OUT) * 2, h: (sz.r + HEAD_OUT) * 2, lines: 1, first: true, round: true });
 				info.set(`b:${b.id}`, { card: '', concept: '', text: '', sides: [], rank: rankIn(b), drop: 0 });
 			}
 		}
@@ -952,7 +955,7 @@
 					placed.push({ ...p, fs: s });
 					continue;
 				}
-				const sz = scaleSized(bubbleSized.get(p.key.slice(2))!, p.w / 2 / bubbleSized.get(p.key.slice(2))!.r);
+				const sz = scaleSized(bubbleSized.get(p.key.slice(2))!, p.w / 2 / (bubbleSized.get(p.key.slice(2))!.r + HEAD_OUT));
 				const uid = part.uids[0];
 				const e = shapes.get(uid)!.entry!;
 				const flat = flattenSized(sz, p.x, p.y);
@@ -1051,8 +1054,30 @@
 
 	/**
 	 * What shows at this zoom. Everything keeps its place; text too small to read is drawn larger where it
-	 * is, and what then has no room is left out, meanings tagged rare or old first.
+	 * is. While a circle or a diagram isn't wholly on the screen, all its meanings stay; farther out, what
+	 * then has no room is left out, meanings tagged rare or old first.
 	 */
+	/** Which things are linked, without where they are. */
+	const linkedKey = $derived(circles.map((c) => c.g ?? '').join());
+	/** For each circle, the zoom under which its meanings may start to leave: that of the whole diagram, and of what it is linked with. */
+	const leaveAt = $derived.by(() => {
+		const out = new Map<string, number>();
+		if (!model) return out;
+		void linkedKey;
+		const g = new Map(untrack(() => circles.map((c) => [c.uid, c.g] as const)));
+		const all = [...model.settled.values()];
+		const adj = adjacency(model.words);
+		const screen = { w: stageSize.w - 48, h: stageSize.h - 64 - (narrow ? 120 : 52) };
+		for (const c of all) {
+			if (out.has(c.uid)) continue;
+			const comp = new Set([c]);
+			for (const a of comp) for (const b of all) if (!comp.has(b) && ((g.get(a.uid) && g.get(a.uid) === g.get(b.uid)) || (a.kind === 'w' && b.kind === 'w' && adj(a.uid, b.uid)))) comp.add(b);
+			const z = leaveZoom([...comp], screen);
+			for (const a of comp) out.set(a.uid, z);
+		}
+		return out;
+	});
+
 	const lod = $derived.by((): WLod => {
 		const out: WLod = { labels: {}, bubbles: {}, words: {}, heads: {} };
 		if (!model) return out;
@@ -1081,7 +1106,8 @@
 				else if (b.text && !b.asMeaning) here.push({ ...b.label, w: b.label.w * enlarge(15.2 * b.fs, k), h: b.label.h * enlarge(15.2 * b.fs, k) });
 			}
 			const homes = new Map((gr.bubbles ?? []).map((b) => [b.key, b]));
-			const list = gr.labels.map((l) => ({ key: l.key, x: l.x, y: l.y, w: l.w, h: l.h, b: l.b, heading: l.heading, drop: l.drop, e: enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k) }));
+			const list = gr.labels.map((l) => ({ key: l.key, x: l.x, y: l.y, w: l.w, h: l.h, b: l.b, heading: l.heading, drop: l.drop, e: enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k), least: Math.max(1, LEAST_TEXT / ((l.entry ? 19 : textBase) * (l.fs ?? 1) * k)) }));
+			const whole = gr.key.split('+').every((u) => k < (leaveAt.get(u) ?? 0));
 			const shut = (l: (typeof list)[number]) => !!l.b && !out.bubbles[l.b].open;
 			// The headings of open bubbles first: they name what is under them.
 			const order = [...list.filter((l) => l.heading), ...list.filter((l) => !l.heading).sort(byKeeping)].filter((l) => !shut(l));
@@ -1089,8 +1115,8 @@
 				if (l.heading) return true;
 				const home = l.b ? homes.get(l.b) : undefined;
 				return home ? inRegion(x, y, w * 0.9, h * 0.8, [{ uid: 'b', x: home.x, y: home.y, r: home.r }], [], -3) : inRegion(x, y, w * 0.9, h * 0.8, gr.part.ins, gr.part.outs, -3);
-			});
-			for (const l of list) out.labels[l.key] = { e: l.e, out: !show.has(l.key) };
+			}, !whole);
+			for (const l of list) out.labels[l.key] = { e: show.get(l.key) ?? l.e, out: !show.has(l.key) };
 		}
 		return out;
 	});
@@ -1299,7 +1325,7 @@
 		circle: m.addKindCircle,
 		line: m.addKindLine
 	});
-	/** The Add button's words; with icons only (a choice in the settings) it shows just +. */
+	/** The Add button's words, whatever the settings say of the other buttons' names: only it says what a press adds. */
 	const addText = $derived(screen === 'canvas' ? `${kindLabel[chosen]} +` : adds === 'c' ? m.addMeaningPlus : m.addPlus);
 	let menuBtn: HTMLButtonElement | undefined = $state();
 
@@ -1378,17 +1404,15 @@
 			}
 			return { uid, ...r, x: prev?.x ?? 0, y: prev?.y ?? 0, s: prev?.s ?? 1, ...(prev?.g ? { g: prev.g } : {}) };
 		});
-		// Everything gets new names here, and what the things say of one another (links, moved meanings) follows them.
+		// Everything gets new names here, and what the things say of one another (moved meanings) follows them.
 		const names: Record<string, string> = {};
 		const rename = (id: string) => (names[id] ??= newUid());
 		from.forEach((c) => used.has(c.uid) && (names[c.uid] = twin.get(c.uid)!));
 		for (const e of lay?.extras ?? []) rename(e.uid);
-		const known = (id: string) => !!names[id];
 		const exAdded: Extra[] = (lay?.extras ?? []).map((e) => ({
 			...e,
 			uid: names[e.uid],
-			...(e.g ? { g: rename(e.g) } : {}),
-			...(e.ety?.links ? { ety: { ...e.ety, links: e.ety.links.filter(known).map((l) => names[l]) } } : {})
+			...(e.g ? { g: rename(e.g) } : {})
 		}));
 		for (const c of added) if (c.g) c.g = rename(c.g);
 		// Centred on the click, as the item was laid out.
@@ -1462,7 +1486,7 @@
 			if (linkPick) {
 				if (!tgt.closest('button, a')) onLink(uid);
 			} else {
-				selected = uid;
+				selected = linkFrom = uid;
 				lastPicked = `e:${uid}`;
 			}
 			return;
@@ -1471,6 +1495,7 @@
 		const s = stage.getBoundingClientRect();
 		if (!placing && !placingSaved) {
 			selected = linkPick ? null : bodyAt(worldPoint(ev.clientX, ev.clientY));
+			linkFrom = selected;
 			if (selected) lastPicked = `${circles.some((c) => c.uid === selected) ? 'c' : 'x'}:${selected}`;
 			return;
 		}
@@ -1504,6 +1529,7 @@
 		lastExtra = { uid, sized: patch.w !== undefined || patch.h !== undefined };
 		// Linked things follow: the same growth, or the same move.
 		if (!cur?.g) return;
+		if (cur.card && patch.card && patch.card.s !== cur.card.s) return scaleGroup(cur.g, new Set([uid]), patch.card.s / cur.card.s, cur);
 		scaleGroup(cur.g, new Set([uid]), f, cur);
 		// Dragged by one edge, its middle moves too, and they go with it.
 		if (box || patch.w === undefined) {
@@ -1567,11 +1593,16 @@
 	}
 	const inShape = (e: Extra, x: number, y: number) =>
 		e.kind === 'circle' ? ((x - e.x) / (e.w / 2)) ** 2 + ((y - e.y) / (e.h / 2)) ** 2 <= 1 : Math.abs(x - e.x) <= e.w / 2 && Math.abs(y - e.y) <= e.h / 2;
-	function startLinking() {
+	/** Starts with the thing the person has just pressed, if any. */
+	function startLinking(uid: string | null = null) {
 		card.close(false);
-		linkPick = [];
-		notice = m.linkPick(0);
+		linkPick = uid ? [...new Set([uid, ...insideOf(uid)])] : [];
+		notice = m.linkPick(linkPick.length);
 	}
+	/** The thing pressed last on the canvas, or reached with Tab: the link button is there while there is one. */
+	let linkFrom = $state<string | null>(null);
+	const linkable = $derived(canLink && !!linkFrom && (circles.some((c) => c.uid === linkFrom) || extras.some((e) => e.uid === linkFrom)));
+	const linkItem = (uid: string): CtxItem[] => (canLink ? [{ label: m.linkWith, run: () => startLinking(uid) }] : []);
 	/** Takes the picked things out of their groups; a group left with one thing is no group. */
 	function unlinkThem() {
 		if (!linkPick?.length) return;
@@ -1663,7 +1694,7 @@
 
 	/**
 	 * Puts a word's etymology on the canvas: a copy of the tree as the dictionary has it now, so
-	 * what the user changes stays theirs. From another tree it goes beside that one, joined to it.
+	 * what the user changes stays theirs. From another tree it goes beside that one, as large, and is its own from then on.
 	 */
 	async function spawnEty(wordId: string, title: string, from?: string) {
 		pendingEty = false;
@@ -1690,9 +1721,9 @@
 			x: Math.round(src ? src.x + src.w + 80 : at.x - EXTRA_SIZE.ety.w / 2),
 			y: Math.round(src ? src.y : at.y - EXTRA_SIZE.ety.h / 2),
 			...EXTRA_SIZE.ety,
-			ety: { word: wordId, lang: wordId.slice(0, 2) as Lang, title, trees: $state.snapshot(trees) as EtyState['trees'], n: 0, s: src?.ety?.s ?? 1, links: src ? [src.uid] : [] }
+			ety: { word: wordId, lang: wordId.slice(0, 2) as Lang, title, trees: $state.snapshot(trees) as EtyState['trees'], n: 0, s: src?.ety?.s ?? 1 }
 		};
-		extras = [...(src ? extras.map((x) => (x.uid === src.uid && x.ety ? { ...x, ety: { ...x.ety, links: [...(x.ety.links ?? []), e.uid] } } : x)) : extras), e];
+		extras = [...extras, e];
 		save();
 		say(fill(m.itemAdded, { a: fill(m.etyTitle, { w: title }) }));
 		// Once the tree has its size, the view takes it in.
@@ -1710,26 +1741,12 @@
 		return r ? { x: (r.width / 2 - view.x) / view.k, y: (r.height / 2 - view.y) / view.k } : { x: 0, y: 0 };
 	}
 
-	/** Trees joined by an arrow or spawned from one another grow and shrink together. */
+	/** A tree's own size; what the person linked it with grows by as much. */
 	function scaleEty(uid: string, s: number) {
-		const group = new Set([uid]);
-		let grew = true;
-		while (grew) {
-			grew = false;
-			for (const x of extras) {
-				if (!x.ety) continue;
-				const linked = group.has(x.uid) ? x.ety.links ?? [] : (x.ety.links ?? []).some((l) => group.has(l)) ? [x.uid] : [];
-				for (const l of linked)
-					if (!group.has(l)) {
-						group.add(l);
-						grew = true;
-					}
-			}
-		}
 		const was = extras.find((x) => x.uid === uid);
-		extras = extras.map((x) => (group.has(x.uid) && x.ety ? { ...x, ety: { ...x.ety, s } } : x));
-		// The trees joined to it have grown already.
-		if (was?.g && was.ety) scaleGroup(was.g, group, s / (was.ety.s ?? 1), was);
+		if (!was?.ety) return;
+		extras = extras.map((x) => (x.uid === uid && x.ety ? { ...x, ety: { ...x.ety, s } } : x));
+		if (was.g) scaleGroup(was.g, new Set([uid]), s / (was.ety.s ?? 1), was);
 		lastExtra = { uid, sized: true };
 	}
 
@@ -1871,8 +1888,8 @@
 		addPop?.openAt(x, y, addBtn);
 	}
 
-	/** A tree whose list was asked to move or resize it: the next drag on it does. */
-	let treeMode = $state<{ uid: string; mode: 'move' | 'size' } | null>(null);
+	/** A tree whose list was asked to move it: the next drag on it does, and its corners resize it. */
+	let treeMode = $state<{ uid: string } | null>(null);
 	const treeEls: Record<string, ReturnType<typeof EtymologyTree> | undefined> = $state({});
 	/** The tree under the pointer. The plane takes the pointer on a press, so a click between the steps names only the plane: there the boxes decide, the one drawn last first. */
 	function treeAt(ev: MouseEvent): string | null {
@@ -1894,17 +1911,17 @@
 	function treeItems(uid: string): CtxItem[] {
 		const x = extras.find((e): e is Extra & { ety: EtyState } => e.uid === uid && !!e.ety);
 		if (!x) return [];
-		const ask = (mode: 'move' | 'size') => () => {
+		const ask = () => {
 			selected = uid;
-			treeMode = { uid, mode };
-			notice = mode === 'move' ? m.etyMoveHint : m.etySizeHint;
+			treeMode = { uid };
+			notice = m.etyMoveHint;
 			// The arrow keys do it too, from the handle.
-			tick().then(() => stage?.querySelector<HTMLElement>(`[data-ety="${uid}"] ${mode === 'move' ? '.grip' : 'button.knob'}`)?.focus({ preventScroll: true }));
+			tick().then(() => stage?.querySelector<HTMLElement>(`[data-ety="${uid}"] .grip`)?.focus({ preventScroll: true }));
 		};
 		const g = groupOf(uid);
 		return [
-			{ label: m.etyMove, run: ask('move') },
-			{ label: m.etySize, run: ask('size') },
+			{ label: m.etyMove, run: ask },
+			...linkItem(uid),
 			{ label: m.saveShort, run: () => saveEty(uid) },
 			...(treeEls[uid]?.isChanged() ? [{ label: m.etyReset, run: () => treeEls[uid]?.reset() }] : []),
 			...(g && membersOf(g).length > 1 ? [{ label: m.saveGroup, run: () => saveGroup(g) }] : []),
@@ -2396,7 +2413,8 @@
 	let cardEl: HTMLElement | null = $state(null);
 	const card = new CardState(
 		() => stage,
-		(id) => centreOf(id)
+		(id) => centreOf(id),
+		() => cardZoom(view.k) * cardSize.z(activeWord ? 'word' : 'meaning')
 	);
 
 	/** Screen point at the middle of the circles an item belongs to, so its card opens facing away from them. */
@@ -2501,6 +2519,7 @@
 		card.close(false);
 		openedFrom.set(there.uid, el);
 		frontCard = there.uid;
+		lastPicked = `x:${there.uid}`;
 		await tick();
 		cardEls[there.uid]?.focus();
 		showCard(there.uid);
@@ -2521,7 +2540,7 @@
 	}
 
 	/** The card shown beside an item becomes a thing of the canvas, where it is on the screen and as large. */
-	async function keepCard(at: { x: number; y: number }, el: HTMLElement | null = card.anchor) {
+	async function keepCard(at: { x: number; y: number }, el: HTMLElement | null = card.anchor, z = card.z) {
 		const node = cardEl;
 		const about = activeWord
 			? { k: 'word' as const, id: activeWord.entry.id, ...(activeWord.sense ? { c: activeWord.sense.concept } : {}) }
@@ -2530,10 +2549,10 @@
 				: null;
 		if (!node || !about) return;
 		const body = node.querySelector('.hc-body');
-		const s = 1 / view.k;
+		const s = z / view.k;
 		const [w, h] = [node.offsetWidth, node.offsetHeight];
-		// Cut short by the screen, or sized by the person: it keeps that height and scrolls. Otherwise it grows with what it says.
-		const tall = !!cardSize.of[about.k] || (!!body && body.scrollHeight > body.clientHeight + 1);
+		// Cut short by a phone's screen: it keeps that height and scrolls. On a computer it is as tall as what it says.
+		const tall = !roomy() && !!body && body.scrollHeight > body.clientHeight + 1;
 		const box = { x: (at.x - view.x) * s, y: (at.y - view.y) * s, w: w * s, h: h * s };
 		const seen = { x: (8 - view.x) * s, y: (8 - view.y) * s, w: (stageSize.w - 16) * s, h: (stageSize.h - 16) * s };
 		const spot = clearOfCards(box, cardItems, seen, 12 * s, 46 * s);
@@ -2548,6 +2567,8 @@
 		extras = [...extras, e];
 		card.close(false);
 		frontCard = e.uid;
+		// It has the focus: Delete is for it, not for the circle it was opened from.
+		lastPicked = `x:${e.uid}`;
 		if (el) openedFrom.set(e.uid, el);
 		save();
 		await tick();
@@ -2631,7 +2652,7 @@
 				if (el) items.push({ label: m.ctxDetails, run: () => pressCard(c.kind === 'c' ? 'k:' + uid : 'w:' + uid, el) });
 				if (e) items.push({ label: m.saveWord, run: () => saveWord(e) }, { label: fill(m.etyShowTree, { w: displayLemma(e) }), run: () => showEty(e) });
 				else if (c.kind === 'c') items.push({ label: m.saveMeaning, run: () => saveMeaning(c.id) });
-				items.push({ label: fill(m.removeItem, { a: circleName(c) }), run: () => remove(uid), danger: true });
+				items.push(...linkItem(uid), { label: fill(m.removeItem, { a: circleName(c) }), run: () => remove(uid), danger: true });
 			} else if (kind === 'e') {
 				ev.preventDefault();
 				selected = uid;
@@ -2640,7 +2661,7 @@
 				const x = extras.find((e) => e.uid === uid);
 				if (!x) return;
 				if (x.kind === 'note') items.push({ label: m.etySave, run: () => saveNote(uid) });
-				items.push({ label: fill(m.removeItem, { a: nameOfThing(uid) }), run: () => removeExtra(uid), danger: true });
+				items.push(...linkItem(uid), { label: fill(m.removeItem, { a: nameOfThing(uid) }), run: () => removeExtra(uid), danger: true });
 			}
 		} else if (single) {
 			return;
@@ -2657,14 +2678,14 @@
 		ev.preventDefault();
 		openCtx(px, py, items);
 	}
+	const insideStage = (x: number, y: number, el: HTMLElement) => ({ x: Math.max(8, Math.min(x, stage!.clientWidth - el.offsetWidth - 8)), y: Math.max(8, Math.min(y, stage!.clientHeight - el.offsetHeight - 8)) });
 	function openCtx(px: number, py: number, items: CtxItem[]) {
 		if (!stage || !items.length) return;
-		const s = stage.getBoundingClientRect();
 		card.close(false);
 		ctx = { x: px, y: py, items };
 		tick().then(() => {
 			// Kept inside the canvas, measured once drawn.
-			if (ctx && ctxEl) ctx = { ...ctx, x: Math.max(8, Math.min(px, s.width - ctxEl.offsetWidth - 8)), y: Math.max(8, Math.min(py, s.height - ctxEl.offsetHeight - 8)) };
+			if (ctx && ctxEl) ctx = { ...ctx, ...insideStage(px, py, ctxEl) };
 			ctxEl?.querySelector<HTMLElement>('button')?.focus();
 		});
 	}
@@ -2689,6 +2710,15 @@
 		const ro = new ResizeObserver(() => (stageSize = { w: el.clientWidth, h: el.clientHeight }));
 		ro.observe(el);
 		return () => ro.disconnect();
+	});
+	// A menu or a card that is open keeps inside the canvas when that gets smaller.
+	$effect(() => {
+		const { w, h } = stageSize;
+		if (!w || !h) return;
+		untrack(() => {
+			if (ctx && ctxEl) ctx = { ...ctx, ...insideStage(ctx.x, ctx.y, ctxEl) };
+			if (card.active) requestAnimationFrame(() => card.place());
+		});
 	});
 	const EDGE_MAX = 12;
 	const offscreen = $derived.by(() => {
@@ -2856,6 +2886,7 @@
 		if (plusAt && !tgt.closest('.plus-here')) plusAt = null;
 		// The item last pressed: the Delete key removes it.
 		lastPicked = tgt.closest?.('[data-pick]')?.getAttribute('data-pick') ?? null;
+		if (tgt.closest?.('.plane')) linkFrom = lastPicked?.slice(2) ?? null;
 		// The card pressed last lies over the others.
 		const pressed = tgt.closest?.('.card-host')?.getAttribute('data-pick')?.slice(2);
 		if (pressed) frontCard = pressed;
@@ -2918,7 +2949,12 @@
 	onclick={onstageclick}
 	onpointerover={(ev) => ev.pointerType !== 'touch' && lookAtMarks(ev)}
 	onpointerleave={() => (marksHere = [])}
-	onfocusin={(ev) => (ev.target as Element).matches(':focus-visible') && lookAtMarks(ev)}
+	onfocusin={(ev) => {
+		const tgt = ev.target as Element;
+		if (!tgt.matches(':focus-visible')) return;
+		lookAtMarks(ev);
+		if (tgt.closest('.plane')) linkFrom = tgt.closest('[data-pick]')?.getAttribute('data-pick')?.slice(2) ?? null;
+	}}
 	onfocusout={() => (marksHere = [])}
 	ontransitionend={() => card.active && card.place()}
 >
@@ -2998,8 +3034,8 @@
 							k={view.k}
 							view={{ x: view.x, y: view.y }}
 							selected={selected === e.uid}
-							mode={treeMode?.uid === e.uid ? treeMode.mode : null}
-							onmode={(mode) => (treeMode = mode ? { uid: e.uid, mode } : null)}
+							moving={treeMode?.uid === e.uid}
+							onmoved={() => (treeMode = null)}
 							source={etySource}
 							langs={prefs.shown(LOCALES)}
 							onchange={changeExtra}
@@ -3064,7 +3100,8 @@
 			id="card-panel"
 			item={card.active ?? ''}
 			onpin={card.hold}
-			ondrop={(at) => keepCard(at)}
+			ondrop={(at, z) => keepCard(at, card.anchor, z)}
+			z={card.z}
 			quick={keeping}
 			concept={activeMeaning.concept}
 			sides={activeMeaning.sides}
@@ -3088,7 +3125,8 @@
 			id="card-panel"
 			item={card.active ?? ''}
 			onpin={card.hold}
-			ondrop={(at) => keepCard(at)}
+			ondrop={(at, z) => keepCard(at, card.anchor, z)}
+			z={card.z}
 			quick={keeping}
 			entry={activeWord.entry}
 			sense={activeWord.sense}
@@ -3157,9 +3195,9 @@
 
 	<!-- Floating controls. Add stays last, the right-most, whatever is on the canvas. -->
 	<div class="controls" role="group" aria-label={m.controlsLabel} data-no-pan>
-		{#if circles.length + extras.length > 0}
-			<div class="cluster history">
-				<button type="button" class="ctl icon only" aria-pressed={linkPick !== null} disabled={!canLink && linkPick === null} onclick={() => (linkPick ? (linkPick = null) : startLinking())} aria-label={m.linkStart}>
+		{#if linkable || linkPick}
+			<div class="cluster history" transition:pop={{ from: 'top' }}>
+				<button type="button" class="ctl icon only" aria-pressed={linkPick !== null} onclick={() => (linkPick ? (linkPick = null) : startLinking(linkFrom))} aria-label={m.linkStart}>
 					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 						<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 					</svg>
@@ -3185,18 +3223,18 @@
 		{/if}
 		<div class="cluster">
 			{#if circles.length || extras.length}
-				<button type="button" class="ctl icon only" class:done={boardSaved} aria-pressed={boardSaved} onclick={saveBoard} aria-label={boardSaved ? m.savedState : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}>
-					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-						<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill={boardSaved ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-					</svg>
-					<span class="lbl">{boardSaved ? m.saved : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}</span>
-				</button>
 				{#if !single}<button type="button" class="ctl icon only" onclick={clearAll} aria-label={m.clearPlane}>
 					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 						<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 					</svg>
 					<span class="lbl">{m.clearPlane}</span>
 				</button>{/if}
+				<button type="button" class="ctl icon only" class:done={boardSaved} aria-pressed={boardSaved} onclick={saveBoard} aria-label={boardSaved ? m.savedState : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}>
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+						<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill={boardSaved ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+					</svg>
+					<span class="lbl">{boardSaved ? m.saved : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}</span>
+				</button>
 				{#if listable}<button type="button" class="ctl icon" bind:this={listBtn} aria-pressed={listMode} onclick={toggleList}>
 					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 						<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
@@ -3231,10 +3269,8 @@
 					onclick={openAdd}
 					disabled={!data}
 					aria-haspopup={screen === 'canvas' ? undefined : 'dialog'}
-					aria-label={look.buttonWords === 'none' ? addText : undefined}
-					title={look.buttonWords === 'none' ? addText : undefined}
 				>
-					<span class="lbl-main">{look.buttonWords === 'none' ? '+' : addText}</span>
+					<span class="lbl-main">{addText}</span>
 				</button>
 				{#if screen === 'canvas'}
 					<button
@@ -3262,19 +3298,21 @@
 			</div>
 		{/if}
 		{#if filterOpen && filterKeys && data}
-			<div id="filter-panel" transition:pop={{ from: 'top right' }} class="popover filter-wrap" role="group" aria-labelledby="filter-title" dir={ldir}>
+			<div id="filter-panel" transition:pop={{ from: 'top right' }} class="popover filter-wrap sort-panel" style="--room: {stageSize.w}px; --tall: {stageSize.h}px" role="group" aria-labelledby="filter-title" dir={ldir}>
 				<div class="filter-top">
-					<p id="filter-title" class="popover-title">{filterMode === 'hide' ? m.filterByHide : m.filterBy}</p>
-					<label class="filter-switch">
-						<span>{m.filterHide}</span>
-						<input type="checkbox" role="switch" class="switch" checked={filterMode === 'hide'} onchange={(ev) => (filterMode = ev.currentTarget.checked ? 'hide' : 'only')} />
-					</label>
-				</div>
-				<button type="button" class="drop-rare" aria-pressed={dropRare} disabled={!dropRare && !allSenses.some((s) => isHidden(s, RARE))} title={m.dropRareHelp} aria-describedby="drop-rare-help" onclick={() => (dropRare = !dropRare)}>
+					<p id="filter-title" class="sr-only">{m.filterTitle}</p>
+					<div class="two" role="radiogroup" aria-labelledby="filter-title">
+						{#each [['only', m.filterShow], ['hide', m.filterDrop]] as [v, text] (v)}
+							<label class:on={filterMode === v}><input type="radio" name="filter-mode" value={v} checked={filterMode === v} onchange={() => (filterMode = v as typeof filterMode)} />{text}</label>
+						{/each}
+					</div>
+								<button type="button" class="drop-rare" aria-pressed={dropRare} disabled={!dropRare && !allSenses.some((s) => isHidden(s, RARE))} title={m.dropRareHelp} aria-describedby="drop-rare-help" onclick={() => (dropRare = !dropRare)}>
 					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h10M4 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M16.5 14.5l4 4M20.5 14.5l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
 					{m.dropRare}
 				</button>
 				<p id="drop-rare-help" class="sr-only">{m.dropRareHelp}</p>
+				</div>
+				<div class="fgroups">
 				{#each TAG_GROUPS as g (g)}
 					{#if filterKeys[g].length}
 						<fieldset class="fgroup">
@@ -3290,6 +3328,7 @@
 						</fieldset>
 					{/if}
 				{/each}
+				</div>
 				{#if picked.size || dropRare}
 					<p class="filter-status">
 						<span>{m.hidden(hiddenCount)}</span>
@@ -3361,7 +3400,7 @@
 	{/if}
 	{#if treeMode}
 		<p class="pill place-hint" data-no-pan dir={ldir}>
-			<span>{treeMode.mode === 'move' ? m.etyMoveHint : m.etySizeHint}</span>
+			<span>{m.etyMoveHint}</span>
 			<button type="button" class="btn" onclick={() => (treeMode = null)}>{m.placeCancel}</button>
 		</p>
 	{/if}

@@ -30,9 +30,9 @@ describe('the controls on the canvas', () => {
 
 describe('the size of a card', () => {
 	it('is kept for its own kind only', () => {
-		cardSize.set('word', 400, 500);
+		cardSize.set('word', 1.2);
 		cardSize.keep();
 		expect(cardSize.of.meaning).toBeUndefined();
-		expect(JSON.parse(kept.get('card-size')!)).toEqual({ word: { w: 400, h: 500 } });
+		expect(JSON.parse(kept.get('card-size')!)).toEqual({ word: 1.2 });
 	});
 });

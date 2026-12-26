@@ -128,6 +128,7 @@
 <script lang="ts">
 	import { fill, LOCALE_DIR, t, type Lang as L, type Locale } from '#lib/i18n.ts';
 	import { displayLemma } from '#lib/data.ts';
+	import { roomy } from '#lib/cards.svelte.ts';
 	import { knobSize, MAX_SCALE } from '#lib/canvas.ts';
 	import Gloss from './Gloss.svelte';
 	import Marker from './Marker.svelte';
@@ -252,6 +253,8 @@
 	}
 
 	/* ---- Hold a meaning, then drag it to a better place in its part of the diagram ---- */
+	/** On a phone meanings stay where they are: a finger on one moves the canvas, as anywhere else on it. */
+	const still = !roomy();
 	const HOLD_MS = 350;
 	type Hold = { key: string; pid: number; gx: number; gy: number; sx: number; sy: number; ox: number; oy: number; on: boolean; t: ReturnType<typeof setTimeout> };
 	let hold: Hold | null = null;
@@ -261,7 +264,7 @@
 	let swallow = false;
 
 	function holdStart(g: WGroup, l: WLabel, ev: PointerEvent) {
-		if (!onlabelmove || l.heading || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+		if (!onlabelmove || l.heading || still || ev.pointerType === 'touch' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
 		// A second finger is a pinch, not a hold.
 		if (hold && hold.pid !== ev.pointerId) return holdCancel();
 		const el = ev.currentTarget as HTMLElement;
@@ -468,12 +471,18 @@
 				class:out={v?.out}
 				style="transform: translate({p.x - l.w / 2 - g.ox}px, {p.y - l.h / 2 - g.oy}px) scale({v?.e ?? 1}); width: {l.w}px; height: {l.h}px; --lines: {l.lines}; --fs: {l.fs ?? 1}"
 				onpointerdown={(ev) => holdStart(g, l, ev)}
-				oncontextmenu={(ev) => hold && ev.preventDefault()}
+				oncontextmenu={(ev) => {
+					// A finger held on a meaning opens no menu.
+					if (!hold && !still) return;
+					ev.preventDefault();
+					ev.stopPropagation();
+				}}
 			>
 				{#if l.entry}
 					<button
 						type="button"
 						class="meaning word"
+						data-pan={still || undefined}
 						class:active={active === l.card}
 						lang={l.entry.lang}
 						aria-expanded={active === l.card || !!kept(l.card)}
@@ -485,6 +494,7 @@
 					<button
 						type="button"
 						class="meaning"
+						data-pan={still || undefined}
 						class:active={active === l.card}
 						class:shared={l.sides.length > 1}
 						data-key={l.key}
@@ -517,6 +527,7 @@
 					<button
 						type="button"
 						class="pk-item pk-gloss"
+						data-pan={still || undefined}
 						class:active={active === pid}
 						data-concept={pk.concept}
 						aria-expanded={active === pid || !!kept(pid)}
@@ -525,12 +536,14 @@
 						{...events(pid)}><span class="pk-t"><Gloss text={pk.gloss} {locale} lang={pk.glang} />{#each pk.marks ?? [] as mk (mk)}<Marker kind={mk} {locale} quiet />{/each}</span></button
 					>
 					{#if pk.words.length}
-						<ul class="pk-words" aria-label={c.target ? m.langName[c.target.value] : undefined}>
+						<!-- Commas as the words' own language writes them; the list itself says where each word ends. -->
+						<ul class="pk-words" style="--sep: '{c.target && LOCALE_DIR[c.target.value] === 'rtl' ? '،' : ','}'" dir={c.target ? LOCALE_DIR[c.target.value] : undefined} aria-label={c.target ? m.langName[c.target.value] : undefined}>
 							{#each pk.words as w, wi (w.card)}
-								<li class:late={wi >= pk.text.words}>
+								<li class:late={wi >= pk.text.words} class:last={wi === Math.min(pk.text.words, pk.words.length) - 1 && !(pk.more && pk.text.words >= pk.words.length)}>
 									<button
 										type="button"
 										class="pk-item pk-word"
+										data-pan={still || undefined}
 										class:active={active === w.card}
 										lang={w.entry.lang}
 										dir="auto"
@@ -991,8 +1004,11 @@
 	}
 	.pk-words {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: center;
+		width: calc(var(--wide) * 1.06);
+		max-width: 96%;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -1030,7 +1046,15 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 	}
+	.pk-words > li:not(.last, .more, .late)::after {
+		content: var(--sep) / '';
+		margin-inline-end: 0.3em;
+		font-size: var(--w);
+		line-height: 1.35;
+		color: var(--muted);
+	}
 	.pk-word {
+		padding-inline: 0;
 		font-size: var(--w);
 		font-weight: 700;
 		line-height: 1.35;

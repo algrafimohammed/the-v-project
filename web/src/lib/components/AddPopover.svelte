@@ -156,6 +156,8 @@
 		if (!box || typeof ResizeObserver === 'undefined') return;
 		const ro = new ResizeObserver(clampIntoView);
 		ro.observe(box);
+		// And when the canvas gets smaller.
+		if (box.offsetParent) ro.observe(box.offsetParent);
 		return () => ro.disconnect();
 	});
 

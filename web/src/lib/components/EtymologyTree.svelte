@@ -48,8 +48,8 @@
 		k,
 		view,
 		selected = false,
-		mode = null,
-		onmode,
+		moving = false,
+		onmoved,
 		source,
 		langs,
 		onchange,
@@ -73,9 +73,9 @@
 		view: { x: number; y: number };
 		/** Pressed: the frame, its bar and its corners show. */
 		selected?: boolean;
-		/** Move or Resize was chosen from the list: the next drag anywhere on the tree does it. */
-		mode?: 'move' | 'size' | null;
-		onmode?: (mode: 'move' | 'size' | null) => void;
+		/** Move was chosen from the list: the next drag anywhere on the tree moves it, one on a corner resizes it. */
+		moving?: boolean;
+		onmoved?: () => void;
 		source: EtymologySource;
 		/** The languages shown: kin words of others stay out. */
 		langs: Lang[];
@@ -84,9 +84,9 @@
 		onmeasure: (uid: string, w: number, h: number) => void;
 		oncommit: () => void;
 		onremove: (uid: string) => void;
-		/** A new size for this tree and every tree joined to it. */
+		/** A new size for this tree. */
 		onscale: (uid: string, s: number) => void;
-		/** Put another word's tree beside this one, joined to it. */
+		/** Put another word's tree beside this one. */
 		onspawn: (wordId: string, title: string, from: string) => void;
 		onsave: (uid: string) => void;
 		/** Saved on the Saved screen as it is now. */
@@ -419,7 +419,7 @@
 			if (Math.hypot(g.x - d.x, g.y - d.y) > 4) drop(d.d, g.x, g.y);
 			return;
 		}
-		if (mode) onmode?.(null);
+		if (moving) onmoved?.();
 		oncommit();
 	}
 
@@ -479,7 +479,7 @@
 	/* ---- The frame a pressed tree wears ---- */
 	let inner: HTMLElement | undefined = $state();
 	let barFocus = $state(false);
-	const framed = $derived((selected || barFocus) && !onlink);
+	const framed = $derived((selected || barFocus || moving) && !onlink);
 	const FRAME_TOP = 64;
 	const BAR_H = 46;
 	/** Above the tree, or at the top of the screen while the tree's top is out of view; as large on screen at every zoom. */
@@ -595,7 +595,7 @@
 	<!-- Always there for the keyboard and for screen readers; seen while the tree is picked. -->
 	<div
 		class="bar"
-		class:on={(framed && !mode) || !!onlink}
+		class:on={(framed && !moving) || !!onlink}
 		data-no-pan
 		role="group"
 		aria-label={fill(m.etyControls, { w: ety.title })}
@@ -895,15 +895,9 @@
 				{/if}
 			{/each}
 		{/if}
-		{#if mode}
-			<!-- Move or Resize from the list: the whole tree is the handle until one drag is done. -->
-			<div
-				class="shield {mode}"
-				data-no-pan
-				aria-hidden="true"
-				style="width: {layout.w * s}px; height: {layout.h * s}px"
-				onpointerdown={(ev) => (mode === 'move' ? startMove(ev) : startSize(0.5, 0.5, ev))}
-			></div>
+		{#if moving}
+			<!-- Move from the list: the whole tree is the handle until one drag is done. -->
+			<div class="shield" data-no-pan aria-hidden="true" style="width: {layout.w * s}px; height: {layout.h * s}px" onpointerdown={startMove}></div>
 		{/if}
 	{/if}
 </section>
@@ -1283,9 +1277,6 @@
 		touch-action: none;
 		border-radius: calc(var(--radius) * 1.5);
 		background: color-mix(in srgb, var(--accent) 10%, transparent);
-	}
-	.shield.size {
-		cursor: nwse-resize;
 	}
 	/* Which of the word's etymologies shows; it sits on the word itself. */
 	.which {

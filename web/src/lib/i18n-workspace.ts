@@ -129,8 +129,6 @@ export interface Workspace {
 	creditsDataLicense: string;
 	creditsLink: string;
 	targetAsk: string;
-	filterByHide: string;
-	filterHide: string;
 	/** Each marker's name and card line (src/lib/markers.ts). */
 	markers: Record<MarkerKind, MarkerText>;
 	/** Link on a card that shows the wording a translation came from. */
@@ -273,8 +271,6 @@ const en: Workspace = {
 	creditsDataLicense: "The words and meanings were selected from the sources above, rearranged and linked. The resulting word data is shared under",
 	creditsLink: "All sources and licenses",
 	targetAsk: "Translate {a} into:",
-	filterByHide: "Hide meanings with these tags",
-	filterHide: "Hide these",
 	look: {
 		buttonWords: { name: "Button names", help: "How much the buttons at the top right of the canvas say.", values: {"full": "All names", "some": "Some names", "none": "Icons only"} },
 		navLevel: { name: "Zoom buttons", help: "The zoom and recenter buttons at the bottom right.", values: {"full": "With zoom level", "some": "Small", "none": "Hidden"} },
@@ -423,8 +419,6 @@ const ar: Workspace = {
 	creditsDataLicense: "اختيرت الكلمات والمعاني من المصادر أعلاه وأُعيد ترتيبها وربطها، وتُنشر بيانات الكلمات الناتجة بترخيص",
 	creditsLink: "كل المصادر والرخص",
 	targetAsk: "ترجمة {a} إلى:",
-	filterByHide: "أخفِ المعاني التي تحمل هذه الوسوم",
-	filterHide: "أخفِ هذه",
 	look: {
 		buttonWords: { name: "أسماء الأزرار", help: "مقدار ما تعرضه الأزرار أعلى يمين اللوحة من كلمات.", values: {"full": "كل الأسماء", "some": "بعض الأسماء", "none": "أيقونات فقط"} },
 		navLevel: { name: "أزرار التكبير", help: "أزرار التكبير والتوسيط أسفل اليمين.", values: {"full": "مع نسبة التكبير", "some": "صغيرة", "none": "مخفية"} },
@@ -573,8 +567,6 @@ const it: Workspace = {
 	creditsDataLicense: "Parole e significati sono stati scelti dalle fonti qui sopra, riordinati e collegati. I dati risultanti sono condivisi con licenza",
 	creditsLink: "Tutte le fonti e le licenze",
 	targetAsk: "Tradurre {a} in:",
-	filterByHide: "Nascondi i significati con queste etichette",
-	filterHide: "Nascondi queste",
 	look: {
 		buttonWords: { name: "Nomi dei pulsanti", help: "Quanto dicono i pulsanti in alto a destra della tela.", values: {"full": "Tutti i nomi", "some": "Alcuni nomi", "none": "Solo icone"} },
 		navLevel: { name: "Pulsanti dello zoom", help: "I pulsanti di zoom e ricentra in basso a destra.", values: {"full": "Con il livello di zoom", "some": "Piccoli", "none": "Nascosti"} },
@@ -723,8 +715,6 @@ const fa: Workspace = {
 	creditsDataLicense: "واژه‌ها و معناها از منابع بالا برگزیده، بازآرایی و به هم پیوند داده شده‌اند. داده‌های واژگانیِ حاصل با این مجوز منتشر می‌شود:",
 	creditsLink: "همهٔ منابع و مجوزها",
 	targetAsk: "ترجمهٔ {a} به:",
-	filterByHide: "معناهای دارای این برچسب‌ها را پنهان کن",
-	filterHide: "این‌ها را پنهان کن",
 	look: {
 		buttonWords: { name: "نام دکمه‌ها", help: "دکمه‌های بالا سمت راست بوم چقدر نوشته نشان دهند.", values: {"full": "همهٔ نام‌ها", "some": "برخی نام‌ها", "none": "فقط نماد"} },
 		navLevel: { name: "دکمه‌های بزرگ‌نمایی", help: "دکمه‌های بزرگ‌نمایی و وسط‌چینی پایین سمت راست.", values: {"full": "با درصد بزرگ‌نمایی", "some": "کوچک", "none": "پنهان"} },
