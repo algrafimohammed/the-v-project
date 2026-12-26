@@ -48,6 +48,7 @@ export interface EtyManifest {
 	tb: { count: number };
 	kin: { count: number };
 	gl?: { count: number };
+	st?: { count: number };
 }
 
 /** Sources of etymologies other than Wiktionary: the short credit shown beside a tree, and the full one. */
@@ -58,6 +59,45 @@ export const ETY_SOURCES: Record<string, { short: string; full: string }> = {
 export const formKey = (l: string, t: string) => `${l}|${t.normalize('NFC')}`;
 /** The key a form's meanings and family are kept under (pipeline/wordpipe/etymology.py node_key). */
 export const keyOf = (f: Pick<EtyForm, 'l' | 't' | 'b'>) => formKey(f.l, f.b ?? f.t);
+
+/**
+ * How an earlier form is looked up: letters and digits alone, without marks, so "polio" finds poliō and
+ * "pel" finds *pel-. The build makes the same key (pipeline/wordpipe/publish.py step_key).
+ */
+export const stepKey = (text: string) =>
+	text
+		.normalize('NFKD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replace(/[^\p{L}\p{N}]/gu, '');
+
+/**
+ * The id of a tree that starts from an earlier form and not from one of the app's words: "~", its language,
+ * the form, and a word whose tree has it (none for an Arabic root, which the word lists know).
+ */
+export const stepId = (l: string, t: string, word = '') => `~${l}|${t}|${word}`;
+export function stepOfId(id: string): { l: string; t: string; word: string } | null {
+	if (!id.startsWith('~')) return null;
+	const [l, t, word = ''] = id.slice(1).split('|');
+	return l && t ? { l, t, word } : null;
+}
+/** Whether a tree's word is an Arabic root on its own. */
+export const isRootId = (id: string) => {
+	const s = stepOfId(id);
+	return !!s && s.l === 'ar' && !s.word;
+};
+
+/** An earlier form as the search shows it. */
+export interface StepHit {
+	l: string;
+	t: string;
+	/** A word whose tree has it. */
+	word: string;
+	/** How many trees have it. */
+	n: number;
+	r?: string;
+	g?: string;
+}
 
 const none = (): Record<string, unknown> => ({});
 
@@ -133,6 +173,38 @@ export class EtymologySource {
 		return b[key] as Meanings | undefined;
 	}
 
+	/** The earlier forms, of any language, that start as `text` does: an exact one first, then those in most trees. */
+	async steps(text: string, limit = 8): Promise<StepHit[]> {
+		const key = stepKey(text);
+		if (!key || !this.manifest()?.st) return [];
+		const three = key.slice(0, 3);
+		const b = await this.file((m) => `st/${bucketOf(three, m.st?.count ?? 1)}.json`).catch(none);
+		const rows = (b[three] as [string, string, string, number, (string | 0)?, string?][] | undefined) ?? [];
+		const got = rows.flatMap(([l, t, word, n, r, g]) => {
+			const keys = [stepKey(t), ...(r ? [stepKey(r)] : [])];
+			return keys.some((k) => k.startsWith(key)) ? [{ l, t, word, n, ...(r ? { r } : {}), ...(g ? { g } : {}), whole: keys.includes(key) }] : [];
+		});
+		return got.sort((a, b) => Number(b.whole) - Number(a.whole) || b.n - a.n).slice(0, limit).map(({ whole: _, ...x }) => x);
+	}
+
+	/** An earlier form with the steps before it, as a word's tree has it. */
+	async form(id: string): Promise<EtyForm | null> {
+		const s = stepOfId(id);
+		if (!s) return null;
+		const own: EtyForm = { l: s.l, t: s.t };
+		if (!s.word) return own;
+		let best: EtyForm | null = null;
+		const look = (steps: EtyStep[]) => {
+			for (const st of steps)
+				for (const f of st.n) {
+					if (f.l === s.l && f.t === s.t && (!best || (f.e?.length ?? 0) > (best.e?.length ?? 0))) best = f;
+					look(f.e ?? []);
+				}
+		};
+		for (const t of await this.trees(s.word)) look(t.e);
+		return best ?? own;
+	}
+
 	async names(): Promise<Record<string, string>> {
 		return (await this.file(() => 'names.json').catch(none)) as Record<string, string>;
 	}
@@ -158,9 +230,12 @@ export function languageName(code: string, locale: string, english: Record<strin
 
 /** What the user changed on one tree on the canvas; the tree itself is copied in at spawn. */
 export interface EtyState {
-	/** The word, e.g. "fa:مغازه". */
+	/** The word, e.g. "fa:مغازه", or an earlier form or a root of its own (stepId). */
 	word: string;
-	lang: Lang;
+	/** Its language: one of the app's, or any other for an earlier form. */
+	lang: string;
+	/** For an earlier form: how it is read, and what else the dictionary says of it. */
+	form?: EtyForm;
 	/** The word as shown. */
 	title: string;
 	/** The word's trees as they were when the user put it on the canvas: their own copy. */
@@ -529,7 +604,7 @@ export function branchOf(id: string, word: EtyForm, trees: EtyTree[], key: strin
 }
 
 /** True when a branch is drawn rather than listed: shorter ways first, then fewer of one language. */
-export function pickBranches(all: Branch[], max = 3): Branch[] {
+export function pickBranches(all: Branch[], max = 3, each = 2): Branch[] {
 	const sorted = [...all].sort((a, b) => a.path.length - b.path.length || a.id.localeCompare(b.id));
 	const out: Branch[] = [];
 	const langs = new Map<string, number>();
@@ -538,7 +613,7 @@ export function pickBranches(all: Branch[], max = 3): Branch[] {
 	for (const b of sorted) {
 		const l = b.id.slice(0, 2);
 		const first = b.path[0] ? keyOf(b.path[0].form) : b.id;
-		if ((langs.get(l) ?? 0) >= 2 || firsts.has(first)) continue;
+		if ((langs.get(l) ?? 0) >= each || firsts.has(first)) continue;
 		firsts.add(first);
 		out.push(b);
 		langs.set(l, (langs.get(l) ?? 0) + 1);

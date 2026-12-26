@@ -24,12 +24,31 @@ export function bestMatch(data: Data, from: Entry, lang: Lang): Entry | null {
 	return best?.e ?? null;
 }
 
-/** The form to show: vocalized Arabic where we have it. */
+/** Whether the word is read in more than one way, each with meanings of its own: عين is not one word but عَيْن and عَيَّنَ. */
+export const manyReadings = (e: Entry): boolean => e.senses.some((s) => s.vocalized && s.vocalized !== e.vocalized);
+
+/**
+ * The form to show for a word: vocalized Arabic where we have it. A word whose meanings are read in
+ * different ways is shown without vowels, as no one way is right for all of it; each meaning has its own.
+ */
 export function displayLemma(e: Entry): string {
-	return e.vocalized ?? e.lemma;
+	return e.vocalized && !manyReadings(e) ? e.vocalized : e.lemma;
 }
 
 /** The word as it is read when it has this meaning: ملك is مَلِك for "king" and مَلَك for "angel". */
 export function readAs(e: Entry, s: Sense): string {
-	return s.vocalized ?? displayLemma(e);
+	return s.vocalized ?? e.vocalized ?? e.lemma;
+}
+
+/** The word as it is read for a meaning, from the meaning's id. */
+export function readFor(e: Entry, concept: string): string {
+	const s = e.senses.find((x) => x.concept === concept);
+	return s ? readAs(e, s) : displayLemma(e);
+}
+
+/** Meanings of other words on the canvas that only name this one: "yes", a meaning of نعم, is the word yes too. */
+export function namedBy(e: Entry, others: Iterable<Entry>): Sense[] {
+	const out: Sense[] = [];
+	for (const o of others) if (o.id !== e.id) for (const s of o.senses) if (s.names === e.id && !out.some((x) => x.concept === s.concept)) out.push({ ...s, heads: undefined, isHead: undefined, vocalized: undefined });
+	return out;
 }

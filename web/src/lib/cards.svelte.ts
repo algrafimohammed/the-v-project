@@ -1,7 +1,8 @@
 import { tick } from 'svelte';
 import { onServer } from './settings-store';
+import type { EtyForm } from './etymology';
 
-export type CardKind = 'word' | 'meaning' | 'root';
+export type CardKind = 'word' | 'meaning' | 'root' | 'step';
 /** How much larger than usual each kind of card is, 1 as built. */
 type Sizes = Partial<Record<CardKind, number>>;
 /** The size the person gave each kind of card, text and all, kept on this device; empty until they resize one. */
@@ -49,11 +50,25 @@ export const cardZoom = (k: number) => Math.min(1.35, Math.max(0.75, Math.sqrt(k
 /** A computer: a card shows all it says there. On a phone a long one scrolls. */
 export const roomy = () => typeof matchMedia !== 'undefined' && !matchMedia('(pointer: coarse), (max-width: 640px)').matches;
 
+/** One step of an etymology as its card tells it. */
+export interface StepInfo {
+	form: Omit<EtyForm, 'e'>;
+	/** What it became, and what it came from: the word, its language and how the one passed to the other. */
+	outs: { t: string; l: string; kinds: string[] }[];
+	ins: { t: string; l: string; kinds: string[] }[];
+	/** What its own tree goes by, when it can have one. */
+	tree: string | null;
+	/** Where it is recorded, when that isn't Wiktionary. */
+	src?: string;
+}
+
 /** What a card that stays on the canvas is about, and how it is drawn: kept with the canvas, so it is there without its circle. */
 export interface CardItem {
-	k: CardKind & ('word' | 'meaning');
-	/** The word's id, or the meaning's. */
+	k: Exclude<CardKind, 'root'>;
+	/** The word's id, the meaning's, or a step's language and form. */
 	id: string;
+	/** For a step of an etymology: all it says. */
+	step?: StepInfo;
 	/** For a word opened from a meaning: that meaning. */
 	c?: string;
 	/** For a meaning: the words it was opened from. */
@@ -66,7 +81,7 @@ export interface CardItem {
 }
 /**
  * What an item of the canvas that opens a card stands for, from its id: "w:" and "k:" name a circle, "m:" a
- * meaning and its circles, "p:" a circle and a meaning, "v:" a circle, a meaning and a word. A meaning only
+ * meaning and its circles, "p:" a circle and a meaning, "v:" a circle, a meaning and a word, "s:" a tree and a step. A meaning only
  * one word has holds a | in its own id (en:eye|noun|16qldg0), so only the first and the last | part the id.
  */
 export function cardIdParts(id: string): { uids: string[]; concept?: string; word?: string } {

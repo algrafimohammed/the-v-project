@@ -5,6 +5,8 @@
 	import { cardSize, cardZoom, roomy, type CardItem } from '#lib/cards.svelte.ts';
 	import WordCard from './WordCard.svelte';
 	import MeaningCard from './MeaningCard.svelte';
+	import StepCard from './StepCard.svelte';
+	import type { EtymologySource } from '#lib/etymology.ts';
 
 	/**
 	 * A card the person pressed open: a thing of the canvas like a note, which moves and zooms with it
@@ -31,6 +33,8 @@
 		onsaveword,
 		wordSaved,
 		onety,
+		source,
+		onstep,
 		href,
 		onsavemeaning,
 		meaningSaved,
@@ -63,6 +67,9 @@
 		onsaveword: (e: Entry) => void;
 		wordSaved: (id: string) => boolean;
 		onety: (e: Entry) => void;
+		source: EtymologySource;
+		/** Opens the tree of a step of an etymology. */
+		onstep: (id: string, title: string) => void;
 		href: string | null;
 		onsavemeaning: (concept: string) => void;
 		meaningSaved: (id: string) => boolean;
@@ -137,6 +144,8 @@
 			onadd={onaddmeaning}
 			{onwords}
 		/>
+	{:else if c.k === 'step' && c.step}
+		<StepCard bind:this={shell} bind:card={node} {...shared} step={c.step} {source} onety={onstep} />
 	{:else if entry}
 		<WordCard
 			bind:this={shell}

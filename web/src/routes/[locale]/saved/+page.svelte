@@ -76,7 +76,7 @@
 		const key = storeOf(x.id);
 		prefs.forget(key);
 		if (x.type === 'etymology' && x.ety) {
-			const ex = { uid: 'e1', kind: 'ety', x: -EXTRA_SIZE.ety.w / 2, y: -EXTRA_SIZE.ety.h / 2, ...EXTRA_SIZE.ety, ety: { ...x.ety, links: [] } };
+			const ex = { uid: 'e1', kind: 'ety', x: -EXTRA_SIZE.ety.w / 2, y: -EXTRA_SIZE.ety.h / 2, ...EXTRA_SIZE.ety, ety: x.ety };
 			prefs.setLayout(key, { circles: [], lastUid: null, extras: [ex] });
 		} else if (x.kind === 'note') {
 			prefs.setLayout(key, { circles: [], lastUid: null, extras: [{ uid: 'n1', kind: 'note', x: 0, y: 0, ...EXTRA_SIZE.note, text: x.text ?? x.title }] });

@@ -12,6 +12,11 @@ export interface RoundText {
 	filterTitle: string;
 	filterShow: string;
 	filterDrop: string;
+	etyNotWritten: string;
+	etyPrev: string;
+	etyNext: string;
+	etyNotWrittenWhy: string;
+	etyFrom: string;
 }
 
 const en: RoundText = {
@@ -24,7 +29,12 @@ const en: RoundText = {
 	linkWith: 'Link with other things',
 	filterTitle: 'What to do with the meanings that have the ticked tags',
 	filterShow: 'Show only',
-	filterDrop: 'Hide'
+	filterDrop: 'Hide',
+	etyNotWritten: 'word not recorded',
+	etyPrev: 'Previous etymology',
+	etyNext: 'Next etymology',
+	etyNotWrittenWhy: 'The dictionary names this language as the source, but gives no word for it.',
+	etyFrom: 'from {w}'
 };
 
 const ar: RoundText = {
@@ -37,7 +47,12 @@ const ar: RoundText = {
 	linkWith: 'اربطه بعناصر أخرى',
 	filterTitle: 'ما يحدث للمعاني التي لها الوسوم المختارة',
 	filterShow: 'اعرض فقط',
-	filterDrop: 'أخفِ'
+	filterDrop: 'أخفِ',
+	etyNotWritten: 'الكلمة غير مدوّنة',
+	etyPrev: 'الأصل السابق',
+	etyNext: 'الأصل التالي',
+	etyNotWrittenWhy: 'يذكر القاموس هذه اللغة مصدرًا للكلمة، ولا يورد الكلمة نفسها.',
+	etyFrom: 'من {w}'
 };
 
 const it: RoundText = {
@@ -50,7 +65,12 @@ const it: RoundText = {
 	linkWith: 'Collega ad altri elementi',
 	filterTitle: 'Che cosa fare dei significati con le etichette scelte',
 	filterShow: 'Mostra solo',
-	filterDrop: 'Nascondi'
+	filterDrop: 'Nascondi',
+	etyNotWritten: 'parola non registrata',
+	etyPrev: 'Etimologia precedente',
+	etyNext: 'Etimologia successiva',
+	etyNotWrittenWhy: 'Il dizionario indica questa lingua come origine, ma non riporta la parola.',
+	etyFrom: 'da {w}'
 };
 
 const fa: RoundText = {
@@ -63,7 +83,12 @@ const fa: RoundText = {
 	linkWith: 'پیوند با چیزهای دیگر',
 	filterTitle: 'با معناهایی که برچسب‌های انتخاب‌شده را دارند چه شود',
 	filterShow: 'فقط نشان بده',
-	filterDrop: 'پنهان کن'
+	filterDrop: 'پنهان کن',
+	etyNotWritten: 'واژه ثبت نشده',
+	etyPrev: 'ریشهٔ قبلی',
+	etyNext: 'ریشهٔ بعدی',
+	etyNotWrittenWhy: 'فرهنگ این زبان را خاستگاه می‌داند، ولی خود واژه را نیاورده است.',
+	etyFrom: 'از {w}'
 };
 
 export const ROUND_TEXT: Record<Locale, RoundText> = { ar, en, it, fa };

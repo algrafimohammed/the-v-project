@@ -5,7 +5,7 @@
 	import { siteBase } from '#lib/base.ts';
 	import { browser } from '$app/env';
 	import { fill, LOCALES, LOCALE_DIR, num, t, type Lang, type Locale } from '#lib/i18n.ts';
-	import { displayLemma, equivalents } from '#lib/data.ts';
+	import { displayLemma, equivalents, namedBy, readFor } from '#lib/data.ts';
 	import { glossOf, isUnlinked } from '#lib/db/pack.ts';
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import {
@@ -39,7 +39,7 @@
 	import { declutter, enlarge, freeSpot, laidOut, type LaidOut, LEAST_TEXT, leaveZoom, stayPut, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
 	import { nowIds } from '#lib/ids.ts';
 	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
-	import { cardIdParts, cardKey, cardZoom, cardSize, CardState, clearOfCards, roomy, type CardItem } from '#lib/cards.svelte.ts';
+	import { cardIdParts, cardKey, cardZoom, cardSize, CardState, clearOfCards, roomy, type CardItem, type StepInfo } from '#lib/cards.svelte.ts';
 	import { prefs, addHref, type StoreKey } from '#lib/prefs.svelte.ts';
 	import { groupLabel, isHidden, keysInUse, lacksPicked, matchesPicked, prunePicked, senseTagsByGroup, tagLabel, TAG_GROUPS } from '#lib/tags.ts';
 	import type { Data, Entry, Sense } from '#lib/types.ts';
@@ -47,6 +47,7 @@
 	import BoardWorld, { type WBubble, type WCircle, type WGroup, type WLabel, type WLink, type WLod, type WPocket } from './BoardWorld.svelte';
 	import MeaningCard from './MeaningCard.svelte';
 	import WordCard from './WordCard.svelte';
+	import StepCard from './StepCard.svelte';
 	import AddPopover from './AddPopover.svelte';
 	import MeaningDialog from './MeaningDialog.svelte';
 	import ZoomBar from './ZoomBar.svelte';
@@ -57,7 +58,7 @@
 	import Extras, { byCorner, EXTRA_SIZE, extraBox, type Extra } from './Extras.svelte';
 	import CanvasCard from './CanvasCard.svelte';
 	import EtymologyTree from './EtymologyTree.svelte';
-	import type { EtyState } from '#lib/etymology.ts';
+	import { formKey, isRootId, stepOfId, type EtyState } from '#lib/etymology.ts';
 	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings } from '#lib/settings.svelte.ts';
 	import { saved, type SavedItem, type SavedPreview } from '#lib/saved.svelte.ts';
 	import Gloss from './Gloss.svelte';
@@ -220,7 +221,7 @@
 				const text = gloss(s.concept);
 				const words = equivalents(data!, s.concept, l);
 				const width = (textWidth(text) ?? [...text].length * 7.6) * 0.95;
-				const wide = words.slice(0, MAX_WORDS).map((w) => (textWidth(displayLemma(w)) ?? [...displayLemma(w)].length * 9) * 1.27);
+				const wide = words.slice(0, MAX_WORDS).map((w) => (textWidth(readFor(w, s.concept)) ?? [...readFor(w, s.concept)].length * 9) * 1.27);
 				return { concept: s.concept, sense: s, words, width, wide, ...pocketSize(width, words.length > MAX_WORDS ? [...wide, 30] : wide) };
 			});
 		const text = displayLemma(e);
@@ -683,7 +684,7 @@
 		untrack(() => {
 			const e = data?.entries.get(id);
 			pendingAt = treeSpot();
-			spawnEty(id, e ? displayLemma(e) : id.slice(3));
+			spawnEty(id, e ? displayLemma(e) : (stepOfId(id)?.t ?? id.slice(3)));
 		});
 	});
 
@@ -722,7 +723,8 @@
 					if (!mine || !e) return 0.3;
 					const a = new Set(visibleSenses(mine).map((s) => s.concept));
 					const b = visibleSenses(e).map((s) => s.concept);
-					return shareFor(b.filter((x) => a.has(x)).length, a.size, b.length);
+					const said = namedBy(mine, [e]).length + namedBy(e, [mine]).length;
+					return shareFor(b.filter((x) => a.has(x)).length + said, a.size, b.length);
 				};
 				const p = placeNew(words, r, last, share);
 				if (fits(p)) return p;
@@ -786,6 +788,7 @@
 		};
 		// Shared meanings: for each meaning, every common part of the word circles that have it.
 		const holders = new Map<string, { uid: string; entry: Entry; sense: Sense; rank: number }[]>();
+		const onCanvas = words.map((c) => shapes.get(c.uid)!.entry!);
 		for (const c of words) {
 			const e = shapes.get(c.uid)!.entry!;
 			e.senses.forEach((s, i) => {
@@ -794,6 +797,8 @@
 				list.push({ uid: c.uid, entry: e, sense: s, rank: rankOf(s, i) });
 				holders.set(s.concept, list);
 			});
+			// A meaning of another word here that says only this word is in both circles.
+			for (const s of namedBy(e, onCanvas)) if (shows(s)) holders.set(s.concept, [...(holders.get(s.concept) ?? []), { uid: c.uid, entry: e, sense: s, rank: 0 }]);
 		}
 		type It = RingItem & { uids: string[] };
 		const items: It[] = [];
@@ -818,7 +823,7 @@
 			const nth = new Map<string, number>();
 			for (const e of shapes.get(c.uid)!.words ?? []) {
 				const key = `${c.uid}|${e.id}`;
-				const text = displayLemma(e);
+				const text = readFor(e, concept);
 				const sense = e.senses.find((s) => s.concept === concept);
 				if (!sense) continue;
 				const n = nth.get(e.lang) ?? 0;
@@ -1234,13 +1239,15 @@
 			// Each meaning goes to the part of the diagram every circle that has it shares.
 			const order = words.map((x) => x.uid).filter((u) => comp.includes(u));
 			const holders = new Map<string, string[]>();
-			for (const u of order) for (const s of visibleSenses(entry(u))) holders.set(s.concept, [...(holders.get(s.concept) ?? []), u]);
+			const here2 = order.map(entry);
+			const all = new Map(order.map((u) => [u, [...visibleSenses(entry(u)), ...namedBy(entry(u), here2).filter(shows)]]));
+			for (const [u, ss] of all) for (const s of ss) holders.set(s.concept, [...(holders.get(s.concept) ?? []), u]);
 			const parts = new Map<string, { uids: string[]; items: ListDiagram['cols'][number]['items'] }>(order.map((u) => [u, { uids: [u], items: [] }]));
 			for (const [concept, uids] of holders)
 				for (const g of sharedParts(uids, placed)) {
 					const key = g.join('+');
 					if (!parts.has(key)) parts.set(key, { uids: g, items: [] });
-					const sides = g.map((u) => ({ entry: entry(u), sense: entry(u).senses.find((s) => s.concept === concept)! }));
+					const sides = g.map((u) => ({ entry: entry(u), sense: all.get(u)!.find((s) => s.concept === concept)! }));
 					parts.get(key)!.items.push({ concept, sides: sides.filter((x, i) => sides.findIndex((y) => y.entry.id === x.entry.id) === i) });
 				}
 			const pos = (us: string[]) => (us.reduce((a, u) => a + order.indexOf(u), 0) / us.length) * 2 - us.length * 0.01;
@@ -1491,7 +1498,7 @@
 		const tgt = ev.target as Element;
 		// A press anywhere on an etymology tree, a step of it included, picks the tree; while linking it joins or leaves the pick.
 		const uid = !placing && !placingSaved ? pressedTree(ev) : null;
-		if (uid && !tgt.closest('.bar, .card')) {
+		if (uid && !tgt.closest('.bar')) {
 			if (linkPick) {
 				if (!tgt.closest('button, a')) onLink(uid);
 			} else {
@@ -1714,7 +1721,10 @@
 			return;
 		}
 		say(m.etyLoading);
-		const trees = await etySource.trees(wordId).catch(() => null);
+		// An earlier form or a root, not one of the app's words: its tree is what lies before it, and its words are what grew from it.
+		const step = stepOfId(wordId);
+		const form = step ? await etySource.form(wordId).catch(() => null) : undefined;
+		const trees = step ? form && [{ p: [], e: form.e ?? [] }] : await etySource.trees(wordId).catch(() => null);
 		if (!trees) {
 			say(m.etyFailed);
 			return;
@@ -1730,7 +1740,7 @@
 			x: Math.round(src ? src.x + src.w + 80 : at.x - EXTRA_SIZE.ety.w / 2),
 			y: Math.round(src ? src.y : at.y - EXTRA_SIZE.ety.h / 2),
 			...EXTRA_SIZE.ety,
-			ety: { word: wordId, lang: wordId.slice(0, 2) as Lang, title, trees: $state.snapshot(trees) as EtyState['trees'], n: 0, s: src?.ety?.s ?? 1 }
+			ety: { word: wordId, lang: step?.l ?? wordId.slice(0, 2), title, ...(form ? { form: { ...form, e: undefined } } : {}), ...(isRootId(wordId) ? { open: ['w+'] } : {}), trees: $state.snapshot(trees) as EtyState['trees'], n: 0, s: src?.ety?.s ?? 1 }
 		};
 		extras = [...extras, e];
 		save();
@@ -1768,6 +1778,14 @@
 		return all.length ? { x: Math.max(...all) + 170 + w / 2, y } : null;
 	}
 
+	/** The Etymology button on a step's card: that step's own tree, to the right of everything here. */
+	function openStep(id: string, title: string) {
+		if (single) return goTree(id);
+		pendingAt = treeSpot();
+		card.close(false);
+		return spawnEty(id, title);
+	}
+
 	/** A word card's Etymology button: the tree joins this canvas, beside the word it was asked from. */
 	function showEty(e: Entry) {
 		if (single) return goTree(e.id);
@@ -1781,7 +1799,7 @@
 	const etySaveItem = (e: Extra & { ety: EtyState }) => ({
 		type: 'etymology' as const,
 		title: e.ety.title,
-		lang: e.ety.lang,
+		...((LOCALES as readonly string[]).includes(e.ety.lang) ? { lang: e.ety.lang as Lang } : {}),
 		screen: 'canvas' as const,
 		query: `?ety=${encodeURIComponent(e.ety.word)}`,
 		ety: $state.snapshot(e.ety)
@@ -1946,7 +1964,7 @@
 		if (!stage || placing || placingSaved || linkPick) return;
 		const uid = pressedTree(ev);
 		if (uid) {
-			if (tgt.closest('a, button:not(.form), .card, .hint, .bar')) return;
+			if (tgt.closest('a, button:not(.form), .hint, .bar')) return;
 			const s = stage.getBoundingClientRect();
 			selected = uid;
 			openCtx(ev.clientX - s.left, ev.clientY - s.top, treeItems(uid));
@@ -2420,10 +2438,10 @@
 	/* ---- Cards next to a word or a meaning ---- */
 
 	let cardEl: HTMLElement | null = $state(null);
-	const card = new CardState(
+	const card: CardState = new CardState(
 		() => stage,
 		(id) => centreOf(id),
-		() => cardZoom(view.k) * cardSize.z(activeWord ? 'word' : 'meaning')
+		() => cardZoom(view.k) * cardSize.z(activeWord ? 'word' : activeStep ? 'step' : 'meaning')
 	);
 
 	/** Screen point at the middle of the circles an item belongs to, so its card opens facing away from them. */
@@ -2487,6 +2505,13 @@
 		return null;
 	});
 
+	/** The step of an etymology whose card is open: "s:", the tree and the step. */
+	function stepFor(id: string): StepInfo | null {
+		const at = id.indexOf('|');
+		return id.startsWith('s:') ? (treeEls[id.slice(2, at)]?.stepOf(id.slice(at + 1)) ?? null) : null;
+	}
+	const activeStep = $derived(card.active ? stepFor(card.active) : null);
+
 	/* ---- Cards the person pressed open: things of the canvas until they delete them ---- */
 
 	const wordSaved = (id: string) => saved.has({ type: 'element', kind: 'word', title: '', screen: 'compare', query: boardQuery([{ kind: 'w', id }]) });
@@ -2501,6 +2526,7 @@
 	let keeping = $state(false);
 	function cardName(c: CardItem): string {
 		if (c.k === 'meaning') return gloss(c.id);
+		if (c.k === 'step') return c.step?.form.t || c.id.split('|')[0];
 		const e = data?.entries.get(c.id);
 		return e ? displayLemma(e) : c.id.slice(3);
 	}
@@ -2510,6 +2536,10 @@
 		const of = circles.find((c) => c.uid === uids[0]);
 		if (id.startsWith('w:')) return of ? cardKey({ k: 'word', id: of.id }) : null;
 		if (id.startsWith('k:')) return of ? cardKey({ k: 'meaning', id: of.id }) : null;
+		if (id.startsWith('s:')) {
+			const step = stepFor(id);
+			return step ? cardKey({ k: 'step', id: formKey(step.form.l, step.form.t) }) : null;
+		}
 		if (id.startsWith('v:')) return word ? cardKey({ k: 'word', id: word }) : null;
 		return concept ? cardKey({ k: 'meaning', id: concept }) : null;
 	}
@@ -2555,7 +2585,9 @@
 			? { k: 'word' as const, id: activeWord.entry.id, ...(activeWord.sense ? { c: activeWord.sense.concept } : {}) }
 			: activeMeaning
 				? { k: 'meaning' as const, id: activeMeaning.concept, words: activeMeaning.sides.map((x) => x.entry.id) }
-				: null;
+				: activeStep
+					? { k: 'step' as const, id: formKey(activeStep.form.l, activeStep.form.t), step: activeStep }
+					: null;
 		if (!node || !about) return;
 		const body = node.querySelector('.hc-body');
 		const s = z / view.k;
@@ -2640,7 +2672,7 @@
 	}
 	function oncontext(ev: MouseEvent) {
 		const tgt = ev.target as Element;
-		if (!stage || !tgt.closest('.plane') || tgt.closest('input, textarea, select, a, #card-panel, .card')) return;
+		if (!stage || !tgt.closest('.plane') || tgt.closest('input, textarea, select, a, #card-panel')) return;
 		// Text selected in a card: the browser's own menu, with Copy.
 		if (tgt.closest('.card-host') && onSelection(ev)) return;
 		const s = stage.getBoundingClientRect();
@@ -3047,6 +3079,12 @@
 							onmoved={() => (treeMode = null)}
 							source={etySource}
 							langs={prefs.shown(LOCALES)}
+							rootWords={async (root) => (await dictionary.root(root)).flatMap((w) => (w.id ? [w.id] : []))}
+							active={card.active?.startsWith(`s:${e.uid}|`) ? card.active.slice(e.uid.length + 3) : null}
+							kept={(step) => (keptCard(`s:${e.uid}|${step}`) ? `card-${keptCard(`s:${e.uid}|${step}`)!.uid}` : undefined)}
+							onshow={(step, el) => keptCard(`s:${e.uid}|${step}`) || card.show(`s:${e.uid}|${step}`, el)}
+							onhide={card.hideSoon}
+							onpin={(step, el) => pressCard(`s:${e.uid}|${step}`, el)}
 							onchange={changeExtra}
 							onmeasure={measureTree}
 							oncommit={commitExtra}
@@ -3087,6 +3125,8 @@
 							onsaveword={saveWord}
 							{wordSaved}
 							onety={showEty}
+							source={etySource}
+							onstep={openStep}
 							href={circles.some((c) => c.kind === 'c' && c.id === concept) ? null : meaningHref(concept)}
 							onsavemeaning={saveMeaning}
 							{meaningSaved}
@@ -3148,6 +3188,28 @@
 			onsave={saveWord}
 			isSaved={wordSaved(activeWord.entry.id)}
 			onety={showEty}
+			onclose={card.close}
+			onpointerenter={card.keep}
+			onpointerleave={card.hideSoon}
+		/>
+	{/if}
+
+	{#if !listMode && activeStep}
+		<StepCard
+			bind:card={cardEl}
+			id="card-panel"
+			item={card.active ?? ''}
+			step={activeStep}
+			source={etySource}
+			{locale}
+			pinned={card.pinned}
+			x={card.pos.x}
+			y={card.pos.y}
+			z={card.z}
+			quick={keeping}
+			onpin={card.hold}
+			ondrop={(at, z) => keepCard(at, card.anchor, z)}
+			onety={openStep}
 			onclose={card.close}
 			onpointerenter={card.keep}
 			onpointerleave={card.hideSoon}

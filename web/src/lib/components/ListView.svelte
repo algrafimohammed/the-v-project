@@ -179,7 +179,7 @@
 
 	{#each etymologies as e (e.uid)}
 		<section class="list-row" aria-labelledby="lw-{e.uid}">
-			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {m.langName[e.ety.lang]}</span></h2>
+			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {(m.langName as Record<string, string>)[e.ety.lang] ?? ''}</span></h2>
 			<div class="list-col"><EtyList ety={e.ety} {source} {locale} /></div>
 		</section>
 	{/each}

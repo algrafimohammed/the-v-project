@@ -569,8 +569,8 @@ class Dictionary {
 			for (const [concept, list] of this.byConcept) {
 				const i = list.indexOf(old);
 				if (i < 0) continue;
-				// Newer data can have taken a meaning from the word.
-				if (entry.senses.some((s) => s.concept === concept)) list[i] = entry;
+				// Newer data can have taken a meaning from the word; another word's meaning that names it stays its own.
+				if (entry.senses.some((s) => s.concept === concept) || (isUnlinked(concept) && !concept.startsWith(`${id}|`))) list[i] = entry;
 				else list.splice(i, 1);
 			}
 		}
@@ -579,6 +579,15 @@ class Dictionary {
 			if (!list) {
 				if (isUnlinked(s.concept)) this.byConcept.set(s.concept, [entry]);
 			} else if (!list.includes(entry)) list.push(entry);
+			// A meaning that only names an English word has that word for its translation.
+			if (!s.names) continue;
+			let en = this.entries.get(s.names);
+			if (!en) {
+				en = stubEntry([s.names, 0, s.pos, 'd'], s.concept);
+				this.entries.set(en.id, en);
+			}
+			const words = this.byConcept.get(s.concept)!;
+			if (!words.includes(en)) words.push(en);
 		}
 		return entry;
 	}

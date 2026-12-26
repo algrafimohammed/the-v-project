@@ -127,7 +127,7 @@
 
 <script lang="ts">
 	import { fill, LOCALE_DIR, t, type Lang as L, type Locale } from '#lib/i18n.ts';
-	import { displayLemma } from '#lib/data.ts';
+	import { readFor } from '#lib/data.ts';
 	import { roomy } from '#lib/cards.svelte.ts';
 	import { knobSize, MAX_SCALE } from '#lib/canvas.ts';
 	import Gloss from './Gloss.svelte';
@@ -549,7 +549,7 @@
 										dir="auto"
 										aria-expanded={active === w.card || !!kept(w.card)}
 										aria-controls={kept(w.card) ?? 'card-panel'}
-										{...events(w.card)}><bdi>{displayLemma(w.entry)}</bdi></button
+										{...events(w.card)}><bdi>{readFor(w.entry, pk.concept)}</bdi></button
 									>
 								</li>
 							{/each}

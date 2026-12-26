@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { ringsAround, zoomStep } from '#lib/rings.ts';
 	import { siteBase } from '#lib/base.ts';
 	import { fill, num, t, LOCALE_DIR, type Lang, type Locale } from '#lib/i18n.ts';
@@ -16,7 +17,9 @@
 		layoutCircles,
 		mirror,
 		pickBranches,
-		wiktionaryUrl,
+		isRootId,
+		stepId,
+		stepOfId,
 		type Branch,
 		type EtyTree,
 		type Meanings,
@@ -32,6 +35,8 @@
 		type LNode,
 		type StepKind
 	} from '#lib/etymology.ts';
+	import type { StepInfo } from '#lib/cards.svelte.ts';
+	import { hints } from '#lib/hints.svelte.ts';
 	import type { Extra } from './Extras.svelte';
 
 	const base = siteBase();
@@ -52,6 +57,12 @@
 		onmoved,
 		source,
 		langs,
+		rootWords,
+		active = null,
+		kept,
+		onshow,
+		onhide,
+		onpin,
 		onchange,
 		onmeasure,
 		oncommit,
@@ -79,6 +90,15 @@
 		source: EtymologySource;
 		/** The languages shown: kin words of others stay out. */
 		langs: Lang[];
+		/** The app's words that come from an Arabic root. */
+		rootWords: (root: string) => Promise<string[]>;
+		/** The step whose card is open beside it, and the card of a step that is on the canvas already: its element's id. */
+		active?: string | null;
+		kept: (step: string) => string | undefined;
+		/** A step pointed at shows its card, like a word on a canvas; a press puts the card on the canvas. */
+		onshow: (step: string, el: HTMLElement) => void;
+		onhide: () => void;
+		onpin: (step: string, el: HTMLElement) => void;
 		onchange: (uid: string, patch: Partial<Extra>) => void;
 		/** Its drawn size, which it says by itself: no change of anyone's. */
 		onmeasure: (uid: string, w: number, h: number) => void;
@@ -105,66 +125,58 @@
 	const s = $derived(ety.s ?? 1);
 	const credit = $derived(ETY_SOURCES[tree?.e[0]?.s ?? '']);
 
-	let names = $state<Record<string, string>>({});
-	$effect(() => {
-		source.names().then((n) => (names = n));
-	});
+	/* ---- What the tree is made of, read in full before it is drawn: it comes at once, not piece by piece ---- */
+	let names = $state.raw<Record<string, string>>({});
+	/** The app's words of each form, by the form's key; the trees of those words; and every form's meanings. */
+	let kinOf = $state.raw<Record<string, string[]>>({});
+	let kinTrees = $state.raw<Record<string, EtyTree[]>>({});
+	let means = $state.raw<Record<string, Meanings | null>>({});
 	const langName = (code: string) => languageName(code, locale, names);
+	/** Everything the tree needs is here: it can be drawn. */
+	let ready = $state(false);
 
-	/* ---- Kin: other words of the shown languages that share a form ---- */
-	let kinOf = $state<Record<string, string[]>>({});
-	$effect(() => {
-		const keys = formsOf(tree?.e ?? []).map((f) => f.key);
-		let gone = false;
-		Promise.all(keys.map(async (key) => [key, await source.kin(key)] as const)).then((got) => {
-			if (!gone) kinOf = Object.fromEntries(got);
-		});
-		return () => (gone = true);
-	});
-	const wordForm = $derived<EtyForm>({ l: ety.lang, t: ety.title, e: tree?.e ?? [] });
-	const kinIds = $derived.by(() => {
-		const forms = formsOf(tree?.e ?? []);
+	const isRoot = $derived(isRootId(ety.word));
+	/** An earlier form's own tree starts from that form; its words are the branches that grew from it. */
+	const isStep = $derived(!!stepOfId(ety.word));
+	const formOfTree = (tr: EtyTree | undefined): EtyForm => ({ ...(ety.form ?? {}), l: ety.lang, t: ety.form?.t ?? ety.title, e: tr?.e ?? [] });
+	const wordForm = $derived(formOfTree(tree));
+	const selfKey = $derived(keyOf(wordForm));
+	const BARE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+	const bareSelf = $derived(ety.title.replace(BARE, ''));
+	const isSelf = (f: EtyForm) => f.i === ety.word || (f.l === ety.lang && f.t.replace(BARE, '') === bareSelf);
+	/** How many words of a form are looked at, and how many are drawn; the rest are in a list. */
+	const BRANCH_LOOK = $derived(isRoot ? 24 : isStep ? 14 : 8);
+
+	/** The forms of a tree whose words are looked for: its earlier ones, and for an earlier form's own tree that form. */
+	const formsWith = (tr: EtyTree | undefined) => [...(isStep ? [{ key: selfKey, depth: 0, form: wordForm }] : []), ...formsOf(tr?.e ?? [])];
+	function kinIdsOf(tr: EtyTree | undefined, kinOf: Record<string, string[]>) {
+		const forms = formsWith(tr);
 		const inTree = new Set(forms.map((f) => f.form.i).filter((x): x is string => !!x));
 		return assignKin(forms, kinOf, ety.word, inTree, (id) => langs.includes(id.slice(0, 2) as Lang));
-	});
-
-	/** Up to three words per form are drawn as branches, with the steps between; none when the settings leave them out. */
-	const circles = $derived(!settings.compactEty);
-	const ldir = $derived(LOCALE_DIR[locale]);
-	const BRANCH_LOOK = 8;
-	let kinTrees = $state<Record<string, EtyTree[]>>({});
-	$effect(() => {
-		if (settings.ownPathOnly) return;
-		const want = Object.values(kinIds).flatMap((ids) => ids.slice(0, BRANCH_LOOK)).filter((id) => !(id in kinTrees));
-		if (!want.length) return;
-		let gone = false;
-		Promise.all(want.map(async (id) => [id, await source.trees(id).catch(() => [])] as const)).then((got) => {
-			if (!gone) kinTrees = { ...kinTrees, ...Object.fromEntries(got) };
-		});
-		return () => (gone = true);
-	});
-	const selfKey = $derived(formKey(ety.lang, ety.title));
-	const bareSelf = $derived(ety.title.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, ''));
-	const isSelf = (f: EtyForm) => f.i === ety.word || (f.l === ety.lang && f.t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '') === bareSelf);
-	const branches = $derived.by(() => {
+	}
+	function branchesOf(kinIds: Record<string, string[]>, kinTrees: Record<string, EtyTree[]>) {
 		const all: Record<string, Branch[]> = {};
-		if (settings.ownPathOnly) return all;
 		for (const [key, ids] of Object.entries(kinIds))
 			for (const id of ids.slice(0, BRANCH_LOOK)) {
-				const got = kinTrees[id] ? branchOf(id, { l: id.slice(0, 2), t: id.slice(3), i: id }, kinTrees[id], key, isSelf) : null;
-				if (!got || !got.branch.path.length) continue;
-				(all[got.at === 'self' ? selfKey : key] ??= []).push(got.branch);
+				const word = { l: id.slice(0, 2), t: id.slice(3), i: id };
+				const got = kinTrees[id] ? branchOf(id, word, kinTrees[id], key, isSelf) : null;
+				if (got?.branch.path.length) (all[got.at === 'self' ? selfKey : key] ??= []).push(got.branch);
+				// A root's words come straight from it where the dictionary records no other way.
+				else if (isRoot && key === selfKey) (all[selfKey] ??= []).push({ id, path: [{ form: word, kinds: ['root'] }] });
 			}
 		const out: Record<string, Branch[]> = {};
 		for (const [key, bs] of Object.entries(all)) {
-			const picked = pickBranches(bs);
+			const own = isStep && key === selfKey;
+			const picked = pickBranches(bs, own ? (isRoot ? 12 : 8) : 3, isRoot && own ? 12 : own ? 4 : 2);
 			if (picked.length) out[key] = picked;
 		}
 		return out;
-	});
+	}
+	const kinIds = $derived(kinIdsOf(tree, kinOf));
+	const branches = $derived<Record<string, Branch[]>>(settings.ownPathOnly && !isStep ? {} : branchesOf(kinIds, kinTrees));
 	const kin = $derived.by(() => {
 		const out: Record<string, { id: string; label: string }[]> = {};
-		if (settings.ownPathOnly) return out;
+		if (settings.ownPathOnly && !isStep) return out;
 		const drawn = new Set(Object.values(branches).flatMap((bs) => bs.map((b) => b.id)));
 		for (const [key, ids] of Object.entries(kinIds)) {
 			const rest = ids.filter((id) => !drawn.has(id));
@@ -173,22 +185,51 @@
 		return out;
 	});
 
+	/** Up to three words per form are drawn as branches, with the steps between; none when the settings leave them out. */
+	const circles = $derived(!settings.compactEty);
+	const ldir = $derived(LOCALE_DIR[locale]);
+
 	/* ---- Meanings of every form shown ---- */
-	let means = $state<Record<string, Meanings | null>>({});
 	// The tabs' meanings are kept under the word as the dictionaries spell it, without the vowels a card may show.
 	const posKey = (p: string) => `${formKey(ety.lang, ety.word.slice(3))}#${p}`;
+
+	/** Reads all that one of the word's trees needs and gives it to the drawing in one go. */
+	async function gather(tr: EtyTree | undefined) {
+		const more = async <T,>(want: string[], have: Record<string, T>, read: (k: string) => Promise<T>): Promise<Record<string, T>> => {
+			const todo = [...new Set(want)].filter((k) => !(k in have));
+			return todo.length ? { ...have, ...Object.fromEntries(await Promise.all(todo.map(async (k) => [k, await read(k)] as const))) } : have;
+		};
+		const wide = !settings.ownPathOnly || isStep;
+		const [nm, k1] = await Promise.all([
+			source.names().catch(() => ({})),
+			wide
+				? more(formsWith(tr).map((f) => f.key), kinOf, async (key) => {
+						const own = isRoot && key === selfKey ? await rootWords(ety.form?.t ?? ety.title).catch(() => []) : [];
+						return [...new Set([...own, ...(await source.kin(key).catch(() => []))])];
+					})
+				: kinOf
+		]);
+		const ids = wide ? kinIdsOf(tr, k1) : {};
+		const t1 = wide ? await more(Object.values(ids).flatMap((x) => x.slice(0, BRANCH_LOOK)), kinTrees, (id) => source.trees(id).catch(() => [])) : kinTrees;
+		const keys = [selfKey, ...formsOf(tr?.e ?? []).map((f) => f.key), ...ety.trees.flatMap((x) => x.p.map(posKey))];
+		for (const bs of Object.values(wide ? branchesOf(ids, t1) : {})) for (const b of bs) for (const p of b.path) if (p.form.t) keys.push(keyOf(p.form));
+		const m1 = await more(keys, means, async (k) => (await source.meanings(k).catch(() => undefined)) ?? null);
+		[names, kinOf, kinTrees, means] = [nm, k1, t1, m1];
+	}
+	let turn = 0;
 	$effect(() => {
-		const keys = new Set<string>([selfKey, ...formsOf(tree?.e ?? []).map((f) => f.key)]);
-		for (const bs of Object.values(branches)) for (const b of bs) for (const p of b.path) if (p.form.t) keys.add(keyOf(p.form));
-		for (const tr of ety.trees) for (const p of tr.p) keys.add(posKey(p));
-		const want = [...keys].filter((k) => !(k in means));
-		if (!want.length) return;
-		let gone = false;
-		Promise.all(want.map(async (k) => [k, (await source.meanings(k)) ?? null] as const)).then((got) => {
-			if (!gone) means = { ...means, ...Object.fromEntries(got) };
-		});
-		return () => (gone = true);
+		// What it is made of changes with the languages shown and with the settings.
+		void langs.join();
+		void settings.ownPathOnly;
+		const mine = ++turn;
+		untrack(() => gather(tree)).finally(() => mine === turn && (ready = true));
 	});
+	// A slow connection: what is here shows, and the rest joins it.
+	$effect(() => {
+		const timer = setTimeout(() => (ready = true), 6000);
+		return () => clearTimeout(timer);
+	});
+
 	const meaningsOf = (f: EtyForm) => glossesOf(means[keyOf(f)] ?? undefined);
 	/** How many meanings a step shows: all of them, or two when the settings ask for fewer. */
 	const stepMeanings = $derived(settings.allStepMeanings ? 99 : 2);
@@ -214,7 +255,7 @@
 	function stepShape(f: EtyForm) {
 		const st = stepText(f);
 		const isWord = isSelf(f);
-		const nameW = Math.max([...(f.t || '…')].length * (isWord ? 12.5 : 10.5), [...langName(f.l)].length * 6, [...(f.r ?? '')].length * 6.4, [...(f.b ?? '')].length * 6.4) + 12;
+		const nameW = Math.max([...termOf(f)].length * (isWord ? 12.5 : f.t ? 10.5 : 6.2), [...langName(f.l)].length * 6, [...(f.r ?? '')].length * 6.4, [...(f.b ?? '')].length * 6.4) + 12;
 		const mid = { x: 0, y: 0, w: Math.max(56, Math.min(260, nameW)), h: 24 + 14 + (f.r ? 14 : 0) + (f.b ? 14 : 0) + (isWord ? 6 : 0) };
 		const items = st.list.map((x, i) => ({ key: String(i), ...meaningBox(x) }));
 		const extra = st.more ? [{ key: 'more', w: m.etyMoreMeanings(st.more).length * CHAR + 10, h: LINE + 2, lines: 1 }] : [];
@@ -245,9 +286,11 @@
 		return { ...st, lines, w };
 	}
 	// The box's two lines: the form, then its romanization, language and gloss (as the box shows them).
-	const label = (f: EtyForm) => [f.t || '…', `${f.r ? f.r + ' · ' : ''}${f.b ? f.b + ' · ' : ''}${langName(f.l)}${f.g && !meaningsOf(f).list.length ? ` · “${f.g}”` : ''}`];
+	/** The dictionary names only the language of some steps: that is said, in place of a word. */
+	const termOf = (f: EtyForm) => f.t || m.etyNotWritten;
+	const label = (f: EtyForm) => [termOf(f), `${f.r ? f.r + ' · ' : ''}${f.b ? f.b + ' · ' : ''}${langName(f.l)}${f.g && !meaningsOf(f).list.length ? ` · “${f.g}”` : ''}`];
 	const layout = $derived.by(() => {
-		if (!tree) return null;
+		if (!tree || !ready) return null;
 		if (!circles) return layoutTree({ word: wordForm, tree, kin, branches, fold: ety.fold, open: ety.open, label, extra: boxText, full: settings.fullTrees });
 		const l = layoutCircles({ word: wordForm, tree, kin, branches, fold: ety.fold, open: ety.open, label, radius: (f) => shapesOf(f).r, full: settings.fullTrees });
 		return ldir === 'rtl' ? mirror(l) : l;
@@ -512,30 +555,22 @@
 
 	/* ---- The first tree a person opens says what "…" is for ---- */
 	const HINT_KEY = 'ety-hint-seen';
-	let hint = $state(false);
-	$effect(() => {
-		try {
-			hint = localStorage.getItem(HINT_KEY) !== '1';
-		} catch {
-			hint = false;
-		}
-	});
 	/** The dots nearest to the word itself, which is what the view opens on. */
-	const hintNode = $derived.by(() => {
-		if (!hint || !layout) return undefined;
+	const hintSpot = $derived.by(() => {
+		if (!layout) return undefined;
 		const word = layout.nodes.find((n) => n.kind === 'word');
 		const far = (n: { x: number; y: number }) => (word ? Math.hypot(n.x - word.x, n.y - word.y) : 0);
 		return layout.nodes.filter((n) => n.kind === 'skip' || n.kind === 'stub').sort((a, b) => far(a) - far(b))[0];
 	});
-	function hintDone() {
-		if (!hint) return;
-		hint = false;
-		try {
-			localStorage.setItem(HINT_KEY, '1');
-		} catch {
-			/* private mode: it says so again next time */
-		}
-	}
+	// Of several trees, the one picked says it.
+	const wantsHint = $derived(!!hintSpot && selected);
+	$effect(() => {
+		if (!wantsHint) return;
+		untrack(() => hints.ask(HINT_KEY));
+		return () => hints.drop(HINT_KEY);
+	});
+	const hintNode = $derived(wantsHint && hints.showing === HINT_KEY ? hintSpot : undefined);
+	const hintDone = () => hints.done(HINT_KEY);
 	function toggleOpen(id: string) {
 		const open = new Set(ety.open ?? []);
 		if (open.has(id)) open.delete(id);
@@ -543,36 +578,99 @@
 		onchange(e.uid, { ety: { ...ety, open: [...open] } });
 		oncommit();
 	}
-	function pick(n: number) {
+	/** Which way the next tree comes in from. */
+	let slide = $state(0);
+	/** Another of the word's etymologies: read first, so that it comes whole. */
+	async function pick(to: number) {
+		const n = (to + ety.trees.length) % ety.trees.length;
+		await gather(ety.trees[n]);
+		slide = to > (ety.n ?? 0) ? 1 : -1;
 		onchange(e.uid, { ety: { ...ety, n, fold: {}, open: [], cut: [], moved: {} } });
 		oncommit();
+		say(`${fill(m.etyWhich, { n: num(locale, n + 1), m: num(locale, ety.trees.length) })}: ${tabLabel(ety.trees[n], n)}`);
 	}
 
 	const hasEarlier = (n: LNode) => !!n.form?.e?.length;
 	const uid = $derived(e.uid);
 
-	/* ---- Tabs: a word with several etymologies names each by part of speech and first meaning ---- */
+	/* ---- A word with several etymologies names each by part of speech and first meaning ---- */
 	const POS: Record<string, string> = { adj: 'adjective', adv: 'adverb', intj: 'interjection', prep: 'preposition', particle: 'particle', phrase: 'phrase', noun: 'noun', verb: 'verb' };
 	const posName = (p: string) => (POS[p] && (m.pos as Record<string, string>)[POS[p]]) || p;
+	/** One of the word's etymologies by name; two that would read the same say where each came from too. */
 	function tabLabel(tr: EtyTree, i: number): string {
+		const own = nameOf(tr, i);
+		if (!ety.trees.some((o, j) => j !== i && nameOf(o, j) === own)) return own;
+		const from = tr.e[0]?.n[0];
+		return from ? `${own} · ${fill(m.etyFrom, { w: [langName(from.l), from.t].filter(Boolean).join(' ') })}` : own;
+	}
+	function nameOf(tr: EtyTree, i: number): string {
 		const p = tr.p[0];
 		if (!p) return fill(m.etyWhich, { n: num(locale, i + 1), m: num(locale, ety.trees.length) });
 		const g = glossesOf(means[posKey(p)] ?? undefined).list[0];
-		return g ? `${posName(p)} · ${short(g, 24)}` : posName(p);
+		return g ? `${posName(p)} · ${g}` : posName(p);
 	}
 
-	/* ---- The card of a step: its meanings, where it came from and went, its source ---- */
-	let card = $state<string | null>(null);
-	const cardNode = $derived(card ? byId.get(card) : undefined);
+	/* ---- The card of a step: what the canvas shows of it, on a card like any other ---- */
+	/** The app's word a step is, if it is one. */
+	const wordOf = (n: LNode) => n.word ?? n.form?.i ?? (n.kind === 'word' && !isStep ? ety.word : undefined);
+	/** What a step's own tree goes by, and a tree to open for it: none for a step with no word written, or the one this tree is for. */
+	function treeOf(n: LNode): string | null {
+		const f = n.form;
+		if (n.kind === 'word' || !f?.t) return null;
+		const app = wordOf(n);
+		if (app) return app === ety.word ? null : app;
+		if (f.l === 'ar' && (n.kind === 'root' || /^\S( \S)+$/.test(f.t))) return stepId('ar', f.t);
+		// The word whose tree it stands in: this one's, or the one at the end of its branch.
+		const lane = laneOf(n.id)?.lane;
+		const end = lane ? layout?.nodes.find((x) => x.word && x.id.startsWith(`${lane}.`))?.word : undefined;
+		return stepId(f.l, f.t, end ?? stepOfId(ety.word)?.word ?? ety.word);
+	}
+	/** All a step's card says, so that it can stay on the canvas without its tree. */
+	export function stepOf(id: string): StepInfo | null {
+		const n = byId.get(id);
+		if (!n?.form) return null;
+		const { e: _, ...form } = n.form;
+		const said = (o: LNode | undefined, d: Drawn) => ({ t: o?.form?.t || o?.word?.slice(3) || '', l: o?.form?.l ?? o?.word?.slice(0, 2) ?? '', kinds: d.kinds });
+		return {
+			form,
+			outs: drawn.filter((d) => d.from === id && !d.dotted && !d.loose).map((d) => said(d.target, d)),
+			ins: drawn.filter((d) => d.target?.id === id && !d.dotted && !d.loose).map((d) => said(byId.get(d.from), d)),
+			tree: treeOf(n),
+			...(credit ? { src: tree?.e[0]?.s } : {})
+		};
+	}
+	const open = (n: LNode) => {
+		const id = treeOf(n);
+		if (id) onspawn(id, n.form?.t || n.word?.slice(3) || '', uid);
+	};
+	let cardTimer: ReturnType<typeof setTimeout> | undefined;
+	const cardEvents = (n: LNode) => ({
+		onpointerenter: (ev: PointerEvent) => {
+			const el = ev.currentTarget as HTMLElement;
+			clearTimeout(cardTimer);
+			if (ev.pointerType === 'mouse' && !ev.buttons) cardTimer = setTimeout(() => onshow(n.id, el), 120);
+		},
+		onpointerleave: (ev: PointerEvent) => {
+			clearTimeout(cardTimer);
+			if (ev.pointerType === 'mouse') onhide();
+		},
+		onclick: (ev: MouseEvent) => {
+			clearTimeout(cardTimer);
+			onpin(n.id, ev.currentTarget as HTMLElement);
+		},
+		'aria-expanded': active === n.id || !!kept(n.id),
+		'aria-controls': kept(n.id) ?? 'card-panel',
+		'aria-label': fill(m.etyOpenCard, { w: n.form?.t || langName(n.form?.l ?? '') })
+	});
 	const isCircle = (n: LNode) => circles && !!n.form && n.kind !== 'stub' && n.kind !== 'more' && n.kind !== 'skip';
 	const far = $derived(k * s < 0.5);
 	const stepK = $derived(zoomStep(k * s));
 	/** Zoomed out, a step says only what it is, as large as its circle has room for. */
 	const farFont = (n: LNode) => {
-		const chars = Math.max(2, [...(n.form?.t || '…')].length);
+		const chars = Math.max(2, [...(n.form?.t || '')].length);
 		return Math.round(Math.max(18, Math.min(11 / stepK, (n.w * 0.86) / (chars * 0.6), n.w * 0.3)));
 	};
-	// A step's card keeps about the same size on screen at any zoom, so it can be read and closed.
+	// The hint keeps about the same size on screen at any zoom, so it can be read and closed.
 	const cardScale = $derived(Math.min(6, Math.max(0.35, 1 / (k * s))));
 	function toggleFold(n: LNode) {
 		setFold(n.id, !n.folded);
@@ -586,6 +684,7 @@
 <section
 	class="ety"
 	class:picked={linkState === 'picked'}
+	class:front={framed}
 	aria-label={fill(m.etyTitle, { w: ety.title })}
 	style="transform: translate({e.x}px, {e.y}px); direction: {ldir}"
 >
@@ -619,9 +718,13 @@
 		{#if !onlink}
 			{#if linkState === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: ety.title })} aria-label={fill(m.unlinkOne, { a: ety.title })} onclick={() => onunlink?.(uid)}><svg class="c-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
 			{#if ety.trees.length > 1}
-				{#each ety.trees as _, i (i)}
-					<button type="button" class="pill ety-t" aria-pressed={(ety.n ?? 0) === i} onclick={() => pick(i)}>{tabLabel(ety.trees[i], i)}</button>
-				{/each}
+				{@const at = ety.n ?? 0}
+				<div class="turn" role="group" aria-label={fill(m.etyWhich, { n: num(locale, at + 1), m: num(locale, ety.trees.length) })}>
+					<button type="button" class="round ety-t" aria-label={m.etyPrev} title={m.etyPrev} onclick={() => pick(at - 1)}><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+					<span class="turn-n" dir="ltr">{num(locale, at + 1)}/{num(locale, ety.trees.length)}</span>
+					<span class="turn-t" dir="auto" title={tabLabel(ety.trees[at], at)}>{tabLabel(ety.trees[at], at)}</span>
+					<button type="button" class="round ety-t" aria-label={m.etyNext} title={m.etyNext} onclick={() => pick(at + 1)}><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+				</div>
 			{/if}
 			{#if changed}
 				<button type="button" class="pill ety-t" onclick={reset}>{m.etyReset}</button>
@@ -638,8 +741,13 @@
 		{/if}
 	</div>
 
+	{#if !layout}
+		<!-- Its parts are on their way: the word alone, until all of it can come at once. -->
+		<div class="wait" style="--s: {s}"><bdi lang={ety.lang} dir="auto">{ety.title}</bdi></div>
+	{/if}
 	{#if layout}
-		<div class="inner" class:bare={circles} bind:this={inner} style="width: {layout.w}px; height: {layout.h}px; transform: scale({s})" dir="ltr">
+		{#key ety.n ?? 0}
+		<div class="inner" class:bare={circles} class:slid={!!slide} bind:this={inner} style="width: {layout.w}px; height: {layout.h}px; transform: scale({s}); --slide: {slide * (ldir === 'rtl' ? -1 : 1) * 30}px" dir="ltr">
 			<svg class="arrows" width={layout.w} height={layout.h} aria-hidden="true">
 				<defs>
 					<marker id="ety-head-{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -667,6 +775,13 @@
 				<button type="button" class="which ety-t" dir={ldir} title={tabLabel(ety.trees[next], next)} aria-label={fill(m.etyWhich, { n: num(locale, at + 1), m: num(locale, ety.trees.length) })} onclick={() => pick(next)}
 					>{num(locale, at + 1)} / {num(locale, ety.trees.length)} <span aria-hidden="true">{ldir === 'rtl' ? '‹' : '›'}</span></button
 				>
+			{/snippet}
+			{#snippet openBtn(n: LNode)}
+				{#if wordOf(n) && treeOf(n)}
+					<button type="button" class="open ety-t" title={fill(m.etyShowTree, { w: n.form?.t ?? '' })} aria-label={fill(m.etyShowTree, { w: n.form?.t ?? '' })} onclick={() => open(n)}>
+						<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+					</button>
+				{/if}
 			{/snippet}
 			{#snippet foldBtn(n: LNode, folded: boolean, run: () => void)}
 				<button
@@ -713,12 +828,13 @@
 						class:unsure={!!f.u}
 						class:far
 						class:app={!!app}
-						class:shown={card === n.id}
+						class:shown={active === n.id || !!kept(n.id)}
+						class:blank={!f.t}
 						style="left: {n.x}px; top: {n.y}px; width: {n.w}px; height: {n.h}px{app ? `; --c: var(--l-${app})` : ''}"
 						title={n.oldest ? m.etyRoot : undefined}
 					>
-						<button type="button" class="form ety-t" aria-expanded={card === n.id} aria-label={fill(m.etyOpenCard, { w: f.t || langName(f.l) })} onclick={() => (card = card === n.id ? null : n.id)}>
-							<bdi class="term" lang={f.l.split('-')[0]} dir="auto" style={far ? `font-size: ${farFont(n)}px` : undefined}>{f.t || '…'}</bdi>
+						<button type="button" class="form ety-t" {...cardEvents(n)}>
+							<bdi class="term" lang={f.l.split('-')[0]} dir="auto" style={far && f.t ? `font-size: ${farFont(n)}px` : undefined}>{termOf(f)}</bdi>
 						</button>
 						{#if f.r && !far}<span class="tr">{f.r}</span>{/if}
 						{#if f.b && !far}<span class="tr"><bdi lang={f.l.split('-')[0]} dir="auto">{f.b}</bdi></span>{/if}
@@ -729,7 +845,7 @@
 							<ul class="means spread" dir="auto" lang="en">
 								{#each g.at as x, i (i)}<li class:of={g.formOf} class:rest={x.text === null} lang={x.text === null ? locale : undefined} dir={x.text === null ? ldir : undefined} style="left: {x.x - x.w / 2}px; top: {x.y - x.h / 2}px; width: {x.w}px; height: {x.h}px">{x.text ?? m.etyMoreMeanings(g.more)}</li>{/each}
 							</ul>
-						{:else}
+						{:else if f.t && !(isRoot && n.kind === 'word')}
 							<span class="none">{m.etyNoMeaning}</span>
 						{/if}
 						{#if lane}{@render foldBtn(n, false, () => setLane(lane.lane, lane.at))}{/if}
@@ -737,12 +853,7 @@
 						{#if n.kind !== 'word' && n.kind !== 'kin' && !n.id.endsWith('^') && !n.id.includes('>') && hasEarlier(n)}
 							{@render foldBtn(n, !!n.folded, () => toggleFold(n))}
 						{/if}
-						{#if (n.word || f.i) && (n.word ?? f.i) !== ety.word}
-							{@const wid = (n.word ?? f.i)!}
-							<button type="button" class="open ety-t" title={fill(m.etyShowTree, { w: wid.slice(3) })} aria-label={fill(m.etyShowTree, { w: wid.slice(3) })} onclick={() => onspawn(wid, wid.slice(3), uid)}>
-								<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
-							</button>
-						{/if}
+						{@render openBtn(n)}
 					</div>
 				{:else if n.kind === 'kin' && !n.form}
 					{@const lang = n.word?.slice(0, 2) ?? ''}
@@ -758,7 +869,6 @@
 				{:else if n.form}
 					{@const lane = foldsAt(n)}
 					{@const bt = boxText(n.form)}
-					{@const wid = n.word ?? n.form.i}
 					<div
 						class="node {n.kind === 'kin' ? 'form leaf' : n.kind}"
 						class:oldest={n.oldest}
@@ -766,7 +876,7 @@
 						style="left: {n.x}px; top: {n.y}px; width: {n.w}px; height: {n.h}px"
 						title={n.oldest ? m.etyRoot : undefined}
 					>
-						<bdi class="term" lang={n.form.l.split('-')[0]} dir="auto">{n.form.t || '…'}</bdi>
+						<button type="button" class="form ety-t" {...cardEvents(n)}><bdi class="term" class:none={!n.form.t} lang={n.form.l.split('-')[0]} dir="auto">{termOf(n.form)}</bdi></button>
 						<span class="sub">{#if n.form.r}<span class="tr">{n.form.r}</span> · {/if}{#if n.form.b}<bdi lang={n.form.l.split('-')[0]} dir="auto">{n.form.b}</bdi> · {/if}{langName(n.form.l)}{#if n.form.g && !bt.list.length} · “{n.form.g}”{/if}</span>
 						{#if bt.list.length}
 							<ul class="bmeans" lang="en" dir="auto">
@@ -777,11 +887,7 @@
 						{#if lane}{@render foldBtn(n, false, () => setLane(lane.lane, lane.at))}{/if}
 						{#if n.kind === 'word' && ety.trees.length > 1}{@render whichBtn()}{/if}
 						{#if n.kind !== 'word' && !laneOf(n.id) && hasEarlier(n)}{@render foldBtn(n, !!n.folded, () => toggleFold(n))}{/if}
-						{#if wid && wid !== ety.word}
-							<button type="button" class="open ety-t" title={fill(m.etyShowTree, { w: wid.slice(3) })} aria-label={fill(m.etyShowTree, { w: wid.slice(3) })} onclick={() => onspawn(wid, wid.slice(3), uid)}>
-								<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
-							</button>
-						{/if}
+						{@render openBtn(n)}
 					</div>
 				{/if}
 			{/each}
@@ -824,65 +930,8 @@
 					{/if}
 				{/if}
 			{/each}
-			{#if cardNode?.form}
-				{@const f = cardNode.form}
-				{@const g = meaningsOf(f)}
-				{@const ins = drawn.filter((d) => d.target?.id === cardNode.id && !d.dotted && !d.loose)}
-				{@const outs = drawn.filter((d) => d.from === cardNode.id && !d.dotted && !d.loose)}
-				{@const left = ldir === 'rtl' ? cardNode.x - 300 - 18 : cardNode.x + cardNode.w + 18}
-				<div
-					class="card"
-					data-no-pan
-					data-scroll
-					role="dialog"
-					aria-label={fill(m.etyOpenCard, { w: f.t || langName(f.l) })}
-					dir={ldir}
-					style="left: {Math.max(0, left)}px; top: {cardNode.y}px; transform: scale({cardScale}); transform-origin: {ldir === 'rtl' ? 'top right' : 'top left'}"
-				>
-					<header>
-						<bdi class="cterm" lang={f.l.split('-')[0]} dir="auto">{f.t || '…'}</bdi>
-						<button type="button" class="round ety-t" aria-label={m.etyCloseCard} onclick={() => (card = null)}>
-							<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
-						</button>
-					</header>
-					<p class="csub">{#if f.r}<span class="tr">{f.r}</span> · {/if}{#if f.b}<bdi lang={f.l.split('-')[0]} dir="auto">{f.b}</bdi> · {/if}{langName(f.l)}</p>
-					<section>
-						{#if g.list.length}
-							<ol class="cmeans" dir="auto" lang="en">{#each g.list as x, i (i)}<li>{x}</li>{/each}</ol>
-						{:else}
-							<p class="none">{m.etyNoMeaning}</p>
-						{/if}
-					</section>
-					{#if outs.length}
-						<section>
-							<h3>{m.etyWentTo}</h3>
-							<ul>
-								{#each outs as d (d.id)}
-									{@const o = d.target}
-									<li><bdi dir="auto">{o?.form?.t ?? nameOf(o)}</bdi> ({langName(o?.form?.l ?? '')}){#if d.kinds.length}, {d.kinds.map(kindText).join(', ')}{/if}</li>
-								{/each}
-							</ul>
-						</section>
-					{/if}
-					{#if ins.length}
-						<section>
-							<h3>{m.etyCameFrom}</h3>
-							<ul>
-								{#each ins as d (d.id)}
-									{@const o = byId.get(d.from)}
-									<li><bdi dir="auto">{o?.form?.t ?? nameOf(o)}</bdi> ({langName(o?.form?.l ?? '')}){#if d.kinds.length}, {d.kinds.map(kindText).join(', ')}{/if}</li>
-								{/each}
-							</ul>
-						</section>
-					{/if}
-					<section class="csrc">
-						<h3>{m.etyMovedHere}</h3>
-						<p>{fill(m.etySourceEntry, { w: f.t, l: langName(f.l) })} {#if f.x}{m.etySourceEarlier} {/if}{m.etyLicense}.</p>
-						<a class="lnk ety-t" href={wiktionaryUrl(f, names[f.l] ?? langName(f.l))} target="_blank" rel="noopener noreferrer">{m.etyOpenWikt} ↗</a>
-					</section>
-				</div>
-			{/if}
 		</div>
+		{/key}
 		<p id="ety-help-{uid}" class="sr-only">{m.etyArrowHelp}</p>
 		{#if framed}
 			{#each CORNERS as [c, ax, ay] (c)}
@@ -913,7 +962,6 @@
 	}
 	.node,
 	.circ,
-	.card,
 	.hint,
 	.end,
 	.x,
@@ -930,7 +978,7 @@
 		gap: 0.3rem;
 		padding: 0.3rem;
 		border: 1px solid var(--border);
-		border-radius: 999px;
+		border-radius: 24px;
 		background: var(--surface);
 		box-shadow: 0 6px 18px var(--shadow, rgb(0 0 0 / 0.3));
 		white-space: nowrap;
@@ -1343,7 +1391,8 @@
 		outline: 3px solid var(--accent);
 		outline-offset: 3px;
 	}
-	.circ .form {
+	.circ .form,
+	.node .form {
 		padding: 0;
 		border: 0;
 		background: none;
@@ -1352,7 +1401,17 @@
 		cursor: pointer;
 		max-width: 100%;
 	}
-	.circ .form:hover .term {
+	.circ.blank .term,
+	.node .term.none {
+		white-space: normal;
+		line-height: 1.2;
+		font-size: 0.78rem;
+		font-weight: 400;
+		font-style: italic;
+		color: var(--muted);
+	}
+	.circ .form:hover .term,
+	.node .form:hover .term {
 		text-decoration: underline;
 	}
 	.circ .term {
@@ -1428,73 +1487,88 @@
 		color: var(--accent-text);
 		border-color: var(--accent);
 	}
-	.card {
-		position: absolute;
-		z-index: 3;
-		width: 300px;
-		box-sizing: border-box;
-		border: 1px solid var(--border);
-		border-radius: calc(var(--radius) * 1.4);
+	/* A picked tree, its bar above all, lies over the other trees. */
+	.ety.front {
+		z-index: 6;
+	}
+	.inner {
+		animation: come 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.inner.slid {
+		animation-name: turn;
+	}
+	@keyframes come {
+		from {
+			opacity: 0;
+			scale: 0.94;
+		}
+	}
+	@keyframes turn {
+		from {
+			opacity: 0;
+			translate: var(--slide) 0;
+		}
+	}
+	.wait {
+		display: grid;
+		place-items: center;
+		width: calc(130px * var(--s));
+		height: calc(130px * var(--s));
+		border: 3px solid var(--accent);
+		border-radius: 50%;
 		background: var(--surface);
-		box-shadow: 0 14px 34px var(--shadow, rgb(0 0 0 / 0.45));
-		font-size: 0.85rem;
-		line-height: 1.4;
-		max-height: 440px;
-		overflow-y: auto;
-		overscroll-behavior: contain;
-	}
-	.card header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
-		padding: 0.6rem 0.75rem 0;
-	}
-	.cterm {
-		font-size: 1.35rem;
+		font-size: calc(1.3rem * var(--s));
 		font-weight: 700;
+		animation: wait 900ms ease-in-out 250ms infinite alternate both;
 	}
-	.csub {
-		margin: 0;
-		padding: 0 0.75rem 0.45rem;
-		color: var(--muted);
-		font-size: 0.78rem;
-		border-bottom: 1px solid var(--hairline);
+	@keyframes wait {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 0.8;
+		}
 	}
-	.card section {
-		padding: 0.45rem 0.75rem;
-		border-bottom: 1px solid var(--hairline);
+	@media (prefers-reduced-motion: reduce) {
+		.inner,
+		.inner.slid {
+			animation: none;
+		}
+		.wait {
+			animation: none;
+		}
 	}
-	.card section:last-child {
-		border-bottom: 0;
+	/* The word's etymologies one at a time: which one of how many, and its whole name. */
+	.turn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
 	}
-	.card h3 {
-		margin: 0 0 0.2rem;
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--muted);
+	.turn .round {
+		flex: none;
 	}
-	.card ol,
-	.card ul {
-		margin: 0;
-		padding-inline-start: 1.1rem;
+	.turn-n {
+		flex: none;
+		font-size: 0.85rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
 	}
-	.card p {
-		margin: 0;
+	.turn-t {
+		width: 17rem;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		-webkit-box-orient: vertical;
+		font-size: 0.85rem;
+		line-height: 1.3;
+		white-space: normal;
+		text-align: center;
 	}
-	.lnk {
-		display: inline-block;
-		margin-top: 0.4rem;
-		padding: 0.15rem 0.6rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		color: var(--text);
-		text-decoration: none;
-	}
-	.lnk:hover {
-		text-decoration: underline;
+	@media (max-width: 640px) {
+		.turn-t {
+			width: 8.5rem;
+		}
 	}
 	button:focus-visible,
 	a:focus-visible {
