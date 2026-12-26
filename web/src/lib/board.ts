@@ -76,7 +76,6 @@ function refsIn(p: Pick<URLSearchParams, 'get' | 'has'>, screen: Screen): Ref[] 
 	return out;
 }
 
-/** The address of a canvas: words, then words across, then meanings. */
 /** What the tip on an empty canvas offers to try (words for a meaning take theirs from the data). */
 export const EXAMPLES: Partial<Record<Screen, Ref[]>> = {
 	compare: [{ kind: 'w', id: 'en:eye' }, { kind: 'w', id: 'ar:عين' }],
@@ -84,6 +83,7 @@ export const EXAMPLES: Partial<Record<Screen, Ref[]>> = {
 	across: [{ kind: 'a', id: 'ar:عين' }]
 };
 
+/** The address of a canvas: words, then words across, then meanings. */
 export function boardQuery(refs: Ref[]): string {
 	const enc = encodeURIComponent;
 	const parts: string[] = [];
