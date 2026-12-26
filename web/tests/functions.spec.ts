@@ -1633,7 +1633,8 @@ test('two fingers zoom also when the first one is on a circle that was picked, a
 	await page.waitForTimeout(600);
 	const spots = await freeSpots(page);
 	const a = spots.filter((s) => s.inside).sort((p, q) => q.room - p.room)[0];
-	const b = spots.find((s) => Math.hypot(s.x - a.x, s.y - a.y) > 90 && s.x < 330 && s.y > a.y)!;
+	const far = (s: { x: number; y: number }) => Math.hypot(s.x - a.x, s.y - a.y);
+	const b = spots.filter((s) => far(s) > 90 && s.y > a.y + 60).sort((p, q) => far(p) - far(q))[0];
 	expect(a && b).toBeTruthy();
 	await page.touchscreen.tap(a.x, a.y);
 	await expect(page.locator('.circle.selected')).toHaveCount(1);
@@ -1651,7 +1652,9 @@ test('two fingers zoom also when the first one is on a circle that was picked, a
 	const held = { x: a.x - 16, y: a.y };
 	await touch('touchStart', held, b);
 	await expect.poll(circle).toBe(was);
-	for (let i = 1; i <= 8; i++) await touch('touchMove', held, { x: b.x + i * 3, y: b.y + i * 8 });
+	// The second finger goes straight away from the first.
+	const apart = Math.hypot(b.x - held.x, b.y - held.y);
+	for (let i = 1; i <= 8; i++) await touch('touchMove', held, { x: b.x + ((b.x - held.x) / apart) * i * 8, y: b.y + ((b.y - held.y) / apart) * i * 8 });
 	await expect.poll(zoom).toBeGreaterThan(k * 1.2);
 	await touch('touchEnd');
 	expect(await circle()).toBe(was);
