@@ -521,3 +521,8 @@ def test_rebuilt_roots_are_found_affixes_are_not_and_a_form_counts_once_in_a_tre
     gl = {"ine-pro|*pel-": ["a rude word", "to fill"]}
     st = publish.step_index(trees, gl, {"ine-pro|*pel-": {"a rude word"}})
     assert st == {"pel": [["ine-pro", "*pel-", "en:full", 2, 0, "to fill"]]}
+
+
+def test_every_label_the_app_hides_keeps_a_meaning_out_of_the_search():
+    assert {"offensive", "vulgar", "derogatory", "slur", "pejorative", "taboo"} <= publish._RUDE_TAGS
+    assert not {"slang", "rare", "old"} & publish._RUDE_TAGS

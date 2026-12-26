@@ -1200,7 +1200,7 @@ def _without_mark(steps: list[dict]) -> list[dict]:
 AFFIX = re.compile(r"^[-ـ]|[-ـ]$")
 # The same among earlier forms, where the hyphen of a rebuilt root like *pel- is only how roots are written.
 _STEP_AFFIX = re.compile(r"^\*?[-ـ]|^[^*].*[-ـ]$")
-_RUDE_TAGS = {"offensive", "derogatory", "slur", "ethnic", "vulgar"}
+_RUDE_TAGS = {label for label, use in USAGE_FROM_LABEL.items() if "offensive" in (use if isinstance(use, tuple) else (use,))}
 MAX_KIN = 400
 
 
