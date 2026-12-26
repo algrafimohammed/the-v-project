@@ -2,6 +2,7 @@
 	import { tick } from 'svelte';
 	import { AUTONYM, fill, LOCALE_DIR, num, t, type Lang, type Locale } from '#lib/i18n.ts';
 	import { bestMatch, displayLemma } from '#lib/data.ts';
+	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import { pop } from '#lib/motion.ts';
 	import { prefs } from '#lib/prefs.svelte.ts';
 	import type { Data, Entry } from '#lib/types.ts';
@@ -9,8 +10,8 @@
 	import WordPicker from './WordPicker.svelte';
 
 	/**
-	 * A small pop-up where the pointer was: a vertical menu of languages (saved
-	 * ones first), then a search in the chosen language. It is not modal, so the
+	 * A small pop-up where the pointer was: a search over every language, and under it, until something is
+	 * typed, the last word's best matches in the other languages and the saved things. It is not modal, so the
 	 * rest of the page stays usable; Escape or Close puts focus back where it was.
 	 */
 	let {
@@ -18,22 +19,20 @@
 		data,
 		title,
 		source = null,
-		exclude = [],
 		suggest = [],
 		foldSaved = false,
 		targets,
 		ontarget,
 		onpicksaved,
-		onpick
+		onpick,
+		onform
 	}: {
 		locale: Locale;
 		data: Data | null;
 		title: string;
-		/** Start the search with this word's best match in the chosen language. */
+		/** This word's best match in each other language is offered under the box. */
 		source?: Entry | null;
-		/** Languages not offered. */
-		exclude?: Lang[];
-		/** Saved things of the kind being added, offered under the languages. */
+		/** Saved things of the kind being added, offered under the box. */
 		suggest?: SavedItem[];
 		/** The saved things start behind their heading. */
 		foldSaved?: boolean;
@@ -43,12 +42,13 @@
 		/** Takes a saved thing; gives back a word when that word still needs a language to go into. */
 		onpicksaved?: (x: SavedItem) => Promise<Entry | void> | void;
 		onpick: (e: Entry) => void;
+		/** For an etymology: takes an earlier form or a root, as its tree's id. */
+		onform?: (id: string, title: string) => void;
 	} = $props();
 
 	const m = $derived(t(locale));
 	let open = $state(false);
 	let pos = $state({ x: 0, y: 0 });
-	let lang = $state<Lang | null>(null);
 	let box: HTMLDivElement | undefined = $state();
 	let picker: WordPicker | undefined = $state();
 	let opener: HTMLElement | null = null;
@@ -62,8 +62,14 @@
 		return last && all.includes(last) ? [last, ...all.filter((l) => l !== last)] : all;
 	});
 	let savedOpen = $state(false);
-	const langs = $derived(prefs.order().filter((l) => !exclude.includes(l)));
-	const savedCount = $derived(langs.filter((l) => prefs.saved.includes(l)).length);
+	/** Something is typed: the list shows what was found, and nothing else. */
+	let typing = $state(false);
+	/** The last word's nearest words, a language each, the person's own languages first. */
+	const near = $derived.by(() => {
+		if (!data || !source || asking) return [];
+		const [d, s] = [data, source];
+		return prefs.order().flatMap((l) => bestMatch(d, s, l) ?? []);
+	});
 
 	/** Counts openings and picks: a saved item that arrives after either is no longer waited for here. */
 	let turn = 0;
@@ -72,14 +78,13 @@
 	export async function openAt(x: number, y: number, from?: HTMLElement | null) {
 		turn++;
 		opener = from ?? (document.activeElement as HTMLElement | null);
-		lang = null;
 		asking = null;
 		savedOpen = !foldSaved;
 		open = true;
 		pos = { x, y };
 		await tick();
 		clampIntoView();
-		box?.querySelector<HTMLElement>('.lang')?.focus();
+		picker?.focus();
 	}
 
 	export function isOpen() {
@@ -101,30 +106,21 @@
 	export function close(returnFocus = true) {
 		turn++;
 		open = false;
-		lang = null;
 		asking = null;
 		if (returnFocus && opener?.isConnected) opener.focus();
 	}
 
-	async function chooseLang(l: Lang) {
-		// A saved word still being read no longer takes over.
-		turn++;
-		lang = l;
-		await tick();
-		clampIntoView();
-		const best = data && source ? bestMatch(data, source, l) : null;
-		if (best) await picker?.suggest(best);
-		else picker?.focus();
-	}
-
 	async function back() {
-		lang = null;
+		asking = null;
 		await tick();
-		box?.querySelector<HTMLElement>('.lang')?.focus();
+		picker?.focus();
 	}
 
 	function pick(e: Entry | null) {
 		if (!e) return;
+		// A saved word still being read no longer takes over.
+		turn++;
+		dictionary.use(e.lang);
 		if (targets) return ask(e);
 		onpick(e);
 		close(true);
@@ -132,7 +128,6 @@
 	/** Asks where the word goes, in the same place, with the last answer first and ready for Enter. */
 	async function ask(e: Entry) {
 		asking = e;
-		lang = null;
 		await tick();
 		clampIntoView();
 		box?.querySelector<HTMLElement>('.lang')?.focus();
@@ -161,7 +156,13 @@
 		return () => ro.disconnect();
 	});
 
-	// Up and down move through the language menu.
+	function takeForm(id: string, title: string) {
+		turn++;
+		onform?.(id, title);
+		close(true);
+	}
+
+	// Up and down move through a menu.
 	function onmenukey(ev: KeyboardEvent) {
 		const items = [...(box?.querySelectorAll<HTMLElement>('.lang') ?? [])];
 		const i = items.indexOf(document.activeElement as HTMLElement);
@@ -176,7 +177,7 @@
 {#if open}
 	<div
 		class="pop"
-		class:wide={!!lang}
+		class:wide={!asking}
 		bind:this={box}
 		role="dialog"
 		tabindex="-1"
@@ -195,7 +196,7 @@
 		}}
 	>
 		<div class="top">
-			<p id="add-pop-title" class="title">{#if asking}{fill(m.targetAsk, { a: displayLemma(asking) })}{:else}{lang ? m.searchIn(lang) : title}{/if}</p>
+			<p id="add-pop-title" class="title">{#if asking}{fill(m.targetAsk, { a: displayLemma(asking) })}{:else}{title}{/if}</p>
 			<button type="button" class="x" aria-label={m.close} onclick={() => close(true)}>
 				<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
 					<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
@@ -214,21 +215,23 @@
 					</li>
 				{/each}
 			</ul>
-			<p class="actions"><button type="button" class="btn small" onclick={() => ((asking = null), back())}>{m.back}</button></p>
-		{:else if !lang}
-			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-			<ul class="menu" aria-label={m.chooseLanguage} onkeydown={onmenukey}>
-				{#each langs as l, i (l)}
-					{#if savedCount && i === savedCount}<li class="sep" aria-hidden="true"></li>{/if}
-					<li>
-						<button type="button" class="lang" onclick={() => chooseLang(l)}>
-							<span lang={l} dir={LOCALE_DIR[l]}>{AUTONYM[l]}</span>
-							{#if l !== locale}<span class="muted">{m.langName[l]}</span>{/if}
-						</button>
-					</li>
-				{/each}
-			</ul>
-			{#if suggest.length && onpicksaved}
+			<p class="actions"><button type="button" class="btn small" onclick={back}>{m.back}</button></p>
+		{:else}
+			<WordPicker bind:this={picker} id="add-pop-picker" label={title} {locale} {data} value={null} onselect={pick} onform={onform && takeForm} bind:typing />
+			{#if near.length && !typing}
+				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+				<ul class="menu near" aria-label={fill(m.nearestTo, { w: displayLemma(source!) })} onkeydown={onmenukey}>
+					{#each near as e (e.id)}
+						<li>
+							<button type="button" class="lang" onclick={() => pick(e)}>
+								<bdi lang={e.lang} dir="auto">{displayLemma(e)}</bdi>
+								<span class="muted">{m.langName[e.lang]}</span>
+							</button>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			{#if suggest.length && onpicksaved && !typing}
 				<button type="button" class="saved-head" id="add-pop-saved" aria-expanded={savedOpen} aria-controls="add-pop-saved-list" onclick={() => (savedOpen = !savedOpen)}>
 					<span>{m.savedSuggest} ({num(locale, suggest.length)})</span>
 					<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d={savedOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -249,19 +252,6 @@
 					</ul>
 				{/if}
 			{/if}
-		{:else}
-			<WordPicker
-				bind:this={picker}
-				id="add-pop-picker"
-				label={m.searchIn(lang)}
-				{locale}
-				{data}
-				value={null}
-				langs={[lang]}
-				hint={m.searchHintOne}
-				onselect={pick}
-			/>
-			<p class="actions"><button type="button" class="btn small" onclick={back}>{m.back}</button></p>
 		{/if}
 	</div>
 {/if}
@@ -371,10 +361,10 @@
 		margin: 0.2rem 0 0;
 		padding: 0;
 	}
-	.sep {
-		height: 1px;
-		margin: 0.25rem 0.35rem;
-		background: var(--hairline);
+	.near {
+		margin-block-start: 0.4rem;
+		padding-block-start: 0.2rem;
+		border-block-start: 1px solid var(--hairline);
 	}
 	.lang {
 		display: flex;

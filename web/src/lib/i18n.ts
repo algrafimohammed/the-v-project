@@ -135,8 +135,6 @@ export interface Messages {
 	controlsLabel: string;
 	addWord: string;
 	addWordTitle: string;
-	chooseLanguage: string;
-	searchIn: (lang: Lang) => string;
 	back: string;
 	close: string;
 	twoWordsMax: string;
@@ -185,7 +183,6 @@ export interface Messages {
 	tagsLabel: string;
 	wordAdded: string;
 	wordRemoved: string;
-	searchHintOne: string;
 	oneWordLine: (n: number) => string;
 
 	wordFacts: string;
@@ -352,8 +349,6 @@ const ar: Messages = {
 	controlsLabel: 'أدوات المخطط',
 	addWord: 'أضف كلمة',
 	addWordTitle: 'أضف كلمة إلى المخطط',
-	chooseLanguage: 'اختر اللغة أولًا',
-	searchIn: (l) => `ابحث في ${ar.langName[l]}`,
 	back: 'رجوع',
 	close: 'إغلاق',
 	twoWordsMax: 'يتسع المخطط لكلمتين. احذف إحداهما لتضيف غيرها.',
@@ -404,7 +399,6 @@ const ar: Messages = {
 	wordAdded: 'أُضيفت {a} إلى المخطط.',
 	wordRemoved: 'حُذفت {a} من المخطط.',
 
-	searchHintOne: 'لا بأس بالتشكيل واختلاف الإملاء والصيغ المصرّفة.',
 	oneWordLine: (n) => `لـ{a} ${arMeanings(n)} في بياناتنا.`,
 	wordFacts: 'عن الكلمة',
 	language: 'اللغة',
@@ -509,8 +503,6 @@ const en: Messages = {
 	controlsLabel: 'Diagram controls',
 	addWord: 'Add word',
 	addWordTitle: 'Add a word to the diagram',
-	chooseLanguage: 'First choose the language',
-	searchIn: (l) => `Search in ${en.langName[l]}`,
 	back: 'Back',
 	close: 'Close',
 	twoWordsMax: 'The diagram holds two words. Remove one to add another.',
@@ -561,7 +553,6 @@ const en: Messages = {
 	wordAdded: '{a} added to the diagram.',
 	wordRemoved: '{a} removed from the diagram.',
 
-	searchHintOne: 'Diacritics, spelling variants and inflected forms are fine.',
 	oneWordLine: (n) => `{a} has ${en.meanings(n)} in our data.`,
 	wordFacts: 'About this word',
 	language: 'Language',
@@ -677,8 +668,6 @@ const it: Messages = {
 	controlsLabel: 'Comandi del diagramma',
 	addWord: 'Aggiungi parola',
 	addWordTitle: 'Aggiungi una parola al diagramma',
-	chooseLanguage: 'Prima scegli la lingua',
-	searchIn: (l) => `Cerca in ${it.langName[l].toLowerCase()}`,
 	back: 'Indietro',
 	close: 'Chiudi',
 	twoWordsMax: 'Il diagramma contiene due parole. Togline una per aggiungerne un’altra.',
@@ -729,7 +718,6 @@ const it: Messages = {
 	wordAdded: '{a} aggiunta al diagramma.',
 	wordRemoved: '{a} tolta dal diagramma.',
 
-	searchHintOne: 'Vanno bene accenti, varianti di grafia e forme flesse.',
 	oneWordLine: (n) => `{a} ha ${it.meanings(n)} nei nostri dati.`,
 	wordFacts: 'Informazioni sulla parola',
 	language: 'Lingua',
@@ -845,8 +833,6 @@ const fa: Messages = {
 	controlsLabel: 'ابزارهای نمودار',
 	addWord: 'افزودن واژه',
 	addWordTitle: 'افزودن واژه به نمودار',
-	chooseLanguage: 'اول زبان را انتخاب کنید',
-	searchIn: (l) => `جست‌وجو در ${fa.langName[l]}`,
 	back: 'بازگشت',
 	close: 'بستن',
 	twoWordsMax: 'نمودار دو واژه جا دارد. برای افزودن واژهٔ دیگر، یکی را حذف کنید.',
@@ -897,7 +883,6 @@ const fa: Messages = {
 	wordAdded: '{a} به نمودار اضافه شد.',
 	wordRemoved: '{a} از نمودار حذف شد.',
 
-	searchHintOne: 'اعراب، املای دیگر و صورت‌های صرفی اشکالی ندارد.',
 	oneWordLine: (n) => `{a} در داده‌های ما ${fa.meanings(n)} دارد.`,
 	wordFacts: 'دربارهٔ این واژه',
 	language: 'زبان',

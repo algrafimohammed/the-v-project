@@ -167,7 +167,8 @@
 		const out: Record<string, Branch[]> = {};
 		for (const [key, bs] of Object.entries(all)) {
 			const own = isStep && key === selfKey;
-			const picked = pickBranches(bs, own ? (isRoot ? 12 : 8) : 3, isRoot && own ? 12 : own ? 4 : 2);
+			// Around a root stand the words made from it straight; those made from one of them are in the list.
+			const picked = isRoot && own ? bs.filter((b) => b.path.length === 1).slice(0, 12) : pickBranches(bs, own ? 8 : 3, own ? 4 : 2);
 			if (picked.length) out[key] = picked;
 		}
 		return out;
@@ -598,12 +599,12 @@
 	const posName = (p: string) => (POS[p] && (m.pos as Record<string, string>)[POS[p]]) || p;
 	/** One of the word's etymologies by name; two that would read the same say where each came from too. */
 	function tabLabel(tr: EtyTree, i: number): string {
-		const own = nameOf(tr, i);
-		if (!ety.trees.some((o, j) => j !== i && nameOf(o, j) === own)) return own;
+		const own = ownName(tr, i);
+		if (!ety.trees.some((o, j) => j !== i && ownName(o, j) === own)) return own;
 		const from = tr.e[0]?.n[0];
 		return from ? `${own} · ${fill(m.etyFrom, { w: [langName(from.l), from.t].filter(Boolean).join(' ') })}` : own;
 	}
-	function nameOf(tr: EtyTree, i: number): string {
+	function ownName(tr: EtyTree, i: number): string {
 		const p = tr.p[0];
 		if (!p) return fill(m.etyWhich, { n: num(locale, i + 1), m: num(locale, ety.trees.length) });
 		const g = glossesOf(means[posKey(p)] ?? undefined).list[0];
@@ -893,7 +894,8 @@
 			{/each}
 
 			{#if hintNode}
-				<div class="hint" data-no-pan dir={ldir} role="note" style="left: {hintNode.x + hintNode.w / 2}px; top: {hintNode.y - 12}px; transform: translate(-50%, -100%) scale({cardScale})">
+				{@const under = hintNode.y * s * k < 60}
+				<div class="hint" class:under data-no-pan dir={ldir} role="note" style="left: {hintNode.x + hintNode.w / 2}px; top: {under ? hintNode.y + hintNode.h + 12 : hintNode.y - 12}px; transform: translate(-50%, {under ? 0 : -100}%) scale({cardScale})">
 					{m.etyHint}
 					<button type="button" class="round ety-t" aria-label={m.dismissHint} onclick={hintDone}>
 						<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
@@ -1196,6 +1198,9 @@
 		box-shadow: 0 8px 22px var(--shadow, rgb(0 0 0 / 0.4));
 		font-size: 0.85rem;
 		line-height: 1.4;
+	}
+	.hint.under {
+		transform-origin: top center;
 	}
 	.hint .round {
 		flex: none;

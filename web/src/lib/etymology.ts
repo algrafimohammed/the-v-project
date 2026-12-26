@@ -677,6 +677,8 @@ export function layoutCircles(sh: CircleShown): Layout {
 		return t;
 	};
 	const top = build('w', sh.word, 0, 'word', new Set([keyOf(sh.word)]));
+	const own = sh.branches?.[keyOf(sh.word)] ?? [];
+	if (!top.kids.length && !top.stub && own.length >= RING_FROM && own.every((b) => b.path.length === 1)) return ringOf(sh, own, top.r, R);
 
 	// Column widths: the widest circle at each depth.
 	const colW = new Array(maxDepth + 1).fill(STUB_W / 2);
@@ -741,7 +743,8 @@ export function layoutCircles(sh: CircleShown): Layout {
 	type Lane = { from: LNode; items: (Branch['path'][number] & { word?: string })[]; hidden: number; x0: number; x1: number; h: number; id: string };
 	const lanes: Lane[] = [];
 	const depthOf = (n: LNode) => cx.findIndex((c) => Math.abs(c - (n.x + n.w / 2)) < 1);
-	for (const n of forms.sort((a, b) => a.x - b.x || a.y - b.y)) {
+	// The words that grew from the word itself come first: nothing stands between it and them.
+	for (const n of forms.sort((a, b) => Number(b.kind === 'word') - Number(a.kind === 'word') || a.x - b.x || a.y - b.y)) {
 		const key = keyOf(n.form!);
 		const d = depthOf(n);
 		(branches[key] ?? []).forEach((b, bi) => {
@@ -767,11 +770,20 @@ export function layoutCircles(sh: CircleShown): Layout {
 	const treeTop = Math.min(...nodes.map((n) => n.y));
 	let yNext = treeBottom + BAND_GAP;
 	let yUp = treeTop - BAND_GAP;
+	// The first of them goes straight on from it: that side of the tree is empty.
+	const on = lanes.find((l) => l.from.kind === 'word' && l.items.length);
+	if (on) {
+		const y = on.from.y + on.from.h / 2 - on.h / 2;
+		rows.push({ y, h: on.h, spans: [], up: false });
+		yNext = Math.max(yNext, y + on.h + BAND_GAP);
+		yUp = Math.min(yUp, y - BAND_GAP);
+	}
+	const [yDown0, yUp0] = [yNext, yUp];
 	for (const ln of lanes) {
 		const fits = rows.filter((r) => r.spans.every(([a, b]) => ln.x1 < a || ln.x0 > b) && r.h >= ln.h);
-		let row = fits.sort((a, b) => Math.abs(a.y - ln.from.y) - Math.abs(b.y - ln.from.y))[0];
+		let row = ln === on ? rows[0] : fits.filter((r) => !on || r !== rows[0]).sort((a, b) => Math.abs(a.y - ln.from.y) - Math.abs(b.y - ln.from.y))[0];
 		if (!row) {
-			const up = ln.items.length > 0 && yNext - treeBottom > treeTop - yUp;
+			const up = ln.items.length > 0 && yNext - yDown0 > yUp0 - yUp;
 			if (up) {
 				yUp -= ln.h;
 				row = { y: yUp, h: ln.h, spans: [], up };
@@ -827,6 +839,41 @@ export function layoutCircles(sh: CircleShown): Layout {
 	const w = Math.max(...nodes.map((n) => n.x + n.w)) + PAD;
 	const h = Math.max(...nodes.map((n) => n.y + n.h)) + PAD;
 	return { nodes, edges, w, h };
+}
+
+/** From how many words on they stand in a ring around the root they all come from straight. */
+const RING_FROM = 5;
+/** A root with its words around it, each next to the last, and those not drawn in a list under the ring. */
+function ringOf(sh: CircleShown, own: Branch[], r0: number, R: (f: EtyForm) => number): Layout {
+	const rs = own.map((b) => R(b.path[0].form));
+	const angles = (ring: number) => rs.map((r, i) => 2 * Math.asin(Math.min(1, (r + rs[(i + 1) % rs.length] + ROW_GAP) / 2 / ring)));
+	// The smallest ring that holds them all, with room for the arrows' names.
+	let ring = r0 + COL_GAP + Math.max(...rs);
+	while (angles(ring).reduce((a, x) => a + x, 0) > 2 * Math.PI) ring += 8;
+	const gaps = angles(ring);
+	const spare = (2 * Math.PI - gaps.reduce((a, x) => a + x, 0)) / rs.length;
+	const nodes: LNode[] = [{ id: 'w', kind: 'word', x: -r0, y: -r0, w: r0 * 2, h: r0 * 2, form: sh.word, oldest: true }];
+	const edges: LEdge[] = [];
+	let a = -Math.PI / 2;
+	own.forEach((b, i) => {
+		const id = `w>${i}.0`;
+		const { form, kinds, u } = b.path[0];
+		nodes.push({ id, kind: 'kin', x: Math.cos(a) * ring - rs[i], y: Math.sin(a) * ring - rs[i], w: rs[i] * 2, h: rs[i] * 2, form, word: b.id });
+		edges.push({ id, from: 'w', to: id, kinds, uncertain: !!(u || form.u), dotted: false });
+		a += gaps[i] + spare;
+	});
+	const words = sh.kin?.[keyOf(sh.word)] ?? [];
+	if (words.length) {
+		const y = Math.max(...nodes.map((n) => n.y + n.h)) + BAND_GAP;
+		const isOpen = !!sh.open?.includes('w+');
+		const { cols, per } = listBox(words.length);
+		const x = isOpen ? -(24 + cols * LIST_COL) / 2 : -(STUB_W + 40) / 2;
+		nodes.push({ id: 'w+', kind: 'more', x, y, w: STUB_W + 40, h: 34, count: words.length });
+		if (isOpen) words.forEach((k, i) => nodes.push({ id: `w+${i}`, kind: 'kin', x: x + 24 + Math.floor(i / per) * LIST_COL, y: y + 42 + (i % per) * 40, w: STUB_W + 16, h: 34, word: k.id }));
+	}
+	const [x0, y0] = [Math.min(...nodes.map((n) => n.x)) - PAD, Math.min(...nodes.map((n) => n.y)) - PAD];
+	for (const n of nodes) [n.x, n.y] = [n.x - x0, n.y - y0];
+	return { nodes, edges, w: Math.max(...nodes.map((n) => n.x + n.w)) + PAD, h: Math.max(...nodes.map((n) => n.y + n.h)) + PAD };
 }
 
 /** How deep the circle style shows a branch before it folds by default. */

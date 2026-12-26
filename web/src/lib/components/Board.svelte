@@ -1558,7 +1558,11 @@
 	function measureTree(uid: string, w: number, h: number) {
 		extras = extras.map((e) => (e.uid === uid ? { ...e, w, h } : e));
 		// A new tree grows for a moment; the view keeps taking it in until then.
-		if (uid === growingEty && performance.now() < growingUntil) showNew(uid);
+		if (uid === growingEty && performance.now() < growingUntil) {
+			// Alone on the canvas and larger than the view, all of it is shown.
+			if (extras.length === 1 && !circles.length && stage && (w * view.k > stage.clientWidth || h * view.k > stage.clientHeight - 80)) tick().then(() => plane?.fit());
+			else showNew(uid);
+		}
 	}
 	/** The note, shape or tree changed last, until the change is kept. */
 	let lastExtra: { uid: string; sized: boolean } | null = null;
@@ -2026,6 +2030,18 @@
 	}
 
 	const addEntry = (e: Entry) => (pendingEty ? spawnEty(e.id, displayLemma(e)) : add({ kind: 'w', id: e.id }, displayLemma(e)));
+	/** The app's words from an Arabic root, those with the most meanings first. */
+	async function rootWords(root: string): Promise<string[]> {
+		const ids = (await dictionary.root(root)).flatMap((w) => (w.id ? [w.id] : []));
+		await dictionary.ensureEntries(ids).catch(() => {});
+		const many = (id: string) => data?.entries.get(id)?.senses.length ?? 0;
+		return ids.sort((a, b) => many(b) - many(a));
+	}
+	/** An earlier form or a root found in the etymology search. */
+	function addForm(id: string, title: string) {
+		pendingEty = false;
+		void spawnEty(id, title);
+	}
 	const addAcross = (e: Entry, l: Lang) => add({ kind: 'a', id: e.id, l }, displayLemma(e));
 	const addMeaning = (id: string) => add({ kind: 'c', id }, gloss(id));
 
@@ -3079,7 +3095,7 @@
 							onmoved={() => (treeMode = null)}
 							source={etySource}
 							langs={prefs.shown(LOCALES)}
-							rootWords={async (root) => (await dictionary.root(root)).flatMap((w) => (w.id ? [w.id] : []))}
+							{rootWords}
 							active={card.active?.startsWith(`s:${e.uid}|`) ? card.active.slice(e.uid.length + 3) : null}
 							kept={(step) => (keptCard(`s:${e.uid}|${step}`) ? `card-${keptCard(`s:${e.uid}|${step}`)!.uid}` : undefined)}
 							onshow={(step, el) => keptCard(`s:${e.uid}|${step}`) || card.show(`s:${e.uid}|${step}`, el)}
@@ -3442,6 +3458,7 @@
 		ontarget={addAcross}
 		onpicksaved={pickSaved}
 		onpick={addEntry}
+		onform={pendingEty ? addForm : undefined}
 	/>
 
 	{#if !listMode}

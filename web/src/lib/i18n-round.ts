@@ -17,6 +17,10 @@ export interface RoundText {
 	etyNext: string;
 	etyNotWrittenWhy: string;
 	etyFrom: string;
+	micListens: string;
+	etyRootAll: string;
+	etyFormOf: string;
+	nearestTo: string;
 }
 
 const en: RoundText = {
@@ -34,7 +38,11 @@ const en: RoundText = {
 	etyPrev: 'Previous etymology',
 	etyNext: 'Next etymology',
 	etyNotWrittenWhy: 'The dictionary names this language as the source, but gives no word for it.',
-	etyFrom: 'from {w}'
+	etyFrom: 'from {w}',
+	micListens: 'The microphone listens for',
+	etyRootAll: 'The root, with the words that grew from it',
+	etyFormOf: 'In the etymology of {w}',
+	nearestTo: 'Closest to {w} in other languages'
 };
 
 const ar: RoundText = {
@@ -52,7 +60,11 @@ const ar: RoundText = {
 	etyPrev: 'الأصل السابق',
 	etyNext: 'الأصل التالي',
 	etyNotWrittenWhy: 'يذكر القاموس هذه اللغة مصدرًا للكلمة، ولا يورد الكلمة نفسها.',
-	etyFrom: 'من {w}'
+	etyFrom: 'من {w}',
+	micListens: 'الميكروفون يستمع إلى',
+	etyRootAll: 'الجذر والكلمات المتفرعة منه',
+	etyFormOf: 'في أصل {w}',
+	nearestTo: 'الأقرب إلى {w} في اللغات الأخرى'
 };
 
 const it: RoundText = {
@@ -70,7 +82,11 @@ const it: RoundText = {
 	etyPrev: 'Etimologia precedente',
 	etyNext: 'Etimologia successiva',
 	etyNotWrittenWhy: 'Il dizionario indica questa lingua come origine, ma non riporta la parola.',
-	etyFrom: 'da {w}'
+	etyFrom: 'da {w}',
+	micListens: 'Il microfono ascolta in',
+	etyRootAll: 'La radice, con le parole che ne derivano',
+	etyFormOf: 'Nell’etimologia di {w}',
+	nearestTo: 'I più vicini a {w} in altre lingue'
 };
 
 const fa: RoundText = {
@@ -88,7 +104,11 @@ const fa: RoundText = {
 	etyPrev: 'ریشهٔ قبلی',
 	etyNext: 'ریشهٔ بعدی',
 	etyNotWrittenWhy: 'فرهنگ این زبان را خاستگاه می‌داند، ولی خود واژه را نیاورده است.',
-	etyFrom: 'از {w}'
+	etyFrom: 'از {w}',
+	micListens: 'میکروفون گوش می‌دهد به',
+	etyRootAll: 'ریشه و واژه‌های برآمده از آن',
+	etyFormOf: 'در ریشه‌شناسی {w}',
+	nearestTo: 'نزدیک‌ترین‌ها به {w} در زبان‌های دیگر'
 };
 
 export const ROUND_TEXT: Record<Locale, RoundText> = { ar, en, it, fa };

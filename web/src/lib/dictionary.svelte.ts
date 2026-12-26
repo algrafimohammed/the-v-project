@@ -801,8 +801,9 @@ class Dictionary {
 			await Promise.all(langs.filter((l) => this.hasDb(l)).map((l) => ask(l, off)));
 		}
 		// Start each language's download only after this search has its answer,
-		// so the first results never wait behind it.
-		for (const l of langs) this.use(l);
+		// so the first results never wait behind it. Of several languages, those written in the letters typed.
+		const arabic = /[\u0600-\u06FF]/.test(query);
+		for (const l of langs) if (langs.length === 1 || arabic === (l === 'ar' || l === 'fa')) this.use(l);
 		// The data changed meanwhile: these rows may be the older ones.
 		if (epoch !== this.epoch) return this.search(query, langs, limit, guess);
 		const top = mergeRows(rows, limit);
@@ -821,6 +822,10 @@ class Dictionary {
 			if (c && !this.concepts[c]) firstConcepts.set(r.lang, [...(firstConcepts.get(r.lang) ?? []), c]);
 			hits.push({ entry, score: r.score, fuzzy: r.fuzzy });
 		}
+		// The word as it was typed comes before those that only sound or are spelled like it, in every language.
+		const typed = bareAr(query.trim().toLowerCase());
+		const same = (h: Hit) => Number(h.score >= 100 && bareAr(h.entry.lemma.toLowerCase()) === typed);
+		hits.sort((a, b) => same(b) - same(a));
 		// The first meaning's gloss shows beside each word in the list.
 		await Promise.all(
 			[...firstConcepts].map(async ([lang, ids]) => {
