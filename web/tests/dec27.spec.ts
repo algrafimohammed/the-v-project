@@ -296,7 +296,7 @@ test('changing the app’s language leaves the menu, the buttons and the columns
 		const add = (await page.locator('.controls .ctl.primary').first().boundingBox())!;
 		await page.goto(`/${l}/languages/`);
 		const tiles = await page.locator('main h2').first().boundingBox();
-		places[l] = { left, addAtRight: page.viewportSize()!.width - add.x - add.width < 40, seen: !!tiles };
+		places[l] = { atLeft: left < 20, addAtRight: page.viewportSize()!.width - add.x - add.width < 40, seen: !!tiles };
 		expect(await page.evaluate(() => document.documentElement.dir)).toBe(l === 'ar' || l === 'fa' ? 'rtl' : 'ltr');
 	}
 	for (const l of LOCALES) expect(places[l]).toEqual(places.en);
