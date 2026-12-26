@@ -24,6 +24,8 @@ One line per word, keyed by the word's search key (vowel marks off, letters fold
   form pages and the form lists of all dictionaries); Arabic words are also found behind a
   joined و, ف, ب, ل, ك or ال. Matching is by spelling only, so a sentence may use a word in
   another of its meanings.
-- English keeps only sentences translated into Arabic, Italian or Persian.
+- A word with a mark inside it (don't, o'clock, x-ray) counts only as a whole, with its mark.
+- English keeps only sentences translated into Arabic, Italian or Persian; a word with a mark inside
+  it that has none of those keeps untranslated ones.
 - Each sentence keeps its Tatoeba id: credit and link back with
   `https://tatoeba.org/sentences/show/<id>`.

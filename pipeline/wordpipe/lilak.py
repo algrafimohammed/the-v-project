@@ -19,11 +19,11 @@ from __future__ import annotations
 
 import re
 import tempfile
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 from . import sources
+from .download import once
 from .normalize import clean_persian
 
 COMMIT = "4f1f426113e764ea099865232fd5e0fa34563c60"
@@ -45,11 +45,7 @@ VERB_END = ("ه" + ZWNJ + "ایم", "ه" + ZWNJ + "اید", "ه" + ZWNJ + "ان�
 
 
 def _get(name: str, dest: Path) -> Path:
-    p = dest / name
-    if not p.exists():
-        with urllib.request.urlopen(BASE + name, timeout=300) as r, p.open("wb") as f:
-            f.write(r.read())
-    return p
+    return once(BASE + name, dest / name)
 
 
 def read_affixes(path: Path) -> dict[str, list[str]]:

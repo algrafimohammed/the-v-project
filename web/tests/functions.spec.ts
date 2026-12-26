@@ -1408,3 +1408,177 @@ test('a saved word that is slow to open does not take over from a language picke
 	await expect(search).toBeVisible();
 	await expect(page.getByRole('dialog', { name: /^Translate .* into:/ })).toHaveCount(0);
 });
+
+test('the card of a word being translated opens on a study board that has word circles too', async ({ page }) => {
+	await board(page, { circles: [{ uid: 'a1', kind: 'a', id: 'en:house', l: 'it', x: 0, y: 0, s: 1 }, word('c1', 'en:eye', 2200)] });
+	await open(page, '/en/canvas/', 'Word +');
+	await page.locator('.bigword', { hasText: 'house' }).focus();
+	await page.keyboard.press('Enter');
+	const card = page.locator('.hcard', { hasText: 'house' });
+	await expect(card).toHaveCount(1);
+	await expect(card).toBeInViewport();
+});
+
+test('the options of a right click fit a low screen: they scroll', async ({ page }) => {
+	await page.setViewportSize({ width: 900, height: 330 });
+	await board(page, {
+		circles: [word('c1', 'en:eye', 0, { g: 'g1' })],
+		extras: [{ uid: 'n1', kind: 'note', x: 900, y: 0, w: 240, h: 150, text: 'With the eye', g: 'g1' }]
+	});
+	await open(page, '/en/canvas/', 'Word +');
+	await page.locator('.bigword').first().click({ button: 'right' });
+	const menu = page.getByRole('menu');
+	await expect(menu).toBeVisible();
+	const stage = (await page.locator('.stage').boundingBox())!;
+	const box = (await menu.boundingBox())!;
+	expect(box.y).toBeGreaterThanOrEqual(stage.y);
+	expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height);
+	expect(await menu.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+	// The last one is reached with the wheel, and the canvas stays where it was.
+	const world = await page.locator('.world').getAttribute('style');
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.wheel(0, 2000);
+	await expect(menu.getByRole('menuitem').last()).toBeInViewport({ ratio: 0.9 });
+	expect(await page.locator('.world').getAttribute('style')).toBe(world);
+});
+
+test('the list says which language each word is in', async ({ page }) => {
+	await open(page, '/en/?w=en%3Aeye,it%3Aocchio,ar%3A%D8%B9%D9%8A%D9%86', 'Add +');
+	await page.locator('.controls').getByRole('button', { name: 'List', exact: true }).click();
+	const head = page.locator('.list-head').first();
+	await expect(head).toHaveText(/^eye · occhio · \S+$/);
+	expect(await head.locator('bdi').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))).toEqual(['en', 'it', 'ar']);
+	const only = page.getByRole('heading', { name: /^Only in occhio/ });
+	await expect(only.locator('bdi')).toHaveAttribute('lang', 'it');
+});
+
+test('a linked group is saved with the sizes its circles had', async ({ page }) => {
+	await board(page, {
+		circles: [word('c1', 'en:eye', 0, { g: 'g1' }), word('c2', 'en:head', 2000, { g: 'g1' }), word('c3', 'en:house', 4000)]
+	});
+	await open(page, '/en/canvas/', 'Word +');
+	await page.locator('.bigword', { hasText: 'eye' }).click({ button: 'right' });
+	await page.getByRole('menuitem', { name: 'Save the linked group' }).click();
+	const [saved, kept] = await page.evaluate(() => {
+		const tab = sessionStorage.getItem('tab');
+		return [JSON.parse(localStorage.getItem('saved-items')!)[0].layout, JSON.parse(localStorage.getItem(`tab:${tab}:layout:canvas`)!)];
+	});
+	expect(Object.keys(saved.r0).sort()).toEqual(['c1', 'c2']);
+	expect(saved.r0.c1).toBeGreaterThan(100);
+	expect(saved.r0.c1).toBe(kept.r0.c1);
+});
+
+test('an arrow pulled far off its word is still in view when the whole canvas is shown', async ({ page }) => {
+	await page.goto('/en/canvas/?ety=en%3Asugar');
+	const tree = page.locator('.ety');
+	await expect(tree.locator('.circ').first()).toBeVisible();
+	const arrow = tree.getByRole('button', { name: /^Arrow from / }).first();
+	await arrow.focus();
+	for (let i = 0; i < 30; i++) await page.keyboard.press('Shift+ArrowUp');
+	await page.getByRole('button', { name: 'Recenter' }).click();
+	const plane = (await page.locator('.plane').boundingBox())!;
+	const above = async () => {
+		const [a, t] = [(await arrow.boundingBox())!, (await tree.locator('.inner').boundingBox())!];
+		return a.y >= plane.y && a.y < t.y && t.y + t.height <= plane.y + plane.height + 1;
+	};
+	await expect.poll(above).toBe(true);
+});
+
+test('while things are being linked, a card is resized by neither the mouse nor the keyboard', async ({ page }) => {
+	await board(page, { circles: [word('c1', 'en:eye', 0), word('c2', 'en:head', 2000)] });
+	await open(page, '/en/canvas/', 'Word +');
+	await page.locator('.bigword', { hasText: 'eye' }).focus();
+	await page.keyboard.press('Enter');
+	const card = page.locator('.hcard.world');
+	await expect(card).toHaveCount(1);
+	await page.waitForTimeout(400);
+	const width = () => card.evaluate((e) => (e as HTMLElement).offsetWidth);
+	const size = card.getByRole('button', { name: 'Resize the card' });
+	const was = await width();
+	await page.getByRole('button', { name: 'Link things' }).click();
+	await size.focus();
+	await page.keyboard.press('ArrowRight');
+	await page.waitForTimeout(200);
+	expect(await width()).toBe(was);
+	await page.getByRole('button', { name: 'Link things' }).click();
+	await size.focus();
+	await page.keyboard.press('ArrowRight');
+	await expect.poll(width).not.toBe(was);
+});
+
+test('circles dragged with a shape land apart even when a tree is still loading', async ({ page }) => {
+	await page.goto('/en/canvas/?ety=en%3Asugar');
+	await expect(page.locator('.ety .circ').first()).toBeVisible();
+	await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('layout:canvas') ?? '{}').extras?.[0]?.w ?? 0)).toBeGreaterThan(400);
+	const lay = await page.evaluate(() => JSON.parse(localStorage.getItem('layout:canvas')!));
+	const { view: _, ...rest } = lay;
+	const kept = {
+		...rest,
+		circles: [word('c1', 'en:eye', 0, { g: 'g1' }), word('c2', 'en:head', 3000)],
+		extras: [{ ...lay.extras[0], x: 0, y: 2500 }, { uid: 'a', kind: 'square', x: 0, y: 900, w: 300, h: 300, g: 'g1' }],
+		r0: {}
+	};
+	await page.addInitScript((v) => localStorage.setItem(`tab:${sessionStorage.getItem('tab')}:layout:canvas`, v), JSON.stringify(kept));
+	// The words of the tree's branches wait until the shape is being dragged.
+	let go = () => {};
+	const held = new Promise<void>((r) => (go = r));
+	await page.context().route(/\/data\/ety\//, async (r) => {
+		await held;
+		await r.continue();
+	});
+	await page.goto('/en/canvas/');
+	await expect(page.locator('.circle')).toHaveCount(2);
+	const frame = page.locator('.ety .frame');
+	await expect(frame).toHaveCount(1);
+	await page.waitForTimeout(500);
+	const size = await frame.getAttribute('style');
+	const circles = () => page.locator('.circle').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width / 2 })));
+	const [a, b] = await circles();
+	const s = (await page.locator('.extras .box').boundingBox())!;
+	const grip = (await page.getByRole('button', { name: 'Move square', exact: true }).boundingBox())!;
+	expect(s.width).toBeGreaterThan(0);
+	const from = { x: grip.x + grip.width / 2, y: grip.y + grip.height / 2 };
+	await page.mouse.move(from.x, from.y);
+	await page.mouse.down();
+	await page.mouse.move(from.x + (b.x - a.x), from.y + (b.y - a.y), { steps: 8 });
+	go();
+	await expect(frame).not.toHaveAttribute('style', size!);
+	await page.mouse.up();
+	// Not one on top of the other.
+	await expect
+		.poll(async () => {
+			const [p, q] = await circles();
+			return Math.hypot(p.x - q.x, p.y - q.y) / Math.max(p.r, q.r);
+		})
+		.toBeGreaterThan(0.2);
+});
+
+test('the microphone stops when it is turned off in another tab', async ({ page, context }) => {
+	await page.addInitScript(() => {
+		const calls: string[] = ((window as unknown as { mic: string[] }).mic = []);
+		class Heard {
+			onstart?: () => void;
+			onend?: () => void;
+			start() {
+				calls.push('start');
+				setTimeout(() => this.onstart?.(), 10);
+			}
+			abort() {
+				calls.push('abort');
+				this.onend?.();
+			}
+		}
+		Object.assign(window, { SpeechRecognition: Heard, webkitSpeechRecognition: Heard });
+		if (!localStorage.getItem('advanced-settings')) localStorage.setItem('advanced-settings', JSON.stringify({ voiceInput: true, v: 2 }));
+	});
+	await open(page, '/en/meaning/', 'Add meaning +');
+	await page.locator('.controls').getByRole('button', { name: 'Add meaning +' }).click();
+	const mic = page.locator('dialog[open] button.mic');
+	await mic.click();
+	await expect(mic).toHaveAttribute('aria-pressed', 'true');
+	const other = await context.newPage();
+	await other.goto('/en/about/');
+	await other.evaluate(() => localStorage.setItem('advanced-settings', JSON.stringify({ voiceInput: false, v: 2 })));
+	await expect(mic).toHaveCount(0);
+	await expect.poll(() => page.evaluate(() => (window as unknown as { mic: string[] }).mic)).toEqual(['start', 'abort']);
+});

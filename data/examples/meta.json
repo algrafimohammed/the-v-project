@@ -16,23 +16,23 @@
     },
     "en": {
       "sentences": 2043615,
-      "words": 17669,
+      "words": 18563,
       "files": [
         {
           "name": "examples-001.jsonl",
-          "bytes": 7105432,
-          "rows": 17669
+          "bytes": 7295869,
+          "rows": 18563
         }
       ]
     },
     "it": {
       "sentences": 997588,
-      "words": 40590,
+      "words": 40741,
       "files": [
         {
           "name": "examples-001.jsonl",
-          "bytes": 15661829,
-          "rows": 40590
+          "bytes": 15710034,
+          "rows": 40741
         }
       ]
     },

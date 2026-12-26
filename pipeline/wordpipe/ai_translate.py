@@ -815,7 +815,10 @@ def load_usable(out_dir: Path = OUT) -> dict[tuple[str, ...], dict[str, str]]:
     judge's choice is used. Unchecked ones are kept, except those with stray letters and those a checker
     mended, which show only after another model accepts them.
 
-    A translation made with older instructions shows until its replacement is saved, by the same rules."""
+    A translation made with older instructions shows until its replacement is saved, by the same rules.
+
+    Where a translation of one kind is left out, that kind has "" for the language: the text's older translation,
+    made for both kinds, doesn't take its place."""
     bad = {(r["key"], r["lang"]) for r in held(out_dir)}
     judged, checks, old_checks = load_judged(out_dir), load_checks(out_dir), load_checks(out_dir, old=True)
     now = latest_translations(out_dir)
@@ -829,7 +832,11 @@ def load_usable(out_dir: Path = OUT) -> dict[tuple[str, ...], dict[str, str]]:
         fine = c["ok"] and not stray_letters(r["gloss"])
         if (of(r), lang) not in replaced and (j or fine):
             out[of(r)][lang] = j["final"] if j else r["gloss"]
+        elif (of(r), lang) not in replaced and r.get("pos"):
+            out[of(r)][lang] = ""
     for (key, lang), r in now.items():
+        if r.get("pos"):
+            out[of(r)][lang] = ""
         if (key, lang) in bad:
             continue
         j = judged.get((key, lang, r["gloss"]))
@@ -837,7 +844,7 @@ def load_usable(out_dir: Path = OUT) -> dict[tuple[str, ...], dict[str, str]]:
             continue
         out[of(r)][lang] = j["final"] if j else r["gloss"]
     for by_lang in out.values():
-        if "fa" in by_lang:
+        if by_lang.get("fa"):
             by_lang["fa"] = persian_joins(by_lang["fa"])
     return dict(out)
 
