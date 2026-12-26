@@ -1594,7 +1594,8 @@ test('the microphone stops when it is turned off in another tab', async ({ page,
 const freeSpots = (page: Page) =>
 	page.evaluate(() => {
 		const p = document.querySelector('.plane')!.getBoundingClientRect();
-		const out: { x: number; y: number; inside: boolean }[] = [];
+		const out: { x: number; y: number; inside: boolean; room: number }[] = [];
+		const things = [...document.querySelectorAll('.plane button, .plane a, .plane .hcard')].map((e) => e.getBoundingClientRect());
 		for (let y = p.top + 90; y < p.bottom - 160; y += 12)
 			for (let x = p.left + 24; x < p.right - 24; x += 12) {
 				const el = document.elementFromPoint(x, y);
@@ -1603,7 +1604,9 @@ const freeSpots = (page: Page) =>
 					const r = c.getBoundingClientRect();
 					return Math.hypot(x - r.x - r.width / 2, y - r.y - r.height / 2) < r.width / 2 - 14;
 				});
-				out.push({ x, y, inside });
+				// How far the nearest thing to press is: a tap goes to one close by.
+				const room = Math.min(...things.map((r) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom))));
+				out.push({ x, y, inside, room });
 			}
 		return out;
 	});
@@ -1629,13 +1632,14 @@ test('two fingers zoom also when the first one is on a circle that was picked, a
 	await open(page, '/en/canvas/?w=en%3Aeye', 'Word +');
 	await page.waitForTimeout(600);
 	const spots = await freeSpots(page);
-	const a = spots.find((s) => s.inside)!;
+	const a = spots.filter((s) => s.inside).sort((p, q) => q.room - p.room)[0];
 	const b = spots.find((s) => Math.hypot(s.x - a.x, s.y - a.y) > 90 && s.x < 330 && s.y > a.y)!;
 	expect(a && b).toBeTruthy();
 	await page.touchscreen.tap(a.x, a.y);
+	await expect(page.locator('.circle.selected')).toHaveCount(1);
 	await page.waitForTimeout(400);
 	const circle = () => page.locator('.circle').evaluate((e) => (e as HTMLElement).style.transform);
-	const zoom = () => page.locator('.world').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+	const zoom = () => page.locator('.world:not(.hcard)').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
 	const [was, k] = [await circle(), await zoom()];
 	const cdp = await page.context().newCDPSession(page);
 	const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...points: { x: number; y: number }[]) =>
@@ -1739,12 +1743,12 @@ test('Enter pressed before the list has caught up takes the first word for what 
 test('two typing mistakes in a long word still find it, and the etymologies of the words listed are read early', async ({ page }) => {
 	const trees: string[] = [];
 	page.on('request', (r) => r.url().includes('/tb/') && trees.push(r.url()));
-	await open(page, '/en/canvas/', 'Word +');
-	await page.locator('.controls').getByRole('button', { name: 'Word +' }).click();
+	await open(page, '/en/', 'Add +');
+	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
 	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
 	await page.getByRole('combobox', { name: 'Search in English' }).fill('tommorow');
 	const first = page.getByRole('option').first();
-	await expect(first).toContainText('tomorrow', { timeout: 30_000 });
+	await expect(first).toContainText('tomorrow', { timeout: 20_000 });
 	await expect(first).toContainText('Did you mean');
 	await expect.poll(() => trees.length).toBeGreaterThan(0);
 });
