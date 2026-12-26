@@ -133,7 +133,7 @@ def usage_tags(labels, topics=()) -> dict:
 AI_SOURCE = {"type": "ai", "name": "Gemini + Workers AI"}
 # Short codes for a word in a meaning's list of words: its first source and status.
 CODE = {("dictionary", "proposed"): "d", ("ai", "approved"): "a", ("ai", "proposed"): "p",
-        ("human", "approved"): "h", ("human", "proposed"): "u", ("author", "proposed"): "p"}
+        ("human", "approved"): "h", ("human", "proposed"): "u", ("author", "proposed"): "c"}
 
 SCHEMA = """
 CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;

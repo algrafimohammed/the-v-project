@@ -37,4 +37,12 @@ describe('whether the word data is built again', () => {
 		rmSync(join(root, 'data/examples/fa.jsonl'));
 		expect(rebuilds()).toBe(true);
 	});
+	it('goes by the files’ names once it knows them: Python’s own files coming and going change nothing', () => {
+		expect(rebuilds()).toBe(false);
+		mkdirSync(join(root, 'pipeline/wordpipe/__pycache__'));
+		expect(rebuilds()).toBe(false);
+		rmSync(join(root, 'data/examples/fa.jsonl'));
+		for (const d of ['data/examples', 'data']) at(d, 1);
+		expect(rebuilds()).toBe(true);
+	});
 });

@@ -1,0 +1,161 @@
+<script lang="ts">
+	import { siteBase } from '#lib/base.ts';
+	import { num, t, type Locale } from '#lib/i18n.ts';
+	import { MANUAL } from '#lib/i18n-manual.ts';
+	import { CONTRIBUTE } from '#lib/i18n-contribute.ts';
+	import Manual from '#lib/components/Manual.svelte';
+	import { NAME_AR, NAME_LATIN } from '#lib/name.ts';
+
+	const base = siteBase();
+
+	let { data: pd } = $props();
+	const locale = $derived(pd.locale as Locale);
+	const m = $derived(t(locale));
+	const c = $derived(pd.manifest.counts);
+
+	type Section = { id: string; title: string; body: string[] };
+	const N = (n: number) => num(locale, n);
+
+	const content = $derived.by((): Section[] => {
+		switch (locale) {
+			case 'ar':
+				return [
+					{ id: 'what', title: 'ما هذا', body: [
+						`${NAME_AR} أداة لمقارنة معاني الكلمات بين العربية الفصحى والإنجليزية والإيطالية والفارسية. لكل كلمة عدة معانٍ، وكل معنى مرتبط برمز ثابت مشترك بين اللغات، فنعرف متى تتقاطع كلمتان في معنى ومتى تفترقان.`,
+						`فيه الآن ${N(c.entries)} كلمة و${N(c.concepts)} معنى مشتركًا بين اللغات و${N(c.links)} رابطًا بين الكلمات والمعاني. تُنزَّل كل لغة على جهازك أول مرة تستعملها، ثم تعمل دون اتصال.`
+					]},
+					{ id: 'review', title: 'المصادر والمراجعة', body: [
+						'أغلب المعاني والروابط من المعاجم المفتوحة: ويكاموس (عبر kaikki.org)، وشبكات الكلمات (WordNet) الإنجليزية والعربية والإيطالية والفارسية، وويكي بيانات، وويكاموس الإيطالي. تظهر فورًا وتحمل وسم المصدر «معجم»، ثم يفحصها نموذجان من الذكاء الاصطناعي لاحقًا ويُحذف ما يرفضانه معًا.',
+						'المعاني التي لم يربطها معجم بمعنى في لغة أخرى يراجعها نموذجان (Gemini وWorkers AI)، ولا يظهر الرابط إلا إذا اتفقا، مع مراجعة بشرية بالعيّنة، وإن اختلفا راجعه إنسان. أما المعاني التي لم تُربط بعد فتظهر داخل كلمتها وحدها بوسم «لم يُربط بعد». كلمات النموذج الأولي الخمسون ومعانيها اقترحها Claude. والأمثلة من Tatoeba (CC BY 2.0 FR).'
+					]},
+					{ id: 'sources', title: 'الرخص', body: [
+						'البيانات بترخيص المشاع الإبداعي نَسب المُصنَّف – الترخيص بالمثل 4.0 (CC BY-SA 4.0). الخطوط: Noto Naskh Arabic وVazirmatn بترخيص SIL Open Font License.'
+					]},
+					{ id: 'accessibility', title: 'إتاحة الوصول', body: [
+						'نهدف إلى مطابقة المستوى AA من إرشادات WCAG 2.2: يعمل الموقع كله بلوحة المفاتيح، ولكل رسم بديل نصي، والألوان تحقق نسب التباين، والصفحات تتجه من اليمين إلى اليسار في العربية والفارسية، وكل كلمة موسومة بلغتها كي تنطقها قارئات الشاشة صحيحًا. نختبر كل صفحة آليًا بأداة axe. إن واجهتك مشكلة فأخبرنا.'
+					]}
+				];
+			case 'fa':
+				return [
+					{ id: 'what', title: 'این چیست', body: [
+						`${NAME_AR} ابزاری برای مقایسهٔ معنای واژه‌ها در عربی فصیح، انگلیسی، ایتالیایی و فارسی است. هر واژه چند معنا دارد و هر معنا شناسه‌ای ثابت و مشترک میان زبان‌ها دارد؛ پس می‌بینیم دو واژه کجا هم‌معنا هستند و کجا از هم جدا می‌شوند.`,
+						`اکنون ${N(c.entries)} واژه، ${N(c.concepts)} معنای مشترک میان زبان‌ها و ${N(c.links)} پیوند میان واژه و معنا دارد. هر زبان نخستین بار که آن را به کار ببرید روی دستگاهتان بارگیری می‌شود و پس از آن بدون اینترنت هم کار می‌کند.`
+					]},
+					{ id: 'review', title: 'منابع و بازبینی', body: [
+						'بیشتر معناها و پیوندها از فرهنگ‌های آزاد آمده‌اند: ویکی‌واژه (از راه kaikki.org)، وردنت‌های انگلیسی، عربی، ایتالیایی و فارسی، ویکی‌داده و ویکی‌واژهٔ ایتالیایی. این‌ها بی‌درنگ نشان داده می‌شوند و برچسب منبع «فرهنگ لغت» دارند؛ سپس دو مدل هوش مصنوعی آن‌ها را بررسی می‌کنند و آنچه هر دو رد کنند حذف می‌شود.',
+						'معناهایی که هیچ فرهنگی به زبان دیگر پیوند نداده، به دو مدل (Gemini و Workers AI) سپرده می‌شوند و پیوند فقط وقتی نشان داده می‌شود که هر دو هم‌نظر باشند؛ انسان نمونه‌ای را بررسی می‌کند و اگر هم‌نظر نباشند انسان تصمیم می‌گیرد. معناهایی که هنوز پیوند نخورده‌اند فقط درون واژهٔ خودشان با برچسب «هنوز پیوند نخورده» می‌آیند. پنجاه واژهٔ نمونهٔ اولیه و معناهایشان را Claude پیشنهاد داده است. جمله‌های نمونه از Tatoeba است (CC BY 2.0 FR).'
+					]},
+					{ id: 'sources', title: 'مجوزها', body: [
+						'داده‌ها با مجوز CC BY-SA 4.0 منتشر می‌شوند. قلم‌ها: Noto Naskh Arabic و Vazirmatn با مجوز SIL Open Font License.'
+					]},
+					{ id: 'accessibility', title: 'دسترس‌پذیری', body: [
+						'هدف ما سطح AA در WCAG 2.2 است: همه‌چیز با صفحه‌کلید کار می‌کند، نمودار جایگزین متنی دارد، رنگ‌ها کنتراست کافی دارند، صفحه‌های عربی و فارسی راست‌به‌چپ‌اند و هر واژه زبانش را اعلام می‌کند تا صفحه‌خوان‌ها درست تلفظ کنند. هر صفحه با ابزار axe آزموده می‌شود.'
+					]}
+				];
+			case 'it':
+				return [
+					{ id: 'what', title: 'Che cos’è', body: [
+						`${NAME_LATIN} confronta i significati delle parole tra arabo standard moderno, inglese, italiano e persiano. Ogni parola ha diversi significati e ogni significato ha un identificativo stabile condiviso tra le lingue: così si vede dove due parole si incontrano e dove si separano.`,
+						`Ora contiene ${N(c.entries)} parole, ${N(c.concepts)} significati condivisi tra le lingue e ${N(c.links)} collegamenti tra parole e significati. Ogni lingua si scarica sul tuo dispositivo la prima volta che la usi e poi funziona offline.`
+					]},
+					{ id: 'review', title: 'Fonti e revisione', body: [
+						'La maggior parte dei significati e dei collegamenti viene da dizionari aperti: Wiktionary (tramite kaikki.org), i WordNet inglese, arabo, italiano e persiano, Wikidata e il Wikizionario. Compaiono subito con l’etichetta di fonte «dizionario»; poi due modelli di IA li controllano e quelli che entrambi rifiutano vengono tolti.',
+						'I significati che nessun dizionario collega a un’altra lingua passano a due modelli (Gemini e Workers AI): il collegamento compare solo se concordano, con controlli umani a campione, altrimenti decide una persona. I significati non ancora collegati compaiono solo dentro la loro parola, con l’etichetta «non ancora collegato». Le 50 parole del prototipo e i loro significati sono stati proposti da Claude. Le frasi di esempio vengono da Tatoeba (CC BY 2.0 FR).'
+					]},
+					{ id: 'sources', title: 'Licenze', body: [
+						'Dati con licenza CC BY-SA 4.0. Caratteri: Noto Naskh Arabic e Vazirmatn, con licenza SIL Open Font License.'
+					]},
+					{ id: 'accessibility', title: 'Accessibilità', body: [
+						'L’obiettivo è il livello AA delle WCAG 2.2: tutto funziona da tastiera, il diagramma ha un’alternativa testuale, i colori rispettano il contrasto, le pagine in arabo e persiano vanno da destra a sinistra e ogni parola dichiara la sua lingua per una corretta pronuncia con i lettori di schermo. Ogni pagina è verificata con axe.'
+					]}
+				];
+			default:
+				return [
+					{ id: 'what', title: 'What this is', body: [
+						`${NAME_LATIN} compares what words mean across Modern Standard Arabic, English, Italian and Persian. Each word has several meanings, and each meaning has a stable ID shared by all languages, so you can see where two words meet and where they part.`,
+						`It now holds ${N(c.entries)} words, ${N(c.concepts)} meanings shared across languages and ${N(c.links)} links between words and meanings. Each language downloads to your device the first time you use it, and then works offline.`
+					]},
+					{ id: 'review', title: 'Sources and review', body: [
+						'Most meanings and links come from open dictionaries: Wiktionary (through kaikki.org), the English, Arabic, Italian and Persian WordNets, Wikidata and the Italian Wiktionary. They show straight away with the Source tag “Dictionary”; two AI models check them later, and any link both reject is removed.',
+						'Meanings no dictionary links to another language go to two AI models (Gemini and Workers AI). A link shows only when both agree, and a person spot-checks a sample; when they disagree, a person decides. Meanings not linked yet show inside their own word only, tagged “Not linked yet”. The prototype’s 50 words and their meanings were proposed by Claude. Example sentences come from Tatoeba (CC BY 2.0 FR). The details under each meaning show its source, status and confidence.'
+					]},
+					{ id: 'sources', title: 'Licenses', body: [
+						'The word data is under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Fonts: Noto Naskh Arabic and Vazirmatn, under the SIL Open Font License.'
+					]},
+					{ id: 'accessibility', title: 'Accessibility', body: [
+						'We aim for WCAG 2.2 level AA: everything works with a keyboard, the diagram has a full text alternative, colors meet contrast ratios, Arabic and Persian pages run right to left, and every word declares its language so screen readers pronounce it correctly. Every page is checked automatically with axe. If something does not work for you, please tell us.'
+					]}
+				];
+		}
+	});
+</script>
+
+<svelte:head>
+	<title>{m.aboutTitle} — {m.titleSuffix}</title>
+	<meta name="description" content={m.tagline} />
+</svelte:head>
+
+<h1>{m.aboutTitle}</h1>
+<p class="ai-note" role="note">{m.aiBanner}</p>
+<p class="words-link"><a href="{base}/{locale}/contribute/">{CONTRIBUTE[locale].link}</a> · {CONTRIBUTE[locale].linkText}</p>
+<p class="words-link"><a href="{base}/{locale}/words/">{m.wordsListLink}</a> · {m.wordsListText}</p>
+<nav aria-labelledby="toc-title" class="toc">
+	<h2 id="toc-title" class="sr-only">{m.aboutTitle}</h2>
+	<ul>
+		<li><a href="#help">{MANUAL[locale].title}</a></li>
+		{#each content as s (s.id)}
+			<li><a href="#{s.id}">{s.title}</a></li>
+		{/each}
+	</ul>
+</nav>
+{#snippet about(list: Section[])}
+{#each list as s (s.id)}
+	<section id={s.id} aria-labelledby="{s.id}-title">
+		<h2 id="{s.id}-title">{s.title}</h2>
+		{#each s.body as p, i (i)}
+			<p>{p}</p>
+		{/each}
+	</section>
+{/each}
+{/snippet}
+{@render about(content.slice(0, 1))}
+<section id="help" aria-labelledby="help-title">
+	<h2 id="help-title">{MANUAL[locale].title}</h2>
+	<Manual {locale} />
+</section>
+{@render about(content.slice(1))}
+<p><a href="{base}/{locale}/etymology/">{m.explainTitle}</a></p>
+<p><a href="{base}/{locale}/credits/">{m.creditsLink}</a></p>
+<p class="small muted">{m.licenseSmall} · {m.dataVersion}: <code dir="ltr">{pd.manifest.data_version}</code></p>
+<p class="small muted copyright">© 2026 {locale === 'ar' || locale === 'fa' ? NAME_AR : NAME_LATIN}</p>
+
+<style>
+	.toc ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.5rem;
+	}
+	.toc a {
+		display: inline-block;
+		padding-block: 0.5rem;
+	}
+	.ai-note {
+		padding: 0.6rem 0.8rem;
+		border-radius: var(--radius);
+		background: var(--note-bg);
+		border-inline-start: 4px solid var(--note-border);
+	}
+	.words-link a {
+		font-weight: 650;
+	}
+	.small {
+		font-size: 0.8rem;
+	}
+	section {
+		margin-block-end: 1.5rem;
+		scroll-margin-top: 1rem;
+	}
+</style>

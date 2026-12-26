@@ -81,7 +81,7 @@
 	const name = (e: Extra) =>
 		e.kind === 'note' ? m.note : e.kind === 'square' ? m.shapeSquare : e.kind === 'circle' ? m.shapeCircle : m.shapeLine;
 
-	type Drag = { uid: string; mode: 'move' | 'size'; /** Which edges are held: -1 left or top, 1 right or bottom. */ ex: number; ey: number; pid: number; sx: number; sy: number; o: Extra };
+	type Drag = { uid: string; mode: 'move' | 'size'; /** Which edges are held: -1 left or top, 1 right or bottom. */ ex: number; ey: number; pid: number; sx: number; sy: number; o: Extra; /** Held by its body, where a second finger zooms the canvas. */ body?: boolean };
 	let drag: Drag | null = null;
 	const EDGES: [string, number, number][] = [
 		['n', 0, -1],
@@ -103,7 +103,15 @@
 	/** Starts moving a shape from a press anywhere on it. */
 	export function grab(uid: string, ev: PointerEvent) {
 		const e = items.find((x) => x.uid === uid);
-		if (e) start(e, 'move', ev);
+		if (!e) return;
+		start(e, 'move', ev);
+		if (drag) drag.body = true;
+	}
+	/** A second finger came down while one was moving a shape by its body: the two zoom instead, and nothing has moved. */
+	function second(ev: PointerEvent) {
+		if (!drag?.body || ev.pointerId === drag.pid) return;
+		onchange(drag.uid, { x: drag.o.x, y: drag.o.y });
+		end();
 	}
 	/** An edge or a corner dragged: that side follows the pointer, and the side across from it stays. */
 	function sized(o: Extra, ex: number, ey: number, dx: number, dy: number): Partial<Extra> {
@@ -140,7 +148,7 @@
 	}
 </script>
 
-<svelte:window onpointermove={move} onpointerup={end} onpointercancel={end} />
+<svelte:window onpointerdown={second} onpointermove={move} onpointerup={end} onpointercancel={end} />
 
 <div class="extras" data-no-pan>
 	{#each items as e (e.uid)}

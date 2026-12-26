@@ -138,7 +138,7 @@
 		const want = Object.values(kinIds).flatMap((ids) => ids.slice(0, BRANCH_LOOK)).filter((id) => !(id in kinTrees));
 		if (!want.length) return;
 		let gone = false;
-		Promise.all(want.map(async (id) => [id, await source.trees(id)] as const)).then((got) => {
+		Promise.all(want.map(async (id) => [id, await source.trees(id).catch(() => [])] as const)).then((got) => {
 			if (!gone) kinTrees = { ...kinTrees, ...Object.fromEntries(got) };
 		});
 		return () => (gone = true);

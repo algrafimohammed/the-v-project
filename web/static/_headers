@@ -1,0 +1,18 @@
+# Security headers for every file the site serves (Cloudflare Workers static assets and Pages read
+# this file; it is not served itself). The page scripts' own rule (script-src with hashes) is in
+# vite.config.ts, which writes it into each page as a <meta> tag, because only the build knows the
+# hashes of SvelteKit's inline scripts. Both rules apply together, so the stricter one wins.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: same-origin
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Built code and styles: their names change with their contents, so browsers may keep them for a year.
+/_app/immutable/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,8 +1,8 @@
 // Before `npm run dev` and `npm run build`: rebuild the word data in static/data when the
 // files it is made from (../data and the pipeline) are newer than it, so a pulled change
 // to the data always shows. Never stops the app from starting: on failure it says what to run.
-import { existsSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -11,25 +11,40 @@ const root = join(web, '..');
 const manifest = join(web, 'static', 'data', 'manifest.json');
 const sources = [join(root, 'data'), join(root, 'pipeline', 'wordpipe')];
 
-function newest(path) {
-	if (!existsSync(path)) return 0;
+// The names of the files the data was made from: a missing one shows only by its name.
+const kept = join(root, 'build', 'word-data-sources.txt');
+
+const files = [];
+const folders = [];
+function look(path) {
+	if (!existsSync(path)) return;
 	const st = statSync(path);
-	if (!st.isDirectory()) return st.mtimeMs;
-	// A folder's own date changes when a file in it is added or deleted.
-	let t = st.mtimeMs;
-	for (const name of readdirSync(path)) {
-		if (name === '__pycache__' || name.startsWith('.')) continue;
-		t = Math.max(t, newest(join(path, name)));
+	if (!st.isDirectory()) return void files.push({ name: relative(root, path), t: st.mtimeMs });
+	folders.push(st.mtimeMs);
+	for (const name of readdirSync(path).sort()) if (name !== '__pycache__' && !name.startsWith('.')) look(join(path, name));
+}
+const names = () => files.map((f) => f.name).join('\n');
+function keepNames() {
+	try {
+		mkdirSync(dirname(kept), { recursive: true });
+		writeFileSync(kept, names());
+	} catch {
+		/* next time goes by the folders' dates */
 	}
-	return t;
 }
 
 // `--force` (npm run data): rebuild whatever the dates say, and fail loudly if it can't.
 const force = process.argv.includes('--force');
 if (!sources.every(existsSync)) process.exit(force ? 1 : 0);
 const built = existsSync(manifest) ? statSync(manifest).mtimeMs : 0;
-const source = Math.max(...sources.map(newest));
-if (!force && built && built >= source) process.exit(0);
+sources.forEach(look);
+const known = existsSync(kept);
+// Without the list, a folder's own date, which changes when a file in it is deleted (and for Python's own files too).
+const source = Math.max(...files.map((f) => f.t), ...(known ? [] : folders));
+if (!force && built && built >= source && (!known || readFileSync(kept, 'utf8') === names())) {
+	if (!known) keepNames();
+	process.exit(0);
+}
 
 console.log(force ? 'Building the word data…' : built ? 'Word data is older than its sources: rebuilding it…' : 'No word data yet: building it…');
 const tries = [
@@ -46,6 +61,7 @@ for (const [cmd, pre] of tries) {
 	const r = spawnSync(cmd, [...pre, '-m', 'wordpipe', 'build'], { cwd: join(root, 'pipeline'), encoding: 'utf8', stdio: force ? 'inherit' : 'pipe' });
 	if (r.error) continue;
 	if (r.status === 0) {
+		keepNames();
 		console.log('Word data rebuilt.');
 		process.exit(0);
 	}
