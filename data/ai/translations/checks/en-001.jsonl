@@ -54,3 +54,91 @@
 {"key":"57429a1c6aabd367","lang":"en","gloss":"part","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
 {"key":"6f1fb45cbd22b642","lang":"en","gloss":"section","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
 {"key":"9b782bcd5f3b29a6","lang":"en","gloss":"for","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-25","version":"2","sig":"4c398ddd"}
+{"key":"5bf21615d13e06ef","lang":"en","gloss":"to assign, to allocate","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"2f8dee3bda425193","lang":"en","gloss":"transferred","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-26","version":"2","sig":"b7e9d1fa"}
+{"key":"5050a701f2b55119","lang":"en","gloss":"order","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-26","version":"2","sig":"b7e9d1fa"}
+{"key":"4dbca3be26e0a31a","lang":"en","gloss":"ancient Byzantine silver coin","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-26","version":"2","sig":"b7e9d1fa"}
+{"key":"7d90fa163b97c6b2","lang":"en","gloss":"to put someone to sleep, to lull to sleep","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-26","version":"2","sig":"b7e9d1fa"}
+{"key":"42ed199926078713","lang":"en","gloss":"indicating a direction of travel","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"28020f6166ac8a91","lang":"en","gloss":"to grow old and become a sheikh","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-26","version":"2","sig":"71e19757"}
+{"key":"878275ccb39f81eb","lang":"en","gloss":"to expose him","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-26","version":"2","sig":"ec7340bf"}
+{"key":"89ec83d6885ab269","lang":"en","gloss":"to call him sheikh or say to him 'O sheikh', out of reverence and respect","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-26","version":"2","sig":"ec7340bf"}
+{"key":"99a07e672f71dfa7","lang":"en","gloss":"retired","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"12f7a8a81b928413","lang":"en","gloss":"to be proud","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"80275c73b58de284","lang":"en","gloss":"height, mountain","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"b716d432f8caf60f","lang":"en","gloss":"basic taste","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-26","version":"2","sig":"71e19757"}
+{"key":"dc0c6316fcd7383a","lang":"en","gloss":"one of the five basic tastes, stimulated by the perception of sodium chloride","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-26","version":"2","sig":"71e19757"}
+{"key":"341404cfa839e732","lang":"en","gloss":"obtained","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"a2d52efc6321f5fe","lang":"en","gloss":"taste","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"01b2f21311d7f10e","lang":"en","gloss":"to manifest an idea or the like: to show and clarify it","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"6e9e3475bf3baac4","lang":"en","gloss":"summary","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"0049458ee61e2cbf","lang":"en","gloss":"reporter","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"a25891d525904d71","lang":"en","gloss":"informed","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"e53d2637ca1ea180","lang":"en","gloss":"critic","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-26","version":"2","sig":"71e19757"}
+{"key":"5461f3d2108d0018","lang":"en","gloss":"to make something binding for someone and oblige them to it","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-26","version":"2","sig":"71e19757"}
+{"key":"f73bc27ba5b73689","lang":"en","gloss":"critic","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"8c2e8eda4e66454f","lang":"en","gloss":"gambling","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"a17033c98574c148","lang":"en","gloss":"conflict, dispute","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"3320b0c22a68911e","lang":"en","gloss":"combative","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"d1e69d7a3f990aad","lang":"en","gloss":"A type of kebab made of minced meat and chickpea flour that is fried in oil.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"019823234a6af8cf","lang":"en","gloss":"clock hand","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"b25f72f5dda755f3","lang":"en","gloss":"Any light, feathery thing that spins around itself due to the wind; also called badfar and farfaruk.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"7879bb8f957c8db6","lang":"en","gloss":"pure, unmixed","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"717226bd278b6668","lang":"en","gloss":"digestive system in the body","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"0ba1f0da5aa19037","lang":"en","gloss":"two cups of wine drunk in succession","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"2976fb1dbf18049e","lang":"en","gloss":"grease, fat","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"c17197c3cbd606b9","lang":"en","gloss":"Large in quantity, very abundant or numerous.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"2d9e31c849b01adb","lang":"en","gloss":"a person who sells their own body","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"24732d30fa50de8e","lang":"en","gloss":"God reconciled them: He made peace, brought together, and made them compatible.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"380f71c3cbb03e69","lang":"en","gloss":"fat","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"b45777aa23812229","lang":"en","gloss":"carefree","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"c403fee53672002c","lang":"en","gloss":"phlegm","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"13845785d17585d5","lang":"en","gloss":"ruin","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"3f8a79f41d97f3b8","lang":"en","gloss":"ruin","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"69841d646a288677","lang":"en","gloss":"base","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"aa671a24ce401ef6","lang":"en","gloss":"thorn","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-26","version":"2","sig":"cd22bec3"}
+{"key":"efcfdb9601f3b396","lang":"en","gloss":"ruins","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"4613c9903429288b","lang":"en","gloss":"lettuce","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"0a5d43485aa0ae54","lang":"en","gloss":"gait, way of walking","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"2ab74d635b0fb62d","lang":"en","gloss":"expression indicating the continuous realization of time, particularly in the awareness preceding or following an action or something that must happen or has just happened","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"bc5971780dd4b6a1","lang":"en","gloss":"a geometric shape similar to a sugar loaf, with a circular base ending in a point at the top called the apex","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"f7023fad5ae1b1a9","lang":"en","gloss":"foodstuff","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008","problem":"other","reason":"meaning not exact","better":"edible kind"}
+{"key":"0839a7caf908ad6b","lang":"en","gloss":"turned (on a lathe)","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"8aeaf9e716c3d3a9","lang":"en","gloss":"geometric shape similar to a sugar loaf","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"41839873bec31169","lang":"en","gloss":"passage of time","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"870efdbb01fa0092","lang":"en","gloss":"Slope.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"0cfb395796d5bdc8","lang":"en","gloss":"completely.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"99943a9b19fdb9cb","lang":"en","gloss":"conclusion.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"cd33afbf3c2847ed","lang":"en","gloss":"sentence","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"ce4e6fd55af56c08","lang":"en","gloss":"whole","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"e99405e812b68846","lang":"en","gloss":"secret media apparatus for espionage and monitoring dissidents","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008","problem":"other","reason":"wrong meaning, added English phrase","better":"listening"}
+{"key":"122ad87a2bf366b8","lang":"en","gloss":"plunder, pillage","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"d77abde1b2c1445b","lang":"en","gloss":"tired","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008","problem":"other","reason":"meaning wrong: translates to 'tired' not 'left behind'","better":"remaining"}
+{"key":"50b559e7fa3b4f47","lang":"en","gloss":"physical","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-26","version":"2","sig":"f5cfe008"}
+{"key":"541291efacf7796e","lang":"en","gloss":"remaining","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"57589061e03c8623","lang":"en","gloss":"not reached the goal","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"6ac950b2dfd7aaa2","lang":"en","gloss":"a tick that attaches to cows and other animals","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"ceedf174d52ea37f","lang":"en","gloss":"surroundings, vicinity.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"adff65afc3db80b7","lang":"en","gloss":"the eighth planet from the solar system","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"674efc79d3cf3fc1","lang":"en","gloss":"a year that has 366 days instead of 365, this happens once every four years","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"7078f0d544bbebc6","lang":"en","gloss":"a type of raw silk","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"e4b496328c16cfab","lang":"en","gloss":"piece, morsel, bite","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"f11fdc7b43f2478d","lang":"en","gloss":"jaundice, a type of disease caused by liver disorders","ok":false,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf","problem":"missing and added","reason":"adds 'jaundice', omits 'yellowness disease'","better":"yellowness disease, a type of disease caused by liver disorders"}
+{"key":"4012a71b0990c816","lang":"en","gloss":"to catch a cold, to become ill","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"487fe086a0390ad7","lang":"en","gloss":"deceptive","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"5da0c621440e5b56","lang":"en","gloss":"artist","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"94994c6b6c1bc4f8","lang":"en","gloss":"actor","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"a09d849aa5d1f8c9","lang":"en","gloss":"player","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"7390806808d2a0da","lang":"en","gloss":"sheath, a covering for objects such as books, swords, and the like","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"2b04446a611d304c","lang":"en","gloss":"when said alone, it is a term that expresses confirmation or disappointment","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"2d69b396add52a84","lang":"en","gloss":"pale green colored","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"f3512e40907bc77d","lang":"en","gloss":"a substance applied to something, such as mud mixed with straw applied to a roof or wall","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"a76cad482a89041e","lang":"en","gloss":"what is accepted and common among people","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"c45f4595155b10b8","lang":"en","gloss":"polemical","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"5bdd77a1a1bdb941","lang":"en","gloss":"disposition, habit","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"e9458c8c5978f39d","lang":"en","gloss":"rational","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"eb0dacffd046156f","lang":"en","gloss":"methodological","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"85bed231dc8bd5c5","lang":"en","gloss":"whetstone, a tool used to sharpen knives and the like","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"e82c964e666084df","lang":"en","gloss":"elderly","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}
+{"key":"dd751bf36056ed2f","lang":"en","gloss":"zeal, enthusiasm","ok":false,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf","problem":"missing","reason":"missing: taste","better":"taste, zeal."}
+{"key":"d25cdad0b6eeba85","lang":"en","gloss":"what is certain","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","version":"2","sig":"580408cf"}

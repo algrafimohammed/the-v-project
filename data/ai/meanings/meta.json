@@ -1,0 +1,18 @@
+{
+  "rule": "Meanings written by AI for Arabic words no dictionary here has; one shows only after a second model, or the judge, accepts it.",
+  "version": "1",
+  "words": 10824,
+  "written": 0,
+  "not_known": 0,
+  "meanings": {
+    "right": 0,
+    "wrong": 0,
+    "unknown": 0,
+    "waiting": 0,
+    "judged": 0
+  },
+  "shown": 0,
+  "waiting_for_judge": 0,
+  "models": [],
+  "check_models": []
+}

@@ -2,27 +2,28 @@
   "rule": "Glosses of the top words of each language, translated into the languages they lack, marked machine translated; a dictionary's own gloss always wins.",
   "version": "2",
   "top_words": 3000,
-  "glosses": 66827,
-  "glosses_done": 32219,
+  "glosses": 66900,
+  "glosses_done": 56362,
   "translations": {
     "ar": {
-      "done": 32198,
-      "asked": 66669
+      "done": 56249,
+      "asked": 66742
     },
     "en": {
-      "done": 279,
+      "done": 446,
       "asked": 472
     },
     "it": {
-      "done": 31054,
-      "asked": 65034
+      "done": 54706,
+      "asked": 65107
     },
     "fa": {
-      "done": 32067,
-      "asked": 66638
+      "done": 56219,
+      "asked": 66711
     }
   },
   "models": [
+    "@cf/google/gemma-4-26b-a4b-it",
     "gemini-3.1-flash-lite",
     "gemini-3.6-flash",
     "gemini-3.8-flash",
@@ -35,23 +36,24 @@
   ],
   "checked": {
     "ar": {
-      "acceptable": 5140,
-      "not_acceptable": 423
+      "acceptable": 10415,
+      "not_acceptable": 752
     },
     "en": {
-      "acceptable": 30,
-      "not_acceptable": 2
+      "acceptable": 113,
+      "not_acceptable": 4
     },
     "it": {
-      "acceptable": 5018,
-      "not_acceptable": 219
+      "acceptable": 10424,
+      "not_acceptable": 376
     },
     "fa": {
-      "acceptable": 4848,
-      "not_acceptable": 612
+      "acceptable": 9921,
+      "not_acceptable": 1251
     }
   },
   "check_models": [
+    "@cf/google/gemma-4-26b-a4b-it",
     "groq/openai/gpt-oss-120b",
     "groq/openai/gpt-oss-20b",
     "groq/qwen/qwen3.8-27b",
@@ -64,9 +66,9 @@
     "checker": 254,
     "veto": 158
   },
-  "waiting_for_judge": 574,
+  "waiting_for_judge": 1702,
   "other_words": {
-    "glosses": 271630,
-    "glosses_done": 1170
+    "glosses": 272088,
+    "glosses_done": 1320
   }
 }
