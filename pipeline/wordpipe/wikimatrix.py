@@ -138,7 +138,7 @@ def _lines(path_or_url: str):
 
 
 def build(src_dir: Path | None = None, out_dir: Path = OUT) -> dict:
-    lex = {l: lexicon(l) for l in LANGS}
+    lex = {l: lexicon(l)[:2] for l in LANGS}
     top = {l: top_words(l) for l in LANGS}
     tr = translations(LANGS)
     best: dict = {}

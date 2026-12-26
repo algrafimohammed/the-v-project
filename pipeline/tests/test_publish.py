@@ -5,6 +5,8 @@ import re
 import sqlite3
 from collections import defaultdict
 
+import pytest
+
 from wordpipe import publish
 from conftest import ROWS, write_jsonl
 
@@ -393,6 +395,44 @@ def test_a_meaning_has_the_vowels_its_word_is_read_with_there():
     # The vowels left out are not another reading; other vowels are, and so is a letter that isn't doubled.
     assert _said([], ["تدنّى", "تَدَنَّى"], "تَدَنَّى") is None and _said(["تدنّى"], ["تدنّى", "تَدَنَّى"], "تَدَنَّى") is None
     assert _said(["قَدْر"], ["قَدْر", "قَدَر"], "قَدَر") == "قَدْر" and _said(["أَمْ"], ["أُمّ", "أَمْ", "أَمَّ"], "أُمّ") == "أَمْ"
+
+
+def test_a_reading_shows_every_vowel_a_source_writes():
+    say = lambda own, others, shown: publish._fullest(own, {*others, shown})
+    assert say("مُواجهة", [], "مُوَاجَهَة") == "مُوَاجَهَة" and say("شمالاً", [], "شِمَالًا") == "شِمَالًا"
+    assert say("زَهْرِي", [], "زَهْرِيّ") == "زَهْرِيّ" and say("سوغ", [], "سَوَّغَ") == "سَوَّغَ" and say("أَن", [], "أَنَّ") == "أَن"
+    # Two readings fit, or the marks don't: as it is written.
+    assert say("مُبْتكر", ["مُبْتَكِر"], "مُبْتَكَر") == "مُبْتكر"
+    assert say("قَدْر", [], "قَدَر") == "قَدْر" and say("وَإِلَا", [], "وَإِلَّا") == "وَإِلَا" and say("مَنْزِلِيّ", [], "مَنْزَلِيّ") == "مَنْزِلِيّ"
+
+
+def test_each_link_to_a_whole_word_has_its_own_vowels(small_data, tmp_path):
+    """The English WordNet meanings of one Arabic spelling, each written with its vowels."""
+    p = small_data / "linked" / "ar" / "links-001.jsonl"
+    rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+    write_jsonl(p, rows + [{**rows[0], "sense": "ar:وإلا|conj|word", "word": "وإلا", "pos": "conj", "concept": c, "vocalized": v}
+                           for c, v in (("wk_eye", "وَإِلَا"), ("wk_ball", "وَإِلَّا"))])
+    _, _, L, _ = publish.prepare(small_data, quiet=True, read=lambda lang, _d: (ROWS[lang], []))
+    w = L["ar"].words["ar:وإلا"]
+    assert w.entry["vocalized"] == "وَإِلَا" and [s.get("vocalized") for s in w.senses] == [None, "وَإِلَّا"]
+
+
+def test_the_old_word_data_stays_until_the_new_is_ready(small_data, tmp_path, monkeypatch):
+    _, out = build(small_data, tmp_path)
+    before = {p: p.read_bytes() for d in ("web", "site") for p in (out / d).rglob("*") if p.is_file()}
+    write_jsonl(small_data / "examples" / "en" / "examples-001.jsonl", [{"w": "eye", "ex": [{"id": 1, "t": "Open your eyes."}]}])
+    with monkeypatch.context() as m:
+        def stop(*a, **k):
+            raise KeyboardInterrupt
+        m.setattr(publish, "write_etymology", stop)
+        with pytest.raises(KeyboardInterrupt):
+            build(small_data, tmp_path)
+    assert {p: p.read_bytes() for d in ("web", "site") for p in (out / d).rglob("*") if p.is_file()} == before
+    # The next build is whole, with nothing left over from either.
+    manifest, _ = build(small_data, tmp_path)
+    fresh, clean = build(small_data, tmp_path, "clean")
+    files = lambda o: sorted(str(p.relative_to(o)) for p in (o / "web").rglob("*") if p.is_file())
+    assert manifest == fresh and files(out) == files(clean) and not [p for p in (out / "tmp").iterdir() if p.is_dir()]
 
 
 def test_a_change_beside_the_entries_gives_a_new_version(small_data, tmp_path):

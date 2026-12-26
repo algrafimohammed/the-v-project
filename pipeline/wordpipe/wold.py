@@ -20,11 +20,11 @@ from __future__ import annotations
 import csv
 import json
 import tempfile
-import urllib.request
 from pathlib import Path
 
 from . import sources
 from .data import DATA
+from .download import once
 
 COMMIT = "1df62b9bdc7292b35982aea49b4d5bd1951f6f3e"
 BASE = f"https://raw.githubusercontent.com/lexibank/wold/{COMMIT}/cldf/"
@@ -34,11 +34,7 @@ EXTRA_CODES = {"French (Anglo-Norman)": "xno", "Late Latin": "LL.", "Vulgar Lati
 
 
 def _get(name: str, dest: Path) -> Path:
-    p = dest / name
-    if not p.exists():
-        with urllib.request.urlopen(BASE + name, timeout=300) as r, p.open("wb") as f:
-            f.write(r.read())
-    return p
+    return once(BASE + name, dest / name)
 
 
 def language_codes() -> dict[str, str]:

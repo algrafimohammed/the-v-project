@@ -29,13 +29,13 @@ from __future__ import annotations
 import json
 import re
 import tempfile
-import urllib.request
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterable, Iterator
 
 from .data import DATA
+from .download import download as _download
 from .normalize import clean_arabic, clean_persian
 
 OUT = DATA / "wordnet"
@@ -83,16 +83,6 @@ POS = {"n": "noun", "v": "verb", "a": "adj", "s": "adj", "r": "adv"}
 LETTERS = {"ar": re.compile(r"[\u0621-\u064A]"), "fa": re.compile(r"[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]"),
            "it": re.compile(r"[A-Za-zÀ-ÿ]")}
 JUNK = re.compile(r"[0-9=()\[\]{}<>/|\\@#*+]")
-
-
-def _download(url: str, dest: Path) -> Path:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    part = dest.with_name(dest.name + ".part")      # its own name only once it is whole: a file that is there is used as it is
-    with urllib.request.urlopen(url, timeout=300) as r, part.open("wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
-    part.replace(dest)
-    return dest
 
 
 def synset_id(offset: str, pos: str) -> str:

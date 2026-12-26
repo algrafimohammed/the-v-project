@@ -345,7 +345,7 @@ def run(data_dir: Path = DATA) -> int:
     if linked_counts:
         links = sum(v for k, v in linked_counts.items() if k.endswith(":links"))
         queue = sum(v for k, v in linked_counts.items() if k.endswith(":queue"))
-        print(f"Dictionary layer is valid: {linked_counts['concepts']:,} concepts, {links:,} links, {queue:,} meanings in the review queue.")
+        print(f"Dictionary layer is valid: {linked_counts.get('concepts', 0):,} concepts, {links:,} links, {queue:,} meanings in the review queue.")
     if synsets:
         print(f"Wordnets are valid: {synsets:,} synsets.")
     if extra_rows:

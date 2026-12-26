@@ -243,7 +243,7 @@
 		{/if}
 	</div>
 	<div class="hc-body" data-scroll>{@render children()}</div>
-	<button type="button" class="hc-size" tabindex={pinned ? 0 : -1} aria-label={m.cardResize} title={m.cardResize} onpointerdown={(ev) => start('size', ev)} onkeydown={(ev) => keys('size', ev)}>
+	<button type="button" class="hc-size" tabindex={pinned ? 0 : -1} aria-label={m.cardResize} title={m.cardResize} onpointerdown={(ev) => start('size', ev)} onkeydown={(ev) => !host?.onlink && keys('size', ev)}>
 		<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M11 3L3 11M11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
 	</button>
 </div>

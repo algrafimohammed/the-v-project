@@ -12,7 +12,6 @@
 		adjacency,
 		baseRadius,
 		circleBounds,
-		cliques,
 		deepest,
 		headAngle,
 		heldBack,
@@ -31,6 +30,7 @@
 		wordBox,
 		wordFont,
 		wordPlace,
+		sharedParts,
 		type Circle,
 		type Placed
 	} from '#lib/canvas.ts';
@@ -761,12 +761,11 @@
 		const g = settled.filter((c) => by.has(c.uid) && shapes.has(c.uid));
 		const gmap = new Map(g.map((c) => [c.uid, c]));
 		const words = g.filter((c) => c.kind === 'w');
-		const adj = adjacency(words);
 		const partOf = (uids: string[]): Part => {
 			const ins = uids.map((u) => gmap.get(u)!);
 			return { uids, ins, outs: words.filter((c) => !uids.includes(c.uid) && ins.some((i) => i.kind === 'w' && overlaps(i, c))) };
 		};
-		// Shared meanings: for each meaning, every group of mutually overlapping word circles that have it.
+		// Shared meanings: for each meaning, every common part of the word circles that have it.
 		const holders = new Map<string, { uid: string; entry: Entry; sense: Sense; rank: number }[]>();
 		for (const c of words) {
 			const e = shapes.get(c.uid)!.entry!;
@@ -781,9 +780,9 @@
 		const items: It[] = [];
 		const info = new Map<string, Labels>();
 		for (const [concept, list] of holders) {
-			for (const group of cliques(
+			for (const group of sharedParts(
 				list.map((x) => x.uid),
-				adj
+				words
 			)) {
 				const key = `${concept}|${group.join('+')}`;
 				const text = short(gloss(concept));
@@ -1166,7 +1165,8 @@
 		const here = circles.filter((c) => shapes.has(c.uid));
 		const words = here.filter((c) => c.kind === 'w');
 		const at = new Map(geo.map((c) => [c.uid, c]));
-		const adj = adjacency(geo.filter((c) => c.kind === 'w'));
+		const placed = geo.filter((c) => c.kind === 'w');
+		const adj = adjacency(placed);
 		const entry = (u: string) => shapes.get(u)!.entry!;
 		const color = new Map(words.map((c, i) => [c.uid, PALETTE[i % PALETTE.length]]));
 		// Diagrams: word circles joined through overlaps.
@@ -1189,7 +1189,7 @@
 			for (const u of order) for (const s of visibleSenses(entry(u))) holders.set(s.concept, [...(holders.get(s.concept) ?? []), u]);
 			const parts = new Map<string, { uids: string[]; items: ListDiagram['cols'][number]['items'] }>(order.map((u) => [u, { uids: [u], items: [] }]));
 			for (const [concept, uids] of holders)
-				for (const g of cliques(uids, adj)) {
+				for (const g of sharedParts(uids, placed)) {
 					const key = g.join('+');
 					if (!parts.has(key)) parts.set(key, { uids: g, items: [] });
 					const sides = g.map((u) => ({ entry: entry(u), sense: entry(u).senses.find((s) => s.concept === concept)! }));
@@ -1233,10 +1233,18 @@
 		if (kinds.join() !== marksHere.join()) marksHere = markerOrder(kinds);
 	}
 
+	/** A tree or a card, with this much above it; a tree with the arrows pulled off its words, which can end outside it. */
+	function cornerBox(e: Extra, top: number) {
+		const loose = e.ety ? (treeEls[e.uid]?.looseEnds() ?? []) : [];
+		const s = e.ety?.s ?? 1;
+		const xs = loose.flatMap((p) => [e.x + p.x * s - 12, e.x + p.x * s + 12]);
+		const ys = loose.flatMap((p) => [e.y + p.y * s - 12, e.y + p.y * s + 12]);
+		return { x0: Math.min(e.x, ...xs), y0: Math.min(e.y - top, ...ys), x1: Math.max(e.x + e.w, ...xs), y1: Math.max(e.y + e.h, ...ys) };
+	}
 	const bounds = $derived.by(() => {
 		const round = circleBounds([...geo, ...extras.filter((e) => !byCorner(e)).map((e) => ({ uid: e.uid, ...extraBox(e) }))]);
 		// A tree is a wide box, with its name and buttons above it; a card is a box too.
-		const boxes = [...(round ? [round] : []), ...extras.filter(byCorner).map((e) => ({ x0: e.x, y0: e.y - 12, x1: e.x + e.w, y1: e.y + e.h }))];
+		const boxes = [...(round ? [round] : []), ...extras.filter(byCorner).map((e) => cornerBox(e, 12))];
 		if (!boxes.length) return null;
 		return { x0: Math.min(...boxes.map((b) => b.x0)), y0: Math.min(...boxes.map((b) => b.y0)), x1: Math.max(...boxes.map((b) => b.x1)), y1: Math.max(...boxes.map((b) => b.y1)) };
 	});
@@ -1253,7 +1261,7 @@
 		if (c) return plane?.ensure({ x0: c.x - c.r, y0: c.y - c.r - 30, x1: c.x + c.r, y1: c.y + c.r });
 		const e = extras.find((x) => x.uid === uid);
 		if (!e) return;
-		if (byCorner(e)) plane?.ensure({ x0: e.x, y0: e.y - (e.card ? 0 : 40), x1: e.x + e.w, y1: e.y + e.h });
+		if (byCorner(e)) plane?.ensure(cornerBox(e, e.card ? 0 : 40));
 		else if (e.kind !== 'line') plane?.ensure({ x0: e.x - e.w / 2, y0: e.y - e.h / 2 - 40, x1: e.x + e.w / 2, y1: e.y + e.h / 2 });
 	}
 
@@ -1478,8 +1486,6 @@
 			patch = heldBack(cur, patch, f);
 		}
 		extras = extras.map((e) => (e.uid === uid ? { ...e, ...patch } : e));
-		// A new tree grows for a moment as its branches arrive; the view keeps taking it in until then.
-		if (uid === growingEty && (patch.w || patch.h) && performance.now() < growingUntil) showNew(uid);
 		lastExtra = { uid, sized: patch.w !== undefined || patch.h !== undefined };
 		// Linked things follow: the same growth, or the same move.
 		if (!cur?.g) return;
@@ -1490,6 +1496,12 @@
 			const dy = (patch.y ?? cur.y) - cur.y;
 			if (dx || dy) shiftGroup(cur.g, uid, dx, dy);
 		}
+	}
+	/** A tree's own measure of itself, as its branches arrive. No one changed it: what they are dragging stays the one that `commitExtra` lands. */
+	function measureTree(uid: string, w: number, h: number) {
+		extras = extras.map((e) => (e.uid === uid ? { ...e, w, h } : e));
+		// A new tree grows for a moment; the view keeps taking it in until then.
+		if (uid === growingEty && performance.now() < growingUntil) showNew(uid);
 	}
 	/** The note, shape or tree changed last, until the change is kept. */
 	let lastExtra: { uid: string; sized: boolean } | null = null;
@@ -1799,7 +1811,8 @@
 			title: names.join(' · ') || titles.canvas,
 			screen: 'canvas',
 			query: boardQuery(cs),
-			layout: { circles: $state.snapshot(cs), lastUid: cs.at(-1)?.uid ?? null, extras: $state.snapshot(ex), moves },
+			// Their sizes too: some meanings may be left out here that show where the group is opened.
+			layout: { circles: $state.snapshot(cs), lastUid: cs.at(-1)?.uid ?? null, extras: $state.snapshot(ex), moves, r0: Object.fromEntries(Object.entries(radiiNow()).filter(([u]) => ids.has(u))) },
 			preview: {
 				c: geo.filter((c) => ids.has(c.uid)).map((c) => {
 					const it = cs.find((x) => x.uid === c.uid);
@@ -2373,7 +2386,8 @@
 			const uid = uids[0];
 			const ws = geo.filter((c) => c.kind === 'w');
 			const adj = adjacency(ws);
-			uids = [uid, ...(id.startsWith('w:') ? ws.filter((c) => adj(c.uid, uid)).map((c) => c.uid) : [])];
+			// A "Translate a word" circle has the same kind of card, and stands apart from the word circles.
+			uids = [uid, ...(id.startsWith('w:') && ws.some((c) => c.uid === uid) ? ws.filter((c) => adj(c.uid, uid)).map((c) => c.uid) : [])];
 		}
 		const cs = geo.filter((c) => uids.includes(c.uid));
 		if (!cs.length) return null;
@@ -2968,6 +2982,7 @@
 							source={etySource}
 							langs={prefs.shown(LOCALES)}
 							onchange={changeExtra}
+							onmeasure={measureTree}
 							oncommit={commitExtra}
 							onremove={removeExtra}
 							onscale={scaleEty}
@@ -3103,7 +3118,7 @@
 	{/if}
 
 	{#if ctx}
-		<div class="ctx" transition:pop role="menu" aria-label={m.ctxOptions} tabindex="-1" bind:this={ctxEl} style="left: {ctx.x}px; top: {ctx.y}px" onkeydown={ctxKey} data-no-pan>
+		<div class="ctx" transition:pop role="menu" aria-label={m.ctxOptions} tabindex="-1" bind:this={ctxEl} style="left: {ctx.x}px; top: {ctx.y}px" onkeydown={ctxKey} data-no-pan data-scroll>
 			{#each ctx.items as it, i (i)}
 				<button
 					type="button"

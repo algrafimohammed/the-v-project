@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adjacency, cliques, groupsOk, headAngle, heldBack, KEEP, labelSize, overlaps, placeNew, radiusRange, nearestOk, refit, scatter, swallows, tidyDrop, wordPlace, inRegion, type Circle } from './canvas';
+import { adjacency, cliques, groupsOk, headAngle, heldBack, KEEP, labelSize, overlaps, placeNew, radiusRange, nearestOk, refit, scatter, sharedParts, swallows, tidyDrop, wordPlace, inRegion, type Circle } from './canvas';
 
 const c = (uid: string, x: number, y: number, r = 100): Circle => ({ uid, x, y, r });
 
@@ -83,6 +83,21 @@ describe('diagrams on the compare canvas', () => {
 		const cs = [c('a', 0, 0, 100), c('b', 230, 0, 100)];
 		const grown = refit(cs, new Map([['a', 200]]));
 		expect(overlaps(grown[0], grown[1])).toBe(false);
+	});
+
+	it('puts a meaning three words share where they overlap, two by two when all three leave a gap', () => {
+		// The gap: each pair overlaps, and no point is in all three.
+		const gap = [c('a', 0, 0, 250), c('b', 450, 0, 250), c('d', 225, 390, 250)];
+		expect(sharedParts(['a', 'b', 'd'], gap).sort()).toEqual([['a', 'b'], ['a', 'd'], ['b', 'd']]);
+		expect(sharedParts(['a', 'd'], gap)).toEqual([['a', 'd']]);
+		// Closer, they have a part in common, and the meaning is there once.
+		expect(sharedParts(['a', 'b', 'd'], [c('a', 0, 0, 250), c('b', 300, 0, 250), c('d', 150, 260, 250)])).toEqual([['a', 'b', 'd']]);
+		// One circle inside the overlap of the others, and two on the same spot.
+		expect(sharedParts(['a', 'b', 'd'], [c('a', 0, 0, 250), c('b', 300, 0, 250), c('d', 150, 0, 40)])).toEqual([['a', 'b', 'd']]);
+		expect(sharedParts(['a', 'b', 'd'], [c('a', 0, 0, 250), c('b', 0, 0, 250), c('d', 300, 0, 250)])).toEqual([['a', 'b', 'd']]);
+		// A row: the middle one overlaps both, the ends do not meet; and a word alone.
+		expect(sharedParts(['a', 'b', 'd'], [c('a', 0, 0, 250), c('b', 400, 0, 250), c('d', 800, 0, 250)])).toEqual([['a', 'b'], ['b', 'd']]);
+		expect(sharedParts(['a'], gap)).toEqual([['a']]);
 	});
 
 	it('writes a word inside its own part, smaller when the part is thin', () => {
