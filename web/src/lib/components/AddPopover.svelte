@@ -107,6 +107,8 @@
 	}
 
 	async function chooseLang(l: Lang) {
+		// A saved word still being read no longer takes over.
+		turn++;
 		lang = l;
 		await tick();
 		clampIntoView();

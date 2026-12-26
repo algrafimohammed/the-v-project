@@ -256,15 +256,13 @@ export function refit<T extends Circle>(circles: T[], radii: Map<string, number>
 			const d = Math.hypot(a.x - b.x, a.y - b.y);
 			const sum = a.r + b.r;
 			const sum2 = a2.r + b2.r;
-			if (Math.abs(sum - sum2) < 0.5) {
-				if (overlaps(a, b)) pairs.push({ i, j, want: d, least: false });
-				else pairs.push({ i, j, want: Math.min(d, sum2 + 20), least: true });
-			} else if (overlaps(a, b)) {
-				let want = (d * sum2) / sum;
-				// The smaller of the two keeps a part of its own, as it had, when only one of them shrank or grew.
+			const same = Math.abs(sum - sum2) < 0.5;
+			if (overlaps(a, b)) {
+				let want = same ? d : (d * sum2) / sum;
+				// The smaller of the two keeps a part of its own, as it had, when one of them shrank or grew more than the other.
 				if (!swallows(a, b)) want = Math.max(want, Math.max(a2.r, b2.r) - (1 - KEEP) * Math.min(a2.r, b2.r));
 				pairs.push({ i, j, want, least: false });
-			}
+			} else if (same) pairs.push({ i, j, want: Math.min(d, sum2 + 20), least: true });
 			else pairs.push({ i, j, want: sum2 + Math.min(20, d - sum), least: true });
 		}
 	for (let n = 0; n < 80; n++) {
@@ -287,6 +285,17 @@ export function refit<T extends Circle>(circles: T[], radii: Map<string, number>
 		if (most < 0.3) break;
 	}
 	return next;
+}
+
+/**
+ * What an edge or a corner of a box asked for, only as far as its width may change: `f` times what it was.
+ * Its height and its middle stop at the same part of the way.
+ */
+export function heldBack<P extends { x?: number; y?: number; w?: number; h?: number }>(cur: { x: number; y: number; w: number; h: number }, patch: P, f: number): P {
+	if (patch.w === undefined || patch.w === cur.w || Math.abs(cur.w * f - patch.w) < 0.5) return patch;
+	const part = (cur.w * f - cur.w) / (patch.w - cur.w);
+	const at = (k: 'x' | 'y' | 'w' | 'h') => (patch[k] === undefined ? {} : { [k]: Math.round(cur[k] + (patch[k]! - cur[k]) * part) });
+	return { ...patch, ...at('x'), ...at('y'), ...at('w'), ...at('h') };
 }
 
 /* ---- Where each meaning and word goes inside the circles ---- */

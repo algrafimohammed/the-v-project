@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { cardIdParts, clearOfCards } from './cards.svelte';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cardIdParts, cardSize, clearOfCards } from './cards.svelte';
 
 const seen = { x: 0, y: 0, w: 1000, h: 600 };
 describe('clearOfCards', () => {
@@ -29,5 +29,29 @@ describe('cardIdParts', () => {
 		expect(cardIdParts('m:eye_organ|u1+u2')).toEqual({ uids: ['u1', 'u2'], concept: 'eye_organ' });
 		expect(cardIdParts('p:u1|eye_organ')).toEqual({ uids: ['u1'], concept: 'eye_organ' });
 		expect(cardIdParts('w:u1')).toEqual({ uids: ['u1'] });
+	});
+});
+
+describe('the size given to each kind of card', () => {
+	afterEach(() => vi.unstubAllGlobals());
+	it('lasts for the visit where nothing can be kept', () => {
+		let full = true;
+		const kept = new Map<string, string>();
+		vi.stubGlobal('localStorage', {
+			getItem: (k: string) => kept.get(k) ?? null,
+			setItem: (k: string, v: string) => {
+				if (full) throw new Error('QuotaExceededError');
+				kept.set(k, v);
+			}
+		});
+		cardSize.set('word', 300, 200);
+		cardSize.keep();
+		cardSize.set('meaning', 400, 250);
+		cardSize.keep();
+		expect(cardSize.of).toEqual({ word: { w: 300, h: 200 }, meaning: { w: 400, h: 250 } });
+		// Once there is room again, everything given so far is kept.
+		full = false;
+		cardSize.keep();
+		expect(JSON.parse(kept.get('card-size')!)).toEqual({ word: { w: 300, h: 200 }, meaning: { w: 400, h: 250 } });
 	});
 });

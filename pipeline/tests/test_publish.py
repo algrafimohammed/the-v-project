@@ -227,6 +227,8 @@ def test_two_models_have_to_agree_on_a_root():
     assert roots.accepted("ش د د", "ش د ي", "شديد", known) is None
     assert roots.accepted("ك ت ب", "ك ت ب", "شديد", known) is None     # its letters aren't in the word
     assert roots.accepted("ش د ق", "ش د ق", "شدق", known) is None      # no other word has it
+    # A ت written د takes that د's place in the order: قلادة is not from ق ت ل.
+    assert not roots.stands_in("ق ت ل", "قلادة") and roots.stands_in("ق ت ل", "قدل")
 
 
 def test_words_with_meanings_from_other_entries_are_not_waiting_for_meanings(tmp_path):

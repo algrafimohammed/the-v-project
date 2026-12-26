@@ -209,7 +209,15 @@ def _key(src: str, text: str, pos: str = "") -> str:
 # Persian and Italian give a verb in the infinitive (راه رفتن, camminare); these nouns only end like one.
 _FA_VERB, _IT_VERB = re.compile(r"(?:دن|تن)$"), re.compile(r"(?:are|(?<![^l]i)ere|ire|rre|rsi)$")
 _NO_VERB = {"بدن", "تن", "گردن", "معدن", "متن", "تمدن", "چدن", "لادن", "مدن", "mare", "altare", "genere", "potere", "piacere",
-            "dovere", "carattere", "militare", "popolare", "particolare", "regolare", "familiare", "cellulare", "solare", "cavaliere", "consigliere"}
+            "dovere", "carattere", "militare", "popolare", "particolare", "regolare", "familiare", "cellulare", "solare", "cavaliere", "consigliere",
+            *"""torre terre guerre serre orsi corsi morsi sorsi dorsi torsi versi universi diversi inversi avversi persi tersi sparsi scarsi arsi
+            discorsi percorsi concorsi ricorsi soccorsi trascorsi rimorsi catarsi tarsi lettere opere camere venere cenere polvere cadavere
+            cratere etere onere rovere rudere sfintere viscere clistere catetere benessere malessere messere ingegnere cancelliere tagliere
+            candeliere artigliere tavoliere stalliere gioielliere giocoliere medagliere petroliere bersagliere belvedere aspirapolvere affare
+            malaffare focolare casolare lungomare welfare software hardware malware sire desire martire vampire podere volgare lunare secolare
+            singolare elementare supplementare complementare preliminare perpendicolare peculiare irregolare impopolare similare ausiliare
+            muscolare vascolare polare molecolare nucleare oculare polmonare rettangolare capillare spettacolare immobiliare
+            basilare tubolare biliare miliare""".split()}
 
 
 def of_kind(got: dict[str, str], kind: str) -> dict[str, str]:
@@ -277,7 +285,18 @@ class Kinds:
                 glosses[c] = _source({"concept": c}, concepts)[:2]
                 texts[glosses[c]].add(self.concept[c])
         self.both = {t for t, kinds in texts.items() if t[1] and {"noun", "verb"} <= kinds}
-        self.concept = {c: k for c, k in self.concept.items() if glosses[c] in self.both and k in ("noun", "verb")}
+        self.every = {c: k for c, k in self.concept.items() if k in ("noun", "verb")}      # of both or not
+        self.concept = {c: k for c, k in self.every.items() if glosses[c] in self.both}
+        # The most common word of its kind for each: the one shown beside the gloss when it is asked for.
+        best: dict[str, tuple[int, str, str]] = {}
+        for lang, lg in L.items():
+            for w in lg.words.values():
+                for s in w.senses:
+                    c = "" if s.get("unlinked") else s["concept"]
+                    if c in self.concept and (s.get("pos") or w.entry.get("pos", "")) == self.concept[c]:
+                        it = (w.pop, w.lemma, lang)
+                        best[c] = max(best.get(c, it), it)
+        self.word = {c: (lemma, lang) for c, (_, lemma, lang) in best.items()}
 
     def of(self, s: dict, pos: str, src: str, text: str) -> str:
         """The kind a meaning's translation has to be, or "" where its gloss is one kind of word's only."""
@@ -300,15 +319,18 @@ def units_from(L: dict, concepts: dict[str, dict], top: int = TOP_WORDS) -> list
                     continue
                 pos = s.get("pos") or w.entry.get("pos", "")
                 kind = kinds.of(s, pos, src, text)
+                # The word shown beside a gloss of two kinds is one of its own kind, whichever word brought it in.
+                word, word_lang = w.lemma, lang
+                if kind not in ("", pos):
+                    (word, word_lang), pos = kinds.word[s["concept"]], kind
                 k = _key(src, text, kind)
                 u = found.get(k)
                 if u is None:
-                    found[k] = Unit(k, src, text, missing, w.lemma, lang, pos, rank, lang, kind)
+                    found[k] = Unit(k, src, text, missing, word, word_lang, pos, rank, lang, kind)
                 else:
                     u.targets = sorted(set(u.targets) | set(missing), key=LANGS.index)
-                    # The word shown beside a gloss of two kinds is one of its own kind.
-                    if (kind not in ("", pos), rank) < (kind not in ("", u.pos), u.rank):
-                        u.rank, u.word, u.word_lang, u.pos, u.lang = min(rank, u.rank), w.lemma, lang, pos or u.pos, lang
+                    if rank < u.rank:
+                        u.rank, u.word, u.word_lang, u.pos, u.lang = rank, word, word_lang, pos or u.pos, lang
     return sorted(found.values(), key=lambda u: (u.rank, u.lang, u.key))
 
 
