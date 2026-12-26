@@ -586,8 +586,9 @@ def run(env=os.environ) -> int:
                 (repairs if x.startswith("q|repair|") else meanings if x.startswith("q|meanings|") else verbs if x.startswith("q|verbs|") else links if x.startswith("q|links|") else load if x.startswith("q|load|") else full if x.startswith("q|full|") else quality)(x, env)
             except Exception as e:
                 print(json.dumps({"q": x, "error": f"{e.__class__.__name__}: {error_text(str(e))}"}), flush=True)
+        in_turn = [x for x in specs if "|zai|" in x]           # one account that is easily "too busy": not against each other
         with ThreadPoolExecutor(8) as pool:
-            list(pool.map(one, specs))
+            list(pool.map(lambda part: [one(x) for x in part], [[x] for x in specs if x not in in_turn] + [in_turn]))
     for f in (gemini, workers, openrouter, openrouter_models, groq, openrouter_class, gemini_class, gemini_translate, gemini_models):
         if (only == [""] and f in (openrouter_models, openrouter_class, gemini_class, gemini_translate, gemini_models)) or (
                 only != [""] and f.__name__ not in only):

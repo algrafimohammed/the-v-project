@@ -979,6 +979,23 @@ def test_no_key_of_any_service_is_printed():
     assert "AbCdEfGh" not in out and "89abcdef" not in out and out.endswith("is wrong")
 
 
+def test_probe_runs_one_services_tests_in_turn(monkeypatch):
+    from wordpipe import ai_probe
+    order, now = [], []
+
+    def fake(spec, env):
+        now.append(spec)
+        assert not [x for x in now if "|zai|" in x and x != spec]
+        order.append(spec)
+        ai_models.time.sleep(0.01)
+        now.remove(spec)
+
+    monkeypatch.setattr(ai_probe, "quality", fake)
+    specs = ["q|check|zai|a|v7|45", "q|check|groq|b|v7|45", "q|check|zai|c|v7|15"]
+    ai_probe.run({"PROBE_ONLY": ",".join(specs)})
+    assert sorted(order) == sorted(specs) and [x for x in order if "|zai|" in x] == [specs[0], specs[2]]
+
+
 def test_probe_measures_how_many_checks_a_service_does(monkeypatch, capsys):
     from wordpipe import ai_probe, ai_translate
     units = [ai_translate.Unit(f"k{i}", "en", f"gloss {i}", ["ar", "it"], "word", "en", "noun") for i in range(6)]
