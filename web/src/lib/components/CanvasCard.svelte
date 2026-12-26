@@ -99,8 +99,10 @@
 	async function uncover(concept: string) {
 		onuncover(concept);
 		await tick();
-		shell?.focus();
+		(shell ?? waiting)?.focus();
 	}
+	/** Stands for the card while what it says is still being read. */
+	let waiting: HTMLElement | undefined = $state();
 
 	let node: HTMLElement | null = $state(null);
 	let shell: { focus: () => void } | undefined = $state();
@@ -167,7 +169,7 @@
 		/>
 	{:else}
 		<!-- Its word is still being read, or its dictionary isn't on this device: it keeps its place. -->
-		<div class="hcard world wait" style="width: {c.w}px" data-no-pan role="group" aria-label={label}><p>{label}</p></div>
+		<div class="hcard world wait" style="width: {c.w}px" data-no-pan role="group" aria-label={label} tabindex="-1" bind:this={waiting}><p>{label}</p></div>
 	{/if}
 </div>
 

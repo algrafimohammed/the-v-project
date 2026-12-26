@@ -2498,10 +2498,12 @@
 	const openedFrom = new Map<string, HTMLElement>();
 	/** Set while a preview turns into a card of the canvas, so that nothing fades in between. */
 	let keeping = $state(false);
+	/** The words on the canvas that have a meaning: its card names them too. */
+	const alsoWith = (concept: string) => circles.filter((c) => c.kind === 'w' && entryOf(c)?.senses.some((s) => s.concept === concept)).map((c) => c.id);
 	/** Whether a card is about an offensive meaning, or was opened from one. */
 	const sensesOf = (c: CardItem) => {
 		const concept = c.k === 'meaning' ? c.id : c.c;
-		return (c.k === 'meaning' ? (c.words ?? []) : [c.id]).map((id) => data?.entries.get(id)?.senses.find((s) => s.concept === concept));
+		return (c.k === 'meaning' ? [...(c.words ?? []), ...alsoWith(c.id)] : [c.id]).map((id) => data?.entries.get(id)?.senses.find((s) => s.concept === concept));
 	};
 	const cardOffends = (e: { card: CardItem }) => offends(sensesOf(e.card));
 	/** What a thing is called where the person reads it: a covered card doesn't say what it hides. */
@@ -3078,7 +3080,7 @@
 							bind:this={cardEls[e.uid]}
 							{e}
 							{data}
-							also={concept ? circles.filter((c) => c.kind === 'w' && entryOf(c)?.senses.some((s) => s.concept === concept)).map((c) => c.id) : []}
+							also={concept ? alsoWith(concept) : []}
 							{locale}
 							k={view.k}
 							front={frontCard === e.uid}
