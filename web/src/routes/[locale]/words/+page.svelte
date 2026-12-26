@@ -136,7 +136,7 @@
 	<p>{total ? m.wordsIntro(total) : m.loading}</p>
 {/if}
 {#if counts.length}
-	<ul class="counts">
+	<ul class="counts still">
 		{#each counts as [l, n] (l)}<li><span>{m.langName[l]}</span> <strong>{num(locale, n)}</strong></li>{/each}
 	</ul>
 {/if}
@@ -154,7 +154,7 @@
 </div>
 
 {#if hits.length}
-	<ul class="hits">
+	<ul class="hits still">
 		{#each hits as h (h.entry.id)}
 			<li>
 				<a href={compareHref(h.entry)} lang={h.entry.lang} hreflang={h.entry.lang}><bdi class="hw">{displayLemma(h.entry)}</bdi></a>
@@ -197,7 +197,7 @@
 	</form>
 	{#if suggestions.length}
 		<h3>{m.suggestQueued(suggestions.length)}</h3>
-		<ul class="queued">
+		<ul class="queued still">
 			{#each suggestions as sg, i (sg.at)}
 				<li>
 					<span class="muted">{m.langName[sg.lang]}:</span> <bdi lang={sg.lang} class="hw">{sg.word}</bdi> · <bdi>{sg.meaning}</bdi>

@@ -7,6 +7,8 @@
 	import { look, LOOK_CHOICES, type LookKey } from '#lib/look.svelte.ts';
 	import { MIC_TEXT } from '#lib/i18n-mic.ts';
 	import { BROWSER_NAME, here, verdict } from '#lib/mic.ts';
+	import AboutPanel from './AboutPanel.svelte';
+	import LanguagesPanel from './LanguagesPanel.svelte';
 	import MicHelp from './MicHelp.svelte';
 	import { fonts } from '#lib/fonts.svelte.ts';
 	import { fill } from '#lib/i18n.ts';
@@ -14,21 +16,22 @@
 	const base = siteBase();
 
 	/**
-	 * Advanced settings in a modal window, its tabs in a column at the side: customization,
-	 * accessibility, preferences, account (coming later) and licensing. An option that changes what the canvas shows can be put on
+	 * Advanced settings in a modal window, its tabs in a column at the side: customization (what is shown
+	 * among it), languages, accessibility, account (coming later), about and licensing. An option that changes what the canvas shows can be put on
 	 * the screen, in the quick settings beside the zoom buttons.
 	 */
 	let { locale, onclosed }: { locale: Locale; /** Puts focus back where it belongs once the window closes. */ onclosed: () => void } = $props();
 	const m = $derived(t(locale));
 	const dir = $derived(LOCALE_DIR[locale]);
 
-	type Tab = 'customization' | 'accessibility' | 'preferences' | 'account' | 'licensing';
-	const TABS: Tab[] = ['customization', 'accessibility', 'preferences', 'account', 'licensing'];
+	type Tab = 'customization' | 'languages' | 'accessibility' | 'account' | 'about' | 'licensing';
+	const TABS: Tab[] = ['customization', 'languages', 'accessibility', 'account', 'about', 'licensing'];
 	const tabLabel = $derived<Record<Tab, string>>({
 		customization: m.tabCustomization,
+		languages: m.navLanguages,
 		accessibility: m.accessTitle,
-		preferences: m.tabPreferences,
 		account: m.tabAccount,
+		about: m.tabAbout,
 		licensing: m.tabLicensing
 	});
 	let tab = $state<Tab>('customization');
@@ -54,8 +57,8 @@
 		// From the tab that has focus, which may not be the selected one.
 		const i = Math.max(0, TABS.indexOf((ev.currentTarget as HTMLElement).id.replace('adv-tab-', '') as (typeof TABS)[number]));
 		let next = -1;
-		const back = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
-		const fwd = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+		const back = 'ArrowLeft';
+		const fwd = 'ArrowRight';
 		// The tabs stand in a column on a wide screen and in a row on a phone: both pairs of arrows work.
 		if (ev.key === fwd || ev.key === 'ArrowDown') next = (i + 1) % TABS.length;
 		else if (ev.key === back || ev.key === 'ArrowUp') next = (i + TABS.length - 1) % TABS.length;
@@ -122,28 +125,26 @@
 </script>
 
 {#snippet option(o: QuickOption)}
-	<!-- One card per option: its switch, what it does, and whether it sits on the screen beside the zoom buttons. -->
+	<!-- One card per option: what it does, and at the bottom its pin (whether it sits on the screen beside the zoom buttons) and its switch. -->
 	<div class="opt" class:on={settings[o]}>
-		<label class="row">
-			<span class="name">{optName(o)}</span>
-			<input type="checkbox" role="switch" class="switch" checked={settings[o]} onchange={(e) => settings.set(o, e.currentTarget.checked)} aria-describedby="help-{o}" />
-		</label>
+		<label class="name" for="set-{o}">{optName(o)}</label>
 		<p class="help" id="help-{o}">{optHelp(o)}</p>
-		<label class="pin">
-			<input type="checkbox" checked={settings.quick.includes(o)} onchange={(e) => settings.setQuick(o, e.currentTarget.checked)} />
-			<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
-			<span>{m.addToScreen}</span>
-		</label>
+		<div class="ends">
+			<label class="pin">
+				<input type="checkbox" checked={settings.quick.includes(o)} onchange={(e) => settings.setQuick(o, e.currentTarget.checked)} aria-label={m.addToScreen} aria-describedby="pin-of-{o}" />
+				<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
+				<span class="pin-tip" aria-hidden="true">{m.addToScreen}</span>
+			</label>
+			<span id="pin-of-{o}" hidden>{optName(o)}</span>
+			<input type="checkbox" role="switch" class="switch" id="set-{o}" checked={settings[o]} onchange={(e) => settings.set(o, e.currentTarget.checked)} aria-describedby="help-{o}" />
+		</div>
 	</div>
 {/snippet}
 
 {#snippet access(o: AccessOption)}
 	<!-- An accessibility option: a switch and what it does; it changes no canvas, so it can't go on the screen. -->
 	<div class="opt" class:on={settings[o]}>
-		<label class="row">
-			<span class="name">{m[o]}</span>
-			<input type="checkbox" role="switch" class="switch" checked={settings[o]} onchange={(e) => settings.set(o, e.currentTarget.checked)} aria-describedby="help-{o}" />
-		</label>
+		<label class="name" for="set-{o}">{m[o]}</label>
 		<p class="help" id="help-{o}">{m[`${o}Help`]}</p>
 		{#if o === 'voiceInput'}
 			<!-- What it takes on this browser and device, before anyone presses the microphone. -->
@@ -153,6 +154,9 @@
 			</details>
 			{#if micNote}<p class="help small warn">{micNote}</p>{/if}
 		{/if}
+		<div class="ends">
+			<input type="checkbox" role="switch" class="switch" id="set-{o}" checked={settings[o]} onchange={(e) => settings.set(o, e.currentTarget.checked)} aria-describedby="help-{o}" />
+		</div>
 	</div>
 {/snippet}
 
@@ -199,7 +203,7 @@
 {/snippet}
 
 <dialog bind:this={dialog} aria-labelledby="adv-title" {dir} {onclose} onclick={(ev) => ev.target === dialog && close()}>
-	<div class="inner">
+	<div class="inner steady">
 		<div class="top">
 			<h2 id="adv-title">{m.advancedTitle}</h2>
 			<button type="button" class="icon-btn" aria-label={m.close} onclick={close}>
@@ -229,25 +233,11 @@
 				<p class="muted">{m.accountLocal}</p>
 			{:else if tab === 'licensing'}
 				<p>{m.licensingData}</p>
-				<p><a href="{base}/{locale}/about/" onclick={close}>{m.licensingMore}</a></p>
-			{:else if tab === 'preferences'}
-				<div class="grid">
-					{#each OPTIONS.preferences as o (o)}{@render option(o)}{/each}
-					<div class="opt" class:on={dictionary.fullOnData}>
-						<label class="row">
-							<span class="name">{m.fullOnData}</span>
-							<input
-								type="checkbox"
-								role="switch"
-								class="switch"
-								checked={dictionary.fullOnData}
-								onchange={(e) => dictionary.setFullOnData(e.currentTarget.checked)}
-								aria-describedby="help-ondata"
-							/>
-						</label>
-						<p class="help" id="help-ondata">{m.fullOnDataHelp}</p>
-					</div>
-				</div>
+				<p><a class="btn" href="{base}/{locale}/credits/" onclick={close}>{m.creditsLink}</a></p>
+			{:else if tab === 'languages'}
+				<LanguagesPanel {locale} />
+			{:else if tab === 'about'}
+				<AboutPanel {locale} manifest={dictionary.manifest} onleave={close} />
 			{:else if tab === 'accessibility'}
 				<div class="grid">
 					{#each ACCESS_OPTIONS as o (o)}{@render access(o)}{/each}
@@ -261,6 +251,8 @@
 				</div>
 			{:else}
 				<div class="grid">{#each OPTIONS.customization as o (o)}{@render option(o)}{/each}</div>
+				<h3 class="sect">{m.tabPreferences}</h3>
+				<div class="grid">{#each OPTIONS.preferences as o (o)}{@render option(o)}{/each}</div>
 				<h3 class="sect">{m.lookTitle}</h3>
 				<div class="grid">
 					{#each SLIDERS as k (k)}{@render slider(k)}{/each}
@@ -322,6 +314,7 @@
 	}
 	dialog[open] {
 		display: flex;
+		overflow: hidden;
 		flex-direction: column;
 	}
 	.inner {
@@ -341,6 +334,8 @@
 		margin-block-start: 0.85rem;
 	}
 	.panel {
+		/* What is hidden for screen readers stays inside it: laid out from the window, it gave the window a scroll bar of its own. */
+		position: relative;
 		min-height: 0;
 		overflow-y: auto;
 		padding-inline-end: 0.35rem;
@@ -446,12 +441,18 @@
 	.opt.on {
 		border-color: var(--accent);
 	}
-	.row {
+	/* The pin and the switch at the bottom of every card, level with their neighbours'. */
+	.ends {
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		justify-content: space-between;
 		gap: 0.6rem;
-		min-height: 32px;
+		min-height: 36px;
+	}
+	.ends > .switch:only-child {
+		margin-inline-start: auto;
+	}
+	label.name {
 		cursor: pointer;
 	}
 	.name {
@@ -470,17 +471,36 @@
 		line-height: 1.45;
 	}
 	.pin {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		align-self: flex-start;
-		min-height: 32px;
-		padding: 0 0.65rem;
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
 		border: 1px solid var(--border);
 		border-radius: 999px;
 		color: var(--muted);
-		font-size: 0.85rem;
 		cursor: pointer;
+	}
+	/* Its name, when it is pointed at or reached with the keyboard. */
+	.pin-tip {
+		position: absolute;
+		inset-block-end: calc(100% + 0.35rem);
+		inset-inline-start: 0;
+		z-index: 3;
+		padding: 0.2rem 0.55rem;
+		border-radius: 0.4rem;
+		background: var(--text);
+		color: var(--bg);
+		font-size: 0.82rem;
+		font-weight: 600;
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.12s;
+	}
+	.pin:hover .pin-tip,
+	.pin:has(input:focus-visible) .pin-tip {
+		opacity: 1;
 	}
 	.pin input {
 		position: absolute;
@@ -521,15 +541,11 @@
 		appearance: none;
 		background: none;
 		cursor: pointer;
-		direction: inherit;
 	}
 	.slide::-webkit-slider-runnable-track {
 		height: 6px;
 		border-radius: 999px;
 		background: linear-gradient(to right, var(--accent) var(--at), var(--border) var(--at));
-	}
-	:dir(rtl) > .slide::-webkit-slider-runnable-track {
-		background: linear-gradient(to left, var(--accent) var(--at), var(--border) var(--at));
 	}
 	.slide::-moz-range-track {
 		height: 6px;

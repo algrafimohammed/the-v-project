@@ -54,6 +54,7 @@ import { WORKSPACE, type Workspace } from './i18n-workspace';
 import { ETYMOLOGY_TEXT, type EtymologyText } from './i18n-etymology';
 import { REVIEW_TEXT, type ReviewText } from './i18n-review';
 import { NOTES_TEXT, type NotesText } from './i18n-notes';
+import { ROUND_TEXT, type RoundText } from './i18n-round';
 import { NAME_AR, NAME_LATIN } from './name';
 
 type PosKey = 'noun' | 'verb' | 'adjective' | 'adverb' | 'preposition' | 'particle' | 'interjection' | 'phrase';
@@ -91,8 +92,6 @@ export interface Messages {
 	retry: string;
 	missingWord: string;
 
-	aiBanner: string;
-	aiBannerLink: string;
 	tryTitle: string;
 	tryIntro: string;
 	pairLink: string;
@@ -305,8 +304,6 @@ const ar: Messages = {
 	retry: 'أعد المحاولة',
 	missingWord: 'لم نجد إحدى الكلمات الموجودة في الرابط. اخترها من جديد.',
 
-	aiBanner: 'كل المعاني والروابط هنا اقترحها الذكاء الاصطناعي ولم تُراجَع بعد، فتعامل معها على أنها مسودة.',
-	aiBannerLink: 'كيف تتم المراجعة',
 	tryTitle: 'جرّب زوجًا',
 	tryIntro: 'لا تعرف من أين تبدأ؟ في هذه الأزواج تداخلات لافتة:',
 	pairLink: '{a} و{b}',
@@ -465,8 +462,6 @@ const en: Messages = {
 	retry: 'Try again',
 	missingWord: 'One of the words in this link was not found. Please pick it again.',
 
-	aiBanner: 'Every meaning and link here was proposed by AI and has not been reviewed yet, so treat it as a draft.',
-	aiBannerLink: 'How review works',
 	tryTitle: 'Try a pair',
 	tryIntro: 'Not sure where to start? These pairs overlap in interesting ways:',
 	pairLink: '{a} and {b}',
@@ -633,9 +628,6 @@ const it: Messages = {
 	retry: 'Riprova',
 	missingWord: 'Una delle parole di questo link non è stata trovata. Sceglila di nuovo.',
 
-	aiBanner:
-		'Tutti i significati e i collegamenti qui sono stati proposti dall’IA e non sono ancora stati revisionati: consideralo una bozza.',
-	aiBannerLink: 'Come funziona la revisione',
 	tryTitle: 'Prova una coppia',
 	tryIntro: 'Non sai da dove cominciare? Queste coppie si sovrappongono in modi interessanti:',
 	pairLink: '{a} e {b}',
@@ -804,9 +796,6 @@ const fa: Messages = {
 	retry: 'تلاش دوباره',
 	missingWord: 'یکی از واژه‌های این پیوند پیدا نشد. لطفاً دوباره انتخابش کنید.',
 
-	aiBanner:
-		'همهٔ معناها و پیوندهای اینجا را هوش مصنوعی پیشنهاد داده و هنوز بازبینی نشده‌اند؛ آن‌ها را پیش‌نویس بدانید.',
-	aiBannerLink: 'بازبینی چطور انجام می‌شود',
 	tryTitle: 'یک جفت را امتحان کنید',
 	tryIntro: 'نمی‌دانید از کجا شروع کنید؟ این جفت‌ها همپوشانی جالبی دارند:',
 	pairLink: '{a} و {b}',
@@ -933,12 +922,12 @@ const fa: Messages = {
 	dataVersion: 'نسخهٔ داده‌ها'
 };
 
-export type AllMessages = Messages & Extra & DataText & Workspace & EtymologyText & ReviewText & NotesText;
+export type AllMessages = Messages & Extra & DataText & Workspace & EtymologyText & ReviewText & NotesText & RoundText;
 export const MESSAGES: Record<Locale, AllMessages> = {
-	ar: { ...ar, ...EXTRA.ar, ...DATA_TEXT.ar, ...WORKSPACE.ar, ...ETYMOLOGY_TEXT.ar, ...REVIEW_TEXT.ar, ...NOTES_TEXT.ar },
-	en: { ...en, ...EXTRA.en, ...DATA_TEXT.en, ...WORKSPACE.en, ...ETYMOLOGY_TEXT.en, ...REVIEW_TEXT.en, ...NOTES_TEXT.en },
-	it: { ...it, ...EXTRA.it, ...DATA_TEXT.it, ...WORKSPACE.it, ...ETYMOLOGY_TEXT.it, ...REVIEW_TEXT.it, ...NOTES_TEXT.it },
-	fa: { ...fa, ...EXTRA.fa, ...DATA_TEXT.fa, ...WORKSPACE.fa, ...ETYMOLOGY_TEXT.fa, ...REVIEW_TEXT.fa, ...NOTES_TEXT.fa }
+	ar: { ...ar, ...EXTRA.ar, ...DATA_TEXT.ar, ...WORKSPACE.ar, ...ETYMOLOGY_TEXT.ar, ...REVIEW_TEXT.ar, ...NOTES_TEXT.ar, ...ROUND_TEXT.ar },
+	en: { ...en, ...EXTRA.en, ...DATA_TEXT.en, ...WORKSPACE.en, ...ETYMOLOGY_TEXT.en, ...REVIEW_TEXT.en, ...NOTES_TEXT.en, ...ROUND_TEXT.en },
+	it: { ...it, ...EXTRA.it, ...DATA_TEXT.it, ...WORKSPACE.it, ...ETYMOLOGY_TEXT.it, ...REVIEW_TEXT.it, ...NOTES_TEXT.it, ...ROUND_TEXT.it },
+	fa: { ...fa, ...EXTRA.fa, ...DATA_TEXT.fa, ...WORKSPACE.fa, ...ETYMOLOGY_TEXT.fa, ...REVIEW_TEXT.fa, ...NOTES_TEXT.fa, ...ROUND_TEXT.fa }
 };
 
 export function t(locale: Locale): AllMessages {

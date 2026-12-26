@@ -52,8 +52,7 @@
 		],
 		[
 			{ href: `/${locale}/saved/`, label: m.navSaved, icon: 'saved' },
-			{ href: `/${locale}/languages/`, label: m.navLanguages, icon: 'languages' },
-			{ href: `/${locale}/about/`, label: m.navAbout, icon: 'about' }
+			{ href: `/${locale}/help/`, label: m.navHelp, icon: 'help' }
 		]
 	]);
 	// Going back to a canvas brings back what was on it.
@@ -75,6 +74,8 @@
 	let narrow = $state(browser && matchMedia(NARROW).matches);
 	let collapsed = $state(browser && (matchMedia(NARROW).matches || keptShut()));
 	let toggleBtn: HTMLButtonElement | undefined = $state();
+	/** The phone's menu button: closed, the menu is this one button in the corner, and the page has the whole width. */
+	let floatBtn: HTMLButtonElement | undefined = $state();
 
 	onMount(() => {
 		delete document.documentElement.dataset.nav;
@@ -100,7 +101,7 @@
 		navigator.serviceWorker.register(`${base}/service-worker.js`, { type: 'module' }).catch(() => {});
 	}
 
-	function toggle() {
+	async function toggle() {
 		collapsed = !collapsed;
 		settingsOpen = false;
 		langsOpen = false;
@@ -110,7 +111,11 @@
 			} catch {
 				/* private mode */
 			}
+			return;
 		}
+		// On a phone the button that opens the menu and the one that closes it are two: the focus goes along.
+		await tick();
+		(collapsed ? floatBtn : toggleBtn)?.focus();
 	}
 
 	// Dark is the default; the choice is kept on this device. app.html applies it before the first paint.
@@ -173,8 +178,7 @@
 			settingsOpen = false;
 			gearBtn?.focus();
 		} else if (narrow && !collapsed) {
-			collapsed = true;
-			toggleBtn?.focus();
+			toggle();
 		}
 	}
 	function onwindowdown(ev: PointerEvent) {
@@ -195,7 +199,10 @@
 
 <a class="skip" href="#main" {dir}>{m.skip}</a>
 
-<div class="shell" class:collapsed class:narrow dir="ltr">
+<div class="shell" class:collapsed class:narrow class:text={!isCanvas} dir="ltr">
+	<button type="button" class="rail-btn float" bind:this={floatBtn} aria-expanded={!collapsed} aria-label={m.expandNav} onclick={toggle}>
+		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+	</button>
 	<aside class="sidebar" aria-label={m.menu}>
 		<div class="brand-row">
 			<a class="brand" href="{base}/{locale}/" aria-label={collapsed ? m.siteName : undefined} onclick={closeOverlay}>
@@ -260,12 +267,9 @@
 										<path d="M11 8.8h2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
 									{:else if item.icon === 'saved'}
 										<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
-									{:else if item.icon === 'languages'}
-										<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 6.5M11 5c-.5 3-3 6-6.5 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-										<path d="M12.5 21l4-10 4 10M14 17.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
 									{:else}
-										<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
-										<path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+										<!-- An open book. -->
+										<path d="M12 6.5C10 5 7 4.5 3 4.5v13.5c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
 									{/if}
 								</svg>
 								<span class="label" {dir}>{item.label}</span>
@@ -376,7 +380,7 @@
 		{#if isCanvas}
 			{@render children()}
 		{:else}
-			<div class="wrap page">
+			<div class="wrap page steady">
 				{@render children()}
 			</div>
 		{/if}
@@ -384,25 +388,21 @@
 </div>
 
 <style>
+	/* Opening and closing: the frame slides, the names of the pages fade in beside their icons, which stay where they are. */
 	.shell {
 		--rail: 4.5rem;
 		--side: 15.5rem;
+		--slide: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 		display: grid;
 		grid-template-columns: var(--side) minmax(0, 1fr);
 		height: 100dvh;
-		transition: grid-template-columns 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.shell {
-			transition: none;
-		}
+		transition: grid-template-columns var(--slide);
 	}
 	.shell.collapsed {
 		grid-template-columns: var(--rail) minmax(0, 1fr);
 	}
 	.shell.narrow {
-		--rail: 3.75rem;
-		grid-template-columns: var(--rail) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.sidebar {
@@ -423,12 +423,43 @@
 	.collapsed .sidebar {
 		overflow: visible;
 	}
-	.narrow:not(.collapsed) .sidebar {
+	/* On a phone the menu lies over the page and slides in from its side; closed, only its button is left. */
+	.narrow .sidebar {
 		position: fixed;
 		inset-block: 0;
-		inset-inline-start: 0;
+		left: 0;
 		width: min(var(--side), 85vw);
+		overflow: hidden auto;
 		box-shadow: 0 0 40px rgb(0 0 0 / 0.3);
+		transition:
+			transform var(--slide),
+			visibility 0s;
+	}
+	.narrow.collapsed .sidebar {
+		visibility: hidden;
+		transform: translateX(-100%);
+		box-shadow: none;
+		transition:
+			transform var(--slide),
+			visibility 0s 260ms;
+	}
+	.rail-btn.float {
+		display: none;
+	}
+	.narrow .rail-btn.float {
+		position: fixed;
+		top: 0.6rem;
+		left: 0.6rem;
+		z-index: 24;
+		display: grid;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: var(--surface);
+		box-shadow: 0 6px 20px var(--shadow);
+	}
+	.narrow.text .rail-btn.float {
+		top: 0.3rem;
+		box-shadow: none;
 	}
 	.scrim {
 		position: fixed;
@@ -436,23 +467,43 @@
 		z-index: 25;
 		border: 0;
 		background: rgb(0 0 0 / 0.35);
+		animation: scrim-in 200ms ease-out;
+	}
+	@keyframes scrim-in {
+		from {
+			opacity: 0;
+		}
 	}
 
 	.brand-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.25rem;
+		position: relative;
+		flex: none;
+		height: 44px;
+		transition: height var(--slide);
 	}
-	.collapsed .brand-row {
-		flex-direction: column;
+	.collapsed:not(.narrow) .brand-row {
+		height: 92px;
+	}
+	.rail-btn.toggle {
+		position: absolute;
+		top: 0;
+		left: calc(100% - 44px);
+		transition:
+			top var(--slide),
+			left var(--slide),
+			background 0.15s;
+	}
+	.collapsed:not(.narrow) .rail-btn.toggle {
+		top: 48px;
+		left: calc(50% - 22px);
 	}
 	.brand {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		min-height: 44px;
-		padding-inline: 0.35rem;
+		margin-inline-end: 44px;
+		padding-inline: calc(1.65rem - 1rem) 0;
 		font-weight: 800;
 		font-size: 1.15rem;
 		color: var(--text);
@@ -500,7 +551,8 @@
 		align-items: center;
 		gap: 0.75rem;
 		min-height: 48px;
-		padding-inline: 0.75rem;
+		/* The icon in the middle of the closed menu, where it stays when the menu opens. */
+		padding-inline: calc((var(--rail) - 1.2rem) / 2 - 11px) 0;
 		border-radius: var(--radius);
 		color: var(--text);
 		text-decoration: none;
@@ -522,12 +574,33 @@
 		padding-block-start: 0.5rem;
 		border-block-start: 1px solid var(--hairline);
 	}
-	.nav a .label {
-		line-height: 1.25;
+	.nav a {
+		transition:
+			background 0.15s,
+			color 0.15s;
 	}
-	.collapsed .nav a {
-		justify-content: center;
-		padding-inline: 0;
+	.label {
+		flex: 1 1 0;
+		min-width: 0;
+		overflow: hidden;
+		line-height: 1.5;
+		white-space: nowrap;
+		text-align: left;
+		transition:
+			opacity 180ms ease-out 60ms,
+			visibility 0s;
+	}
+	.collapsed:not(.narrow) .label {
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 100ms ease-out,
+			visibility 0s 100ms;
+	}
+	/* Closed, the logo and the icons fill their places. */
+	.collapsed:not(.narrow) .brand {
+		margin-inline-end: 0;
+		gap: 0;
 	}
 
 	.bottom {
@@ -612,10 +685,6 @@
 		color: var(--accent);
 		box-shadow: inset 3px 0 0 var(--accent);
 	}
-	.collapsed .label {
-		display: none;
-	}
-
 	/* Tooltips for the icon rail, shown on hover and keyboard focus. The menu is always on the
 	   left, so side tips open to the right in every language. */
 	.tip {
@@ -658,30 +727,36 @@
 		white-space: normal;
 		line-height: 1.35;
 	}
-	.narrow .sidebar .label {
-		unicode-bidi: plaintext;
-	}
-
 	/* A closed menu before this page's script has loaded (app.html sets data-nav): the same as .collapsed and .narrow. */
-	:global([data-nav]) .shell {
+	:global([data-nav='shut']) .shell {
 		grid-template-columns: var(--rail) minmax(0, 1fr);
 	}
-	:global([data-nav='narrow']) .shell {
-		--rail: 3.75rem;
-	}
-	:global([data-nav]) .sidebar {
+	:global([data-nav='shut']) .sidebar {
 		overflow: visible;
 	}
-	:global([data-nav]) .brand-row {
-		flex-direction: column;
+	:global([data-nav='shut']) .brand-row {
+		height: 92px;
 	}
-	:global([data-nav]) .nav a {
-		justify-content: center;
-		padding-inline: 0;
+	:global([data-nav='shut']) .rail-btn.toggle {
+		top: 48px;
+		left: calc(50% - 22px);
 	}
-	:global([data-nav]) .label,
-	:global([data-nav]) .settings-row {
+	:global([data-nav='shut']) .label,
+	:global([data-nav='shut']) .settings-row {
 		display: none;
+	}
+	:global([data-nav='narrow']) .shell {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:global([data-nav='narrow']) .sidebar {
+		display: none;
+	}
+	:global([data-nav='narrow']) .rail-btn.float {
+		position: fixed;
+		top: 0.6rem;
+		left: 0.6rem;
+		z-index: 24;
+		display: grid;
 	}
 
 	main {
@@ -695,6 +770,11 @@
 	}
 	main.canvas {
 		overflow: hidden;
+	}
+	/* The phone's menu button has a strip of its own above a page of text. */
+	.narrow.text main {
+		height: calc(100dvh - 3.4rem);
+		margin-block-start: 3.4rem;
 	}
 	.page {
 		padding-block: 1.5rem 3rem;

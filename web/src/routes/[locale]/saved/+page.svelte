@@ -310,8 +310,8 @@
 	function tabKeys(ev: KeyboardEvent) {
 		// From the tab that has focus, which may not be the selected one.
 		const i = Math.max(0, TABS.indexOf((ev.currentTarget as HTMLElement).id.replace('saved-tab-', '') as (typeof TABS)[number]));
-		const fwd = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
-		const back = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+		const fwd = 'ArrowRight';
+		const back = 'ArrowLeft';
 		let next = -1;
 		if (ev.key === fwd) next = (i + 1) % TABS.length;
 		else if (ev.key === back) next = (i + TABS.length - 1) % TABS.length;
@@ -353,10 +353,10 @@
 			single={openItem.type === 'etymology' || openItem.kind === 'note'}
 		/>
 	{/key}{/if}
-	<div class="ed-bar" {dir} data-no-pan>
+	<div class="ed-bar" data-no-pan>
 		<button type="button" class="ed-btn" aria-label={m.savedBack} title={m.savedBack} onclick={back}>
 			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-				<path d={dir === 'rtl' ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'} fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+				<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 			</svg>
 		</button>
 		{#if !gone}<div class="ed-options">
@@ -375,7 +375,7 @@
 				</svg>
 			</button>
 			{#if optionsOpen}
-				<div id="ed-menu" class="ed-menu" role="group" aria-label={m.savedOptions}>
+				<div id="ed-menu" class="ed-menu" {dir} role="group" aria-label={m.savedOptions}>
 					<button type="button" onclick={() => openItem && addTo(openItem)}>{m.addToBoard}</button>
 					<button type="button" onclick={openFull}>{m.savedOpenFull}</button>
 				</div>
@@ -427,7 +427,7 @@
 			</label>
 		{/if}
 		{#if list.length}
-			<ul class="grid">
+			<ul class="grid still">
 				{#each list as x (x.id)}
 					<li class="tile">
 						{#if renaming === x.id}
@@ -626,6 +626,7 @@
 	}
 	/* The saved item's own screen: Back and Options at the top left, over the canvas. */
 	.ed-bar {
+		direction: ltr;
 		position: absolute;
 		inset-block-start: 0.75rem;
 		left: 0.75rem;

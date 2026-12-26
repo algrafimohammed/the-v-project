@@ -71,7 +71,7 @@
 {/snippet}
 
 {#snippet partsList(parts: [string, string][])}
-	<ol class="parts">
+	<ol class="parts still">
 		{#each parts as [name, text], i (i)}
 			<li><span class="no" aria-hidden="true">{n(i)}</span><span><strong>{name}.</strong> {text}</span></li>
 		{/each}
@@ -153,7 +153,7 @@
 	</svg>
 	{@render partsList(x.treeParts)}
 </div>
-<ul class="colors">
+<ul class="colors still">
 	{#each LOCALES as l (l)}<li><span class="ring" style="--c: var(--l-{l})" aria-hidden="true"></span>{m.langName[l]}</li>{/each}
 </ul>
 <p><a href="{base}/{locale}/etymology/">{x.treeMore}</a></p>
@@ -161,7 +161,7 @@
 <h3>{x.symbols}</h3>
 {#each x.groups as g, i (i)}
 	<h4 class="gh">{g.title}</h4>
-	<dl class="symbols">
+	<dl class="symbols still">
 		{#each g.keys as k (k)}
 			<div>
 				<dt><span class="sym">{@render symbol(k)}</span><span class="nm">{x.symbol[k][0]}</span></dt>
@@ -172,7 +172,7 @@
 {/each}
 
 <h3>{x.moves}</h3>
-<dl class="symbols keys">
+<dl class="symbols keys still">
 	{#each x.keys as [press, does] (press)}
 		<div><dt><span class="nm">{press}</span></dt><dd>{does}</dd></div>
 	{/each}

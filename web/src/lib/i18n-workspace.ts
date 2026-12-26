@@ -83,7 +83,6 @@ export interface Workspace {
 	accountText: string;
 	accountLocal: string;
 	licensingData: string;
-	licensingMore: string;
 	ipaUnder: string;
 	ipaUnderHelp: string;
 	hideOld: string;
@@ -141,8 +140,6 @@ export interface Workspace {
 	originalIn: string;
 	/** The canvas key of the markers in use. */
 	markerKey: string;
-	fullOnData: string;
-	fullOnDataHelp: string;
 	addToScreen: string;
 	onScreen: string;
 	quickGroup: string;
@@ -232,7 +229,6 @@ const en: Workspace = {
 	accountText: 'Accounts come later: first a private sync code to carry your saves between devices, then signing in with Google.',
 	accountLocal: 'Until then, what you save stays on this device.',
 	licensingData: 'The word data is shared under CC BY-SA 4.0. It is built from Wiktionary (CC BY-SA 4.0), Princeton WordNet, Arabic WordNet (CC BY-SA 3.0), MultiWordNet (CC BY 3.0), ItalWordNet (ODC-BY), Persian WordNet, Wikidata (CC0) and Tatoeba (CC BY 2.0 FR).',
-	licensingMore: 'Each source and its license is listed on the About page.',
 	ipaUnder: 'IPA under each word',
 	ipaUnderHelp: 'Shows the pronunciation in small text under the word in its circle.',
 	hideOld: 'Hide old and dead meanings',
@@ -294,8 +290,6 @@ const en: Workspace = {
 	showTranslation: 'Show the translation',
 	originalIn: 'Original wording ({l})',
 	markerKey: 'Marks',
-	fullOnData: 'Download whole dictionaries on mobile data',
-	fullOnDataHelp: 'Otherwise whole dictionaries wait for Wi-Fi where the device says it is on mobile data.',
 	addToScreen: 'Add to the screen',
 	onScreen: 'On the screen',
 	quickGroup: 'Quick settings',
@@ -385,7 +379,6 @@ const ar: Workspace = {
 	accountText: 'الحسابات قادمة لاحقًا: أولًا رمز مزامنة خاص لنقل محفوظاتك بين أجهزتك، ثم تسجيل الدخول بحساب Google.',
 	accountLocal: 'وحتى ذلك الحين يبقى ما تحفظه على هذا الجهاز.',
 	licensingData: 'بيانات الكلمات منشورة بترخيص CC BY-SA 4.0، ومأخوذة من ويكاموس (CC BY-SA 4.0) وPrinceton WordNet وArabic WordNet (CC BY-SA 3.0) وMultiWordNet (CC BY 3.0) وItalWordNet (ODC-BY) وPersian WordNet وويكي بيانات (CC0) وTatoeba (CC BY 2.0 FR).',
-	licensingMore: 'كل مصدر وترخيصه مذكور في صفحة «عن الموقع».',
 	ipaUnder: 'النطق الدولي (IPA) تحت كل كلمة',
 	ipaUnderHelp: 'يعرض النطق بخط صغير تحت الكلمة داخل دائرتها.',
 	hideOld: 'أخفِ المعاني القديمة والمهجورة',
@@ -447,8 +440,6 @@ const ar: Workspace = {
 	showTranslation: 'اعرض الترجمة',
 	originalIn: 'الصياغة الأصلية ({l})',
 	markerKey: 'العلامات',
-	fullOnData: 'نزّل المعاجم كاملة على بيانات الجوال',
-	fullOnDataHelp: 'وإلا انتظرت المعاجم الكاملة شبكة Wi-Fi حين يذكر الجهاز أنه على بيانات الجوال.',
 	addToScreen: 'أضفه إلى الشاشة',
 	onScreen: 'على الشاشة',
 	quickGroup: 'إعدادات سريعة',
@@ -538,7 +529,6 @@ const it: Workspace = {
 	accountText: 'Gli account arriveranno più avanti: prima un codice di sincronizzazione privato per portare i salvataggi tra i dispositivi, poi l’accesso con Google.',
 	accountLocal: 'Fino ad allora, ciò che salvi resta su questo dispositivo.',
 	licensingData: 'I dati delle parole sono condivisi con licenza CC BY-SA 4.0 e provengono da Wiktionary (CC BY-SA 4.0), Princeton WordNet, Arabic WordNet (CC BY-SA 3.0), MultiWordNet (CC BY 3.0), ItalWordNet (ODC-BY), Persian WordNet, Wikidata (CC0) e Tatoeba (CC BY 2.0 FR).',
-	licensingMore: 'Ogni fonte e la sua licenza sono elencate nella pagina Informazioni.',
 	ipaUnder: 'IPA sotto ogni parola',
 	ipaUnderHelp: 'Mostra la pronuncia in piccolo sotto la parola nel suo cerchio.',
 	hideOld: 'Nascondi i significati antichi e morti',
@@ -600,8 +590,6 @@ const it: Workspace = {
 	showTranslation: 'Mostra la traduzione',
 	originalIn: 'Formulazione originale ({l})',
 	markerKey: 'Segni',
-	fullOnData: 'Scarica i dizionari interi con i dati mobili',
-	fullOnDataHelp: 'Altrimenti i dizionari interi aspettano il Wi-Fi quando il dispositivo dice di usare i dati mobili.',
 	addToScreen: 'Aggiungi allo schermo',
 	onScreen: 'Sullo schermo',
 	quickGroup: 'Impostazioni rapide',
@@ -691,7 +679,6 @@ const fa: Workspace = {
 	accountText: 'حساب‌ها بعداً می‌آیند: نخست یک کد همگام‌سازی خصوصی برای بردن ذخیره‌ها میان دستگاه‌ها، سپس ورود با Google.',
 	accountLocal: 'تا آن زمان آنچه ذخیره می‌کنید روی همین دستگاه می‌ماند.',
 	licensingData: 'داده‌های واژه‌ها با مجوز CC BY-SA 4.0 منتشر می‌شوند و از ویکی‌واژه (CC BY-SA 4.0)، Princeton WordNet، Arabic WordNet (CC BY-SA 3.0)، MultiWordNet (CC BY 3.0)، ItalWordNet (ODC-BY)، Persian WordNet، ویکی‌داده (CC0) و Tatoeba (CC BY 2.0 FR) آمده‌اند.',
-	licensingMore: 'هر منبع و مجوزش در صفحهٔ «درباره» آمده است.',
 	ipaUnder: 'آوانگاری (IPA) زیر هر واژه',
 	ipaUnderHelp: 'تلفظ را با خط ریز زیر واژه در دایره‌اش نشان می‌دهد.',
 	hideOld: 'پنهان کردن معناهای کهنه و منسوخ',
@@ -753,8 +740,6 @@ const fa: Workspace = {
 	showTranslation: 'نمایش ترجمه',
 	originalIn: 'عبارت اصلی ({l})',
 	markerKey: 'نشانه‌ها',
-	fullOnData: 'دانلود فرهنگ‌های کامل با اینترنت همراه',
-	fullOnDataHelp: 'وگرنه فرهنگ‌های کامل منتظر Wi-Fi می‌مانند وقتی دستگاه می‌گوید روی اینترنت همراه است.',
 	addToScreen: 'افزودن به صفحه',
 	onScreen: 'روی صفحه',
 	quickGroup: 'تنظیمات سریع',
