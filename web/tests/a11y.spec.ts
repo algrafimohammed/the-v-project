@@ -107,8 +107,9 @@ test('open cards, the add pop-up, the filter and the settings pass axe too', asy
 	await axe(page);
 	await page.keyboard.press('Escape');
 	// The open menu shows the settings; a collapsed rail opens them from its gear.
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	const gear = page.getByRole('button', { name: 'Settings', exact: true });
-	if (await gear.count()) await gear.click();
+	if (!isMobile && (await gear.count())) await gear.click();
 	await page.getByRole('button', { name: 'Site language' }).click();
 	await axe(page);
 });

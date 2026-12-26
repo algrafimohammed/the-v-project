@@ -247,6 +247,7 @@ test.describe('one dictionary', () => {
 		// Back in the first tab, it works on, whoever has the dictionary.
 		await show(b, 'hidden');
 		await show(a, 'visible');
+		await a.getByRole('button', { name: 'Expand menu' }).click();
 		await a.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Compare words' }).click();
 		await findRare(a);
 	});
