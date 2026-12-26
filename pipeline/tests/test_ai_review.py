@@ -959,6 +959,50 @@ def test_every_results_file_says_how_two_versions_of_it_join():
     assert files and [l for l in out if l.endswith(": unspecified") or l.endswith(": auto")] == []
 
 
+def test_zai_waits_when_busy_and_stops_when_its_allowance_is_gone(monkeypatch):
+    monkeypatch.setattr(ai_models.time, "sleep", lambda s: None)
+    calls = []
+    err = lambda code, msg: (429, {"error": {"code": code, "message": msg}})
+    good = (200, {"model": "glm-4.7-flash", "choices": [{"message": {"content": '{"answers": []}', "reasoning_content": "hm"}}], "usage": {}})
+    monkeypatch.setattr(ai_models, "_post", _fake_post([err("1302", "Rate limit reached"), err("1305", "Overloaded"), good], calls))
+    z = ai_models.ZAI("k", ["glm-4.7-flash"], thinking=False)
+    assert z.ask_json("data", "system", {}, lambda obj: obj) == {"answers": []}
+    assert z.model == "zai/glm-4.7-flash" and not z.stopped and ai_models.maker(z.model) == "z-ai"
+    monkeypatch.setattr(ai_models, "_post", _fake_post([err("1308", "Usage limit reached, resets at 08:00")], calls))
+    with pytest.raises(ai_models.QuotaExhausted, match="resets at 08:00"):
+        ai_models.ZAI("k", ["glm-4.7-flash"]).ask_json("data", "system", {}, lambda obj: obj)
+
+
+def test_no_key_of_any_service_is_printed():
+    key = "0123456789abcdef0123456789abcdef.AbCdEfGh12345678"
+    out = ai_models.error_text({"error": {"message": f"key {key} is wrong"}})
+    assert "AbCdEfGh" not in out and "89abcdef" not in out and out.endswith("is wrong")
+
+
+def test_probe_measures_how_many_checks_a_service_does(monkeypatch, capsys):
+    from wordpipe import ai_probe, ai_translate
+    units = [ai_translate.Unit(f"k{i}", "en", f"gloss {i}", ["ar", "it"], "word", "en", "noun") for i in range(6)]
+    monkeypatch.setattr(ai_translate, "top_units", lambda: units)
+    monkeypatch.setattr(ai_translate, "load_checks", lambda out: {("k0", "ar", "x"): {}})
+    monkeypatch.setattr(ai_translate, "latest_translations", lambda out: {(u.key, l): {"gloss": "x"} for u in units for l in u.targets})
+
+    class Checker(ai_models.Reviewer):
+        model, asked = "fake", []
+
+        def _ask(self, text, system="", schema=None):
+            items = json.loads(text.split("\n", 1)[1])["items"]
+            self.asked.append(sum(len(i["translations"]) for i in items))
+            if len(self.asked) == 2:
+                raise ai_models.ReviewError("busy")
+            return {"checks": [{"item": i["id"], "lang": l, "ok": True} for i in items for l in i["translations"]]}
+
+    monkeypatch.setattr(ai_probe, "_reviewer", lambda *a: Checker())
+    ai_probe.load("q|load|zai|fake|v7|4|1|5", {})
+    out = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert Checker.asked == [4, 4, 3]                                     # 12 translations, one of them checked already
+    assert out[-1]["requests"] == 3 and out[-1]["checked"] == 7 and out[-1]["failed"] == 1 and out[1]["error"] == "busy"
+
+
 def test_probe_compares_the_linking_rules_on_the_same_meanings(monkeypatch, capsys):
     from wordpipe import ai_probe
     from wordpipe.ai_models import LINK_RULES, SYSTEM, SYSTEM_RULES, Mock

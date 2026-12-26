@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
+from collections import Counter
 
 from .ai_models import USER_AGENT, _post, error_text
 
@@ -282,6 +284,11 @@ def _reviewer(service: str, model: str, env):
         return m.WorkersAI(env["CLOUDFLARE_ACCOUNT_ID"].strip(), env["CLOUDFLARE_API_TOKEN"].strip(), model, rpm=20)
     if service == "groq":
         return m.Groq(env["GROQ_API_KEY"].strip(), [model], rpm=3)
+    if service == "zai":                          # "<model>+quick": without thinking first
+        z = m.ZAI(env.get("ZAI_API_KEY", "").strip(), [model.removesuffix("+quick")], thinking=not model.endswith("+quick"))
+        if not z.key:
+            raise m.QuotaExhausted("ZAI_API_KEY not set")
+        return z
     o = m.OpenRouter(env["OPENROUTER_API_KEY"].strip(), [model], rpm=4)
     o.rest, o.retry_delay = 0.0, 20.0             # one model only: wait and ask it again when it's busy
     return o
@@ -390,6 +397,70 @@ def quality(spec: str, env) -> dict[int, str]:
     print(json.dumps({"q": spec, "requests": u.requests, "failed": u.failed, "tokens_in": u.input_tokens, "tokens_out": u.output_tokens,
                       "notes": u.notes[-6:]}, ensure_ascii=False), flush=True)
     return answers
+
+
+def load(spec: str, env) -> None:
+    """How many translations a service can check in a day, for one that publishes no limits:
+    "q|load|<service>|<model>|<version>|<translations a request>|<requests at once>|<minutes>". It checks saved
+    translations that wait for a check, as a run would, prints every request's outcome and saves nothing. It stops
+    when the service says that the allowance is used up, or refuses 15 requests in a row."""
+    import threading
+    from . import ai_translate as t
+    from .ai_models import QuotaExhausted, ReviewError
+    from .data import DATA as D
+    _, _, service, model, version, size, lines, minutes = spec.split("|")
+    words = json.loads((D / "ai" / "quality" / "instructions.json").read_text(encoding="utf-8"))[version]["check"]
+    checked = {k[:2] for k in t.load_checks(t.OUT)}
+    done = t.latest_translations(t.OUT)
+    waiting = [(u, l, done[u.key, l]["gloss"]) for u in t.top_units() for l in u.targets if (u.key, l) in done and (u.key, l) not in checked]
+    members = [_reviewer(service, model, env) for _ in range(int(lines))]
+    began, lock, state = time.monotonic(), threading.Lock(), {"at": 0, "refused": 0, "stop": ""}
+    end, count, times = began + 60 * float(minutes), Counter(), []
+
+    def line(n: int, rev) -> None:
+        while time.monotonic() < end:
+            with lock:
+                if state["stop"] or state["at"] >= len(waiting):
+                    return
+                part = waiting[state["at"]:state["at"] + int(size)]
+                state["at"] += int(size)
+            by_key = {}
+            for u, l, x in part:                          # one gloss can wait in several languages
+                by_key.setdefault(u.key, (u, {}))[1][l] = x
+            units, todo = [u for u, _ in by_key.values()], {k: d for k, (_, d) in by_key.items()}
+            text, by_id = t.build_check_request(units, todo)
+            start, why, got = time.monotonic(), "", []
+            try:
+                got = rev.ask_json(text, words, t.CHECK_SCHEMA, lambda o: t.parse_checks(o, by_id, todo), 1)
+                why = "" if got else "the answer held no usable checks"
+            except (ReviewError, QuotaExhausted) as e:
+                why = str(e)[:200]
+            took = round(time.monotonic() - start, 1)
+            with lock:
+                count["requests"] += 1
+                count["checked"] += len(got)
+                count["rejected"] += sum(not g[2] for g in got)
+                if got:
+                    times.append(took)
+                    state["refused"] = 0
+                else:
+                    count["failed"] += 1
+                    state["refused"] += 1
+                if rev.stopped or state["refused"] >= 15:
+                    state["stop"] = rev.stopped or f"15 requests in a row failed, the last with: {why}"
+                print(json.dumps({"q": spec, "at": round(time.monotonic() - began), "line": n, "seconds": took, "asked": len(part),
+                                  "checked": len(got), **({"error": why} if why else {})}, ensure_ascii=False), flush=True)
+
+    threads = [threading.Thread(target=line, args=(n, r), daemon=True) for n, r in enumerate(members)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    spent = time.monotonic() - began
+    print(json.dumps({"q": spec, "minutes": round(spent / 60, 1), **count, "checks an hour": round(count["checked"] / max(spent, 1) * 3600),
+                      "seconds an answer": sorted(times)[len(times) // 2] if times else None, "stopped": state["stop"],
+                      "tokens_in": sum(r.usage.input_tokens for r in members), "tokens_out": sum(r.usage.output_tokens for r in members)},
+                     ensure_ascii=False), flush=True)
 
 
 def verbs(spec: str, env) -> None:
@@ -512,7 +583,7 @@ def run(env=os.environ) -> int:
         from concurrent.futures import ThreadPoolExecutor
         def one(x):
             try:
-                (repairs if x.startswith("q|repair|") else meanings if x.startswith("q|meanings|") else verbs if x.startswith("q|verbs|") else links if x.startswith("q|links|") else full if x.startswith("q|full|") else quality)(x, env)
+                (repairs if x.startswith("q|repair|") else meanings if x.startswith("q|meanings|") else verbs if x.startswith("q|verbs|") else links if x.startswith("q|links|") else load if x.startswith("q|load|") else full if x.startswith("q|full|") else quality)(x, env)
             except Exception as e:
                 print(json.dumps({"q": x, "error": f"{e.__class__.__name__}: {error_text(str(e))}"}), flush=True)
         with ThreadPoolExecutor(8) as pool:

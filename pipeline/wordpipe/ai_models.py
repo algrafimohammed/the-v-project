@@ -226,7 +226,7 @@ def _post(url: str, headers: dict, body: dict, timeout: int = 120) -> tuple[int,
         return status, raw
 
 
-_SECRETS = re.compile(r"(gsk_|sk-or-|sk-|Bearer\s+)[A-Za-z0-9_\-]{6,}")
+_SECRETS = re.compile(r"(gsk_|sk-or-|sk-|Bearer\s+|\b[0-9a-f]{8}(?=[0-9a-f]{24}\.))[A-Za-z0-9_\-.]{6,}")
 
 
 def error_text(body, limit: int = 160) -> str:
@@ -551,6 +551,7 @@ class OpenAIChat(Reviewer):
     URL = ""
     key_name = ""
     daily = r"per day|per-day|daily|\(RPD\)|\(TPD\)"
+    timeout = 0               # seconds to wait for an answer (0 = as `_post` does)
     next_on_busy = False      # on a "too many requests" answer, move on to the next model at once
 
     def __init__(self, key: str, models: list[str], rpm: int = 0, max_requests: int = 0,
@@ -620,9 +621,9 @@ class OpenAIChat(Reviewer):
             body["response_format"] = {"type": "json_object"}
         if self._reasoning:
             body.update(self.reasoning_fields())
-        status, resp = _post(self.URL, {"Authorization": f"Bearer {self.key}"}, body)
+        status, resp = _post(self.URL, {"Authorization": f"Bearer {self.key}"}, body, **({"timeout": self.timeout} if self.timeout else {}))
         s = json.dumps(resp) if not isinstance(resp, str) else resp
-        if status == 400 and self._reasoning and self.reasoning_fields() and re.search(r"reasoning", s, re.IGNORECASE):
+        if status == 400 and self._reasoning and self.reasoning_fields() and re.search(r"reasoning|thinking", s, re.IGNORECASE):
             self._reasoning = False
             raise ReviewError(f"{self.provider} model {model} takes no reasoning setting; asking again without it")
         if status == 400 and self._json and re.search(r"response_format|json", s, re.IGNORECASE):
@@ -694,6 +695,29 @@ class Groq(OpenAIChat):
         if "qwen" in m:
             return {"reasoning_effort": "none"}
         return {}
+
+
+class ZAI(OpenAIChat):
+    """Z.ai's free models (glm-4.7-flash, glm-4.5-flash). It publishes no limits for them (read Dec 26), so the
+    probe measures them. A 429 carries a code of its own: 1302 (too fast) and 1305 (overloaded) pass, the
+    others say that the account's allowance is used up or doesn't cover the model."""
+    provider = "Z.ai"
+    service = "zai"
+    URL = "https://api.z.ai/api/paas/v4/chat/completions"
+    key_name = "ZAI_API_KEY"
+    daily = r'"code": *"?1(113|308|309|31\d|32\d)\b'
+    timeout = 600             # it sends nothing until it has finished thinking
+
+    def __init__(self, *args, thinking: bool = True, **kwargs):
+        kwargs.setdefault("max_tokens", 32768)
+        super().__init__(*args, **kwargs)
+        self.thinking = thinking
+
+    def _label(self, model: str) -> str:
+        return f"zai/{model}"
+
+    def reasoning_fields(self) -> dict:
+        return {} if self.thinking else {"thinking": {"type": "disabled"}}
 
 
 class _TryNext(Exception):
