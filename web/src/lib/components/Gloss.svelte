@@ -6,7 +6,7 @@
 	 */
 	let { text, locale, lang }: { text: string; locale: string; lang?: string } = $props();
 	const runs = $derived(
-		locale === 'ar' || locale === 'fa' || lang === 'ar' || lang === 'fa'
+		['ar', 'fa'].includes(lang ?? locale)
 			? [{ text, ar: false }]
 			: text.split(/([\u0600-\u06ff\u0750-\u077f]+)/).map((t, i) => ({ text: t, ar: i % 2 === 1 }))
 	);

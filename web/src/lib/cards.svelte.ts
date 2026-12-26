@@ -27,9 +27,9 @@ class CardSize {
 	}
 	keep() {
 		this.of = { ...this.stored(), ...this.now };
-		this.now = {};
 		try {
 			localStorage.setItem('card-size', JSON.stringify(this.of));
+			this.now = {};
 		} catch {
 			/* private mode: for this visit only */
 		}

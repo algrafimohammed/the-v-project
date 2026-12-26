@@ -15,6 +15,7 @@
 		cliques,
 		deepest,
 		headAngle,
+		heldBack,
 		inRegion,
 		nearestOk,
 		onEdge,
@@ -628,6 +629,7 @@
 		askedPut = put ? (saved.get(put) ?? null) : null;
 		const withKeep = (q: string) => (keep ? (q ? `${q}&${keep}` : `?${keep}`) : q);
 		if (toPlace) {
+			listMode = false;
 			placingSaved = toPlace;
 			// On a saved board's own screen the address already holds its circles.
 			const q = withKeep(editing ? boardQuery(parseBoard(page.url.searchParams, screen)) : prefs.restore(store));
@@ -1288,6 +1290,8 @@
 
 	/** On the Canvas screen every add waits for a click that says where it goes. */
 	async function startPlacing() {
+		// The click goes to the canvas, which the list would hide.
+		listMode = false;
 		placing = chosen;
 		dismissHint(false);
 		await tick();
@@ -1466,17 +1470,20 @@
 
 	function changeExtra(uid: string, patch: Partial<Extra>) {
 		const cur = extras.find((e) => e.uid === uid);
+		const box = !!cur && cur.kind !== 'line' && !byCorner(cur);
+		// A linked circle at its largest or smallest size holds the shape back too: they resize as one.
+		let f = 1;
+		if (cur?.g && box && patch.w !== undefined && patch.w !== cur.w && cur.w) {
+			f = groupFactor(circles.filter((c) => c.g === cur.g), patch.w / cur.w);
+			patch = heldBack(cur, patch, f);
+		}
 		extras = extras.map((e) => (e.uid === uid ? { ...e, ...patch } : e));
 		// A new tree grows for a moment as its branches arrive; the view keeps taking it in until then.
 		if (uid === growingEty && (patch.w || patch.h) && performance.now() < growingUntil) showNew(uid);
 		lastExtra = { uid, sized: patch.w !== undefined || patch.h !== undefined };
 		// Linked things follow: the same growth, or the same move.
 		if (!cur?.g) return;
-		const box = cur.kind !== 'line' && !byCorner(cur);
-		if (box && patch.w !== undefined && patch.w !== cur.w && cur.w) {
-			const f = groupFactor(circles.filter((c) => c.g === cur.g), patch.w / cur.w);
-			scaleGroup(cur.g, new Set([uid]), f, cur);
-		}
+		scaleGroup(cur.g, new Set([uid]), f, cur);
 		// Dragged by one edge, its middle moves too, and they go with it.
 		if (box || patch.w === undefined) {
 			const dx = (patch.x ?? cur.x) - cur.x;
@@ -1780,12 +1787,19 @@
 		if (cs.length + ex.length < 2) return;
 		const names = [...cs.map(circleName), ...ex.map((e) => nameOfThing(e.uid))].filter(Boolean);
 		const ids = new Set(cs.map((c) => c.uid));
+		// What was moved by hand inside these circles alone stays where it is; the key of each names its circles.
+		const on = new Set(circles.map((c) => c.uid));
+		const inside = (key: string) => {
+			const uids = key.split(/[|+]/).filter((u) => on.has(u));
+			return uids.length > 0 && uids.every((u) => ids.has(u));
+		};
+		const moves = Object.fromEntries(Object.entries($state.snapshot(labelMoves)).filter(([key]) => inside(key)));
 		saved.add({
 			type: 'canvas',
 			title: names.join(' · ') || titles.canvas,
 			screen: 'canvas',
 			query: boardQuery(cs),
-			layout: { circles: $state.snapshot(cs), lastUid: cs.at(-1)?.uid ?? null, extras: $state.snapshot(ex), moves: {} },
+			layout: { circles: $state.snapshot(cs), lastUid: cs.at(-1)?.uid ?? null, extras: $state.snapshot(ex), moves },
 			preview: {
 				c: geo.filter((c) => ids.has(c.uid)).map((c) => {
 					const it = cs.find((x) => x.uid === c.uid);
@@ -2231,27 +2245,32 @@
 	}
 
 	let nudgeTimer: ReturnType<typeof setTimeout> | undefined;
-	let nudgeFrom: { before: Circle[]; was: { x: number; y: number; s: number } } | null = null;
+	let nudgeFrom: { uid: string; before: Circle[]; was: { x: number; y: number; s: number } } | null = null;
+	/** Presses of the arrow keys on one circle are one move, put down once they stop. */
+	function endNudge() {
+		clearTimeout(nudgeTimer);
+		const f = nudgeFrom;
+		nudgeFrom = null;
+		if (f) settle(f.uid, f.before, false, f.was);
+	}
 	function nudge(uid: string, dx: number, dy: number) {
+		if (nudgeFrom && nudgeFrom.uid !== uid) endNudge();
 		const i = circles.findIndex((x) => x.uid === uid);
 		if (i < 0) return;
-		if (!nudgeFrom) nudgeFrom = { before: geo.map((x) => ({ ...x })), was: { x: circles[i].x, y: circles[i].y, s: circles[i].s } };
+		if (!nudgeFrom) nudgeFrom = { uid, before: geo.map((x) => ({ ...x })), was: { x: circles[i].x, y: circles[i].y, s: circles[i].s } };
 		circles[i] = { ...circles[i], x: circles[i].x + dx, y: circles[i].y + dy };
 		if (circles[i].g) shiftGroup(circles[i].g!, uid, dx, dy);
 		clearTimeout(nudgeTimer);
-		nudgeTimer = setTimeout(() => {
-			const f = nudgeFrom!;
-			nudgeFrom = null;
-			settle(uid, f.before, false, f.was);
-		}, 350);
+		nudgeTimer = setTimeout(endNudge, 350);
 	}
 
 	/**
 	 * The nearest scale to `s` at which a word circle neither covers another word circle nor
-	 * disappears inside one, so growing stops at the edge instead of swallowing a neighbour.
+	 * disappears inside one, so growing stops at the edge instead of swallowing a neighbour. The other
+	 * kinds only keep to the smallest and largest size.
 	 */
 	function fitScale(c: Item, s: number): number {
-		if (c.kind !== 'w') return s;
+		if (c.kind !== 'w') return clampScale(c, s);
 		const r0 = shapes.get(c.uid)?.r0 ?? 250;
 		const me = { uid: c.uid, x: c.x, y: c.y, r: radiusOf(c) };
 		const [lo, hi] = radiusRange(
@@ -3130,14 +3149,12 @@
 		{/if}
 		<div class="cluster">
 			{#if circles.length || extras.length}
-				{#if circles.length || onsaveitem}
-					<button type="button" class="ctl icon only" class:done={boardSaved} aria-pressed={boardSaved} onclick={saveBoard} aria-label={boardSaved ? m.savedState : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}>
-						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-							<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill={boardSaved ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-						</svg>
-						<span class="lbl">{boardSaved ? m.saved : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}</span>
-					</button>
-				{/if}
+				<button type="button" class="ctl icon only" class:done={boardSaved} aria-pressed={boardSaved} onclick={saveBoard} aria-label={boardSaved ? m.savedState : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}>
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+						<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill={boardSaved ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+					</svg>
+					<span class="lbl">{boardSaved ? m.saved : screen === 'canvas' ? m.saveCanvas : m.saveDiagram}</span>
+				</button>
 				{#if !single}<button type="button" class="ctl icon only" onclick={clearAll} aria-label={m.clearPlane}>
 					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 						<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

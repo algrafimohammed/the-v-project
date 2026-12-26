@@ -586,6 +586,10 @@ def test_an_older_translation_serves_only_the_kind_it_fits():
     assert of(cut, "verb") == {"it": "tagliare"} and of(cut, "noun") == {"fa": "بریده"}
     assert of({"fa": "پایان دادن به", "it": "porre fine a"}, "verb") and of({"fa": "بدن", "it": "bicchiere"}, "noun")
     assert of({"it": "scegliere, selezionare"}, "verb") and of({"it": "arrendersi"}, "verb") and of({"it": "il mare"}, "noun") and of({"ar": "مشى"}, "verb") == {}
+    # Nouns that only end like a verb.
+    for noun in ("torre di osservazione", "gli orsi", "orsi", "lettere, letteratura", "cenere"):
+        assert of({"it": noun}, "noun") == {"it": noun} and of({"it": noun}, "verb") == {}, noun
+    assert of({"it": "porre"}, "verb") and of({"it": "accorgersi"}, "verb") and of({"it": "correre"}, "verb")
 
 
 def test_the_app_shows_the_original_until_a_kind_has_its_own(monkeypatch):
@@ -597,3 +601,22 @@ def test_the_app_shows_the_original_until_a_kind_has_its_own(monkeypatch):
     assert publish._translated({"en": "run"}, "noun") == {"it~": "correre"}          # not a gloss of both: as ever
     publish._MT["en", "burn", "verb"] = {"it": "bruciare"}
     assert publish._translated(burn, "verb") == {"it~": "bruciare"} and publish._translated(burn, "noun") == {"it~": "bruciatura"}
+
+
+def test_the_word_shown_beside_a_gloss_is_of_its_kind_even_when_a_verb_brought_it_in():
+    """ركض is asked for, a verb, but most words that have its meaning are nouns: one of those is shown, at its rank."""
+    word = lambda lemma, pop, pos, c: NS(id=f"ar:{lemma}", lemma=lemma, pop=pop, entry={"pos": pos}, senses=[{"concept": c, "pos": pos}])
+    ar = {w.id: w for w in [word("ركض", 9, "verb", "run_n"), word("جري", -2, "noun", "run_n"), word("عدو", -3, "noun", "run_n"), word("جرى", -9, "verb", "run_v")]}
+    concepts = {"run_n": {"gloss": {"en": "run"}}, "run_v": {"gloss": {"en": "run"}}}
+    (u,) = ai_translate.units_from({"ar": NS(words=ar)}, concepts, top=1)
+    assert (u.kind, u.word, u.word_lang, u.pos, u.rank) == ("noun", "جري", "ar", "noun", 0)
+
+
+def test_a_kinds_own_translation_still_serves_when_no_other_kind_has_the_gloss(monkeypatch):
+    from wordpipe import publish
+    monkeypatch.setattr(publish, "_BOTH", set())
+    monkeypatch.setattr(publish, "_MT", {("en", "burn"): {"fa": "سوختگی"}, ("en", "burn", "noun"): {"it": "bruciatura"}, ("en", "burn", "verb"): {"it": "bruciare"}})
+    assert publish._translated({"en": "burn"}, "noun") == {"fa~": "سوختگی", "it~": "bruciatura"}
+    assert publish._translated({"en": "burn"}, "adj") == {"fa~": "سوختگی"}
+    L, concepts = _walk()
+    assert ai_translate.Kinds(L, concepts).every == {"walk_n": "noun", "walk_v": "verb", "run_v": "verb"}

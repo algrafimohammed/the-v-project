@@ -169,8 +169,11 @@ def stands_in(root: str, word: str) -> bool:
         i = text.find(x, at)
         if i >= 0:
             at = i + 1
-        elif x not in "ويء" and not (k and letters[k - 1] == x) and not (x in "تط" and k and text.find("د", at) >= 0):
-            return False
+        elif x not in "ويء" and not (k and letters[k - 1] == x):
+            i = text.find("د", at) if x in "تط" and k else -1      # written د, whose place it takes
+            if i < 0:
+                return False
+            at = i + 1
     return True
 
 

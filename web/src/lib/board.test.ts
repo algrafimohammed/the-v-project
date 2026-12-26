@@ -25,6 +25,25 @@ describe('parseBoard and boardQuery', () => {
 		expect(parseBoard('?w=ar:عين', 'across')).toEqual([{ kind: 'w', id: 'ar:عين' }]);
 	});
 
+	it('keeps the commas some words have, in addresses kept before too', () => {
+		const refs = [
+			{ kind: 'w' as const, id: 'en:Washington, D.C.' },
+			{ kind: 'w' as const, id: 'en:eye' },
+			{ kind: 'w' as const, id: 'fa:تک همسری, تک جفتی' },
+			{ kind: 'a' as const, id: 'it:addio, mondo crudele', l: 'en' as const },
+			{ kind: 'a' as const, id: 'ar:عين', l: 'it' as const },
+			{ kind: 'c' as const, id: 'en:Washington, D.C.|name|1x2y3z' },
+			{ kind: 'c' as const, id: 'eye_organ' },
+			{ kind: 'c' as const, id: 'en:eye|noun|16qldg0' },
+			{ kind: 'c' as const, id: 'wk_3051ebfeef3c' }
+		];
+		expect(parseBoard(boardQuery(refs), 'canvas')).toEqual(refs);
+		// The address the app has always written, and one a browser or another app decoded.
+		expect(parseBoard('?w=en%3AWashington%2C%20D.C.,en%3Aeye', 'compare').map((r) => r.id)).toEqual(['en:Washington, D.C.', 'en:eye']);
+		expect(parseBoard('?w=en:Washington,+D.C.,en:eye', 'compare').map((r) => r.id)).toEqual(['en:Washington, D.C.', 'en:eye']);
+		expect(parseBoard('?w=en%3AWashington%2C%20D.C.&l=it', 'across')).toEqual([{ kind: 'a', id: 'en:Washington, D.C.', l: 'it' }]);
+	});
+
 	it('drops an unknown target language and writes nothing for an empty canvas', () => {
 		expect(parseBoard('?x=ar:عين~xx', 'across')).toEqual([{ kind: 'a', id: 'ar:عين', l: undefined }]);
 		expect(boardQuery([])).toBe('');

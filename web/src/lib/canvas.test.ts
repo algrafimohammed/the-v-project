@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adjacency, cliques, groupsOk, headAngle, KEEP, labelSize, overlaps, placeNew, radiusRange, nearestOk, refit, scatter, swallows, tidyDrop, wordPlace, inRegion, type Circle } from './canvas';
+import { adjacency, cliques, groupsOk, headAngle, heldBack, KEEP, labelSize, overlaps, placeNew, radiusRange, nearestOk, refit, scatter, swallows, tidyDrop, wordPlace, inRegion, type Circle } from './canvas';
 
 const c = (uid: string, x: number, y: number, r = 100): Circle => ({ uid, x, y, r });
 
@@ -155,5 +155,29 @@ describe('meanings in their own part of a diagram', () => {
 		expect(placed.some((p) => p.crowded || p.tight)).toBe(true);
 		const roomy = scatter([c('a', 0, 0, 400)], items, []);
 		expect(roomy.some((p) => p.crowded || p.tight)).toBe(false);
+	});
+});
+
+describe('sizes that hold each other', () => {
+	it('keeps a circle from covering its neighbour that shrinks as much as it grows', () => {
+		const cs = [c('a', 0, 0, 302), c('b', 121, 0, 302)];
+		expect(swallows(cs[0], cs[1])).toBe(false);
+		const next = refit(cs, new Map([['a', 354], ['b', 250]]));
+		expect(next.map((x) => x.r)).toEqual([354, 250]);
+		// A hair of rounding aside, the smaller one keeps the part of its own it had to have.
+		expect((Math.hypot(next[0].x - next[1].x, next[0].y - next[1].y) + 250 - 354) / 250).toBeGreaterThan(KEEP - 0.01);
+		expect(overlaps(next[0], next[1])).toBe(true);
+		// Nothing changed: nothing moves.
+		expect(refit(cs, new Map())).toEqual(cs);
+	});
+
+	it('changes a box only as far as what is linked with it can follow', () => {
+		const cur = { x: 0, y: 0, w: 200, h: 100 };
+		// Its right edge pulled 100 out, and allowed half of that: the left edge stays at -100.
+		expect(heldBack(cur, { w: 300, h: 100, x: 50, y: 0 }, 1.25)).toEqual({ w: 250, h: 100, x: 25, y: 0 });
+		expect(heldBack(cur, { w: 300, h: 160, x: 50, y: 30 }, 1)).toEqual({ w: 200, h: 100, x: 0, y: 0 });
+		// Nothing holds it back, or only its height changes.
+		expect(heldBack(cur, { w: 300, h: 160, x: 50, y: 30 }, 1.5)).toEqual({ w: 300, h: 160, x: 50, y: 30 });
+		expect(heldBack(cur, { w: 200, h: 160, x: 0, y: 30 }, 1)).toEqual({ w: 200, h: 160, x: 0, y: 30 });
 	});
 });
