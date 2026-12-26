@@ -365,6 +365,60 @@ function pack(r: Region, items: RingItem[], at: Spots, s: number, pad: number, a
 const SCALES = [1.75, 1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.92, 0.85, 0.78, 0.71, 0.65, 0.59, 0.53, 0.47, 0.41, 0.35, 0.28, 0.22];
 const memo = new Map<string, { placed: Placed[]; s: number }>();
 
+/** How a circle's text was laid out last, from its middle: what `stayPut` starts from. */
+export interface LaidOut {
+	r: number;
+	s: number;
+	at: Map<string, { x: number; y: number; w: number; h: number; lines: number }>;
+}
+export const laidOut = (c: Circle, got: { placed: Placed[]; s: number }): LaidOut => ({
+	r: c.r,
+	s: got.s,
+	at: new Map(got.placed.map((p) => [p.key, { x: p.x - c.x, y: p.y - c.y, w: p.w, h: p.h, lines: p.lines }]))
+});
+
+/**
+ * A circle's text after something beside it changed: all that still has its place keeps it, and only what
+ * a neighbour now lies on moves, to the nearest free spot. Null when that can't be done, or when so much
+ * has to move that a fresh layout is better.
+ */
+export function stayPut(r: Region, items: RingItem[], was: LaidOut): { placed: Placed[]; s: number } | null {
+	const c = r.ins[0];
+	if (r.ins.length !== 1 || Math.abs(c.r - was.r) > 1) return null;
+	const boxes: Shape[] = r.fixed.filter((b) => Math.abs(b.x - c.x) < c.r + b.w && Math.abs(b.y - c.y) < c.r + b.h);
+	const placed: Placed[] = [];
+	const put = (it: RingItem, x: number, y: number, size: { w: number; h: number; lines: number }) => {
+		const p = { key: it.key, uids: r.uids, x, y, w: size.w, h: size.h, lines: size.lines, ...(it.round ? { round: true } : {}) };
+		placed.push(p);
+		boxes.push(p);
+	};
+	const moving: { it: RingItem; from: { x: number; y: number }; size: { w: number; h: number; lines: number } }[] = [];
+	for (const it of items) {
+		const k = it.fixed ? 1 : was.s;
+		const old = was.at.get(it.key);
+		const sizes = [{ w: it.w, h: it.h, lines: it.lines }, ...(it.alt ?? [])].map((z) => ({ w: z.w * k, h: z.h * k, lines: z.lines }));
+		if (!old) {
+			moving.push({ it, from: r.centre, size: sizes[sizes.length - 1] });
+			continue;
+		}
+		// Its text is another size now (a language, a font): everything starts afresh.
+		const size = sizes.find((z) => Math.abs(z.w - old.w) < 1 && Math.abs(z.h - old.h) < 1);
+		if (!size) return null;
+		const x = c.x + old.x;
+		const y = c.y + old.y;
+		if (inRegion(x, y, size.w, size.h, r.ins, r.outs, 2, it.round) && !boxes.some((b) => touches({ x, y, w: size.w, h: size.h, round: it.round }, b, 2))) put(it, x, y, size);
+		else moving.push({ it, from: { x, y }, size });
+	}
+	if (moving.length > Math.max(4, items.length * 0.5)) return null;
+	// The largest first, while there is most room.
+	for (const { it, from, size } of moving.sort((a, b) => b.size.w * b.size.h - a.size.w * a.size.h)) {
+		const got = freeSpot(from, { ...size, round: it.round }, r.ins, r.outs, boxes, c.r * 1.6);
+		if (!got) return null;
+		put(it, got.x, got.y, size);
+	}
+	return { placed, s: was.s };
+}
+
 /**
  * Lays a region's items out in rings, most important first: the largest text at which all fit, then
  * as much space between them as there is, so they spread over the whole region evenly.
@@ -641,6 +695,9 @@ export function pocketText(p: number, w: number, width: number, wordWidths: numb
 		// With no words for it the meaning has the pocket to itself; that there are none is said where a line is free.
 		const fits = got.words === n && glossH + (n ? Math.max(1, got.lines) * word * 1.35 : 0) + 6 <= room;
 		if (!fits && e > far) continue;
+		// It is all such a pocket has to say, so as much of it as fits is better than nothing.
+		const some = n ? 0 : Math.floor((room - 6) / (gloss * 1.35));
+		if (!fits && some >= 2) return { gloss, word, lines: some, words: 0, w: wide, empty: false };
 		return { gloss, word, lines: fits ? lines : 0, words: got.words, w: wide, empty: fits ? glossH + gloss * 1.4 <= room : p > gloss * 3 };
 	}
 }

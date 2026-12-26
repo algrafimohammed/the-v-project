@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { inRegion, type Circle } from './canvas';
-import { declutter, enlarge, freeSpot, leaveZoom, pocketSize, pocketText, ringLayout, ringsAround, touches, zoomStep, zoomStepUp, type Region, type RingItem } from './rings';
+import { declutter, enlarge, freeSpot, laidOut, leaveZoom, pocketSize, pocketText, ringLayout, ringsAround, stayPut, touches, zoomStep, zoomStepUp, type Region, type RingItem } from './rings';
 
 const circle = (r: number, x = 0, y = 0, uid = 'a'): Circle => ({ uid, x, y, r });
 const alone = (r: number, x = 0, y = 0): Region => ({ uids: ['a'], ins: [circle(r, x, y)], outs: [], centre: { x, y }, fixed: [{ x, y, w: 160, h: 70 }] });
@@ -97,6 +97,33 @@ describe('what shows at a zoom', () => {
 			expect(zoomStep(k)).toBeLessThanOrEqual(k * 1.0001);
 			expect(zoomStep(k)).toBeGreaterThan(k / 1.13);
 		}
+	});
+});
+
+describe('a circle whose neighbour moves', () => {
+	it('keeps every meaning the neighbour does not cover where it was, and moves the rest clear of it', () => {
+		const its = items(12);
+		const first = ringLayout(alone(500), its);
+		const joined: Region = { ...alone(500), outs: [circle(300, 600, 0, 'b')] };
+		const got = stayPut(joined, its, laidOut(circle(500), first))!;
+		expect(got.placed).toHaveLength(12);
+		expect(clear(got.placed)).toBe(true);
+		let same = 0;
+		for (const p of got.placed) {
+			expect(inRegion(p.x, p.y, p.w, p.h, [circle(500)], [circle(300, 600, 0, 'b')], 0)).toBe(true);
+			const was = first.placed.find((x) => x.key === p.key)!;
+			const covered = !inRegion(was.x, was.y, was.w, was.h, [circle(500)], [circle(300, 600, 0, 'b')], 2);
+			if (!covered) {
+				expect([p.x, p.y]).toEqual([was.x, was.y]);
+				same++;
+			}
+		}
+		expect(same).toBeGreaterThan(6);
+	});
+	it('starts afresh when the circle or its text has another size', () => {
+		const first = laidOut(circle(500), ringLayout(alone(500), items(5)));
+		expect(stayPut(alone(400), items(5), first)).toBeNull();
+		expect(stayPut(alone(500), items(5, 160), first)).toBeNull();
 	});
 });
 

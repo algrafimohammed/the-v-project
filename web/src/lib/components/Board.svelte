@@ -36,7 +36,7 @@
 	} from '#lib/canvas.ts';
 	import type { View } from '#lib/layout.ts';
 	import { bubbleFor, closedText, flattenSized, groupMeanings, openZoom, opensAt, scaleSized, sizeBubble, type Member, type SizedBubble } from '#lib/bubbles.ts';
-	import { declutter, enlarge, freeSpot, LEAST_TEXT, leaveZoom, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
+	import { declutter, enlarge, freeSpot, laidOut, type LaidOut, LEAST_TEXT, leaveZoom, stayPut, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
 	import { nowIds } from '#lib/ids.ts';
 	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
 	import { cardIdParts, cardKey, cardZoom, cardSize, CardState, clearOfCards, roomy, type CardItem } from '#lib/cards.svelte.ts';
@@ -767,6 +767,9 @@
 	/** A part of the diagram: one circle, or the common part of circles that overlap. */
 	type Part = { uids: string[]; ins: Circle[]; outs: Circle[] };
 
+	/** Where each circle's own text lies, from one layout to the next. */
+	const lastLaid = new Map<string, LaidOut>();
+
 	const model = $derived.by(() => {
 		if (!data) return null;
 		void fontsReady;
@@ -948,7 +951,13 @@
 				const p = nk ? spot.get(nk) : undefined;
 				if (p) it.near = { x: p.x, y: p.y };
 			}
-			const { placed: got, s } = ringLayout({ ...part, centre, fixed }, its);
+			// A circle's own meanings stay where they are when another circle joins it, leaves it or moves over it.
+			const region = { ...part, centre, fixed };
+			const own = part.uids.length === 1 ? part.ins[0] : null;
+			const before = own ? lastLaid.get(own.uid) : undefined;
+			const laid = (before && stayPut(region, its, before)) ?? ringLayout(region, its);
+			if (own) lastLaid.set(own.uid, laidOut(own, laid));
+			const { placed: got, s } = laid;
 			for (const p of got) {
 				spot.set(p.key, p);
 				if (!p.key.startsWith('b:')) {
