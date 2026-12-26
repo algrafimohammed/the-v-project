@@ -512,7 +512,8 @@
 			gap: 0.6rem;
 		}
 		.contact a {
-			font-size: 0.86rem;
+			font-size: 0.8rem;
+			white-space: nowrap;
 		}
 		.facts > div {
 			width: 7.2rem;
