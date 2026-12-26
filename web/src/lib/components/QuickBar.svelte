@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
+	import PathSymbol from './PathSymbol.svelte';
+	import { settingPic } from '#lib/pics.ts';
 	import { fill, LOCALE_DIR, num, t, type Locale } from '#lib/i18n.ts';
 	import { look } from '#lib/look.svelte.ts';
 	import { ms, pop } from '#lib/motion.ts';
@@ -120,7 +122,6 @@
 					aria-pressed={settings[o]}
 					aria-label={label[o]}
 					aria-describedby="quick-keys"
-					title={label[o]}
 					onpointerdown={(ev) => down(o, ev)}
 					onkeydown={(ev) => keys(o, ev)}
 					oncontextmenu={(ev) => wasHeld && ev.preventDefault()}
@@ -170,11 +171,7 @@
 							<path d="M13 9l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
 					{:else if o === 'ownPathOnly'}
-						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-							<circle cx="4.5" cy="12" r="2.3" fill="currentColor" /><circle cx="12" cy="12" r="2.3" fill="currentColor" /><circle cx="19.5" cy="12" r="2.3" fill="currentColor" />
-							<path d="M6.5 12h11" stroke="currentColor" stroke-width="1.8" />
-							<path d="M12 9.5L16 5M12 14.5l4 4.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 2" />
-						</svg>
+						<PathSymbol />
 					{:else if o === 'allStepMeanings'}
 						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 							<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -194,6 +191,16 @@
 					{/if}
 					{#if words(o)}<span class="q-name" lang={locale} {dir}>{m.quickShort[o]}</span>{/if}
 				</button>
+				<!-- Pointed at: what it does, in a picture of before and after. The button's own name says it to screen readers. -->
+				<span class="q-hint" aria-hidden="true" {dir} lang={locale}>
+					<b>{label[o]}</b>
+					<span class="q-help">{m[`${o}Help`]}</span>
+					<span class="q-pics" dir="ltr">
+						<span class:now={!settings[o]}>{@html settingPic(o, false, locale)}</span>
+						<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						<span class:now={settings[o]}>{@html settingPic(o, true, locale)}</span>
+					</span>
+				</span>
 				</span>
 			{/each}
 		</div>
@@ -297,6 +304,74 @@
 	}
 	.q-item.held .q-x {
 		transition-delay: 0s;
+	}
+	.q-hint {
+		position: absolute;
+		bottom: calc(100% + 18px);
+		left: 50%;
+		z-index: 4;
+		display: grid;
+		gap: 0.15rem;
+		width: 17rem;
+		padding: 0.65rem 0.75rem;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius);
+		background: var(--surface);
+		box-shadow: 0 8px 24px var(--shadow);
+		font-size: 0.86rem;
+		line-height: 1.4;
+		text-align: start;
+		pointer-events: none;
+		opacity: 0;
+		visibility: hidden;
+		translate: -50% 4px;
+		transition: opacity 0.14s, translate 0.14s, visibility 0s 0.14s;
+	}
+	/* The bar sits in the corner: hints of the options near the edge open towards the canvas. */
+	.q-item:nth-last-child(-n + 3) .q-hint {
+		left: auto;
+		right: 0;
+		translate: 0 4px;
+	}
+	:global(.quick-center) .q-item .q-hint {
+		left: 50%;
+		right: auto;
+		translate: -50% 4px;
+	}
+	@media (hover: hover) {
+		.q-item:not(.held):hover .q-hint {
+			opacity: 1;
+			visibility: visible;
+			transition-delay: 0.35s;
+		}
+	}
+	.q-item:not(.held):has(.q-btn:focus-visible) .q-hint {
+		opacity: 1;
+		visibility: visible;
+	}
+	.q-help {
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+	.q-pics {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 0.3rem;
+		margin-block-start: 0.35rem;
+	}
+	.q-pics > span {
+		display: block;
+		padding: 0.2rem;
+		border: 1.5px solid var(--hairline);
+		border-radius: 0.45rem;
+		background: var(--plane-bg);
+	}
+	.q-pics > .now {
+		border-color: var(--accent);
+	}
+	.q-pics :global(svg) {
+		display: block;
 	}
 	.q-x:hover {
 		border-color: var(--danger, #e5484d);

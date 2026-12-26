@@ -34,7 +34,7 @@ export default defineConfig({
 				}
 			},
 			prerender: {
-				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/'],
+				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/', '/ar/about/', '/en/about/', '/it/about/', '/fa/about/'],
 				handleHttpError: 'fail',
 				handleMissingId: 'fail'
 			}

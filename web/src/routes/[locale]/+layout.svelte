@@ -11,6 +11,7 @@
 	import AdvancedSettings from '#lib/components/AdvancedSettings.svelte';
 	import PageZoom from '#lib/components/PageZoom.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
+	import ChoiceBar from '#lib/components/ChoiceBar.svelte';
 	import '@fontsource-variable/noto-naskh-arabic';
 	import '@fontsource-variable/vazirmatn';
 	// Fonts for the font choice in the settings; each downloads only when it is chosen.
@@ -378,6 +379,7 @@
 	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
 	<RootCard {locale} />
 	<PageZoom {locale} canvas={isCanvas} />
+	<ChoiceBar />
 
 	<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
 		{#if isCanvas}

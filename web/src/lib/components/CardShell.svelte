@@ -19,6 +19,7 @@
 </script>
 
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import type { Snippet } from 'svelte';
 	import { fill, LOCALE_DIR, t, type Locale } from '#lib/i18n.ts';
 	import { cardSize, type CardKind } from '#lib/cards.svelte.ts';
@@ -234,7 +235,7 @@
 		{#if pinned}
 			{#if host?.link === 'linked'}
 				<button type="button" class="hc-x" aria-label={fill(m.unlinkOne, { a: label })} title={fill(m.unlinkOne, { a: label })} onclick={host.onunlink}>
-					<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					<LinkSymbol size={15} />
 				</button>
 			{/if}
 			<button type="button" class="hc-x" aria-label={host ? fill(m.removeCard, { a: label }) : m.close} title={host ? fill(m.removeCard, { a: label }) : undefined} onclick={() => (host ? host.remove() : onclose(true))}>

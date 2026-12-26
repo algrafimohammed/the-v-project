@@ -1,8 +1,13 @@
 <script lang="ts">
 	import { siteBase } from '#lib/base.ts';
 	import { LOCALES, LOCALE_DIR, num, t, type Locale } from '#lib/i18n.ts';
-	import { MANUAL, type ScreenKey, type SymbolKey } from '#lib/i18n-manual.ts';
-	import { MARKER_LETTER } from '#lib/markers.ts';
+	import { MANUAL, type SymbolKey } from '#lib/i18n-manual.ts';
+	import HelpScreens from './HelpScreens.svelte';
+	import HelpTree from './HelpTree.svelte';
+	import HelpBubbles from './HelpBubbles.svelte';
+	import { LOOKS_TEXT } from '#lib/i18n-looks.ts';
+	import MarkSymbol from './MarkSymbol.svelte';
+	import LinkSymbol from './LinkSymbol.svelte';
 
 	const base = siteBase();
 
@@ -13,6 +18,7 @@
 	let { locale }: { locale: Locale } = $props();
 	const m = $derived(t(locale));
 	const x = $derived(MANUAL[locale]);
+	const y = $derived(LOOKS_TEXT[locale]);
 	const dir = $derived(LOCALE_DIR[locale]);
 	const n = (i: number) => num(locale, i + 1);
 
@@ -25,13 +31,6 @@
 	};
 	const pic = $derived(PIC[locale]);
 
-	const SCREENS = $derived<[ScreenKey, string, string][]>([
-		['compare', m.navCompare, `/${locale}/`],
-		['across', m.navAcross, `/${locale}/across/`],
-		['canvas', m.navCanvas, `/${locale}/canvas/`],
-		['saved', m.navSaved, `/${locale}/saved/`],
-		['languages', m.navLanguages, `/${locale}/languages/`]
-	]);
 </script>
 
 {#snippet num1(i: number, cx: number, cy: number)}
@@ -42,13 +41,14 @@
 	{#if k === 'add'}
 		<span class="s-add">+</span>
 	{:else if k === 'mark'}
-		<span class="s-mark">{MARKER_LETTER.mt[locale]}</span>
+		<MarkSymbol {locale} size="1.45rem" />
+	{:else if k === 'link' || k === 'chain'}
+		<LinkSymbol size={22} />
 	{:else if k === 'analyzer'}
 		<span class="s-dash">{m.analyzerMark}</span>
 	{:else}
 		<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-			{#if k === 'link' || k === 'chain'}<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
-			{:else if k === 'undo'}<path d="M9 5L5 9l4 4M5 9h10a5 5 0 0 1 0 10h-3" />
+			{#if k === 'undo'}<path d="M9 5L5 9l4 4M5 9h10a5 5 0 0 1 0 10h-3" />
 			{:else if k === 'redo'}<path d="M15 5l4 4-4 4M19 9H9a5 5 0 0 0 0 10h3" />
 			{:else if k === 'save'}<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" />
 			{:else if k === 'trash'}<path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7M10 10.5v5.5M14 10.5v5.5" />
@@ -106,16 +106,10 @@
 </div>
 
 <h3>{x.screens}</h3>
-<div class="screens">
-	{#each SCREENS as [k, name, href] (k)}
-		<section aria-labelledby="man-{k}">
-			<h4 id="man-{k}"><a href="{base}{href}">{name}</a></h4>
-			<ol>
-				{#each x.steps[k] as s, i (i)}<li>{s}</li>{/each}
-			</ol>
-		</section>
-	{/each}
-</div>
+<HelpScreens {locale} />
+
+<h3 id="bubbles-h">{y.bubbles}</h3>
+<HelpBubbles {locale} />
 
 <h3>{x.tree}</h3>
 <p>{x.treeIntro}</p>
@@ -133,6 +127,8 @@
 		<circle class="st" cx="132" cy="90" r="19" />
 		<rect class="skip" x="177" y="80" width="30" height="20" rx="10" />
 		<text class="t" x="192" y="93">…</text>
+		<!-- The small arrows that fold the steps before a circle. -->
+		<g class="plus"><circle cx="132" cy="109" r="7.5" /><path d="M130.5 105.500l3 3.5-3 3.5" fill="none" /><circle cx="270" cy="122" r="7.5" /><path d="M268.5 118.500l3 3.5-3 3.5" fill="none" /></g>
 		<circle class="st" cx="270" cy="90" r="32" />
 		<circle class="st word" cx="412" cy="90" r="36" />
 		<circle class="st kin" cx="372" cy="188" r="30" />
@@ -141,7 +137,7 @@
 		<text class="w" x="412" y="96">head</text>
 		<text class="t" x="372" y="191">heady</text>
 		<g class="plus"><circle cx="372" cy="218" r="8" /><path d="M368 218h8M372 214v8" /></g>
-		<rect class="lb" x="308" y="80" width="58" height="19" rx="9.500" />
+		<rect class="lb" x="308" y="80" width="58" height="19" rx="9.5" />
 		<text class="t small" x="337" y="93" lang={locale}>{m.kinds.inh.label}</text>
 		{@render num1(0, 412, 40)}
 		{@render num1(1, 270, 44)}
@@ -153,6 +149,7 @@
 	</svg>
 	{@render partsList(x.treeParts)}
 </div>
+<div class="folding"><HelpTree {locale} /></div>
 <ul class="colors still">
 	{#each LOCALES as l (l)}<li><span class="ring" style="--c: var(--l-{l})" aria-hidden="true"></span>{m.langName[l]}</li>{/each}
 </ul>
@@ -179,6 +176,12 @@
 </dl>
 
 <style>
+	/* Here the pictures are wider than a line of text: headings end where the pictures do. */
+	:global([dir='rtl'] .steady) h3,
+	:global([dir='rtl'] .steady) h4,
+	:global([dir='rtl'] .steady) p {
+		max-width: none;
+	}
 	h3 {
 		margin: 1.8rem 0 0.6rem;
 		font-size: 1.15rem;
@@ -329,23 +332,8 @@
 		font-size: 0.85rem;
 		font-weight: 700;
 	}
-	.screens {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-		gap: 0.75rem;
-	}
-	.screens section {
-		padding: 0.75rem 1rem;
-		border: 1px solid var(--hairline);
-		border-radius: var(--radius);
-		background: var(--surface);
-	}
-	.screens ol {
-		margin: 0;
-		padding-inline-start: 1.2rem;
-	}
-	.screens li + li {
-		margin-block-start: 0.35rem;
+	.folding {
+		margin-block-start: 1.2rem;
 	}
 	.colors {
 		display: flex;
@@ -406,15 +394,6 @@
 	.s-add {
 		font-size: 1.3rem;
 		font-weight: 700;
-	}
-	.s-mark {
-		display: grid;
-		place-items: center;
-		width: 1.4rem;
-		height: 1.4rem;
-		border: 1px solid currentColor;
-		border-radius: 50%;
-		font-size: 0.8rem;
 	}
 	.s-dash {
 		padding: 0 0.45rem;

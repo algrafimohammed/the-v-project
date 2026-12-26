@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -35,7 +36,8 @@
 		type Placed
 	} from '#lib/canvas.ts';
 	import type { View } from '#lib/layout.ts';
-	import { bubbleFor, closedText, flattenSized, groupMeanings, openZoom, opensAt, scaleSized, sizeBubble, type Member, type SizedBubble } from '#lib/bubbles.ts';
+	import { choices } from '#lib/choices.svelte.ts';
+	import { bubbleFor, closedText, flattenSized, groupMeanings, openZoom, opensAt, reachOf, scaleSized, sizeBubble, type Member, type SizedBubble } from '#lib/bubbles.ts';
 	import { declutter, enlarge, freeSpot, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
 	import { nowIds } from '#lib/ids.ts';
 	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
@@ -915,9 +917,9 @@
 			};
 			for (const b of bubbles) {
 				sortIn(b);
-				const sz = sizeBubble(b, 0, (k) => sizes.get(k) ?? { w: 120, h: 50 }, headText);
+				const sz = sizeBubble(b, 0, (k) => sizes.get(k) ?? { w: 120, h: 50 }, headText, choices.bubble);
 				bubbleSized.set(b.id, sz);
-				items.push({ key: `b:${b.id}`, uids: [c.uid], w: sz.r * 2, h: sz.r * 2, lines: 1, first: true, round: true });
+				items.push({ key: `b:${b.id}`, uids: [c.uid], w: reachOf(sz).r * 2, h: reachOf(sz).r * 2, lines: 1, first: true, round: true });
 				info.set(`b:${b.id}`, { card: '', concept: '', text: '', sides: [], rank: rankIn(b), drop: 0 });
 			}
 		}
@@ -932,6 +934,7 @@
 		const placed: (Placed & { fs: number; b?: string; heading?: boolean })[] = [];
 		const bubblesOf = new Map<string, WBubble[]>();
 		const shownBubbles = new Map<string, { x: number; y: number; r: number }>();
+		const shownCounts = new Map<string, number>();
 		for (const [gk, { part, items: its }] of [...parts].sort((a, b) => b[1].part.uids.length - a[1].part.uids.length)) {
 			its.sort((a, b) => info.get(a.key)!.rank - info.get(b.key)!.rank);
 			let centre: { x: number; y: number };
@@ -952,18 +955,19 @@
 					placed.push({ ...p, fs: s });
 					continue;
 				}
-				const sz = scaleSized(bubbleSized.get(p.key.slice(2))!, p.w / 2 / bubbleSized.get(p.key.slice(2))!.r);
+				const sz = scaleSized(bubbleSized.get(p.key.slice(2))!, p.w / 2 / reachOf(bubbleSized.get(p.key.slice(2))!).r);
 				const uid = part.uids[0];
 				const e = shapes.get(uid)!.entry!;
-				const flat = flattenSized(sz, p.x, p.y);
+				const flat = flattenSized(sz, p.x, p.y + reachOf(sz).up);
 				const list = bubblesOf.get(uid) ?? [];
 				for (const b of flat.bubbles) {
 					shownBubbles.set(b.id, { x: b.x, y: b.y, r: b.r });
+					shownCounts.set(b.id, b.count);
 					const own = headless.has(b.id) ? '' : b.headKey ? (info.get(b.headKey)?.text ?? '') : short(e.heads![b.head] ?? '');
 					const asMeaning = !!b.headKey && !headless.has(b.id);
 					list.push({ key: b.id, x: b.x, y: b.y, r: b.r, fs: b.fs ?? 1, count: b.count, text: own, asMeaning, parent: b.parent, sized: b, label: { x: b.x + b.label.x, y: b.y + b.label.y, w: b.label.w, h: b.label.h } });
 					// A bubble whose heading is one of the word's meanings: open, the heading is that meaning's button.
-					if (asMeaning) placed.push({ key: b.headKey!, uids: [uid], x: b.x + b.label.x, y: b.y + b.label.y, w: b.label.w, h: b.label.h, lines: 2, fs: b.fs ?? 1, b: b.id, heading: true });
+					if (asMeaning) placed.push({ key: b.headKey!, uids: [uid], x: b.x + b.label.x, y: b.y + b.label.y, w: b.label.w, h: b.label.h, lines: b.cap ? 3 : 2, fs: b.fs ?? 1, b: b.id, heading: true });
 				}
 				for (const it of flat.items) placed.push({ key: it.key, uids: [uid], x: it.x, y: it.y, w: it.w, h: it.h, lines: it.lines, fs: sz.fs ?? 1, b: it.bubble });
 				bubblesOf.set(uid, list);
@@ -1024,7 +1028,7 @@
 				const part = parts.get(gk)?.part ?? partOf(p.uids);
 				groups.set(gk, { key: gk, label: head, labels: [], bubbles: bubblesOf.get(gk), part, ...midOf(part.ins) });
 			}
-			groups.get(gk)!.labels.push({ ...meta, key: p.key, x: p.x, y: p.y, w: p.w, h: p.h, lines: p.lines, tags, fs: p.fs, b: p.b, ...(p.heading ? { heading: true } : {}) });
+			groups.get(gk)!.labels.push({ ...meta, key: p.key, x: p.x, y: p.y, w: p.w, h: p.h, lines: p.lines, tags, fs: p.fs, b: p.b, ...(p.heading ? { heading: true, held: shownCounts.get(p.b!) } : {}) });
 		}
 		for (const gr of groups.values()) {
 			const it = by.get(gr.key.split('+')[0])!;
@@ -1048,6 +1052,10 @@
 
 	/** Size of a circle's head against its usual one: it shrinks and grows with the zoom less than the circle does, and never outgrows it. */
 	const headZoom = (k: number, r: number, kind: Kind) => Math.min(Math.min(1.12, Math.max(0.72, k)) / k, (r * 1.9) / (kind === 'a' ? 290 : 160));
+
+	/** A title inside its bubble has only so much room to grow in. */
+	const titleMost = () => (choices.bubble === 'B' || choices.bubble === 'C' ? 1.15 : Infinity);
+	const titleGrow = (b: WBubble, k: number) => Math.min(titleMost(), enlarge(15.2 * b.fs, k));
 
 	/**
 	 * What shows at this zoom. Everything keeps its place; text too small to read is drawn larger where it
@@ -1075,13 +1083,13 @@
 				const hidden = !!up && (!up.open || up.out);
 				const open = !hidden && opensAt(b.sized, k);
 				const text = closedText(b.text, b.r, k);
-				out.bubbles[b.key] = { open, out: hidden, ...text, e: enlarge(15.2 * b.fs, k) };
+				out.bubbles[b.key] = { open, out: hidden, ...text, e: titleGrow(b, k) };
 				if (hidden) continue;
 				if (!open) here.push({ x: b.x, y: b.y, w: b.r * 2, h: b.r * 2, round: true });
-				else if (b.text && !b.asMeaning) here.push({ ...b.label, w: b.label.w * enlarge(15.2 * b.fs, k), h: b.label.h * enlarge(15.2 * b.fs, k) });
+				else if (b.text && !b.asMeaning) here.push({ ...b.label, w: b.label.w * titleGrow(b, k), h: b.label.h * titleGrow(b, k) });
 			}
 			const homes = new Map((gr.bubbles ?? []).map((b) => [b.key, b]));
-			const list = gr.labels.map((l) => ({ key: l.key, x: l.x, y: l.y, w: l.w, h: l.h, b: l.b, heading: l.heading, drop: l.drop, e: enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k) }));
+			const list = gr.labels.map((l) => ({ key: l.key, x: l.x, y: l.y, w: l.w, h: l.h, b: l.b, heading: l.heading, drop: l.drop, e: enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k) })).map((l) => (l.heading ? { ...l, e: Math.min(l.e, titleMost()) } : l));
 			const shut = (l: (typeof list)[number]) => !!l.b && !out.bubbles[l.b].open;
 			// The headings of open bubbles first: they name what is under them.
 			const order = [...list.filter((l) => l.heading), ...list.filter((l) => !l.heading).sort(byKeeping)].filter((l) => !shut(l));
@@ -3160,9 +3168,7 @@
 		{#if circles.length + extras.length > 0}
 			<div class="cluster history">
 				<button type="button" class="ctl icon only" aria-pressed={linkPick !== null} disabled={!canLink && linkPick === null} onclick={() => (linkPick ? (linkPick = null) : startLinking())} aria-label={m.linkStart}>
-					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-						<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
+					<LinkSymbol size={18} />
 					<span class="lbl">{m.linkStart}</span>
 				</button>
 			</div>

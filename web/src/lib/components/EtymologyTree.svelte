@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import { ringsAround, zoomStep } from '#lib/rings.ts';
 	import { siteBase } from '#lib/base.ts';
 	import { fill, num, t, LOCALE_DIR, type Lang, type Locale } from '#lib/i18n.ts';
@@ -617,7 +618,7 @@
 		</button>
 		<h2 class="title" class:sr-only={!onlink}><bdi lang={ety.lang} dir="auto">{ety.title}</bdi></h2>
 		{#if !onlink}
-			{#if linkState === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: ety.title })} aria-label={fill(m.unlinkOne, { a: ety.title })} onclick={() => onunlink?.(uid)}><svg class="c-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
+			{#if linkState === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: ety.title })} aria-label={fill(m.unlinkOne, { a: ety.title })} onclick={() => onunlink?.(uid)}><LinkSymbol size={14} /><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
 			{#if ety.trees.length > 1}
 				{#each ety.trees as _, i (i)}
 					<button type="button" class="pill ety-t" aria-pressed={(ety.n ?? 0) === i} onclick={() => pick(i)}>{tabLabel(ety.trees[i], i)}</button>

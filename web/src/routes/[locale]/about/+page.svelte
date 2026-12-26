@@ -13,5 +13,5 @@
 	<meta name="description" content={m.tagline} />
 </svelte:head>
 
-<h1>{m.aboutTitle}</h1>
+<!-- Its title is the panel's own. -->
 <AboutPanel {locale} manifest={pd.manifest} />

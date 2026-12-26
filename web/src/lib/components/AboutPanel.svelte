@@ -1,161 +1,530 @@
 <script lang="ts">
 	import { siteBase } from '#lib/base.ts';
-	import { num, t, type Locale } from '#lib/i18n.ts';
-	import { CONTRIBUTE } from '#lib/i18n-contribute.ts';
-	import { NAME_AR, NAME_LATIN } from '#lib/name.ts';
+	import { choices } from '#lib/choices.svelte.ts';
 	import { CONTACT_EMAIL } from '#lib/contact.ts';
+	import { num, t, type Locale } from '#lib/i18n.ts';
+	import { aboutSections } from '#lib/i18n-about.ts';
+	import { CONTRIBUTE } from '#lib/i18n-contribute.ts';
+	import { LOOKS_TEXT } from '#lib/i18n-looks.ts';
+	import { MANUAL } from '#lib/i18n-manual.ts';
+	import { NAME_AR, NAME_LATIN } from '#lib/name.ts';
+	import { fourWords } from '#lib/pics.ts';
 	import type { Manifest } from '#lib/types.ts';
 
 	const base = siteBase();
 
-	/** What the app is, where its words come from and who to write to: a tab of the settings, and a page of its own for links from outside. */
+	/** What the app is, where its words come from and how to reach its maker: a tab of the settings, and a page of its own. */
 	let {
 		locale,
 		manifest,
-		onleave = () => {}
-	}: { locale: Locale; /** The numbers show once it is read. */ manifest: Manifest | null; /** A link to another page was pressed. */ onleave?: () => void } = $props();
+		inWindow = false,
+		onleave
+	}: { locale: Locale; /** The numbers show once it is read. */ manifest: Manifest | null; inWindow?: boolean; /** A link of it was followed: the window it is in closes. */ onleave?: () => void } = $props();
 	const m = $derived(t(locale));
-	const c = $derived(manifest?.counts);
-
-	type Section = { id: string; title: string; body: string[] };
-	const N = (n: number) => num(locale, n);
-
-	const content = $derived.by((): Section[] => {
-		switch (locale) {
-			case 'ar':
-				return [
-					{ id: 'what', title: 'ما هذا', body: [
-						`${NAME_AR} أداة لمقارنة معاني الكلمات بين العربية الفصحى والإنجليزية والإيطالية والفارسية. لكل كلمة عدة معانٍ، وكل معنى مرتبط برمز ثابت مشترك بين اللغات، فنعرف متى تتقاطع كلمتان في معنى ومتى تفترقان.`,
-						...(c ? [`فيه الآن ${N(c.entries)} كلمة و${N(c.concepts)} معنى مشتركًا بين اللغات و${N(c.links)} رابطًا بين الكلمات والمعاني. تُنزَّل كل لغة على جهازك أول مرة تستعملها، ثم تعمل دون اتصال.`] : [])
-					]},
-					{ id: 'review', title: 'المصادر والمراجعة', body: [
-						'أغلب المعاني والروابط من المعاجم المفتوحة: ويكاموس (عبر kaikki.org)، وشبكات الكلمات (WordNet) الإنجليزية والعربية والإيطالية والفارسية، وويكي بيانات، وويكاموس الإيطالي. تظهر فورًا وتحمل وسم المصدر «معجم»، ثم يفحصها نموذجان من الذكاء الاصطناعي لاحقًا ويُحذف ما يرفضانه معًا.',
-						'المعاني التي لم يربطها معجم بمعنى في لغة أخرى يراجعها نموذجان (Gemini وWorkers AI)، ويظهر الرابط إذا اتفقا، وإن اختلفا حكم بينهما Claude، وهو نموذج ثالث: يختار أحد الجوابين أو معنى آخر أو يترك المعنى بلا رابط، ويراجع إنسان عيّنة من النتائج. أما المعاني التي لم تُربط بعد فتظهر داخل كلمتها وحدها بوسم «لم يُربط بعد». كلمات النموذج الأولي الخمسون ومعانيها اقترحها Claude. والأمثلة من Tatoeba (CC BY 2.0 FR).'
-					]},
-					{ id: 'sources', title: 'الرخص', body: [
-						'البيانات بترخيص المشاع الإبداعي نَسب المُصنَّف – الترخيص بالمثل 4.0 (CC BY-SA 4.0). الخطوط: Noto Naskh Arabic وVazirmatn بترخيص SIL Open Font License.'
-					]},
-					{ id: 'accessibility', title: 'إتاحة الوصول', body: [
-						'نهدف إلى مطابقة المستوى AA من إرشادات WCAG 2.2: يعمل الموقع كله بلوحة المفاتيح، ولكل رسم بديل نصي، والألوان تحقق نسب التباين، والنص العربي والفارسي يُقرأ من اليمين إلى اليسار، وكل كلمة موسومة بلغتها كي تنطقها قارئات الشاشة صحيحًا. نختبر كل صفحة آليًا بأداة axe. إن واجهتك مشكلة فأخبرنا.'
-					]}
-				];
-			case 'fa':
-				return [
-					{ id: 'what', title: 'این چیست', body: [
-						`${NAME_AR} ابزاری برای مقایسهٔ معنای واژه‌ها در عربی فصیح، انگلیسی، ایتالیایی و فارسی است. هر واژه چند معنا دارد و هر معنا شناسه‌ای ثابت و مشترک میان زبان‌ها دارد؛ پس می‌بینیم دو واژه کجا هم‌معنا هستند و کجا از هم جدا می‌شوند.`,
-						...(c ? [`اکنون ${N(c.entries)} واژه، ${N(c.concepts)} معنای مشترک میان زبان‌ها و ${N(c.links)} پیوند میان واژه و معنا دارد. هر زبان نخستین بار که آن را به کار ببرید روی دستگاهتان بارگیری می‌شود و پس از آن بدون اینترنت هم کار می‌کند.`] : [])
-					]},
-					{ id: 'review', title: 'منابع و بازبینی', body: [
-						'بیشتر معناها و پیوندها از فرهنگ‌های آزاد آمده‌اند: ویکی‌واژه (از راه kaikki.org)، وردنت‌های انگلیسی، عربی، ایتالیایی و فارسی، ویکی‌داده و ویکی‌واژهٔ ایتالیایی. این‌ها بی‌درنگ نشان داده می‌شوند و برچسب منبع «فرهنگ لغت» دارند؛ سپس دو مدل هوش مصنوعی آن‌ها را بررسی می‌کنند و آنچه هر دو رد کنند حذف می‌شود.',
-						'معناهایی که هیچ فرهنگی به زبان دیگر پیوند نداده، به دو مدل (Gemini و Workers AI) سپرده می‌شوند و اگر هر دو هم‌نظر باشند پیوند نشان داده می‌شود؛ اگر نباشند، مدل سومی به نام Claude داوری می‌کند: یکی از دو پاسخ یا معنایی دیگر را برمی‌گزیند یا معنا را بی‌پیوند می‌گذارد. انسان نمونه‌ای از نتیجه‌ها را بررسی می‌کند. معناهایی که هنوز پیوند نخورده‌اند فقط درون واژهٔ خودشان با برچسب «هنوز پیوند نخورده» می‌آیند. پنجاه واژهٔ نمونهٔ اولیه و معناهایشان را Claude پیشنهاد داده است. جمله‌های نمونه از Tatoeba است (CC BY 2.0 FR).'
-					]},
-					{ id: 'sources', title: 'مجوزها', body: [
-						'داده‌ها با مجوز CC BY-SA 4.0 منتشر می‌شوند. قلم‌ها: Noto Naskh Arabic و Vazirmatn با مجوز SIL Open Font License.'
-					]},
-					{ id: 'accessibility', title: 'دسترس‌پذیری', body: [
-						'هدف ما سطح AA در WCAG 2.2 است: همه‌چیز با صفحه‌کلید کار می‌کند، نمودار جایگزین متنی دارد، رنگ‌ها کنتراست کافی دارند، متن عربی و فارسی راست‌به‌چپ است و هر واژه زبانش را اعلام می‌کند تا صفحه‌خوان‌ها درست تلفظ کنند. هر صفحه با ابزار axe آزموده می‌شود.'
-					]}
-				];
-			case 'it':
-				return [
-					{ id: 'what', title: 'Che cos’è', body: [
-						`${NAME_LATIN} confronta i significati delle parole tra arabo standard moderno, inglese, italiano e persiano. Ogni parola ha diversi significati e ogni significato ha un identificativo stabile condiviso tra le lingue: così si vede dove due parole si incontrano e dove si separano.`,
-						...(c ? [`Ora contiene ${N(c.entries)} parole, ${N(c.concepts)} significati condivisi tra le lingue e ${N(c.links)} collegamenti tra parole e significati. Ogni lingua si scarica sul tuo dispositivo la prima volta che la usi e poi funziona offline.`] : [])
-					]},
-					{ id: 'review', title: 'Fonti e revisione', body: [
-						'La maggior parte dei significati e dei collegamenti viene da dizionari aperti: Wiktionary (tramite kaikki.org), i WordNet inglese, arabo, italiano e persiano, Wikidata e il Wikizionario. Compaiono subito con l’etichetta di fonte «dizionario»; poi due modelli di IA li controllano e quelli che entrambi rifiutano vengono tolti.',
-						'I significati che nessun dizionario collega a un’altra lingua passano a due modelli (Gemini e Workers AI): il collegamento compare se concordano; se non concordano decide Claude, un terzo modello, che sceglie una delle due risposte, un altro significato o nessun collegamento. Una persona controlla un campione dei risultati. I significati non ancora collegati compaiono solo dentro la loro parola, con l’etichetta «non ancora collegato». Le 50 parole del prototipo e i loro significati sono stati proposti da Claude. Le frasi di esempio vengono da Tatoeba (CC BY 2.0 FR).'
-					]},
-					{ id: 'sources', title: 'Licenze', body: [
-						'Dati con licenza CC BY-SA 4.0. Caratteri: Noto Naskh Arabic e Vazirmatn, con licenza SIL Open Font License.'
-					]},
-					{ id: 'accessibility', title: 'Accessibilità', body: [
-						'L’obiettivo è il livello AA delle WCAG 2.2: tutto funziona da tastiera, il diagramma ha un’alternativa testuale, i colori rispettano il contrasto, il testo arabo e persiano va da destra a sinistra e ogni parola dichiara la sua lingua per una corretta pronuncia con i lettori di schermo. Ogni pagina è verificata con axe.'
-					]}
-				];
-			default:
-				return [
-					{ id: 'what', title: 'What this is', body: [
-						`${NAME_LATIN} compares what words mean across Modern Standard Arabic, English, Italian and Persian. Each word has several meanings, and each meaning has a stable ID shared by all languages, so you can see where two words meet and where they part.`,
-						...(c ? [`It now holds ${N(c.entries)} words, ${N(c.concepts)} meanings shared across languages and ${N(c.links)} links between words and meanings. Each language downloads to your device the first time you use it, and then works offline.`] : [])
-					]},
-					{ id: 'review', title: 'Sources and review', body: [
-						'Most meanings and links come from open dictionaries: Wiktionary (through kaikki.org), the English, Arabic, Italian and Persian WordNets, Wikidata and the Italian Wiktionary. They show straight away with the Source tag “Dictionary”; two AI models check them later, and any link both reject is removed.',
-						'Meanings no dictionary links to another language go to two AI models (Gemini and Workers AI). A link shows when both agree. When they disagree, Claude, a third model, decides: it picks one of the two answers, another meaning, or no link. A person spot-checks a sample of the results. Meanings not linked yet show inside their own word only, tagged “Not linked yet”. The prototype’s 50 words and their meanings were proposed by Claude. Example sentences come from Tatoeba (CC BY 2.0 FR). The details under each meaning show its source, status and confidence.'
-					]},
-					{ id: 'sources', title: 'Licenses', body: [
-						'The word data is under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Fonts: Noto Naskh Arabic and Vazirmatn, under the SIL Open Font License.'
-					]},
-					{ id: 'accessibility', title: 'Accessibility', body: [
-						'We aim for WCAG 2.2 level AA: everything works with a keyboard, the diagram has a full text alternative, colors meet contrast ratios, Arabic and Persian text runs right to left, and every word declares its language so screen readers pronounce it correctly. Every page is checked automatically with axe. If something does not work for you, please tell us.'
-					]}
-				];
+	const x = $derived(LOOKS_TEXT[locale]);
+	const counts = $derived(manifest?.counts);
+	const rtl = $derived(locale === 'ar' || locale === 'fa');
+	const sections = $derived(aboutSections(locale, counts));
+	/** The window can be open over the page: their parts need names of their own. */
+	const pre = $derived(inWindow ? 'w-' : '');
+	const H = $derived(inWindow ? 'h2' : 'h1');
+	const H2 = $derived(inWindow ? 'h3' : 'h2');
+	/** The question whose answer shows, in the look with questions. */
+	let q = $state(0);
+	let copied = $state(false);
+	async function copy() {
+		try {
+			await navigator.clipboard.writeText(CONTACT_EMAIL);
+			copied = true;
+			setTimeout(() => (copied = false), 2000);
+		} catch {
+			/* the address is there to select */
 		}
-	});
-
-	const LINKS = $derived([
-		{ href: 'contribute/', name: CONTRIBUTE[locale].link, text: CONTRIBUTE[locale].linkText },
-		{ href: 'words/', name: m.wordsListLink, text: m.wordsListText },
-		{ href: 'etymology/', name: m.explainTitle, text: '' },
-		{ href: 'credits/', name: m.creditsLink, text: '' }
+	}
+	type Icon = 'pen' | 'list' | 'book' | 'tree' | 'scale' | 'mail' | 'check' | 'screen' | 'copy';
+	const links = $derived<{ href: string; name: string; text: string; icon: Icon }[]>([
+		{ href: 'help', name: x.help, text: x.helpText, icon: 'book' },
+		{ href: 'contribute', name: x.contribute, text: CONTRIBUTE[locale].linkText, icon: 'pen' },
+		{ href: 'words', name: x.allWords, text: x.allWordsText, icon: 'list' }
 	]);
+	const small = $derived<{ href: string; name: string }[]>([
+		{ href: 'etymology', name: m.explainTitle },
+		{ href: 'credits', name: m.creditsLink }
+	]);
+	const goal = $derived(MANUAL[locale].goal.replace(/^[^:]+: ?/, ''));
+	const facts = $derived<[number, string][]>(counts ? [[counts.entries, x.factWords], [counts.concepts, x.factMeanings], [counts.links, x.factLinks]] : []);
 </script>
 
-<div class="about">
-	{#each content as s (s.id)}
-		<section aria-labelledby="{s.id}-title">
-			<h2 id="{s.id}-title">{s.title}</h2>
-			{#each s.body as p, i (i)}<p>{p}</p>{/each}
-			{#if s.id === 'what'}
-				<ul class="go still">
-					{#each LINKS as l (l.href)}
-						<li>
-							<a class="btn" href="{base}/{locale}/{l.href}" onclick={onleave}>{l.name}</a>
-							{#if l.text}<span class="muted">{l.text}</span>{/if}
-						</li>
-					{/each}
-				</ul>
-			{/if}
-		</section>
-	{/each}
-	<section aria-labelledby="contact-title">
-		<h2 id="contact-title">{m.contactTitle}</h2>
-		<p>{m.contactText}</p>
-		<p><a class="btn" href="mailto:{CONTACT_EMAIL}"><bdi dir="ltr">{CONTACT_EMAIL}</bdi></a></p>
+{#snippet icon(k: Icon, size = 24)}
+	<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+		{#if k === 'pen'}<path d="M4 20h4L19 9l-4-4L4 16v4zM13.500 6.500l4 4" />
+		{:else if k === 'list'}<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1" />
+		{:else if k === 'book'}<path d="M12 6.200C10 4.600 6.800 4 3 4.300v14c3.800-.3 7 .3 9 1.900 2-1.600 5.200-2.200 9-1.900v-14c-3.800-.3-7 .3-9 1.900zM12 6.200v14" />
+		{:else if k === 'mail'}<rect x="3" y="5.500" width="18" height="13" rx="2" /><path d="M3.500 7l8.500 6 8.500-6" />
+		{:else if k === 'check'}<circle cx="8.500" cy="9.500" r="5.500" /><circle cx="15.500" cy="9.500" r="5.500" /><path d="M8.500 19.500l2.500 2.500 5-5" />
+		{:else if k === 'screen'}<rect x="3" y="4" width="18" height="13" rx="2" /><path d="M9 21h6M12 17v4" /><circle cx="12" cy="10.500" r="3" />
+		{:else if k === 'copy'}<rect x="8.500" y="8.500" width="11" height="11" rx="2" /><path d="M5 15.500V6a1.500 1.500 0 0 1 1.500-1.500H16" />{/if}
+	</svg>
+{/snippet}
+
+{#snippet big(l: (typeof links)[number])}
+	<a class="big" href="{base}/{locale}/{l.href}/" onclick={onleave}><span class="bi">{@render icon(l.icon)}</span><span><b>{l.name}</b><small>{l.text}</small></span></a>
+{/snippet}
+
+{#snippet contact()}
+	<section class="contact" aria-labelledby="{pre}contact">
+		<span class="bi">{@render icon('mail')}</span>
+		<div>
+			<svelte:element this={H2} id="{pre}contact" class="ct">{m.contactTitle}</svelte:element>
+			<p>{m.contactText}</p>
+			<a href="mailto:{CONTACT_EMAIL}" dir="ltr">{CONTACT_EMAIL}</a>
+		</div>
+		<button type="button" class="copy" onclick={copy} aria-label={x.copyEmail} title={x.copyEmail}>{@render icon('copy', 20)}<span role="status">{copied ? x.copied : ''}</span></button>
 	</section>
-	<p class="small muted">{m.licenseSmall}{#if manifest} · {m.dataVersion}: <code dir="ltr">{manifest.data_version}</code>{/if}</p>
-	<p class="small muted copyright">© 2026 {locale === 'ar' || locale === 'fa' ? NAME_AR : NAME_LATIN}</p>
+{/snippet}
+
+{#snippet foot()}
+	<p class="smalls acts">{#each small as l (l.href)}<a class="pillb" href="{base}/{locale}/{l.href}/" onclick={onleave}>{l.name}</a>{/each}</p>
+	<p class="fine muted">© 2026 {rtl ? NAME_AR : NAME_LATIN} · {m.licenseSmall}{#if manifest} · {m.dataVersion}: <code dir="ltr">{manifest.data_version}</code>{/if}</p>
+{/snippet}
+
+{#snippet fold(from: number)}
+	<div class="folds">
+		{#each sections.slice(from) as s (s.id)}
+			<details id="{pre}{s.id}">
+				<summary>{s.title}</summary>
+				{#each s.body as p, i (i)}<p>{p}</p>{/each}
+			</details>
+		{/each}
+	</div>
+{/snippet}
+
+<div class="about" data-look={choices.about} class:inWindow>
+	{#if choices.about === 'A'}
+		<div class="hero">
+			<div>
+				<svelte:element this={H} class="title">{m.aboutTitle}</svelte:element>
+				<p class="goal">{sections[0].body[0]}</p>
+				<div class="bigs">{#each links as l (l.href)}{@render big(l)}{/each}</div>
+			</div>
+			<div class="four" aria-hidden="true">{@html fourWords(x.shared)}</div>
+		</div>
+		<svelte:element this={H2} class="h">{x.from}</svelte:element>
+		<ol class="flow still">
+			{#each x.flow as [name, text], i (i)}
+				<li><span class="ring r{i}">{@render icon((['book', 'check', 'screen'] as const)[i], 30)}</span><b>{name}</b><small>{text}</small></li>
+			{/each}
+		</ol>
+		{@render contact()}
+		{@render fold(1)}
+		{@render foot()}
+	{:else if choices.about === 'B'}
+		<svelte:element this={H} class="title">{m.aboutTitle}</svelte:element>
+		<div class="qa">
+			{#each sections as s, i (s.id)}
+				<svelte:element this={H2} class="qh"
+					><button type="button" class:on={q === i} aria-expanded={q === i} aria-controls="{pre}ans-{i}" onclick={() => (q = q === i ? -1 : i)}
+						>{x.asks[i]}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+					></svelte:element
+				>
+				<div class="ans" id="{pre}ans-{i}" hidden={q !== i}>
+					{#if i === 0}<div class="four" aria-hidden="true">{@html fourWords(x.shared)}</div>{/if}
+					<div>{#each s.body as p, j (j)}<p>{p}</p>{/each}</div>
+				</div>
+			{/each}
+		</div>
+		<div class="bigs three">{#each links as l (l.href)}{@render big(l)}{/each}</div>
+		{@render contact()}
+		{@render foot()}
+	{:else}
+		<div class="mid">
+			<svg class="mk" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="var(--a)" opacity=".85" /><circle cx="20" cy="12" r="9" fill="var(--b)" opacity=".85" /></svg>
+			<svelte:element this={H} class="title">{m.aboutTitle}</svelte:element>
+			<p class="goal">{goal[0].toUpperCase() + goal.slice(1)}</p>
+			<dl class="facts still">
+				{#each facts as [n, name], i (name)}<div class="r{i}"><dd>{num(locale, n)}</dd><dt>{name}</dt></div>{/each}
+			</dl>
+		</div>
+		<div class="bigs three">{#each links as l (l.href)}{@render big(l)}{/each}</div>
+		{@render contact()}
+		{@render fold(0)}
+		{@render foot()}
+	{/if}
 </div>
 
 <style>
-	h2 {
-		font-size: 1.2rem;
+	:global([dir='rtl'] .steady) .title,
+	:global([dir='rtl'] .steady) .h,
+	:global([dir='rtl'] .steady) .qh {
+		max-width: none;
 	}
-	section {
-		margin-block-end: 1.5rem;
+	.about {
+		max-width: 60rem;
+		margin-inline: auto;
 	}
-	.go {
+	.title {
+		margin: 0 0 0.4rem;
+		font-size: 2rem;
+	}
+	.inWindow .title {
+		font-size: 1.6rem;
+	}
+	.goal {
+		font-size: 1.08rem;
+		line-height: 1.6;
+	}
+	.h {
+		margin: 1.6rem 0 0.8rem;
+		font-size: 1.15rem;
+	}
+	.hero {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-		gap: 0.9rem 1rem;
-		max-width: 46rem;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: 1.5rem;
+		align-items: center;
+	}
+	.four :global(svg) {
+		display: block;
+		width: 100%;
+		max-width: 26rem;
+		margin-inline: auto;
+	}
+	.bigs {
+		display: grid;
+		gap: 0.6rem;
+	}
+	.bigs.three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin-block: 1.2rem;
+	}
+	.big {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.6rem 0.8rem;
+		border-radius: 1rem;
+		background: var(--surface-2);
+		color: var(--text);
+		text-decoration: none;
+		transition: background 0.15s, box-shadow 0.15s;
+	}
+	.big:hover {
+		background: var(--chip-bg);
+		box-shadow: inset 0 0 0 2px var(--accent);
+	}
+	.big b,
+	.big small {
+		display: block;
+		line-height: 1.4;
+	}
+	.big small {
+		color: var(--muted);
+		font-size: 0.84rem;
+	}
+	.bi {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.9rem;
+		height: 2.9rem;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--accent) 18%, transparent);
+		color: var(--accent);
+	}
+	.flow {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		text-align: center;
 	}
-	.go li {
+	.flow li {
+		position: relative;
+	}
+	/* The way from one step to the next. */
+	.flow li + li::before {
+		content: '';
+		position: absolute;
+		top: 2.2rem;
+		right: calc(50% + 2.9rem);
+		width: calc(100% - 4.8rem);
+		border-block-start: 2px dashed var(--border);
+	}
+	.ring {
+		--c: var(--a);
+		display: grid;
+		place-items: center;
+		width: 4.5rem;
+		height: 4.5rem;
+		margin: 0 auto 0.5rem;
+		border: 2px solid var(--c);
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--c) 14%, transparent);
+	}
+	.r1 {
+		--c: var(--both);
+	}
+	.r2 {
+		--c: var(--l-it);
+	}
+	.flow b,
+	.flow small {
+		display: block;
+		line-height: 1.4;
+	}
+	.flow small {
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.contact {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin-block: 1.4rem 1rem;
+		padding: 0.8rem;
+		border-radius: 1rem;
+		background: color-mix(in srgb, var(--accent) 9%, transparent);
+	}
+	.contact p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.contact div {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	.ct {
+		margin: 0;
+		font-size: 1rem;
+	}
+	.copy {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		min-width: 44px;
+		height: 44px;
+		margin-inline-start: auto;
+		padding-inline: 0.6rem;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		cursor: pointer;
+	}
+	.copy:hover {
+		background: var(--chip-bg);
+	}
+	.folds {
+		display: grid;
+		gap: 0.15rem;
+	}
+	.folds summary {
+		display: flex;
+		color: var(--text);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.folds summary::before {
+		content: '';
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-inline: 0.2rem 0.75rem;
+		border: solid var(--accent);
+		border-width: 0 2.5px 2.5px 0;
+		rotate: -45deg;
+		transition: rotate 0.15s;
+	}
+	.folds summary:dir(rtl)::before {
+		rotate: 135deg;
+	}
+	.folds details[open] summary::before {
+		rotate: 45deg;
+	}
+	.smalls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		max-width: none;
+		margin-block: 1rem 0.6rem;
+	}
+	.pillb {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		padding-inline: 1rem;
+		border: 1.5px solid var(--border);
+		border-radius: 999px;
+		color: var(--text);
+		font-size: 0.92rem;
+		text-decoration: none;
+	}
+	.pillb:hover {
+		border-color: var(--accent);
+		background: var(--chip-bg);
+	}
+	.fine {
+		font-size: 0.8rem;
+	}
+	/* Questions */
+	.qa {
+		margin-block-start: 0.8rem;
+	}
+	.qh {
+		margin: 0;
+		font-size: 1.08rem;
+	}
+	.qh button {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		width: 100%;
+		min-height: 56px;
+		padding: 0.5rem 0.3rem;
+		border: 0;
+		border-block-end: 1px solid var(--hairline);
+		background: none;
+		font-weight: 650;
+		text-align: start;
+		cursor: pointer;
+	}
+	.qh button:hover,
+	.qh button.on {
+		color: var(--accent);
+	}
+	.qh svg {
+		flex: none;
+		transition: rotate 0.18s;
+	}
+	.qh .on svg {
+		rotate: 180deg;
+	}
+	.ans:not([hidden]) {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		padding: 0.9rem 0.3rem 0.4rem;
+	}
+	.ans .four {
+		flex: 0 0 15rem;
+	}
+	/* One screen */
+	.mid {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+	}
+	.mk {
+		width: 6.5rem;
+	}
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin: 0.2rem 0;
+	}
+	.facts > div {
+		--c: var(--a);
 		display: flex;
 		flex-direction: column;
-		gap: 0.3rem;
+		align-items: center;
+		justify-content: center;
+		width: 9.5rem;
+		height: 9.5rem;
+		margin-inline: -0.6rem;
+		padding: 0.8rem;
+		border: 2px solid var(--c);
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--c) 15%, transparent);
 	}
-	.go .btn {
-		font-weight: 650;
+	.facts .r1 {
+		--c: var(--both);
 	}
-	.go .muted {
-		font-size: 0.88rem;
-		line-height: 1.45;
+	.facts .r2 {
+		--c: var(--l-it);
 	}
-	.small {
-		font-size: 0.8rem;
+	.facts dd {
+		margin: 0;
+		font-size: 1.35rem;
+		font-weight: 750;
+		line-height: 1.3;
+	}
+	.facts dt {
+		color: var(--muted);
+		max-width: 5.4rem;
+		font-size: 0.82rem;
+		line-height: 1.3;
+		text-align: center;
+	}
+	@media (max-width: 720px) {
+		.hero,
+		.bigs.three {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero .four {
+			order: -1;
+		}
+		.four :global(svg) {
+			max-width: 17rem;
+		}
+		.flow {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.9rem;
+			text-align: start;
+		}
+		.flow li {
+			display: grid;
+			grid-template-columns: 4rem minmax(0, 1fr);
+			column-gap: 0.9rem;
+			align-items: center;
+		}
+		.ring {
+			grid-row: 1 / 3;
+			width: 3.8rem;
+			height: 3.8rem;
+			margin: 0;
+		}
+		.flow b {
+			align-self: end;
+		}
+		.flow small {
+			align-self: start;
+		}
+		.flow li + li::before {
+			top: -0.9rem;
+			inset-inline: 1.85rem auto;
+			right: auto;
+			width: 0;
+			height: 0.9rem;
+			border-block-start: 0;
+			border-inline-start: 2px dashed var(--border);
+		}
+		.ans:not([hidden]) {
+			flex-direction: column;
+		}
+		.ans .four {
+			flex: none;
+		}
+		.contact {
+			gap: 0.6rem;
+		}
+		.contact a {
+			font-size: 0.86rem;
+		}
+		.facts > div {
+			width: 7.2rem;
+			height: 7.2rem;
+			margin-inline: -0.5rem;
+			padding: 0.4rem;
+		}
+		.facts dd {
+			font-size: 1rem;
+		}
+		.facts dt {
+			font-size: 0.72rem;
+		}
 	}
 </style>

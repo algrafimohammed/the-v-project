@@ -94,9 +94,16 @@ export interface SizedBubble {
 	bubbles: (SizedBubble & { x: number; y: number })[];
 	/** The heading's box on the rim, from the centre. */
 	label: { x: number; y: number; w: number; h: number };
+	/** Where the title's own part of the bubble ends, as a share of its height from the top (titles drawn inside). */
+	cap?: number;
+	/** The circle around the bubble and a plate that stands out of its rim: how big, and how far above the bubble's middle. */
+	reach?: { r: number; up: number };
 	/** Size of its text against the usual, when the bubble was shrunk to fit its word's circle. */
 	fs?: number;
 }
+
+/** What a bubble takes up among its neighbours. */
+export const reachOf = (b: SizedBubble): { r: number; up: number } => b.reach ?? { r: b.r, up: 0 };
 
 /** A bubble and all it holds, made `s` times its size (text too), so it fits a crowded circle. */
 export function scaleSized(b: SizedBubble, s: number): SizedBubble {
@@ -108,6 +115,7 @@ export function scaleSized(b: SizedBubble, s: number): SizedBubble {
 		fs: (b.fs ?? 1) * s,
 		items: b.items.map(box),
 		bubbles: b.bubbles.map((n) => ({ ...scaleSized(n, s), x: n.x * s, y: n.y * s })),
+		...(b.reach ? { reach: { r: b.reach.r * s, up: b.reach.up * s } } : {}),
 		label: box(b.label)
 	};
 }
@@ -120,24 +128,52 @@ export function headSize(text: string): { w: number; h: number } {
 	return { w, h: lines * 18 + 6 };
 }
 
+/** Usual size of a title's text. */
+const TITLE = 15.2;
+
+/** How a bubble wears its title: on the rim as plain text or a plate, or inside at the top (choices.svelte.ts). */
+export type BubbleLook = '0' | 'A' | 'B' | 'C';
+
+/** The title's box in each look. */
+export function titleBox(text: string, look: BubbleLook): { w: number; h: number } {
+	if (look === '0' || !text) return headSize(text);
+	const n = [...text].length;
+	if (look === 'A') {
+		// Room for the plate's edges and the number of meanings beside the text.
+		const lines = Math.max(1, Math.min(3, Math.ceil((n * 7.6) / 190)));
+		return { w: Math.max(90, (n * 7.6 * (lines > 1 ? 1.16 : 1)) / lines + 56), h: lines * 19 + 11 };
+	}
+	const per = look === 'C' ? 9 : 8.4;
+	const w = Math.min(230, Math.max(84, n * per + 14));
+	return { w, h: Math.max(1, Math.min(3, Math.ceil((n * per) / w))) * (look === 'C' ? 21 : 19.5) + 2 };
+}
+
 /**
  * Sizes a bubble and lays out all it holds, nested bubbles included, its heading on the rim at the
  * top. The bubble keeps this size and place at every zoom; what the zoom changes is whether it shows
  * its contents or only its heading (see `opensAt`).
  */
-export function sizeBubble(b: BubbleTree, depth: number, sizeOf: (key: string) => { w: number; h: number; lines?: number }, headText: (b: BubbleTree) => string): SizedBubble {
-	const hs = headSize(headText(b));
-	const inner = b.bubbles.map((x) => sizeBubble(x, depth + 1, sizeOf, headText));
+export function sizeBubble(b: BubbleTree, depth: number, sizeOf: (key: string) => { w: number; h: number; lines?: number }, headText: (b: BubbleTree) => string, look: BubbleLook = '0'): SizedBubble {
+	const title = headText(b);
+	const hs = titleBox(title, look);
+	const inner = b.bubbles.map((x) => sizeBubble(x, depth + 1, sizeOf, headText, look));
+	const inside = !!title && (look === 'B' || look === 'C');
+	/** From the middle up to the title inside: as high as its width leaves room for. */
+	const top = (r: number) => Math.sqrt(Math.max(0, r * r - (hs.w / 2 + 7) ** 2)) - 3;
+	const under = (r: number) => -top(r) + hs.h + 8;
 	const items: RingItem[] = [
 		// Nested bubbles first: they are the biggest.
-		...inner.map((x) => ({ key: `b:${x.id}`, w: x.r * 2 + 16, h: x.r * 2 + 16, lines: 1, round: true })).sort((p, q) => q.w - p.w),
+		...inner.map((x) => ({ key: `b:${x.id}`, w: reachOf(x).r * 2 + 16, h: reachOf(x).r * 2 + 16, lines: 1, round: true })).sort((p, q) => q.w - p.w),
 		...b.items.map((k) => {
 			const z = sizeOf(k);
 			return { key: k, w: z.w, h: z.h, lines: z.lines ?? 2 };
 		})
 	];
-	const { r, placed } = ringsAround(items, null, (r0) => [{ x: 0, y: -r0 + hs.h / 2, w: hs.w, h: hs.h }], 10, Math.max(56, hs.w / 2 + 6));
+	const { r, placed } = ringsAround(items, null, (r0) => [inside ? { x: 0, y: (under(r0) - r0) / 2, w: r0 * 2, h: r0 + under(r0) } : { x: 0, y: -r0 + hs.h / 2, w: hs.w, h: hs.h }], 10, inside ? Math.max(70, hs.w * 0.66) : Math.max(56, hs.w / 2 + 6));
 	const at = new Map(placed.map((p) => [p.key, p]));
+	// The smallest circle that holds the bubble and the corners of its plate, less the gap bubbles keep anyway.
+	const high = r + hs.h / 2;
+	const up = look === 'A' && title ? Math.max(0, ((hs.w / 2) ** 2 + high * high - r * r) / (2 * (high + r)) - 8) : 0;
 	return {
 		id: b.id,
 		head: b.head,
@@ -151,9 +187,11 @@ export function sizeBubble(b: BubbleTree, depth: number, sizeOf: (key: string) =
 		}),
 		bubbles: inner.map((x) => {
 			const p = at.get(`b:${x.id}`)!;
-			return { ...x, x: p.x, y: p.y };
+			return { ...x, x: p.x, y: p.y + reachOf(x).up };
 		}),
-		label: { x: 0, y: -r, ...hs }
+		label: { x: 0, y: inside ? -top(r) + hs.h / 2 : -r, ...hs },
+		...(up ? { reach: { r: r + up, up } } : {}),
+		...(inside ? { cap: (r + under(r)) / (r * 2) } : {})
 	};
 }
 
@@ -163,13 +201,15 @@ export function sizeBubble(b: BubbleTree, depth: number, sizeOf: (key: string) =
  */
 export function opensAt(b: SizedBubble, k: number): boolean {
 	if (b.items.length && enlarge(TEXT * (b.fs ?? 1), k) > (b.bubbles.length ? 1.9 : 1.3)) return false;
+	// A title inside the bubble can't grow past its place, so the bubble opens once the title can be read as it is.
+	if (b.cap && enlarge(TITLE * (b.fs ?? 1), k) > 1.15) return false;
 	return b.bubbles.every((n) => n.r * k >= 40);
 }
 
 /** The smallest zoom at which a bubble shows what it holds. */
 export function openZoom(b: SizedBubble): number {
 	const text = b.items.length ? MIN_TEXT / (TEXT * (b.fs ?? 1)) : 0;
-	return Math.max(text, ...b.bubbles.map((n) => 42 / n.r));
+	return Math.max(text, b.cap ? MIN_TEXT / (TITLE * (b.fs ?? 1)) : 0, ...b.bubbles.map((n) => 42 / n.r));
 }
 
 /**

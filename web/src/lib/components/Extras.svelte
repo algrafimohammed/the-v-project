@@ -36,6 +36,7 @@
 </script>
 
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import { knobSize } from '#lib/canvas.ts';
 	import { fill, t, type Locale } from '#lib/i18n.ts';
 
@@ -231,7 +232,7 @@
 							>
 						</button>
 					{/if}
-					{#if linkOf(e) === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: name(e) })} aria-label={fill(m.unlinkOne, { a: name(e) })} onclick={() => onunlink?.(e.uid)}><svg class="c-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
+					{#if linkOf(e) === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: name(e) })} aria-label={fill(m.unlinkOne, { a: name(e) })} onclick={() => onunlink?.(e.uid)}><LinkSymbol size={14} /><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
 					<button type="button" class="remove" aria-label={fill(m.removeItem, { a: name(e) })} onclick={() => onremove(e.uid)}>
 						<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"
 							><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg
