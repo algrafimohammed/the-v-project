@@ -10,6 +10,7 @@ import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
 import wasmUrl from '../../../node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?url';
 import { FILES_AT, POOL, type Installed, type Kind, type News, type State } from './protocol';
 import { part } from './part';
+import { unpacked } from './unpack';
 import { conceptIds, concepts, entries, prepare, search, searchConcepts } from './queries';
 
 type Sqlite3 = Awaited<ReturnType<typeof sqlite3InitModule>>;
@@ -95,7 +96,14 @@ export async function openFiles(patience: number): Promise<'open' | 'busy' | 'ne
 				// (forceReinitIfPreviouslyFailed is in the library, not yet in its types.)
 				const options = { name: POOL, initialCapacity: 12, forceReinitIfPreviouslyFailed: true };
 				const p = await sqlite3!.installOpfsSAHPoolVfs(options);
-				await p.reserveMinimumCapacity(16);
+				if (p.isPaused()) await p.unpauseVfs();
+				try {
+					await p.reserveMinimumCapacity(16);
+				} catch (e) {
+					// It holds the files already: let go, or this tab would find them taken by itself from now on.
+					p.pauseVfs();
+					throw e;
+				}
 				// What was only in memory until now gives way to what is on the device.
 				closeAll();
 				pool = p;
@@ -212,21 +220,7 @@ async function bytes(base: string, parts: Part[], progress: (n: number) => void)
 			else ctrl.enqueue(value);
 		}
 	});
-	const reader = raw.getReader();
-	const first = await reader.read();
-	if (first.done) throw new Error('empty download');
-	const gz = first.value[0] === 0x1f && first.value[1] === 0x8b;
-	const rest = new ReadableStream<Uint8Array>({
-		start(ctrl) {
-			ctrl.enqueue(first.value);
-		},
-		async pull(ctrl) {
-			const { done, value } = await reader.read();
-			if (done) ctrl.close();
-			else ctrl.enqueue(value);
-		}
-	});
-	return gz ? rest.pipeThrough(new DecompressionStream('gzip') as unknown as TransformStream<Uint8Array, Uint8Array>) : rest;
+	return unpacked(raw);
 }
 
 /** The smallest bytes the pool accepts as a database (its header and one 512-byte page). */

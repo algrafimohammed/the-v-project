@@ -4,7 +4,7 @@ import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
 import { editDistance } from './search';
 import { computeVenn, senseTags, tagsInUse } from './venn';
 import { indexRecords } from './db/records';
-import { mergeRows, prepare, queryKeys, search, type Db } from './db/queries';
+import { mergeRows, prepare, queryKeys, search, searchConcepts, type Db } from './db/queries';
 import { compactKey } from './normalize';
 import type { SearchRow } from './db/protocol';
 import type { Manifest } from './types';
@@ -62,6 +62,14 @@ describe('search (on-device database)', () => {
 	it('returns nothing for empty or punctuation-only queries', () => {
 		expect(find('  ')).toEqual([]);
 		expect(find('؟!')).toEqual([]);
+	});
+	it('finds meanings by a word whose accent is a mark of its own', () => {
+		const en = dbs[LANGS.indexOf('en')];
+		const whole = Object.keys(searchConcepts(en, 'fiancé', 20));
+		expect(whole.length).toBeGreaterThan(0);
+		expect(Object.keys(searchConcepts(en, 'fiance\u0301', 20))).toEqual(whole);
+		// One that has no single letter for it.
+		expect(Object.keys(searchConcepts(en, 'fian\u0327\u0302ce\u0301', 20))).toEqual(whole);
 	});
 	it('edit distance', () => {
 		expect(editDistance('kitten', 'sitten')).toBe(1);

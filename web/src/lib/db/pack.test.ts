@@ -46,6 +46,9 @@ describe('pack', () => {
 		expect(s.senses[0]).toMatchObject({ concept: 'wk_x', status: 'proposed', vocalized: 'مَلَك' });
 		expect(readAs(s, s.senses[0])).toBe('مَلَك');
 		expect(readAs(s, { ...s.senses[0], vocalized: undefined })).toBe('مَلِك');
+		// A link the author proposed is not one an AI did.
+		expect(stubEntry(['en:eye', 0, 'noun', 'c'], 'c1').senses[0].sources).toEqual([{ type: 'author' }]);
+		expect(stubEntry(['en:eye', 0, 'noun', 'p'], 'c1').senses[0].sources).toEqual([{ type: 'ai' }]);
 	});
 
 	it('falls back to another language for a gloss', () => {

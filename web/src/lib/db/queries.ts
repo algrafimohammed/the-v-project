@@ -116,9 +116,11 @@ export function conceptIds(d: Db): string[] {
 /** Meanings whose gloss has every word of the query (the last one as a prefix). */
 export function searchConcepts(d: Db | null, text: string, limit: number): Record<string, string> {
 	const out: Record<string, string> = {};
+	// An accent can be typed as a mark of its own after its letter: it stays in the word (the index leaves accents out).
 	const words = text
+		.normalize('NFC')
 		.toLowerCase()
-		.split(/[^\p{L}\p{N}]+/u)
+		.split(/[^\p{L}\p{N}\u0300-\u036f]+/u)
 		.filter(Boolean);
 	if (!d || !words.length) return out;
 	const match = words.map((w, i) => `"${w.replace(/"/g, '')}"${i === words.length - 1 ? '*' : ''}`).join(' ');

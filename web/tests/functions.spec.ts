@@ -1589,3 +1589,126 @@ test('the microphone stops when it is turned off in another tab', async ({ page,
 	await expect(mic).toHaveCount(0);
 	await expect.poll(() => page.evaluate(() => (window as unknown as { mic: string[] }).mic)).toEqual(['start', 'abort']);
 });
+
+/** Places on the canvas with nothing to press there: a finger that starts on one is the canvas's. */
+const freeSpots = (page: Page) =>
+	page.evaluate(() => {
+		const p = document.querySelector('.plane')!.getBoundingClientRect();
+		const out: { x: number; y: number; inside: boolean }[] = [];
+		for (let y = p.top + 90; y < p.bottom - 160; y += 12)
+			for (let x = p.left + 24; x < p.right - 24; x += 12) {
+				const el = document.elementFromPoint(x, y);
+				if (!el?.closest('.plane') || el.closest('button, a, input, select, textarea, label, [data-no-pan], .region, .hcard')) continue;
+				const inside = [...document.querySelectorAll('.circle')].some((c) => {
+					const r = c.getBoundingClientRect();
+					return Math.hypot(x - r.x - r.width / 2, y - r.y - r.height / 2) < r.width / 2 - 14;
+				});
+				out.push({ x, y, inside });
+			}
+		return out;
+	});
+
+test('the first tap after a finger moved the canvas is taken', async ({ page, isMobile }) => {
+	test.skip(!isMobile, 'A mouse’s drag ends with a click');
+	await open(page, '/en/?w=en%3Aeye', 'Add +');
+	await page.waitForTimeout(600);
+	const at = (await freeSpots(page))[0];
+	expect(at).toBeTruthy();
+	const cdp = await page.context().newCDPSession(page);
+	await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at.x, y: at.y }] });
+	for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at.x, y: at.y + i * 5 }] });
+	await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+	await page.waitForTimeout(300);
+	const word = (await page.locator('.bigword').boundingBox())!;
+	await page.touchscreen.tap(word.x + word.width / 2, word.y + word.height / 2);
+	await expect(page.locator('.hcard.world')).toHaveCount(1);
+});
+
+test('two fingers zoom also when the first one is on a circle that was picked, and the circle stays', async ({ page, isMobile }) => {
+	test.skip(!isMobile, 'Two fingers');
+	await open(page, '/en/canvas/?w=en%3Aeye', 'Word +');
+	await page.waitForTimeout(600);
+	const spots = await freeSpots(page);
+	const a = spots.find((s) => s.inside)!;
+	const b = spots.find((s) => Math.hypot(s.x - a.x, s.y - a.y) > 90 && s.x < 330 && s.y > a.y)!;
+	expect(a && b).toBeTruthy();
+	await page.touchscreen.tap(a.x, a.y);
+	await page.waitForTimeout(400);
+	const circle = () => page.locator('.circle').evaluate((e) => (e as HTMLElement).style.transform);
+	const zoom = () => page.locator('.world').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+	const [was, k] = [await circle(), await zoom()];
+	const cdp = await page.context().newCDPSession(page);
+	const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...points: { x: number; y: number }[]) =>
+		cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p, id) => ({ x: p.x, y: p.y, id })) });
+	await touch('touchStart', a);
+	for (let i = 1; i <= 4; i++) await touch('touchMove', { x: a.x - i * 4, y: a.y });
+	// One finger moves the picked circle.
+	await expect.poll(circle).not.toBe(was);
+	const held = { x: a.x - 16, y: a.y };
+	await touch('touchStart', held, b);
+	await expect.poll(circle).toBe(was);
+	for (let i = 1; i <= 8; i++) await touch('touchMove', held, { x: b.x + i * 3, y: b.y + i * 8 });
+	await expect.poll(zoom).toBeGreaterThan(k * 1.2);
+	await touch('touchEnd');
+	expect(await circle()).toBe(was);
+});
+
+test('Enter opens the root of an Arabic word the app doesn’t have, before the root shows', async ({ page }) => {
+	await page.context().route(/\.bin$/, (r) => r.abort());
+	await page.context().route(/\/data\/ar\/[^/]+\/rk\//, async (r) => {
+		await new Promise((done) => setTimeout(done, 900));
+		await r.continue();
+	});
+	await open(page, '/en/', 'Add +');
+	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
+	await page.getByRole('dialog').getByRole('button', { name: /العربية/ }).click();
+	await page.getByRole('combobox', { name: 'Search in Arabic' }).fill('استكتابي');
+	await page.keyboard.press('Enter');
+	await expect(page.locator('#root-title')).toContainText('ك ت ب');
+});
+
+test('example sentences that don’t load say so, and can be asked for again', async ({ page }) => {
+	let down = true;
+	await page.context().route(/\/data\/en\/[^/]+\/xb\//, (r) => (down ? r.fulfill({ status: 500, body: 'no' }) : r.continue()));
+	await open(page, '/en/?w=en%3Aeye', 'Add +');
+	await page.locator('.bigword').focus();
+	await page.keyboard.press('Enter');
+	const card = page.locator('.hcard.world');
+	const press = (name: string) => card.getByRole('button', { name }).evaluate((e) => (e as HTMLElement).click());
+	await press('Show example sentences');
+	await expect(card.getByText('The example sentences didn’t load.', { exact: false })).toBeAttached();
+	await expect(card.getByText('No example sentences', { exact: false })).toHaveCount(0);
+	down = false;
+	await press('Try again');
+	await expect(card.locator('.ex li').first()).toBeAttached();
+	await expect(card.getByText('The example sentences didn’t load.', { exact: false })).toHaveCount(0);
+});
+
+test('a quick setting is dropped where it is let go while the hint about a new one shows', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 800 });
+	const quick = ['hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers'];
+	await page.addInitScript((q) => !localStorage.getItem('advanced-settings') && localStorage.setItem('advanced-settings', JSON.stringify({ quick: q, v: 2 })), quick);
+	await open(page, '/en/', 'Add +');
+	const menu = page.getByRole('button', { name: 'Expand menu' });
+	const small = await menu.isVisible();
+	if (small) await menu.click();
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
+	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
+	await page.keyboard.press('Escape');
+	await expect(dialog).toBeHidden();
+	if (small) await page.keyboard.press('Escape');
+	await expect(page.locator('.quick-hint')).toBeVisible();
+	await page.waitForTimeout(400);
+	const items = page.locator('.quick [data-opt]');
+	await expect(items).toHaveCount(10);
+	const at = await items.evaluateAll((els) => els.map((e) => ({ o: (e as HTMLElement).dataset.opt!, top: (e as HTMLElement).offsetTop, r: e.getBoundingClientRect().toJSON() })));
+	expect(at[9].top).toBeGreaterThan(at[0].top);
+	// The first one, to the end of the last line.
+	await page.mouse.move(at[0].r.x + at[0].r.width / 2, at[0].r.y + at[0].r.height / 2);
+	await page.mouse.down();
+	await page.waitForTimeout(450);
+	await page.mouse.move(at[9].r.x + at[9].r.width - 4, at[9].r.y + at[9].r.height / 2, { steps: 5 });
+	await page.mouse.up();
+	expect(await items.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.opt))).toEqual([...at.slice(1).map((x) => x.o), at[0].o]);
+});

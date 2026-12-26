@@ -60,6 +60,8 @@
 	/** Whether files the last search needed couldn't be reached. */
 	let missed = $state(false);
 	let pending: Promise<Hit[]> | null = null;
+	/** The roots the last search asked for. */
+	let pendingRoots: Promise<typeof rootHits> = Promise.resolve([]);
 	let seq = 0;
 	function runSearch(q: string): Promise<Hit[]> {
 		const mine = ++seq;
@@ -76,10 +78,10 @@
 		// An Arabic word the dictionaries don't have: its root, as the analyzer reads it.
 		const arabic = !langs || langs.includes('ar');
 		if (!arabic || q !== searched) rootHits = [];
-		if (arabic)
-			dictionary.rootsOf(q).then((r) => {
-				if (mine === seq) keepingRow(() => (rootHits = r.slice(0, 3)));
-			});
+		pendingRoots = arabic ? dictionary.rootsOf(q).then((r) => r.slice(0, 3)) : Promise.resolve([]);
+		pendingRoots.then((r) => {
+			if (mine === seq) keepingRow(() => (rootHits = r));
+		});
 		pending = p;
 		return p;
 	}
@@ -223,8 +225,14 @@
 					take(rows[expanded && active >= 0 ? active : 0]);
 					break;
 				}
-				runSearch(q).then((found) => {
-					if (found.length && editing && query.trim() === q) take(rows[0]);
+				const words = runSearch(q);
+				const roots = pendingRoots;
+				words.then(async (found) => {
+					// No word: the root the analyzer reads in it, which can come a moment later.
+					const root = found.length ? undefined : (await roots)[0];
+					if (!editing || query.trim() !== q) return;
+					if (found.length) take(rows[0]);
+					else if (root) openRoot(root);
 				});
 				break;
 			}

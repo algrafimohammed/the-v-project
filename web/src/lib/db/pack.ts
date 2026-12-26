@@ -152,7 +152,8 @@ const REF_SOURCE: Record<string, [Status, Source[]]> = {
 	a: ['approved', [{ type: 'ai', name: AI_REVIEW_NAME }]],
 	p: ['proposed', [{ type: 'ai' }]],
 	h: ['approved', [{ type: 'human' }]],
-	u: ['proposed', [{ type: 'human' }]]
+	u: ['proposed', [{ type: 'human' }]],
+	c: ['proposed', [{ type: 'author' }]]
 };
 
 /**
