@@ -1315,8 +1315,8 @@ test('a linked group is saved with its meanings where they were moved to', async
 		moves
 	});
 	await open(page, '/en/canvas/?w=en%3Aeye,en%3Ahead', 'Word +');
-	await page.getByRole('button', { name: 'Move note', exact: true }).click({ button: 'right' });
-	await page.getByRole('button', { name: 'Save the linked group' }).or(page.getByRole('menuitem', { name: 'Save the linked group' })).click();
+	await page.getByRole('button', { name: 'Move Note', exact: true }).click({ button: 'right' });
+	await page.getByRole('menuitem', { name: 'Save the linked group' }).click();
 	const layout = await page.evaluate(() => JSON.parse(localStorage.getItem('saved-items')!)[0].layout);
 	expect(layout.circles.map((c: { uid: string }) => c.uid)).toEqual(['c1']);
 	// Its own circle's, and not the other one's.
