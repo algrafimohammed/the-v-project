@@ -9,7 +9,9 @@
 	import { saved } from '#lib/saved.svelte.ts';
 	import { settings } from '#lib/settings.svelte.ts';
 	import AdvancedSettings from '#lib/components/AdvancedSettings.svelte';
+	import ReportBox from '#lib/components/ReportBox.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
+	import { REPORT_TEXT } from '#lib/i18n-report.ts';
 	import '@fontsource-variable/noto-naskh-arabic';
 	import '@fontsource-variable/vazirmatn';
 	// Fonts for the font choice in the settings; each downloads only when it is chosen.
@@ -60,6 +62,8 @@
 	const linkFor = (item: Item) => `${base}${item.href}${item.screen && here !== item.href ? prefs.restore(item.screen) : ''}`;
 	let advanced: AdvancedSettings | undefined = $state();
 	let advBtn: HTMLButtonElement | undefined = $state();
+	let reportBox: ReportBox | undefined = $state();
+	let reportBtn: HTMLButtonElement | undefined = $state();
 
 	// Collapsed: an icon rail. On small screens the open menu covers the page and closes after a choice.
 	// Known from the start in the browser, so the menu doesn't open and slide shut as the page loads; until this
@@ -138,7 +142,7 @@
 		closeOverlay();
 	}
 
-	// Settings: three small buttons. The open menu shows them in a row; the collapsed rail has a gear that opens them.
+	// Settings: four small buttons. The open menu shows them in a row; the collapsed rail has a gear that opens them.
 	let settingsOpen = $state(false);
 	let langsOpen = $state(false);
 	let gearBtn: HTMLButtonElement | undefined = $state();
@@ -147,7 +151,7 @@
 	const siteLangs = $derived(prefs.shown(LOCALES).includes(locale) ? prefs.shown(LOCALES) : [locale, ...prefs.shown(LOCALES)]);
 
 	/** Where each settings button comes from: the gear, below them in the narrow menu and at the start of the row in the open one. */
-	const away = (i: number) => (collapsed ? { x: 0, y: (3 - i) * 46, i: 2 - i } : { x: -i * 60, y: 0, i });
+	const away = (i: number) => (collapsed ? { x: 0, y: (4 - i) * 46, i: 3 - i } : { x: -i * 60, y: 0, i });
 
 	async function toggleSettings() {
 		settingsOpen = !settingsOpen;
@@ -279,7 +283,7 @@
 
 		<div class="bottom settings">
 			{#if settingsOpen || !collapsed}
-				<!-- In the narrow menu the three come up out of the gear one by one, and go back into it. -->
+				<!-- In the narrow menu the four come up out of the gear one by one, and go back into it. -->
 				<div id="settings-menu" class="settings-row" class:out={collapsed && !settingsOpen} role="group" aria-label={m.settings} transition:pop={{ from: collapsed ? 'bottom' : 'left bottom', duration: 220 }}>
 					<button type="button" class="rail-btn" transition:emerge|global={away(0)} role="switch" aria-checked={look.dark} aria-label={m.darkMode} bind:this={firstSetting} onclick={toggleTheme}>
 						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
@@ -318,6 +322,22 @@
 							<circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
 						</svg>
 						<span class="tip up" aria-hidden="true" {dir}>{m.advanced}</span>
+					</button>
+					<button
+						type="button"
+						class="rail-btn"
+						transition:emerge|global={away(3)}
+						aria-label={REPORT_TEXT[locale].open}
+						aria-haspopup="dialog"
+						bind:this={reportBtn}
+						onclick={() => reportBox?.open()}
+					>
+						<!-- A speech bubble with an exclamation mark. -->
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+							<path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 17h-6.5L8 21v-4H5a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+							<path d="M12 7.2v3.8M12 13.7v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+						</svg>
+						<span class="tip up" aria-hidden="true" {dir}>{REPORT_TEXT[locale].open}</span>
 					</button>
 					{#if langsOpen}
 						<ul id="site-langs" class="site-langs" aria-label={m.siteLanguage} transition:pop={{ from: collapsed ? 'left' : 'bottom' }}>
@@ -370,6 +390,7 @@
 	{/if}
 
 	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
+	<ReportBox bind:this={reportBox} {locale} dataVersion={data.dataVersion} onclosed={() => (settingsOpen || !collapsed ? reportBtn : gearBtn)?.focus()} />
 	<RootCard {locale} />
 
 	<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>

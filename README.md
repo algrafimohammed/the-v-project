@@ -236,6 +236,36 @@ Cloudflare Pages takes files up to 25 MiB and 20,000 files per site; the build w
 `pip install -r pipeline/requirements.txt && cd pipeline && python -m wordpipe build && cd ../web && npm ci && npm run build`
 as the build command and `web/build` as the output folder.
 
+### Uploading to Cloudflare Workers
+
+From `web/`, after `npm run build`:
+
+```sh
+npx wrangler deploy --name <the site's name on Cloudflare>
+```
+
+`web/wrangler.jsonc` says what goes up: the built files, and the small program in
+`web/src/worker/` that takes reports. One build can go to several sites, one upload each.
+
+## Reports
+
+"Report a problem", in the settings of the side menu, opens a box to describe a problem or write a
+comment. It shows everything that goes with the report: the page's address, the words on the
+screen, the browser and the app's version. Nothing else is sent.
+
+`web/src/worker/index.ts` takes the report on the site's own address (`/api/report`), checks it, and
+adds it to a private list: the issues of the private repository named in `web/wrangler.jsonc`. It keeps
+and logs nothing, takes at most 20 reports an hour and 100 a day from everyone together, and passes on
+no IP address. On another host, or without the key below, the box says that the report wasn't sent.
+
+Each site needs one secret on Cloudflare, `REPORTS_KEY`: a fine-grained GitHub token for that one
+repository, with **Issues: Read and write** and nothing else. The private repository should have no
+workflows, and a `.coderabbit.yaml` that turns off `issue_enrichment.auto_enrich` where CodeRabbit
+can see it.
+
+If spam gets through, the next step is Cloudflare Turnstile. It is left out for now because it loads
+a script from another site, which the content security policy doesn't allow today.
+
 ## Review
 
 Every link starts as `proposed`. To work through them:
