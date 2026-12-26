@@ -84,6 +84,41 @@ jobs:
         working-directory: pipeline
         run: pip install -r requirements.txt
 
+      # Temporary: is the Z.ai key there under another name? Prints true or false, never a value.
+      - name: Which name holds the Z.ai key
+        if: inputs.probe
+        run: |
+          echo "secret ZAI_API_KEY: ${{ secrets.ZAI_API_KEY != '' }}"
+          echo "secret ZAI_KEY: ${{ secrets.ZAI_KEY != '' }}"
+          echo "secret ZAI_API: ${{ secrets.ZAI_API != '' }}"
+          echo "secret ZAI: ${{ secrets.ZAI != '' }}"
+          echo "secret Z_AI_API_KEY: ${{ secrets.Z_AI_API_KEY != '' }}"
+          echo "secret Z_AI_KEY: ${{ secrets.Z_AI_KEY != '' }}"
+          echo "secret Z_AI_API: ${{ secrets.Z_AI_API != '' }}"
+          echo "secret Z_AI: ${{ secrets.Z_AI != '' }}"
+          echo "secret ZAI_APIKEY: ${{ secrets.ZAI_APIKEY != '' }}"
+          echo "secret ZAIAPIKEY: ${{ secrets.ZAIAPIKEY != '' }}"
+          echo "secret ZAI_API_KEYS: ${{ secrets.ZAI_API_KEYS != '' }}"
+          echo "secret ZAI_API_TOKEN: ${{ secrets.ZAI_API_TOKEN != '' }}"
+          echo "secret ZAI_TOKEN: ${{ secrets.ZAI_TOKEN != '' }}"
+          echo "secret ZAL_API_KEY: ${{ secrets.ZAL_API_KEY != '' }}"
+          echo "secret ZA_API_KEY: ${{ secrets.ZA_API_KEY != '' }}"
+          echo "secret ZIA_API_KEY: ${{ secrets.ZIA_API_KEY != '' }}"
+          echo "secret AZI_API_KEY: ${{ secrets.AZI_API_KEY != '' }}"
+          echo "secret ZAI_AP_KEY: ${{ secrets.ZAI_AP_KEY != '' }}"
+          echo "secret ZAI_API_KE: ${{ secrets.ZAI_API_KE != '' }}"
+          echo "secret API_KEY: ${{ secrets.API_KEY != '' }}"
+          echo "secret APIKEY: ${{ secrets.APIKEY != '' }}"
+          echo "secret KEY: ${{ secrets.KEY != '' }}"
+          echo "secret GLM_API_KEY: ${{ secrets.GLM_API_KEY != '' }}"
+          echo "secret ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY != '' }}"
+          echo "secret ZHIPUAI_API_KEY: ${{ secrets.ZHIPUAI_API_KEY != '' }}"
+          echo "secret ZAI_API_KEY_ZAI_API_KEY: ${{ secrets.ZAI_API_KEY_ZAI_API_KEY != '' }}"
+          echo "variable ZAI_API_KEY: ${{ vars.ZAI_API_KEY != '' }}"
+          echo "variable ZAI_KEY: ${{ vars.ZAI_KEY != '' }}"
+          echo "variable ZAI: ${{ vars.ZAI != '' }}"
+          echo "variable Z_AI_API_KEY: ${{ vars.Z_AI_API_KEY != '' }}"
+
       - name: Ask the models
         working-directory: pipeline
         timeout-minutes: 310
