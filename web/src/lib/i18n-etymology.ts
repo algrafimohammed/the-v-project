@@ -17,6 +17,8 @@ export interface EtymologyText {
 	etyPick: string;
 	etyLoading: string;
 	etyNone: string;
+	/** The etymology couldn't be downloaded, which is not having none. */
+	etyFailed: string;
 	etyNoData: string;
 	etyOf: string;
 	etyMore: string;
@@ -66,6 +68,7 @@ const en: EtymologyText = {
 	etyPick: 'Which word’s etymology?',
 	etyLoading: 'Reading the etymology…',
 	etyNone: 'The dictionary records no earlier forms of {w}.',
+	etyFailed: 'The etymology didn’t load. Press again to retry.',
 	etyNoData: 'Etymologies aren’t in this copy of the data yet.',
 	etyOf: '{w} ({l})',
 	etyMore: '{n} more in your languages',
@@ -125,6 +128,7 @@ const ar: EtymologyText = {
 	etyPick: 'أصل أي كلمة؟',
 	etyLoading: 'جارٍ قراءة الأصل…',
 	etyNone: 'لا يسجل المعجم صيغًا أقدم لـ {w}.',
+	etyFailed: 'لم يُحمَّل أصل الكلمة. اضغط مرة أخرى لإعادة المحاولة.',
 	etyNoData: 'أصول الكلمات ليست في هذه النسخة من البيانات بعد.',
 	etyOf: '{w} ({l})',
 	etyMore: '{n} أخرى في لغاتك',
@@ -184,6 +188,7 @@ const it: EtymologyText = {
 	etyPick: 'L’etimologia di quale parola?',
 	etyLoading: 'Lettura dell’etimologia…',
 	etyNone: 'Il dizionario non registra forme più antiche di {w}.',
+	etyFailed: 'L’etimologia non si è caricata. Premi di nuovo per riprovare.',
 	etyNoData: 'Le etimologie non sono ancora in questa copia dei dati.',
 	etyOf: '{w} ({l})',
 	etyMore: 'altre {n} nelle tue lingue',
@@ -243,6 +248,7 @@ const fa: EtymologyText = {
 	etyPick: 'ریشهٔ کدام واژه؟',
 	etyLoading: 'در حال خواندن ریشه…',
 	etyNone: 'فرهنگ هیچ صورت کهن‌تری برای {w} ثبت نکرده است.',
+	etyFailed: 'ریشهٔ واژه بارگیری نشد. برای تلاش دوباره، دوباره فشار دهید.',
 	etyNoData: 'ریشهٔ واژه‌ها هنوز در این نسخه از داده‌ها نیست.',
 	etyOf: '{w} ({l})',
 	etyMore: '{n} واژهٔ دیگر در زبان‌های شما',

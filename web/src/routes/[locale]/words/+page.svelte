@@ -96,7 +96,7 @@
 		}
 		void again;
 		timer = setTimeout(async () => {
-			const got = await dictionary.search(q, LOCALES, 60);
+			const got = await dictionary.search(q, LOCALES, 60, () => mine === seq);
 			if (mine === seq) {
 				hits = got.hits;
 				missed = got.missed;

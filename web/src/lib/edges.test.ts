@@ -31,4 +31,13 @@ describe('pointers to things out of view', () => {
 		const [under] = spreadPointers([at('top', 200, 0)], 390, 800, [{ x0: 10, y0: 10, x1: 380, y1: 56 }]);
 		expect(under.y).toBeGreaterThan(56);
 	});
+	it('get a row each on a narrow phone, however many are above and beside it', () => {
+		const long = 'a name as wide as they come';
+		const got = spreadPointers([...Array.from({ length: 11 }, (_, i) => at('top', 160, i, long)), at('left', 0, 300, long)], 320, 640);
+		const rows = got.filter((o) => o.side === 'top').map((o) => o.y);
+		expect(new Set(rows).size).toBe(11);
+		// Not over the one at the side either (its middle is at its height, theirs are 34 high).
+		const side = got.find((o) => o.side === 'left')!.y;
+		for (const y of rows) expect(y + 34 <= side - 17 || y >= side + 17).toBe(true);
+	});
 });

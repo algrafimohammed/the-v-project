@@ -12,6 +12,7 @@ export interface DataText {
 	examples: string;
 	examplesFrom: string;
 	noExamples: string;
+	examplesFailed: string;
 	downloadsTitle: string;
 	downloadsIntro: string;
 	dlNone: string;
@@ -37,8 +38,9 @@ export interface DataText {
 
 const list = (names: string[], and: string, sep = ', ') =>
 	names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(sep)}${and}${names[names.length - 1]}`;
-const mbIn = (locale: string) => (n: number) =>
-	`${new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : locale === 'ar' ? 'ar-EG' : locale, { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n / 1_000_000)}`;
+/** Megabytes, with one decimal under 10 of them. */
+export const mbIn = (locale: string) => (n: number) =>
+	`${new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : locale === 'ar' ? 'ar-EG' : locale, { maximumFractionDigits: n < 10_000_000 ? 1 : 0 }).format(n / 1_000_000)}`;
 
 const en: DataText = {
 	notFound: 'That word or meaning isn’t in the downloaded data yet.',
@@ -51,6 +53,7 @@ const en: DataText = {
 	examples: 'Example sentences',
 	examplesFrom: 'Sentences from',
 	noExamples: 'No example sentences for this word yet.',
+	examplesFailed: 'The example sentences didn’t load. Check your connection and try again.',
 	downloadsTitle: 'Dictionaries on this device',
 	downloadsIntro:
 		'Each language downloads the first time you use it: first its most common words, then the whole dictionary in the background (not on mobile data, unless you allow it below). Once downloaded, it works offline.',
@@ -86,6 +89,7 @@ const ar: DataText = {
 	examples: 'أمثلة',
 	examplesFrom: 'الجمل من',
 	noExamples: 'لا أمثلة لهذه الكلمة بعد.',
+	examplesFailed: 'لم تُحمَّل الأمثلة. تحقق من الاتصال ثم أعد المحاولة.',
 	downloadsTitle: 'المعاجم على هذا الجهاز',
 	downloadsIntro:
 		'تُنزَّل كل لغة أول مرة تستعملها: أكثر كلماتها شيوعًا أولًا، ثم المعجم كله في الخلفية (لا على بيانات الجوّال إلا إن سمحت بذلك أدناه). بعد التنزيل يعمل دون اتصال.',
@@ -121,6 +125,7 @@ const it: DataText = {
 	examples: 'Frasi di esempio',
 	examplesFrom: 'Frasi da',
 	noExamples: 'Ancora nessuna frase di esempio per questa parola.',
+	examplesFailed: 'Le frasi di esempio non sono state caricate. Controlla la connessione e riprova.',
 	downloadsTitle: 'Dizionari su questo dispositivo',
 	downloadsIntro:
 		'Ogni lingua si scarica la prima volta che la usi: prima le parole più comuni, poi l’intero dizionario in background (non con i dati mobili, a meno che tu non lo consenta qui sotto). Una volta scaricata, funziona offline.',
@@ -156,6 +161,7 @@ const fa: DataText = {
 	examples: 'جمله‌های نمونه',
 	examplesFrom: 'جمله‌ها از',
 	noExamples: 'هنوز جملهٔ نمونه‌ای برای این واژه نیست.',
+	examplesFailed: 'جمله‌های نمونه بارگذاری نشدند. اتصال را بررسی کنید و دوباره تلاش کنید.',
 	downloadsTitle: 'فرهنگ‌های روی این دستگاه',
 	downloadsIntro:
 		'هر زبان نخستین بار که آن را به کار ببرید بارگیری می‌شود: اول پرکاربردترین واژه‌ها، سپس کل فرهنگ در پس‌زمینه (نه با دادهٔ همراه، مگر آنکه پایین اجازه دهید). پس از بارگیری بدون اینترنت هم کار می‌کند.',

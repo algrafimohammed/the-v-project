@@ -29,6 +29,9 @@ def test_data_version_changes_with_data(tmp_path, small_data):
 def test_approve_keeps_other_lines(data_copy):
     path = data_copy / "en" / "links.jsonl"
     before = path.read_text(encoding="utf-8").splitlines()
+    # A decision without a name would stop the next build.
+    assert set_status("en:eye", "needle_eye", "approved", "  ", data_dir=data_copy) == 1
+    assert path.read_text(encoding="utf-8").splitlines() == before
     set_status("en:eye", "needle_eye", "approved", "Mohammed", data_dir=data_copy)
     after = path.read_text(encoding="utf-8").splitlines()
     changed = [i for i, (a, b) in enumerate(zip(before, after)) if a != b]

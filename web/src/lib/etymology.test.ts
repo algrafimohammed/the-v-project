@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { assignKin, formKey, formsOf, languageName, layoutTree, type EtyForm, type EtyStep } from './etymology';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { assignKin, EtymologySource, formKey, formsOf, languageName, layoutTree, type EtyForm, type EtyStep } from './etymology';
 
 const chain = (...forms: [string, string][]): EtyStep[] => {
 	let steps: EtyStep[] = [];
@@ -7,6 +7,41 @@ const chain = (...forms: [string, string][]): EtyStep[] => {
 	return steps;
 };
 const label = (f: EtyForm) => [f.t, f.l];
+
+describe('reading etymologies', () => {
+	afterEach(() => vi.unstubAllGlobals());
+	const manifest = { version: 'v1', words: 1, tb: { count: 1 }, kin: { count: 1 }, gl: { count: 1 } };
+	const from = (answer: () => Response) => {
+		const asked: string[] = [];
+		const source = new EtymologySource(() => '', () => manifest, (async (url: string) => (asked.push(url), answer())) as typeof fetch);
+		return { source, asked };
+	};
+
+	it('says when a tree could not be read, apart from having none, and asks again the next time', async () => {
+		let up = false;
+		const { source, asked } = from(() => (up ? new Response(JSON.stringify({ 'en:eye': [{ p: ['noun'], e: [] }] })) : new Response('no', { status: 503 })));
+		await expect(source.trees('en:eye')).rejects.toThrow();
+		// What only adds to a tree is left out instead.
+		expect(await source.kin('x|y')).toEqual([]);
+		expect(await source.meanings('x|y')).toBeUndefined();
+		expect(await source.names()).toEqual({});
+		up = true;
+		expect(await source.trees('en:eye')).toHaveLength(1);
+		expect(await source.trees('en:other')).toEqual([]);
+		expect(asked.filter((x) => x.includes('/tb/'))).toHaveLength(2);
+	});
+
+	it('reads trees early, once, and not for someone saving data', async () => {
+		const { source, asked } = from(() => new Response('{}'));
+		vi.stubGlobal('navigator', { connection: { saveData: true } });
+		source.early(['en:eye']);
+		expect(asked).toHaveLength(0);
+		vi.stubGlobal('navigator', {});
+		source.early(['en:eye', 'en:ear']);
+		await source.trees('en:eye');
+		expect(asked).toHaveLength(1);
+	});
+});
 
 describe('etymology tree layout', () => {
 	const tree = { p: ['noun'], e: chain(['ota', 'مغازه'], ['gkm', 'μαγαζίον'], ['vec', 'magazén'], ['ar', 'مَخَازِن']) };

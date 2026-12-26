@@ -49,10 +49,13 @@
 		}
 		const items = [...row.querySelectorAll<HTMLElement>('[data-opt]')];
 		// Where it would sit: after every option of the lines above the pointer, and those of its own line whose middle is before it.
+		// The options' own places are measured from what holds the row, so the pointer is too: the hint above moves the row down in it.
 		const box = row.getBoundingClientRect();
-		const x = ev.clientX - box.left;
+		const own = items[0]?.offsetParent === row;
+		const x = ev.clientX - box.left + (own ? 0 : row.offsetLeft);
+		const y = ev.clientY - box.top + (own ? 0 : row.offsetTop);
 		const tops = items.map((el) => el.offsetTop);
-		const line = Math.max(...tops.filter((t, i) => t <= ev.clientY - box.top || i === 0));
+		const line = Math.max(...tops.filter((t, i) => t <= y || i === 0));
 		const at = items.filter((el) => el.dataset.opt !== held && (el.offsetTop < line || (el.offsetTop === line && el.offsetLeft + el.offsetWidth / 2 < x))).length;
 		settings.moveQuick(held, at);
 	}

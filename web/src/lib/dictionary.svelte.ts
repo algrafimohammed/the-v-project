@@ -23,7 +23,7 @@ import { prefs } from './prefs.svelte';
 import { EtymologySource } from './etymology';
 import { bucketOf, expandConcept, expandEntry, isUnlinked, langOf, stubEntry, type PackedConcept, type PackedEntry, type WordRecord, type WordRef } from './db/pack';
 import { FILES_AT, type Installed, type Kind, type Req, type Res, type SearchRow, type State } from './db/protocol';
-import { mergeRows, queryKeys } from './db/queries';
+import { forgiven, mergeRows, queryKeys } from './db/queries';
 import { Recent } from './recent';
 import type { Concept, Data, Entry, Manifest, TagCategory } from './types';
 import type { Hit } from './search';
@@ -102,6 +102,10 @@ class Dictionary {
 	private complete = new Set<string>();
 	/** Meanings whose list of words has been read. */
 	private listed = new Set<string>();
+	/** Counts the changes of data: what was read before the last one may be out of date. */
+	private epoch = 0;
+	/** Meanings read before the last change of data: the next reading of one replaces it. */
+	private outdated = new Set<string>();
 	private base = '';
 	private worker: Worker | null = null;
 	/** This browser can run the database worker. The worker itself rests while the page is away. */
@@ -332,12 +336,27 @@ class Dictionary {
 		for (const v of other) this.askedFor.add(v);
 		const now = await this.loadManifest(fetch).catch(() => null);
 		if (!now) return;
+		const versions = (m: Manifest | null) => [m?.concepts?.version, ...LOCALES.map((l) => m?.languages[l]?.version)].join();
+		const changed = versions(now) !== versions(this.manifest);
 		this.manifest = now;
 		for (const l of LOCALES) this.langs[l].stale = this.langs[l].db !== 'none' && !!now.languages[l] && this.langs[l].version !== now.languages[l].version;
+		if (changed) this.renew();
 		this.version++;
 	}
 
+	/** The words' data changed under this page: what it has read is read again. It stays on the screen until then. */
+	private renew() {
+		const words = [...this.complete];
+		const meanings = [...this.listed];
+		this.epoch++;
+		this.complete.clear();
+		this.listed.clear();
+		this.outdated = new Set(Object.keys(this.concepts));
+		void this.ensureEntries(words).then(() => this.ensureConcepts(meanings));
+	}
+
 	private apply(installed: Installed) {
+		const old = LOCALES.filter((l) => this.langs[l].stale);
 		for (const l of LOCALES) {
 			const st = this.langs[l];
 			const best = installed[l]?.[0];
@@ -347,6 +366,8 @@ class Dictionary {
 			st.memory = !!best?.memory;
 			st.stale = !!best && !!want && best.version !== want;
 		}
+		// The newest data took the place of older data that words may have been read from.
+		if (old.some((l) => !this.langs[l].stale)) this.renew();
 	}
 
 	/* ---- Downloads ---- */
@@ -500,9 +521,12 @@ class Dictionary {
 		const old = this.entries.get(id);
 		this.entries.set(id, entry);
 		if (old) {
-			for (const list of this.byConcept.values()) {
+			for (const [concept, list] of this.byConcept) {
 				const i = list.indexOf(old);
-				if (i >= 0) list[i] = entry;
+				if (i < 0) continue;
+				// Newer data can have taken a meaning from the word.
+				if (entry.senses.some((s) => s.concept === concept)) list[i] = entry;
+				else list.splice(i, 1);
 			}
 		}
 		for (const s of entry.senses) {
@@ -515,7 +539,7 @@ class Dictionary {
 	}
 
 	private addConcept(id: string, packed: PackedConcept) {
-		if (!this.concepts[id]) this.concepts[id] = expandConcept(packed);
+		if (!this.concepts[id] || this.outdated.delete(id)) this.concepts[id] = expandConcept(packed);
 	}
 
 	/** The list of words of a meaning; words not read yet stand in as partial words. */
@@ -552,6 +576,7 @@ class Dictionary {
 	async ensureEntries(ids: string[]): Promise<void> {
 		const todo = [...new Set(ids)].filter((id) => !this.complete.has(id) && (LOCALES as readonly string[]).includes(langOf(id)));
 		if (!todo.length) return;
+		const epoch = this.epoch;
 		const byLang = new Map<Lang, string[]>();
 		for (const id of todo) byLang.set(langOf(id), [...(byLang.get(langOf(id)) ?? []), id]);
 		await Promise.all(
@@ -560,7 +585,9 @@ class Dictionary {
 					const found = await this.call<Record<string, string>>('entries', { lang, ids }).catch(() => ({}) as Record<string, string>);
 					const added = Object.entries(found).map(([id, j]) => this.addEntry(id, JSON.parse(j) as PackedEntry));
 					const cids = [...new Set(added.flatMap((e) => e.senses.map((s) => s.concept)).filter((c) => !isUnlinked(c)))];
-					const got = await this.call<{ c: Record<string, string>; q: Record<string, string> }>('concepts', { lang, ids: cids }).catch(() => ({ c: {}, q: {} }));
+					const got = await this.call<{ c: Record<string, string>; q: Record<string, string> }>('concepts', { lang, ids: cids }).catch(() => null);
+					// Their meanings couldn't be read: the site's own files may have the words whole, and if not, the next time asks again.
+					if (!got) return ids;
 					for (const [id, j] of Object.entries(got.c)) this.addConcept(id, JSON.parse(j) as PackedConcept);
 					for (const [id, j] of Object.entries(got.q)) this.addList(id, JSON.parse(j) as WordRef[]);
 					for (const e of added) this.finishLists(e);
@@ -579,6 +606,17 @@ class Dictionary {
 				} else await fromSite(await fromDb(list));
 			})
 		);
+		if (epoch !== this.epoch) {
+			// The data changed meanwhile, and this may be the older one.
+			for (const id of todo) {
+				this.complete.delete(id);
+				for (const x of this.entries.get(id)?.senses ?? []) {
+					this.listed.delete(x.concept);
+					this.outdated.add(x.concept);
+				}
+			}
+			return this.ensureEntries(todo);
+		}
 		this.version++;
 	}
 
@@ -598,11 +636,15 @@ class Dictionary {
 	/** Reads meanings by id from whichever language's data has them. */
 	async ensureConcepts(ids: string[]): Promise<void> {
 		let todo = [...new Set(ids)].filter((id) => !this.listed.has(id) && !isUnlinked(id));
+		if (!todo.length) return;
+		const [asked, epoch] = [todo, this.epoch];
+		/** Something couldn't be read: what is here may not be all, so the next time asks again. */
+		let failed = false;
 		for (const lang of LOCALES) {
 			if (!todo.length) break;
 			if (!this.hasDb(lang) || this.langs[lang].stale) continue;
 			type Got = { c: Record<string, string>; q: Record<string, string> };
-			const got = await this.call<Got>('concepts', { lang, ids: todo }).catch((): Got => ({ c: {}, q: {} }));
+			const got = await this.call<Got>('concepts', { lang, ids: todo }).catch((): Got => ((failed = true), { c: {}, q: {} }));
 			for (const [id, j] of Object.entries(got.c)) this.addConcept(id, JSON.parse(j) as PackedConcept);
 			for (const [id, j] of Object.entries(got.q)) this.addList(id, JSON.parse(j) as WordRef[]);
 			for (const id of Object.keys(got.c)) if (!this.byConcept.has(id)) this.byConcept.set(id, []);
@@ -614,7 +656,7 @@ class Dictionary {
 			await Promise.all(
 				todo.map(async (id) => {
 					const url = `${this.base}/data/concepts/${cm.version}/cb/${bucketOf(id, cm.cb.count)}.json`;
-					const got: Record<string, unknown> = await this.file(url).catch(() => ({}));
+					const got: Record<string, unknown> = await this.file(url).catch(() => ((failed = true), {}));
 					const rec = got[id] as { c: PackedConcept; q: WordRef[] } | undefined;
 					if (!rec) return;
 					this.addConcept(id, rec.c);
@@ -628,7 +670,7 @@ class Dictionary {
 			if (!todo.length) break;
 			if (!this.hasDb(lang) || !this.langs[lang].stale) continue;
 			type Got = { c: Record<string, string>; q: Record<string, string> };
-			const got = await this.call<Got>('concepts', { lang, ids: todo }).catch((): Got => ({ c: {}, q: {} }));
+			const got = await this.call<Got>('concepts', { lang, ids: todo }).catch((): Got => ((failed = true), { c: {}, q: {} }));
 			for (const [id, j] of Object.entries(got.c)) this.addConcept(id, JSON.parse(j) as PackedConcept);
 			for (const [id, j] of Object.entries(got.q)) this.addList(id, JSON.parse(j) as WordRef[]);
 			todo = todo.filter((id) => !got.c[id] || !this.listed.has(id));
@@ -638,8 +680,15 @@ class Dictionary {
 			const holders = [...this.entries.values()].filter((e) => !e.partial && e.senses.some((s) => s.concept === id));
 			if (holders.length && this.concepts[id]) {
 				this.byConcept.set(id, holders);
-				this.listed.add(id);
+				if (!failed) this.listed.add(id);
 			}
+		}
+		if (epoch !== this.epoch) {
+			for (const id of asked) {
+				this.listed.delete(id);
+				this.outdated.add(id);
+			}
+			return this.ensureConcepts(asked);
 		}
 		this.version++;
 	}
@@ -661,20 +710,25 @@ class Dictionary {
 	/**
 	 * Finds words in `langs` by any of their keys (lemma, forms, transliteration). Searches the
 	 * downloaded data of each language, and looks the whole query up in the per-word files of
-	 * languages not fully downloaded, so an exact word is always found.
+	 * languages not fully downloaded, or downloaded before the site's newest data, so an exact
+	 * word is always found. When no language has anything, words a typing mistake or two away:
+	 * `guess` is asked before each of those steps, and can say no (the person has typed on, say).
 	 */
-	async search(query: string, langs: readonly Lang[] = LOCALES, limit = 8): Promise<Found> {
+	async search(query: string, langs: readonly Lang[] = LOCALES, limit = 8, guess: (mistakes: 1 | 2) => boolean | Promise<boolean> = () => true): Promise<Found> {
 		const queries = queryKeys(compactKey(query));
 		if (!queries.length) return { hits: [], missed: false };
+		const epoch = this.epoch;
 		const rows: (SearchRow & { lang: Lang; rec?: WordRecord })[] = [];
 		let missed = false;
+		const ask = async (lang: Lang, off: 0 | 1 | 2) => {
+			const got = await this.call<SearchRow[]>('search', { lang, queries, limit, off }).catch(() => [] as SearchRow[]);
+			rows.push(...got.map((r) => ({ ...r, lang })));
+		};
 		await Promise.all(
 			langs.map(async (lang) => {
-				if (this.hasDb(lang)) {
-					const got = await this.call<SearchRow[]>('search', { lang, queries, limit }).catch(() => [] as SearchRow[]);
-					rows.push(...got.map((r) => ({ ...r, lang })));
-				}
-				if (this.langs[lang].db !== 'full') {
+				if (this.hasDb(lang)) await ask(lang, 0);
+				// A whole dictionary older than the site's may lack its newest words.
+				if (this.langs[lang].db !== 'full' || this.langs[lang].stale) {
 					const ids = new Set<string>();
 					for (const qq of queries) for (const id of (await this.bucket<string[]>(lang, 'kb', qq, () => (missed = true))) ?? []) ids.add(id);
 					// These lists hold the most common words first.
@@ -689,9 +743,15 @@ class Dictionary {
 				}
 			})
 		);
+		for (const off of [1, 2] as const) {
+			if (rows.length || forgiven(queries[0].length) < off || !langs.some((l) => this.hasDb(l)) || !(await guess(off))) break;
+			await Promise.all(langs.filter((l) => this.hasDb(l)).map((l) => ask(l, off)));
+		}
 		// Start each language's download only after this search has its answer,
 		// so the first results never wait behind it.
 		for (const l of langs) this.use(l);
+		// The data changed meanwhile: these rows may be the older ones.
+		if (epoch !== this.epoch) return this.search(query, langs, limit, guess);
 		const top = mergeRows(rows, limit);
 		const hits: Hit[] = [];
 		const firstConcepts = new Map<Lang, string[]>();
@@ -777,10 +837,13 @@ class Dictionary {
 		return this.call<number>('countConcepts', {}).catch(() => 0);
 	}
 
-	/** Example sentences for a word (Tatoeba), downloaded when first asked for. */
+	/** Example sentences for a word (Tatoeba), downloaded when first asked for. Throws when they can't be reached: that is not having none. */
 	async examples(entry: Entry): Promise<Example[]> {
 		if (!entry.ex) return [];
-		return (await this.bucket<Example[]>(entry.lang, 'xb', entry.id)) ?? [];
+		let failed = false;
+		const got = await this.bucket<Example[]>(entry.lang, 'xb', entry.id, () => (failed = true));
+		if (failed) throw new Error('the example sentences could not be read');
+		return got ?? [];
 	}
 }
 
