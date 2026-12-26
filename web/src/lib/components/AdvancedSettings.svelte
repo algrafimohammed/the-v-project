@@ -128,9 +128,9 @@
 			<span class="name">{optName(o)}</span>
 			<input type="checkbox" role="switch" class="switch" checked={settings[o]} onchange={(e) => settings.set(o, e.currentTarget.checked)} aria-describedby="help-{o}" />
 		</label>
-		<p class="help" id="help-{o}">{optHelp(o)}</p>
+		<p class="help" id="help-{o}">{optHelp(o)}{#if settings.ofItem(o)}{' '}<strong class="item-only">{m.itemOnly}</strong>{/if}</p>
 		<label class="pin">
-			<input type="checkbox" checked={settings.quick.includes(o)} onchange={(e) => settings.setQuick(o, e.currentTarget.checked)} />
+			<input type="checkbox" checked={settings.onScreen.includes(o)} onchange={(e) => settings.setQuick(o, e.currentTarget.checked)} />
 			<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
 			<span>{m.addToScreen}</span>
 		</label>
@@ -606,6 +606,10 @@
 	/* The list above opens it; a file button of its own would say the same thing twice. */
 	.file {
 		display: none;
+	}
+	.item-only {
+		color: var(--text);
+		font-weight: 600;
 	}
 	.help.small {
 		flex: none;

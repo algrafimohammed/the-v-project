@@ -5,6 +5,7 @@
  */
 import type { Screen } from './board';
 import { nowIds } from './ids';
+import type { ItemSettings } from './settings.svelte';
 import { keep } from './tabstore';
 
 export type SavedType = 'diagram' | 'canvas' | 'element' | 'etymology';
@@ -27,6 +28,8 @@ export interface SavedItem {
 	/** A note's text, or an etymology tree as the person left it. */
 	text?: string;
 	ety?: unknown;
+	/** The settings it was made with, which it opens with. Items saved before they were kept open with the person's own. */
+	settings?: ItemSettings;
 	/** A small picture of a diagram or canvas, for the grid on the Saved screen. */
 	preview?: SavedPreview;
 	at: string;

@@ -58,7 +58,7 @@
 	import CanvasCard from './CanvasCard.svelte';
 	import EtymologyTree from './EtymologyTree.svelte';
 	import type { EtyState } from '#lib/etymology.ts';
-	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings, type ItemSettings } from '#lib/settings.svelte.ts';
 	import { saved, type SavedItem, type SavedPreview } from '#lib/saved.svelte.ts';
 	import Gloss from './Gloss.svelte';
 	import ListView, { type ListDiagram } from './ListView.svelte';
@@ -198,7 +198,23 @@
 
 	const RARE = new Set([...RARE_KEYS, ...OLD_KEYS]);
 	/** Old and dead uses when Advanced settings hide them. */
-	const hiddenNow = $derived(new Set([...(settings.hideOld ? OLD_KEYS : []), ...(settings.hideOffensive ? OFFENSIVE_KEYS : [])]));
+	const hiddenNow = $derived(new Set([...(settings.hideOld ? OLD_KEYS : []), ...(settings.hideOffensive && !editing ? OFFENSIVE_KEYS : [])]));
+	/**
+	 * A saved item opened on its own screen shows everything it was made with, so there "Hide offensive words"
+	 * covers such meanings where they are instead of leaving them out. A press shows one; the button above, all.
+	 */
+	const covering = $derived(!!editing && settings.hideOffensive);
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
+	/** Meanings the person had shown, and whether all are. */
+	let uncovered = $state.raw(new Set<string>());
+	let uncoverAll = $state(false);
+	const offends = (senses: (Sense | undefined)[]) => senses.some((s) => !!s && isHidden(s, OFFENSIVE));
+	const covers = (concept: string, senses: (Sense | undefined)[]) => covering && !uncoverAll && !uncovered.has(concept) && offends(senses);
+	const uncover = (concept: string) => (uncovered = new Set([...uncovered, concept]));
+	function toggleCovers() {
+		uncoverAll = !uncoverAll;
+		uncovered = new Set();
+	}
 	/** Meanings left by the filter: only the picked tags, and no old ones when those are hidden. */
 	const shows = (s: Sense) => !isHidden(s, hiddenNow) && !(dropRare && isHidden(s, RARE)) && (filterMode === 'hide' ? lacksPicked(s, picked) : matchesPicked(s, picked));
 	const visibleSenses = (e: Entry) => e.senses.filter(shows);
@@ -432,7 +448,7 @@
 	}
 	/** Whether anything changed since the canvas opened or was last saved. */
 	export function hasChanges(): boolean {
-		return current !== null && savedSig !== current;
+		return (current !== null && savedSig !== current) || (!!editing && settings.itemChanged);
 	}
 
 	/** A small picture of the canvas for the Saved screen: each circle with its name, and the notes, shapes and trees. */
@@ -459,7 +475,9 @@
 	let applying = false;
 	/** The canvas as it was when it was last saved to the Saved screen; the save button shows it is saved until it changes. */
 	let savedSig = $state<string | null>(null);
-	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone);
+	/** The settings the canvas was last saved with: with others it isn't saved as it is now. */
+	let savedWith = $state.raw<ItemSettings>({});
+	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone && (editing ? !settings.itemChanged : settings.match(savedWith)));
 	const HISTORY = 100;
 
 	/** Which words and meanings a kept canvas has, whatever their places. */
@@ -1116,6 +1134,7 @@
 				pockets = acr.pockets.map((pk) => ({
 					key: pk.concept,
 					concept: pk.concept,
+					sense: pk.sense,
 					gloss: gloss(pk.concept),
 					glang: glossLang(pk.concept),
 					marks: glossMarks(pk.concept),
@@ -1745,7 +1764,8 @@
 		lang: e.ety.lang,
 		screen: 'canvas' as const,
 		query: `?ety=${encodeURIComponent(e.ety.word)}`,
-		ety: $state.snapshot(e.ety)
+		ety: $state.snapshot(e.ety),
+		settings: settings.forItem()
 	});
 	function saveEty(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
@@ -1761,7 +1781,8 @@
 		title: (e.text ?? '').trim().split('\n')[0].slice(0, 80),
 		screen: 'canvas' as const,
 		query: '',
-		text: e.text ?? ''
+		text: e.text ?? '',
+		settings: settings.forItem()
 	});
 	function saveNote(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
@@ -1782,7 +1803,8 @@
 		const title = circles.map(circleName).filter(Boolean).join(' · ') || titles[screen];
 		save();
 		const sig = current ?? snapshot();
-		const item = saved.add({ type: screen === 'canvas' ? 'canvas' : 'diagram', title, screen, query: boardQuery(circles), layout: prefs.layout(store), sig, preview: previewOf() });
+		const item = saved.add({ type: screen === 'canvas' ? 'canvas' : 'diagram', title, screen, query: boardQuery(circles), layout: prefs.layout(store), sig, settings: settings.forItem(), preview: previewOf() });
+		savedWith = item.settings ?? {};
 		savedFrom = item.id;
 		savedSig = sig;
 		prefs.setJSON(`saved-sig:${store}`, { sig, id: item.id });
@@ -1792,7 +1814,9 @@
 	let savedFrom = $state<string | undefined>(undefined);
 	onMount(() => {
 		const s = prefs.getJSON<{ sig: string; id: string }>(`saved-sig:${store}`);
-		if (s && saved.items.some((x) => x.id === s.id)) {
+		const item = s && saved.items.find((x) => x.id === s.id);
+		if (s && item) {
+			savedWith = item.settings ?? {};
 			savedSig = s.sig;
 			savedFrom = s.id;
 		}
@@ -1819,6 +1843,7 @@
 			query: boardQuery(cs),
 			// Their sizes too: some meanings may be left out here that show where the group is opened.
 			layout: { circles: $state.snapshot(cs), lastUid: cs.at(-1)?.uid ?? null, extras: $state.snapshot(ex), moves, r0: Object.fromEntries(Object.entries(radiiNow()).filter(([u]) => ids.has(u))) },
+			settings: settings.forItem(),
 			preview: {
 				c: geo.filter((c) => ids.has(c.uid)).map((c) => {
 					const it = cs.find((x) => x.uid === c.uid);
@@ -1831,11 +1856,11 @@
 	}
 
 	function saveWord(e: Entry) {
-		saved.add({ type: 'element', kind: 'word', title: displayLemma(e), lang: e.lang, screen: 'compare', query: boardQuery([{ kind: 'w', id: e.id }]) });
+		saved.add({ type: 'element', kind: 'word', title: displayLemma(e), lang: e.lang, screen: 'compare', query: boardQuery([{ kind: 'w', id: e.id }]), settings: settings.forItem() });
 		say(m.savedIt);
 	}
 	function saveMeaning(concept: string) {
-		saved.add({ type: 'element', kind: 'meaning', title: gloss(concept), screen: 'meaning', query: boardQuery([{ kind: 'c', id: concept }]) });
+		saved.add({ type: 'element', kind: 'meaning', title: gloss(concept), screen: 'meaning', query: boardQuery([{ kind: 'c', id: concept }]), settings: settings.forItem() });
 		say(m.savedIt);
 	}
 
@@ -2424,7 +2449,7 @@
 			const c = circles.find((x) => x.uid === id.slice(2));
 			if (!c) return null;
 			// One word for each language, so the card stays short.
-			const words = (shapes.get(c.uid)?.words ?? []).filter((e, i, all) => all.findIndex((x) => x.lang === e.lang) === i);
+			const words = (shapes.get(c.uid)?.words ?? []).filter((e) => !covers(c.id, [e.senses.find((s) => s.concept === c.id)])).filter((e, i, all) => all.findIndex((x) => x.lang === e.lang) === i);
 			return { concept: c.id, sides: words.map((e) => ({ entry: e, sense: e.senses.find((s) => s.concept === c.id)! })), link: false };
 		}
 		return null;
@@ -2729,6 +2754,18 @@
 
 	const allSenses = $derived(circles.filter((c) => c.kind !== 'c').flatMap((c) => entryOf(c)?.senses ?? []));
 	const filterKeys = $derived(data ? keysInUse(data, allSenses) : null);
+	/** Whether an offensive meaning is on this item's canvas, covered or shown: the button for all of them is there then. */
+	const anyCovered = $derived(
+		covering &&
+			!!data &&
+			(offends(allSenses) ||
+				circles.some((c) =>
+					c.kind === 'c'
+						? (shapes.get(c.uid)?.words ?? []).some((e) => offends([e.senses.find((s) => s.concept === c.id)]))
+						: c.kind === 'a' && (shapes.get(c.uid)?.acr?.pockets ?? []).some((p) => p.words.some((e) => offends([e.senses.find((s) => s.concept === p.concept)])))
+				) ||
+				cardItems.some((e) => e.card.k === 'meaning' && (e.card.words ?? []).some((id) => offends([data.entries.get(id)?.senses.find((s) => s.concept === e.card.id)]))))
+	);
 	const hiddenCount = $derived(allSenses.filter((s) => !shows(s)).length);
 
 	function toggleTag(key: string) {
@@ -2924,6 +2961,8 @@
 			langs={prefs.shown(LOCALES)}
 			source={etySource}
 			glossOf={glossTextOf}
+			{covers}
+			onuncover={uncover}
 			{meaningHref}
 			onmeaning={(id) => ((listMode = false), addMeaning(id))}
 			onback={closeList}
@@ -2937,6 +2976,8 @@
 					origins={drawn.origins}
 					links={drawn.links}
 					{lod}
+					{covers}
+					onuncover={uncover}
 					onbubble={openBubble}
 					{locale}
 					active={card.active}
@@ -3018,6 +3059,8 @@
 							label={cardName(e.card)}
 							linkState={linkStateOf(e.uid)}
 							onchange={changeExtra}
+							{covers}
+							onuncover={uncover}
 							onreach={(el) => plane?.reveal(el)}
 							onmeasure={measureCard}
 							oncommit={commitExtra}
@@ -3190,6 +3233,14 @@
 					</svg>
 					<span class="lbl">{m.listShort}</span>
 				</button>{/if}
+				{#if anyCovered}<button type="button" class="ctl icon" aria-pressed={uncoverAll} title={m.showCovered} onclick={toggleCovers}>
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+						<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+						<circle cx="12" cy="12" r="2.8" fill="currentColor" />
+						{#if !uncoverAll}<path d="M4 20L20 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />{/if}
+					</svg>
+					<span class="lbl">{m.showCovered}</span>
+				</button>{/if}
 				{#if circles.some((c) => c.kind !== 'c')}
 					<div class="filter-wrap">
 						<button
@@ -3329,13 +3380,13 @@
 					{#each marksHere as mk (mk)}<span><Marker kind={mk} {locale} quiet /> {m.markers[mk].label}</span>{/each}
 				</p>
 			{/if}
-			{#if look.quickPlace !== 'center'}<QuickBar {locale} />{/if}
+			{#if look.quickPlace !== 'center'}<QuickBar {locale} raised={!!editing} />{/if}
 			{#if look.navLevel !== 'none'}<ZoomBar {locale} k={settledK} onzoom={(f) => plane?.zoomBy(f)} onfit={() => plane?.fit()} />{/if}
 		</div>
 	{/if}
 
 	{#if !listMode && look.quickPlace === 'center'}
-		<div class="quick-center"><QuickBar {locale} /></div>
+		<div class="quick-center"><QuickBar {locale} raised={!!editing} /></div>
 	{/if}
 
 	{#if linkPick}

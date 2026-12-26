@@ -8,6 +8,7 @@
 	import { PATHS, type Screen } from '#lib/board.ts';
 	import { prefs, type StoreKey } from '#lib/prefs.svelte.ts';
 	import { newId, saved, sortItems, type SavedItem, type SavedType, type SortOrder } from '#lib/saved.svelte.ts';
+	import { settings, type ItemSettings } from '#lib/settings.svelte.ts';
 	import { EXTRA_SIZE } from '#lib/components/Extras.svelte';
 	import Board from '#lib/components/Board.svelte';
 	import SavedThumb from '#lib/components/SavedThumb.svelte';
@@ -38,6 +39,8 @@
 
 	onMount(() => {
 		prefs.load();
+		// Before the items: one that is open puts its own settings over these.
+		settings.load();
 		saved.load();
 		const first = TABS.find((x) => saved.of(x).length);
 		if (first) tab = first;
@@ -90,7 +93,7 @@
 	let laidOut = $state<string | null>(null);
 	/** What the item held when it was laid out or last saved here: anything else in it now comes from another tab. */
 	let based = '';
-	const contentOf = (x: SavedItem) => JSON.stringify([x.query, x.layout, x.text, x.ety]);
+	const contentOf = (x: SavedItem) => JSON.stringify([x.query, x.layout, x.text, x.ety, x.settings]);
 	/** While the open item is being laid out again. */
 	let again = false;
 	let own: SavedItem | null = null;
@@ -98,18 +101,27 @@
 		saved.held = own = $state.snapshot(x) as SavedItem;
 		based = contentOf(x);
 	}
+	/** This page's opening of an item's settings; none for an item saved without them, which opens with the person's own. */
+	let turn = 0;
+	function useSettings(x: SavedItem, now: ItemSettings | null = null) {
+		settings.leaveItem(turn);
+		if (x.settings) turn = settings.openItem(prefs.settingsKey(storeOf(x.id)), x.settings, now);
+	}
+	/** Whether the open item changed since it was opened or saved: what is on it, or its settings. */
+	const changed = () => !!board?.hasChanges();
 	const MARK = 'saved-open';
 	$effect.pre(() => {
 		const x = openItem;
 		untrack(() => {
 			if (!x) {
 				laidOut = saved.held = null;
+				settings.leaveItem(turn);
 				return;
 			}
 			if (again) return;
 			if (laidOut === x.id) {
 				// Another tab saved changes to it, and there are none here: it shows as it is now.
-				if (!gone && contentOf(x) !== based && !board?.hasChanges()) layOutAgain(x);
+				if (!gone && contentOf(x) !== based && !changed()) layOutAgain(x);
 				return;
 			}
 			if (saved.twice && x.title !== `${saved.twice} (2)`) saved.twice = '';
@@ -120,7 +132,10 @@
 			} catch {
 				/* private mode: laid out afresh */
 			}
-			if (here !== x.id || !prefs.layout(storeOf(x.id))) layOut(x);
+			if (here !== x.id || !prefs.layout(storeOf(x.id))) {
+				layOut(x);
+				useSettings(x);
+			} else useSettings(x, prefs.getJSON<ItemSettings>(prefs.settingsKey(storeOf(x.id))) ?? x.settings);
 			holdOpen(x);
 			laidOut = x.id;
 		});
@@ -131,13 +146,17 @@
 		laidOut = null;
 		await tick();
 		layOut(x);
+		useSettings(x);
 		holdOpen(x);
 		await goto(editHref(x), { replace: true, reset: false });
 		again = false;
 		if (openId === x.id) laidOut = x.id;
 	}
 	// Opening an item makes this page again (it becomes a canvas): the new one may hold it by now.
-	onDestroy(() => own && saved.held === own && (saved.held = null));
+	onDestroy(() => {
+		if (own && saved.held === own) saved.held = null;
+		settings.leaveItem(turn);
+	});
 
 	/** Writes the open canvas back to the item. If another tab changed it too, this one is kept beside it: the new item's address. */
 	function keepChanges(): string | undefined {
@@ -151,6 +170,7 @@
 			layout: st.layout,
 			sig: st.sig,
 			preview: st.preview,
+			settings: settings.forItem(),
 			...(openItem.type === 'etymology' && st.ety ? { ety: st.ety } : {}),
 			...(openItem.kind === 'note' ? { text: st.text ?? '' } : {})
 		};
@@ -162,7 +182,11 @@
 			return editHref(copy);
 		} else saved.update(openItem.id, now);
 		const x = saved.get(openItem.id);
-		if (x) holdOpen(x);
+		if (!x) return;
+		holdOpen(x);
+		// One saved before items had settings has the person's now.
+		if (settings.ofItem('bubbles')) settings.keptItem();
+		else useSettings(x);
 	}
 	/** The board's own Save button: the person goes on working on what was saved. */
 	async function saveOpen() {
@@ -183,7 +207,7 @@
 	const listHref = () => `${base}/${locale}/saved/`;
 	beforeNavigate((nav) => {
 		if (nav.to?.url.pathname !== page.url.pathname) saved.twice = '';
-		if (leaving || !openItem || !board?.hasChanges()) return;
+		if (leaving || !openItem || !changed()) return;
 		const to = nav.to?.url;
 		// Moving within the item's own screen (a circle added, Back inside it) isn't leaving it.
 		if (to && to.pathname === page.url.pathname && to.searchParams.get('open') === openId) return;
@@ -202,12 +226,13 @@
 		leaving = true;
 		await goto(to);
 		leaving = false;
-		if (id && id !== openId) prefs.forget(storeOf(id));
+		// From the address itself: this page may be gone by now, and what it works out no longer follows.
+		if (id && id !== page.url.searchParams.get('open')) prefs.forget(storeOf(id));
 	}
 	/** Leaves for another place, asking first if the item changed. */
 	function leaveFor(to: () => string) {
 		pending = to;
-		if (board?.hasChanges()) ask?.showModal();
+		if (changed()) ask?.showModal();
 		else leave('discard');
 	}
 	const back = () => leaveFor(listHref);

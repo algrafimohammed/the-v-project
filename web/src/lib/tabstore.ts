@@ -23,8 +23,8 @@ const TAB = 'tab:';
 const CALL = 'tabs-call';
 /** The most closed tabs whose canvases are kept. */
 const KEEP = 8;
-/** Kept per tab: each screen's circles, places, example and what it was saved as. */
-const CANVAS = /^(screen|layout|example|saved-sig):|^compare-layout$/;
+/** Kept per tab: each screen's circles, places, example and what it was saved as, and an open item's settings. */
+const CANVAS = /^(screen|layout|example|saved-sig|settings):|^compare-layout$/;
 /** A saved item's canvas while it is open: of no use to a new tab. */
 const ITEM = /^[a-z-]+:saved:/;
 

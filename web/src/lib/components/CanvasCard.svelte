@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Locale } from '#lib/i18n.ts';
+	import { t, type Locale } from '#lib/i18n.ts';
 	import type { Data, Entry, Sense } from '#lib/types.ts';
 	import type { Extra } from './Extras.svelte';
 	import type { CardItem } from '#lib/cards.svelte.ts';
@@ -18,6 +18,8 @@
 		k,
 		front = false,
 		label,
+		covers = () => false,
+		onuncover = () => {},
 		linkState,
 		onreach,
 		onchange,
@@ -47,6 +49,9 @@
 		/** The card pressed last lies over the others. */
 		front?: boolean;
 		label: string;
+		/** Whether its meaning is covered: a press shows the card. */
+		covers?: (concept: string, senses: (Sense | undefined)[]) => boolean;
+		onuncover?: (concept: string) => void;
 		linkState: 'none' | 'linked' | 'picked';
 		/** Something in it took the focus. */
 		onreach: (el: Element) => void;
@@ -70,6 +75,7 @@
 		onwords: (concept: string) => void;
 	} = $props();
 
+	const m = $derived(t(locale));
 	const c = $derived(e.card);
 	const entry = $derived(c.k === 'word' ? data.entries.get(c.id) : undefined);
 	const sides = $derived(
@@ -81,6 +87,12 @@
 				})
 			: []
 	);
+
+	/** The meaning it is about, or that its word was opened for, while that is covered. */
+	const hid = $derived.by(() => {
+		if (c.k === 'meaning') return covers(c.id, sides.map((x) => x.sense)) ? c.id : null;
+		return c.c && covers(c.c, [entry?.senses.find((s) => s.concept === c.c)]) ? c.c : null;
+	});
 
 	let node: HTMLElement | null = $state(null);
 	let shell: { focus: () => void } | undefined = $state();
@@ -118,7 +130,9 @@
 
 <!-- What Tab reaches comes into view; its title takes the focus only as the card opens, which shows it whole. -->
 <div class="card-host" class:front data-pick="x:{e.uid}" onfocusin={(ev) => (ev.target as Element).matches('.hc-title') || onreach(ev.target as Element)} style="transform: translate({e.x}px, {e.y}px) scale({c.s})">
-	{#if c.k === 'meaning' && data.concepts[c.id]}
+	{#if hid}
+		<div class="hcard world wait" style="width: {c.w}px" data-no-pan role="group" aria-label={m.covered}><p><button type="button" class="btn" title={m.coveredHelp} aria-label={m.coveredHelp} onclick={() => onuncover(hid)}>{m.covered}</button></p></div>
+	{:else if c.k === 'meaning' && data.concepts[c.id]}
 		<MeaningCard
 			bind:this={shell}
 			bind:card={node}

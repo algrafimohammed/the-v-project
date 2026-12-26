@@ -1,0 +1,246 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+/** A saved item opens with the settings it was made with, over the person's own, which stay as they are. */
+
+const item = (id: string, word: string, settings?: Record<string, boolean>) => ({
+	id,
+	type: 'diagram',
+	title: word,
+	screen: 'compare',
+	query: `?w=en%3A${word}`,
+	at: '2026-12-26T00:00:00Z',
+	layout: { circles: [{ uid: 'c1', kind: 'w', id: `en:${word}`, x: 0, y: 0, s: 1 }], lastUid: 'c1', extras: [] },
+	...(settings ? { settings } : {})
+});
+/** What a device holds before the page opens; a reload finds what the page has written since. */
+async function device(page: Page, items: unknown[], own: Record<string, unknown> = {}) {
+	await page.addInitScript(
+		([items, own]) => {
+			if (localStorage.getItem('saved-items')) return;
+			localStorage.setItem('saved-items', JSON.stringify(items));
+			localStorage.setItem('advanced-settings', JSON.stringify({ v: 2, ...(own as object) }));
+		},
+		[items, own]
+	);
+}
+const ownSettings = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('advanced-settings')!));
+const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('saved-items')!));
+const quick = (page: Page) => page.getByRole('group', { name: 'Quick settings' });
+const ipa = (page: Page) => quick(page).getByRole('button', { name: 'IPA under each word', exact: true });
+const back = (page: Page) => page.getByRole('button', { name: 'Back to Saved' });
+const ready = (page: Page) => expect(page.locator('.bigword').first()).toBeVisible();
+
+test('an item opens with its own settings, those that differ are on the screen, and the person’s own come back', async ({ page }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true, bubbles: true, hideOld: true })], { quick: ['hideOld'], hideOld: true });
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await expect(page.locator('.c-ipa').first()).toBeVisible();
+	// IPA differs from the person's own and joins the row, marked; "Hide old" is the same in both.
+	await expect(page.locator('.quick [data-opt]')).toHaveCount(2);
+	await expect(ipa(page)).toHaveAttribute('aria-pressed', 'true');
+	await expect(ipa(page)).toHaveClass(/differs/);
+	await expect(page.locator('.q-btn.differs')).toHaveCount(1);
+	await expect(page.locator('.quick-hint')).toContainText('Yours come back when you leave');
+	expect(await ownSettings(page)).toEqual({ v: 2, quick: ['hideOld'], hideOld: true });
+	await back(page).click();
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+	expect(await ownSettings(page)).toEqual({ v: 2, quick: ['hideOld'], hideOld: true });
+	// The person's own canvas: no IPA, and only their own option on the screen.
+	await page.goto('/en/?w=en%3Apig');
+	await ready(page);
+	await expect(page.locator('.c-ipa')).toHaveCount(0);
+	await expect(page.locator('.quick [data-opt]')).toHaveCount(1);
+});
+
+test('a setting changed in an open item is the item’s: leaving asks, saving keeps it, and a reload does not lose it', async ({ page }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true })]);
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await expect(page.locator('.controls').getByRole('button', { name: 'Saved' })).toHaveAttribute('aria-pressed', 'true');
+	await ipa(page).click();
+	await expect(page.locator('.c-ipa')).toHaveCount(0);
+	// The same as the person's own now, and still there to be changed back.
+	await expect(ipa(page)).not.toHaveClass(/differs/);
+	await page.reload();
+	await ready(page);
+	await expect(page.locator('.c-ipa')).toHaveCount(0);
+	await back(page).click();
+	const ask = page.getByRole('dialog');
+	await expect(ask).toBeVisible();
+	await ask.getByRole('button', { name: 'Save changes' }).click();
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+	expect((await stored(page))[0].settings.ipaUnder).toBe(false);
+	expect((await ownSettings(page)).ipaUnder).toBeUndefined();
+});
+
+test('leaving a changed setting out puts nothing into the item or the person’s settings', async ({ page }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true })]);
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await ipa(page).click();
+	await back(page).click();
+	await page.getByRole('dialog').getByRole('button', { name: 'Discard' }).click();
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+	expect((await stored(page))[0].settings).toEqual({ ipaUnder: true });
+	await page.locator('.tile-link').first().click();
+	await ready(page);
+	await expect(page.locator('.c-ipa').first()).toBeVisible();
+});
+
+test('changes to an open item’s canvas that were discarded are gone when it is opened again', async ({ page }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true })]);
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	const circle = page.locator('.circle');
+	const size = () => circle.evaluate((e) => (e as HTMLElement).style.width);
+	const was = await size();
+	await page.locator('.knob').focus();
+	await page.keyboard.press('PageUp');
+	await expect.poll(size).not.toBe(was);
+	await back(page).click();
+	await page.getByRole('dialog').getByRole('button', { name: 'Discard' }).click();
+	await page.locator('.tile-link').first().click();
+	await ready(page);
+	await expect.poll(size).toBe(was);
+});
+
+test('an item saved before items had settings opens with the person’s own, and changes them as before', async ({ page }) => {
+	await device(page, [item('s1', 'pig')], { quick: ['ipaUnder'], ipaUnder: true });
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await expect(page.locator('.c-ipa').first()).toBeVisible();
+	await expect(page.locator('.q-btn.differs')).toHaveCount(0);
+	await expect(page.locator('.quick-hint')).toHaveCount(0);
+	await ipa(page).click();
+	expect((await ownSettings(page)).ipaUnder).toBe(false);
+	await back(page).click();
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+});
+
+test('a diagram is saved with the settings in use, and with others it is no longer saved as it is', async ({ page }) => {
+	await device(page, [], { quick: ['ipaUnder'], ipaUnder: true });
+	await page.goto('/en/?w=en%3Apig');
+	await ready(page);
+	const save = page.locator('.controls').getByRole('button', { name: /^Save this diagram$|^Saved/ });
+	await save.click();
+	await expect(save).toHaveAttribute('aria-pressed', 'true');
+	const kept = (await stored(page))[0].settings;
+	expect(kept).toMatchObject({ ipaUnder: true, bubbles: true });
+	expect(kept).not.toHaveProperty('hideOffensive');
+	await ipa(page).click();
+	await expect(save).toHaveAttribute('aria-pressed', 'false');
+	await save.click();
+	expect(await stored(page)).toHaveLength(1);
+	expect((await stored(page))[0].settings.ipaUnder).toBe(false);
+});
+
+test('opening an item in one tab leaves the settings of another tab alone', async ({ context }) => {
+	const a = await context.newPage();
+	await device(a, [item('s1', 'pig', { ipaUnder: true })], { quick: ['ipaUnder'] });
+	await a.goto('/en/?w=en%3Apig');
+	await ready(a);
+	const b = await context.newPage();
+	await b.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(b);
+	await expect(b.locator('.c-ipa').first()).toBeVisible();
+	await expect(a.locator('.c-ipa')).toHaveCount(0);
+	// Changed in the item: the other tab doesn't follow. Changed in the other tab: the item keeps its own.
+	await ipa(b).click();
+	await ipa(b).click();
+	await expect(a.locator('.c-ipa')).toHaveCount(0);
+	await ipa(a).click();
+	await expect(a.locator('.c-ipa').first()).toBeVisible();
+	await expect(ipa(b)).not.toHaveClass(/differs/);
+	await ipa(a).click();
+	await expect(ipa(b)).toHaveClass(/differs/);
+	await expect(b.locator('.c-ipa').first()).toBeVisible();
+});
+
+test('a setting put on the screen by an item can be taken off, and Advanced settings say what is the item’s', async ({ page, isMobile }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true })], { quick: ['hideOld'] });
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await ipa(page).focus();
+	await page.keyboard.press('Shift+ArrowLeft');
+	await expect(page.locator('.quick [data-opt]').first()).toHaveAttribute('data-opt', 'ipaUnder');
+	await page.keyboard.press('Delete');
+	await expect(page.locator('.quick [data-opt]')).toHaveCount(1);
+	await expect(page.locator('.c-ipa').first()).toBeVisible();
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
+	await expect(dialog.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
+	await expect(dialog.getByText('This changes only the saved item that is open.').first()).toBeVisible();
+	await dialog.getByRole('tab', { name: 'Preferences' }).click();
+	// "Hide offensive words" is always the person's own.
+	const mine = dialog.locator('.opt', { hasText: 'Hide offensive words' });
+	await expect(mine.locator('.item-only')).toHaveCount(0);
+	await mine.getByRole('switch').check();
+	expect((await ownSettings(page)).hideOffensive).toBe(true);
+	expect((await ownSettings(page)).quick).toEqual(['hideOld']);
+});
+
+test('offensive meanings are covered in an open item for a person who hides them, and a press shows them', async ({ page, isMobile }) => {
+	await device(page, [item('s1', 'pig', { bubbles: false })], { hideOffensive: true });
+	// On the person's own canvas they are left out, as before.
+	await page.goto('/en/?w=en%3Apig');
+	await ready(page);
+	const all = page.locator('.region .meaning');
+	const without = await all.count();
+	await expect(page.locator('.covered')).toHaveCount(0);
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	const covered = page.locator('.region .covered');
+	const n = await covered.count();
+	expect(n).toBeGreaterThan(0);
+	expect(await all.count()).toBeGreaterThan(without);
+	await expect(covered.first()).toHaveText('Hidden');
+	// No card says what it hides.
+	await covered.first().focus();
+	if (!isMobile) await covered.first().hover();
+	await page.waitForTimeout(300);
+	await expect(page.locator('.hcard')).toHaveCount(0);
+	await covered.first().press('Enter');
+	await expect(covered).toHaveCount(n - 1);
+	await expect(page.locator('.hcard')).toHaveCount(0);
+	// The button shows them all, and covers them all again.
+	const button = page.locator('.controls').getByRole('button', { name: 'Show hidden words' });
+	await button.click();
+	await expect(button).toHaveAttribute('aria-pressed', 'true');
+	await expect(covered).toHaveCount(0);
+	await button.click();
+	await expect(covered).toHaveCount(n);
+	// The list covers them too.
+	await page.locator('.controls').getByRole('button', { name: 'List', exact: true }).click();
+	const inList = page.locator('.li-cover');
+	await expect(inList).toHaveCount(n);
+	await inList.first().click();
+	await expect(inList).toHaveCount(n - 1);
+	// Looking is no change to the item.
+	await back(page).click();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+});
+
+test('offensive meanings show as any other in an open item for a person who doesn’t hide them, whatever the author chose', async ({ page }) => {
+	await device(page, [item('s1', 'pig', { hideOffensive: true })]);
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await expect(page.locator('.region .meaning').first()).toBeAttached();
+	await expect(page.locator('.covered')).toHaveCount(0);
+	await expect(page.locator('.controls').getByRole('button', { name: 'Show hidden words' })).toHaveCount(0);
+});
+
+for (const [locale, dir] of [['en', 'ltr'], ['ar', 'rtl'], ['it', 'ltr'], ['fa', 'rtl']] as const) {
+	test(`an open item with covered meanings and its own settings passes the accessibility check (${locale})`, async ({ page }) => {
+		await device(page, [item('s1', 'pig', { ipaUnder: true, bubbles: false })], { hideOffensive: true });
+		await page.goto(`/${locale}/saved/?open=s1&w=en%3Apig`);
+		await ready(page);
+		await expect(page.locator('.covered').first()).toBeAttached();
+		await expect(page.locator('.quick-hint')).toHaveAttribute('dir', dir);
+		await page.waitForTimeout(400);
+		const got = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+		expect(got.violations.map((v) => `${v.id}: ${v.nodes.map((x) => x.target).join(' ')}`)).toEqual([]);
+	});
+}

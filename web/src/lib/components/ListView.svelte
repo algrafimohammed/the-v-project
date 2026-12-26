@@ -38,6 +38,8 @@
 		langs,
 		source,
 		glossOf,
+		covers = () => false,
+		onuncover = () => {},
 		meaningHref,
 		onmeaning,
 		onback
@@ -53,6 +55,9 @@
 		langs: Lang[];
 		source: EtymologySource;
 		glossOf: (id: string) => { text: string; lang?: string; marks?: MarkerKind[] };
+		/** Whether a meaning is covered, by its links; a press shows it. */
+		covers?: (concept: string, senses: (Sense | undefined)[]) => boolean;
+		onuncover?: (concept: string) => void;
 		meaningHref: (id: string) => string;
 		onmeaning: (id: string) => void;
 		onback: () => void;
@@ -78,9 +83,10 @@
 	};
 </script>
 
-{#snippet gl(id: string)}
+{#snippet cover(id: string)}<button type="button" class="btn li-cover" aria-label={m.coveredHelp} title={m.coveredHelp} onclick={() => onuncover(id)}>{m.covered}</button>{/snippet}
+{#snippet gl(id: string, senses: Sense[])}
 	{@const g = glossOf(id)}
-	<a
+	{#if covers(id, senses)}{@render cover(id)}{:else}<a
 		class="li-gloss"
 		href={meaningHref(id)}
 		onclick={(ev) => {
@@ -88,11 +94,11 @@
 			ev.preventDefault();
 			onmeaning(id);
 		}}><Gloss text={g.text} {locale} lang={g.lang} /></a
-	>{#each g.marks ?? [] as mk (mk)}<Marker kind={mk} {locale} />{/each}
+	>{#each g.marks ?? [] as mk (mk)}<Marker kind={mk} {locale} />{/each}{/if}
 {/snippet}
-{#snippet wordList(ws: Entry[], empty: string)}
+{#snippet wordList(ws: Entry[], empty: string, id: string)}
 	{#if ws.length}
-		{#each ws as w, i (w.id)}{#if i}{comma}{/if}<bdi class="hw" lang={w.lang}>{displayLemma(w)}</bdi>{/each}
+		{#each ws as w, i (w.id)}{#if i}{comma}{/if}{#if covers(id, [w.senses.find((s) => s.concept === id)])}{@render cover(id)}{:else}<bdi class="hw" lang={w.lang}>{displayLemma(w)}</bdi>{/if}{/each}
 	{:else}
 		<span class="muted">{empty}</span>
 	{/if}
@@ -134,7 +140,7 @@
 								{#each col.items as it (it.concept)}
 									{@const tags = tagsOf(it)}
 									<li>
-										{@render gl(it.concept)}
+										{@render gl(it.concept, it.sides.map((x) => x.sense))}
 										{#if tags.length}<span class="li-tags">{#each tags as tg (tg)}<span class="li-tag">{tg}</span>{/each}</span>{/if}
 									</li>
 								{/each}
@@ -155,7 +161,7 @@
 				<thead><tr><th scope="col">{m.listMeaning}</th><th scope="col">{m.listWords}</th></tr></thead>
 				<tbody>
 					{#each a.pockets as pk (pk.concept)}
-						<tr><td>{@render gl(pk.concept)}</td><td>{@render wordList(pk.words, m.pocketEmpty)}</td></tr>
+						<tr><td>{@render gl(pk.concept, [pk.sense])}</td><td>{#if covers(pk.concept, [pk.sense])}{@render cover(pk.concept)}{:else}{@render wordList(pk.words, m.pocketEmpty, pk.concept)}{/if}</td></tr>
 					{/each}
 				</tbody>
 			</table>
@@ -170,7 +176,7 @@
 				<thead><tr><th scope="col">{m.language}</th><th scope="col">{m.listWords}</th></tr></thead>
 				<tbody>
 					{#each langs as l (l)}
-						<tr><th scope="row">{m.langName[l]}</th><td>{@render wordList(c.words.filter((w) => w.lang === l), m.noneYet)}</td></tr>
+						<tr><th scope="row">{m.langName[l]}</th><td>{@render wordList(c.words.filter((w) => w.lang === l), m.noneYet, c.concept)}</td></tr>
 					{/each}
 				</tbody>
 			</table>
@@ -222,6 +228,12 @@
 	.mini text {
 		fill: var(--text);
 		font-weight: 700;
+	}
+	.li-cover {
+		min-height: 0;
+		padding: 0.1rem 0.7rem;
+		border-style: dashed;
+		color: var(--muted);
 	}
 	.note {
 		margin: 0 0 0.6rem;
