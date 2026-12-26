@@ -307,9 +307,11 @@
 				const roots = pendingRoots;
 				const forms = onform ? pendingForms : null;
 				words.then(async (all) => {
+					const [late, more] = [fits(q, all) ? [] : await roots, await forms];
+					// The setting as it is once everything is here.
 					const found = all.filter((h) => !tooRude(h.entry));
 					// This search's own answer: the list can still show an earlier one's. Roots can come a moment later.
-					const first = allRows(q, found, fits(q, found) ? [] : await roots, await forms)[0];
+					const first = allRows(q, found, late, more)[0];
 					if (editing && query.trim() === q) take(first);
 				});
 				break;
