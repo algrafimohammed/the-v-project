@@ -1095,8 +1095,9 @@ so its tooltips open upwards. */
 
 /* The sort panel: whether the picked tags show or hide, then the tags in columns, so that little of it is out of view. */
 .stage .sort-panel {
-	width: min(36rem, var(--room, 100vw) - 1.5rem);
-	max-height: calc(var(--tall, 100dvh) - 5.5rem);
+	width: min(48rem, var(--room, 100vw) - 1.5rem);
+	/* It ends above the zoom buttons, unless that leaves too little of it. */
+	max-height: max(var(--tall, 100dvh) - 8.6rem, min(17rem, var(--tall, 100dvh) - 5.5rem));
 	scrollbar-width: thin;
 }
 .stage .filter-top {
@@ -1110,8 +1111,19 @@ so its tooltips open upwards. */
 	columns: 14rem;
 	column-gap: 1.2rem;
 }
-.stage .fgroups .fgroup {
+/* Lines of text, not a flex box: a column may end between two lines, and never cuts a tag in half. */
+.stage .fgroups .filter-options {
+	display: block;
+}
+.stage .fgroups .filter-chip {
+	margin-block: 0.14rem;
+	margin-inline-end: 0.3rem;
 	break-inside: avoid;
+}
+@media (max-height: 26rem) {
+	.stage .sort-panel {
+		padding-bottom: 3.6rem;
+	}
 }
 .stage .two {
 	display: inline-flex;

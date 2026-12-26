@@ -198,7 +198,9 @@
 	async function gather(tr: EtyTree | undefined) {
 		const more = async <T,>(want: string[], have: Record<string, T>, read: (k: string) => Promise<T>): Promise<Record<string, T>> => {
 			const todo = [...new Set(want)].filter((k) => !(k in have));
-			return todo.length ? { ...have, ...Object.fromEntries(await Promise.all(todo.map(async (k) => [k, await read(k)] as const))) } : have;
+			// What couldn't be read isn't kept as empty: it is asked for again the next time.
+			const got = await Promise.all(todo.map((k) => read(k).then((v) => [[k, v] as const], () => [])));
+			return todo.length ? { ...have, ...Object.fromEntries(got.flat()) } : have;
 		};
 		const wide = !settings.ownPathOnly || isStep;
 		const [nm, k1] = await Promise.all([
@@ -206,15 +208,15 @@
 			wide
 				? more(formsWith(tr).map((f) => f.key), kinOf, async (key) => {
 						const own = isRoot && key === selfKey ? await rootWords(ety.form?.t ?? ety.title).catch(() => []) : [];
-						return [...new Set([...own, ...(await source.kin(key).catch(() => []))])];
+						return [...new Set([...own, ...(await source.kin(key))])];
 					})
 				: kinOf
 		]);
 		const ids = wide ? kinIdsOf(tr, k1) : {};
-		const t1 = wide ? await more(Object.values(ids).flatMap((x) => x.slice(0, BRANCH_LOOK)), kinTrees, (id) => source.trees(id).catch(() => [])) : kinTrees;
+		const t1 = wide ? await more(Object.values(ids).flatMap((x) => x.slice(0, BRANCH_LOOK)), kinTrees, (id) => source.trees(id)) : kinTrees;
 		const keys = [selfKey, ...formsOf(tr?.e ?? []).map((f) => f.key), ...ety.trees.flatMap((x) => x.p.map(posKey))];
 		for (const bs of Object.values(wide ? branchesOf(ids, t1) : {})) for (const b of bs) for (const p of b.path) if (p.form.t) keys.push(keyOf(p.form));
-		const m1 = await more(keys, means, async (k) => (await source.meanings(k).catch(() => undefined)) ?? null);
+		const m1 = await more(keys, means, async (k) => (await source.meanings(k)) ?? null);
 		[names, kinOf, kinTrees, means] = [nm, k1, t1, m1];
 	}
 	let turn = 0;
@@ -222,6 +224,8 @@
 		// What it is made of changes with the languages shown and with the settings.
 		void langs.join();
 		void settings.ownPathOnly;
+		// The list of the site's files comes first: without it nothing can be read.
+		if (!source.available) return;
 		const mine = ++turn;
 		untrack(() => gather(tree)).finally(() => mine === turn && (ready = true));
 	});

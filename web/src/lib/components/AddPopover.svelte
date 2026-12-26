@@ -64,6 +64,10 @@
 	let savedOpen = $state(false);
 	/** Something is typed: the list shows what was found, and nothing else. */
 	let typing = $state(false);
+	// A saved word still being read no longer takes over.
+	$effect(() => {
+		if (typing) turn++;
+	});
 	/** The last word's nearest words, a language each, the person's own languages first. */
 	const near = $derived.by(() => {
 		if (!data || !source || asking) return [];

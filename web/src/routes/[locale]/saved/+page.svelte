@@ -630,7 +630,7 @@
 		position: absolute;
 		inset-block-start: 0.75rem;
 		left: 0.75rem;
-		z-index: 18;
+		z-index: 22;
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;

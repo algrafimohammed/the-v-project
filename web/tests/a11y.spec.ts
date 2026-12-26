@@ -102,11 +102,7 @@ test('open cards, the add pop-up, the filter and the settings pass axe too', asy
 	await page.keyboard.press('Escape');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
 	await axe(page);
-	await page
-		.getByRole('dialog')
-		.getByRole('button', { name: /English/ })
-		.click();
-	await page.getByRole('combobox', { name: 'Search in English' }).fill('te');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('te');
 	await expect(page.getByRole('listbox')).toBeVisible();
 	await axe(page);
 	await page.keyboard.press('Escape');

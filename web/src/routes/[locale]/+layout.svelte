@@ -207,7 +207,8 @@
 	<button type="button" class="rail-btn float" bind:this={floatBtn} aria-expanded={!collapsed} aria-label={m.expandNav} onclick={toggle}>
 		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
 	</button>
-	<aside class="sidebar" aria-label={m.menu}>
+	<!-- Closed on a phone it is off the screen: nothing in it is to be reached. -->
+	<aside class="sidebar" aria-label={m.menu} inert={narrow && collapsed}>
 		<div class="brand-row">
 			<a class="brand" href="{base}/{locale}/" aria-label={collapsed ? m.siteName : undefined} onclick={closeOverlay}>
 				<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -221,7 +222,7 @@
 				class="rail-btn toggle"
 				bind:this={toggleBtn}
 				aria-expanded={!collapsed}
-				aria-label={collapsed ? m.expandNav : m.collapseNav}
+				aria-label={collapsed && !narrow ? m.expandNav : m.collapseNav}
 				onclick={toggle}
 			>
 				<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

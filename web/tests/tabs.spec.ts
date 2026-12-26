@@ -24,8 +24,7 @@ async function withPersian(context: BrowserContext): Promise<Page> {
 /** Looks up a Persian word that only the whole dictionary has. */
 async function findRare(page: Page, word = 'آبخیزداری') {
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /فارسی/ }).click();
-	await page.getByRole('combobox', { name: 'Search in Persian' }).fill(word);
+	await page.getByRole('combobox', { name: 'Add a word' }).fill(word);
 	await expect(page.getByRole('option', { name: new RegExp(word) }).first()).toBeVisible();
 	await page.keyboard.press('Enter');
 	await expect(page.locator('.bigword').last()).toHaveText(word);
@@ -94,12 +93,11 @@ test.describe('one dictionary', () => {
 		const b = await context.newPage();
 		await openCompare(b);
 		await b.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-		await b.getByRole('dialog').getByRole('button', { name: /فارسی/ }).click();
 		await context.setOffline(true);
 		const gone = a.waitForEvent('crash');
 		const cdp = await context.newCDPSession(a);
 		void cdp.send('Page.crash').catch(() => {});
-		await b.getByRole('combobox', { name: 'Search in Persian' }).fill('آبخیزداری');
+		await b.getByRole('combobox', { name: 'Add a word' }).fill('آبخیزداری');
 		await gone;
 		await expect(b.getByRole('option', { name: /آبخیزداری/ }).first()).toBeVisible();
 	});
@@ -117,11 +115,10 @@ test.describe('one dictionary', () => {
 		const b = await context.newPage();
 		await openCompare(b);
 		await b.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-		await b.getByRole('dialog').getByRole('button', { name: /فارسی/ }).click();
 		await a.close();
 		await between.waitForFunction(() => (window as unknown as { has?: boolean }).has);
 		await context.setOffline(true);
-		await b.getByRole('combobox', { name: 'Search in Persian' }).fill('آبخیزداری');
+		await b.getByRole('combobox', { name: 'Add a word' }).fill('آبخیزداری');
 		await b.waitForTimeout(1000);
 		await expect(b.getByRole('option')).toHaveCount(0);
 		await between.evaluate(() => (window as unknown as { letGo: () => void }).letGo());
@@ -223,8 +220,7 @@ test.describe('one dictionary', () => {
 			while (Date.now() < until);
 		});
 		await b.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-		await b.getByRole('dialog').getByRole('button', { name: /فارسی/ }).click();
-		await b.getByRole('combobox', { name: 'Search in Persian' }).fill('آبخیزداری');
+		await b.getByRole('combobox', { name: 'Add a word' }).fill('آبخیزداری');
 		await expect(b.getByRole('option', { name: /آبخیزداری/ }).first()).toBeVisible({ timeout: 8500 });
 		await busy;
 		await b.keyboard.press('Escape');

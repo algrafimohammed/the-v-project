@@ -1133,7 +1133,7 @@
 			const show = declutter(order, here, (x, y, w, h, l) => {
 				if (l.heading) return true;
 				const home = l.b ? homes.get(l.b) : undefined;
-				return home ? inRegion(x, y, w * 0.9, h * 0.8, [{ uid: 'b', x: home.x, y: home.y, r: home.r }], [], -3) : inRegion(x, y, w * 0.9, h * 0.8, gr.part.ins, gr.part.outs, -3);
+				return home ? inRegion(x, y, w * 0.9, h * 0.88, [{ uid: 'b', x: home.x, y: home.y, r: home.r }], [], 0) : inRegion(x, y, w * 0.9, h * 0.88, gr.part.ins, gr.part.outs, 0);
 			}, !whole);
 			for (const l of list) out.labels[l.key] = { e: show.get(l.key) ?? l.e, out: !show.has(l.key) };
 		}
@@ -2616,9 +2616,11 @@
 		const [w, h] = [node.offsetWidth, node.offsetHeight];
 		// Cut short by a phone's screen: it keeps that height and scrolls. On a computer it is as tall as what it says.
 		const tall = !roomy() && !!body && body.scrollHeight > body.clientHeight + 1;
-		const box = { x: (at.x - view.x) * s, y: (at.y - view.y) * s, w: w * s, h: h * s };
-		const seen = { x: (8 - view.x) * s, y: (8 - view.y) * s, w: (stageSize.w - 16) * s, h: (stageSize.h - 16) * s };
-		const spot = clearOfCards(box, cardItems, seen, 12 * s, 46 * s);
+		// Its size has a zoom of its own; its place is the canvas's.
+		const k = view.k;
+		const box = { x: (at.x - view.x) / k, y: (at.y - view.y) / k, w: w * s, h: h * s };
+		const seen = { x: (8 - view.x) / k, y: (8 - view.y) / k, w: (stageSize.w - 16) / k, h: (stageSize.h - 16) / k };
+		const spot = clearOfCards(box, cardItems, seen, 12 / k, 46 / k);
 		const e: Extra = { uid: newUid(), kind: 'card', x: Math.round(spot.x), y: Math.round(spot.y), w: Math.round(box.w), h: Math.round(box.h), card: { ...about, s, w, ...(tall ? { h } : {}) } };
 		keeping = true;
 		await tick();

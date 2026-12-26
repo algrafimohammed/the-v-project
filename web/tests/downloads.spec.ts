@@ -21,8 +21,7 @@ test('a saved language downloads, stays on the device and answers searches offli
 	await expect(page.locator('.controls').getByRole('button', { name: 'Add +' })).toBeEnabled();
 	await context.setOffline(true);
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /فارسی/ }).click();
-	const search = page.getByRole('combobox', { name: 'Search in Persian' });
+	const search = page.getByRole('combobox', { name: 'Add a word' });
 	await search.fill('آبخیزداری');
 	await expect(page.getByRole('option', { name: /آبخیزداری/ }).first()).toBeVisible();
 	await page.keyboard.press('Enter');
