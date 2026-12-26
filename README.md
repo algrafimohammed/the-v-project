@@ -152,8 +152,10 @@ tests both. Folding: Arabic diacritics and tatweel removed, أ إ آ ٱ → ا, 
 ة → ه; Persian ی/ک and Arabic ي/ك match; zero-width non-joiner and other
 invisible characters ignored; Latin accents and case folded. Inflected forms
 (plurals, conjugations, forms with the article) are keys of their lemma, a
-leading "ال" is optional, and one typo is forgiven ("did you mean"). The words
-themselves are always shown as written.
+leading "ال" is optional, and when nothing fits, typing mistakes are forgiven
+("did you mean"): one in a word of three to five letters, two from six on, with
+two swapped letters counting as one. The words themselves are always shown as
+written.
 
 ## Per-language downloads
 
@@ -216,7 +218,7 @@ address takes over the last one closed. With none waiting, a new tab starts with
 latest canvas.
 
 Search uses the same keys as before (folded Arabic, Persian and Italian spellings, inflected forms,
-transliterations, an optional "ال", one typo forgiven) from the `keys` table; meaning search uses
+transliterations, an optional "ال", typing mistakes forgiven) from the `keys` table; meaning search uses
 FTS5. The Languages page shows what is on the device, with progress, and lets you download or
 remove a language.
 

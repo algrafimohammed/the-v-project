@@ -54,19 +54,26 @@
 
 	// Words come from the on-device dictionaries, so the list follows the typing a moment later.
 	let hits = $state<Hit[]>([]);
-	let rootHits = $state<{ root: string; v: string; pat: string | null; pos: string }[]>([]);
+	type Root = { root: string; v: string; pat: string | null; pos: string };
+	/** An Arabic word the dictionaries don't have: its root, as the analyzer reads it, with what was typed for it. */
+	let rootHits = $state<{ q: string; list: Root[] }>({ q: '', list: [] });
 	let searching = $state(false);
 	let searched = $state('');
 	/** Whether files the last search needed couldn't be reached. */
 	let missed = $state(false);
 	let pending: Promise<Hit[]> | null = null;
 	/** The roots the last search asked for. */
-	let pendingRoots: Promise<typeof rootHits> = Promise.resolve([]);
+	let pendingRoots: Promise<Root[]> = Promise.resolve([]);
 	let seq = 0;
-	function runSearch(q: string): Promise<Hit[]> {
+	/** `now` when the person waits for the answer (Enter): looking for words two typing mistakes away otherwise waits for a pause. */
+	function runSearch(q: string, now = false): Promise<Hit[]> {
 		const mine = ++seq;
 		searching = true;
-		const p = dictionary.search(q, langs ?? undefined).then((got) => {
+		const guess = async (mistakes: 1 | 2) => {
+			if (mistakes === 2 && !now) await new Promise((r) => setTimeout(r, 200));
+			return query.trim() === q;
+		};
+		const p = dictionary.search(q, langs ?? undefined, undefined, guess).then((got) => {
 			if (mine === seq) {
 				keepingRow(() => (hits = got.hits));
 				missed = got.missed;
@@ -75,12 +82,10 @@
 			}
 			return got.hits;
 		});
-		// An Arabic word the dictionaries don't have: its root, as the analyzer reads it.
 		const arabic = !langs || langs.includes('ar');
-		if (!arabic || q !== searched) rootHits = [];
 		pendingRoots = arabic ? dictionary.rootsOf(q).then((r) => r.slice(0, 3)) : Promise.resolve([]);
 		pendingRoots.then((r) => {
-			if (mine === seq) keepingRow(() => (rootHits = r));
+			if (mine === seq) keepingRow(() => (rootHits = { q, list: r }));
 		});
 		pending = p;
 		return p;
@@ -96,7 +101,7 @@
 		if (!haveData || !editing || !q) {
 			seq++;
 			hits = [];
-			rootHits = [];
+			rootHits = { q: '', list: [] };
 			searched = '';
 			searching = false;
 			return;
@@ -109,15 +114,24 @@
 	 * What the list shows. When a word fits what was typed exactly, words come first; when none does, the
 	 * root of the Arabic word typed is the closest thing there is, so it comes before the near matches.
 	 */
-	type Row = { hit: Hit; root?: undefined } | { root: (typeof rootHits)[number]; hit?: undefined };
-	const rows = $derived.by((): Row[] => {
-		const words = hits.map((hit): Row => ({ hit }));
-		const roots = rootHits.map((root): Row => ({ root }));
-		// A phrase that only has the word in it (ناطحة سحاب for ناطحة) is not that word.
-		const phrase = /\s/.test(searched);
-		return hits.some((h) => h.score >= 100 && (phrase || !/\s/.test(h.entry.lemma))) ? [...words, ...roots] : [...roots, ...words];
-	});
+	type Row = { hit: Hit; root?: undefined } | { root: Root; hit?: undefined };
+	/** Whether a word is what was typed. A phrase that only has it in it (ناطحة سحاب for ناطحة) is not. */
+	const fits = (q: string, found: Hit[]) => found.some((h) => h.score >= 100 && (/\s/.test(q) || !/\s/.test(h.entry.lemma)));
+	function rowsOf(q: string, found: Hit[], list: Root[]): Row[] {
+		const words = found.map((hit): Row => ({ hit }));
+		const roots = list.map((root): Row => ({ root }));
+		return fits(q, found) ? [...words, ...roots] : [...roots, ...words];
+	}
+	const rows = $derived(rowsOf(searched, hits, rootHits.q === searched ? rootHits.list : []));
 	const total = $derived(rows.length);
+	// The etymologies of the first words listed are read after a pause in the typing, so one asked for next is there.
+	$effect(() => {
+		void query;
+		const ids = editing ? hits.slice(0, 3).map((h) => h.entry.id) : [];
+		if (!ids.length) return;
+		const wait = setTimeout(() => dictionary.etymology.early(ids), 400);
+		return () => clearTimeout(wait);
+	});
 	const rowKey = (r: Row) => (r.hit ? r.hit.entry.id : `${r.root!.root}|${r.root!.v}|${r.root!.pat}`);
 	/** Words and roots arrive one after the other and can change places: the highlight stays on its own row. */
 	function keepingRow(change: () => void) {
@@ -225,14 +239,13 @@
 					take(rows[expanded && active >= 0 ? active : 0]);
 					break;
 				}
-				const words = runSearch(q);
+				clearTimeout(debounce);
+				const words = runSearch(q, true);
 				const roots = pendingRoots;
 				words.then(async (found) => {
-					// No word: the root the analyzer reads in it, which can come a moment later.
-					const root = found.length ? undefined : (await roots)[0];
-					if (!editing || query.trim() !== q) return;
-					if (found.length) take(rows[0]);
-					else if (root) openRoot(root);
+					// This search's own answer: the list can still show an earlier one's. Roots can come a moment later.
+					const first = rowsOf(q, found, fits(q, found) ? [] : await roots)[0];
+					if (editing && query.trim() === q) take(first);
 				});
 				break;
 			}

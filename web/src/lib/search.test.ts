@@ -1,10 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
-import { editDistance } from './search';
 import { computeVenn, senseTags, tagsInUse } from './venn';
 import { indexRecords } from './db/records';
-import { mergeRows, prepare, queryKeys, search, searchConcepts, type Db } from './db/queries';
+import { forgiven, mergeRows, mistakes, prepare, queryKeys, search, searchConcepts, type Db } from './db/queries';
 import { compactKey } from './normalize';
 import type { SearchRow } from './db/protocol';
 import type { Manifest } from './types';
@@ -71,9 +70,45 @@ describe('search (on-device database)', () => {
 		// One that has no single letter for it.
 		expect(Object.keys(searchConcepts(en, 'fian\u0327\u0302ce\u0301', 20))).toEqual(whole);
 	});
-	it('edit distance', () => {
-		expect(editDistance('kitten', 'sitten')).toBe(1);
-		expect(editDistance('abc', 'abcde')).toBe(2);
+	it('counts typing mistakes, a swap as one', () => {
+		expect(mistakes('kitten', 'sitten', 2)).toBe(1);
+		expect(mistakes('abc', 'abcde', 2)).toBe(2);
+		expect(mistakes('freind', 'friend', 2)).toBe(1);
+		expect(mistakes('beutifull', 'beautiful', 2)).toBe(2);
+		expect(mistakes('same', 'same', 2)).toBe(0);
+		expect(mistakes('abcdef', 'ghijkl', 2)).toBe(3);
+		expect(mistakes('abcdef', 'a', 2)).toBe(3);
+	});
+	it('forgives a mistake in any letter, the first too, and two in a longer word', () => {
+		for (const [typed, meant] of [
+			['freind', 'en:friend'],
+			['gadren', 'en:garden'],
+			['bpple', 'en:apple'],
+			['recieve', 'en:receive'],
+			['beutifull', 'en:beautiful'],
+			['tommorow', 'en:tomorrow'],
+			['restaraunt', 'en:restaurant'],
+			['maintainance', 'en:maintenance'],
+			['pomerigio', 'it:pomeriggio'],
+			['مستتشفى', 'ar:مستشفى'],
+			['دانشگا', 'fa:دانشگاه']
+		])
+			expect(find(typed)[0]?.id, typed).toBe(meant);
+	});
+	it('forgives one mistake, not two, in a word of up to five letters', () => {
+		expect([2, 3, 5, 6].map(forgiven)).toEqual([0, 1, 1, 2]);
+		const en = dbs[LANGS.indexOf('en')];
+		expect(search(en, ['haert'], 8, 1).map((r) => r.id)).toContain('en:heart');
+		expect(search(en, ['hzzrt'], 8, 2)).toEqual([]);
+	});
+	it('puts fewer mistakes first, and guesses only what was asked for', () => {
+		const en = dbs[LANGS.indexOf('en')];
+		expect(search(en, ['gadren'], 8, 0)).toEqual([]);
+		const one = search(en, ['gadren'], 8, 1);
+		expect(one.every((r) => r.fuzzy && r.score === 20)).toBe(true);
+		expect(search(en, ['gadren'], 8, 2).every((r) => r.score === 10)).toBe(true);
+		// The closest guesses hide the others.
+		expect(search(en, ['gadren'], 8).map((r) => r.id)).toEqual(one.map((r) => r.id));
 	});
 });
 

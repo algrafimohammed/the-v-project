@@ -369,7 +369,7 @@ export async function run(op: string, args: any): Promise<unknown> {
 		case 'concepts':
 			return concepts(db(args.lang), args.ids);
 		case 'search':
-			return search(db(args.lang), args.queries, args.limit);
+			return search(db(args.lang), args.queries, args.limit, args.off);
 		case 'searchConcepts':
 			return searchConcepts(db(args.lang), args.text, args.limit);
 		case 'countConcepts':

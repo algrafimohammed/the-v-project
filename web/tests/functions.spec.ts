@@ -1712,3 +1712,56 @@ test('a quick setting is dropped where it is let go while the hint about a new o
 	await page.mouse.up();
 	expect(await items.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.opt))).toEqual([...at.slice(1).map((x) => x.o), at[0].o]);
 });
+
+test('Enter pressed before the list has caught up takes the first word for what is typed now', async ({ page }) => {
+	let slow = false;
+	await page.context().route(/\.bin$/, (r) => r.abort());
+	await page.context().route(/\/data\/en\/[^/]+\/(kb|eb)\//, async (r) => {
+		if (slow) await new Promise((done) => setTimeout(done, 700));
+		await r.continue();
+	});
+	await open(page, '/en/', 'Add +');
+	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
+	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
+	const box = page.getByRole('combobox', { name: 'Search in English' });
+	await box.fill('house');
+	await expect(page.getByRole('option').first()).toContainText('house');
+	slow = true;
+	await box.fill('river');
+	await page.waitForTimeout(150);
+	// The list still shows the word before.
+	await expect(page.getByRole('option').first()).toContainText('house');
+	await page.keyboard.press('Enter');
+	await expect(page.locator('.bigword').filter({ hasText: 'river' })).toHaveCount(1);
+	await expect(page.locator('.bigword').filter({ hasText: 'house' })).toHaveCount(0);
+});
+
+test('two typing mistakes in a long word still find it, and the etymologies of the words listed are read early', async ({ page }) => {
+	const trees: string[] = [];
+	page.on('request', (r) => r.url().includes('/tb/') && trees.push(r.url()));
+	await open(page, '/en/canvas/', 'Word +');
+	await page.locator('.controls').getByRole('button', { name: 'Word +' }).click();
+	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
+	await page.getByRole('combobox', { name: 'Search in English' }).fill('tommorow');
+	const first = page.getByRole('option').first();
+	await expect(first).toContainText('tomorrow', { timeout: 30_000 });
+	await expect(first).toContainText('Did you mean');
+	await expect.poll(() => trees.length).toBeGreaterThan(0);
+});
+
+test('an etymology that doesn’t load says so, and pressing again brings it', async ({ page }) => {
+	let down = true;
+	await page.context().route(/\/data\/ety\/[^/]+\/tb\//, (r) => (down ? r.fulfill({ status: 500, body: 'no' }) : r.continue()));
+	await open(page, '/en/canvas/?w=en%3Aeye', 'Word +');
+	const ask = async () => {
+		await page.locator('.bigword').focus();
+		await page.keyboard.press('Enter');
+		await page.locator('.hcard.world').getByRole('button', { name: 'Etymology' }).evaluate((e) => (e as HTMLElement).click());
+	};
+	await ask();
+	await expect(page.getByText('The etymology didn’t load. Press again to retry.').first()).toBeAttached();
+	await expect(page.getByText('records no earlier forms', { exact: false })).toHaveCount(0);
+	down = false;
+	await ask();
+	await expect(page.getByRole('region', { name: 'Etymology of eye' })).toBeVisible();
+});

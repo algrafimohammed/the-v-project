@@ -23,7 +23,7 @@ import { prefs } from './prefs.svelte';
 import { EtymologySource } from './etymology';
 import { bucketOf, expandConcept, expandEntry, isUnlinked, langOf, stubEntry, type PackedConcept, type PackedEntry, type WordRecord, type WordRef } from './db/pack';
 import { FILES_AT, type Installed, type Kind, type Req, type Res, type SearchRow, type State } from './db/protocol';
-import { mergeRows, queryKeys } from './db/queries';
+import { forgiven, mergeRows, queryKeys } from './db/queries';
 import { Recent } from './recent';
 import type { Concept, Data, Entry, Manifest, TagCategory } from './types';
 import type { Hit } from './search';
@@ -711,20 +711,22 @@ class Dictionary {
 	 * Finds words in `langs` by any of their keys (lemma, forms, transliteration). Searches the
 	 * downloaded data of each language, and looks the whole query up in the per-word files of
 	 * languages not fully downloaded, or downloaded before the site's newest data, so an exact
-	 * word is always found.
+	 * word is always found. When no language has anything, words a typing mistake or two away:
+	 * `guess` is asked before each of those steps, and can say no (the person has typed on, say).
 	 */
-	async search(query: string, langs: readonly Lang[] = LOCALES, limit = 8): Promise<Found> {
+	async search(query: string, langs: readonly Lang[] = LOCALES, limit = 8, guess: (mistakes: 1 | 2) => boolean | Promise<boolean> = () => true): Promise<Found> {
 		const queries = queryKeys(compactKey(query));
 		if (!queries.length) return { hits: [], missed: false };
 		const epoch = this.epoch;
 		const rows: (SearchRow & { lang: Lang; rec?: WordRecord })[] = [];
 		let missed = false;
+		const ask = async (lang: Lang, off: 0 | 1 | 2) => {
+			const got = await this.call<SearchRow[]>('search', { lang, queries, limit, off }).catch(() => [] as SearchRow[]);
+			rows.push(...got.map((r) => ({ ...r, lang })));
+		};
 		await Promise.all(
 			langs.map(async (lang) => {
-				if (this.hasDb(lang)) {
-					const got = await this.call<SearchRow[]>('search', { lang, queries, limit }).catch(() => [] as SearchRow[]);
-					rows.push(...got.map((r) => ({ ...r, lang })));
-				}
+				if (this.hasDb(lang)) await ask(lang, 0);
 				// A whole dictionary older than the site's may lack its newest words.
 				if (this.langs[lang].db !== 'full' || this.langs[lang].stale) {
 					const ids = new Set<string>();
@@ -741,11 +743,15 @@ class Dictionary {
 				}
 			})
 		);
+		for (const off of [1, 2] as const) {
+			if (rows.length || forgiven(queries[0].length) < off || !langs.some((l) => this.hasDb(l)) || !(await guess(off))) break;
+			await Promise.all(langs.filter((l) => this.hasDb(l)).map((l) => ask(l, off)));
+		}
 		// Start each language's download only after this search has its answer,
 		// so the first results never wait behind it.
 		for (const l of langs) this.use(l);
 		// The data changed meanwhile: these rows may be the older ones.
-		if (epoch !== this.epoch) return this.search(query, langs, limit);
+		if (epoch !== this.epoch) return this.search(query, langs, limit, guess);
 		const top = mergeRows(rows, limit);
 		const hits: Hit[] = [];
 		const firstConcepts = new Map<Lang, string[]>();

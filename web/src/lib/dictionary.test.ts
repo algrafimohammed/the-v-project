@@ -59,6 +59,29 @@ describe('the words the app knows', () => {
 		expect((await dictionary.search('newword', ['en'])).hits.map((h) => h.entry.id)).toEqual(['en:newword']);
 	});
 
+	it('looks for typing mistakes one step at a time, only when nothing fits and only while asked to', async () => {
+		d.langs.en = { ...d.langs.en, db: 'full', version: 'v1' };
+		const steps: unknown[] = [];
+		let found = 9;
+		answers.search = ({ off }) => (steps.push(off), off === found ? [{ id: 'en:eye', score: 10, fuzzy: true, pop: 1, j: JSON.stringify(packed('c1')) }] : []);
+		await dictionary.search('longword', ['en']);
+		expect(steps).toEqual([0, 1, 2]);
+		steps.length = 0;
+		await dictionary.search('short', ['en']);
+		expect(steps).toEqual([0, 1]);
+		steps.length = 0;
+		await dictionary.search('longword', ['en'], 8, async (mistakes) => mistakes < 2);
+		expect(steps).toEqual([0, 1]);
+		found = 1;
+		steps.length = 0;
+		expect((await dictionary.search('longword', ['en'])).hits.map((h) => h.fuzzy)).toEqual([true]);
+		expect(steps).toEqual([0, 1]);
+		found = 0;
+		steps.length = 0;
+		await dictionary.search('longword', ['en']);
+		expect(steps).toEqual([0]);
+	});
+
 	it('reads a word again after its meanings could not be read', async () => {
 		d.langs.en = { ...d.langs.en, db: 'full', version: 'v1' };
 		answers.entries = () => ({ 'en:eye': JSON.stringify(packed('c1')) });

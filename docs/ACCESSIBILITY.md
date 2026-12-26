@@ -31,7 +31,7 @@ Choosing an example pair moves focus to the result heading.
 
 **Forgiving input.** Search across all four languages at once; diacritics,
 hamza forms, ي/ی and ك/ک, half-spaces, accents and case are folded; inflected
-forms and transliterations find the lemma; one typo gives "Did you mean";
+forms and transliterations find the lemma; a typing mistake (two in a longer word) gives "Did you mean";
 no match says so and suggests what to try. Swap button; Back undoes a change,
 because the chosen words live in the URL (which also makes a comparison
 shareable).
