@@ -50,7 +50,7 @@ import re
 import time
 import unicodedata
 from collections import defaultdict, deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Iterable
 
@@ -201,13 +201,32 @@ def wrong_verb_form(pos: str, lang: str, gloss: str) -> bool:
     return pos == "verb" and lang == "ar" and bool(_NOT_PAST.match(gloss)) and not re.match(r"^(?:يئس|يسر|يسّر|يقن|ينع|يبس|يتم)(?![\u0621-\u064A])", gloss)
 
 
-def _key(src: str, text: str) -> str:
-    return hashlib.sha1(f"{TRANSLATE_VERSION}|{src}|{text}".encode("utf-8")).hexdigest()[:16]
+def _key(src: str, text: str, pos: str = "") -> str:
+    """`pos` for a gloss that is a noun's in one meaning and a verb's in another ("walk"): each has its own translation."""
+    return hashlib.sha1("|".join([TRANSLATE_VERSION, src, text, *([pos] if pos else [])]).encode("utf-8")).hexdigest()[:16]
+
+
+# Persian and Italian give a verb in the infinitive (راه رفتن, camminare); these nouns only end like one.
+_FA_VERB, _IT_VERB = re.compile(r"(?:دن|تن)$"), re.compile(r"(?:are|(?<![^l]i)ere|ire|rre|rsi)$")
+_NO_VERB = {"بدن", "تن", "گردن", "معدن", "متن", "تمدن", "چدن", "لادن", "مدن", "mare", "altare", "genere", "potere", "piacere",
+            "dovere", "carattere", "militare", "popolare", "particolare", "regolare", "familiare", "cellulare", "solare", "cavaliere", "consigliere"}
+
+
+def of_kind(got: dict[str, str], kind: str) -> dict[str, str]:
+    """The translations (by language) that are of this kind, "noun" or "verb". Arabic doesn't show it without its
+    vowels (حرق), so it goes with the others, which were asked for together; it is left out where they don't agree."""
+    def verb(lang: str) -> bool:
+        first = re.split("[،,؛;]", re.sub(r"\([^)]*\)", "", got[lang]))[0].lower()
+        words = re.findall(r"[\w\u200c]+", first)[:None if lang == "fa" else 1]      # the verb is last in Persian, first in Italian
+        return any((_FA_VERB if lang == "fa" else _IT_VERB).search(w) and w not in _NO_VERB for w in words)
+    out = {l: "verb" if verb(l) else "noun" for l in ("fa", "it") if got.get(l)}
+    agreed = set(out.values()) == {kind}
+    return {l: t for l, t in got.items() if (out[l] == kind if l in out else agreed)}
 
 
 def _current(row: dict) -> bool:
     """Was this translation made with the current instructions? (The version is part of the key.)"""
-    return row["key"] == _key(row["from"], row["text"])
+    return row["key"] == _key(row["from"], row["text"], row.get("pos", ""))
 
 
 @dataclass
@@ -222,35 +241,74 @@ class Unit:
     pos: str = ""
     rank: int = 0             # the best rank among the words that have it (0 = the most common word)
     lang: str = ""            # the language whose top words brought it in (for taking turns)
+    kind: str = ""            # "noun" or "verb" where the same text is a gloss of both, or ""
+
+
+def _source(s: dict, concepts: dict[str, dict]) -> tuple[str, str, set[str]]:
+    """What a meaning's gloss is translated from (language, text), and the languages it has a gloss in."""
+    if s.get("unlinked"):
+        src = s.get("gl", "en")
+        return src, (s.get("gloss") or "").strip(), {src}
+    g = (concepts.get(s["concept"]) or {}).get("gloss") or {}
+    src = "en" if g.get("en") else next((l for l in LANGS if g.get(l)), "")
+    return src, (g.get(src) or "").strip(), {l for l in LANGS if g.get(l)}
+
+
+class Kinds:
+    """The glosses that are a noun's in one meaning and a verb's in another. English writes both alike ("walk"),
+    the other languages don't: المشي and مشى. A meaning that several words have goes by most of them."""
+
+    def __init__(self, L: dict, concepts: dict[str, dict]):
+        words: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+        texts: dict[tuple[str, str], set[str]] = defaultdict(set)
+        glosses: dict[str, tuple[str, str]] = {}
+        for lg in L.values():
+            for w in lg.words.values():
+                for s in w.senses:
+                    pos = s.get("pos") or w.entry.get("pos", "")
+                    if s.get("unlinked"):
+                        texts[_source(s, concepts)[:2]].add(pos)
+                    else:
+                        words[s["concept"]][pos] += 1
+        self.concept: dict[str, str] = {}
+        for c, n in words.items():
+            if any(p in n for p in ("noun", "verb")):
+                self.concept[c] = max(sorted(n), key=lambda p: n[p])
+                glosses[c] = _source({"concept": c}, concepts)[:2]
+                texts[glosses[c]].add(self.concept[c])
+        self.both = {t for t, kinds in texts.items() if t[1] and {"noun", "verb"} <= kinds}
+        self.concept = {c: k for c, k in self.concept.items() if glosses[c] in self.both and k in ("noun", "verb")}
+
+    def of(self, s: dict, pos: str, src: str, text: str) -> str:
+        """The kind a meaning's translation has to be, or "" where its gloss is one kind of word's only."""
+        if (src, text) not in self.both:
+            return ""
+        return (pos if pos in ("noun", "verb") else "") if s.get("unlinked") else self.concept.get(s["concept"], "")
 
 
 def units_from(L: dict, concepts: dict[str, dict], top: int = TOP_WORDS) -> list[Unit]:
     """The glosses of each language's `top` most common words (0 = every word) that lack a language, best rank first."""
     found: dict[str, Unit] = {}
+    kinds = Kinds(L, concepts)
     for lang, lg in L.items():
         ranked = sorted(lg.words.values(), key=lambda w: (-w.pop, w.id))[:top or None]
         for rank, w in enumerate(ranked):
             for s in w.senses:
-                if s.get("unlinked"):
-                    src, text, have = s.get("gl", "en"), s.get("gloss", ""), {s.get("gl", "en")}
-                else:
-                    g = (concepts.get(s["concept"]) or {}).get("gloss") or {}
-                    if not g:
-                        continue
-                    src = "en" if g.get("en") else next(l for l in LANGS if g.get(l))
-                    text, have = g[src], {l for l in LANGS if g.get(l)}
-                text = (text or "").strip()
+                src, text, have = _source(s, concepts)
                 missing = [l for l in LANGS if l not in have]
                 if not text or not missing or len(text) > TEXT_MAX:
                     continue
-                k = _key(src, text)
+                pos = s.get("pos") or w.entry.get("pos", "")
+                kind = kinds.of(s, pos, src, text)
+                k = _key(src, text, kind)
                 u = found.get(k)
                 if u is None:
-                    found[k] = Unit(k, src, text, missing, w.lemma, lang, s.get("pos") or w.entry.get("pos", ""), rank, lang)
+                    found[k] = Unit(k, src, text, missing, w.lemma, lang, pos, rank, lang, kind)
                 else:
                     u.targets = sorted(set(u.targets) | set(missing), key=LANGS.index)
-                    if rank < u.rank:
-                        u.rank, u.word, u.word_lang, u.pos, u.lang = rank, w.lemma, lang, s.get("pos") or u.pos, lang
+                    # The word shown beside a gloss of two kinds is one of its own kind.
+                    if (kind not in ("", pos), rank) < (kind not in ("", u.pos), u.rank):
+                        u.rank, u.word, u.word_lang, u.pos, u.lang = min(rank, u.rank), w.lemma, lang, pos or u.pos, lang
     return sorted(found.values(), key=lambda u: (u.rank, u.lang, u.key))
 
 
@@ -459,7 +517,7 @@ def run_team(units: list[Unit], team: list[tuple[Reviewer, Setup, float]], *, ou
     for u in units:
         missing = [t for t in u.targets if t not in done.get(u.key, {}) or (u.key, t) in again]
         if missing:
-            todo.append(Unit(u.key, u.src, u.text, missing, u.word, u.word_lang, u.pos, u.rank, u.lang))
+            todo.append(replace(u, targets=missing))
     misses = load_misses(out_dir)
     todo.sort(key=lambda u: misses.get(u.key, 0) >= MISSES_MAX)      # stable: the rest keep their rank order
     if limit:
@@ -509,7 +567,7 @@ def run_team(units: list[Unit], team: list[tuple[Reviewer, Setup, float]], *, ou
         rows: dict[str, list[dict]] = defaultdict(list)
         sig = signers[id(r)].of(r)
         for u, lang, t in got:
-            rows[u.src].append({"key": u.key, "from": u.src, "text": u.text, "lang": lang, "gloss": t,
+            rows[u.src].append({"key": u.key, "from": u.src, "text": u.text, **({"pos": u.kind} if u.kind else {}), "lang": lang, "gloss": t,
                                 "model": r.model, "date": today, "sig": sig})
             res.per_lang[lang] = res.per_lang.get(lang, 0) + 1
         for src, rs in rows.items():
@@ -710,7 +768,7 @@ def held(out_dir: Path = OUT, include_judged: bool = False) -> list[dict]:
     for (key, lang), r in sorted(latest_translations(out_dir).items()):
         c = checks.get((key, lang, r["gloss"]))
         if c is not None and not c["ok"] and (key, lang, r["gloss"]) not in judged:
-            row = {"key": key, "from": r["from"], "text": r["text"], "lang": lang, "gloss": r["gloss"],
+            row = {"key": key, "from": r["from"], "text": r["text"], **({"pos": r["pos"]} if r.get("pos") else {}), "lang": lang, "gloss": r["gloss"],
                    "model": r["model"], "checker": c["model"], "reason": c.get("reason", "")}
             if c.get("better"):
                 row["better"] = c["better"]
@@ -729,9 +787,9 @@ def write_held(out_dir: Path = OUT) -> list[dict]:
     return rows
 
 
-def load_usable(out_dir: Path = OUT) -> dict[tuple[str, str], dict[str, str]]:
+def load_usable(out_dir: Path = OUT) -> dict[tuple[str, ...], dict[str, str]]:
     """(source language, source text) -> {language: translation} for the app: the newest translation
-    of each gloss. One the check found not acceptable is left out until the judge decides, then the
+    of each gloss, or (source language, source text, "noun" or "verb") where each kind has its own (Kinds). One the check found not acceptable is left out until the judge decides, then the
     judge's choice is used. Unchecked ones are kept, except those with stray letters and those a checker
     mended, which show only after another model accepts them.
 
@@ -739,22 +797,23 @@ def load_usable(out_dir: Path = OUT) -> dict[tuple[str, str], dict[str, str]]:
     bad = {(r["key"], r["lang"]) for r in held(out_dir)}
     judged, checks, old_checks = load_judged(out_dir), load_checks(out_dir), load_checks(out_dir, old=True)
     now = latest_translations(out_dir)
-    out: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
-    replaced = {(r["from"], r["text"].strip(), lang) for (_, lang), r in now.items()}
+    of = lambda r: (r["from"], r["text"].strip(), *([r["pos"]] if r.get("pos") else []))
+    out: dict[tuple[str, ...], dict[str, str]] = defaultdict(dict)
+    replaced = {(of(r), lang) for (_, lang), r in now.items()}
     for (key, lang), r in latest_translations(out_dir, old=True).items():
         j = judged.get((key, lang, r["gloss"]))
         # Its check may be newer than it is: the two sets of instructions change at different times.
         c = checks.get((key, lang, r["gloss"])) or old_checks.get((key, lang, r["gloss"])) or {"ok": not r.get("hands")}
         fine = c["ok"] and not stray_letters(r["gloss"])
-        if (r["from"], r["text"].strip(), lang) not in replaced and (j or fine):
-            out[(r["from"], r["text"].strip())][lang] = j["final"] if j else r["gloss"]
+        if (of(r), lang) not in replaced and (j or fine):
+            out[of(r)][lang] = j["final"] if j else r["gloss"]
     for (key, lang), r in now.items():
         if (key, lang) in bad:
             continue
         j = judged.get((key, lang, r["gloss"]))
         if j is None and (stray_letters(r["gloss"]) or (r.get("hands") and (key, lang, r["gloss"]) not in checks)):
             continue
-        out[(r["from"], r["text"].strip())][lang] = j["final"] if j else r["gloss"]
+        out[of(r)][lang] = j["final"] if j else r["gloss"]
     for by_lang in out.values():
         if "fa" in by_lang:
             by_lang["fa"] = persian_joins(by_lang["fa"])
@@ -782,7 +841,7 @@ def judge_list(units: list[Unit] | None = None, out_dir: Path = OUT, limit: int 
     rows.sort(key=lambda r: (rank.get(r["key"], (10**9,))[0], r["key"], r["lang"]))
     out = []
     for r in rows[:limit] if limit else rows:
-        row = {"key": r["key"], "lang": r["lang"], "from": r["from"], "text": r["text"], "gemini": r["gloss"],
+        row = {"key": r["key"], "lang": r["lang"], "from": r["from"], "text": r["text"], **({"pos": r["pos"]} if r.get("pos") else {}), "gemini": r["gloss"],
                "reason": r["reason"]}
         if r.get("better"):
             row["checker"] = r["better"]
@@ -1154,7 +1213,7 @@ def _check_round(units: list[Unit], checker: Reviewer, res: "CheckResult", *, ou
                 hands_so_far = _hands(r)
                 if (repair and not ok and problem != "other" and better and better != r["gloss"] and len(hands_so_far) <= MAX_REPAIRS
                         and may_mend(m.model)):
-                    mended[r["from"]].append({"key": u.key, "from": r["from"], "text": r["text"], "lang": lang, "gloss": better,
+                    mended[r["from"]].append({"key": u.key, "from": r["from"], "text": r["text"], **({"pos": r["pos"]} if r.get("pos") else {}), "lang": lang, "gloss": better,
                                               "before": r["gloss"], "hands": [*hands_so_far, m.model], "model": m.model,
                                               "date": today, "sig": mender.of(m)})
             for lang, rs in rows.items():

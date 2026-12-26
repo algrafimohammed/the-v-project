@@ -1,10 +1,12 @@
 """Machine translation of the top words' glosses: which glosses, guarded answers, resuming."""
 import json
+from dataclasses import replace
 from types import SimpleNamespace as NS
 
 import pytest
+from jsonschema import Draft202012Validator
 
-from wordpipe import ai_models, ai_review, ai_translate
+from wordpipe import ai_models, ai_review, ai_translate, schema
 from wordpipe.ai_models import Mock
 
 
@@ -535,3 +537,63 @@ def test_older_translations_go_by_their_check_too(tmp_path, monkeypatch):
     monkeypatch.setattr(ai_translate, "latest_translations", lambda _d, old=False: rows if old else {})
     monkeypatch.setattr(ai_translate, "load_checks", lambda _d, old=False: {} if old else {("k1", "it", "uno"): {"ok": False}})
     assert ai_translate.load_usable(tmp_path) == {("en", "three"): {"it": "tre"}}      # rejected; mended and unchecked; never checked
+
+
+def _walk():
+    """Words of a small dictionary: "walk" is what المشي (a noun) and مشى (a verb) mean, and "run" a verb only."""
+    word = lambda lemma, pop, pos, *cs: NS(id=f"ar:{lemma}", lemma=lemma, pop=pop, entry={"pos": pos}, senses=[{"concept": c, "pos": pos} for c in cs])
+    ar = {w.id: w for w in [word("مشي", 9, "noun", "walk_n"), word("مشى", 5, "verb", "walk_v", "run_v")]}
+    ar["ar:سار"] = NS(id="ar:سار", lemma="سار", pop=1, entry={"pos": "verb"}, senses=[{"concept": "", "unlinked": True, "gloss": "walk", "pos": "verb"}])
+    concepts = {"walk_n": {"gloss": {"en": "walk"}}, "walk_v": {"gloss": {"en": "walk"}}, "run_v": {"gloss": {"en": "run"}}}
+    return {"ar": NS(words=ar)}, concepts
+
+
+def test_a_noun_and_a_verb_with_the_same_gloss_are_translated_apart(tmp_path):
+    L, concepts = _walk()
+    kinds = ai_translate.Kinds(L, concepts)
+    assert kinds.both == {("en", "walk")} and kinds.concept == {"walk_n": "noun", "walk_v": "verb"}
+    units = {(u.text, u.kind): u for u in ai_translate.units_from(L, concepts)}
+    assert {k: (u.word, u.pos) for k, u in units.items()} == {
+        ("walk", "noun"): ("مشي", "noun"), ("walk", "verb"): ("مشى", "verb"), ("run", ""): ("مشى", "verb")}
+    # Every other gloss keeps the key its translations are saved under.
+    assert units["run", ""].key == ai_translate._key("en", "run") == ai_translate._key("en", "run", "")
+    assert len({u.key for u in units.values()} | {ai_translate._key("en", "walk")}) == 4
+    # Each is asked with its own word, saved with its kind, and read back as its own.
+    todo = [replace(units["walk", k], targets=["it"]) for k in ("noun", "verb")]
+    said = {"noun": "camminata", "verb": "camminare"}
+
+    class Both(Mock):
+        def _ask(self, text, system=None, schema=None):
+            kind = lambda i: i["word"].rsplit(", ", 1)[1].strip(")")
+            return {"translations": [{"item": i["id"], "it": said[kind(i)]} for i in json.loads(text.split("\n", 1)[1])["items"]]}
+    ai_translate.run(todo, Both("gemini"), out_dir=tmp_path, log=lambda _: None)
+    rows = [json.loads(l) for p in tmp_path.glob("en-*.jsonl") for l in p.read_text(encoding="utf-8").splitlines()]
+    assert {(r["pos"], r["gloss"]) for r in rows} == {("noun", "camminata"), ("verb", "camminare")}
+    for r in rows:
+        Draft202012Validator(schema.AI_TRANSLATION).validate(r)
+        assert ai_translate._current(r)
+    assert ai_translate.load_usable(tmp_path) == {("en", "walk", "noun"): {"it": "camminata"}, ("en", "walk", "verb"): {"it": "camminare"}}
+
+
+def test_an_older_translation_serves_only_the_kind_it_fits():
+    of = ai_translate.of_kind
+    walk = {"ar": "سار", "it": "camminare.", "fa": "راه رفتن."}
+    assert of(walk, "verb") == walk and of(walk, "noun") == {}
+    burn = {"ar": "حرق", "it": "bruciatura", "fa": "سوختگی"}
+    assert of(burn, "noun") == burn and of(burn, "verb") == {}
+    # They don't agree: each goes by its own shape, and Arabic, which has none, isn't used.
+    cut = {"ar": "قطع", "it": "tagliare", "fa": "بریده"}
+    assert of(cut, "verb") == {"it": "tagliare"} and of(cut, "noun") == {"fa": "بریده"}
+    assert of({"fa": "پایان دادن به", "it": "porre fine a"}, "verb") and of({"fa": "بدن", "it": "bicchiere"}, "noun")
+    assert of({"it": "scegliere, selezionare"}, "verb") and of({"it": "arrendersi"}, "verb") and of({"it": "il mare"}, "noun") and of({"ar": "مشى"}, "verb") == {}
+
+
+def test_the_app_shows_the_original_until_a_kind_has_its_own(monkeypatch):
+    from wordpipe import publish
+    monkeypatch.setattr(publish, "_MT", {("en", "burn"): {"it": "bruciatura"}, ("en", "run"): {"it": "correre"}})
+    monkeypatch.setattr(publish, "_BOTH", {("en", "burn")})
+    burn = {"en": "burn"}
+    assert publish._translated(burn, "noun") == {"it~": "bruciatura"} and publish._translated(burn, "verb") == {}
+    assert publish._translated({"en": "run"}, "noun") == {"it~": "correre"}          # not a gloss of both: as ever
+    publish._MT["en", "burn", "verb"] = {"it": "bruciare"}
+    assert publish._translated(burn, "verb") == {"it~": "bruciare"} and publish._translated(burn, "noun") == {"it~": "bruciatura"}
