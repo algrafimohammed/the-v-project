@@ -46,8 +46,14 @@
 			return;
 		}
 		readSuggestions();
-		suggestions = [...suggestions, { lang: sLang, word: sWord.trim(), meaning: sMeaning.trim(), note: sNote.trim(), at: new Date().toISOString() }];
-		prefs.setJSON(KEY, suggestions);
+		const more = [...suggestions, { lang: sLang, word: sWord.trim(), meaning: sMeaning.trim(), note: sNote.trim(), at: new Date().toISOString() }];
+		if (!prefs.setJSON(KEY, more)) {
+			// What was typed stays, to be copied or tried again.
+			sError = true;
+			sMsg = m.suggestNotKept;
+			return;
+		}
+		suggestions = more;
 		sWord = sMeaning = sNote = '';
 		sError = false;
 		sMsg = m.suggestDone;

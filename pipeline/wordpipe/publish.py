@@ -1586,7 +1586,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
 
 
 def _put_in_place(new: Path, ready: Path) -> None:
-    """`new` becomes the folder `ready`; the one that was there goes only then, and comes back if that fails."""
+    """`new` becomes the folder `ready`; the one that was there goes only then, and comes back if that fails or is stopped."""
     old = new.with_name("web-old")
     if old.exists():
         shutil.rmtree(old)
@@ -1595,7 +1595,7 @@ def _put_in_place(new: Path, ready: Path) -> None:
         shutil.move(ready, old)
     try:
         shutil.move(new, ready)
-    except OSError:
+    except BaseException:  # Ctrl+C too
         if old.exists():
             shutil.rmtree(ready, ignore_errors=True)
             shutil.move(old, ready)

@@ -31,6 +31,18 @@ describe('reading etymologies', () => {
 		expect(asked.filter((x) => x.includes('/tb/'))).toHaveLength(2);
 	});
 
+	it('finds the files of a newer version of the site when the ones it knew are gone', async () => {
+		let now = manifest;
+		let looked = 0;
+		const files: Record<string, unknown> = { '/data/ety/v2/tb/0.json': { 'en:eye': [{ p: ['noun'], e: [] }] } };
+		const fetcher = (async (url: string) => (files[url] ? new Response(JSON.stringify(files[url])) : new Response('no', { status: 404 }))) as typeof fetch;
+		const source = new EtymologySource(() => '', () => now, fetcher, async () => (looked++, (now = { ...manifest, version: 'v2' })));
+		expect(await source.trees('en:eye')).toHaveLength(1);
+		// Gone from the new one too: a failure, asked about once.
+		await expect(new EtymologySource(() => '', () => now, fetcher, async () => looked++).kin('x|y')).resolves.toEqual([]);
+		expect(looked).toBe(2);
+	});
+
 	it('reads trees early, once, and not for someone saving data', async () => {
 		const { source, asked } = from(() => new Response('{}'));
 		vi.stubGlobal('navigator', { connection: { saveData: true } });

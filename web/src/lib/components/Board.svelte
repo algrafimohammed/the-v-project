@@ -461,6 +461,12 @@
 	let savedSig = $state<string | null>(null);
 	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone);
 	const HISTORY = 100;
+	// For a reload: whether the saved item that is open has changes.
+	$effect(() => {
+		if (!editing || current === null) return;
+		const changed = savedSig !== current;
+		untrack(() => prefs.setJSON(`saved-sig:${store}`, changed ? { changed } : null));
+	});
 
 	/** Which words and meanings a kept canvas has, whatever their places. */
 	const circlesIn = (snap: string) => (JSON.parse(snap) as { c: Item[] }).c.map((c) => `${c.kind}:${c.id}`).sort().join();
@@ -472,8 +478,8 @@
 			const now = snapshot();
 			if (current === null) {
 				current = now;
-				// A saved item opens as it was saved.
-				if (editing) savedSig = now;
+				// A saved item opens as it was saved, unless it was changed before a reload.
+				if (editing) savedSig = prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed ? '' : now;
 				return;
 			}
 			if (now === current) return;

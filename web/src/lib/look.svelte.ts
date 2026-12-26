@@ -1,4 +1,5 @@
 import { fonts } from './fonts.svelte';
+import { keepSetting, onServer, readSetting, watchSettings } from './settings-store';
 
 /**
  * How the app looks, kept on this device: how much the buttons say, the zoom buttons, the shade of
@@ -40,7 +41,7 @@ const DEFAULTS: { [K in LookKey]: LookValue<K> } = {
 	font: 'standard'
 };
 
-/** The key in localStorage; app.html reads the same one. */
+/** The key it is kept under (settings-store.ts); app.html reads the same one from localStorage. */
 export const LOOK_STORE = 'look';
 
 class Look {
@@ -64,32 +65,30 @@ class Look {
 
 	setDark(dark: boolean) {
 		this.showDark(dark);
-		try {
-			localStorage.setItem('theme', dark ? 'dark' : 'light');
-		} catch {
-			/* private mode */
-		}
+		keepSetting('theme', dark ? 'dark' : 'light');
 	}
 
 	load() {
-		if (this.loaded || typeof localStorage === 'undefined') return;
+		if (this.loaded || onServer()) return;
 		this.read();
 		this.dark = document.documentElement.dataset.theme !== 'light';
 		this.loaded = true;
 		this.show();
 		// The look is the same in every tab: another one changed it.
-		window.addEventListener('storage', (e) => {
-			if (e.key === 'theme' || e.key === null) this.showDark(e.newValue !== 'light');
-			if (e.key !== LOOK_STORE && e.key !== null) return;
+		const other = (key: string | null) => {
+			if (key === 'theme' || key === null) this.showDark(readSetting('theme') !== 'light');
+			if (key !== LOOK_STORE && key !== null) return;
 			this.read();
 			this.show();
-		});
+		};
+		window.addEventListener('storage', (e) => other(e.key));
+		watchSettings(other);
 	}
 
 	private read() {
 		let s: Partial<Record<LookKey, string>> = {};
 		try {
-			s = JSON.parse(localStorage.getItem(LOOK_STORE) ?? '{}');
+			s = JSON.parse(readSetting(LOOK_STORE) ?? '{}');
 		} catch {
 			/* nothing kept */
 		}
@@ -108,13 +107,9 @@ class Look {
 		// What other tabs have set first, or writing this tab's choices would undo it.
 		this.read();
 		(this as Record<LookKey, string>)[key] = value;
-		try {
-			const out: Partial<Record<LookKey, string>> = {};
-			for (const k of LOOK_KEYS) if (this[k] !== DEFAULTS[k]) out[k] = this[k];
-			localStorage.setItem(LOOK_STORE, JSON.stringify(out));
-		} catch {
-			/* private mode: nothing to keep */
-		}
+		const out: Partial<Record<LookKey, string>> = {};
+		for (const k of LOOK_KEYS) if (this[k] !== DEFAULTS[k]) out[k] = this[k];
+		keepSetting(LOOK_STORE, JSON.stringify(out));
 		this.apply();
 	}
 
