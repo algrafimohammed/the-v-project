@@ -211,6 +211,12 @@
 	const offends = (senses: (Sense | undefined)[]) => senses.some((s) => !!s && isHidden(s, OFFENSIVE));
 	const covers = (concept: string, senses: (Sense | undefined)[]) => covering && !uncoverAll && !uncovered.has(concept) && offends(senses);
 	const uncover = (concept: string) => (uncovered = new Set([...uncovered, concept]));
+	// Hidden again later, all of them are.
+	$effect(() => {
+		if (covering) return;
+		uncovered = new Set();
+		uncoverAll = false;
+	});
 	function toggleCovers() {
 		uncoverAll = !uncoverAll;
 		uncovered = new Set();
@@ -1653,7 +1659,7 @@
 	function removeExtra(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
 		// Asked before it goes: afterwards nothing knows its name.
-		const name = e?.ety ? fill(m.etyTitle, { w: e.ety.title }) : nameOfThing(uid);
+		const name = e?.ety ? fill(m.etyTitle, { w: e.ety.title }) : shownName(uid);
 		extras = extras.filter((x) => x.uid !== uid);
 		save();
 		if (e) notice = fill(m.itemRemoved, { a: name });
@@ -1770,10 +1776,12 @@
 	function saveEty(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
 		if (!e?.ety) return;
+		if (single && etySaved(e as Extra & { ety: EtyState }, true)) return saveBoard();
 		saved.add(etySaveItem(e as Extra & { ety: EtyState }));
 		say(m.savedIt);
 	}
-	const etySaved = (e: Extra & { ety: EtyState }) => saved.has(etySaveItem(e));
+	/** The tree of an item open on its own screen isn't saved as it is while the item's settings are changed; `same`: only whether it is that tree. */
+	const etySaved = (e: Extra & { ety: EtyState }, same = false) => saved.has(etySaveItem(e)) && (same || !(single && settings.itemChanged));
 
 	const noteSaveItem = (e: Extra) => ({
 		type: 'element' as const,
@@ -1787,10 +1795,11 @@
 	function saveNote(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
 		if (!e || e.kind !== 'note' || !e.text?.trim()) return;
+		if (single && noteSaved(e, true)) return saveBoard();
 		saved.add(noteSaveItem(e));
 		say(m.savedIt);
 	}
-	const noteSaved = (e: Extra) => !!e.text?.trim() && saved.has(noteSaveItem(e));
+	const noteSaved = (e: Extra, same = false) => !!e.text?.trim() && saved.has(noteSaveItem(e)) && (same || !(single && settings.itemChanged));
 
 	/** Keeps the whole canvas or diagram on the Saved screen, as it is now. */
 	function saveBoard() {
@@ -2369,7 +2378,7 @@
 		const c = home ?? { x: ins.reduce((a, c) => a + c.x, 0) / ins.length, y: ins.reduce((a, c) => a + c.y, 0) / ins.length, r: ins[0].r };
 		labelMoves = { ...labelMoves, [key]: { dx: (p.x - c.x) / c.r, dy: (p.y - c.y) / c.r, ...(home ? { b: home.key } : {}) } };
 		save();
-		notice = fill(m.meaningMoved, { a: l.text });
+		notice = fill(m.meaningMoved, { a: covers(l.concept, l.sides.map((x) => x.sense)) ? m.covered : l.text });
 	}
 
 	/* ---- Pressing a circle or a shape anywhere picks it; dragging it from there then moves it ---- */
@@ -2435,7 +2444,7 @@
 		const id = card.active;
 		if (!id || !drawn || !data) return null;
 		if (id.startsWith('m:')) {
-			for (const g of drawn.groups) for (const l of g.labels) if (l.card === id) return { concept: l.concept, sides: l.sides, link: true };
+			for (const g of drawn.groups) for (const l of g.labels) if (l.card === id) return covers(l.concept, l.sides.map((x) => x.sense)) ? null : { concept: l.concept, sides: l.sides, link: true };
 			return null;
 		}
 		if (id.startsWith('p:')) {
@@ -2443,7 +2452,7 @@
 			const c = circles.find((x) => x.uid === uids[0]);
 			const e = c ? entryOf(c) : null;
 			const sense = e?.senses.find((s) => s.concept === concept);
-			return e && sense && concept ? { concept, sides: [{ entry: e, sense }], link: true } : null;
+			return e && sense && concept && !covers(concept, [sense]) ? { concept, sides: [{ entry: e, sense }], link: true } : null;
 		}
 		if (id.startsWith('k:')) {
 			const c = circles.find((x) => x.uid === id.slice(2));
@@ -2467,9 +2476,14 @@
 		if (id.startsWith('v:')) {
 			const { concept, word } = cardIdParts(id);
 			const e = word ? data.entries.get(word) : undefined;
-			return e ? { entry: e, sense: e.senses.find((s) => s.concept === concept), add: true } : null;
+			const sense = e?.senses.find((s) => s.concept === concept);
+			return e && !(concept && covers(concept, [sense])) ? { entry: e, sense, add: true } : null;
 		}
 		return null;
+	});
+	// Hidden from another tab, or by the button, while its card was open: the card goes for good, not only while it is covered.
+	$effect(() => {
+		if (covering && data && card.active && !activeMeaning && !activeWord) untrack(() => card.close(false));
 	});
 
 	/* ---- Cards the person pressed open: things of the canvas until they delete them ---- */
@@ -2484,6 +2498,18 @@
 	const openedFrom = new Map<string, HTMLElement>();
 	/** Set while a preview turns into a card of the canvas, so that nothing fades in between. */
 	let keeping = $state(false);
+	/** Whether a card is about an offensive meaning, or was opened from one. */
+	const sensesOf = (c: CardItem) => {
+		const concept = c.k === 'meaning' ? c.id : c.c;
+		return (c.k === 'meaning' ? (c.words ?? []) : [c.id]).map((id) => data?.entries.get(id)?.senses.find((s) => s.concept === concept));
+	};
+	const cardOffends = (e: { card: CardItem }) => offends(sensesOf(e.card));
+	/** What a thing is called where the person reads it: a covered card doesn't say what it hides. */
+	function shownName(uid: string): string {
+		const c = extras.find((x) => x.uid === uid)?.card;
+		const concept = c && (c.k === 'meaning' ? c.id : c.c);
+		return c && concept && covers(concept, sensesOf(c)) ? m.covered : nameOfThing(uid);
+	}
 	function cardName(c: CardItem): string {
 		if (c.k === 'meaning') return gloss(c.id);
 		const e = data?.entries.get(c.id);
@@ -2652,7 +2678,7 @@
 				const x = extras.find((e) => e.uid === uid);
 				if (!x) return;
 				if (x.kind === 'note') items.push({ label: m.etySave, run: () => saveNote(uid) });
-				items.push({ label: fill(m.removeItem, { a: nameOfThing(uid) }), run: () => removeExtra(uid), danger: true });
+				items.push({ label: fill(m.removeItem, { a: shownName(uid) }), run: () => removeExtra(uid), danger: true });
 			}
 		} else if (single) {
 			return;
@@ -2715,7 +2741,7 @@
 		for (const e of extras) {
 			const cx = byCorner(e) ? e.x + e.w / 2 : e.kind === 'line' ? e.x + e.w / 2 : e.x;
 			const cy = byCorner(e) ? e.y + e.h / 2 : e.kind === 'line' ? e.y + e.h / 2 : e.y;
-			things.push({ key: e.uid, label: nameOfThing(e.uid), x: cx, y: cy, rw: Math.abs(e.w) / 2, rh: Math.abs(e.h) / 2 });
+			things.push({ key: e.uid, label: shownName(e.uid), x: cx, y: cy, rw: Math.abs(e.w) / 2, rh: Math.abs(e.h) / 2 });
 		}
 		const mx = w / 2;
 		const my = h / 2;
@@ -2764,7 +2790,7 @@
 						? (shapes.get(c.uid)?.words ?? []).some((e) => offends([e.senses.find((s) => s.concept === c.id)]))
 						: c.kind === 'a' && (shapes.get(c.uid)?.acr?.pockets ?? []).some((p) => p.words.some((e) => offends([e.senses.find((s) => s.concept === p.concept)])))
 				) ||
-				cardItems.some((e) => e.card.k === 'meaning' && (e.card.words ?? []).some((id) => offends([data.entries.get(id)?.senses.find((s) => s.concept === e.card.id)]))))
+				cardItems.some(cardOffends))
 	);
 	const hiddenCount = $derived(allSenses.filter((s) => !shows(s)).length);
 
@@ -3012,7 +3038,7 @@
 					oncommit={commitExtra}
 					onremove={removeExtra}
 					onsave={saveNote}
-					isSaved={noteSaved}
+					isSaved={(e) => noteSaved(e)}
 					onlink={linkPick ? onLink : undefined}
 					onunlink={unlinkOne}
 					linkOf={(e) => linkStateOf(e.uid)}

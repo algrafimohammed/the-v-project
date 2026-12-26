@@ -203,7 +203,9 @@ test('offensive meanings are covered in an open item for a person who hides them
 	await expect(page.locator('.hcard')).toHaveCount(0);
 	await covered.first().press('Enter');
 	await expect(covered).toHaveCount(n - 1);
-	await expect(page.locator('.hcard')).toHaveCount(0);
+	// The keyboard stays on the meaning that shows now, so its card shows as for any other.
+	await expect(page.locator('.region .meaning:focus')).toHaveAttribute('data-concept', /./);
+	await page.keyboard.press('Escape');
 	// The button shows them all, and covers them all again.
 	const button = page.locator('.controls').getByRole('button', { name: 'Show hidden words' });
 	await button.click();
@@ -215,11 +217,76 @@ test('offensive meanings are covered in an open item for a person who hides them
 	await page.locator('.controls').getByRole('button', { name: 'List', exact: true }).click();
 	const inList = page.locator('.li-cover');
 	await expect(inList).toHaveCount(n);
-	await inList.first().click();
+	await inList.first().press('Enter');
 	await expect(inList).toHaveCount(n - 1);
+	await expect(page.locator('.li-gloss:focus')).toHaveCount(1);
 	// Looking is no change to the item.
 	await back(page).click();
 	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+});
+
+test('a card about an offensive meaning is covered with it, in the menu too, and an open one goes when another tab hides them', async ({ page, context, isMobile }) => {
+	test.skip(isMobile, 'Right click and hover');
+	await device(page, [item('s1', 'pig', { bubbles: false })], { hideOffensive: true });
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	const covered = page.locator('.region .covered');
+	const n = await covered.count();
+	await covered.first().click();
+	const shown = page.locator('.region .meaning:focus');
+	const concept = (await shown.getAttribute('data-concept'))!;
+	const text = (await shown.textContent())!.trim();
+	await shown.click();
+	const card = page.locator('.card-host');
+	await expect(card).toContainText(text.slice(0, 12));
+	const button = page.locator('.controls').getByRole('button', { name: 'Show hidden words' });
+	await button.click();
+	await button.click();
+	await expect(covered).toHaveCount(n);
+	await expect(card).toHaveText('Hidden');
+	await card.click({ button: 'right', position: { x: 4, y: 4 } });
+	await expect(page.getByRole('menuitem', { name: 'Remove Hidden' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await card.getByRole('button').press('Enter');
+	await expect(card).toContainText(text.slice(0, 12));
+	await expect(card.locator(':focus')).toHaveCount(1);
+	// Shown while the person doesn't hide them, with the pointer on its card; then another tab hides them.
+	const other = await context.newPage();
+	const hide = (on: boolean) => other.evaluate((on) => localStorage.setItem('advanced-settings', JSON.stringify({ v: 2, hideOffensive: on })), on);
+	await other.goto('/en/about/');
+	await hide(false);
+	await expect(covered).toHaveCount(0);
+	await card.click({ button: 'right', position: { x: 20, y: 8 } });
+	await page.getByRole('menuitem', { name: /^Remove/ }).click();
+	await expect(card).toHaveCount(0);
+	await page.locator(`.region .meaning[data-concept="${concept}"]`).hover();
+	await expect(page.locator('#card-panel')).toBeVisible();
+	await page.locator('#card-panel').hover();
+	await hide(true);
+	await expect(covered).toHaveCount(n);
+	await expect(page.locator('#card-panel')).toHaveCount(0);
+});
+
+test('the tree of an open etymology is not marked saved while the item’s settings are changed', async ({ page }) => {
+	await device(page, [], { quick: ['compactEty'] });
+	await page.goto('/en/canvas/?ety=en%3Apig');
+	const tree = page.locator('[data-ety]');
+	await expect(tree).toBeVisible();
+	await tree.getByRole('button', { name: 'Save', exact: true }).click();
+	await expect.poll(async () => (await stored(page)).length).toBe(1);
+	const id = (await stored(page))[0].id;
+	await page.goto(`/en/saved/?open=${id}`);
+	await expect(tree).toBeVisible();
+	const mark = tree.getByRole('button', { name: /^Saved?$/ });
+	await expect(mark).toHaveAttribute('aria-pressed', 'true');
+	await page.locator('.quick [data-opt="compactEty"] .q-btn').click();
+	await expect(mark).toHaveAttribute('aria-pressed', 'false');
+	await mark.click();
+	await expect(mark).toHaveAttribute('aria-pressed', 'true');
+	expect(await stored(page)).toHaveLength(1);
+	expect((await stored(page))[0].settings.compactEty).toBe(true);
+	await back(page).click();
 	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
 });
 

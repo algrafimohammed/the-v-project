@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { displayLemma } from '#lib/data.ts';
 	import { senseTagsByGroup } from '#lib/tags.ts';
 	import type { EtymologySource } from '#lib/etymology.ts';
@@ -63,6 +64,15 @@
 		onback: () => void;
 	} = $props();
 
+	/** Shows a covered meaning; the focus passes from its button to what was under it. */
+	async function uncover(id: string, button: Element) {
+		const place = button.closest<HTMLElement>('li, td');
+		onuncover(id);
+		await tick();
+		const next = place?.querySelector<HTMLElement>('a, button');
+		if (place && !next) place.tabIndex = -1;
+		(next ?? place)?.focus({ preventScroll: true });
+	}
 	const m = $derived(t(locale));
 	const rtl = $derived(LOCALE_DIR[locale] === 'rtl');
 	const comma = $derived(rtl ? '، ' : ', ');
@@ -83,7 +93,7 @@
 	};
 </script>
 
-{#snippet cover(id: string)}<button type="button" class="btn li-cover" aria-label={m.coveredHelp} title={m.coveredHelp} onclick={() => onuncover(id)}>{m.covered}</button>{/snippet}
+{#snippet cover(id: string)}<button type="button" class="btn li-cover" aria-label={m.coveredHelp} title={m.coveredHelp} onclick={(ev) => uncover(id, ev.currentTarget)}>{m.covered}</button>{/snippet}
 {#snippet gl(id: string, senses: Sense[])}
 	{@const g = glossOf(id)}
 	{#if covers(id, senses)}{@render cover(id)}{:else}<a

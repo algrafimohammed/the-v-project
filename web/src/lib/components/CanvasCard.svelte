@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { t, type Locale } from '#lib/i18n.ts';
 	import type { Data, Entry, Sense } from '#lib/types.ts';
 	import type { Extra } from './Extras.svelte';
@@ -94,6 +95,13 @@
 		return c.c && covers(c.c, [entry?.senses.find((s) => s.concept === c.c)]) ? c.c : null;
 	});
 
+	/** The card takes the focus from the button that stood for it. */
+	async function uncover(concept: string) {
+		onuncover(concept);
+		await tick();
+		shell?.focus();
+	}
+
 	let node: HTMLElement | null = $state(null);
 	let shell: { focus: () => void } | undefined = $state();
 	export function focus() {
@@ -131,7 +139,7 @@
 <!-- What Tab reaches comes into view; its title takes the focus only as the card opens, which shows it whole. -->
 <div class="card-host" class:front data-pick="x:{e.uid}" onfocusin={(ev) => (ev.target as Element).matches('.hc-title') || onreach(ev.target as Element)} style="transform: translate({e.x}px, {e.y}px) scale({c.s})">
 	{#if hid}
-		<div class="hcard world wait" style="width: {c.w}px" data-no-pan role="group" aria-label={m.covered}><p><button type="button" class="btn" title={m.coveredHelp} aria-label={m.coveredHelp} onclick={() => onuncover(hid)}>{m.covered}</button></p></div>
+		<div class="hcard world wait" style="width: {c.w}px" data-no-pan role="group" aria-label={m.covered}><p><button type="button" class="btn" title={m.coveredHelp} aria-label={m.coveredHelp} onclick={() => uncover(hid)}>{m.covered}</button></p></div>
 	{:else if c.k === 'meaning' && data.concepts[c.id]}
 		<MeaningCard
 			bind:this={shell}

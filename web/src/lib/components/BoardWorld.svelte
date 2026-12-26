@@ -129,6 +129,7 @@
 
 <script lang="ts">
 	import { fill, LOCALE_DIR, t, type Lang as L, type Locale } from '#lib/i18n.ts';
+	import { tick } from 'svelte';
 	import { displayLemma } from '#lib/data.ts';
 	import { knobSize, MAX_SCALE } from '#lib/canvas.ts';
 	import Gloss from './Gloss.svelte';
@@ -261,13 +262,17 @@
 	function coverEvents(concept: string) {
 		return {
 			onfocus: (ev: FocusEvent) => onfocusitem(ev.currentTarget as HTMLElement),
-			onclick: (ev: MouseEvent) => {
+			onclick: async (ev: MouseEvent) => {
 				if (swallow) {
 					swallow = false;
 					ev.preventDefault();
 					return;
 				}
+				// The button goes with the cover: the focus passes to what was under it.
+				const place = (ev.currentTarget as Element).closest('li');
 				onuncover(concept);
+				await tick();
+				place?.querySelector('button')?.focus({ preventScroll: true });
 			}
 		};
 	}
