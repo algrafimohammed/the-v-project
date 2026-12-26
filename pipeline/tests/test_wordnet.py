@@ -1,4 +1,7 @@
+import io
 import zipfile
+
+import pytest
 
 from wordpipe import wordnet
 from wordpipe.linking import CONFIDENCE, SOURCE_PENALTY, WORDNET_AGREES, link, write
@@ -163,3 +166,31 @@ def test_validation_catches_a_bad_synset_row(tmp_path):
     assert any("uses" in e for e in errors)          # Persian yeh in an Arabic word
     assert any("appears twice" in e for e in errors)
     assert any("pos" in e for e in errors)
+
+
+def test_validation_lists_a_row_it_cannot_read_and_goes_on(tmp_path):
+    from wordpipe.validate import validate_wordnet
+    good = '{"id":"05311054-n","pos":"noun","gloss":"the organ of sight","en":["eye"]}'
+    (tmp_path / "synsets-001.jsonl").write_text("\n".join(['null', '[]', '{"id":[]}', '{"id":"00001740-n","ar":["x"]}', good]) + "\n", encoding="utf-8")
+    errors, n = validate_wordnet(tmp_path)
+    assert n == 2 and {e.split(":")[1] for e in errors} == {"1", "2", "3", "4"}
+
+
+def test_a_download_that_breaks_off_leaves_no_file(tmp_path, monkeypatch):
+    class Cut:
+        reads = [b"half of it"]
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self, n):
+            if self.reads:
+                return self.reads.pop()
+            raise ConnectionResetError("cut")
+    monkeypatch.setattr(wordnet.urllib.request, "urlopen", lambda url, timeout: Cut())
+    dest = tmp_path / "oewn" / "noun.body.yaml"
+    with pytest.raises(OSError):
+        wordnet._download("https://example.org/noun.body.yaml", dest)
+    assert not dest.exists()
+    whole = io.BytesIO(b"all of it")
+    monkeypatch.setattr(wordnet.urllib.request, "urlopen", lambda url, timeout: whole)
+    assert wordnet._download("https://example.org/noun.body.yaml", dest).read_bytes() == b"all of it"
+    assert [p.name for p in dest.parent.iterdir()] == [dest.name]

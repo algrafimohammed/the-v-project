@@ -63,13 +63,18 @@
 	let own = $state<string[]>([]);
 	let searching = $state(false);
 	let seq = 0;
+	let asked = '';
 	$effect(() => {
 		void dbs;
 		const q = query.trim();
 		const mine = ++seq;
-		if (!q) {
+		// What was found for other text can't be picked for this one.
+		if (q !== asked) {
+			asked = q;
 			found = [];
 			own = [];
+		}
+		if (!q) {
 			searching = false;
 			return;
 		}

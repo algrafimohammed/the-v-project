@@ -89,10 +89,11 @@ LINK = {
         "confidence": {"type": "number", "minimum": 0, "maximum": 1},
         "review": {
             "type": "object",
+            "required": ["by", "date"],
             "additionalProperties": False,
             "properties": {
-                "by": {"type": "string"},
-                "date": {"type": "string"},
+                "by": TEXT,
+                "date": TEXT,
                 "votes": {"type": "array", "items": {"type": "object"}},
                 "note": {"type": "string"},
             },

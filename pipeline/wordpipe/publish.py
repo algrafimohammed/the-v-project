@@ -960,7 +960,8 @@ def _app_entry(w: Word) -> dict:
 # job): (source language, source text) -> {language: translated gloss}. A dictionary's own gloss
 # in a language always wins; a translation only fills a language the meaning has no gloss in.
 _MT: dict[tuple[str, ...], dict[str, str]] = {}
-# The meanings whose gloss is a noun's in one and a verb's in another ("walk"): meaning -> which it is here.
+# Which kind of word a noun's or a verb's meaning is, and the glosses that are a noun's in one meaning and a
+# verb's in another ("walk").
 _KIND: dict[str, str] = {}
 _BOTH: set[tuple[str, str]] = set()
 LANG_ORDER = ("en", "ar", "it", "fa")
@@ -983,8 +984,9 @@ def _translated(g: dict[str, str], kind: str = "") -> dict[str, str]:
     src = "en" if g.get("en") else next((l for l in LANG_ORDER if g.get(l)), None)
     text = (g.get(src) or "").strip() if src else ""
     got = _MT.get((src, text)) if src else None
-    if (src, text) in _BOTH and kind in ("noun", "verb"):
-        got = {**of_kind(got or {}, kind), **_MT.get((src, text, kind), {})}
+    if src and kind in ("noun", "verb"):
+        # Its own kind's translation serves too once no other kind has the gloss any more.
+        got = {**(of_kind(got or {}, kind) if (src, text) in _BOTH else got or {}), **_MT.get((src, text, kind), {})}
     return {f"{l}~": t for l, t in (got or {}).items() if l not in g and l in LANG_ORDER}
 
 
@@ -1389,7 +1391,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
     ds, concepts, L, bridged = prepare(data_dir, langs, read, quiet)
     kinds = Kinds(L, concepts)
     _KIND.clear()
-    _KIND.update(kinds.concept)
+    _KIND.update(kinds.every)
     _BOTH.clear()
     _BOTH.update(kinds.both)
     for lg in L.values():
