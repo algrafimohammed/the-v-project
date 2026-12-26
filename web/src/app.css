@@ -381,6 +381,26 @@ main:focus {
 	font-weight: 600;
 }
 
+/* A choice in a menu (the side menu's pages, the app's languages): the one in use, and in a list the one
+   pointed at or reached with the keyboard. One look for all of them, so a new one is given here alone. */
+.menu-link {
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+.menu-link:hover {
+	background: var(--chip-bg);
+}
+.menu-link[aria-current],
+.site-langs .menu-link:is(:hover, :focus-visible) {
+	background: var(--chip-bg);
+	box-shadow: inset 4px 0 0 var(--accent);
+	color: var(--accent);
+}
+.site-langs .menu-link:focus-visible {
+	outline: 1px solid transparent;
+}
+
 /* Buttons and fields */
 button,
 input,

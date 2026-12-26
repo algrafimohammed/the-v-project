@@ -449,11 +449,11 @@
 			<li class="bubble" class:closed={!v?.open} class:out={v?.out} style="transform: translate({b.x - b.r - g.ox}px, {b.y - b.r - g.oy}px); width: {b.r * 2}px; height: {b.r * 2}px">
 				{#if v && !v.open}
 					<button type="button" class="b-open" data-pan onpointerdown={(ev) => (pressedAt = { x: ev.clientX, y: ev.clientY })} style="font-size: {v.size}px" tabindex={v.out ? -1 : undefined} aria-label="{b.text ? `${b.text}, ` : ''}{m.meanings(b.count)}" title={m.openBubble} onclick={(ev) => pressBubble(ev, b.key)}>
-						{#if v.heading && b.text}<span class="b-text" {dir}><Gloss text={b.text} {locale} /></span>{/if}
+						{#if v.heading && b.text}<span class="b-text" dir="auto"><Gloss text={b.text} {locale} /></span>{/if}
 						{#if v.count}<span class="b-count" {dir}>{m.meanings(b.count)}</span>{/if}
 					</button>
 				{:else if b.text && !b.asMeaning}
-					<span class="b-head" {dir} style="font-size: {15.2 * b.fs}px; transform: scale({v?.e ?? 1}); left: {b.label.x - (b.x - b.r) - b.label.w / 2}px; top: {b.label.y - (b.y - b.r) - b.label.h / 2}px; width: {b.label.w}px"><Gloss text={b.text} {locale} /></span>
+					<span class="b-head" dir="auto" style="font-size: {15.2 * b.fs}px; transform: scale({v?.e ?? 1}); left: {b.label.x - (b.x - b.r) - b.label.w / 2}px; top: {b.label.y - (b.y - b.r) - b.label.h / 2}px; width: {b.label.w}px"><Gloss text={b.text} {locale} /></span>
 				{/if}
 			</li>
 		{/each}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
+	import { isPinch, pageZoom } from '#lib/pagezoom.svelte.ts';
 	import { clampZoom, fitView, zoomAt, type Bounds, type View } from '#lib/layout.ts';
 
 	/**
@@ -138,6 +139,8 @@
 	}
 
 	function onwheel(ev: WheelEvent) {
+		// The page itself is enlarged: the pinch goes to the browser, which can make it smaller again.
+		if (pageZoom.on && isPinch(ev)) return;
 		// A card or list that scrolls takes the wheel while it still has room to scroll that way.
 		const box = ev.target instanceof Element ? ev.target.closest<HTMLElement>('[data-scroll]') : null;
 		if (box && !ev.ctrlKey && box.scrollHeight > box.clientHeight) {
@@ -161,6 +164,8 @@
 
 	function onpointerdown(ev: PointerEvent) {
 		if (isControl(ev.target) || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+		// The page itself is enlarged: a second finger is for the browser, which can make it smaller again.
+		if (pageZoom.on && ev.pointerType === 'touch' && !ev.isPrimary) return reset();
 		// A mouse is one pointer, and a first finger starts a new touch: anything still held from
 		// before is stale (its release was missed), and would hold the plane still or make one
 		// finger zoom instead of drag.
@@ -262,6 +267,7 @@
 <div
 	class="plane"
 	class:dragging
+	class:page-zoomed={pageZoom.on}
 	bind:this={viewport}
 	role="region"
 	aria-label={label}
@@ -315,6 +321,9 @@
 		user-select: none;
 		-webkit-user-select: none;
 		background-color: var(--plane-bg);
+	}
+	.plane.page-zoomed {
+		touch-action: pinch-zoom;
 	}
 	.dots {
 		position: absolute;

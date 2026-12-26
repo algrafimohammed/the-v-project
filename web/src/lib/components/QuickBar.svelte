@@ -259,8 +259,9 @@
 		white-space: nowrap;
 	}
 	.q-x {
+		/* All of it above the option and the row's edge. */
 		position: absolute;
-		top: -15px;
+		bottom: calc(100% + 7px);
 		left: 50%;
 		z-index: 3;
 		display: grid;
@@ -277,20 +278,25 @@
 		opacity: 0;
 		scale: 0.6;
 		pointer-events: none;
-		transition: opacity 0.12s, scale 0.12s;
+		transition: opacity 0.12s, scale 0.12s, pointer-events 0s;
 	}
 	/* It reaches down to the option, so the pointer keeps it while it moves up to it. */
 	.q-x::after {
 		content: '';
 		position: absolute;
-		inset: -4px -6px -6px;
+		inset: -4px -6px -9px;
 	}
+	/* Only once the pointer rests on the option: passing over the row, or pressing an option, shows none. */
 	.q-item:hover .q-x,
-	.q-item:focus-within .q-x,
+	.q-item:has(:focus-visible) .q-x,
 	.q-item.held .q-x {
 		opacity: 1;
 		scale: 1;
 		pointer-events: auto;
+		transition-delay: 0.3s;
+	}
+	.q-item.held .q-x {
+		transition-delay: 0s;
 	}
 	.q-x:hover {
 		border-color: var(--danger, #e5484d);

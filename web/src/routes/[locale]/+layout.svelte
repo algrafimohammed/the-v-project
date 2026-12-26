@@ -9,6 +9,7 @@
 	import { saved } from '#lib/saved.svelte.ts';
 	import { settings } from '#lib/settings.svelte.ts';
 	import AdvancedSettings from '#lib/components/AdvancedSettings.svelte';
+	import PageZoom from '#lib/components/PageZoom.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
 	import '@fontsource-variable/noto-naskh-arabic';
 	import '@fontsource-variable/vazirmatn';
@@ -237,6 +238,7 @@
 					{#each list as item (item.href)}
 						<li>
 							<a
+								class="menu-link"
 								href={linkFor(item)}
 								aria-current={here === item.href ? 'page' : undefined}
 								aria-label={collapsed ? item.label : undefined}
@@ -324,16 +326,16 @@
 						<span class="tip up" aria-hidden="true" {dir}>{m.advanced}</span>
 					</button>
 					{#if langsOpen}
-						<ul id="site-langs" class="site-langs" aria-label={m.siteLanguage} transition:pop={{ from: collapsed ? 'left' : 'bottom' }}>
+						<ul id="site-langs" class="site-langs" {dir} aria-label={m.siteLanguage} transition:pop={{ from: collapsed ? 'left' : 'bottom' }}>
 							{#each siteLangs as l (l)}
 								<li>
 									<a
+										class="menu-link"
 										href="{base}/{l}/{rest}{search}"
 										lang={l}
-										dir={LOCALE_DIR[l]}
 										hreflang={l}
 										aria-current={l === locale ? 'true' : undefined}
-										onclick={() => remember(l)}>{AUTONYM[l]}</a
+										onclick={() => remember(l)}><bdi>{AUTONYM[l]}</bdi></a
 									>
 								</li>
 							{/each}
@@ -375,6 +377,7 @@
 
 	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
 	<RootCard {locale} />
+	<PageZoom {locale} canvas={isCanvas} />
 
 	<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
 		{#if isCanvas}
@@ -561,23 +564,10 @@
 	.nav a svg {
 		flex: none;
 	}
-	.nav a:hover {
-		background: var(--chip-bg);
-	}
-	.nav a[aria-current='page'] {
-		background: var(--chip-bg);
-		box-shadow: inset 4px 0 0 var(--accent);
-		color: var(--accent);
-	}
 	.nav.more {
 		margin-block-start: 0.5rem;
 		padding-block-start: 0.5rem;
 		border-block-start: 1px solid var(--hairline);
-	}
-	.nav a {
-		transition:
-			background 0.15s,
-			color 0.15s;
 	}
 	.label {
 		flex: 1 1 0;
@@ -652,12 +642,13 @@
 	.site-langs {
 		position: absolute;
 		inset-block-end: calc(100% + 0.35rem);
-		inset-inline-start: 0;
+		left: 0;
 		z-index: 45;
 		list-style: none;
 		margin: 0;
 		padding: 0.25rem;
-		min-width: 9rem;
+		/* As wide as the names, which all stand on one side: the one the app's language starts from. */
+		width: max-content;
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius);
 		background: var(--surface);
@@ -666,25 +657,19 @@
 	.collapsed .site-langs {
 		inset-block-end: auto;
 		inset-block-start: 0;
-		inset-inline-start: calc(100% + 0.5rem);
+		left: calc(100% + 0.5rem);
 	}
 	.site-langs a {
 		display: flex;
 		align-items: center;
 		min-height: 40px;
-		padding-inline: 0.75rem;
-		border-radius: 0.4rem;
+		padding-inline: 0.85rem;
+		border-radius: var(--radius);
 		color: var(--text);
 		text-decoration: none;
 		font-weight: 600;
 	}
-	.site-langs a:hover {
-		background: var(--chip-bg);
-	}
-	.site-langs a[aria-current='true'] {
-		color: var(--accent);
-		box-shadow: inset 3px 0 0 var(--accent);
-	}
+
 	/* Tooltips for the icon rail, shown on hover and keyboard focus. The menu is always on the
 	   left, so side tips open to the right in every language. */
 	.tip {
