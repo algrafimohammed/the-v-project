@@ -144,7 +144,12 @@ test('what was kept while عالم, أم and گرم had two circles each still o
 			{ ...saved, id: 's2', type: 'element', kind: 'word', screen: 'compare', title: 'أَمْ', lang: 'ar', query: '?w=ar%3A%D8%A3%D9%85%3A2' }
 		]
 	);
-	await page.goto('/en/saved/?open=s1');
+	await page.goto('/en/saved/');
+	await page.locator('#saved-panel .tile-link', { hasText: 'أَمْ' }).click();
+	await expect(page.locator('.bigword')).toHaveText('أم');
+	await page.goto('/en/saved/');
+	await page.getByRole('tab', { name: /^Study boards/ }).click();
+	await page.locator('#saved-panel .tile-link', { hasText: 'World' }).click();
 	await expect(page.locator('.circle')).toHaveCount(2);
 	await expect(page.locator('.bigword').first()).toHaveText('عالم');
 	// Addresses shared before: both readings are the one circle, wherever they were.
