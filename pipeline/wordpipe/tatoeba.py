@@ -22,12 +22,13 @@ import bz2
 import json
 import re
 import tempfile
-import urllib.request
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 from . import LANGS
 from .data import DATA
+from .download import once
 from .normalize import clean_arabic, clean_persian, search_key
 
 OUT = DATA / "examples"
@@ -48,12 +49,7 @@ def files_needed() -> list[str]:
 
 
 def _download(name: str, dest: Path) -> Path:
-    p = dest / name.split("/")[-1]
-    if not p.exists():
-        with urllib.request.urlopen(BASE + name, timeout=600) as r, p.open("wb") as f:
-            while chunk := r.read(1 << 20):
-                f.write(chunk)
-    return p
+    return once(BASE + name, dest / name.split("/")[-1], timeout=600)
 
 
 def _rows(path: Path):
@@ -80,13 +76,61 @@ def keys_of(k: str, lang: str) -> list[str]:
     return out
 
 
-def lexicon(lang: str) -> tuple[set[str], dict[str, set[str]]]:
-    """Single-word headwords (by search key) and form -> headword keys, from all dictionaries."""
+_JOINERS = str.maketrans({c: "'" for c in "’‘ʼ`´"} | {c: "-" for c in "‐‑–"})
+_JOINER = re.compile(r"([-'./])")
+
+
+def joined(text: str) -> list[list[str]]:
+    """The words of a text that a mark holds together, each as its pieces with the marks between them:
+    "It's 5 o'clock." gives [it, ', s] and [o, ', clock]. To compare "o'clock" with "O’Clock" but never with
+    "o clock", nor "A-side" with "a side"."""
+    out = []
+    for chunk in unicodedata.normalize("NFC", text).translate(_JOINERS).split():
+        run: list[str] = []
+        for i, part in enumerate(_JOINER.split(chunk)):
+            if i % 2:
+                if run:
+                    run.append(part)
+                continue
+            key = search_key(part)
+            if not key or " " in key:
+                if len(run) > 2:
+                    out.append(run[:-1])
+                run = []
+                continue
+            run.append(key)
+        if len(run) > 2:
+            out.append(run if len(run) % 2 else run[:-1])
+    return out
+
+
+_INSIDE = re.compile(r"\w[^\w\s]+\w")
+
+
+def whole(word: str) -> str:
+    """A word written with a mark inside it (don't, x-ray), to compare by; "" for any other."""
+    found = joined(word)
+    return "".join(found[0]) if len(found) == 1 and search_key(word) == search_key("".join(found[0])) else ""
+
+
+def runs(text: str) -> set[str]:
+    """Every such word in a sentence, also inside a longer one: "l'ex-moglie" has "ex-moglie" too."""
+    if not _INSIDE.search(text):
+        return set()
+    return {"".join(r[i:j]) for r in joined(text) for i in range(0, len(r), 2) for j in range(i + 3, len(r) + 1, 2)}
+
+
+def lexicon(lang: str) -> tuple[set[str], dict[str, set[str]], dict[str, dict[str, str]]]:
+    """Single-word headwords (by search key) and form -> headword keys, from all dictionaries; and the words with a
+    mark inside them (don't, o'clock), as written -> headword keys. Their search keys hold a space ("don t"), so
+    no single word of a sentence can be one of them. With each key, the word itself where it is only a name: the
+    surname Dell'Aquila is not "dell'aquila", of the eagle."""
     from .linking import WORD_POS
     from .sources import read_all
     from .wiktionary import read_lang
     heads: set[str] = set()
     forms: dict[str, set[str]] = defaultdict(set)
+    marked: dict[str, dict[str, str]] = defaultdict(dict)
     for r in list(read_lang(lang)) + list(read_all(lang)):
         if " " in r["w"].strip():
             continue
@@ -96,17 +140,25 @@ def lexicon(lang: str) -> tuple[set[str], dict[str, set[str]]]:
         if "of" in r:
             for lemma in r["of"]:
                 lk = search_key(lemma)
+                if (own := whole(r["w"])) and whole(lemma):
+                    marked[own][lk] = ""
                 if lk and " " not in lk:
                     forms[k].add(lk)
             continue
         if r.get("pos") not in WORD_POS or len(k) < 2:
             continue
         heads.add(k)
+        if own := whole(r["w"]):
+            name = r["w"].strip() if r["pos"] == "name" and r["w"].strip()[:1].isupper() else ""
+            marked[own][k] = name and marked[own].get(k, name)
         for f in r.get("forms") or []:
+            if own and (form := whole(f)):
+                marked[form].setdefault(k, "")
             fk = search_key(f)
-            if fk and " " not in fk and fk != k:
+            # A♭ and PS are no sign of A-flat and Proto-Slavic.
+            if fk and " " not in fk and fk != k and not (own and len(fk) < 3):
                 forms[fk].add(k)
-    return heads, forms
+    return heads, forms, marked
 
 
 def build(src_dir: Path | None = None, out_dir: Path = OUT) -> dict:
@@ -132,18 +184,27 @@ def build(src_dir: Path | None = None, out_dir: Path = OUT) -> dict:
                     trans[b].setdefault(la, a)
     meta = {"source": "Tatoeba", "license": LICENSE, "url": BASE, "langs": {}}
     for lang in LANGS:
-        heads, forms = lexicon(lang)
+        heads, forms, marked = lexicon(lang)
         found: dict[str, list[tuple[tuple, int]]] = defaultdict(list)
+        # The sentences of the marked words: translated ones, which stand before those that only have a form of theirs
+        # ("AM" for a.m.), and untranslated ones, for the words that have no other.
+        exact: dict[str, list[tuple[tuple, int]]] = defaultdict(list)
+        alone: dict[str, list[tuple[tuple, int]]] = defaultdict(list)
         for sid, text in sentences[lang].items():
             toks = tokens(text)
             n = len(toks)
             if n < 3 or n > 16:
                 continue
             tr = trans.get(sid, {})
-            if lang == "en" and not tr:
-                continue  # English has two million sentences; keep those that help comparison
             rank = (-len(tr), abs(n - 8), sid)
             seen: set[str] = set()
+            for run in runs(text) & marked.keys():
+                for head, name in marked[run].items():
+                    if head in heads and head not in seen and (not name or name.translate(_JOINERS) in text.translate(_JOINERS)):
+                        seen.add(head)
+                        (exact if tr or lang != "en" else alone)[head].append((rank, sid))
+            if lang == "en" and not tr:
+                continue  # English has two million sentences; keep those that help comparison
             for t in toks:
                 for k in keys_of(t, lang):
                     for head in ({k} if k in heads else set()) | forms.get(k, set()):
@@ -152,6 +213,9 @@ def build(src_dir: Path | None = None, out_dir: Path = OUT) -> dict:
                             found[head].append((rank, sid))
                     if k in heads or k in forms:
                         break
+        found.update(exact)
+        for head, those in alone.items():
+            found.setdefault(head, those)
         rows = []
         for head in sorted(found):
             best = sorted(found[head])[:MAX_PER_WORD]

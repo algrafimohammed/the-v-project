@@ -575,6 +575,19 @@ def test_a_noun_and_a_verb_with_the_same_gloss_are_translated_apart(tmp_path):
     assert ai_translate.load_usable(tmp_path) == {("en", "walk", "noun"): {"it": "camminata"}, ("en", "walk", "verb"): {"it": "camminare"}}
 
 
+def test_a_rejected_translation_of_a_kind_does_not_bring_the_older_one_back(tmp_path, monkeypatch):
+    from wordpipe import publish
+    of = lambda text, gloss, kind="": {"key": ai_translate._key("en", text, kind), "from": "en", "text": text, "lang": "it", "gloss": gloss,
+                                       "model": "m", "date": "2026-12-26", **({"pos": kind} if kind else {})}
+    ai_translate._append(tmp_path, "en", [of("walk", "camminare"), of("walk", "marciare", "verb")])
+    monkeypatch.setattr(publish, "_BOTH", {("en", "walk")})
+    said = lambda: monkeypatch.setattr(publish, "_MT", ai_translate.load_usable(tmp_path)) or publish._translated({"en": "walk"}, "verb")
+    assert said() == {"it~": "marciare"}
+    ai_translate._append_check(tmp_path, "it", [{"key": ai_translate._key("en", "walk", "verb"), "lang": "it", "gloss": "marciare", "ok": False,
+                                                 "model": "c", "date": "2026-12-26", "version": ai_translate.CHECK_VERSION}])
+    assert said() == {}
+
+
 def test_an_older_translation_serves_only_the_kind_it_fits():
     of = ai_translate.of_kind
     walk = {"ar": "سار", "it": "camminare.", "fa": "راه رفتن."}

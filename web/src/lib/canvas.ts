@@ -95,6 +95,37 @@ export function cliques(uids: string[], adj: (a: string, b: string) => boolean):
 	return out.map((c) => uids.filter((u) => c.includes(u)));
 }
 
+/** How deep a point lies inside all of these circles at the deepest: below 0 when they have no part in common. */
+function commonDepth(cs: Circle[]): number {
+	const depth = (x: number, y: number) => Math.min(...cs.map((c) => c.r - Math.hypot(x - c.x, y - c.y)));
+	// Found where a circle sits whole inside the others, or where two edges cross inside the rest.
+	let best = Math.max(...cs.map((c) => depth(c.x, c.y)));
+	for (const [i, a] of cs.entries())
+		for (const b of cs.slice(i + 1)) {
+			const d = Math.hypot(b.x - a.x, b.y - a.y);
+			if (!d || d > a.r + b.r || d < Math.abs(a.r - b.r)) continue;
+			const along = (a.r * a.r - b.r * b.r + d * d) / (2 * d);
+			const off = Math.sqrt(Math.max(0, a.r * a.r - along * along));
+			const [ux, uy] = [(b.x - a.x) / d, (b.y - a.y) / d];
+			for (const s of [off, -off]) best = Math.max(best, depth(a.x + ux * along - uy * s, a.y + uy * along + ux * s));
+		}
+	return best;
+}
+
+/**
+ * The parts of the diagram where a meaning of these circles is written: their largest groups with a part in common.
+ * Three circles can overlap two by two around a gap that none of them covers; the meaning is then in each overlap.
+ */
+export function sharedParts(uids: string[], circles: Circle[]): string[][] {
+	const by = new Map(circles.map((c) => [c.uid, c]));
+	// Circles that only touch have no part in common, as in `overlaps`; the edges' crossing is on both, hence the hair.
+	const meet = (g: string[]) => g.length < 3 || commonDepth(g.map((u) => ({ ...by.get(u)!, r: by.get(u)!.r - 2 }))) > -1e-6;
+	const split = (g: string[]): string[][] => (meet(g) ? [g] : g.flatMap((_, i) => split(g.filter((_, j) => j !== i))));
+	const got = cliques(uids, adjacency(circles)).flatMap(split);
+	const unique = [...new Map(got.map((g) => [g.join('+'), g])).values()];
+	return unique.filter((g) => !unique.some((o) => o.length > g.length && g.every((u) => o.includes(u))));
+}
+
 export function adjacency(circles: Circle[]): (a: string, b: string) => boolean {
 	const by = new Map(circles.map((c) => [c.uid, c]));
 	return (a, b) => a !== b && overlaps(by.get(a)!, by.get(b)!);

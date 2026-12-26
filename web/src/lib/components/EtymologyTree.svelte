@@ -53,6 +53,7 @@
 		source,
 		langs,
 		onchange,
+		onmeasure,
 		oncommit,
 		onremove,
 		onscale,
@@ -79,6 +80,8 @@
 		/** The languages shown: kin words of others stay out. */
 		langs: Lang[];
 		onchange: (uid: string, patch: Partial<Extra>) => void;
+		/** Its drawn size, which it says by itself: no change of anyone's. */
+		onmeasure: (uid: string, w: number, h: number) => void;
 		oncommit: () => void;
 		onremove: (uid: string) => void;
 		/** A new size for this tree and every tree joined to it. */
@@ -256,7 +259,7 @@
 		if (!layout) return;
 		const w = Math.round(layout.w * s);
 		const h = Math.round(layout.h * s);
-		if (w !== e.w || h !== e.h) onchange(e.uid, { w, h });
+		if (w !== e.w || h !== e.h) onmeasure(e.uid, w, h);
 	});
 
 	const kindText = (kd: string) => (STEP_KINDS as readonly string[]).includes(kd) ? m.kinds[kd as StepKind].label : kd;
@@ -292,6 +295,12 @@
 		}
 		return out;
 	});
+
+	/** Where the arrows pulled off their words end, in the tree's own measure: the canvas counts them in what it fits. Before it is laid out, as they were kept. */
+	export function looseEnds(): { x: number; y: number }[] {
+		if (layout) return drawn.filter((d) => d.loose).map((d) => ({ x: d.x2, y: d.y2 }));
+		return Object.values(ety.moved ?? {}).flatMap((mv) => ('to' in mv ? [] : [mv]));
+	}
 
 	function curve(d: { x1: number; y1: number; x2: number; y2: number }): string {
 		if (circles) return `M${d.x1},${d.y1} L${d.x2},${d.y2}`;

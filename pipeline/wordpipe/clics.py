@@ -19,11 +19,11 @@ import io
 import json
 import sys
 import tempfile
-import urllib.request
 import zipfile
 from pathlib import Path
 
 from .data import DATA
+from .download import once
 
 OUT = DATA / "clics"
 COMMIT = "1ddece619d026d7fc11a4dcab3fa71ecd059efe7"
@@ -41,11 +41,7 @@ def _rows(zip_path: Path):
 
 
 def _get(name: str, dest: Path) -> Path:
-    p = dest / name
-    if not p.exists():
-        with urllib.request.urlopen(BASE + name, timeout=300) as r, p.open("wb") as f:
-            f.write(r.read())
-    return p
+    return once(BASE + name, dest / name)
 
 
 def build(source_dir: Path | None = None, out_dir: Path = OUT) -> dict:

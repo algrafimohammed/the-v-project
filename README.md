@@ -125,7 +125,9 @@ npm run build && npx playwright install chromium && npm run test:a11y
 
 ## Data format
 
-One JSON object per line. IDs never change and are never reused.
+One JSON object per line. IDs never change and are never reused. Three words are the
+exception: عالم, أم and گرم had a numbered ID for each of their readings, and each has
+one ID now (`ar:عالم`).
 
 - **Entry** `{"id":"ar:عين","lang":"ar","lemma":"عين","vocalized":"عَيْن","translit":"ʿayn","pos":"noun","kind":"word","forms":["عيون",…],"variety":"msa"}`.
   Words written alike are one entry, whatever their readings: `ar:عالم` is both

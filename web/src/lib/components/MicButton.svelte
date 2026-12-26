@@ -25,6 +25,10 @@
 	/** Each press has a session of its own: the end of an earlier one can't switch this one off. */
 	let session = 0;
 	onMount(() => () => stop?.());
+	// Turned off in the settings, here or in another tab, the button is gone, and nothing could stop the listening.
+	$effect(() => {
+		if (!settings.voiceInput) stop?.();
+	});
 
 	const reason = $derived(why === null ? '' : (why === 'language' || why === 'unsupported') && here().browser === 'brave' && lang !== 'en' ? mt.whyBrave : mt.why[why]);
 

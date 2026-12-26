@@ -3,7 +3,7 @@ import zipfile
 
 import pytest
 
-from wordpipe import wordnet
+from wordpipe import download, wordnet
 from wordpipe.linking import CONFIDENCE, SOURCE_PENALTY, WORDNET_AGREES, link, write
 from wordpipe.validate import validate_linked
 
@@ -185,12 +185,12 @@ def test_a_download_that_breaks_off_leaves_no_file(tmp_path, monkeypatch):
             if self.reads:
                 return self.reads.pop()
             raise ConnectionResetError("cut")
-    monkeypatch.setattr(wordnet.urllib.request, "urlopen", lambda url, timeout: Cut())
+    monkeypatch.setattr(download.urllib.request, "urlopen", lambda url, timeout: Cut())
     dest = tmp_path / "oewn" / "noun.body.yaml"
     with pytest.raises(OSError):
         wordnet._download("https://example.org/noun.body.yaml", dest)
     assert not dest.exists()
     whole = io.BytesIO(b"all of it")
-    monkeypatch.setattr(wordnet.urllib.request, "urlopen", lambda url, timeout: whole)
+    monkeypatch.setattr(download.urllib.request, "urlopen", lambda url, timeout: whole)
     assert wordnet._download("https://example.org/noun.body.yaml", dest).read_bytes() == b"all of it"
     assert [p.name for p in dest.parent.iterdir()] == [dest.name]
