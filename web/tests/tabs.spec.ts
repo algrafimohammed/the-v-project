@@ -464,7 +464,8 @@ test.describe('one pool of saved items', () => {
 			await opened(a);
 			await expect(word(a, 'occhio')).toHaveCount(0);
 			await change(a);
-			await a.locator('.controls').getByRole('button', { name: /^Save/ }).first().click();
+			// With the keyboard: on a phone the word's card can lie over the button.
+			await a.locator('.controls').getByRole('button', { name: /^Save/ }).first().press('Enter');
 			await opened(a);
 			expect(decodeURIComponent(await query(a))).toBe('?w=en:eye,it:occhio');
 			down = false;
