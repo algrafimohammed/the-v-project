@@ -390,3 +390,11 @@
 {"key":"9fd6a7beda52c34e","from":"it","text":"il luogo, il luogo di qualcosa","lang":"ar","gloss":"المكان، مكان شيء ما","model":"gemini-4-hydrogen","date":"2026-12-26","sig":"7adc2ddc"}
 {"key":"9fd6a7beda52c34e","from":"it","text":"il luogo, il luogo di qualcosa","lang":"en","gloss":"the place, the place of something","model":"gemini-4-hydrogen","date":"2026-12-26","sig":"7adc2ddc"}
 {"key":"9fd6a7beda52c34e","from":"it","text":"il luogo, il luogo di qualcosa","lang":"fa","gloss":"مکان، مکان چیزی","model":"gemini-4-hydrogen","date":"2026-12-26","sig":"7adc2ddc"}
+{"key":"e8bd5520aca60fed","from":"it","text":"che sostituisce qualcuno","lang":"en","gloss":"that replaces someone","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"587d33912ece153a","from":"it","text":"che solleva da terra","lang":"en","gloss":"that lifts off the ground","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"068918d391139ceb","from":"it","text":"di persona con atteggiamenti detestabili e sgradevoli","lang":"en","gloss":"of a person with detestable and unpleasant attitudes","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"02545bec8b8702a0","from":"it","text":"participio passato femminile singolare","lang":"en","gloss":"feminine singular past participle","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"ae0b484ddc3162eb","from":"it","text":"modo, usanza di vita","lang":"en","gloss":"way, custom of life","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"f1b7cc575fbb8a2d","from":"it","text":"individuo tenuto in poca considerazione, verso cui in genere si ha rancore","lang":"en","gloss":"an individual held in low regard, toward whom one generally harbors resentment","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"d70bfdbc908cbcc3","from":"it","text":"che mette d'accordo interessi opposti","lang":"en","gloss":"that reconciles opposing interests","model":"gemini-helium","date":"2026-12-26","sig":"10d0c598"}
+{"key":"e8bd5520aca60fed","from":"it","text":"che sostituisce qualcuno","lang":"fa","gloss":"کسی که جای کسی را می‌گیرد","before":"کسی که جایگزین فردی می‌شود","hands":["gemini-3.1-flash-lite","openrouter/nvidia/nemotron-3.5-super-vl:free"],"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-27","sig":"22ece6b7"}
