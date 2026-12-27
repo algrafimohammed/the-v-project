@@ -91,7 +91,10 @@ describe('search (on-device database)', () => {
 			['maintainance', 'en:maintenance'],
 			['pomerigio', 'it:pomeriggio'],
 			['مستتشفى', 'ar:مستشفى'],
-			['دانشگا', 'fa:دانشگاه']
+			['دانشگا', 'fa:دانشگاه'],
+			// Persian as Tajik writes it, and a letter of another alphabet in between.
+			['китаб', 'fa:کتاب'],
+			['دانشگaه', 'fa:دانشگاه']
 		])
 			expect(find(typed)[0]?.id, typed).toBe(meant);
 	});

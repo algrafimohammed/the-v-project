@@ -61,8 +61,12 @@ async function handOver() {
 	}
 }
 
-/** Files of data the site doesn't have any more are never asked for again: they go. */
+/**
+ * Files of data the site doesn't have any more go, unless another tab is open: it may have opened with
+ * them, and without a connection it has no others. The next version finds them.
+ */
 async function dropOldWords() {
+	if ((await sw.clients.matchAll({ type: 'window', includeUncontrolled: true })).length > 1) return;
 	const res = await fetch(resolve('/') + 'data/manifest.json', { cache: 'no-cache' });
 	if (!res.ok) return;
 	const m = (await res.json()) as { languages: Record<string, { version: string }>; concepts?: { version: string }; etymology?: { version: string } };

@@ -1,3 +1,5 @@
+import { deviceStore } from './device-db';
+
 /**
  * Fonts the person added to the font menu from files on their device. The files stay on this device
  * (IndexedDB); nothing is sent anywhere. The chosen one is drawn first for every language, with the
@@ -7,26 +9,13 @@ export interface OwnFont {
 	id: string;
 	name: string;
 }
-const DB = 'own-fonts';
 const CHOSEN = 'own-font';
 /** The CSS family an added font is drawn with. */
 export const OWN_FAMILY = 'Own Font';
 /** Larger files are not fonts for reading on screen, and would fill the device. */
 export const MAX_FONT_BYTES = 30 * 1024 * 1024;
 
-function store<T>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-	return new Promise((resolve, reject) => {
-		const open = indexedDB.open(DB, 1);
-		open.onupgradeneeded = () => open.result.createObjectStore('fonts', { keyPath: 'id' });
-		open.onerror = () => reject(open.error);
-		open.onsuccess = () => {
-			const tx = open.result.transaction('fonts', mode);
-			const req = run(tx.objectStore('fonts'));
-			tx.oncomplete = () => (open.result.close(), resolve(req.result));
-			tx.onerror = tx.onabort = () => (open.result.close(), reject(tx.error));
-		};
-	});
-}
+const store = deviceStore('own-fonts', 'fonts', 'id');
 
 class Fonts {
 	list = $state<OwnFont[]>([]);

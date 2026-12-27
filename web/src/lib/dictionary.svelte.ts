@@ -20,7 +20,7 @@ import { browser } from '$app/env';
 import { LOCALES, type Lang } from './i18n';
 import { compactKey } from './normalize';
 import { prefs } from './prefs.svelte';
-import { EtymologySource } from './etymology';
+import { EtymologySource, Gone } from './etymology';
 import { bucketOf, expandConcept, expandEntry, isUnlinked, langOf, stubEntry, type PackedConcept, type PackedEntry, type WordRecord, type WordRef } from './db/pack';
 import { FILES_AT, type Installed, type Kind, type Req, type Res, type SearchRow, type State } from './db/protocol';
 import { forgiven, mergeRows, queryKeys } from './db/queries';
@@ -334,14 +334,33 @@ class Dictionary {
 		const other = LOCALES.filter((l) => this.langs[l].stale).map((l) => `${l}:${this.langs[l].version}`).filter((v) => !this.askedFor.has(v));
 		if (!other.length) return;
 		for (const v of other) this.askedFor.add(v);
+		await this.listAgain();
+	}
+
+	/** Reads the list of the site's files again, and with it the words, when they changed. */
+	private async listAgain() {
 		const now = await this.loadManifest(fetch).catch(() => null);
 		if (!now) return;
-		const versions = (m: Manifest | null) => [m?.concepts?.version, ...LOCALES.map((l) => m?.languages[l]?.version)].join();
+		const versions = (m: Manifest | null) => [m?.concepts?.version, m?.etymology?.version, ...LOCALES.map((l) => m?.languages[l]?.version)].join();
 		const changed = versions(now) !== versions(this.manifest);
 		this.manifest = now;
 		for (const l of LOCALES) this.langs[l].stale = this.langs[l].db !== 'none' && !!now.languages[l] && this.langs[l].version !== now.languages[l].version;
 		if (changed) this.renew();
 		this.version++;
+	}
+
+	private missing: Promise<unknown> | null = null;
+	private missedAt = 0;
+	/**
+	 * A file of the list isn't on the site: a newer version of the site took its place while this tab was open.
+	 * The list is read again: once for files missing together, and not again for a minute.
+	 */
+	private moved(): Promise<unknown> {
+		if (!this.missing || Date.now() - this.missedAt > 60_000) {
+			this.missedAt = Date.now();
+			this.missing = this.listAgain();
+		}
+		return this.missing;
 	}
 
 	/** The words' data changed under this page: what it has read is read again. It stays on the screen until then. */
@@ -438,7 +457,13 @@ class Dictionary {
 				// Words read before may now be complete from the database.
 				this.version++;
 			})
-			.catch((e: Error) => {
+			.catch(async (e: Error) => {
+				// The site may have a newer version than the one this tab asked for.
+				if (/(404|another file)$/.test(e.message)) await this.moved();
+				if (this.manifest?.languages[lang] && this.manifest.languages[lang].version !== files.version) {
+					this.installing.delete(key);
+					return this.download(lang, kind);
+				}
 				console.warn(`Download of ${lang} (${kind}) failed:`, e);
 				st.error = e.message || 'download failed';
 			})
@@ -475,7 +500,7 @@ class Dictionary {
 	private ety: EtymologySource | null = null;
 	/** Etymology trees, fetched per word from the build's files. */
 	get etymology(): EtymologySource {
-		this.ety ??= new EtymologySource(() => this.base, () => this.manifest?.etymology);
+		this.ety ??= new EtymologySource(() => this.base, () => this.manifest?.etymology, undefined, () => this.moved());
 		return this.ety;
 	}
 
@@ -488,13 +513,31 @@ class Dictionary {
 		return this.works && this.langs[lang].db !== 'none';
 	}
 
-	/** A word file, read once. Every file the list names exists, so any other answer is a failure, and the next time asks again. */
-	private file(url: string): Promise<Record<string, unknown>> {
+	/**
+	 * A word file: `at` says which, from the list, and the list is read again when the site doesn't have it any more.
+	 * Every file the list names exists, so any other answer is a failure, and the next time asks again.
+	 */
+	private async file(at: (m: Manifest | null) => string | undefined): Promise<Record<string, unknown>> {
+		const url = at(this.manifest);
+		if (!url) return {};
+		try {
+			return await this.read(url);
+		} catch (e) {
+			if (!(e instanceof Gone)) throw e;
+			if (at(this.manifest) === url) await this.moved();
+			const now = at(this.manifest);
+			if (now === url) throw e;
+			return now ? this.read(now) : {};
+		}
+	}
+	/** One file, read once. */
+	private read(url: string): Promise<Record<string, unknown>> {
 		let p = this.buckets.get(url);
 		if (!p) {
 			this.reading++;
 			p = fetch(url)
 				.then((r) => {
+					if (r.status === 404) throw new Gone();
 					if (!r.ok) throw new Error(String(r.status));
 					return r.json();
 				})
@@ -505,13 +548,15 @@ class Dictionary {
 		return p;
 	}
 
+	/** Where the list says a key of a language is. */
+	private at(m: Manifest | null, lang: Lang, kind: 'kb' | 'eb' | 'xb' | 'rt' | 'rk', key: string): string | undefined {
+		const files = m?.languages[lang];
+		return files?.[kind] && `${this.base}/data/${lang}/${files.version}/${kind}/${bucketOf(key, files[kind].count)}.json`;
+	}
+
 	/** `failed` hears of a file that couldn't be reached: without a connection, "not found" would be untrue. */
 	private bucket<T>(lang: Lang, kind: 'kb' | 'eb' | 'xb' | 'rt' | 'rk', key: string, failed?: () => void): Promise<T | undefined> {
-		const files = this.manifest?.languages[lang];
-		if (!files || !files[kind]) return Promise.resolve(undefined);
-		const n = bucketOf(key, files[kind]!.count);
-		const url = `${this.base}/data/${lang}/${files.version}/${kind}/${n}.json`;
-		return this.file(url).then((b) => b[key] as T | undefined).catch(() => (failed?.(), undefined));
+		return this.file((m) => this.at(m, lang, kind, key)).then((b) => b[key] as T | undefined).catch(() => (failed?.(), undefined));
 	}
 
 	/** Adds a whole word; the word's own meanings get the word in their lists. */
@@ -651,12 +696,11 @@ class Dictionary {
 			todo = todo.filter((id) => !got.c[id]);
 		}
 		// Then the per-meaning files, for a meaning none of the downloaded languages has.
-		const cm = this.manifest?.concepts;
-		if (cm && todo.length) {
+		if (this.manifest?.concepts && todo.length) {
 			await Promise.all(
 				todo.map(async (id) => {
-					const url = `${this.base}/data/concepts/${cm.version}/cb/${bucketOf(id, cm.cb.count)}.json`;
-					const got: Record<string, unknown> = await this.file(url).catch(() => ((failed = true), {}));
+					const at = (m: Manifest | null) => m?.concepts && `${this.base}/data/concepts/${m.concepts.version}/cb/${bucketOf(id, m.concepts.cb.count)}.json`;
+					const got: Record<string, unknown> = await this.file(at).catch(() => ((failed = true), {}));
 					const rec = got[id] as { c: PackedConcept; q: WordRef[] } | undefined;
 					if (!rec) return;
 					this.addConcept(id, rec.c);
@@ -787,11 +831,7 @@ class Dictionary {
 	 */
 	async root(root: string): Promise<RootWord[]> {
 		// A download that fails says so (it throws), rather than that the root has no words.
-		const files = this.manifest?.languages.ar;
-		if (files?.rt) {
-			const url = `${this.base}/data/ar/${files.version}/rt/${bucketOf(root, files.rt.count)}.json`;
-			await this.file(url);
-		}
+		await this.file((m) => this.at(m, 'ar', 'rt', root));
 		const rows = (await this.bucket<[string | 0, string, string | 0, string, 0 | 1 | 2][]>('ar', 'rt', root)) ?? [];
 		return rows.map(([id, v, pat, pos, an]) => ({ id: id || null, v, pat: pat || null, pos, by: an === 2 ? ('ai' as const) : an ? ('analyzer' as const) : null }));
 	}

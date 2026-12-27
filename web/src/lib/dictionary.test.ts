@@ -23,6 +23,7 @@ beforeEach(() => {
 	d.buckets.clear?.();
 	d.buckets = new (d.buckets.constructor as new (n: number) => unknown)(150);
 	d.askedFor.clear();
+	d.missing = null;
 	d.base = '';
 	d.manifest = manifest('v1');
 	d.works = true;
@@ -47,6 +48,39 @@ describe('the words the app knows', () => {
 		site['/xb/'] = { 'en:eye': [{ id: 1, t: 'An eye.' }] };
 		expect(await dictionary.examples(e)).toHaveLength(1);
 		expect(await dictionary.examples({ ...e, id: 'en:other' })).toEqual([]);
+	});
+
+	it('finds the words of a newer version of the site when its own files are gone', async () => {
+		vi.stubGlobal('fetch', async (url: string) => {
+			asked.push(url);
+			if (url.endsWith('/manifest.json')) return new Response(JSON.stringify(manifest('v2')));
+			if (url.includes('/v1/')) return new Response('no', { status: 404 });
+			const key = Object.keys(site).find((k) => url.includes(k));
+			return key ? new Response(JSON.stringify(site[key])) : new Response('no', { status: 404 });
+		});
+		site['/kb/'] = { newword: ['en:newword'] };
+		site['/eb/'] = { 'en:newword': record('c1', 'new') };
+		expect((await dictionary.search('newword', ['en'])).hits.map((h) => h.entry.id)).toEqual(['en:newword']);
+		expect(d.manifest.languages.en.version).toBe('v2');
+		// The list was read again once for all of them, and a file that isn't in the new version either is a failure.
+		const e = { id: 'en:eye', lang: 'en', ex: true } as Entry;
+		await expect(dictionary.examples(e)).rejects.toThrow();
+		await lastly();
+		expect(asked.filter((u) => u.endsWith('/manifest.json')).length).toBeLessThanOrEqual(1);
+	});
+
+	it('downloads a language again when the version it asked for was replaced', async () => {
+		const versions: unknown[] = [];
+		d.manifest = { languages: { en: { ...files('v1'), core: { gzip_bytes: 1, parts: [] } } } };
+		site['/manifest.json'] = { languages: { en: { ...files('v2'), core: { gzip_bytes: 1, parts: [] } } } };
+		answers.install = ({ version }) => {
+			versions.push(version);
+			if (version === 'v1') throw new Error('core.bin: HTTP 404');
+			return { en: [{ kind: 'core', version: 'v2' }] };
+		};
+		await dictionary.download('en', 'core');
+		expect(versions).toEqual(['v1', 'v2']);
+		expect([d.langs.en.version, d.langs.en.error, d.langs.en.busy]).toEqual(['v2', '', null]);
 	});
 
 	it('looks on the site too when the whole language on the device is older than the site', async () => {

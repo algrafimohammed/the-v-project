@@ -430,10 +430,17 @@
 			preview: previewOf()
 		};
 	}
-	/** Whether anything changed since the canvas opened or was last saved. */
+	/** Whether anything changed since the canvas opened or was last saved. Before it is back after a reload, what was so before counts. */
 	export function hasChanges(): boolean {
-		return current !== null && savedSig !== current;
+		return current === null ? changedBefore() : savedSig !== current;
 	}
+	/** Waits for the canvas to be back as it was left; false when it isn't after a while (no connection, say). */
+	export async function whenBack(): Promise<boolean> {
+		for (let i = 0; current === null && i < 100; i++) await new Promise((r) => setTimeout(r, 50));
+		return current !== null;
+	}
+	/** Whether the saved item that is open had changes when the page was reloaded. */
+	const changedBefore = () => !!editing && !!prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed;
 
 	/** A small picture of the canvas for the Saved screen: each circle with its name, and the notes, shapes and trees. */
 	function previewOf(): SavedPreview {
@@ -461,6 +468,12 @@
 	let savedSig = $state<string | null>(null);
 	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone);
 	const HISTORY = 100;
+	// For a reload: whether the saved item that is open has changes.
+	$effect(() => {
+		if (!editing || current === null) return;
+		const changed = savedSig !== current;
+		untrack(() => prefs.setJSON(`saved-sig:${store}`, changed ? { changed } : null));
+	});
 
 	/** Which words and meanings a kept canvas has, whatever their places. */
 	const circlesIn = (snap: string) => (JSON.parse(snap) as { c: Item[] }).c.map((c) => `${c.kind}:${c.id}`).sort().join();
@@ -472,8 +485,8 @@
 			const now = snapshot();
 			if (current === null) {
 				current = now;
-				// A saved item opens as it was saved.
-				if (editing) savedSig = now;
+				// A saved item opens as it was saved, unless it was changed before a reload.
+				if (editing) savedSig = changedBefore() ? '' : now;
 				return;
 			}
 			if (now === current) return;

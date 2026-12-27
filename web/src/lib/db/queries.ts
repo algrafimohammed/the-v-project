@@ -46,12 +46,13 @@ export function mistakes(a: string, b: string, max: number): number {
 /** Mistakes forgiven in a word this long: two from six letters on. In a shorter one, two would fit almost any word. */
 export const forgiven = (length: number) => (length < 3 ? 0 : length < 6 ? 1 : 2);
 
-/** The letters search keys are written in (normalize.ts folds the others into them). */
-const LETTERS = ['abcdefghijklmnopqrstuvwxyzæœøıʔʕ', 'ابتثجحخدذرزسشصضطظعغفقكلمنهويءپچژگڤ'];
+/** The letters search keys are written in (normalize.ts folds the others into them): Latin, Arabic, and Cyrillic for Persian as Tajik writes it. */
+const LETTERS = ['abcdefghijklmnopqrstuvwxyzæœøıʔʕ', 'ابتثجحخدذرزسشصضطظعغفقكلمنهويءپچژگڤ', 'абвгғдежзикқлмнопрстуфхҳчҷшъэюя'];
 
 /** `q`, and every spelling one mistake away from it. */
 function oneAway(q: string): Set<string> {
-	const letters = LETTERS.find((l) => [...q].some((c) => l.includes(c))) ?? '';
+	// A letter typed on the wrong keyboard is a mistake too, so a mixed word tries every alphabet it has.
+	const letters = LETTERS.filter((l) => [...q].some((c) => l.includes(c))).join('');
 	const out = new Set([q]);
 	for (let i = 0; i <= q.length; i++) {
 		const [a, b] = [q.slice(0, i), q.slice(i)];

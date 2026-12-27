@@ -38,11 +38,19 @@ const force = process.argv.includes('--force');
 if (!sources.every(existsSync)) process.exit(force ? 1 : 0);
 const built = existsSync(manifest) ? statSync(manifest).mtimeMs : 0;
 sources.forEach(look);
-const known = existsSync(kept);
+/** The list, or null where there is none or it can't be read. */
+function knownNames() {
+	try {
+		return readFileSync(kept, 'utf8');
+	} catch {
+		return null;
+	}
+}
+const known = knownNames();
 // Without the list, a folder's own date, which changes when a file in it is deleted (and for Python's own files too).
-const source = Math.max(...files.map((f) => f.t), ...(known ? [] : folders));
-if (!force && built && built >= source && (!known || readFileSync(kept, 'utf8') === names())) {
-	if (!known) keepNames();
+const source = Math.max(...files.map((f) => f.t), ...(known !== null ? [] : folders));
+if (!force && built && built >= source && (known === null || known === names())) {
+	if (known === null) keepNames();
 	process.exit(0);
 }
 

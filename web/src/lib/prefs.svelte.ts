@@ -1,4 +1,5 @@
 import { LOCALES, type Lang } from './i18n';
+import { keepSetting, readSetting, watchSettings } from './settings-store';
 import { onLost, readKept as read, writeKept as write } from './tabstore';
 import { boardQuery, EXAMPLES, parseBoard, PATHS, type Ref, type Screen } from './board';
 
@@ -24,7 +25,9 @@ class Prefs {
 		if (this.loaded) return;
 		this.readLangs();
 		// Another tab saved a language or took one off.
-		window.addEventListener('storage', (e) => (e.key === LANGS || e.key === null) && this.readLangs());
+		const other = (key: string | null) => (key === LANGS || key === null) && this.readLangs();
+		window.addEventListener('storage', (e) => other(e.key));
+		watchSettings(other);
 		onLost(() => {
 			for (const [k, q] of Object.entries(this.screens)) write(`screen:${k}`, q || null);
 		});
@@ -45,7 +48,7 @@ class Prefs {
 	}
 
 	private readLangs() {
-		const langs = (read(LANGS) ?? '').split(',').filter((l): l is Lang => (LOCALES as readonly string[]).includes(l));
+		const langs = (readSetting(LANGS) ?? '').split(',').filter((l): l is Lang => (LOCALES as readonly string[]).includes(l));
 		this.saved = LOCALES.filter((l) => langs.includes(l));
 	}
 
@@ -77,12 +80,12 @@ class Prefs {
 		if (set.has(l)) set.delete(l);
 		else set.add(l);
 		this.saved = LOCALES.filter((x) => set.has(x));
-		write(LANGS, this.saved.join(','));
+		keepSetting(LANGS, this.saved.join(','));
 	}
 
 	clearLangs() {
 		this.saved = [];
-		write(LANGS, null);
+		keepSetting(LANGS, null);
 	}
 
 	/** Where a screen's canvas is kept. */
@@ -115,6 +118,7 @@ class Prefs {
 	/** Forgets a saved item's own canvas once it is closed. */
 	forget(screen: Key) {
 		this.setJSON(`layout:${screen}`, null);
+		this.setJSON(`saved-sig:${screen}`, null);
 		if (this.screens[screen] !== undefined) this.screens = { ...this.screens, [screen]: undefined };
 		write(`screen:${screen}`, null);
 	}
@@ -139,8 +143,9 @@ class Prefs {
 			return null;
 		}
 	}
-	setJSON(key: string, value: unknown) {
-		write(key, value === null ? null : JSON.stringify(value));
+	/** Whether it could be kept. */
+	setJSON(key: string, value: unknown): boolean {
+		return write(key, value === null ? null : JSON.stringify(value));
 	}
 }
 
