@@ -37,4 +37,19 @@ describe('whether the word data is built again', () => {
 		rmSync(join(root, 'data/examples/fa.jsonl'));
 		expect(rebuilds()).toBe(true);
 	});
+	it('goes on by the dates when its list of files can’t be read', () => {
+		// A folder where the list should be: reading it fails, whoever runs this.
+		mkdirSync(join(root, 'build/word-data-sources.txt'), { recursive: true });
+		expect(rebuilds()).toBe(false);
+		at('data/examples/en.jsonl', 3);
+		expect(rebuilds()).toBe(true);
+	});
+	it('goes by the files’ names once it knows them: Python’s own files coming and going change nothing', () => {
+		expect(rebuilds()).toBe(false);
+		mkdirSync(join(root, 'pipeline/wordpipe/__pycache__'));
+		expect(rebuilds()).toBe(false);
+		rmSync(join(root, 'data/examples/fa.jsonl'));
+		for (const d of ['data/examples', 'data']) at(d, 1);
+		expect(rebuilds()).toBe(true);
+	});
 });

@@ -1,3 +1,5 @@
+import { keepSetting, onServer, readSetting, watchSettings } from './settings-store';
+
 /**
  * Advanced settings kept on this device, and which of them sit on the screen as quick settings.
  * Only options that change what the canvas shows can be put on the screen.
@@ -36,7 +38,7 @@ type Stored = Partial<Record<QuickOption | AccessOption, boolean>> & { quick?: Q
 
 function read(): Stored {
 	try {
-		return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Stored;
+		return JSON.parse(readSetting(KEY) ?? '{}') as Stored;
 	} catch {
 		return {};
 	}
@@ -74,11 +76,13 @@ class Settings {
 	loaded = false;
 
 	load() {
-		if (this.loaded || typeof localStorage === 'undefined') return;
+		if (this.loaded || onServer()) return;
 		this.read();
 		this.loaded = true;
 		// Another tab changed one: the settings are the same in every tab.
-		if (typeof window !== 'undefined') window.addEventListener('storage', (e) => (e.key === KEY || e.key === null) && this.read());
+		const other = (key: string | null) => (key === KEY || key === null) && this.read();
+		if (typeof window !== 'undefined') window.addEventListener('storage', (e) => other(e.key));
+		watchSettings(other);
 	}
 
 	private read() {
@@ -97,14 +101,10 @@ class Settings {
 	}
 
 	private write() {
-		try {
-			const out: Stored = { quick: this.quick, v: 2 };
-			for (const o of QUICK_OPTIONS) out[o] = this[o];
-			for (const o of ACCESS_OPTIONS) out[o] = this[o];
-			localStorage.setItem(KEY, JSON.stringify(out));
-		} catch {
-			/* private mode: nothing to keep */
-		}
+		const out: Stored = { quick: this.quick, v: 2 };
+		for (const o of QUICK_OPTIONS) out[o] = this[o];
+		for (const o of ACCESS_OPTIONS) out[o] = this[o];
+		keepSetting(KEY, JSON.stringify(out));
 	}
 
 	set(option: QuickOption | AccessOption, on: boolean) {

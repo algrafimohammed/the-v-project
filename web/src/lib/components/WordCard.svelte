@@ -100,18 +100,25 @@
 	// Example sentences download only when asked for.
 	let examples = $state<Example[] | null>(null);
 	let exLoading = $state(false);
+	/** They couldn't be fetched, which is not the same as having none. */
+	let exFailed = $state(false);
 	let exFor = '';
 	$effect(() => {
 		if (entry.id !== exFor) {
 			exFor = entry.id;
 			examples = null;
+			exFailed = false;
 		}
 	});
 	async function loadExamples() {
 		exLoading = true;
+		exFailed = false;
 		const id = entry.id;
-		const got = await dictionary.examples(entry);
-		if (entry.id === id) examples = got;
+		const got = await dictionary.examples(entry).catch(() => null);
+		if (entry.id === id) {
+			examples = got;
+			exFailed = !got;
+		}
 		exLoading = false;
 	}
 	/** A translation in the site's language, else in English. */
@@ -222,8 +229,9 @@
 			{:else if examples}
 				<p class="none">{m.noExamples}</p>
 			{:else}
+				{#if exFailed}<p class="none" role="alert">{m.examplesFailed}</p>{/if}
 				<button type="button" class="hc-btn" tabindex={tab} onclick={loadExamples} disabled={exLoading}>
-					{exLoading ? m.loadingExamples : m.showExamples}
+					{exLoading ? m.loadingExamples : exFailed ? m.retry : m.showExamples}
 				</button>
 			{/if}
 		</div>

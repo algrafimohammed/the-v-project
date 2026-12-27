@@ -1,4 +1,5 @@
 import { tick } from 'svelte';
+import { onServer } from './settings-store';
 
 export type CardKind = 'word' | 'meaning' | 'root';
 type Sizes = Partial<Record<CardKind, { w: number; h: number }>>;
@@ -9,7 +10,7 @@ class CardSize {
 	private now: Sizes = {};
 	private loaded = false;
 	load() {
-		if (this.loaded || typeof localStorage === 'undefined') return;
+		if (this.loaded || onServer()) return;
 		this.loaded = true;
 		this.of = this.stored();
 		// A size given in another tab counts here too.

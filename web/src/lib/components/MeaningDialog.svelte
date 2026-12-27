@@ -81,7 +81,7 @@
 		searching = true;
 		const timer = setTimeout(async () => {
 			// Meanings whose gloss matches, and the meanings of a word typed in full.
-			const [byGloss, words] = await Promise.all([dictionary.searchConcepts(q), dictionary.search(q, undefined, 3).then((r) => r.hits)]);
+			const [byGloss, words] = await Promise.all([dictionary.searchConcepts(q), dictionary.search(q, undefined, 3, () => false).then((r) => r.hits)]);
 			const exact = words.filter((h) => h.score >= 100).map((h) => h.entry.id);
 			await dictionary.ensureEntries(exact);
 			const ofWords = exact.flatMap((id) => data?.entries.get(id)?.senses.map((s) => s.concept) ?? []);

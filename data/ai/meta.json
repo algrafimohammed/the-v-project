@@ -10,6 +10,7 @@
   },
   "models": {
     "gemini": [
+      "gemini-3.1-flash-lite",
       "gemini-flash-lite-latest"
     ],
     "workers": [
@@ -31,23 +32,26 @@
     "ar": {
       "check:links": 52180,
       "check:waiting:gemini": 52180,
+      "disputed": 1,
       "judged": 2452,
-      "linked": 10326,
+      "linked": 10327,
       "no-candidates": 22823,
-      "none": 3854,
+      "none": 5597,
       "queued": 47152,
       "spotcheck-waiting": 209,
       "vetoed": 270,
-      "waiting:gemini": 8563,
-      "waiting:workers": 1586,
+      "waiting:gemini": 1695,
+      "waiting:workers": 6709,
       "with-candidates": 24329
     },
     "en": {
       "check:links": 96644,
       "check:waiting:gemini": 96644,
       "no-candidates": 17210,
+      "none": 3423,
       "queued": 103640,
-      "waiting:gemini": 86430,
+      "waiting:gemini": 79569,
+      "waiting:workers": 3438,
       "with-candidates": 86430
     },
     "it": {
@@ -56,12 +60,12 @@
       "judged": 1610,
       "linked": 5343,
       "no-candidates": 57475,
-      "none": 3899,
+      "none": 6351,
       "queued": 120618,
       "spotcheck-waiting": 114,
       "vetoed": 180,
-      "waiting:gemini": 47987,
-      "waiting:workers": 5914,
+      "waiting:gemini": 41123,
+      "waiting:workers": 10326,
       "with-candidates": 63143
     },
     "fa": {
@@ -70,11 +74,12 @@
       "judged": 784,
       "linked": 2977,
       "no-candidates": 11610,
-      "none": 576,
+      "none": 1664,
       "queued": 26679,
       "spotcheck-waiting": 70,
       "vetoed": 84,
-      "waiting:gemini": 11516,
+      "waiting:gemini": 4647,
+      "waiting:workers": 5781,
       "with-candidates": 15069
     }
   },
@@ -82,8 +87,8 @@
     "links/ar": [
       {
         "name": "ar-001.jsonl",
-        "bytes": 7270958,
-        "rows": 10326
+        "bytes": 7271632,
+        "rows": 10327
       }
     ],
     "rejected/ar": [],
@@ -105,7 +110,13 @@
       }
     ],
     "rejected/fa": [],
-    "disputed": [],
+    "disputed": [
+      {
+        "name": "disputed-001.jsonl",
+        "bytes": 1220,
+        "rows": 1
+      }
+    ],
     "spotcheck": [
       {
         "name": "spotcheck-001.jsonl",

@@ -26,7 +26,7 @@
 					]},
 					{ id: 'review', title: 'المصادر والمراجعة', body: [
 						'أغلب المعاني والروابط من المعاجم المفتوحة: ويكاموس (عبر kaikki.org)، وشبكات الكلمات (WordNet) الإنجليزية والعربية والإيطالية والفارسية، وويكي بيانات، وويكاموس الإيطالي. تظهر فورًا وتحمل وسم المصدر «معجم»، ثم يفحصها نموذجان من الذكاء الاصطناعي لاحقًا ويُحذف ما يرفضانه معًا.',
-						'المعاني التي لم يربطها معجم بمعنى في لغة أخرى يراجعها نموذجان (Gemini وWorkers AI)، ولا يظهر الرابط إلا إذا اتفقا، مع مراجعة بشرية بالعيّنة، وإن اختلفا راجعه إنسان. أما المعاني التي لم تُربط بعد فتظهر داخل كلمتها وحدها بوسم «لم يُربط بعد». كلمات النموذج الأولي الخمسون ومعانيها اقترحها Claude. والأمثلة من Tatoeba (CC BY 2.0 FR).'
+						'المعاني التي لم يربطها معجم بمعنى في لغة أخرى يراجعها نموذجان (Gemini وWorkers AI)، ويظهر الرابط إذا اتفقا، وإن اختلفا حكم بينهما Claude، وهو نموذج ثالث: يختار أحد الجوابين أو معنى آخر أو يترك المعنى بلا رابط، ويراجع إنسان عيّنة من النتائج. أما المعاني التي لم تُربط بعد فتظهر داخل كلمتها وحدها بوسم «لم يُربط بعد». كلمات النموذج الأولي الخمسون ومعانيها اقترحها Claude. والأمثلة من Tatoeba (CC BY 2.0 FR).'
 					]},
 					{ id: 'sources', title: 'الرخص', body: [
 						'البيانات بترخيص المشاع الإبداعي نَسب المُصنَّف – الترخيص بالمثل 4.0 (CC BY-SA 4.0). الخطوط: Noto Naskh Arabic وVazirmatn بترخيص SIL Open Font License.'
@@ -43,7 +43,7 @@
 					]},
 					{ id: 'review', title: 'منابع و بازبینی', body: [
 						'بیشتر معناها و پیوندها از فرهنگ‌های آزاد آمده‌اند: ویکی‌واژه (از راه kaikki.org)، وردنت‌های انگلیسی، عربی، ایتالیایی و فارسی، ویکی‌داده و ویکی‌واژهٔ ایتالیایی. این‌ها بی‌درنگ نشان داده می‌شوند و برچسب منبع «فرهنگ لغت» دارند؛ سپس دو مدل هوش مصنوعی آن‌ها را بررسی می‌کنند و آنچه هر دو رد کنند حذف می‌شود.',
-						'معناهایی که هیچ فرهنگی به زبان دیگر پیوند نداده، به دو مدل (Gemini و Workers AI) سپرده می‌شوند و پیوند فقط وقتی نشان داده می‌شود که هر دو هم‌نظر باشند؛ انسان نمونه‌ای را بررسی می‌کند و اگر هم‌نظر نباشند انسان تصمیم می‌گیرد. معناهایی که هنوز پیوند نخورده‌اند فقط درون واژهٔ خودشان با برچسب «هنوز پیوند نخورده» می‌آیند. پنجاه واژهٔ نمونهٔ اولیه و معناهایشان را Claude پیشنهاد داده است. جمله‌های نمونه از Tatoeba است (CC BY 2.0 FR).'
+						'معناهایی که هیچ فرهنگی به زبان دیگر پیوند نداده، به دو مدل (Gemini و Workers AI) سپرده می‌شوند و اگر هر دو هم‌نظر باشند پیوند نشان داده می‌شود؛ اگر نباشند، مدل سومی به نام Claude داوری می‌کند: یکی از دو پاسخ یا معنایی دیگر را برمی‌گزیند یا معنا را بی‌پیوند می‌گذارد. انسان نمونه‌ای از نتیجه‌ها را بررسی می‌کند. معناهایی که هنوز پیوند نخورده‌اند فقط درون واژهٔ خودشان با برچسب «هنوز پیوند نخورده» می‌آیند. پنجاه واژهٔ نمونهٔ اولیه و معناهایشان را Claude پیشنهاد داده است. جمله‌های نمونه از Tatoeba است (CC BY 2.0 FR).'
 					]},
 					{ id: 'sources', title: 'مجوزها', body: [
 						'داده‌ها با مجوز CC BY-SA 4.0 منتشر می‌شوند. قلم‌ها: Noto Naskh Arabic و Vazirmatn با مجوز SIL Open Font License.'
@@ -60,7 +60,7 @@
 					]},
 					{ id: 'review', title: 'Fonti e revisione', body: [
 						'La maggior parte dei significati e dei collegamenti viene da dizionari aperti: Wiktionary (tramite kaikki.org), i WordNet inglese, arabo, italiano e persiano, Wikidata e il Wikizionario. Compaiono subito con l’etichetta di fonte «dizionario»; poi due modelli di IA li controllano e quelli che entrambi rifiutano vengono tolti.',
-						'I significati che nessun dizionario collega a un’altra lingua passano a due modelli (Gemini e Workers AI): il collegamento compare solo se concordano, con controlli umani a campione, altrimenti decide una persona. I significati non ancora collegati compaiono solo dentro la loro parola, con l’etichetta «non ancora collegato». Le 50 parole del prototipo e i loro significati sono stati proposti da Claude. Le frasi di esempio vengono da Tatoeba (CC BY 2.0 FR).'
+						'I significati che nessun dizionario collega a un’altra lingua passano a due modelli (Gemini e Workers AI): il collegamento compare se concordano; se non concordano decide Claude, un terzo modello, che sceglie una delle due risposte, un altro significato o nessun collegamento. Una persona controlla un campione dei risultati. I significati non ancora collegati compaiono solo dentro la loro parola, con l’etichetta «non ancora collegato». Le 50 parole del prototipo e i loro significati sono stati proposti da Claude. Le frasi di esempio vengono da Tatoeba (CC BY 2.0 FR).'
 					]},
 					{ id: 'sources', title: 'Licenze', body: [
 						'Dati con licenza CC BY-SA 4.0. Caratteri: Noto Naskh Arabic e Vazirmatn, con licenza SIL Open Font License.'
@@ -77,7 +77,7 @@
 					]},
 					{ id: 'review', title: 'Sources and review', body: [
 						'Most meanings and links come from open dictionaries: Wiktionary (through kaikki.org), the English, Arabic, Italian and Persian WordNets, Wikidata and the Italian Wiktionary. They show straight away with the Source tag “Dictionary”; two AI models check them later, and any link both reject is removed.',
-						'Meanings no dictionary links to another language go to two AI models (Gemini and Workers AI). A link shows only when both agree, and a person spot-checks a sample; when they disagree, a person decides. Meanings not linked yet show inside their own word only, tagged “Not linked yet”. The prototype’s 50 words and their meanings were proposed by Claude. Example sentences come from Tatoeba (CC BY 2.0 FR). The details under each meaning show its source, status and confidence.'
+						'Meanings no dictionary links to another language go to two AI models (Gemini and Workers AI). A link shows when both agree. When they disagree, Claude, a third model, decides: it picks one of the two answers, another meaning, or no link. A person spot-checks a sample of the results. Meanings not linked yet show inside their own word only, tagged “Not linked yet”. The prototype’s 50 words and their meanings were proposed by Claude. Example sentences come from Tatoeba (CC BY 2.0 FR). The details under each meaning show its source, status and confidence.'
 					]},
 					{ id: 'sources', title: 'Licenses', body: [
 						'The word data is under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Fonts: Noto Naskh Arabic and Vazirmatn, under the SIL Open Font License.'
