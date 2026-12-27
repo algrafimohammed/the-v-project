@@ -6,11 +6,13 @@ import AxeBuilder from '@axe-core/playwright';
 test.use({ serviceWorkers: 'block' });
 
 const TWO = '/en/?w=en%3Aeye,it%3Aocchio';
-const NAMES = { en: ['Settings', 'Report a problem'], ar: ['الإعدادات', 'أبلغ عن مشكلة'], it: ['Impostazioni', 'Segnala un problema'], fa: ['تنظیمات', 'گزارش مشکل'] } as const;
+const NAMES = { en: ['Settings', 'Report a problem', 'Expand menu'], ar: ['الإعدادات', 'أبلغ عن مشكلة', 'وسّع القائمة'], it: ['Impostazioni', 'Segnala un problema', 'Espandi il menu'], fa: ['تنظیمات', 'گزارش مشکل', 'باز کردن منو'] } as const;
 
-/** Opens the box as a person does: from the settings at the bottom of the side menu, behind the gear when the menu is a rail. */
+/** Opens the box as a person does: from the settings at the bottom of the side menu, behind the gear when the menu is a rail, behind the menu's own button on a phone. */
 async function openBox(page: Page, l: keyof typeof NAMES = 'en') {
-	const [settings, report] = NAMES[l];
+	const [settings, report, expand] = NAMES[l];
+	const menu = page.getByRole('button', { name: expand, exact: true });
+	if (page.viewportSize()!.width < 600 && (await menu.count())) await menu.click();
 	const button = page.getByRole('button', { name: report, exact: true });
 	const gear = page.getByRole('button', { name: settings, exact: true });
 	if ((await gear.count()) && (await gear.getAttribute('aria-expanded')) === 'false') await gear.click();
