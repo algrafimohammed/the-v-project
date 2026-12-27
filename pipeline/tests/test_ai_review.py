@@ -966,11 +966,26 @@ def test_zai_waits_when_busy_and_stops_when_its_allowance_is_gone(monkeypatch):
     good = (200, {"model": "glm-4.7-flash", "choices": [{"message": {"content": '{"answers": []}', "reasoning_content": "hm"}}], "usage": {}})
     monkeypatch.setattr(ai_models, "_post", _fake_post([err("1302", "Rate limit reached"), err("1305", "Overloaded"), good], calls))
     z = ai_models.ZAI("k", ["glm-4.7-flash"], thinking=False)
+    for why in ("Rate limit", "Overloaded"):
+        with pytest.raises(ai_models.ReviewError, match=why):                 # one try: the batch goes to another checker
+            z.ask_json("data", "system", {}, lambda obj: obj)
     assert z.ask_json("data", "system", {}, lambda obj: obj) == {"answers": []}
     assert z.model == "zai/glm-4.7-flash" and not z.stopped and ai_models.maker(z.model) == "z-ai"
     monkeypatch.setattr(ai_models, "_post", _fake_post([err("1308", "Usage limit reached, resets at 08:00")], calls))
     with pytest.raises(ai_models.QuotaExhausted, match="resets at 08:00"):
         ai_models.ZAI("k", ["glm-4.7-flash"]).ask_json("data", "system", {}, lambda obj: obj)
+
+
+def test_zai_checks_translations_but_not_links():
+    env = {"ZAI_API_KEY": "z", "GROQ_API_KEY": "g", "GROQ_MODELS": "m1"}
+    links, translations = ai_models.checkers_from_env(env)
+    assert isinstance(links, ai_models.Groq)
+    assert [m.model for m in translations.members] == ["groq/m1", "zai/glm-4.5-flash"]
+    assert not ai_models.may_mend("zai/glm-4.5-flash")
+    others = ai_models.beyond_translations(translations)                      # roots and written meanings: not tested
+    assert others.model == "groq/m1" and ai_models.beyond_translations(others) is others
+    assert ai_models.beyond_translations(translations.members[1]) is None and ai_models.beyond_translations(None) is None
+    assert [m.model for m in ai_models.translation_checkers({**env, "TRANSLATION_CHECKERS": "groq"})] == ["groq/m1"]
 
 
 def test_no_key_of_any_service_is_printed():

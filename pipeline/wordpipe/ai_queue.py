@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import LANGS, ai_meanings, ai_review, ai_roots, ai_translate
-from .ai_models import Reviewer
+from .ai_models import Reviewer, beyond_translations
 
 JOBS = ("translations", "linking", "roots", "meanings", "other translations", "dictionary links")
 STRONG_MINUTES = 60.0       # an often busy strong model gets no more than this part of a run for the top words
@@ -182,6 +182,7 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
 
     def check_lane() -> None:
         checkers = [*_members(models.checker), *_members(models.second)]
+        others = beyond_translations(models.checker)
         while _alive(checkers) and not out_of_time():
             last_pass = done_proposing.is_set()
             before = sum(n for (lane, _), n in rep.did.items() if lane == "check")
@@ -199,11 +200,11 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
                 if job in ("linking", "dictionary links"):
                     link("check", job)
                 elif job == "roots":
-                    r = ai_roots.ask(words.rootless, _members(models.checker), ai_roots.SECOND, out_dir=rout, batch=ai_roots.SECOND_BATCH, max_minutes=left(), log=log)
+                    r = ai_roots.ask(words.rootless, _members(others), ai_roots.SECOND, out_dir=rout, batch=ai_roots.SECOND_BATCH, max_minutes=left(), log=log)
                     did("check", job, r.asked)
                     rep.waiting["check", job] = r.waiting
                 elif job == "meanings":
-                    r = ai_meanings.check_run(models.checker, out_dir=mout, max_minutes=left(), log=log)
+                    r = ai_meanings.check_run(others, out_dir=mout, max_minutes=left(), log=log)
                     did("check", job, r.checked)
                     rep.waiting["check", job] = r.waiting
                 else:

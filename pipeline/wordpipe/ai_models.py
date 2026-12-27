@@ -698,8 +698,8 @@ class Groq(OpenAIChat):
 
 
 class ZAI(OpenAIChat):
-    """Z.ai's free models (glm-4.7-flash, glm-4.5-flash). It publishes no limits for them (read Dec 26), so the
-    probe measures them. A 429 carries a code of its own: 1302 (too fast) and 1305 (overloaded) pass, the
+    """Z.ai's free models (glm-4.7-flash, glm-4.5-flash). It publishes no limits for them (read Dec 26). In the probe
+    of Dec 27 it took one request at a time, refused most others, and gave about 580 checks an hour. A 429 carries a code of its own: 1302 (too fast) and 1305 (overloaded) pass, the
     others say that the account's allowance is used up or doesn't cover the model."""
     provider = "Z.ai"
     service = "zai"
@@ -707,6 +707,7 @@ class ZAI(OpenAIChat):
     key_name = "ZAI_API_KEY"
     daily = r'"code": *"?1(113|308|309|31\d|32\d)\b'
     timeout = 600             # it sends nothing until it has finished thinking
+    translations_only = True  # the only job it was tested for
 
     def __init__(self, *args, thinking: bool = True, **kwargs):
         kwargs.setdefault("max_tokens", 32768)
@@ -718,6 +719,10 @@ class ZAI(OpenAIChat):
 
     def reasoning_fields(self) -> dict:
         return {} if self.thinking else {"thinking": {"type": "disabled"}}
+
+    def ask_json(self, text: str, system: str, schema: dict, parse, tries: int = 1):
+        """One try: an answer can take ten minutes, so a batch that fails goes to another checker at once."""
+        return super().ask_json(text, system, schema, parse, 1)
 
 
 class _TryNext(Exception):
@@ -819,7 +824,8 @@ def maker(model: str) -> str:
 
 # Good enough to find a problem, not to mend it: in the tests of Dec 24, Nemotron nano made 4 of 8 translations
 # worse and 1 better, and gpt-oss-20b did 5 of the 7 mends that made a rejected translation worse.
-UNFIT_TO_MEND = ("nemotron-3-nano", "gpt-oss-20b")
+# glm-4.5-flash: its mends aren't tested.
+UNFIT_TO_MEND = ("nemotron-3-nano", "gpt-oss-20b", "glm-4.5-flash")
 
 
 def may_mend(model: str) -> bool:
@@ -1036,7 +1042,10 @@ class Mock(Reviewer):
 
 
 DEFAULT_CHECKERS = "workers,groq,openrouter"
-DEFAULT_TRANSLATION_CHECKERS = "workers,groq,openrouter"   # the whole squad: translations first, linking after
+DEFAULT_TRANSLATION_CHECKERS = "workers,groq,openrouter,zai"   # the whole squad: translations first, linking after
+# On the 225 test translations (Dec 27) glm-4.5-flash caught 36 of 53 bad ones and rejected 19 of 172 good ones; the newer
+# glm-4.7-flash hardly ever answered. It isn't tested for links, so it checks translations only.
+ZAI_MODELS = "glm-4.5-flash"
 GROQ_MODELS = "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b"
 # The free models that answered a real batch of 20 meanings in full on Dec 22 (ai-probe), fastest first:
 # about 40, 70, 130 and 170 seconds. Ten others failed: thinking ran out of room, busy upstream, or no JSON.
@@ -1054,8 +1063,8 @@ def parse_checkers(spec: str, default: str = DEFAULT_CHECKERS) -> list[tuple[str
             continue
         name, _, cap = part.partition(":")
         name = name.strip().lower()
-        if name not in ("workers", "groq", "openrouter"):
-            raise ValueError(f"unknown checker {name!r} (use workers, groq, openrouter)")
+        if name not in ("workers", "groq", "openrouter", "zai"):
+            raise ValueError(f"unknown checker {name!r} (use workers, groq, openrouter, zai)")
         out.append((name, int(cap) if cap.strip() else 0))
     return out
 
@@ -1095,6 +1104,10 @@ def _build(name: str, env, cap: int, neuron_budget: float) -> list[Reviewer]:
             for m in made[1:]:                       # what one line learns about a model, the others needn't find out
                 m._resting, m._empties, m._out = made[0]._resting, made[0]._empties, made[0]._out
             return made
+    elif name == "zai":
+        key = env.get("ZAI_API_KEY", "").strip()
+        if key:
+            return [ZAI(key, _list(env, "ZAI_MODELS", ZAI_MODELS), max_requests=cap)]
     return []
 
 
@@ -1113,7 +1126,7 @@ def second_checkers(env=os.environ, neuron_budget: float = 9000, max_requests: i
 
 def translation_checkers(env=os.environ, built: dict | None = None, neuron_budget: float = 9000) -> list[Reviewer]:
     """The checkers of Gemini's translations, in TRANSLATION_CHECKERS order ("off" for none; by default
-    all three second checkers, so translations are checked first and linking gets what is left). A checker
+    all of them, so translations are checked first and linking gets what is left). A checker
     also used for linking is the same object, so both jobs draw on one budget; the translation check
     runs first, and a cap here ("groq:40") limits only its share, leaving the rest to linking."""
     spec = env.get("TRANSLATION_CHECKERS", "").strip()
@@ -1126,6 +1139,15 @@ def translation_checkers(env=os.environ, built: dict | None = None, neuron_budge
             built[name] = _build(name, env, 0, neuron_budget)
         out += [Capped(m, cap) if cap else m for m in built[name]]
     return out
+
+
+def beyond_translations(checker: Reviewer | None) -> Reviewer | None:
+    """The checkers of translations that may do another job too (roots, written meanings)."""
+    if checker is None:
+        return None
+    members = getattr(checker, "members", [checker])
+    able = [m for m in members if not getattr(m, "translations_only", False)]
+    return checker if len(able) == len(members) else _pool(able, rotate=True)
 
 
 def _pool(members: list[Reviewer], rotate: bool = False) -> Reviewer | None:
