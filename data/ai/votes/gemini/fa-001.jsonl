@@ -10842,3 +10842,103 @@
 {"key":"e6582aec939d0b5f","sense":"fa:فریور|adj|4318427b","pick":"wk_beb025315f97","reason":"The definition matches the item's meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"e6fec0d012727c7b","sense":"fa:فریور|name|55e028b8","pick":null,"reason":"The item is a specific male given name not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"831384e37cd1b614","sense":"fa:فسنجان|noun|23f1e632","pick":null,"reason":"The item is a specific dish not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"4d947240a8c8ec9b","sense":"fa:فردگرایی|noun|4511a453","pick":"wk_d8065563e97d","reason":"Direct translation of individualism.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"67b8e6f11969ab90","sense":"fa:فشار خون بالا|noun|ef94913f","pick":"wk_c1563326c2a2","reason":"Hypertension is high blood pressure.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ace59cae7d2ea162","sense":"fa:فشار|noun|d6c188ef","pick":"wk_9b55fbba21fa","reason":"Pressure as a physical or general pressing force.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c1ed9879aea73104","sense":"fa:فشارنگار|noun|67907ea2","pick":"wn_02794008-n","reason":"Direct translation of barograph.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dcd97330bffba8b0","sense":"fa:فشاری|noun|017a6195","pick":"wk_6ee93ac37a80","reason":"Relating to pressure per unit area.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d0936bf302800fe0","sense":"fa:فشاری|noun|67cd8af6","pick":"wk_049ed0245c4e","reason":"Sudden release or burst under pressure.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"731f175fb7f3872c","sense":"fa:فشاری|noun|c2153c1f","pick":"wn_00356790-n","reason":"Involving compression.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"67d02e18c0c51247","sense":"fa:فشرده‌ساز|noun|d4445dfe","pick":"wk_0fb10d4cd3ed","reason":"Direct translation of compressor.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6f592086db6caea1","sense":"fa:فشن|noun|ed421c35","pick":"wk_b0600ed453a3","reason":"Fashion trends.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"bb38335eb96d0357","sense":"fa:فصح|name|26062853","pick":"wk_016f66833562","reason":"Direct translation of Easter.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"83df2cb819070b30","sense":"fa:بهار|noun|b8bddecc","pick":"wk_30d936df31d4","reason":"Blossom is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"ad754e2c15c6132a","sense":"fa:فرختن|verb|029efaef","pick":"wk_fc0366f91a6b","reason":"To sell is to transfer goods for payment.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"b0b6c257dead2a90","sense":"fa:فرخزاد|name|c1910c8f","pick":"wk_17d88462b279","reason":"Farrokhzad is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"43d87168e765ee93","sense":"fa:فرخسیدن|verb|82f9574a","pick":"wk_7976a769f15e","reason":"Dance is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"3b4d14b81d18fbaf","sense":"fa:فرخنده|name|4d7dc6cc","pick":null,"reason":"Farkhondeh is a specific name not listed in the candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"045e432f89b5252e","sense":"fa:فردم|noun|e0996a37","pick":"wk_18bd0b16c5be","reason":"First is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"99e0f4c8aaf4f8f0","sense":"fa:فردوس|noun|043fe33d","pick":null,"reason":"Ferdows is a place name, not Shaanxi.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f829adbe419e41bd","sense":"fa:فردوس|noun|91318bc4","pick":"wk_d241025aeaf6","reason":"Vineyard is a synonym for garden or plantation.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0b5d11d3096afffb","sense":"fa:فردوسی|name|4a314972","pick":"wk_5cb925bc8e74","reason":"Ferdowsi is the famous Persian poet.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"1c4e77a99284ef14","sense":"fa:فردگرا|noun|c5404e20","pick":"wn_09619824-n","reason":"Individualist is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0e7e02addd377014","sense":"fa:فضابانی|noun|79ebe497","pick":null,"reason":"No candidate matches space control.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a22eb80a5a8d5c96","sense":"fa:فضازمان|noun|daecd29f","pick":"wk_0b1c6846f84e","reason":"Spacetime is the four-dimensional continuum.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7b8ca889486f143c","sense":"fa:فضای بیرونی|noun|353185fe","pick":"wk_00da83982102","reason":"Outer space corresponds to the region outside explored space.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7fee0cffefc09fc7","sense":"fa:فضل|noun|037133f1","pick":"wk_0329d8e3c1e3","reason":"Excellence corresponds to virtue and merit.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8af319bad8b88a7f","sense":"fa:فضل|noun|1a71ab59","pick":"wk_e247a12cb3ff","reason":"Knowledge corresponds to learning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"cbdd064996c9fb21","sense":"fa:فضل|noun|f54be9b2","pick":"wk_f1cec75fdf6a","reason":"Grace corresponds to favor.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"40377872f28dd490","sense":"fa:فطرت|noun|26e12f9c","pick":"wk_7238b7bf7494","reason":"Nature represents the innate characteristics of a thing.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ead2ce8b9cd5a8b4","sense":"fa:فعال|adj|fbedc587","pick":"wk_ce50d9851eae","reason":"Energetic corresponds to active and vivacious.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"9ea6c4d5647cef58","sense":"fa:فعالگر|noun|9b92d9ba","pick":"wd_Q423488","reason":"Actuator is a moving component.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0e8d7c72d61c0f4f","sense":"fa:فعالیت|noun|0bf41704","pick":"wk_7901427f4848","reason":"Activity is something done as an action.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f306852644eba188","sense":"fa:فعالیت|noun|3f1e7273","pick":"wk_93e8fd682b06","reason":"Effort is the work involved in performing an activity.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"401469c82500443a","sense":"fa:فعالیت|noun|fcaa0f6f","pick":"wk_3dd296b8bd24","reason":"Energy is defined as the capacity to do work.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"5f250680f815ada9","sense":"fa:فعال‌سازی|noun|6d183114","pick":"wk_9f98b9fd748b","reason":"Activation is the process of making something active.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"fa659b69905a8145","sense":"fa:فعل مرکب|noun|f71f04ae","pick":"wk_e7cf3e6a26df","reason":"Compound verb is a term in linguistics.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"cf660b8809cb4d95","sense":"fa:فعل|noun|34eb4c4e","pick":"wk_2d7c958c3a28","reason":"Action is something done to accomplish a purpose.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"44ba08dea5e7ac29","sense":"fa:فعل|noun|76f3b5a7","pick":"wk_150d4ea68f57","reason":"Act is something done, a deed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"2907e068e614d024","sense":"fa:فعلی|adj|405ab5d2","pick":"wk_417096924d20","reason":"Current means existing at the moment.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"988435c0d9020ce8","sense":"fa:فعلی|adj|a1cca50f","pick":"wk_7fd8717a9b7b","reason":"Verbal relates to words.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"6c50c61c5ce54a5f","sense":"fa:فعل‌دوم|noun|8a62520a","pick":null,"reason":"Verb-second is a syntactic term, not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"3a18505b4a513604","sense":"fa:فغ|noun|50cc1540","pick":"wk_2a08268a88bb","reason":"God is a deity.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"eaff0c303191c25a","sense":"fa:فلان|adj|94357b3c","pick":null,"reason":"No candidate matches the meaning of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9558f92bf78784d8","sense":"fa:فلج|adj|a797b10e","pick":"wk_6aeed8d03884","reason":"The gloss matches the definition of paralyzed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"71e02f6a487e1b2b","sense":"fa:فلروویوم|noun|04f73d4d","pick":"wd_Q1302","reason":"The gloss matches the definition of flerovium.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"3d59f71f42a36a68","sense":"fa:فلسطین|name|7dbd83f8","pick":"wk_9495e3a61ee2","reason":"State of Palestine is the official name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"ff304b613854e7c2","sense":"fa:فلسطین|name|d0bc6d43","pick":"wk_50c179561cde","reason":"Palestine is a geographic region.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"03f368d2231d1421","sense":"fa:فلسطینی|adj|8473d6bb","pick":"wk_825f83e4f64b","reason":"The gloss matches the definition of Palestinian.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"db03359de7ccc78d","sense":"fa:فلسطینی|noun|8473d6bb","pick":"wk_500affcf29a7","reason":"The gloss matches the definition of Palestinian.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9723c41019002e98","sense":"fa:فلسی|adj|040cb843","pick":"wk_13a5fdf5c926","reason":"The gloss matches the definition of squamous.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"4b667c4db0c30ed9","sense":"fa:فلسی‌شدن|noun|d0e5c216","pick":"wn_03561657-n","reason":"The gloss matches the definition of imbrication.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"53c684b7372cd124","sense":"fa:فلس‌گیری|noun|c7711334","pick":null,"reason":"No candidate matches the meaning of scaling fish.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"685ad72fdaf97ba7","sense":"fa:فغ|noun|9a4871f5","pick":"wk_c57b2c5b506d","reason":"Friend and companion share the same meaning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0b0dbe214b942cd6","sense":"fa:فغ|noun|a7ca0337","pick":"wk_5de90c4264a4","reason":"Idol matches the meaning of the Persian word.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5675b11f31b78d16","sense":"fa:فغ|noun|c2951d85","pick":"wk_ee604c623826","reason":"Beauty matches the concept of a good looker.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"32c462643da39f4a","sense":"fa:فغ|noun|ccaef56b","pick":"wk_ebb5c47e4146","reason":"Beloved matches sweetheart.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"47d101fc08e50b01","sense":"fa:فقاع|noun|600982cf","pick":"wk_3f708000e8e7","reason":"Beer matches the Persian word for fermented drink.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c53c62502a666252","sense":"fa:فقدان|noun|ffc51b37","pick":"wk_d7941daed420","reason":"Lack matches the Persian word for absence.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d82544f4c460a74d","sense":"fa:فقید|adj|81683313","pick":"wk_6778312d04f7","reason":"Deceased matches the Persian word for the late.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f9d8cead11b27378","sense":"fa:فلات|noun|1c0b395c","pick":"wk_0f6a4ef6ef5e","reason":"Waste matches the meaning of waterless desert.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0bb0a884050ffb70","sense":"fa:فلاته|noun|ee0fdd5a","pick":null,"reason":"No candidate matches this specific sweetmeat.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"4f9dd0e280fcbb36","sense":"fa:فلافل|noun|49477eef","pick":"wk_8cd3e5258eb9","reason":"Falafel matches the Middle Eastern food definition.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d7562820cf836a33","sense":"fa:فلورانسی|noun|72b90b70","pick":"wk_85a625efb889","reason":"Florentine means a native or resident of Florence","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2732ac929cf38e19","sense":"fa:فمینیست|noun|cb0724c0","pick":"wk_f4e1220b13e5","reason":"feminist means an advocate of feminism","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7979ded736abf67d","sense":"fa:فم‌الحوت|noun|35867502","pick":"wk_b24f40f933f5","reason":"Fomalhaut is a star","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a3cb3f0237f55c26","sense":"fa:فناوری|noun|30f7a16c","pick":"wk_17f7edeb4ff4","reason":"technology matches the definition ofوری","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2631ff91083371cb","sense":"fa:فندقچه|noun|5955cfb4","pick":"wk_72edd14942c5","reason":"nutlet means small nut","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"bdb0f04656ca96ba","sense":"fa:فندقی|noun|85ae1763","pick":"wk_c15c9988c2ea","reason":"nut means hard-shelled fruit","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"456837885ce4770d","sense":"fa:فندک|noun|b7ff9509","pick":"wk_3242dd52afc1","reason":"lighter means a device used to light things","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"110ddf2d798e32b3","sense":"fa:فنر|noun|57154386","pick":"wk_86a2acb38e57","reason":"lantern translates to fanar in Persian","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"9dbfa0eeafcbb390","sense":"fa:فن‌سالار|noun|2743971e","pick":"wk_1401db61ae0d","reason":"technocrat matches fan-salar","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"761a15b69d54db00","sense":"fa:فهموندن|verb|e030c538","pick":"wk_0c432c345b6e","reason":"explain means to make intelligible","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1a54e7e9ef2e93e9","sense":"fa:فلشک|noun|fc01f657","pick":"wd_Q18696213","reason":"Matches the flask vessel definition.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d21b236940d0c313","sense":"fa:فلفل سیاه|noun|b32ce3ce","pick":"wk_2c8a1d616b6a","reason":"Black pepper spice definition matches.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"852507971049346d","sense":"fa:فلفل|noun|a3d87b16","pick":"wk_b962daa2615a","reason":"Pepper encompasses sweet and chili peppers.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"9d558a893541f13f","sense":"fa:فلمنک|name|f2dd6ab8","pick":"wn_08849549-n","reason":"Flanders corresponds to the historical name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"76ec473a35d99e65","sense":"fa:فلمنکی|adj|0e233878","pick":"wk_0053b27a7a47","reason":"Dutch means of the Netherlands.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"de02ac066794ac3b","sense":"fa:فلنج|noun|1402151c","pick":"wk_981c1b304bb0","reason":"Bolt as a metal fastener.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6db48b91d331f445","sense":"fa:فله|noun|6e547f0a","pick":null,"reason":"Bulk cargo has no direct equivalent among carriers.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c155449f7b98283e","sense":"fa:فلوئورزنی|noun|4a68af28","pick":"wn_00365012-n","reason":"Fluoridation matches the process.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"64796e7d017c3d94","sense":"fa:فلورا|name|6ee04570","pick":"wk_c9b34e9fed90","reason":"Flora is a female given name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dcd4b3493bf5e4ad","sense":"fa:فلورانسی|adj|72b90b70","pick":"wk_2323921fc1fe","reason":"Florentine means from Florence.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"873aa2dc19506328","sense":"fa:فوبوس|noun|aee57a54","pick":"wk_b3b4ed3f010f","reason":"Phobos is the moon of Mars.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"88da8e195b952789","sense":"fa:فوتونیک|noun|08989e59","pick":"wd_Q467054","reason":"Exact match for photonics.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"33c0f079a6b35c32","sense":"fa:فوتوگسیل|noun|e3c7d224","pick":"wn_11410172-n","reason":"Exact match for photoemission.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"47e7e5d58e30b624","sense":"fa:فوتوی|noun|2e3faf15","pick":"wk_de6d925b2200","reason":"Familiar loanword for armchair.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8b04c87fa53a42af","sense":"fa:فوج|noun|c7988b71","pick":null,"reason":"None of the company definitions fit the military group meaning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f7b3bb0e01bd10cd","sense":"fa:فوجدار|noun|998b2fa5","pick":"wn_10465128-n","reason":"Refers to a chief magistrate or prefect.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ca82bcec6e3b6feb","sense":"fa:فوران کردن|verb|52573e6d","pick":"wk_bf1b2f6ac0b9","reason":"Exact match for to erupt.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"62bfb6c0943f5ec3","sense":"fa:فوریه|name|5c3a35ef","pick":"nel_463","reason":"Exact match for February.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7107ee947ba597d1","sense":"fa:فوق|noun|9fbb3974","pick":null,"reason":"Does not match the prepositional meaning of above.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"65cd93803dd7d413","sense":"fa:فولادی|adj|eaaa7d0d","pick":"nel_530","reason":"Matches grey.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d60044ee5c92a47d","sense":"fa:فوکوشیما|name|bb61cb8e","pick":"wk_2a0a0d985e11","reason":"Fukushima is the correct Japanese prefecture/city.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"86c6ca03d3131fc5","sense":"fa:فک|noun|0f0f7520","pick":"wk_ef10aa4dd34a","reason":"Mandible matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5b2498f41f3a23a3","sense":"fa:فکاهی|adj|6b3c0441","pick":"wk_dd924b08269c","reason":"Humorous matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b825c459f180abfc","sense":"fa:فیروز|adj|bc082d6e","pick":"wk_b20986aa4f72","reason":"Triumphant matches victorious.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5e40ef9ac96782c1","sense":"fa:فیروز|noun|57627431","pick":"wk_de4e967b4a48","reason":"Victory matches the noun gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0dcb4133e3190f1c","sense":"fa:فیروزه|name|4552056d","pick":null,"reason":"Firouzeh is not listed in candidates.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"cadee5a8e7164184","sense":"fa:فیریدن|verb|349b2288","pick":"wk_4556fa938286","reason":"Rejoice matches the verb.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5f1f530c37a0f3a7","sense":"fa:فیزیکی|adj|066fd4c0","pick":"wk_3420fb4a7bba","reason":"Physical related to physics matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"4f101f1664de3394","sense":"fa:فیزیکی|adj|db87574d","pick":"wk_c97f3428363b","reason":"Material and tangible physical matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"266fc7685969842e","sense":"fa:فیصل|name|6f3cb526","pick":null,"reason":"Faisal is not listed.","model":"gemini-flash-lite-latest","date":"2026-12-27"}

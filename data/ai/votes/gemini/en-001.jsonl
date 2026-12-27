@@ -6859,3 +6859,104 @@
 {"key":"e2c6c7170a881d9f","sense":"en:Kars|name|c5a62dbf","pick":null,"reason":"The item is a specific district, not a general region.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"80a51bf21df388d7","sense":"en:Kashgar|name|edcc4e3e","pick":null,"reason":"The item is a specific prefecture, not a general region.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"e3872481cc9c93cb","sense":"en:Kashmir|name|6242e11e","pick":"wk_74648cb6bbbc","reason":"The definition matches the item's meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"920399ee0f18b078","sense":"en:Florence|name|a12c4c98","pick":"wk_ed87170dd38b","reason":"Matches a place in England.","model":"gemini-flash-lite-latest","date":"2026-12-27","carried_from":"0a97511564e282e3"}
+{"key":"1019fc440a9edc96","sense":"en:Josiah|name|2e36b4cc","pick":null,"reason":"No candidate matches Josiah.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"809e660afc3b3178","sense":"en:José|name|e88ebaed","pick":null,"reason":"No exact matching male given name candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"74bdc41ab1490a39","sense":"en:Jovian|adj|fca956a5","pick":null,"reason":"No direct Jovian counterpart candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"48d7353d835c324d","sense":"en:Joycean|adj|3d4d08f7","pick":"wk_7e6f3caa8a5a","reason":"Pertaining to James Joyce.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"964997f741071199","sense":"en:Joyce|name|6fe407e2","pick":null,"reason":"No note currency candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f55884835489a77a","sense":"en:Joyce|name|ae733208","pick":null,"reason":"Joyce surname not directly matched.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"292128323dc49762","sense":"en:Joy|name|256fd84d","pick":"wk_17d88462b279","reason":"The English name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dfa94d0b876eadfd","sense":"en:Juan|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Family name surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"388669d1d62c2d06","sense":"en:Juan|name|e88ebaed","pick":null,"reason":"No matching male given name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"e956551ebaabc1c3","sense":"en:Kassala|name|b599833f","pick":null,"reason":"No matching city capital candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"069a25c4d7a473c3","sense":"en:Alice|name|56e137e3","pick":null,"reason":"Alice Springs is a city, not listed among the candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"c28aa6c6fbb75292","sense":"en:CPR|noun|bb57f83f","pick":"wk_ecb954fea086","reason":"CPR is the abbreviation for cardiopulmonary resuscitation.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"6200cc4a6eb5713f","sense":"en:Calloway|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Calloway is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"57c3f02982bf2784","sense":"en:CoV|noun|299ff5b2","pick":"wk_9952a95f8353","reason":"CoV is an abbreviation for coronavirus.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9b4ae668af568283","sense":"en:Coleman|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Coleman is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"b136587f6adf419c","sense":"en:Epstein|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Epstein is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"23c6d1c2dfbb14e1","sense":"en:Harry|name|d3eab2a1","pick":"wk_0cf851051cb9","reason":"Richard is a male given name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f0196c4c122398ad","sense":"en:Hel|name|9263909d","pick":"wk_631e734b3d51","reason":"Underworld is a synonym for the realm of the dead.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0c9e5113078c8d01","sense":"en:Israelite|noun|fdf8fead","pick":"wk_8a56f0c5ef51","reason":"Cudgel is a synonym for a club weapon.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"17235b8119452a77","sense":"en:Joshua|name|e8894b79","pick":null,"reason":"Joshua is a biblical figure not listed as a candidate.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"b5ab8dbd6a6a467e","sense":"en:Kassel|name|d3726ea4","pick":null,"reason":"No candidate corresponds to the city Kassel.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6852d08335c09a6c","sense":"en:Kate|name|7724b214","pick":null,"reason":"Kate is a variant of Katherine, not listed among the specific names.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b1ed0d83a4453a45","sense":"en:Katherine|name|7724b214","pick":null,"reason":"Katherine is not among the given name options.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d82228ffc52843db","sense":"en:Kathmandu|name|3a3db771","pick":"wk_38ab71cbf865","reason":"Kathmandu is the capital city of Nepal.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"29e887ef6e0be518","sense":"en:Kathmandu|name|dd6881fa","pick":"wk_38ab71cbf865","reason":"Kathmandu is the capital city of Nepal.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3d21d26760b70aab","sense":"en:Katyusha|noun|a17a3e6b","pick":null,"reason":"Katyusha is a diminutive of Ekaterina, not listed.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"4fc6bd321524faf9","sense":"en:Katyusha|noun|e55ff2e8","pick":"wk_998e7d7fd8c5","reason":"Katyusha is a type of rocket launcher.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8aa2163fe29c5ae0","sense":"en:Katz|name|1ae948b9","pick":null,"reason":"Katz is a surname, not a given name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"cbf8365f9da2f0f2","sense":"en:Katz|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Katz is a family name or surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"625da93b03abd5ce","sense":"en:Kayasth|name|af26326e","pick":null,"reason":"Kayasth is a specific clerk caste, not listed.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ab1b063f32f09033","sense":"en:Kayseri|name|0c628cb7","pick":null,"reason":"Kayseri is a province, not a country or city listed in candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0c2a3a0232947dc7","sense":"en:Kazan|name|52b10057","pick":"wk_f34000640649","reason":"Kazan is the capital of Tatarstan, Russia.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0d7b7bbd2e4f172e","sense":"en:Kazan|name|d045d7a2","pick":"wk_ef62a965c004","reason":"Kazan is a city in Russia.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"4439c4962c67dcea","sense":"en:Kazmierczak|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Kazmierczak is a family name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9dd81184a9af0468","sense":"en:Kazon|noun|448ff248","pick":null,"reason":"Kazon is a fictional alien group, not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"78c3a14b2db643b9","sense":"en:Keats|name|45a75955","pick":null,"reason":"Keats is a surname, but candidates are specific names.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"fcb126ec030caf54","sense":"en:Kediri|name|453e633e","pick":null,"reason":"Kediri is a city, but not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"b66d17c6b97c5c77","sense":"en:Keeling Curve|noun|11bc0e81","pick":null,"reason":"Keeling Curve is a graph, not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"3d4e1276c4120476","sense":"en:Keir|name|401fa177","pick":null,"reason":"Keir is a male given name, but not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"a2f686d4010d3036","sense":"en:Keith|name|3e15f969","pick":"wn_06343838-n","reason":"Keith is a place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"e26de35800929b37","sense":"en:Kendrick|name|87049f65","pick":null,"reason":"No candidate matches the specific town name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"74ff361d37198cba","sense":"en:Kendrick|name|971ef17a","pick":null,"reason":"No candidate matches the specific city name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"a409cf167431b033","sense":"en:Kendrick|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Kendrick is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9c31a4a85b85e52b","sense":"en:Kendrick|name|e88ebaed","pick":null,"reason":"None of the candidates are the name Kendrick.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"8607d205078400c1","sense":"en:Kennedy|name|0894fa41","pick":null,"reason":"No candidate matches the specific place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"168ddf19edef0e9a","sense":"en:Kennedy|name|22121ba4","pick":null,"reason":"No candidate matches the specific place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"99266b1a2a3bc90d","sense":"en:Kennedy|name|329049fc","pick":null,"reason":"No candidate matches the specific place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0d2d2bcf50938cbe","sense":"en:Kennedy|name|3f08e6c9","pick":null,"reason":"No candidate matches the specific place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"7e87d5130314d7bb","sense":"en:Kennedy|name|493bdf1a","pick":null,"reason":"No candidate matches the specific place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"1024cf96cbd2eef6","sense":"en:Kennedy|name|62aaa3fd","pick":null,"reason":"No candidate matches the specific place name.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"6860c42963536f66","sense":"en:Keith|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Family name is synonymous with surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b2fcb2b13388d275","sense":"en:Keith|name|e88ebaed","pick":null,"reason":"No matching specific given name is provided.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f37779a94d43d92e","sense":"en:Kelantan|name|1b8a6c08","pick":"wk_b69e13ae2caf","reason":"Kelantan is a state in Malaysia containing the river.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"e7b95c393b013fee","sense":"en:Kelly|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Family name matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"163d62b97c8ab419","sense":"en:Kelly|name|e663d499","pick":null,"reason":"No candidate specifically matches Kelly as a unisex given name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ea75870b9b77a96f","sense":"en:Kemerovo|name|c96d0dbe","pick":null,"reason":"No candidate matches the specific city Kemerovo.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"212f1b6923bf7e7b","sense":"en:Kemi|name|3e681853","pick":null,"reason":"No candidate matches the specific river Kemi.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dd693444f5629ee6","sense":"en:Kenan|name|4c767791","pick":null,"reason":"No candidate matches the specific Hebrew surname Kenan.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c87086189faf9cea","sense":"en:Kenan|name|b39e9a4b","pick":null,"reason":"No candidate matches the specific male given name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"735a125684507595","sense":"en:Kendari|name|9af700ff","pick":null,"reason":"No candidate matches the specific city Kendari.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"bbe4cf1cfd25e791","sense":"en:Kennedy|name|f371bc38","pick":null,"reason":"no candidate matches this specific US placename","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dd66aa01cd28afc2","sense":"en:Kennedy|name|f608f4a6","pick":null,"reason":"no candidate matches this Indiana placename","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8bc6611d9ddb9361","sense":"en:Kenneth|name|6c883795","pick":"wk_aa1bd4688b2c","reason":"Kenneth is a male given name","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"58aa30018af439be","sense":"en:Kenny|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Kenny is a family name","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d3894c48cac488ec","sense":"en:Kenny|name|e88ebaed","pick":null,"reason":"no specific matching candidate for Kenny given name","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"31194c5d75f331cf","sense":"en:Kentuckian|name|c9bab36d","pick":null,"reason":"no candidate means a native of Kentucky","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"fa05400cf4da2cc7","sense":"en:Kentucky Colonel|noun|24bb5249","pick":null,"reason":"no matching candidate for Kentucky Colonel honor","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2a64c404ee0dd8f9","sense":"en:Kentucky|name|999ab699","pick":null,"reason":"no candidate matches this Australian village","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"4e4f675428fb5131","sense":"en:Kentucky|name|ec8e7347","pick":null,"reason":"no candidate matches this Michigan unincorporated community","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"9d6d12a303283aa8","sense":"en:Kentucky|name|fbb7049f","pick":null,"reason":"no candidate matches this specific river tributary","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"919f55ece4d223d9","sense":"en:Kennedy|name|78aea329","pick":"wk_a98c9a1ab7ca","reason":"Kennedy is a placename in Ontario, Canada.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"417e0b53c844a9dd","sense":"en:Kennedy|name|8d29803f","pick":"wk_17d88462b279","reason":"Kennedy is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ae123364120c2885","sense":"en:Kennedy|name|998a1dcd","pick":"wk_7bc5a9c9f857","reason":"Kennedy is a township in Pennsylvania.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"287730b251920482","sense":"en:Kennedy|name|9a7dbd27","pick":"wk_19ca5bcea8bb","reason":"Kennedy is a place in Saskatchewan, Canada.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d9e818d7528cd091","sense":"en:Kennedy|name|9d4c4723","pick":"wk_ca803d257fa8","reason":"Kennedy is a place in Illinois.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c66723ab8f1ab883","sense":"en:Kennedy|name|c0c5b855","pick":"wk_121cf97e58a9","reason":"Kennedy is a locality in Queensland.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0ae0a51839c311e1","sense":"en:Kennedy|name|c67329da","pick":"wk_c95423b5a5e9","reason":"Kennedy is a hamlet in New York state.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3aec51a88b32dee7","sense":"en:Kennedy|name|d4d69e3b","pick":null,"reason":"No exact given name match among candidates.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7d12fb4ad770190f","sense":"en:Kennedy|name|e6febca1","pick":null,"reason":"No exact matching candidate for modern usage.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"97c8e73e2c523def","sense":"en:Kennedy|name|e7d2f0c9","pick":"wk_17d88462b279","reason":"Kennedy is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5e709536971a2a4f","sense":"en:Kent|name|1ece9fe2","pick":null,"reason":"No matching US state candidate for this specific town.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"de53078ec6099f8d","sense":"en:Kent|name|23f1ea83","pick":"wk_93654eda806d","reason":"Refers to Minnesota.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"be3977683e98fc43","sense":"en:Kent|name|2ae89807","pick":"wk_78194e0faf73","reason":"Refers to Alabama.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"fb0b2a7b243d5900","sense":"en:Kent|name|42ea3fed","pick":"wk_df417ad89a5a","reason":"Refers to Oregon.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"01b383eae1107429","sense":"en:Kent|name|4e1743e9","pick":"wk_ca803d257fa8","reason":"Refers to Illinois.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6d26ed4e24e4d29c","sense":"en:Kent|name|666e0174","pick":null,"reason":"No candidate matches the name Kent.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3632986d05b296c9","sense":"en:Kent|name|68e3e0e1","pick":"wk_bd8a9b5a2a93","reason":"Refers to Connecticut.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5bed5800f0b85b3e","sense":"en:Kent|name|8389380c","pick":null,"reason":"None of the river candidates match River Kent.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dccf3f5addc38738","sense":"en:Kent|name|83f22d49","pick":"wk_78194e0faf73","reason":"Refers to Alabama.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2391df33be31e3ba","sense":"en:Kent|name|94a47ced","pick":"wk_776ad6160197","reason":"Refers to Hampshire.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"92e48f3b42b70b9b","sense":"en:Kent|name|954e60e4","pick":null,"reason":"None of the candidates match Kent, California.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d829ca4fef67740b","sense":"en:Kent|name|977bd928","pick":null,"reason":"No exact match for Kentfield, California.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7f4b298d08c57b81","sense":"en:Kent|name|9f17298e","pick":null,"reason":"No matching Florida community candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2db57a6476cc1514","sense":"en:Kent|name|9ffa332e","pick":null,"reason":"No matching surname origin.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6b7884d24936374b","sense":"en:Kent|name|ba875076","pick":"wk_c95423b5a5e9","reason":"New York state is the correct context.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3828be17a3da9c8d","sense":"en:Kent|name|bc1a589c","pick":"wk_3f0781924c8e","reason":"Sierra Leone is the correct country.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"daa115d8cb316199","sense":"en:Kent|name|bfbec9ce","pick":"wk_6cc185e9355c","reason":"Iowa is the correct state.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a8d9f4cafb428953","sense":"en:Kent|name|cadf594e","pick":"wk_0f94ce221821","reason":"Washington is the correct state.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6b5d43bda6ff9989","sense":"en:Kent|name|f557694c","pick":"wk_e00ea326f6b9","reason":"Georgetown is a district of Washington, D.C.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"75718ae68c541b08","sense":"en:Kent|name|f67ec647","pick":"wk_509b2e4c5332","reason":"British Columbia is the correct province.","model":"gemini-flash-lite-latest","date":"2026-12-27"}

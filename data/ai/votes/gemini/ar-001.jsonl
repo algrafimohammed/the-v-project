@@ -24869,3 +24869,103 @@
 {"key":"0dc867ac404f35c9","sense":"ar:ملائكي|adj|7b09e6db","pick":"wk_ad6f672e2c01","reason":"The definition matches the item's meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"ca73188aacc03e99","sense":"ar:ملابس|noun|00b1e4f5","pick":"nel_371","reason":"The definition matches the item's meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"0bac875f5fa3b56f","sense":"ar:ملابسة|noun|0a6d09d4","pick":"wk_6d74b80a372a","reason":"The definition matches the item's meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"1c1eac374d972631","sense":"ar:مقام|noun|e114bfc6","pick":"wk_16ec1d9a96f9","reason":"Matches the court of a sovereign.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7cd4c4dfd1d65b7a","sense":"ar:مقاوم|noun|c42303dc","pick":"wk_54bd209f96cb","reason":"Direct translation of resistor.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f13764775fbeec21","sense":"ar:مقبر|noun|7b34fa5c","pick":"wk_7f8551a6e530","reason":"Refers to a graveyard or tomb.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"42c9b3380c5e179b","sense":"ar:ملابسة|noun|a40ec44a","pick":"wk_07c30deeb50e","reason":"Means circumstance or particular incident.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ae2d8e06e057d22b","sense":"ar:ملاح|noun|ee8a31dc","pick":"wk_a16c46293aad","reason":"Thickened basic stew roux.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"87c6386d3913f040","sense":"ar:ملاحة|noun|75e965dc","pick":"wk_26eabc5ddd2a","reason":"Grace and elegance.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"82f658ab18b053a8","sense":"ar:ملاحق|noun|8d827285","pick":"wk_fd0185007fde","reason":"Runaway or fugitive.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8f2da030ebfc8d5f","sense":"ar:ملازم|adj|185ded19","pick":"wk_7440ce62040f","reason":"Inseparable or inherent.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7d1d8f30f4c54049","sense":"ar:ملازم|adj|23c6021c","pick":"wn_00053032-a","reason":"Adherent or adhering.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"036c4ba023643d04","sense":"ar:ملازم|adj|2bca6302","pick":"wk_50cb96767dba","reason":"Concomitant or accompanying.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d449b8ab4443884d","sense":"ar:استرجع|verb|c26df8a6","pick":null,"reason":"None of the candidates match the meaning of summon back.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"e76739e1c16edace","sense":"ar:سلبية|noun|13b6ac09","pick":"wn_05167618-n","reason":"Negativity is the direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"e10f158d4c57ed27","sense":"ar:سلبية|noun|eb3dbe83","pick":"wn_05167618-n","reason":"Negativity is the direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"36c86aa00118636e","sense":"ar:مقام|noun|24228a8e","pick":"wk_7274bd9f9222","reason":"Spot is a synonym for location or place.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f77212aa182d3bc8","sense":"ar:مقام|noun|a52a47f2","pick":"wk_d9b7111fbb6d","reason":"Maqam refers to a musical melody or mode.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"e00b8b9dcb4c0a95","sense":"ar:مقام|noun|aceacd3e","pick":"wk_d7534f5b198b","reason":"Domicile is a synonym for residence.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"857d69719b55f16a","sense":"ar:مقام|noun|ad08338a","pick":"wd_Q381885","reason":"Tomb is a synonym for burial place.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"774c4d5f15c79837","sense":"ar:مقام|noun|c022a02d","pick":"wk_4402ef22f534","reason":"Stay is a synonym for residence.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"c3e382a39f2ad9df","sense":"ar:مقام|noun|cfde3a92","pick":"wk_a1f0ab488b57","reason":"Standing is a synonym for position in society.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f904888e875e126a","sense":"ar:مقام|noun|d50a8a3e","pick":"wk_ecbd7b30532e","reason":"Esteem is a synonym for regard.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"32bdf73affb6d2ee","sense":"ar:ملبار|name|452c2210","pick":"wk_dd077cad32a0","reason":"Malabar is a region in Kerala.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"780284a989d0b10f","sense":"ar:ملبوس|noun|1b6064dc","pick":"wk_0159b88655f7","reason":"Both mean an article of clothing or garment.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"cf54a4318a470b27","sense":"ar:ملة|noun|d64085e7","pick":"wk_eeab5dee717e","reason":"Fever means higher than normal body temperature.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d0505bc09dd2bd0c","sense":"ar:ملة|noun|d66b4aaa","pick":null,"reason":"None of the candidates match bread baked in hot ashes.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2bedcdc26f90da77","sense":"ar:ملة|noun|da23f78c","pick":"wk_884f0792d832","reason":"Bedstead is a bed framework.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"024fc23904d98e54","sense":"ar:ملتحد|noun|cdc93d65","pick":"wk_2e1bf621c1c7","reason":"Refuge means a place providing safety.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b8be2e40d1c0206c","sense":"ar:ملتحمة|noun|74a11439","pick":"wn_05315095-n","reason":"Conjunctiva matches the anatomical definition.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b67143e923632b3e","sense":"ar:ملتهب|adj|add350ff","pick":"wk_25b0c1fe68b4","reason":"Ablaze means burning or on fire.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"efc22b606a2d841d","sense":"ar:ملتو|adj|878c67cb","pick":"wk_08e500931ae7","reason":"Tortuous means twisted.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"695efc9e53cbc1dd","sense":"ar:ملتو|adj|fa97f57c","pick":"wn_00768098-a","reason":"Devious means indirect.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b289cc2fa4f44276","sense":"ar:ملح|noun|025dfb55","pick":"wk_d429596bb146","reason":"Learned person is a direct synonym for scholar.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"661c6809f84707b6","sense":"ar:ملح|noun|2830d7ac","pick":"wk_5df4d5d74748","reason":"Oath is a solemn pledge or promise.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"156e2f786b6fa221","sense":"ar:ملح|noun|54c7b19b","pick":"wk_eecf538fa442","reason":"Loveliness is the property of being lovely or beautiful.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"6c5376c2cdd9d820","sense":"ar:ملح|noun|cce245fb","pick":"wk_e247a12cb3ff","reason":"Knowledge is the total of what is known.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"c191aae5ba08fb2d","sense":"ar:ملح|noun|cebcc6e6","pick":"wk_c69d4f8ff240","reason":"Wit is intellectual ability.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"42a7d810f7d31583","sense":"ar:ملحة|noun|469ccf95","pick":null,"reason":"None of the candidates match the meaning of a story.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f7373dd281225245","sense":"ar:ملحة|noun|990c0733","pick":"wk_f271c767963c","reason":"Blessing is good fortune.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"7d5aeccd73e87781","sense":"ar:ملحة|noun|a570a9d4","pick":null,"reason":"None of the candidates match the bluish colour.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"17963301f09aef20","sense":"ar:ملحة|noun|c61798df","pick":"wk_b0fe6ed5fb6f","reason":"Deference is great respect.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"7a876bc81684c13f","sense":"ar:ملحة|noun|da87c7e3","pick":"wk_a485484a0fca","reason":"Turquoise is a greenish-blue colour.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"fc7495a126942828","sense":"ar:ملزم|adj|dea3b8b3","pick":"wk_41135654a228","reason":"The gloss matches the definition of binding.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"2285cc3d837a5b4f","sense":"ar:ملزمة|noun|466a5087","pick":null,"reason":"None of the candidates match the meaning of a book signature.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"5a70c2c45df74b02","sense":"ar:ملزمة|noun|ffdeeff6","pick":"wk_c241e09db5c6","reason":"A booklet is a small book.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"8469e9a10fb96ed3","sense":"ar:ملزوم|adj|730276e2","pick":"wk_59123a1620f9","reason":"The gloss matches the definition of liable.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"7e4f35e30b753190","sense":"ar:ملطم|noun|e5c0b67b","pick":"wk_480afe9a81ee","reason":"The gloss matches the definition of cheek.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"6bc8fb5d9544dab9","sense":"ar:ملعقة|noun|c0dec1e9","pick":"wk_223353393b44","reason":"A skimmer is a type of spoon.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f8089e75dcd1f68d","sense":"ar:ملغم|noun|1e921747","pick":"wk_1d0c9850fc0b","reason":"The gloss matches the definition of ointment.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f386c0d4f40df1a1","sense":"ar:ملفة|noun|b6e940b6","pick":"wd_Q2429918","reason":"A file is a folder to organize papers.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"47fd364cca1e7d45","sense":"ar:ملفق|adj|15a5aa49","pick":"wk_1d728e847829","reason":"The gloss matches the definition of made-up.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"8cddebee9b3a9a79","sense":"ar:ملفوظ|adj|16b51c95","pick":"wk_42f8a3952b38","reason":"The gloss matches the definition of spoken.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9f5d0f3ea0d49804","sense":"ar:ملحة|noun|da90f6d4","pick":null,"reason":"No candidate matches the grey color meaning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"def5cd608c522c07","sense":"ar:ملحد|adj|1f126555","pick":"wk_3e2f66473b2d","reason":"Deviant matches the Arabic word's meaning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"30196497ce5f6cfd","sense":"ar:ملحد|adj|8fbd3dd4","pick":"wk_f0527834bb30","reason":"Heretical matches the meaning of the Arabic word.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"72a610e2a23c3a06","sense":"ar:ملحس|noun|9fc1aa64","pick":null,"reason":"No candidate matches the Arabic word meaning brave.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"82cd268712c540e2","sense":"ar:ملحمة|noun|4fac7d2f","pick":"wk_6c5b40885487","reason":"Bloodbath matches the meaning of a bloody battle.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"35f97254a7ec5fef","sense":"ar:ملحمي|adj|2193563c","pick":"wk_45a93e54edc0","reason":"Impressive matches the Arabic adjective.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"add694e48355aff3","sense":"ar:ملحون|adj|742d5263","pick":"wk_cc22353a7ca1","reason":"Colloquial matches the concept of colloquial language.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"810773ed431f2466","sense":"ar:ملدوغ|adj|433c0666","pick":"wk_e016ffd4c84e","reason":"Bitten matches the Arabic adjective for a bite.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"31ab8fc2054024c6","sense":"ar:ملزق|adj|56ff2821","pick":"wn_00161065-a","reason":"Stuck matches the meaning of stuck and glued.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1044c228734223b9","sense":"ar:ملزم|adj|06e9daf0","pick":"wk_fe8444d3da46","reason":"Bound matches obliged.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"4e1422bdee54ca5a","sense":"ar:ملموم|adj|8beaf284","pick":null,"reason":"no candidate matches the specific meaning of rounded or fat","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"703f26fa9db7d42a","sense":"ar:ملهى|noun|80e332f9","pick":null,"reason":"no candidate matches place of entertainment","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ad8966c95d9465ae","sense":"ar:ملهى|noun|ed095122","pick":"wk_c1c25b887f56","reason":"toy means something to play with","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"59b085a4f56ba717","sense":"ar:ملوان|noun|e8efa331","pick":null,"reason":"no candidate means day and night","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"28f64601e0c1fded","sense":"ar:ملوحة|noun|36fb92b0","pick":"wk_60880428a4a9","reason":"salinity means quality of being saline","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d4d6ce94a08fc6ae","sense":"ar:ملى|verb|c1f1b98b","pick":null,"reason":"no candidate matches cause to enjoy","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c8ff6887ef72939e","sense":"ar:ملي|noun|68697605","pick":"wk_3204eabc5322","reason":"eon means a long period of time","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"14b07393c911d8de","sense":"ar:مليح|intj|95f1ab75","pick":"wk_f633642721ee","reason":"well done is an exclamation of praise","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"047bd8fee385cb33","sense":"ar:مليق|noun|f5c98431","pick":null,"reason":"no candidate matches newborn with no hair","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"e40e9f65e531f099","sense":"ar:مما|pron|ed04ff4d","pick":"wk_199b19b076c2","reason":"which is a pronoun","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6c878a4dd10d85f3","sense":"ar:ملفوظ|adj|fedce9d4","pick":null,"reason":"No candidate matches the exact meaning of thrown away.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ee3bac77f6e558e6","sense":"ar:ملقاط|noun|a4ab4f21","pick":null,"reason":"Clamp does not match miltiqat (tweezers/tongs).","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6c7b6b8df793b4e3","sense":"ar:ملقى|adj|3f064bab","pick":null,"reason":"No exact throw-away candidate matching this adjective.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"290bd62ba7ac2735","sense":"ar:ملقى|adj|5369b6d1","pick":"wk_2a4d051545b0","reason":"Abandoned means no longer maintained or forsaken.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"fb6244fa41976805","sense":"ar:ملكوت|noun|245b19c2","pick":"wk_9ebde53eaffd","reason":"Kingdom represents a realm.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ef1e79531a11c03f","sense":"ar:ملكوت|noun|c15c1d35","pick":"wk_9ebde53eaffd","reason":"Kingdom means realm of a sovereign.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"e29baf0e65c6ff6e","sense":"ar:ملل|verb|af0493b0","pick":"wk_3696b0f9d094","reason":"Urge means to press forward.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"00b51f96033e6812","sense":"ar:ملمة|noun|5414b050","pick":"wk_f9c77e685578","reason":"Predicament means an unfortunate position.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a841a19c15a79f4d","sense":"ar:ململمة|noun|6d9e3602","pick":"wk_6e181b17af0b","reason":"Trunk is the nasal organ of an elephant.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8be7b7ecfc7e72fc","sense":"ar:ملموم|adj|3cc08d2e","pick":"wk_1b2220a293a8","reason":"Collected means formed by gathering.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f6e9f58fb4768865","sense":"ar:ممانعة|noun|e69d8989","pick":"wk_6aaa1e31f5b8","reason":"Exact match for impedance in physics.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3ddf724a741f4fa4","sense":"ar:ممتد|adj|8e08490b","pick":"wk_aa8c50720366","reason":"Matches spread out and extended.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a0cb9d609434c4cb","sense":"ar:ممتن|adj|54bb9bd5","pick":"wk_31213bb65c1e","reason":"Exact match for grateful.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a70da637a9c4feec","sense":"ar:ممدوح|adj|41dfac1f","pick":"wk_dae536235deb","reason":"Matches praiseworthy and acclaimed.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"abe7650be5c1e671","sense":"ar:ممدوح|name|b190a654","pick":null,"reason":"No matching male given name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5b0f0684c279dd68","sense":"ar:ممزوج|adj|235185b3","pick":"wk_9dba79fe07ea","reason":"Matches mixed.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"fd646e4cd31059ab","sense":"ar:ممطر|noun|4318f82e","pick":"wk_7726869ca96e","reason":"Exact match for raincoat.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1bbb4fcc9be49ab0","sense":"ar:ممطرة|noun|4318f82e","pick":"wk_7726869ca96e","reason":"Exact match for raincoat.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1222e6e7ec11eae1","sense":"ar:ممهد|adj|ef541079","pick":"wn_01843380-a","reason":"Matches prepared and laid out.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7f9dbc9fbff78cdb","sense":"ar:مميت|name|150be258","pick":null,"reason":"None of the candidates match the specific attribute name of God.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"adabb3086d7ddc1c","sense":"ar:مميت|verb|ec4bd034","pick":null,"reason":"No candidate matches the general fatal/deadly meaning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a22e9457b51946b2","sense":"ar:مميز|adj|cb2a2bde","pick":"wn_00771373-a","reason":"Discerning matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"af33d1ee109a4065","sense":"ar:مميز|adj|eb6a0aff","pick":null,"reason":"No exact equivalent for the child's moral discernment.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f88a886dd046c302","sense":"ar:من ابتعد عن الوسادة اقتربت له السيادة|proverb|cdfd337c","pick":"wk_4cad4c338cba","reason":"Proverb conveys working hard despite difficulty.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"20c229063a753851","sense":"ar:من اغتر بالأمل ترك العمل|proverb|fe5ec7cb","pick":null,"reason":"No matching proverb.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dc9f93b5e3bb2bc7","sense":"ar:من تأنى نال ما تمنى|proverb|eea6f018","pick":"wk_05104fc6999c","reason":"Slow and steady wins the race matches patience.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ea6a68d125d955eb","sense":"ar:من خلاف|adv|f0a350b7","pick":null,"reason":"None match the exact opposite sides meaning.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1b8eeaa3fe1cc0ea","sense":"ar:من غير|prep|0d4e654c","pick":"wk_0c72b25ab9cf","reason":"Without matches the preposition.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1bb74c0e6ed4e161","sense":"ar:من قبل|prep|51de2b83","pick":"wk_832adaa6bba8","reason":"Before matches earlier in time.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ba7a14388c0d602b","sense":"ar:من لزم الرقاد حرم المراد|proverb|0b403415","pick":"wk_ff9833d16c17","reason":"No pain, no gain matches the work/effort proverb.","model":"gemini-flash-lite-latest","date":"2026-12-27"}

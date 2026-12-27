@@ -23219,3 +23219,103 @@
 {"key":"c6354a530c246893","sense":"it:Grumelli|name|355e0e7c","pick":null,"reason":"The item is a specific surname not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"aaf3cae351204163","sense":"it:Grungo|name|7d9d3d8c","pick":null,"reason":"The item is a specific surname not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
 {"key":"464845d58f541a76","sense":"it:Guaccero|name|43e397cf","pick":"wk_17d88462b279","reason":"The item is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"8f51639d04d787d8","sense":"it:Graffagnini|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"564ada9869e7b049","sense":"it:Graffeo|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"68b8cbbd0f94d02a","sense":"it:Graffiacane|name|c3993c2d","pick":null,"reason":"No direct matching devil character candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"09a8671fb5f777bb","sense":"it:Gragnano|name|7fd81e4d","pick":null,"reason":"No direct match for Gragnano town.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c76c9c414a87daf9","sense":"it:Gral|name|189bbf05","pick":"wn_03451909-n","reason":"Means the Holy Grail.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"956a4731d4177634","sense":"it:Gramatica|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"22aadc54b92ed962","sense":"it:Guacci|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"cce74f4aa218702e","sense":"it:Guadagna|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"ca22012b8dcc8eb4","sense":"it:Guadagnino|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f46a74ba5e40ebe3","sense":"it:Guadagni|name|43e397cf","pick":"wk_17d88462b279","reason":"The Italian name is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"590cf484a61719e3","sense":"it:Altovino|name|43e397cf","pick":"wk_17d88462b279","reason":"Altovino is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"a0c9b129ea0b20b4","sense":"it:Bellitto|name|43e397cf","pick":"wk_17d88462b279","reason":"Bellitto is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"39b2837e6e0d3e6b","sense":"it:Carlopago|name|47654dfb","pick":null,"reason":"Karlobag is not among the listed Croatian towns.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"1da12a3e65ddb0c0","sense":"it:Cinughi|name|ad58ca21","pick":null,"reason":"Cinughi is a specific family, not a member of the Habsburgs.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"ca7dfa197df2d033","sense":"it:Crocicchio|name|43e397cf","pick":"wk_17d88462b279","reason":"Crocicchio is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"32667fb3604cf80d","sense":"it:Gesualdi|name|47e736b8","pick":null,"reason":"Gesualdi is a specific surname not listed in the candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"be542073cc0a0e19","sense":"it:Graceffa|name|43e397cf","pick":"wk_17d88462b279","reason":"Graceffa is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"62e51fc2147b0b0c","sense":"it:Graci|name|43e397cf","pick":"wk_17d88462b279","reason":"Graci is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"8b536d2a6c919791","sense":"it:Gradenigo|name|43e397cf","pick":"wk_17d88462b279","reason":"Gradenigo is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"c8d596e794f6c315","sense":"it:Grado|name|f0d441dd","pick":null,"reason":"Grado is a town in Italy not listed in the candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"e7027c241366778c","sense":"it:Guadagno|name|43e397cf","pick":"wk_17d88462b279","reason":"Guadagno is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c0da6a50d80bb355","sense":"it:Guadalete|name|f5cd9f37","pick":null,"reason":"No matching river candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"b2f79a8afd14ef63","sense":"it:Guadalupi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guadalupi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"206b316c2c8922f1","sense":"it:Guagenti|name|43e397cf","pick":"wk_17d88462b279","reason":"Guagenti is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dcab56fc08fc953c","sense":"it:Guagliano|name|43e397cf","pick":"wk_17d88462b279","reason":"Guagliano is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c0963b9b5e045b4b","sense":"it:Guagliardo|name|43e397cf","pick":"wk_17d88462b279","reason":"Guagliardo is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"70d94e0dbc725276","sense":"it:Guaiana|name|0c8ba2cf","pick":"wk_c19d112ece25","reason":"Guiana is a country in South America.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"94f0f37ce8b7279b","sense":"it:Guaiana|name|43e397cf","pick":"wk_17d88462b279","reason":"Guaiana is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8086f60d05f71365","sense":"it:Guainazzi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guainazzi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5459f5e28704d656","sense":"it:Guaita|name|43e397cf","pick":"wk_17d88462b279","reason":"Guaita is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"21d5c3a532349d70","sense":"it:Guaita|name|e6b1c623","pick":null,"reason":"None of the candidates refer to the specific peak in San Marino.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"7c2d634f891d72d2","sense":"it:Guaitoli|name|43e397cf","pick":"wk_17d88462b279","reason":"Guaitoli is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"d291596e31f56b25","sense":"it:Gualandi|name|43e397cf","pick":"wk_17d88462b279","reason":"Gualandi is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"d976bb3918888cfb","sense":"it:Gualano|name|43e397cf","pick":"wk_17d88462b279","reason":"Gualano is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"081308b9785ffbbb","sense":"it:Gualberti|name|47e736b8","pick":null,"reason":"Gualberti is a surname, but candidates are specific names.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"ef8d12c86048f35e","sense":"it:Gualco|name|43e397cf","pick":"wk_17d88462b279","reason":"Gualco is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"fec5878d981d765f","sense":"it:Gualdrada|name|a04d1a15","pick":null,"reason":"Gualdrada is a female given name, but not listed.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"3c813fb6d28ae337","sense":"it:Gualdrini|name|43e397cf","pick":"wk_17d88462b279","reason":"Gualdrini is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"c059b1fc7f5f9c3a","sense":"it:Gualducci|name|43e397cf","pick":"wk_17d88462b279","reason":"Gualducci is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"c5718b89c604209f","sense":"it:Gualenghi|name|43e397cf","pick":"wk_17d88462b279","reason":"Gualenghi is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"938fddde637c2839","sense":"it:Guardia di Finanza|name|056e41f0","pick":"wk_498537ab0710","reason":"Guardia di Finanza is a law enforcement agency.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"675a6f095ff72939","sense":"it:Guardiani|name|43e397cf","pick":"wk_17d88462b279","reason":"Guardiani is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"f804ea3ad745fbc0","sense":"it:Guardigli|name|43e397cf","pick":"wk_17d88462b279","reason":"Guardigli is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"74496b05cff8552e","sense":"it:Guarducci|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarducci is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"0943a76be59c89ed","sense":"it:Guarente|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarente is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"062d95223d09ee36","sense":"it:Guareschi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guareschi is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"9d1833026a73bccb","sense":"it:Guariento|name|43e397cf","pick":"wk_17d88462b279","reason":"Guariento is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"b9b526e4d08f21ad","sense":"it:Guarini|name|47e736b8","pick":null,"reason":"None of the candidates match the surname Guarini.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"60e3c57ad25e3906","sense":"it:Guarisco|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarisco is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"e5373ae8dc95babc","sense":"it:Guarnaccia|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarnaccia is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-27"}
+{"key":"6ea67c0e5edd003b","sense":"it:Gualtieri|name|47e736b8","pick":null,"reason":"The specific surname Gualtieri does not match.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"d1924555467431d4","sense":"it:Guanciale|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian name category.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"a2dddb31edb1aed5","sense":"it:Guandalini|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian family name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7af64b29462deab3","sense":"it:Guanella|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian family name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"94f6fe6eefba64f8","sense":"it:Guarana|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian family name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5b99ac3c3b3d9bd2","sense":"it:Guarato|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian family name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"58e83440e1f2ae9c","sense":"it:Guardabassi|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian family name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"90d10915b82a6e68","sense":"it:Guardalà|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname matches the Italian family name.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0e8b5f1963bb97d2","sense":"it:Guardavalle|name|355e0e7c","pick":null,"reason":"No candidate matches the specific place-name surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"fed9db555653d1df","sense":"it:Guardia Piemontese|name|19634a74","pick":"wk_098556b8183c","reason":"Cosenza is the province where the town is located.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"9d73930599b89e2e","sense":"it:Guastalla|name|8782aa03","pick":null,"reason":"Guastalla is a town, not listed among the candidates","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3926df3e62e1c187","sense":"it:Guastavillani|name|43e397cf","pick":"wk_17d88462b279","reason":"Guastavillani is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2c735f1a829dfc42","sense":"it:Guastavillani|name|87a6207d","pick":null,"reason":"Guastavillani is a noble family from Bologna","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"aecb4abec77aaa87","sense":"it:Guattari|name|43e397cf","pick":"wk_17d88462b279","reason":"Guattari is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0ba3a77c077db9ac","sense":"it:Guatteri|name|43e397cf","pick":"wk_17d88462b279","reason":"Guatteri is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7f5639688c318962","sense":"it:Guayana|name|0c8ba2cf","pick":"wk_c19d112ece25","reason":"Guayana refers to Guyana","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7670b9429bf52c16","sense":"it:Guazzaroni|name|43e397cf","pick":"wk_17d88462b279","reason":"Guazzaroni is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c314e56a317f078a","sense":"it:Guazzelli|name|43e397cf","pick":"wk_17d88462b279","reason":"Guazzelli is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3dc8500231a72c68","sense":"it:Guazzoni|name|43e397cf","pick":"wk_17d88462b279","reason":"Guazzoni is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"c12ce4b4854b0517","sense":"it:Gubernati|name|43e397cf","pick":"wk_17d88462b279","reason":"Gubernati is a surname","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3e614458468e95f5","sense":"it:Guarneri|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarneri is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7ba8d9c2a7a015f3","sense":"it:Guarnotta|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarnotta is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"de8ffd75bc58c09f","sense":"it:Guarracino|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarracino is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"16baa58776fdc9fb","sense":"it:Guarrasi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarrasi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"18a2d82fb0c343fc","sense":"it:Guarrera|name|43e397cf","pick":"wk_17d88462b279","reason":"Guarrera is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"82d793c6bcaa02af","sense":"it:Guasconi|name|286789be","pick":"wk_52b53cc9917a","reason":"Noble family corresponds to Habsburg family.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2f84bf3a921f42ea","sense":"it:Guasconi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guasconi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"cf03b120fcc341df","sense":"it:Guastadisegni|name|7d9d3d8c","pick":null,"reason":"Nickname surname type does not match exactly.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"624d04f4fd7f4b2c","sense":"it:Guastaferro|name|7d9d3d8c","pick":null,"reason":"Nickname surname type does not match.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"468d327faf345c65","sense":"it:Guastalegname|name|7d9d3d8c","pick":null,"reason":"Nickname surname type does not match.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"485a5aec625df78d","sense":"it:Gucciardi|name|43e397cf","pick":"wk_17d88462b279","reason":"Gucciardi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5e41468d724e9550","sense":"it:Guccione|name|43e397cf","pick":"wk_17d88462b279","reason":"Guccione is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f5fa9917657f5a56","sense":"it:Gucci|name|47e736b8","pick":null,"reason":"No candidate specifically matches the surname Gucci.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"2f35917fce8c1bd7","sense":"it:Guelfo|name|b190a654","pick":null,"reason":"None of the given male names match Guelfo.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8452b16f2c263e42","sense":"it:Guenzi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guenzi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"30529dc79d55bd8b","sense":"it:Guercini|name|43e397cf","pick":"wk_17d88462b279","reason":"Guercini is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"6ca382619d0f711f","sense":"it:Guerinoni|name|43e397cf","pick":"wk_17d88462b279","reason":"Guerinoni is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"1062c007d4769bd5","sense":"it:Guerra|name|43e397cf","pick":"wk_17d88462b279","reason":"Guerra is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"18547b62fdc57a36","sense":"it:Guerriero|name|4b9ecc27","pick":null,"reason":"No matching occupational surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"012bfb2818b57b26","sense":"it:Guerrini|name|47e736b8","pick":null,"reason":"No matching patronymic surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"698ef841f16c8df9","sense":"it:Guerritore|name|43e397cf","pick":"wk_17d88462b279","reason":"Guerritore is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"975715f61d0c581a","sense":"it:Guerri|name|43e397cf","pick":"wk_17d88462b279","reason":"Guerri is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"7f0153e05f68b8a8","sense":"it:Guglielmi|name|47e736b8","pick":null,"reason":"Guglielmi means son of William, but no exact candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"3014aaaa0b561827","sense":"it:Gugliuzza|name|43e397cf","pick":"wk_17d88462b279","reason":"Gugliuzza is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"f397e9be7e4c26cd","sense":"it:Guia|name|a04d1a15","pick":null,"reason":"Guia is not among the given names.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"315e0e1707468474","sense":"it:Guicciardini|name|43e397cf","pick":"wk_17d88462b279","reason":"Guicciardini is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"68cc9b781bc7123f","sense":"it:Guicciardini|name|70f9c95f","pick":null,"reason":"No matching noble family candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"8c153da2db1c917e","sense":"it:Guicciardi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guicciardi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"9d2f6ac8cd01daf1","sense":"it:Guidetti|name|47e736b8","pick":null,"reason":"Guidetti is not matched by any candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5e20796cdf154d84","sense":"it:Guidi|name|47e736b8","pick":null,"reason":"Guidi is not matched.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
