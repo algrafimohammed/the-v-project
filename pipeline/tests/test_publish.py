@@ -456,3 +456,22 @@ def test_a_word_that_is_only_another_spelling_waits_for_a_meaning(tmp_path):
         {"w": "كتاب", "pos": "noun", "s": [{"g": "book"}]}, {"w": "كتيب", "pos": "noun", "s": [{"g": "alternative form of كتاب", "alt": ["كتاب"]}]}])
     assert morphology.write_unmeaned(tmp_path) == 1
     assert "كتيب" in (tmp_path / "morphology" / "ar-unmeaned.jsonl").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("stop", [OSError, KeyboardInterrupt])
+def test_the_words_that_were_there_stay_when_putting_new_ones_in_place_is_stopped(tmp_path, monkeypatch, stop):
+    new, ready = tmp_path / "tmp" / "web", tmp_path / "static" / "data"
+    for folder, text in ((new, "new"), (ready, "old")):
+        folder.mkdir(parents=True)
+        (folder / "manifest.json").write_text(text, encoding="utf-8")
+    move = publish.shutil.move
+
+    def stopped(a, b):
+        if a == new:
+            ready.mkdir()  # it had begun
+            raise stop
+        return move(a, b)
+    monkeypatch.setattr(publish.shutil, "move", stopped)
+    with pytest.raises(stop):
+        publish._put_in_place(new, ready)
+    assert (ready / "manifest.json").read_text(encoding="utf-8") == "old"

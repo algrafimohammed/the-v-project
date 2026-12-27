@@ -61,26 +61,44 @@ export const keyOf = (f: Pick<EtyForm, 'l' | 't' | 'b'>) => formKey(f.l, f.b ?? 
 
 const none = (): Record<string, unknown> => ({});
 
+/** The site doesn't have this file, or has it no more. */
+export class Gone extends Error {}
+
 /** Fetches the build's files once each. Every file asked for exists, so any other answer is a failure, and the next time asks again. */
 export class EtymologySource {
 	private files = new Recent<Promise<Record<string, unknown>>>(150);
 	constructor(
 		private base: () => string,
 		private manifest: () => EtyManifest | undefined,
-		private fetcher: typeof fetch = (...a) => fetch(...a)
+		private fetcher: typeof fetch = (...a) => fetch(...a),
+		/** Called when a file is gone: reads the manifest again, as the site may have a newer one. */
+		private moved: () => Promise<unknown> = () => Promise.resolve()
 	) {}
 
 	get available(): boolean {
 		return !!this.manifest();
 	}
 
-	private file(path: string): Promise<Record<string, unknown>> {
+	private async file(at: (m: EtyManifest) => string): Promise<Record<string, unknown>> {
 		const m = this.manifest();
-		if (!m) return Promise.resolve({});
+		if (!m) return {};
+		try {
+			return await this.read(m, at(m));
+		} catch (e) {
+			if (!(e instanceof Gone)) throw e;
+			if (this.manifest()?.version === m.version) await this.moved();
+			const now = this.manifest();
+			if (now?.version === m.version) throw e;
+			return now ? this.read(now, at(now)) : {};
+		}
+	}
+
+	private read(m: EtyManifest, path: string): Promise<Record<string, unknown>> {
 		const url = `${this.base()}/data/ety/${m.version}/${path}`;
 		let p = this.files.get(url);
 		if (!p) {
 			p = this.fetcher(url).then((r) => {
+				if (r.status === 404) throw new Gone();
 				if (!r.ok) throw new Error(String(r.status));
 				return r.json();
 			});
@@ -92,9 +110,7 @@ export class EtymologySource {
 
 	/** A word's trees; none when the dictionary records no earlier forms. Throws when they can't be reached: that is not having none. */
 	async trees(wordId: string): Promise<EtyTree[]> {
-		const m = this.manifest();
-		if (!m) return [];
-		const b = await this.file(`tb/${bucketOf(wordId, m.tb.count)}.json`);
+		const b = await this.file((m) => `tb/${bucketOf(wordId, m.tb.count)}.json`);
 		return (b[wordId] as EtyTree[] | undefined) ?? [];
 	}
 
@@ -106,22 +122,19 @@ export class EtymologySource {
 
 	/** The app's words that have this earlier form in their trees (or are it). */
 	async kin(key: string): Promise<string[]> {
-		const m = this.manifest();
-		if (!m) return [];
-		const b = await this.file(`kin/${bucketOf(key, m.kin.count)}.json`).catch(none);
+		const b = await this.file((m) => `kin/${bucketOf(key, m.kin.count)}.json`).catch(none);
 		return (b[key] as string[] | undefined) ?? [];
 	}
 
 	/** A form's meanings (key: formKey, or formKey#pos for a word of the app with that part of speech). */
 	async meanings(key: string): Promise<Meanings | undefined> {
-		const m = this.manifest();
-		if (!m?.gl) return undefined;
-		const b = await this.file(`gl/${bucketOf(key, m.gl.count)}.json`).catch(none);
+		if (!this.manifest()?.gl) return undefined;
+		const b = await this.file((m) => `gl/${bucketOf(key, m.gl?.count ?? 1)}.json`).catch(none);
 		return b[key] as Meanings | undefined;
 	}
 
 	async names(): Promise<Record<string, string>> {
-		return (await this.file('names.json').catch(none)) as Record<string, string>;
+		return (await this.file(() => 'names.json').catch(none)) as Record<string, string>;
 	}
 }
 

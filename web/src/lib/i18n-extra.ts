@@ -30,6 +30,7 @@ export interface Extra {
 	suggestRemove: string;
 	suggestDone: string;
 	suggestNeedWord: string;
+	suggestNotKept: string;
 	addPlus: string;
 	addWordShort: string;
 	compareHint: string;
@@ -108,6 +109,7 @@ const en: Extra = {
 	suggestRemove: 'Remove',
 	suggestDone: 'Added to your suggestions on this device.',
 	suggestNeedWord: 'Write the word and its meaning first.',
+	suggestNotKept: 'It couldn’t be kept on this device, so it wasn’t added. What you wrote is still here.',
 	addPlus: 'Add +',
 	addWordShort: 'Add a word',
 	compareHint: 'Try comparing two words to discover their meanings',
@@ -181,6 +183,7 @@ const ar: Extra = {
 	suggestRemove: 'احذف',
 	suggestDone: 'أُضيفت إلى اقتراحاتك على هذا الجهاز.',
 	suggestNeedWord: 'اكتب الكلمة ومعناها أولًا.',
+	suggestNotKept: 'تعذّر حفظها على هذا الجهاز، فلم تُضف. ما كتبته باقٍ هنا.',
 	addPlus: 'أضف +',
 	addWordShort: 'أضف كلمة',
 	compareHint: 'جرّب مقارنة كلمتين لتكتشف معانيهما',
@@ -255,6 +258,7 @@ const it: Extra = {
 	suggestRemove: 'Rimuovi',
 	suggestDone: 'Aggiunto ai tuoi suggerimenti su questo dispositivo.',
 	suggestNeedWord: 'Scrivi prima la parola e il significato.',
+	suggestNotKept: 'Non è stato possibile salvarla su questo dispositivo, quindi non è stata aggiunta. Quello che hai scritto è ancora qui.',
 	addPlus: 'Aggiungi +',
 	addWordShort: 'Aggiungi una parola',
 	compareHint: 'Prova a confrontare due parole per scoprirne i significati',
@@ -329,6 +333,7 @@ const fa: Extra = {
 	suggestRemove: 'حذف',
 	suggestDone: 'به پیشنهادهای شما روی این دستگاه افزوده شد.',
 	suggestNeedWord: 'اول واژه و معنایش را بنویسید.',
+	suggestNotKept: 'نشد آن را روی این دستگاه نگه داشت، پس افزوده نشد. آنچه نوشته‌اید همین‌جا مانده است.',
 	addPlus: 'افزودن +',
 	addWordShort: 'افزودن واژه',
 	compareHint: 'دو واژه را مقایسه کنید تا معناهایشان را کشف کنید',

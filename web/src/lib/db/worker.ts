@@ -72,6 +72,8 @@ function ownEngine(): Promise<Engine> {
 	if (engine) return engine;
 	const e = shared ? startEngine() : startEngine().then(async (x) => (await openFiles(x), x));
 	engine = e;
+	// Alone, this tab has only what it opened itself, not what the holder had: the page hears it before any answer.
+	if (shared) void e.then((x) => alone && post({ type: 'state', ...x.state() }), () => {});
 	e.catch(() => engine === e && (engine = null));
 	return e;
 }
@@ -150,7 +152,9 @@ function watch() {
 function goAlone() {
 	alone = true;
 	holder = '';
-	void ownEngine().then((e) => alone && post({ type: 'state', ...e.state() }), () => {});
+	// Opened before, it says again what it has: the page went by the holder's word since.
+	if (engine) void engine.then((e) => alone && post({ type: 'state', ...e.state() }), () => {});
+	else void ownEngine().catch(() => {});
 	passAll();
 }
 

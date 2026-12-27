@@ -29,10 +29,21 @@ const CANVAS = /^(screen|layout|example|saved-sig):|^compare-layout$/;
 const ITEM = /^[a-z-]+:saved:/;
 
 const page = Math.random().toString(36).slice(2, 10);
+let names = 0;
+const newName = () => Date.now().toString(36) + page.slice(0, 4) + (names++ || '');
 let name = '';
 let started = false;
 /** The canvases as this tab began, when they were another tab's. */
 let began: string | null = null;
+/** This tab's canvases as it last kept them: what lies under its name can be another tab's by now. */
+const own = new Map<string, string>();
+/** In the tab's session, while it shows another site: its canvases, should another tab take them meanwhile. */
+const AWAY = 'tab-away';
+interface Away {
+	owner: string;
+	copy: boolean;
+	own: [string, string][];
+}
 /** Told when another tab took this one's canvases over, thinking it closed. */
 let onlost: () => void = () => {};
 
@@ -91,19 +102,27 @@ function start(): boolean {
 	try {
 		const was = sessionStorage.getItem('tab');
 		const old = was ? metaOf(was) : null;
+		const away = JSON.parse(sessionStorage.getItem(AWAY) ?? 'null') as Away | null;
+		sessionStorage.removeItem(AWAY);
 		const last = closed().find((x) => !x.t.copy);
-		if (was && old?.closed) {
+		if (away && old?.owner !== away.owner) {
+			// Back from another site, and another tab has had these canvases since.
+			name = newName();
+			for (const [k, v] of away.own) keep(`${TAB}${name}:${k}`, v);
+			if (away.copy) begin();
+		} else if (was && old && (old.closed || away)) {
 			// This tab, reloaded or opened again.
 			name = was;
-			if (old.copy) begin();
+			if (old.copy || away?.copy) begin();
 		} else if (!was && last && !location.search) name = last.n;
 		else {
-			name = Date.now().toString(36) + page.slice(0, 4);
+			name = newName();
 			// A tab made as a copy of an open one starts with its canvases; any other with the latest.
 			if (was && old) copyFrom(`${TAB}${was}:`, keysOf(was));
 			else copyFrom('', allKeys().filter((k) => CANVAS.test(k) && !ITEM.test(k)));
 			begin();
 		}
+		for (const k of keysOf(name)) own.set(k.slice(TAB.length + name.length + 1), local(k)!);
 		setMeta(name, mine());
 		sessionStorage.setItem('tab', name);
 	} catch {
@@ -111,7 +130,18 @@ function start(): boolean {
 		return false;
 	}
 	window.addEventListener('pagehide', () => {
-		if (metaOf(name)?.owner === page) setMeta(name, mine({ closed: Date.now(), copy: began !== null && contents(name) === began }));
+		const here = metaOf(name)?.owner === page;
+		const copy = here && began !== null && contents(name) === began;
+		try {
+			if (here) setMeta(name, mine({ closed: Date.now(), copy }));
+		} catch {
+			/* a full device: its next page finds it by the session all the same */
+		}
+		try {
+			sessionStorage.setItem(AWAY, JSON.stringify({ owner: page, copy, own: [...own] } satisfies Away));
+		} catch {
+			/* no room: then only what is under the tab's name comes back */
+		}
 	});
 	window.addEventListener('pageshow', (ev) => ev.persisted && back());
 	document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && back());
@@ -122,18 +152,22 @@ function start(): boolean {
 
 /** The page is in use again after it was away. Meanwhile another tab may have taken its canvases for a closed one's. */
 function back() {
+	sessionStorage.removeItem(AWAY);
 	const now = metaOf(name);
 	if (now?.owner === page) {
 		if (now.closed) setMeta(name, mine());
 		return;
 	}
-	const from = name;
-	name = Date.now().toString(36) + page.slice(0, 4);
+	name = newName();
 	began = null;
-	const kept = keysOf(from);
-	if (kept.length) copyFrom(`${TAB}${from}:`, kept);
-	else copyFrom('', allKeys().filter((k) => CANVAS.test(k) && !ITEM.test(k)));
 	setMeta(name, mine());
+	for (const [k, v] of own) {
+		try {
+			keep(`${TAB}${name}:${k}`, v);
+		} catch {
+			/* no room for this one */
+		}
+	}
 	sessionStorage.setItem('tab', name);
 	onlost();
 }
@@ -196,14 +230,23 @@ export function readKept(key: string): string | null {
 	}
 }
 
-export function writeKept(key: string, value: string | null) {
+/** Keeps a value, or forgets it (null). False when it can't be kept: private mode, or no room. */
+export function writeKept(key: string, value: string | null): boolean {
 	try {
-		const to = CANVAS.test(key) && start() ? [`${TAB}${name}:${key}`, ...(ITEM.test(key) ? [] : [key])] : [key];
+		const canvas = CANVAS.test(key) && start();
+		if (canvas) {
+			// Another tab took this one's canvases for a closed one's, while this page stood still: from here on they are two.
+			if (metaOf(name)?.owner !== page) back();
+			if (value === null) own.delete(key);
+			else own.set(key, value);
+		}
+		const to = canvas ? [`${TAB}${name}:${key}`, ...(ITEM.test(key) ? [] : [key])] : [key];
 		for (const k of to) {
 			if (value === null) localStorage.removeItem(k);
 			else keep(k, value);
 		}
+		return true;
 	} catch {
-		/* private mode or full: nothing to keep */
+		return false;
 	}
 }

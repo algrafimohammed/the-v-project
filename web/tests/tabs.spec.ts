@@ -357,10 +357,14 @@ test.describe('one pool of saved items', () => {
 		await save(b);
 		await expect(b.getByRole('status').filter({ hasText: 'both versions are kept' })).toBeVisible();
 		await expect(note(b)).toHaveValue('Changed in B');
-		await expect.poll(async () => (await inStore(a)).sort()).toEqual(['Changed in A again', 'Changed in B (2)']);
+		// The one saved last is the item from now on, in the other tab too; the one before is beside it.
+		await expect.poll(async () => (await inStore(a)).sort()).toEqual(['Changed in A again (2)', 'Changed in B']);
+		await expect(note(a)).toHaveValue('Changed in B');
+		await expect(a.getByRole('status').filter({ hasText: 'both versions are kept' })).toBeVisible();
+		await opened(a);
 		// The same from the question that Back asks: the list says it, and has both.
 		const c = await openSaved(context, '/en/saved/');
-		await tile(c, 'Changed in A again').getByRole('link').click();
+		await tile(c, 'Changed in B').getByRole('link').click();
 		await opened(c);
 		await note(c).fill('Changed in C');
 		await note(c).blur();
@@ -371,8 +375,81 @@ test.describe('one pool of saved items', () => {
 		await c.getByRole('button', { name: 'Back to Saved' }).click();
 		await c.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click();
 		await expect(c.getByRole('status').filter({ hasText: 'both versions are kept' })).toBeVisible();
-		await expect(tile(c, 'Changed in C (2)')).toBeVisible();
-		await expect(tile(c, 'And once more in A')).toBeVisible();
+		await expect(tile(c, 'Changed in C')).toBeVisible();
+		await expect(tile(c, 'And once more in A (2)')).toBeVisible();
+	});
+
+	test('“Open on its own screen” opens the version saved last, and goes to the list when it was deleted', async ({ context }) => {
+		await seed(context, [item('s1', 'First note'), item('s2', 'Second note')]);
+		const [a, b] = [await openSaved(context), await openSaved(context)];
+		const note = (p: Page) => p.getByRole('textbox', { name: 'Note' });
+		const change = async (p: Page, text: string) => {
+			await note(p).fill(text);
+			await note(p).blur();
+		};
+		const openFull = async (p: Page, answer: string) => {
+			await p.getByRole('button', { name: 'Options', exact: true }).click();
+			await p.getByRole('button', { name: 'Open on its own screen' }).click();
+			await p.getByRole('dialog').getByRole('button', { name: answer }).click();
+		};
+		for (const p of [a, b]) {
+			await tile(p, 'First note').getByRole('link').click();
+			await opened(p);
+		}
+		await change(b, 'Changed in B');
+		await change(a, 'Changed in A');
+		await a.locator('.controls').getByRole('button', { name: /^Save/ }).first().click();
+		await openFull(b, 'Save changes');
+		await expect(b).toHaveURL(/\/en\/canvas\//);
+		await expect(note(b)).toHaveValue('Changed in B');
+		await expect.poll(async () => (await inStore(b)).sort()).toEqual(['Changed in A (2)', 'Changed in B', 'Second note']);
+
+		// Deleted in the other tab while this one asks: leaving the changes out leaves nothing to open.
+		const c = await openSaved(context);
+		await tile(c, 'Second note').getByRole('link').click();
+		await opened(c);
+		await change(c, 'Second note, longer');
+		await c.getByRole('button', { name: 'Options', exact: true }).click();
+		await c.getByRole('button', { name: 'Open on its own screen' }).click();
+		const d = await openSaved(context);
+		await tile(d, 'Second note').getByRole('button', { name: /^Remove/ }).click();
+		await expect(c.getByRole('status').filter({ hasText: 'was deleted in another tab' })).toBeAttached();
+		await c.getByRole('dialog').getByRole('button', { name: 'Discard' }).click();
+		await expect(c).toHaveURL(/\/en\/saved\/$/);
+		await expect(tile(c, 'Second note')).toHaveCount(0);
+	});
+
+	test('a change to a saved item is asked about after a reload too', async ({ context }) => {
+		await seed(context, [item('s1', 'First note')]);
+		const a = await openSaved(context);
+		const note = a.getByRole('textbox', { name: 'Note' });
+		await tile(a, 'First note').getByRole('link').click();
+		await opened(a);
+		await note.fill('First note, longer');
+		await note.blur();
+		await a.reload();
+		await expect(note).toHaveValue('First note, longer');
+		await expect(a.locator('.controls').getByRole('button', { name: /^Save/ }).first()).toHaveAttribute('aria-pressed', 'false');
+		await a.getByRole('button', { name: 'Back to Saved' }).click();
+		await a.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click();
+		await expect(tile(a, 'First note, longer')).toBeVisible();
+		// Nothing changed since: a reload changes nothing about that, and Back asks nothing.
+		await tile(a, 'First note, longer').getByRole('link').click();
+		await opened(a);
+		await a.reload();
+		await opened(a);
+		await a.getByRole('button', { name: 'Back to Saved' }).click();
+		await expect(a).toHaveURL(/\/en\/saved\/$/);
+		// Changes left out are gone when it opens again.
+		await tile(a, 'First note, longer').getByRole('link').click();
+		await opened(a);
+		await note.fill('Not to be kept');
+		await note.blur();
+		await a.getByRole('button', { name: 'Back to Saved' }).click();
+		await a.getByRole('dialog').getByRole('button', { name: 'Discard' }).click();
+		await tile(a, 'First note, longer').getByRole('link').click();
+		await opened(a);
+		await expect(note).toHaveValue('First note, longer');
 	});
 });
 
@@ -393,6 +470,59 @@ test.describe('settings and canvases', () => {
 		await page.waitForTimeout(500);
 	}
 	const settle = (page: Page) => page.waitForLoadState('networkidle');
+
+	/** Fills the device to the last letter. */
+	const fill = (page: Page) =>
+		page.evaluate(() => {
+			let n = 4_000_000;
+			for (let all = ''; n >= 1; ) {
+				try {
+					localStorage.setItem('full', all + 'x'.repeat(n));
+					all += 'x'.repeat(n);
+				} catch {
+					n = Math.floor(n / 2);
+				}
+			}
+		});
+
+	test('settings stay on a full device, and a word that can’t be kept is not said to be', async ({ context }) => {
+		const a = await context.newPage();
+		await a.goto('/en/about/');
+		await settle(a);
+		const dialog = async (page: Page) => {
+			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
+			await page.getByRole('button', { name: 'Advanced settings' }).click();
+			return page.getByRole('dialog');
+		};
+		// Kept once, so that what fills the device leaves an older choice behind.
+		await (await dialog(a)).getByRole('switch', { name: 'IPA under each word' }).click();
+		await fill(a);
+		await a.reload();
+		const set = await dialog(a);
+		await expect(set.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
+		await set.getByRole('switch', { name: 'IPA under each word' }).click();
+		await set.getByRole('switch', { name: 'Pointers to things out of view' }).click();
+		await a.waitForTimeout(300);
+		await a.reload();
+		const again = await dialog(a);
+		await expect(again.getByRole('switch', { name: 'IPA under each word' })).not.toBeChecked();
+		await expect(again.getByRole('switch', { name: 'Pointers to things out of view' })).not.toBeChecked();
+		// The store that is read first says otherwise, or this test shows nothing.
+		expect(await a.evaluate(() => JSON.parse(localStorage.getItem('advanced-settings')!))).toMatchObject({ ipaUnder: true, edgePointers: true });
+
+		await a.goto('/en/words/');
+		await settle(a);
+		await fill(a);
+		await a.locator('#s-word').fill('zyx');
+		await a.locator('#s-meaning').fill('a word nobody has');
+		await a.locator('#s-word').press('Enter');
+		await expect(a.getByRole('status').filter({ hasText: 'couldn’t be kept on this device' })).toBeVisible();
+		await expect(a.locator('#s-word')).toHaveValue('zyx');
+		await a.evaluate(() => localStorage.removeItem('full'));
+		await a.locator('#s-word').press('Enter');
+		await expect(a.getByRole('status').filter({ hasText: 'Added to your suggestions' })).toBeVisible();
+		await expect(a.locator('#s-word')).toHaveValue('');
+	});
 
 	test('a setting changed in one tab changes in the others, and none is undone', async ({ context }) => {
 		const [a, b] = [await context.newPage(), await context.newPage()];

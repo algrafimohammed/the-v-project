@@ -7,7 +7,7 @@
 	import { fill, LOCALE_DIR, t, type Locale } from '#lib/i18n.ts';
 	import { PATHS, type Screen } from '#lib/board.ts';
 	import { prefs, type StoreKey } from '#lib/prefs.svelte.ts';
-	import { newId, saved, sortItems, type SavedItem, type SavedType, type SortOrder } from '#lib/saved.svelte.ts';
+	import { contentOf, saved, sortItems, type SavedItem, type SavedType, type SortOrder } from '#lib/saved.svelte.ts';
 	import { EXTRA_SIZE } from '#lib/components/Extras.svelte';
 	import Board from '#lib/components/Board.svelte';
 	import SavedThumb from '#lib/components/SavedThumb.svelte';
@@ -90,15 +90,21 @@
 	let laidOut = $state<string | null>(null);
 	/** What the item held when it was laid out or last saved here: anything else in it now comes from another tab. */
 	let based = '';
-	const contentOf = (x: SavedItem) => JSON.stringify([x.query, x.layout, x.text, x.ety]);
 	/** While the open item is being laid out again. */
 	let again = false;
 	let own: SavedItem | null = null;
 	function holdOpen(x: SavedItem) {
 		saved.held = own = $state.snapshot(x) as SavedItem;
 		based = contentOf(x);
+		try {
+			sessionStorage.setItem(BASED, based);
+		} catch {
+			/* private mode or no room */
+		}
 	}
+	/** In the tab's session, for a reload: the open item, and what it held then. */
 	const MARK = 'saved-open';
+	const BASED = 'saved-based';
 	$effect.pre(() => {
 		const x = openItem;
 		untrack(() => {
@@ -112,16 +118,24 @@
 				if (!gone && contentOf(x) !== based && !board?.hasChanges()) layOutAgain(x);
 				return;
 			}
-			if (saved.twice && x.title !== `${saved.twice} (2)`) saved.twice = '';
+			saved.twice = '';
 			let here: string | null = null;
+			let was: string | null = null;
 			try {
 				here = sessionStorage.getItem(MARK);
+				was = sessionStorage.getItem(BASED);
 				sessionStorage.setItem(MARK, x.id);
 			} catch {
 				/* private mode: laid out afresh */
 			}
-			if (here !== x.id || !prefs.layout(storeOf(x.id))) layOut(x);
+			const store = storeOf(x.id);
+			const reloaded = here === x.id && !!prefs.layout(store);
+			const changed = reloaded && !!prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed;
+			// With nothing changed in it, it opens as it is saved now.
+			if (!reloaded || (was !== null && was !== contentOf(x) && !changed)) layOut(x);
 			holdOpen(x);
+			// Changed here before the reload, from what it held then: another tab may have saved it since.
+			if (changed && was !== null) based = was;
 			laidOut = x.id;
 		});
 	});
@@ -131,6 +145,8 @@
 		laidOut = null;
 		await tick();
 		layOut(x);
+		// What it was saved as here is beside it, as an item of its own.
+		if (saved.items.some((y) => y.id !== x.id && contentOf(y) === based)) saved.twice = x.title;
 		holdOpen(x);
 		await goto(editHref(x), { replace: true, reset: false });
 		again = false;
@@ -139,8 +155,10 @@
 	// Opening an item makes this page again (it becomes a canvas): the new one may hold it by now.
 	onDestroy(() => own && saved.held === own && (saved.held = null));
 
-	/** Writes the open canvas back to the item. If another tab changed it too, this one is kept beside it: the new item's address. */
-	function keepChanges(): string | undefined {
+	/** Writes the open canvas back to the item, which holds what was saved last. If another tab changed it too, that version is kept beside it. */
+	function keepChanges() {
+		// What another tab saved a moment ago counts too.
+		saved.fresh();
 		if (!openItem || !board) return;
 		saved.twice = '';
 		const st = board.savedState();
@@ -155,24 +173,15 @@
 			...(openItem.kind === 'note' ? { text: st.text ?? '' } : {})
 		};
 		if (gone) saved.put({ ...openItem, ...now });
-		else if (contentOf(openItem) !== based && contentOf({ ...openItem, ...now }) !== contentOf(openItem)) {
-			const copy = { ...openItem, ...now, id: newId(), title: `${title} (2)` };
-			saved.twice = title;
-			saved.put(copy);
-			return editHref(copy);
-		} else saved.update(openItem.id, now);
+		else {
+			const both = contentOf(openItem) !== based && contentOf({ ...openItem, ...now }) !== contentOf(openItem);
+			if (both) saved.twice = title;
+			saved.update(openItem.id, now, both);
+		}
 		const x = saved.get(openItem.id);
-		if (x) holdOpen(x);
-	}
-	/** The board's own Save button: the person goes on working on what was saved. */
-	async function saveOpen() {
-		const id = openId;
-		const copy = keepChanges();
-		if (!copy) return;
-		leaving = true;
-		await goto(copy, { replaceState: true });
-		leaving = false;
-		if (id) prefs.forget(storeOf(id));
+		if (!x) return;
+		holdOpen(x);
+		prefs.setJSON(`saved-sig:${storeOf(x.id)}`, null);
 	}
 
 	/* Leaving with changes asks first: save them, leave them out, or stay. */
@@ -194,15 +203,20 @@
 	});
 
 	async function leave(choice: 'keep' | 'discard') {
+		if (choice === 'keep') {
+			// Asked right after a reload, there may be nothing on the canvas to keep yet: the question stays until there is.
+			if (board && !(await board.whenBack())) return;
+			keepChanges();
+		}
 		ask?.close();
-		if (choice === 'keep') keepChanges();
 		const id = openId;
 		const to = (pending ?? listHref)();
 		pending = null;
 		leaving = true;
 		await goto(to);
 		leaving = false;
-		if (id && id !== openId) prefs.forget(storeOf(id));
+		// From the address itself: this page may be gone by now, and what it works out no longer follows.
+		if (id && id !== page.url.searchParams.get('open')) prefs.forget(storeOf(id));
 	}
 	/** Leaves for another place, asking first if the item changed. */
 	function leaveFor(to: () => string) {
@@ -220,7 +234,11 @@
 		const id = openItem?.id;
 		if (!id) return;
 		leaveFor(() => {
-			const x = saved.get(id)!;
+			// As it was saved last, in whichever tab.
+			saved.fresh();
+			const x = saved.get(id);
+			// Deleted in another tab meanwhile, and not kept here.
+			if (!x) return listHref();
 			// A note or a tree joins the study board in the middle, beside what is already there.
 			if (x.kind === 'note' || (x.type === 'etymology' && x.ety)) return `${base}/${locale}/${PATHS.canvas}?put=${encodeURIComponent(id)}`;
 			if (x.type === 'etymology') return fullHref(x);
@@ -331,7 +349,7 @@
 			store={storeOf(openItem.id)}
 			keep="open={encodeURIComponent(openItem.id)}"
 			editing={{ title: openItem.title, gone }}
-			onsaveitem={saveOpen}
+			onsaveitem={keepChanges}
 			single={openItem.type === 'etymology' || openItem.kind === 'note'}
 		/>
 	{/key}{/if}
