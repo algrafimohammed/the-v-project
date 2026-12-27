@@ -74,6 +74,7 @@ const en: Manual = {
 		],
 		saved: [
 			'Open a saved item to look at it or change it. Nothing on the other screens changes.',
+			'It opens with the settings it was saved with. Your own come back when you leave it.',
 			'Add it to the study board you have open, or to a saved one.'
 		],
 		languages: ['Tick the languages you use, so that they come first in every list.', 'Download a language in full to use it without internet, or remove it.']
@@ -168,7 +169,7 @@ const ar: Manual = {
 			'يبدأ الأصل من كلمة، أو من جذر عربي مثل ك ت ب، أو من صيغة أقدم مثل كلمة لاتينية.',
 			'اربط الأشياء لتتحرك ويتغير حجمها معًا، واحفظ اللوحة لتعود إليها.'
 		],
-		saved: ['افتح عنصرًا محفوظًا لتراه أو تعدّله. لا يتغير شيء في الشاشات الأخرى.', 'أضفه إلى لوحة الدراسة المفتوحة الآن أو إلى لوحة محفوظة.'],
+		saved: ['افتح عنصرًا محفوظًا لتراه أو تعدّله. لا يتغير شيء في الشاشات الأخرى.', 'يُفتح بالإعدادات التي حُفظ بها، وتعود إعداداتك حين تخرج منه.', 'أضفه إلى لوحة الدراسة المفتوحة الآن أو إلى لوحة محفوظة.'],
 		languages: ['علّم اللغات التي تستعملها لتأتي أولًا في كل قائمة.', 'نزّل لغة كاملة لتستعملها دون إنترنت، أو احذفها.']
 	},
 	tree: 'شجرات أصول الكلمات',
@@ -261,7 +262,7 @@ const it: Manual = {
 			'Un’etimologia può partire da una parola, da una radice araba come ك ت ب o da una forma più antica, come una parola latina.',
 			'Collega le cose perché si spostino e si ridimensionino insieme, e salva la lavagna per ritrovarla.'
 		],
-		saved: ['Apri un elemento salvato per guardarlo o modificarlo. Le altre schermate non cambiano.', 'Aggiungilo alla lavagna di studio aperta ora o a una salvata.'],
+		saved: ['Apri un elemento salvato per guardarlo o modificarlo. Le altre schermate non cambiano.', 'Si apre con le impostazioni con cui è stato salvato. Le tue tornano quando esci.', 'Aggiungilo alla lavagna di studio aperta ora o a una salvata.'],
 		languages: ['Spunta le lingue che usi, così vengono per prime in ogni elenco.', 'Scarica una lingua intera per usarla senza internet, oppure rimuovila.']
 	},
 	tree: 'Alberi etimologici',
@@ -354,7 +355,7 @@ const fa: Manual = {
 			'ریشه‌شناسی می‌تواند از یک واژه، از ریشه‌ای عربی مانند ك ت ب یا از صورتی کهن‌تر مانند واژه‌ای لاتین آغاز شود.',
 			'چیزها را به هم پیوند دهید تا با هم جابه‌جا و بزرگ و کوچک شوند، و تخته را ذخیره کنید تا به آن برگردید.'
 		],
-		saved: ['مورد ذخیره‌شده را باز کنید تا ببینید یا تغییرش دهید. صفحه‌های دیگر عوض نمی‌شوند.', 'آن را به تختهٔ مطالعه‌ای که باز است یا به یک تختهٔ ذخیره‌شده بیفزایید.'],
+		saved: ['مورد ذخیره‌شده را باز کنید تا ببینید یا تغییرش دهید. صفحه‌های دیگر عوض نمی‌شوند.', 'با تنظیماتی باز می‌شود که با آن ذخیره شده است و وقتی خارج شوید تنظیمات خودتان برمی‌گردد.', 'آن را به تختهٔ مطالعه‌ای که باز است یا به یک تختهٔ ذخیره‌شده بیفزایید.'],
 		languages: ['زبان‌هایی را که به کار می‌برید علامت بزنید تا در هر فهرست اول بیایند.', 'یک زبان را کامل بارگیری کنید تا بی‌اینترنت کار کند، یا آن را حذف کنید.']
 	},
 	tree: 'درخت‌های ریشه‌شناسی',

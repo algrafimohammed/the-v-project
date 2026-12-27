@@ -37,6 +37,8 @@
 	export interface WPocket {
 		key: string;
 		concept: string;
+		/** The word's link to this meaning. */
+		sense: Sense;
 		gloss: string;
 		/** The gloss's language when it isn't the site's. */
 		glang?: string;
@@ -129,6 +131,7 @@
 
 <script lang="ts">
 	import { fill, LOCALE_DIR, t, type Lang as L, type Locale } from '#lib/i18n.ts';
+	import { tick } from 'svelte';
 	import { readFor } from '#lib/data.ts';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { knobSize, MAX_SCALE } from '#lib/canvas.ts';
@@ -152,6 +155,8 @@
 		origins = {},
 		lod,
 		links = [],
+		covers = () => false,
+		onuncover = () => {},
 		onbubble = () => {},
 		onmovestart,
 		onsizestart,
@@ -181,6 +186,9 @@
 		origins?: Record<string, { x: number; y: number }>;
 		lod: WLod;
 		links?: WLink[];
+		/** Whether a meaning is covered, by its links: it keeps its place, and a press shows it. */
+		covers?: (concept: string, senses: (Sense | undefined)[]) => boolean;
+		onuncover?: (concept: string) => void;
 		/** A closed bubble was pressed: the canvas zooms in to it. */
 		onbubble?: (key: string) => void;
 		onmovestart: (uid: string, ev: PointerEvent) => void;
@@ -254,6 +262,26 @@
 		clearTimeout(timer);
 		onhide();
 	}
+	/** A covered meaning opens no card, which would say what it hides. */
+	function coverEvents(concept: string) {
+		return {
+			onfocus: (ev: FocusEvent) => onfocusitem(ev.currentTarget as HTMLElement),
+			onclick: async (ev: MouseEvent) => {
+				if (swallow) {
+					swallow = false;
+					ev.preventDefault();
+					return;
+				}
+				// The button goes with the cover: the focus passes to what was under it.
+				const place = (ev.currentTarget as Element).closest('li');
+				onuncover(concept);
+				await tick();
+				place?.querySelector('button')?.focus({ preventScroll: true });
+			}
+		};
+	}
+	/** The meaning that heads a bubble is covered. */
+	const headCovered = (g: WGroup, b: WBubble) => b.asMeaning && g.labels.some((l) => l.heading && l.b === b.key && covers(l.concept, l.sides.map((x) => x.sense)));
 
 	/* ---- Hold a meaning, then drag it to a better place in its part of the diagram ---- */
 	/** On a phone meanings stay where they are: a finger on one moves the canvas, as anywhere else on it. */
@@ -448,16 +476,19 @@
 	</svg>
 {/if}
 
+{#snippet cover()}<span class="cover"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM4 20L20 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="cover-t">{m.covered}</span></span>{/snippet}
+
 {#each groups as g (g.key)}
 	{@const o = origins[g.key] ?? { x: g.ox, y: g.oy }}
 	<ul class="region" aria-label={g.label} data-uids={g.key} style="transform: translate({o.x}px, {o.y}px)">
 		{#each g.bubbles ?? [] as b (b.key)}
 			{@const v = lod.bubbles[b.key]}
+			{@const btext = headCovered(g, b) ? '' : b.text}
 			<li class="bubble" class:closed={!v?.open} class:out={v?.out} style="transform: translate({b.x - b.r - g.ox}px, {b.y - b.r - g.oy}px); width: {b.r * 2}px; height: {b.r * 2}px">
 				{#if v && !v.open}
-					<button type="button" class="b-open" data-pan onpointerdown={(ev) => (pressedAt = { x: ev.clientX, y: ev.clientY })} style="font-size: {v.size}px" tabindex={v.out ? -1 : undefined} aria-label="{b.text ? `${b.text}, ` : ''}{m.meanings(b.count)}" title={m.openBubble} onclick={(ev) => pressBubble(ev, b.key)}>
-						{#if v.heading && b.text}<span class="b-text" dir="auto"><Gloss text={b.text} {locale} /></span>{/if}
-						{#if v.count}<span class="b-count" {dir}>{m.meanings(b.count)}</span>{/if}
+					<button type="button" class="b-open" data-pan onpointerdown={(ev) => (pressedAt = { x: ev.clientX, y: ev.clientY })} style="font-size: {v.size}px" tabindex={v.out ? -1 : undefined} aria-label="{btext ? `${btext}, ` : ''}{m.meanings(b.count)}" title={m.openBubble} onclick={(ev) => pressBubble(ev, b.key)}>
+						{#if v.heading && btext}<span class="b-text" dir="auto"><Gloss text={btext} {locale} /></span>{/if}
+						{#if v.count || !btext}<span class="b-count" {dir}>{m.meanings(b.count)}</span>{/if}
 					</button>
 				{:else if b.text && !b.asMeaning}
 					<span class="b-head" dir="auto" style="font-size: {15.2 * b.fs}px; transform: scale({v?.e ?? 1}); left: {b.label.x - (b.x - b.r) - b.label.w / 2}px; top: {b.label.y - (b.y - b.r) - b.label.h / 2}px; width: {b.label.w}px"><Gloss text={b.text} {locale} /></span>
@@ -467,6 +498,7 @@
 		{#each g.labels as l (l.key)}
 			{@const p = pos(l)}
 			{@const v = lod.labels[l.key]}
+			{@const hid = covers(l.concept, l.sides.map((x) => x.sense))}
 			<!-- Holding a meaning to move it is a pointer shortcut; its place doesn't change what it says or does. -->
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 			<li
@@ -482,7 +514,9 @@
 					ev.stopPropagation();
 				}}
 			>
-				{#if l.entry}
+				{#if hid}
+					<button type="button" class="meaning covered" {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(l.concept)}>{@render cover()}</button>
+				{:else if l.entry}
 					<button
 						type="button"
 						class="meaning word"
@@ -523,11 +557,15 @@
 		<ul class="region" aria-label={fill(m.meaningsOf, { a: c.name })} style="transform: translate({c.x}px, {c.y}px)">
 			{#each c.pockets as pk (pk.key)}
 				{@const pid = `p:${c.uid}|${pk.concept}`}
+				{@const hid = covers(pk.concept, [pk.sense])}
 				<li
 					class="pocket"
 					class:no-gloss={!pk.text.lines}
 					style="transform: translate({pk.x - pk.r}px, {pk.y - pk.r}px); width: {pk.r * 2}px; height: {pk.r * 2}px; --c: {pk.color}; --g: {pk.text.gloss}px; --w: {pk.text.word}px; --wide: {pk.text.w}px; --lines: {pk.text.lines}"
 				>
+					{#if hid}
+						<button type="button" class="pk-item covered" {dir} aria-label={m.coveredHelp} title={m.coveredHelp} style="font-size: {Math.max(pk.text.gloss, pk.text.word * 0.7)}px" {...coverEvents(pk.concept)}>{@render cover()}</button>
+					{:else}
 					<button
 						type="button"
 						class="pk-item pk-gloss"
@@ -544,7 +582,7 @@
 						<ul class="pk-words" style="--sep: '{c.target && LOCALE_DIR[c.target.value] === 'rtl' ? '،' : ','}'" dir={c.target ? LOCALE_DIR[c.target.value] : undefined} aria-label={c.target ? m.langName[c.target.value] : undefined}>
 							{#each pk.words as w, wi (w.card)}
 								<li class:late={wi >= pk.text.words} class:last={wi === Math.min(pk.text.words, pk.words.length) - 1 && !(pk.more && pk.text.words >= pk.words.length)}>
-									<button
+									{#if covers(pk.concept, [w.entry.senses.find((s) => s.concept === pk.concept)])}<button type="button" class="pk-item pk-word covered" {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(pk.concept)}>{@render cover()}</button>{:else}<button
 										type="button"
 										class="pk-item pk-word"
 										data-pan={still || undefined}
@@ -554,13 +592,14 @@
 										aria-expanded={active === w.card || !!kept(w.card)}
 										aria-controls={kept(w.card) ?? 'card-panel'}
 										{...events(w.card)}><bdi>{readFor(w.entry, pk.concept)}</bdi></button
-									>
+									>{/if}
 								</li>
 							{/each}
 							{#if pk.more}<li class="more" class:late={pk.text.words < pk.words.length}>+{pk.more}</li>{/if}
 						</ul>
 					{:else}
 						<p class="pk-empty" class:sr-only={!pk.text.empty} {dir}>{m.pocketEmpty}</p>
+					{/if}
 					{/if}
 				</li>
 			{/each}
@@ -816,6 +855,35 @@
 	:global(:root:lang(fa)) .meaning {
 		font-size: calc(16.5px * var(--fs, 1));
 		line-height: 1.45;
+	}
+	/* Covered: it keeps its place and size, and says only that something is there. */
+	.covered {
+		cursor: pointer;
+	}
+	.covered.meaning {
+		padding: 0;
+	}
+	.cover {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.35em;
+		max-width: 100%;
+		padding: 0.1em 0.6em;
+		overflow: hidden;
+		border: 1px dashed var(--border);
+		border-radius: 999px;
+		background: var(--chip-bg);
+		color: var(--muted);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.cover svg {
+		flex: none;
+	}
+	.covered:hover .cover {
+		border-color: var(--accent);
+		color: var(--text);
 	}
 	.meaning.shared {
 		font-weight: 650;

@@ -62,7 +62,7 @@
 	import EtymologyTree from './EtymologyTree.svelte';
 	import { formKey, isRootId, stepOfId, type EtyState } from '#lib/etymology.ts';
 	import { ads } from '#lib/ads.svelte.ts';
-	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings, type ItemSettings } from '#lib/settings.svelte.ts';
 	import { saved, type SavedItem, type SavedPreview } from '#lib/saved.svelte.ts';
 	import Gloss from './Gloss.svelte';
 	import ListView, { type ListDiagram } from './ListView.svelte';
@@ -204,7 +204,30 @@
 	const RARE = new Set([...RARE_KEYS, ...OLD_KEYS]);
 	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 	/** Old and dead uses when Advanced settings hide them. */
-	const hiddenNow = $derived(new Set([...(settings.hideOld ? OLD_KEYS : []), ...(settings.hideOffensive ? OFFENSIVE_KEYS : [])]));
+	const hiddenNow = $derived(new Set([...(settings.hideOld ? OLD_KEYS : []), ...(settings.hideOffensive && !editing ? OFFENSIVE_KEYS : [])]));
+	/**
+	 * A saved item opened on its own screen shows everything it was made with, so there "Hide offensive words"
+	 * covers such meanings where they are instead of leaving them out. A press shows one; the button above, all.
+	 */
+	const covering = $derived(!!editing && settings.hideOffensive);
+	/** Meanings the person had shown, and whether all are. */
+	let uncovered = $state.raw(new Set<string>());
+	let uncoverAll = $state(false);
+	const offends = (senses: (Sense | undefined)[]) => senses.some((s) => !!s && isHidden(s, OFFENSIVE));
+	/** For a word that has no such meaning itself: the meaning of another word that only names it. */
+	const naming = (concept: string) => (data?.byConcept.get(concept) ?? []).flatMap((e) => e.senses).find((s) => s.concept === concept && s.names);
+	const covers = (concept: string, senses: (Sense | undefined)[]) => covering && !uncoverAll && !uncovered.has(concept) && offends(senses.map((s) => s ?? naming(concept)));
+	const uncover = (concept: string) => (uncovered = new Set([...uncovered, concept]));
+	// Hidden again later, all of them are.
+	$effect(() => {
+		if (covering) return;
+		uncovered = new Set();
+		uncoverAll = false;
+	});
+	function toggleCovers() {
+		uncoverAll = !uncoverAll;
+		uncovered = new Set();
+	}
 	/** Meanings left by the filter: only the picked tags, and no old ones when those are hidden. */
 	const shows = (s: Sense) => !isHidden(s, hiddenNow) && !(dropRare && isHidden(s, RARE)) && (filterMode === 'hide' ? lacksPicked(s, picked) : matchesPicked(s, picked));
 	const visibleSenses = (e: Entry) => e.senses.filter(shows);
@@ -244,7 +267,7 @@
 	}
 
 	/** The words of a language for a meaning; not those offensive in it, when Advanced settings hide them. */
-	const wordsFor = (concept: string, l: Lang) => equivalents(data!, concept, l).filter((w) => !settings.hideOffensive || !w.senses.some((s) => s.concept === concept && isHidden(s, OFFENSIVE)));
+	const wordsFor = (concept: string, l: Lang) => equivalents(data!, concept, l).filter((w) => !settings.hideOffensive || !!editing || !w.senses.some((s) => s.concept === concept && isHidden(s, OFFENSIVE)));
 	/** The words for a meaning in the shown languages. */
 	const meaningWords = (concept: string) => prefs.shown(LOCALES).flatMap((l) => wordsFor(concept, l));
 
@@ -334,10 +357,10 @@
 
 	// Ads show only beside words, and never beside one marked offensive (ads.ts). While other words are
 	// being read, what was said of the last ones holds.
-	const offends = (r: Ref) => (r.kind === 'c' ? meaningWords(r.id) : [entryOf(r)]).some((e) => e?.senses.some((s) => (r.kind !== 'c' || s.concept === r.id) && isHidden(s, OFFENSIVE)));
+	const rude = (r: Ref) => (r.kind === 'c' ? meaningWords(r.id) : [entryOf(r)]).some((e) => e?.senses.some((s) => (r.kind !== 'c' || s.concept === r.id) && isHidden(s, OFFENSIVE)));
 	$effect(() => {
 		if (screen === 'canvas' || !data || (urlRefs.length && !urlRead)) return;
-		ads.words = !resolved.length ? 'none' : resolved.some(offends) ? 'offensive' : 'fine';
+		ads.words = !resolved.length ? 'none' : resolved.some(rude) ? 'offensive' : 'fine';
 	});
 	$effect(() => () => void (ads.words = 'none'));
 
@@ -449,7 +472,7 @@
 	}
 	/** Whether anything changed since the canvas opened or was last saved. Before it is back after a reload, what was so before counts. */
 	export function hasChanges(): boolean {
-		return current === null ? changedBefore() : savedSig !== current;
+		return current === null ? changedBefore() : savedSig !== current || (!!editing && settings.itemChanged);
 	}
 	/** Waits for the canvas to be back as it was left; false when it isn't after a while (no connection, say). */
 	export async function whenBack(): Promise<boolean> {
@@ -483,12 +506,14 @@
 	let applying = false;
 	/** The canvas as it was when it was last saved to the Saved screen; the save button shows it is saved until it changes. */
 	let savedSig = $state<string | null>(null);
-	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone);
+	/** The settings the canvas was last saved with: with others it isn't saved as it is now. */
+	let savedWith = $state.raw<ItemSettings>({});
+	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone && (editing ? !settings.itemChanged : settings.match(savedWith)));
 	const HISTORY = 100;
 	// For a reload: whether the saved item that is open has changes.
 	$effect(() => {
 		if (!editing || current === null) return;
-		const changed = savedSig !== current;
+		const changed = savedSig !== current || settings.itemChanged;
 		untrack(() => prefs.setJSON(`saved-sig:${store}`, changed ? { changed } : null));
 	});
 
@@ -1184,6 +1209,7 @@
 				pockets = acr.pockets.map((pk) => ({
 					key: pk.concept,
 					concept: pk.concept,
+					sense: pk.sense,
 					gloss: gloss(pk.concept),
 					glang: glossLang(pk.concept),
 					marks: glossMarks(pk.concept),
@@ -1714,7 +1740,7 @@
 	function removeExtra(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
 		// Asked before it goes: afterwards nothing knows its name.
-		const name = e?.ety ? fill(m.etyTitle, { w: e.ety.title }) : nameOfThing(uid);
+		const name = e?.ety ? fill(m.etyTitle, { w: e.ety.title }) : shownName(uid);
 		extras = extras.filter((x) => x.uid !== uid);
 		save();
 		if (e) notice = fill(m.itemRemoved, { a: name });
@@ -1822,15 +1848,18 @@
 		...((LOCALES as readonly string[]).includes(e.ety.lang) ? { lang: e.ety.lang as Lang } : {}),
 		screen: 'canvas' as const,
 		query: `?ety=${encodeURIComponent(e.ety.word)}`,
-		ety: $state.snapshot(e.ety)
+		ety: $state.snapshot(e.ety),
+		settings: settings.forItem()
 	});
 	function saveEty(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
 		if (!e?.ety) return;
+		if (single && etySaved(e as Extra & { ety: EtyState }, true)) return saveBoard();
 		saved.add(etySaveItem(e as Extra & { ety: EtyState }));
 		say(m.savedIt);
 	}
-	const etySaved = (e: Extra & { ety: EtyState }) => saved.has(etySaveItem(e));
+	/** The tree of an item open on its own screen isn't saved as it is while the item's settings are changed; `same`: only whether it is that tree. */
+	const etySaved = (e: Extra & { ety: EtyState }, same = false) => saved.has(etySaveItem(e)) && (same || !(single && settings.itemChanged));
 
 	const noteSaveItem = (e: Extra) => ({
 		type: 'element' as const,
@@ -1838,15 +1867,17 @@
 		title: (e.text ?? '').trim().split('\n')[0].slice(0, 80),
 		screen: 'canvas' as const,
 		query: '',
-		text: e.text ?? ''
+		text: e.text ?? '',
+		settings: settings.forItem()
 	});
 	function saveNote(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
 		if (!e || e.kind !== 'note' || !e.text?.trim()) return;
+		if (single && noteSaved(e, true)) return saveBoard();
 		saved.add(noteSaveItem(e));
 		say(m.savedIt);
 	}
-	const noteSaved = (e: Extra) => !!e.text?.trim() && saved.has(noteSaveItem(e));
+	const noteSaved = (e: Extra, same = false) => !!e.text?.trim() && saved.has(noteSaveItem(e)) && (same || !(single && settings.itemChanged));
 
 	/** Keeps the whole canvas or diagram on the Saved screen, as it is now. */
 	function saveBoard() {
@@ -1859,7 +1890,8 @@
 		const title = circles.map(circleName).filter(Boolean).join(' · ') || titles[screen];
 		save();
 		const sig = current ?? snapshot();
-		const item = saved.add({ type: screen === 'canvas' ? 'canvas' : 'diagram', title, screen, query: boardQuery(circles), layout: prefs.layout(store), sig, preview: previewOf() });
+		const item = saved.add({ type: screen === 'canvas' ? 'canvas' : 'diagram', title, screen, query: boardQuery(circles), layout: prefs.layout(store), sig, settings: settings.forItem(), preview: previewOf() });
+		savedWith = item.settings ?? {};
 		savedFrom = item.id;
 		savedSig = sig;
 		prefs.setJSON(`saved-sig:${store}`, { sig, id: item.id });
@@ -1869,7 +1901,9 @@
 	let savedFrom = $state<string | undefined>(undefined);
 	onMount(() => {
 		const s = prefs.getJSON<{ sig: string; id: string }>(`saved-sig:${store}`);
-		if (s && saved.items.some((x) => x.id === s.id)) {
+		const item = s && saved.items.find((x) => x.id === s.id);
+		if (s && item) {
+			savedWith = item.settings ?? {};
 			savedSig = s.sig;
 			savedFrom = s.id;
 		}
@@ -1896,6 +1930,7 @@
 			query: boardQuery(cs),
 			// Their sizes too: some meanings may be left out here that show where the group is opened.
 			layout: { circles: $state.snapshot(cs), lastUid: cs.at(-1)?.uid ?? null, extras: $state.snapshot(ex), moves, r0: Object.fromEntries(Object.entries(radiiNow()).filter(([u]) => ids.has(u))) },
+			settings: settings.forItem(),
 			preview: {
 				c: geo.filter((c) => ids.has(c.uid)).map((c) => {
 					const it = cs.find((x) => x.uid === c.uid);
@@ -1908,11 +1943,11 @@
 	}
 
 	function saveWord(e: Entry) {
-		saved.add({ type: 'element', kind: 'word', title: displayLemma(e), lang: e.lang, screen: 'compare', query: boardQuery([{ kind: 'w', id: e.id }]) });
+		saved.add({ type: 'element', kind: 'word', title: displayLemma(e), lang: e.lang, screen: 'compare', query: boardQuery([{ kind: 'w', id: e.id }]), settings: settings.forItem() });
 		say(m.savedIt);
 	}
 	function saveMeaning(concept: string) {
-		saved.add({ type: 'element', kind: 'meaning', title: gloss(concept), screen: 'meaning', query: boardQuery([{ kind: 'c', id: concept }]) });
+		saved.add({ type: 'element', kind: 'meaning', title: gloss(concept), screen: 'meaning', query: boardQuery([{ kind: 'c', id: concept }]), settings: settings.forItem() });
 		say(m.savedIt);
 	}
 
@@ -2434,7 +2469,7 @@
 		const c = home ?? { x: ins.reduce((a, c) => a + c.x, 0) / ins.length, y: ins.reduce((a, c) => a + c.y, 0) / ins.length, r: ins[0].r };
 		labelMoves = { ...labelMoves, [key]: { dx: (p.x - c.x) / c.r, dy: (p.y - c.y) / c.r, ...(home ? { b: home.key } : {}) } };
 		save();
-		notice = fill(m.meaningMoved, { a: l.text });
+		notice = fill(m.meaningMoved, { a: covers(l.concept, l.sides.map((x) => x.sense)) ? m.covered : l.text });
 	}
 
 	/* ---- Pressing a circle or a shape anywhere picks it; dragging it from there then moves it ---- */
@@ -2501,7 +2536,7 @@
 		const id = card.active;
 		if (!id || !drawn || !data) return null;
 		if (id.startsWith('m:')) {
-			for (const g of drawn.groups) for (const l of g.labels) if (l.card === id) return { concept: l.concept, sides: l.sides, link: true };
+			for (const g of drawn.groups) for (const l of g.labels) if (l.card === id) return covers(l.concept, l.sides.map((x) => x.sense)) ? null : { concept: l.concept, sides: l.sides, link: true };
 			return null;
 		}
 		if (id.startsWith('p:')) {
@@ -2509,13 +2544,13 @@
 			const c = circles.find((x) => x.uid === uids[0]);
 			const e = c ? entryOf(c) : null;
 			const sense = e?.senses.find((s) => s.concept === concept);
-			return e && sense && concept ? { concept, sides: [{ entry: e, sense }], link: true } : null;
+			return e && sense && concept && !covers(concept, [sense]) ? { concept, sides: [{ entry: e, sense }], link: true } : null;
 		}
 		if (id.startsWith('k:')) {
 			const c = circles.find((x) => x.uid === id.slice(2));
 			if (!c) return null;
 			// One word for each language, so the card stays short.
-			const words = (shapes.get(c.uid)?.words ?? []).filter((e, i, all) => all.findIndex((x) => x.lang === e.lang) === i);
+			const words = (shapes.get(c.uid)?.words ?? []).filter((e) => !data || !covers(c.id, [senseOf(data, e, c.id)])).filter((e, i, all) => all.findIndex((x) => x.lang === e.lang) === i);
 			return { concept: c.id, sides: words.flatMap((entry) => { const sense = data && senseOf(data, entry, c.id); return sense ? [{ entry, sense }] : []; }), link: false };
 		}
 		return null;
@@ -2533,9 +2568,14 @@
 		if (id.startsWith('v:')) {
 			const { concept, word } = cardIdParts(id);
 			const e = word ? data.entries.get(word) : undefined;
-			return e ? { entry: e, sense: data && concept ? senseOf(data, e, concept) : undefined, add: true } : null;
+			const sense = e && concept ? senseOf(data, e, concept) : undefined;
+			return e && !(concept && covers(concept, [sense])) ? { entry: e, sense, add: true } : null;
 		}
 		return null;
+	});
+	// Hidden from another tab, or by the button, while its card was open: the card goes for good, not only while it is covered.
+	$effect(() => {
+		if (covering && data && card.active && !card.active.startsWith('s:') && !activeMeaning && !activeWord) untrack(() => card.close(false));
 	});
 
 	/** The step of an etymology whose card is open: "s:", the tree and the step. */
@@ -2557,6 +2597,20 @@
 	const openedFrom = new Map<string, HTMLElement>();
 	/** Set while a preview turns into a card of the canvas, so that nothing fades in between. */
 	let keeping = $state(false);
+	/** The words on the canvas that have a meaning: its card names them too. */
+	const alsoWith = (concept: string) => circles.filter((c) => c.kind === 'w' && entryOf(c)?.senses.some((s) => s.concept === concept)).map((c) => c.id);
+	/** Whether a card is about an offensive meaning, or was opened from one. */
+	const sensesOf = (c: CardItem) => {
+		const concept = c.k === 'meaning' ? c.id : c.c;
+		return (c.k === 'meaning' ? [...(c.words ?? []), ...alsoWith(c.id)] : [c.id]).map((id) => data?.entries.get(id)?.senses.find((s) => s.concept === concept));
+	};
+	const cardOffends = (e: { card: CardItem }) => offends(sensesOf(e.card));
+	/** What a thing is called where the person reads it: a covered card doesn't say what it hides. */
+	function shownName(uid: string): string {
+		const c = extras.find((x) => x.uid === uid)?.card;
+		const concept = c && (c.k === 'meaning' ? c.id : c.c);
+		return c && concept && covers(concept, sensesOf(c)) ? m.covered : nameOfThing(uid);
+	}
 	function cardName(c: CardItem): string {
 		if (c.k === 'meaning') return gloss(c.id);
 		if (c.k === 'step') return c.step?.form.t || c.id.split('|')[0];
@@ -2748,7 +2802,7 @@
 				const x = extras.find((e) => e.uid === uid);
 				if (!x) return;
 				if (x.kind === 'note') items.push({ label: m.etySave, run: () => saveNote(uid) });
-				items.push(...linkItem(uid), { label: fill(m.removeItem, { a: nameOfThing(uid) }), run: () => removeExtra(uid), danger: true });
+				items.push(...linkItem(uid), { label: fill(m.removeItem, { a: shownName(uid) }), run: () => removeExtra(uid), danger: true });
 			}
 		} else if (single) {
 			return;
@@ -2820,7 +2874,7 @@
 		for (const e of extras) {
 			const cx = byCorner(e) ? e.x + e.w / 2 : e.kind === 'line' ? e.x + e.w / 2 : e.x;
 			const cy = byCorner(e) ? e.y + e.h / 2 : e.kind === 'line' ? e.y + e.h / 2 : e.y;
-			things.push({ key: e.uid, label: nameOfThing(e.uid), x: cx, y: cy, rw: Math.abs(e.w) / 2, rh: Math.abs(e.h) / 2 });
+			things.push({ key: e.uid, label: shownName(e.uid), x: cx, y: cy, rw: Math.abs(e.w) / 2, rh: Math.abs(e.h) / 2 });
 		}
 		const mx = w / 2;
 		const my = h / 2;
@@ -2859,6 +2913,18 @@
 
 	const allSenses = $derived(circles.filter((c) => c.kind !== 'c').flatMap((c) => entryOf(c)?.senses ?? []));
 	const filterKeys = $derived(data ? keysInUse(data, allSenses) : null);
+	/** Whether an offensive meaning is on this item's canvas, covered or shown: the button for all of them is there then. */
+	const anyCovered = $derived(
+		covering &&
+			!!data &&
+			(offends(allSenses) ||
+				circles.some((c) =>
+					c.kind === 'c'
+						? (shapes.get(c.uid)?.words ?? []).some((e) => offends([e.senses.find((s) => s.concept === c.id)]))
+						: c.kind === 'a' && (shapes.get(c.uid)?.acr?.pockets ?? []).some((p) => p.words.some((e) => offends([e.senses.find((s) => s.concept === p.concept)])))
+				) ||
+				cardItems.some(cardOffends))
+	);
 	const hiddenCount = $derived(allSenses.filter((s) => !shows(s)).length);
 
 	function toggleTag(key: string) {
@@ -3056,6 +3122,8 @@
 			source={etySource}
 			{rootWords}
 			glossOf={glossTextOf}
+			{covers}
+			onuncover={uncover}
 			{meaningHref}
 			onmeaning={(id) => ((listMode = false), addMeaning(id))}
 			onback={closeList}
@@ -3069,6 +3137,8 @@
 					origins={drawn.origins}
 					links={drawn.links}
 					{lod}
+					{covers}
+					onuncover={uncover}
 					onbubble={openBubble}
 					{locale}
 					active={card.active}
@@ -3103,7 +3173,7 @@
 					oncommit={commitExtra}
 					onremove={removeExtra}
 					onsave={saveNote}
-					isSaved={noteSaved}
+					isSaved={(e) => noteSaved(e)}
 					onlink={linkPick ? onLink : undefined}
 					onunlink={unlinkOne}
 					linkOf={(e) => linkStateOf(e.uid)}
@@ -3150,13 +3220,15 @@
 							bind:this={cardEls[e.uid]}
 							{e}
 							{data}
-							also={concept ? circles.filter((c) => c.kind === 'w' && entryOf(c)?.senses.some((s) => s.concept === concept)).map((c) => c.id) : []}
+							also={concept ? alsoWith(concept) : []}
 							{locale}
 							k={view.k}
 							front={frontCard === e.uid}
 							label={cardName(e.card)}
 							linkState={linkStateOf(e.uid)}
 							onchange={changeExtra}
+							{covers}
+							onuncover={uncover}
 							onreach={(el) => plane?.reveal(el)}
 							onmeasure={measureCard}
 							oncommit={commitExtra}
@@ -3355,6 +3427,14 @@
 					</svg>
 					<span class="lbl">{m.listShort}</span>
 				</button>{/if}
+				{#if anyCovered}<button type="button" class="ctl icon" aria-pressed={uncoverAll} title={m.showCovered} onclick={toggleCovers}>
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+						<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+						<circle cx="12" cy="12" r="2.8" fill="currentColor" />
+						{#if !uncoverAll}<path d="M4 20L20 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />{/if}
+					</svg>
+					<span class="lbl">{m.showCovered}</span>
+				</button>{/if}
 				{#if circles.some((c) => c.kind !== 'c')}
 					<div class="filter-wrap">
 						<button
@@ -3496,13 +3576,13 @@
 					{#each marksHere as mk (mk)}<span><Marker kind={mk} {locale} always /> {m.markers[mk].label}</span>{/each}
 				</p>
 			{/if}
-			{#if look.quickPlace !== 'center'}<QuickBar {locale} />{/if}
+			{#if look.quickPlace !== 'center'}<QuickBar {locale} raised={!!editing} />{/if}
 			{#if look.navLevel !== 'none'}<ZoomBar {locale} k={settledK} onzoom={(f) => plane?.zoomBy(f)} onfit={() => plane?.fit()} />{/if}
 		</div>
 	{/if}
 
 	{#if !listMode && look.quickPlace === 'center'}
-		<div class="quick-center"><QuickBar {locale} /></div>
+		<div class="quick-center"><QuickBar {locale} raised={!!editing} /></div>
 	{/if}
 
 	{#if linkPick}
