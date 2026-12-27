@@ -708,6 +708,7 @@ class ZAI(OpenAIChat):
     daily = r'"code": *"?1(113|308|309|31\d|32\d)\b'
     timeout = 600             # it sends nothing until it has finished thinking
     translations_only = True  # the only job it was tested for
+    tries = 1                 # an answer can take ten minutes, so a batch that fails goes to another checker at once
 
     def __init__(self, *args, thinking: bool = True, **kwargs):
         kwargs.setdefault("max_tokens", 32768)
@@ -721,8 +722,7 @@ class ZAI(OpenAIChat):
         return {} if self.thinking else {"thinking": {"type": "disabled"}}
 
     def ask_json(self, text: str, system: str, schema: dict, parse, tries: int = 1):
-        """One try: an answer can take ten minutes, so a batch that fails goes to another checker at once."""
-        return super().ask_json(text, system, schema, parse, 1)
+        return super().ask_json(text, system, schema, parse, self.tries)
 
 
 class _TryNext(Exception):

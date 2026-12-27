@@ -994,13 +994,33 @@ def test_no_key_of_any_service_is_printed():
     assert "AbCdEfGh" not in out and "89abcdef" not in out and out.endswith("is wrong")
 
 
+def test_probe_tries_a_model_on_every_job(monkeypatch, capsys):
+    from wordpipe import ai_probe
+    monkeypatch.setattr(ai_probe, "_reviewer", lambda *a: ai_models.Mock("gemini"))
+    ai_probe.links("q|links|zai|mock|30|20|now", {})
+    rows = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert sum("key" in r for r in rows) == 30 and not any("rules" in r or "error" in r for r in rows)
+
+    class Roots(ai_models.Reviewer):
+        def _ask(self, text, system="", schema=None):
+            raise ai_models.QuotaExhausted("none left")
+
+    monkeypatch.setattr(ai_probe, "_reviewer", lambda *a: Roots())
+    ai_probe.arabic_roots("q|roots|zai|mock|110", {})
+    rows = [json.loads(l) for l in capsys.readouterr().out.splitlines() if l.startswith("{")]
+    assert len(rows) == 221 and rows[-1]["all"]["answered"] == 0
+    ai_probe.meanings("q|meanings|saved|40|saved|zai/mock", {})
+    rows = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert len(rows[0]["words"]) == 120 and rows[1]["writer"] == "saved" and len(rows[1]["meanings"]) == 120
+
+
 def test_probe_runs_one_services_tests_in_turn(monkeypatch):
     from wordpipe import ai_probe
     order, now = [], []
 
     def fake(spec, env):
         now.append(spec)
-        assert not [x for x in now if "|zai|" in x and x != spec]
+        assert "|zai|" not in spec or not [x for x in now if "|zai|" in x and x != spec]
         order.append(spec)
         ai_models.time.sleep(0.01)
         now.remove(spec)

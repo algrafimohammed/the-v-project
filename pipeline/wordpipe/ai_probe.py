@@ -288,6 +288,7 @@ def _reviewer(service: str, model: str, env):
         z = m.ZAI(env.get("ZAI_API_KEY", "").strip(), [model.removesuffix("+quick")], thinking=not model.endswith("+quick"))
         if not z.key:
             raise m.QuotaExhausted("ZAI_API_KEY not set")
+        z.tries = 3                               # no other model to take a failed batch here
         return z
     o = m.OpenRouter(env["OPENROUTER_API_KEY"].strip(), [model], rpm=4)
     o.rest, o.retry_delay = 0.0, 20.0             # one model only: wait and ask it again when it's busy
@@ -489,13 +490,18 @@ def verbs(spec: str, env) -> None:
 
 def meanings(spec: str, env) -> None:
     """AI-written meanings for a random sample of the Arabic words that have none, by each writer, then checked by each
-    checker: "q|meanings|<words>|<words a request>|<service>/<model>;...|<service>/<model>;..." Prints every answer, saves nothing."""
+    checker: "q|meanings|<words>|<words a request>|<service>/<model>;...|<service>/<model>;..." Prints every answer, saves nothing.
+    With "saved" for the number, the 120 words of Dec 25 (data/ai/quality/meanings-2026-12-25.jsonl); a writer "saved" stands for
+    the meanings a light Gemini model wrote for them, about one in five of them wrong."""
+    from .data import DATA as D
     import random
     from . import ai_meanings as am
     from .ai_models import QuotaExhausted, ReviewError
     from .ai_queue import read_words
     _, _, n, size, writers, checkers = spec.split("|")
-    words = random.Random(25).sample(sorted(read_words(quiet=True).unmeaned, key=lambda w: w.key), int(n))
+    old = [json.loads(l) for l in (D / "ai" / "quality" / "meanings-2026-12-25.jsonl").read_text(encoding="utf-8").splitlines()] if n == "saved" else []
+    words = [am.Word(str(i), r["row"], r["same_root"]) for i, r in enumerate(old)] or random.Random(25).sample(
+        sorted(read_words(quiet=True).unmeaned, key=lambda w: w.key), int(n))
     print(json.dumps({"q": spec, "words": [{**w.row, "same_root": w.same_root} for w in words]}, ensure_ascii=False), flush=True)
 
     def batches(rows):
@@ -517,7 +523,7 @@ def meanings(spec: str, env) -> None:
         return got
     judges = [_reviewer(*c.split("/", 1), env) for c in checkers.split(";") if c]
     for name in writers.split(";"):
-        got = ask(_reviewer(*name.split("/", 1), env), am.build_request, am.SYSTEM, am.SCHEMA, am.parse, words)
+        got = [(w, r["meanings"]) for w, r in zip(words, old)] if name == "saved" else ask(_reviewer(*name.split("/", 1), env), am.build_request, am.SYSTEM, am.SCHEMA, am.parse, words)
         print(json.dumps({"q": spec, "writer": name, "meanings": {am.vocalized(w.row) + "|" + w.row["pos"]: ms for w, ms in got}}, ensure_ascii=False), flush=True)
         todo = [(w.row, m) for w, ms in got for m in ms]
         for j in judges:
@@ -528,25 +534,26 @@ def meanings(spec: str, env) -> None:
 
 def links(spec: str, env) -> None:
     """The linking instructions against another version, both asked now about the same meanings of data/ai/quality/links.jsonl:
-    "q|links|<service>|<model>|<meanings>|<meanings a request>". Prints every answer, saves nothing. Asking only the disputed
+    "q|links|<service>|<model>|<meanings>|<meanings a request>", with "|now" after it for the present instructions alone. Prints every answer, saves nothing. Asking only the disputed
     ones again would flatter any new version, because the old answers there were picked for being doubtful."""
     from .ai_models import ANSWER_SCHEMA, SYSTEM as NOW, SYSTEM_RULES, Item, QuotaExhausted, ReviewError, build_prompt, parse_answers
     from .data import DATA as D
-    _, _, service, model, n, size = spec.split("|")
+    _, _, service, model, n, size, *alone = spec.split("|")
     rows = [json.loads(l) for l in (D / "ai" / "quality" / "links.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()][:int(n)]
     items = [Item(r["key"], r["sense"], r["lang"], r["word"], r["pos"], r["gloss"], r["candidates"]) for r in rows]
     rev = _reviewer(service, model, env)
-    got: dict[str, dict] = {"now": {}, "rules": {}}
+    versions = {"now": NOW} if alone else {"now": NOW, "rules": SYSTEM_RULES}
+    got: dict[str, dict] = {k: {} for k in versions}
     for at in range(0, len(items), int(size)):
         part = items[at:at + int(size)]
         text, by_id, cand_ids = build_prompt(part)
-        for name, system in (("now", NOW), ("rules", SYSTEM_RULES)):
+        for name, system in versions.items():
             try:
                 for v in rev.ask_json(text, system, ANSWER_SCHEMA, lambda o: parse_answers(o, by_id, cand_ids)):
                     got[name][v.key] = v
             except (ReviewError, QuotaExhausted) as e:
                 print(json.dumps({"q": spec, "at": at, "version": name, "error": str(e)[:300]}, ensure_ascii=False), flush=True)
-    both = [r for r in rows if r["key"] in got["now"] and r["key"] in got["rules"]]
+    both = [r for r in rows if all(r["key"] in g for g in got.values())]
     for r in both:
         print(json.dumps({"q": spec, "key": r["key"], "set": r["set"], "right": r["answer"],
                           **{k: got[k][r["key"]].pick for k in got}}, ensure_ascii=False), flush=True)
@@ -554,6 +561,19 @@ def links(spec: str, env) -> None:
         g = [r for r in both if r["set"] == group]
         print(json.dumps({"q": spec, "set": group, "answered by both": len(g),
                           **{k: sum(got[k][r["key"]].pick == r["answer"] for r in g) for k in got}}), flush=True)
+
+
+def arabic_roots(spec: str, env) -> None:
+    """The 220 test words of roots.py, asked of one model: "q|roots|<service>|<model>|<words a request>"."""
+    from . import roots
+    from .data import DATA as D
+    _, _, service, model, size = spec.split("|")
+    words = roots.test_words(roots.Rule(D), D)
+    rev = _reviewer(service, model, env)
+    said = roots.ask(rev, words, int(size))
+    for w, s in zip(words, said):
+        print(json.dumps({"q": spec, "w": w["v"], "pos": w["pos"], "root": w["root"], "said": s}, ensure_ascii=False), flush=True)
+    print(json.dumps({"q": spec, "requests": rev.usage.requests, "failed": rev.usage.failed, **roots.score(words, said)}), flush=True)
 
 
 def groq(env) -> None:
@@ -582,8 +602,9 @@ def run(env=os.environ) -> int:
     if specs:
         from concurrent.futures import ThreadPoolExecutor
         def one(x):
+            print(json.dumps({"q": x, "started": time.strftime("%H:%M:%S", time.gmtime())}), flush=True)
             try:
-                (repairs if x.startswith("q|repair|") else meanings if x.startswith("q|meanings|") else verbs if x.startswith("q|verbs|") else links if x.startswith("q|links|") else load if x.startswith("q|load|") else full if x.startswith("q|full|") else quality)(x, env)
+                (repairs if x.startswith("q|repair|") else meanings if x.startswith("q|meanings|") else verbs if x.startswith("q|verbs|") else links if x.startswith("q|links|") else load if x.startswith("q|load|") else arabic_roots if x.startswith("q|roots|") else full if x.startswith("q|full|") else quality)(x, env)
             except Exception as e:
                 print(json.dumps({"q": x, "error": f"{e.__class__.__name__}: {error_text(str(e))}"}), flush=True)
         in_turn = [x for x in specs if "|zai|" in x]           # one account that is easily "too busy": not against each other
