@@ -12,10 +12,11 @@ const NAMES = { en: ['Settings', 'Report a problem', 'Expand menu'], ar: ['ال�
 async function openBox(page: Page, l: keyof typeof NAMES = 'en') {
 	const [settings, report, expand] = NAMES[l];
 	const menu = page.getByRole('button', { name: expand, exact: true });
-	if (page.viewportSize()!.width < 600 && (await menu.count())) await menu.click();
+	const phone = page.viewportSize()!.width < 600;
 	const button = page.getByRole('button', { name: report, exact: true });
+	if (phone && !(await button.isVisible())) await menu.click();
 	const gear = page.getByRole('button', { name: settings, exact: true });
-	if ((await gear.count()) && (await gear.getAttribute('aria-expanded')) === 'false') await gear.click();
+	if (!phone && (await gear.count()) && (await gear.getAttribute('aria-expanded')) === 'false') await gear.click();
 	await button.click();
 	const box = page.locator('dialog[aria-labelledby="report-title"]');
 	await expect(box).toBeVisible();
