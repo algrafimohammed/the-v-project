@@ -443,8 +443,9 @@ test.describe('one pool of saved items', () => {
 	});
 
 	test.describe('with files that are slow or missing', () => {
-		// Without the offline copy, whose files a test can't hold back.
+		// Without the offline copy and the downloaded dictionary, whose words a test can't hold back.
 		test.use({ serviceWorkers: 'block' });
+		test.beforeEach(({ context }) => context.route(/\.bin$/, (r) => r.abort()));
 		const diagram = (query: string) => item('d1', 'My diagram', { type: 'diagram', kind: undefined, text: undefined, screen: 'compare', query });
 		const query = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('saved-items')!) as { query: string }[])[0].query);
 		const word = (page: Page, text: string) => page.locator('.bigword', { hasText: text });
@@ -471,6 +472,7 @@ test.describe('one pool of saved items', () => {
 			await tile(b, 'My diagram').getByRole('link').click();
 			await expect(word(b, 'occhio')).toBeVisible();
 			await expect(word(b, 'eye')).toBeVisible();
+			await opened(b);
 		});
 
 		test('“Keep editing” right after a reload stays, though “Save changes” was pressed first', async ({ context }) => {
