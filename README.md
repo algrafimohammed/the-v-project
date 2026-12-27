@@ -96,6 +96,8 @@ python -m wordpipe build         # build/work.sqlite, the per-language downloads
 python -m pytest                   # pipeline tests
 ```
 
+The build also needs Node.js (20 or later), which packs the words.
+
 After the install, `wordpipe validate` and `wordpipe build` work as short
 forms too.
 
@@ -165,13 +167,22 @@ files the app downloads, in `web/static/data/`:
 ```
 manifest.json                 versions, file names and sizes (the app checks it on each visit)
 tags.json                     tag labels
-<lang>/<version>/core.bin     the most common words, a gzip-compressed SQLite database (about 2.5 MB)
-<lang>/<version>/full-NN.bin  the whole language, the same, in parts of at most 20 MB
+<lang>/<version>/core.bin     the most common words with all their meanings (up to 6,000 words and 2.5 MB)
+<lang>/<version>/full.bin     the whole language, with the meanings only its words have (2 to 6.5 MB)
+concepts/<version>/<lang>.bin the meanings several languages share, each in one of these files (1 to 2 MB);
+                              manifest.json says which ones a whole language needs
 <lang>/<version>/kb/, eb/     per-word files: search key → word ids, word id → the word with its
                               meanings and the words that share them
 <lang>/<version>/xb/          example sentences (Tatoeba) per word, read only when asked for
 concepts/<version>/cb/        meanings by id, for a meaning opened before its languages are here
 ```
+
+**The word files** (`.bin`) are a tenth the size of the SQLite databases they took the place of, and stay
+packed on the device and in memory: a word is unpacked when it is asked for. `pipeline/wordpipe/pack.mjs`
+(plain Node.js, nothing to install) writes them and `web/src/lib/db/store.js` says how they are laid out and
+reads them. Every word, meaning and search key is read back and compared before the build goes on, and
+`web/src/lib/search.test.ts` compares them, and what hundreds of searches find, with the same words in a
+database (`build/snapshots/`). A new language adds its own file and one of shared meanings, about 5 MB together.
 
 What a word shows, in order: the hand-made master links; the dictionary links in `data/linked/`
 minus the ones both review models rejected (`data/ai/rejected/`); the AI links in `data/ai/links/`
@@ -180,30 +191,32 @@ alone, tagged "Not linked yet". A master meaning and the dictionary meaning the 
 in three of the four languages, with a content word in common, are one meaning, so the prototype's
 words overlap with every other word.
 
-In the app (`web/src/lib/dictionary.svelte.ts` and `web/src/lib/db/`), a worker runs SQLite
-(WASM) and keeps each language in the origin private file system through the `opfs-sahpool`
-VFS, which needs no special server headers:
+In the app (`web/src/lib/dictionary.svelte.ts` and `web/src/lib/db/`), a worker keeps the
+word files in the origin private file system, reads a language's into memory when something of it is asked
+for, and searches them (`db/lookup.ts`):
 
 - a language's **core pack** downloads the first time the language is searched or shown;
-- its **full database** follows in the background for the languages you use (saved on the
+- the **whole language** follows in the background for the languages you use (saved on the
   Languages page, or a word of it on the canvas), unless the device says it is on mobile data
   or saving data (a setting on the Languages page allows mobile data);
 - until then, words come from the per-word files, so a word typed in full is always found;
-- `navigator.storage.persist()` is asked once, so the browser keeps the databases;
+- `navigator.storage.persist()` is asked once, so the browser keeps the files;
 - a language downloads again only when its version in `manifest.json` changes (no deltas yet);
 - browsers that can't keep files keep the core pack in memory and read the rest from the per-word
   files.
 
-**Several tabs share one open dictionary.** The files can be open in one page at a time, so each
-tab's worker asks for one lock (Web Locks). The one that gets it opens the databases
-(`db/engine.ts`) and answers for every tab over a `BroadcastChannel`; the others only keep
-SQLite's code at hand, to take over offline too, and read no words. When its tab closes or crashes, the browser passes the lock on, the next
-worker opens the databases, and whatever was not answered yet is asked again there. Downloads and
+**Devices with databases from before** (versions of the app until December 2026 kept SQLite databases)
+go on reading them, with SQLite (WASM, `db/legacy.ts`), until the word files are down; then the databases
+are removed. SQLite is loaded only there.
+
+**Several tabs share one open dictionary.** Each tab's worker asks for one lock (Web Locks). The one that
+gets it reads the files (`db/engine.ts`) and answers for every tab over a `BroadcastChannel`; the others only
+keep the code at hand, to take over offline too, and read no words. When its tab closes or crashes, the browser
+passes the lock on, the next worker opens the files, and whatever was not answered yet is asked again there. Downloads and
 removals show in every tab, and two tabs that want the same download share it. A phone puts hidden
 tabs to sleep, so there a hidden tab gives the lock up once nothing is downloading. A tab works on
-its own (words in memory and per-word files) without locks or channels between tabs, while the
-tab with the databases doesn't answer, and while a tab still open with an older version of the app
-has the files; it goes back to the shared dictionary by itself.
+its own (words in memory and per-word files) without locks or channels between tabs, and while the
+tab with the files doesn't answer; it goes back to the shared dictionary by itself.
 
 **Saved items are one pool too** (`web/src/lib/saved.svelte.ts`): every change first takes in what
 other tabs have written, every tab shows it at once, and changes made at the same moment in two

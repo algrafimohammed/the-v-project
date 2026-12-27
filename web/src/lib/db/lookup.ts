@@ -178,6 +178,12 @@ export class Lookup {
 		return found;
 	}
 
+	/** Every meaning that searchConcepts can find. */
+	conceptIds(): string[] {
+		const { places, uses } = this.words;
+		return Array.from({ length: uses.total }, (_, t) => places[uses.place[t]].id(uses.at[t]));
+	}
+
 	private counts: { docs: number; words: number } | null = null;
 	/** How many meanings the language has, and how many words their wordings have. */
 	private get about() {

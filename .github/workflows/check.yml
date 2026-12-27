@@ -37,7 +37,7 @@ jobs:
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
       - id: key
-        run: echo "key=words-${{ hashFiles('data/**', 'pipeline/wordpipe/**', 'pipeline/requirements.txt') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=words-${{ hashFiles('data/**', 'pipeline/wordpipe/**', 'pipeline/requirements.txt', 'web/src/lib/db/store.js') }}" >> "$GITHUB_OUTPUT"
       - name: Validate data and test the pipeline
         working-directory: pipeline
         run: |

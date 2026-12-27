@@ -334,11 +334,11 @@ async function unzip(zipped) {
 	return new Uint8Array(await new Response(stream.pipeThrough(/** @type {any} */ (new DecompressionStream('gzip')))).arrayBuffer());
 }
 
-/** Whether these bytes are a whole word file. @param {Uint8Array} b */
-export function whole(b) {
+/** Whether a file is a whole word file, by its first bytes and its size. @param {Uint8Array} b @param {number} [size] */
+export function whole(b, size = b.length) {
 	if (b.length < 16) return false;
 	const v = new DataView(b.buffer, b.byteOffset, 16);
-	return v.getUint32(0) === MAGIC && v.getUint32(4) === b.length;
+	return v.getUint32(0) === MAGIC && v.getUint32(4) === size;
 }
 
 /** An open word file. */

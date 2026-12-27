@@ -27,7 +27,7 @@ beforeEach(() => {
 	d.base = '';
 	d.manifest = manifest('v1');
 	d.works = true;
-	d.langs.en = { db: 'none', version: '', memory: false, busy: null, error: '', stale: false };
+	d.langs.en = { db: 'none', version: '', memory: false, busy: null, error: '', stale: false, old: false };
 	d.use = () => Promise.resolve();
 	d.call = (op: string, args: Record<string, unknown>) => (answers[op] ? Promise.resolve().then(() => answers[op](args)) : Promise.reject(new Error(`no ${op}`)));
 	vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });

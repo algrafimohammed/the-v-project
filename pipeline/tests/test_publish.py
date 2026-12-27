@@ -1,5 +1,4 @@
 """The per-language downloads (publish.py), built from a small fixture instead of the full dictionaries."""
-import gzip
 import json
 import re
 import sqlite3
@@ -37,10 +36,17 @@ def test_build_writes_each_language(small_data, tmp_path):
     for kind in ("core", "full"):
         for part in en[kind]["parts"]:
             assert (base / part["name"]).stat().st_size == part["bytes"]
-    raw = gzip.decompress(b"".join((base / p["name"]).read_bytes() for p in en["full"]["parts"]))
-    full = tmp_path / "en.sqlite"
-    full.write_bytes(raw)
-    db = sqlite3.connect(full)
+            # A word file, whole: its first bytes say what it is and how long.
+            raw = (base / part["name"]).read_bytes()
+            assert raw[:4] == b"WDS1" and int.from_bytes(raw[4:8], "big") == len(raw)
+    # The meanings it shares with other languages, in files of their own.
+    concepts = m["concepts"]
+    assert en["full"]["needs"] and set(en["full"]["needs"]) <= set(concepts["shared"])
+    for f in concepts["shared"].values():
+        for part in f["parts"]:
+            assert (out / "web" / "concepts" / concepts["version"] / part["name"]).stat().st_size == part["bytes"]
+    # The same words as a database, which the app's tests compare the word files with.
+    db = sqlite3.connect(out / "tmp" / "en-full.sqlite")
     assert dict(db.execute("SELECT k, v FROM meta"))["version"] == en["version"]
     # Forms and form pages find the word.
     ids = {k: n for k, n in db.execute("SELECT k, e.id FROM keys JOIN entries e USING (n)")}
@@ -111,6 +117,21 @@ def test_buckets_and_examples(small_data, tmp_path):
     cm = m["concepts"]
     cb = json.loads((out / "web" / "concepts" / cm["version"] / "cb" / f"{publish.bucket('eye_organ', cm['cb']['count'])}.json").read_text(encoding="utf-8"))
     assert "it:pupilla" in [r[0] for r in cb["eye_organ"]["q"]]
+
+
+def test_a_word_that_does_not_come_back_stops_the_build(small_data, tmp_path, monkeypatch):
+    # The packing reads every word back; one that isn't as it was must not be published.
+    real = publish._app_entry
+    monkeypatch.setattr(publish, "_app_entry", lambda w: {**real(w), "s": [["no_such_meaning", 0, "pd", 0]]})
+    with pytest.raises(RuntimeError, match="no meaning no_such_meaning"):
+        build(small_data, tmp_path)
+    assert not (tmp_path / "out" / "web").exists()
+
+
+def test_the_core_pack_keeps_to_its_size(small_data, tmp_path, monkeypatch):
+    monkeypatch.setattr(publish, "CORE_WORDS", 1)
+    m, _ = build(small_data, tmp_path)
+    assert m["languages"]["en"]["core_entries"] == 1 < m["languages"]["en"]["entries"]
 
 
 def test_version_follows_the_data(small_data, tmp_path):

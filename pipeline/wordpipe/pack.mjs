@@ -5,15 +5,15 @@
  *
  *   node pack.mjs <folder>
  *
- * publish.py writes the folder: job.json ({ langs, out }), <lang>.jsonl with a language's words, the most common first
- * ([id, how common, [[search key, weight]…], the packed entry, 1 when it is in the core pack]), and
+ * publish.py writes the folder: job.json ({ langs, core: the most bytes a core pack may have }), <lang>.jsonl with a language's words, the most common first
+ * ([id, how common, [[search key, weight]…], the packed entry, its turn to be in the core pack or -1]), and
  * meanings.jsonl ([id, the packed meaning, the text its search reads, its list of words or 0]).
  * The results are in done.json: each file's size and what it needs.
  *
  * Nothing needs installing: it is plain JavaScript, for Node 20 or later.
  */
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -959,7 +959,8 @@ const same = (what, a, b) => {
 	if (a !== b) throw new Error(`${what} doesn't come back as it was:\n${a}\n${b}`);
 };
 
-async function make(dir, { kind, lang, version, out }) {
+async function make(dir, job) {
+	const { kind, lang, version, out, most = Infinity } = job;
 	const { all, shared } = await meaningsOf(dir);
 	let [words, meanings] = [null, []];
 	/** The files of meanings that this language needs beside its own. */
@@ -970,7 +971,7 @@ async function make(dir, { kind, lang, version, out }) {
 		const byId = new Map(all.map((m) => [m.id, m]));
 		const seen = new Set();
 		for await (const [id, pop, keys, j, core] of lines(join(dir, `${lang}.jsonl`))) {
-			if (kind === 'core' && !core) continue;
+			if (kind === 'core' && !(core >= 0 && core < most)) continue;
 			words.push({ id, pop, keys, j });
 			for (const [c] of JSON.parse(j).s) {
 				if (!c || seen.has(c)) continue;
@@ -983,6 +984,8 @@ async function make(dir, { kind, lang, version, out }) {
 		if (kind === 'words') beside = shared.filter((s) => s.list.some((m) => m.langs.includes(lang))).map((s) => ({ file: s.file, key: s.key, places: new Map(s.list.map((m, i) => [m.id, i])) }));
 	}
 	const { file, parts } = write({ kind, lang, version, words, meanings, shared: beside });
+	// Too large: again with fewer of the common words.
+	if (kind === 'core' && file.length > job.bytes && words.length > 500) return make(dir, { ...job, most: Math.max(500, Math.floor(((words.length * job.bytes) / file.length) * 0.96)) });
 
 	// Everything back again.
 	const pack = await Pack.open(new Uint8Array(file));
@@ -1030,15 +1033,17 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 	const { shared } = await meaningsOf(dir);
 	const jobs = [
 		...job.langs.flatMap(({ lang, version }) => [
-			{ kind: 'words', lang, version, out: join(dir, `${lang}-full.pack`) },
-			{ kind: 'core', lang, version, out: join(dir, `${lang}-core.pack`) }
+			{ kind: 'words', lang, version, out: join(dir, `${lang}-words.pack`) },
+			{ kind: 'core', lang, version, bytes: job.core, out: join(dir, `${lang}-core.pack`) }
 		]),
 		...shared.map((s) => ({ kind: 'shared', lang: s.file, version: s.key, out: join(dir, `${s.file}-shared.pack`) }))
 	];
 	// The largest first, side by side: as many as the computer has room for.
 	const at = [...jobs].sort((a, b) => (a.kind === 'words' ? 0 : a.kind === 'shared' ? 1 : 2) - (b.kind === 'words' ? 0 : b.kind === 'shared' ? 1 : 2));
-	const side = Math.max(1, Math.min(availableParallelism(), Math.floor(totalmem() / 3e9), at.length));
+	const side = Math.max(1, Math.min(availableParallelism(), Math.floor(totalmem() / 3e9)));
 	const done = [];
+	// A few words are packed before a helper would have started.
+	if (statSync(join(dir, 'meanings.jsonl')).size < 1e6) while (at.length) done.push(await make(dir, at.shift()));
 	await Promise.all(
 		Array.from({ length: side }, async () => {
 			for (let j; (j = at.shift()); )
