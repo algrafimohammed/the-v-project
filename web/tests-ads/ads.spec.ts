@@ -227,7 +227,6 @@ test('the yes can be taken back in the settings: the ad and its cookies go at on
 	await expect(ad(page).locator('iframe')).toBeVisible();
 	expect(await page.evaluate(() => document.cookie)).toContain('__gads');
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
-	await page.getByRole('tab', { name: 'Preferences' }).click();
 	const toggle = page.getByRole('switch', { name: 'Ads from Google' });
 	await expect(toggle).toBeChecked();
 	await toggle.click();

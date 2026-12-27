@@ -416,6 +416,90 @@ test.describe('one pool of saved items', () => {
 		await expect(tile(c, 'Second note')).toHaveCount(0);
 	});
 
+	test('reloaded twice before it is saved, an item still keeps the version of the other tab', async ({ context }) => {
+		await seed(context, [item('s1', 'First note')]);
+		const [a, b] = [await openSaved(context), await openSaved(context)];
+		const note = (p: Page) => p.getByRole('textbox', { name: 'Note' });
+		const save = (p: Page) => p.locator('.controls').getByRole('button', { name: /^Save/ }).first();
+		for (const p of [a, b]) {
+			await tile(p, 'First note').getByRole('link').click();
+			await opened(p);
+		}
+		await note(a).fill('Changed in A');
+		await note(a).blur();
+		await expect(save(a)).toHaveAttribute('aria-pressed', 'false');
+		await note(b).fill('Changed in B');
+		await note(b).blur();
+		await save(b).click();
+		await expect.poll(() => inStore(b)).toEqual(['Changed in B']);
+		for (let i = 0; i < 2; i++) {
+			await a.reload();
+			await expect(note(a)).toHaveValue('Changed in A');
+			await expect(save(a)).toHaveAttribute('aria-pressed', 'false');
+		}
+		await save(a).click();
+		await expect(a.getByRole('status').filter({ hasText: 'both versions are kept' })).toBeVisible();
+		await expect.poll(async () => (await inStore(a)).sort()).toEqual(['Changed in A', 'Changed in B (2)']);
+	});
+
+	test.describe('with files that are slow or missing', () => {
+		// Without the offline copy, whose files a test can't hold back.
+		test.use({ serviceWorkers: 'block' });
+		const diagram = (query: string) => item('d1', 'My diagram', { type: 'diagram', kind: undefined, text: undefined, screen: 'compare', query });
+		const query = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('saved-items')!) as { query: string }[])[0].query);
+		const word = (page: Page, text: string) => page.locator('.bigword', { hasText: text });
+		async function change(page: Page) {
+			await page.getByRole('button', { name: 'Move eye', exact: true }).focus();
+			for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+			await expect(page.locator('.controls').getByRole('button', { name: /^Save/ }).first()).toHaveAttribute('aria-pressed', 'false');
+		}
+
+		test('a word that couldn’t load stays in the saved diagram', async ({ context }) => {
+			let down = true;
+			await context.route(/\/data\/it\//, (r) => (down ? r.abort() : r.continue()));
+			await seed(context, [diagram('?w=en%3Aeye,it%3Aocchio')]);
+			const a = await openSaved(context, '/en/saved/');
+			await tile(a, 'My diagram').getByRole('link').click();
+			await opened(a);
+			await expect(word(a, 'occhio')).toHaveCount(0);
+			await change(a);
+			await a.locator('.controls').getByRole('button', { name: /^Save/ }).first().click();
+			await opened(a);
+			expect(decodeURIComponent(await query(a))).toBe('?w=en:eye,it:occhio');
+			down = false;
+			const b = await openSaved(context, '/en/saved/');
+			await tile(b, 'My diagram').getByRole('link').click();
+			await expect(word(b, 'occhio')).toBeVisible();
+			await expect(word(b, 'eye')).toBeVisible();
+		});
+
+		test('“Keep editing” right after a reload stays, though “Save changes” was pressed first', async ({ context }) => {
+			await seed(context, [diagram('?w=en%3Aeye')]);
+			const a = await openSaved(context, '/en/saved/');
+			await tile(a, 'My diagram').getByRole('link').click();
+			await opened(a);
+			await change(a);
+			const before = await a.evaluate(() => localStorage.getItem('saved-items'));
+			let go = () => {};
+			const held = new Promise<void>((r) => (go = r));
+			await context.route(/\/data\/en\/[^/]+\/eb\//, async (r) => (await held, r.continue()));
+			await a.reload();
+			await a.getByRole('button', { name: 'Back to Saved' }).click();
+			await a.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click();
+			await a.getByRole('dialog').getByRole('button', { name: 'Keep editing' }).click();
+			go();
+			await expect(word(a, 'eye')).toBeVisible();
+			await a.waitForTimeout(500);
+			expect(new URL(a.url()).searchParams.get('open')).toBe('d1');
+			expect(await a.evaluate(() => localStorage.getItem('saved-items'))).toBe(before);
+			// Asked again, it saves and leaves.
+			await a.getByRole('button', { name: 'Back to Saved' }).click();
+			await a.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click();
+			await expect(a).toHaveURL(/\/en\/saved\/$/);
+			expect(await a.evaluate(() => localStorage.getItem('saved-items'))).not.toBe(before);
+		});
+	});
+
 	test('a change to a saved item is asked about after a reload too', async ({ context }) => {
 		await seed(context, [item('s1', 'First note')]);
 		const a = await openSaved(context);

@@ -111,6 +111,19 @@ export function boardQuery(refs: Ref[]): string {
 	return parts.length ? '?' + parts.join('&') : '';
 }
 
+/** Circles set anew, with those of the address (`was`) that wait for their word still in their places among them. */
+export function withWaiting(next: Ref[], was: Ref[], waits: (r: Ref) => boolean): Ref[] {
+	const out = [...next];
+	const at = (r: Ref) => out.findIndex((x) => x.kind === r.kind && x.id === r.id);
+	was.forEach((r, i) => {
+		if (!waits(r) || at(r) >= 0) return;
+		let j = i - 1;
+		while (j >= 0 && at(was[j]) < 0) j--;
+		out.splice(j < 0 ? 0 : at(was[j]) + 1, 0, r);
+	});
+	return out;
+}
+
 export const refKey = (r: Ref) => `${r.kind}:${r.id}${r.kind === 'a' && r.l ? '~' + r.l : ''}`;
 
 /** Circles in URL order: words, then words across, then meanings, each in the order they were added. */

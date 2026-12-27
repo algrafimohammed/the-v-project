@@ -264,7 +264,8 @@ test('a card about an offensive meaning is covered with it, in the menu too, and
 	await page.locator('#card-panel').hover();
 	await hide(true);
 	await expect(covered).toHaveCount(n);
-	await expect(page.locator('#card-panel')).toHaveCount(0);
+	// The pointer may rest on another meaning once the card is gone, and that one's card may open.
+	await expect(page.locator('#card-panel', { hasText: text.slice(0, 12) })).toHaveCount(0);
 });
 
 test('the tree of an open etymology is not marked saved while the item’s settings are changed', async ({ page }) => {

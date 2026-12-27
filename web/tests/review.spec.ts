@@ -57,6 +57,8 @@ test('Sort shows only the meanings with the picked tag, with no strike line', as
 	await box.check();
 	await expect(box).toBeChecked();
 	await expect.poll(() => page.locator('.meaning').count()).toBeLessThan(count);
+	// Those with the tag stay: hiding every one would pass the line above too.
+	await expect.poll(() => page.locator('.meaning').count()).toBeGreaterThan(0);
 	const label = panel.locator('label.filter-chip').first();
 	expect(await label.evaluate((el) => getComputedStyle(el).textDecorationLine)).not.toContain('line-through');
 	await panel.getByRole('button', { name: 'Show all' }).click();
@@ -105,6 +107,10 @@ test('a meaning moves after a hold, inside its own part of the diagram; on a pho
 	// The same meaning is still there, and no card opened from the hold, nor from the mouse resting on it after the drop.
 	await page.waitForTimeout(500);
 	await expect(page.locator('button.meaning', { hasText: text }).first()).toBeVisible();
+	// It is where it was put, not back in its old place.
+	await expect(page.getByRole('status').filter({ hasText: /^Moved .+\.$/ })).toBeAttached();
+	const now = (await page.locator('button.meaning:not(.shared)', { hasText: text }).first().boundingBox())!;
+	expect(Math.hypot(now.x + now.width / 2 - (b.x + b.width / 2), now.y + now.height / 2 - (b.y + b.height / 2))).toBeGreaterThan(5);
 	await expect(page.locator('#card-panel:not([inert])')).toBeHidden();
 });
 
