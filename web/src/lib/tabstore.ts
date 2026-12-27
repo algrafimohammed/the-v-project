@@ -48,6 +48,8 @@ interface Away {
 	owner: string;
 	copy: boolean;
 	own: [string, string][];
+	/** Which of them the device had no room for. */
+	unkept?: string[];
 	/** Written while the page was in use: a tab made as a copy of this one has it too. */
 	live?: boolean;
 }
@@ -121,6 +123,7 @@ function start(): boolean {
 		if (away && (old?.owner !== away.owner || (away.live && !old.closed))) {
 			// Back from another site, and another tab has had these canvases since; or a copy of an open tab.
 			name = newName();
+			away.unkept = away.own.map(([k]) => k);
 			if (away.copy) begin();
 		} else if (was && old && (old.closed || away)) {
 			// This tab, reloaded or opened again.
@@ -136,10 +139,11 @@ function start(): boolean {
 		}
 		for (const k of keysOf(name)) own.set(k.slice(TAB.length + name.length + 1), local(k)!);
 		if (away) {
-			// What this tab held when it left is its own, whatever there was room for on the device.
+			// What is not on the device is still in the tab's session.
 			for (const [k, v] of away.own) {
-				if (own.get(k) !== v) unkept.add(k);
+				if (!away.unkept?.includes(k)) continue;
 				own.set(k, v);
+				unkept.add(k);
 			}
 			settle(true);
 		} else setMeta(name, mine());
@@ -157,7 +161,7 @@ function start(): boolean {
 			/* a full device: its next page finds it by the session all the same */
 		}
 		try {
-			sessionStorage.setItem(AWAY, JSON.stringify({ owner: page, copy, own: [...own] } satisfies Away));
+			sessionStorage.setItem(AWAY, JSON.stringify({ owner: page, copy, own: [...own], unkept: [...unkept] } satisfies Away));
 		} catch {
 			/* no room: then only what is under the tab's name comes back */
 		}
@@ -201,7 +205,7 @@ function settle(rename = false) {
 		}
 	}
 	try {
-		if (unkept.size || unnamed) sessionStorage.setItem(AWAY, JSON.stringify({ owner: page, copy: false, own: [...own], live: true } satisfies Away));
+		if (unkept.size || unnamed) sessionStorage.setItem(AWAY, JSON.stringify({ owner: page, copy: false, own: [...own], unkept: [...unkept], live: true } satisfies Away));
 		else sessionStorage.removeItem(AWAY);
 	} catch {
 		/* no room there either: it lasts as long as the page */
