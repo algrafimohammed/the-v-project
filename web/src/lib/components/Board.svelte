@@ -61,6 +61,7 @@
 	import CanvasCard from './CanvasCard.svelte';
 	import EtymologyTree from './EtymologyTree.svelte';
 	import { formKey, isRootId, stepOfId, type EtyState } from '#lib/etymology.ts';
+	import { ads } from '#lib/ads.svelte.ts';
 	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings } from '#lib/settings.svelte.ts';
 	import { saved, type SavedItem, type SavedPreview } from '#lib/saved.svelte.ts';
 	import Gloss from './Gloss.svelte';
@@ -330,6 +331,15 @@
 		data && urlRead ? urlRefs.filter(valid).map((r) => (r.kind === 'a' ? { kind: 'a', id: r.id, l: targetOf(r) } : { kind: r.kind, id: r.id })) : []
 	);
 	const missing = $derived(!!data && urlRead && urlRefs.some((r) => !valid(r)));
+
+	// Ads show only beside words, and never beside one marked offensive (ads.ts). While other words are
+	// being read, what was said of the last ones holds.
+	const offends = (r: Ref) => (r.kind === 'c' ? meaningWords(r.id) : [entryOf(r)]).some((e) => e?.senses.some((s) => (r.kind !== 'c' || s.concept === r.id) && isHidden(s, OFFENSIVE)));
+	$effect(() => {
+		if (screen === 'canvas' || !data || (urlRefs.length && !urlRead)) return;
+		ads.words = !resolved.length ? 'none' : resolved.some(offends) ? 'offensive' : 'fine';
+	});
+	$effect(() => () => void (ads.words = 'none'));
 
 	/** Reads the words and meanings a set of circles needs; a word's language then downloads in the background. */
 	async function readRefs(refs: Ref[]) {

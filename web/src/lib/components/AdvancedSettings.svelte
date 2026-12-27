@@ -12,6 +12,9 @@
 	import MicHelp from './MicHelp.svelte';
 	import { fonts } from '#lib/fonts.svelte.ts';
 	import { fill } from '#lib/i18n.ts';
+	import { ads } from '#lib/ads.svelte.ts';
+	import { ADS_TEXT } from '#lib/i18n-ads.ts';
+	import AdsAbout from './AdsAbout.svelte';
 
 	const base = siteBase();
 
@@ -36,6 +39,7 @@
 	});
 	let tab = $state<Tab>('customization');
 	let dialog: HTMLDialogElement | undefined = $state();
+	let adsAbout: AdsAbout | undefined = $state();
 
 	export async function open() {
 		settings.load();
@@ -252,7 +256,19 @@
 			{:else}
 				<div class="grid">{#each OPTIONS.customization as o (o)}{@render option(o)}{/each}</div>
 				<h3 class="sect">{m.tabPreferences}</h3>
-				<div class="grid">{#each OPTIONS.preferences as o (o)}{@render option(o)}{/each}{@render slider('aiMarks')}</div>
+				<div class="grid">{#each OPTIONS.preferences as o (o)}{@render option(o)}{/each}{@render slider('aiMarks')}
+					{#if ads.ready}
+						<!-- Taking the yes back is as easy as giving it. -->
+						<div class="opt" class:on={ads.answer === 'yes'}>
+							<label class="name" for="set-ads">{ADS_TEXT[locale].setting}</label>
+							<p class="help" id="help-ads">{ADS_TEXT[locale].settingHelp}</p>
+							<p class="help"><button type="button" class="linkish" onclick={() => adsAbout?.show()}>{ADS_TEXT[locale].more}</button></p>
+							<div class="ends">
+								<input type="checkbox" role="switch" class="switch" id="set-ads" checked={ads.answer === 'yes'} onchange={(e) => ads.set(e.currentTarget.checked ? 'yes' : 'no')} aria-describedby="help-ads" />
+							</div>
+						</div>
+					{/if}
+				</div>
 				<h3 class="sect">{m.lookTitle}</h3>
 				<div class="grid">
 					{#each SLIDERS as k (k)}{@render slider(k)}{/each}
@@ -295,8 +311,19 @@
 		</div>
 	</div>
 </dialog>
+{#if ads.ready}<AdsAbout bind:this={adsAbout} {locale} />{/if}
 
 <style>
+	.linkish {
+		padding: 0.2rem 0;
+		border: 0;
+		background: none;
+		color: var(--link);
+		font: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
 	/* One size for every tab, so the window doesn't jump when the tab changes; a long tab scrolls inside. */
 	dialog {
 		width: min(60rem, calc(100vw - 2rem));
