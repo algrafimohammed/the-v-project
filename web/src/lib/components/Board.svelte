@@ -38,7 +38,7 @@
 	import { bubbleFor, closedText, flattenSized, groupMeanings, openZoom, opensAt, scaleSized, sizeBubble, type Member, type SizedBubble } from '#lib/bubbles.ts';
 	import { declutter, enlarge, freeSpot, laidOut, type LaidOut, LEAST_TEXT, leaveZoom, stayPut, pocketSize, pocketText, ringLayout, ringsAround, TEXT, zoomStep, zoomStepUp, type RingItem } from '#lib/rings.ts';
 	import { nowIds } from '#lib/ids.ts';
-	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
+	import { EXAMPLES, ADDS, PATHS, boardCheck, moveCheck, type Check, boardQuery, inOrder, parseBoard, refKey, rightOf, withWaiting, type Item, type Kind, type Ref, type Screen } from '#lib/board.ts';
 	import { cardIdParts, cardKey, cardZoom, cardSize, CardState, clearOfCards, roomy, type CardItem, type StepInfo } from '#lib/cards.svelte.ts';
 	import { prefs, addHref, type StoreKey } from '#lib/prefs.svelte.ts';
 	import { groupLabel, isHidden, keysInUse, lacksPicked, matchesPicked, prunePicked, senseTagsByGroup, tagLabel, TAG_GROUPS } from '#lib/tags.ts';
@@ -330,6 +330,8 @@
 		data && urlRead ? urlRefs.filter(valid).map((r) => (r.kind === 'a' ? { kind: 'a', id: r.id, l: targetOf(r) } : { kind: r.kind, id: r.id })) : []
 	);
 	const missing = $derived(!!data && urlRead && urlRefs.some((r) => !valid(r)));
+	/** The circles to keep: a word that couldn't be read (no connection, say) can't show, and still belongs to the canvas. */
+	const whole = (list: Ref[]) => withWaiting(list, urlRefs, (r) => !valid(r) && dictionary.mayCome(r.id));
 
 	/** Reads the words and meanings a set of circles needs; a word's language then downloads in the background. */
 	async function readRefs(refs: Ref[]) {
@@ -429,7 +431,7 @@
 		const ety = extras.find((x) => x.kind === 'ety' && x.ety);
 		const note = extras.find((x) => x.kind === 'note');
 		return {
-			query: boardQuery(circles),
+			query: boardQuery(whole(circles)),
 			layout: prefs.layout(store),
 			sig: current ?? snapshot(),
 			ety: ety?.ety ? $state.snapshot(ety.ety) : undefined,
@@ -618,10 +620,11 @@
 		prefs.remember(store, boardQuery(kept));
 	});
 
-	function setCircles(next: Item[]) {
+	/** `all`: also those that wait for their word go, as when the canvas is cleared. */
+	function setCircles(next: Item[], all = false) {
 		circles = inOrder(next);
 		save();
-		const q = addr(circles);
+		const q = addr(all ? [] : whole(circles));
 		card.close(false);
 		return goto(q || page.url.pathname, { reset: false });
 	}
@@ -1849,7 +1852,7 @@
 		const title = circles.map(circleName).filter(Boolean).join(' · ') || titles[screen];
 		save();
 		const sig = current ?? snapshot();
-		const item = saved.add({ type: screen === 'canvas' ? 'canvas' : 'diagram', title, screen, query: boardQuery(circles), layout: prefs.layout(store), sig, preview: previewOf() });
+		const item = saved.add({ type: screen === 'canvas' ? 'canvas' : 'diagram', title, screen, query: boardQuery(whole(circles)), layout: prefs.layout(store), sig, preview: previewOf() });
 		savedFrom = item.id;
 		savedSig = sig;
 		prefs.setJSON(`saved-sig:${store}`, { sig, id: item.id });
@@ -2115,7 +2118,7 @@
 		warn = '';
 		picked = new Set();
 		dropRare = false;
-		await setCircles([]);
+		await setCircles([], true);
 		notice = m.cleared;
 		await tick();
 		addBtn?.focus();
@@ -2928,7 +2931,7 @@
 		ev.preventDefault();
 		dismissHint(false);
 		if (!circles.length) prefs.markExample(screen, boardQuery(example));
-		await goto(addr([...circles, ...example]), { reset: false });
+		await goto(addr(whole([...circles, ...example])), { reset: false });
 		await tick();
 		document.querySelector<HTMLElement>('.plane')?.focus();
 	}

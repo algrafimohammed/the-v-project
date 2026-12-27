@@ -93,9 +93,9 @@
 	/** While the open item is being laid out again. */
 	let again = false;
 	let own: SavedItem | null = null;
-	function holdOpen(x: SavedItem) {
+	function holdOpen(x: SavedItem, from = contentOf(x)) {
 		saved.held = own = $state.snapshot(x) as SavedItem;
-		based = contentOf(x);
+		based = from;
 		try {
 			sessionStorage.setItem(BASED, based);
 		} catch {
@@ -133,9 +133,8 @@
 			const changed = reloaded && !!prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed;
 			// With nothing changed in it, it opens as it is saved now.
 			if (!reloaded || (was !== null && was !== contentOf(x) && !changed)) layOut(x);
-			holdOpen(x);
 			// Changed here before the reload, from what it held then: another tab may have saved it since.
-			if (changed && was !== null) based = was;
+			holdOpen(x, (changed && was) || undefined);
 			laidOut = x.id;
 		});
 	});
@@ -189,6 +188,8 @@
 	/** Where to go once that is answered, worked out from the item as the answer leaves it. */
 	let pending: (() => string) | null = null;
 	let leaving = false;
+	/** Counts how often the question was closed: an answer that was still waiting then no longer counts. */
+	let closed = 0;
 	const listHref = () => `${base}/${locale}/saved/`;
 	beforeNavigate((nav) => {
 		if (nav.to?.url.pathname !== page.url.pathname) saved.twice = '';
@@ -205,7 +206,9 @@
 	async function leave(choice: 'keep' | 'discard') {
 		if (choice === 'keep') {
 			// Asked right after a reload, there may be nothing on the canvas to keep yet: the question stays until there is.
+			const [asked, item] = [closed, openId];
 			if (board && !(await board.whenBack())) return;
+			if (asked !== closed || !ask?.open || openId !== item) return;
 			keepChanges();
 		}
 		ask?.close();
@@ -383,7 +386,7 @@
 		</div>{/if}
 		<p class="ed-title"><span class="sr-only">{m.savedEditing}: </span><bdi lang={openItem.lang} dir="auto">{openItem.title}</bdi></p>
 	</div>
-	<dialog bind:this={ask} class="ask" aria-labelledby="ask-title" {dir}>
+	<dialog bind:this={ask} class="ask" onclose={() => closed++} aria-labelledby="ask-title" {dir}>
 		<h2 id="ask-title">{m.savedAskTitle}</h2>
 		<p>{fill(m.savedAskText, { a: openItem.title })}</p>
 		<div class="ask-actions">

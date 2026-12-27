@@ -633,6 +633,13 @@ class Dictionary {
 		this.complete.add(entry.id);
 	}
 
+	/** Words and meanings that couldn't be read: no connection, say. One the data doesn't have isn't among them. */
+	private unread = new Set<string>();
+	/** Whether a word or a meaning may still come: it couldn't be read, which doesn't say that there is none. */
+	mayCome(id: string): boolean {
+		return this.unread.has(id) || this.unread.has(this.ownerOf(id) ?? '');
+	}
+
 	/** Reads whole words (meanings, glosses and the words that share each meaning). */
 	async ensureEntries(ids: string[]): Promise<void> {
 		const todo = [...new Set(ids)].filter((id) => !this.complete.has(id) && (LOCALES as readonly string[]).includes(langOf(id)));
@@ -655,7 +662,12 @@ class Dictionary {
 					return ids.filter((id) => !found[id]);
 				};
 				const fromSite = async (ids: string[]) => {
-					const got = await Promise.all(ids.map((id) => this.bucket<WordRecord>(lang, 'eb', id).then((rec) => (rec ? (this.addRecord(id, rec), true) : false))));
+					const got = await Promise.all(
+						ids.map((id) => {
+							this.unread.delete(id);
+							return this.bucket<WordRecord>(lang, 'eb', id, () => this.unread.add(id)).then((rec) => (rec ? (this.addRecord(id, rec), true) : false));
+						})
+					);
 					return ids.filter((_, i) => !got[i]);
 				};
 				if (!this.hasDb(lang)) await fromSite(list);
@@ -742,6 +754,10 @@ class Dictionary {
 				this.byConcept.set(id, holders);
 				if (!failed) this.listed.add(id);
 			}
+		}
+		for (const id of asked) {
+			if (failed && !this.concepts[id]) this.unread.add(id);
+			else this.unread.delete(id);
 		}
 		if (epoch !== this.epoch) {
 			for (const id of asked) {

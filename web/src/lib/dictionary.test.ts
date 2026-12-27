@@ -18,7 +18,7 @@ beforeEach(() => {
 	site = {};
 	asked.length = 0;
 	answers = {};
-	for (const k of ['entries', 'byConcept', 'complete', 'listed', 'outdated']) d[k].clear();
+	for (const k of ['entries', 'byConcept', 'complete', 'listed', 'outdated', 'unread']) d[k].clear();
 	d.concepts = {};
 	d.buckets.clear?.();
 	d.buckets = new (d.buckets.constructor as new (n: number) => unknown)(150);
@@ -48,6 +48,15 @@ describe('the words the app knows', () => {
 		site['/xb/'] = { 'en:eye': [{ id: 1, t: 'An eye.' }] };
 		expect(await dictionary.examples(e)).toHaveLength(1);
 		expect(await dictionary.examples({ ...e, id: 'en:other' })).toEqual([]);
+	});
+
+	it('tells a word or a meaning that could not be read from one there is not', async () => {
+		await Promise.all([dictionary.ensureEntries(['en:eye', 'en:none']), dictionary.ensureConcepts(['c9'])]);
+		expect(['en:eye', 'en:none', 'c9', 'en:eye|noun|1'].map((id) => dictionary.mayCome(id))).toEqual([true, true, true, true]);
+		site['/eb/'] = { 'en:eye': record('c1', 'the organ') };
+		site['/cb/'] = {};
+		await Promise.all([dictionary.ensureEntries(['en:eye', 'en:none']), dictionary.ensureConcepts(['c9'])]);
+		expect(['en:eye', 'en:none', 'c9', 'en:eye|noun|1'].map((id) => dictionary.mayCome(id))).toEqual([false, false, false, false]);
 	});
 
 	it('finds the words of a newer version of the site when its own files are gone', async () => {

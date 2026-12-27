@@ -5,10 +5,14 @@
  * setting lasts as long as the page.
  *
  * A setting is in the bigger store only while localStorage couldn't take it, so the one there is the newer.
+ * It may be left there all the same (it couldn't be taken off, or another page is just doing so), so each
+ * says when it was set, and localStorage when it took one of them back: the later of the two counts.
  */
 import { deviceStore } from './device-db';
 
-type Kept = { key: string; value: string };
+type Kept = { key: string; value: string; at?: number };
+/** When localStorage last took a setting that is, or may be, in the bigger store. */
+const TAKEN = 'settings-taken';
 const store = deviceStore('settings', 'kept', 'key');
 const CHANNEL = 'settings-kept';
 
@@ -16,6 +20,10 @@ const CHANNEL = 'settings-kept';
 const held = new Map<string, string>();
 /** Settings changed since this page opened, here or in another tab: the bigger store may still have an older one. */
 const newer = new Set<string>();
+/** Settings that neither place has taken: when each was set, and what localStorage had of it then. */
+const loose = new Map<string, { at: number; under: string | null }>();
+/** When a setting was last changed, as far as this page knows. */
+let last = 0;
 const listeners = new Set<(key: string) => void>();
 let channel: BroadcastChannel | null = null;
 let opened = false;
@@ -38,31 +46,52 @@ function note(key: string, value: string | null) {
 	if (value === null) held.delete(key);
 	else held.set(key, value);
 }
-const tell = (key: string) => listeners.forEach((l) => l(key));
-
-export function readSetting(key: string): string | null {
-	if (held.has(key)) return held.get(key)!;
+function taken(): Record<string, number> {
+	try {
+		return JSON.parse(localStorage.getItem(TAKEN) ?? '{}') as Record<string, number>;
+	} catch {
+		return {};
+	}
+}
+const inLocal = (key: string) => {
 	try {
 		return localStorage.getItem(key);
 	} catch {
 		return null;
 	}
+};
+const tell = (key: string) => listeners.forEach((l) => l(key));
+
+export function readSetting(key: string): string | null {
+	return held.get(key) ?? inLocal(key);
 }
 
 /** Keeps a setting; null forgets it. */
 export function keepSetting(key: string, value: string | null) {
-	const was = held.has(key);
+	const alone = known && !held.has(key);
+	const at = (last = Math.max(Date.now(), last + 1, (taken()[key] ?? 0) + 1));
 	let kept = true;
 	try {
 		if (value === null) localStorage.removeItem(key);
 		else localStorage.setItem(key, value);
+		if (!alone) localStorage.setItem(TAKEN, JSON.stringify({ ...taken(), [key]: at }));
 	} catch {
 		kept = false;
 	}
 	note(key, kept ? null : value);
-	if (kept && !was && known) return;
-	channel?.postMessage({ key, value: kept ? null : value });
-	writing = writing.then(() => (kept || value === null ? store('readwrite', (s) => s.delete(key)) : store('readwrite', (s) => s.put({ key, value } satisfies Kept)))).catch(() => {});
+	loose.delete(key);
+	if (kept && alone) return;
+	channel?.postMessage({ key, value: kept ? null : value, at });
+	if (kept || value === null) {
+		writing = writing.then(() => store('readwrite', (s) => s.delete(key))).catch(() => {});
+		return;
+	}
+	const now = { at, under: inLocal(key) };
+	loose.set(key, now);
+	writing = writing
+		.then(() => store('readwrite', (s) => s.put({ key, value, at } satisfies Kept)))
+		.then(() => loose.get(key) === now && loose.delete(key))
+		.catch(() => {});
 }
 
 /** Hears of settings that come from the bigger store, or from another tab that has no room for them either. */
@@ -79,16 +108,27 @@ export function watchSettings(listener: (key: string) => void) {
 
 async function open() {
 	newer.clear();
+	known = false;
 	if (typeof BroadcastChannel !== 'undefined') {
 		channel = new BroadcastChannel(CHANNEL);
-		channel.onmessage = ({ data }: MessageEvent<{ key: string; value: string | null }>) => {
+		channel.onmessage = ({ data }: MessageEvent<{ key: string; value: string | null; at?: number }>) => {
+			last = Math.max(last, data.at ?? 0);
+			loose.delete(data.key);
 			note(data.key, data.value);
 			tell(data.key);
 		};
 	}
-	const all = await store<Kept[]>('readonly', (s) => s.getAll()).catch(() => null);
-	known = true;
-	if (!all) return;
+	const got = await store<Kept[]>('readonly', (s) => s.getAll()).catch(() => null);
+	if (!got) return;
+	const took = taken();
+	last = Math.max(last, ...got.map((x) => x.at ?? 0));
+	const all = got.filter((x) => (x.at ?? 0) > (took[x.key] ?? -1));
+	known = all.length === got.length;
+	// What neither place took is only here, and stays unless another tab has set it since.
+	for (const [key, { at, under }] of [...loose]) {
+		if ((took[key] ?? 0) > at || inLocal(key) !== under || all.some((x) => x.key === key && (x.at ?? 0) > at)) loose.delete(key);
+		else if (!newer.has(key)) keepSetting(key, held.get(key)!);
+	}
 	const changed = new Set([...held.keys(), ...all.map((x) => x.key)].filter((k) => !newer.has(k)));
 	for (const k of changed) held.delete(k);
 	for (const { key, value } of all) if (changed.has(key)) held.set(key, value);
