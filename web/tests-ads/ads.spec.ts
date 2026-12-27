@@ -141,9 +141,8 @@ test('after a yes the next page has the ad under the canvas, and the app works a
 	expect(asked.filter((u) => u.includes('adsbygoogle.js'))).toEqual(['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000']);
 	// The dictionary still opens in its worker, and a word added doesn't bring another ad.
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /العربية/ }).click();
-	await page.getByRole('combobox', { name: 'Search in Arabic' }).fill('عين');
-	await page.getByRole('option').first().click();
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('عين');
+	await page.getByRole('option', { name: /عين/ }).first().click();
 	await expect(page.locator('.bigword')).toHaveCount(3);
 	expect(asked.filter((u) => u.includes('ad.html'))).toHaveLength(1);
 	expect(refused).toEqual([]);
