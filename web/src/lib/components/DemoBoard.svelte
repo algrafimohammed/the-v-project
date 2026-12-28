@@ -81,7 +81,10 @@
 	/* ---- The view: as many canvas units as keep text readable, and closer when it is zoomed ---- */
 	let width = $state(0);
 	const narrow = $derived(width > 0 && width < 480);
-	const tall = $derived(narrow ? Math.max(height, 470) : height);
+	/** On a phone, room under the circles for the sign that says this works, so that it covers none of them. */
+	const foot = $derived(narrow && words.length > 1 ? 50 : 0);
+	const tall = $derived((narrow ? Math.max(height, 470) : height) + foot);
+	const midY = $derived((tall - foot) / 2);
 	let close = $state<{ x: number; y: number; k: number } | null>(null);
 	/** What it holds at first, with room for the heads on the edges: all of it is in view, and it stays so. */
 	const box0 = $derived.by(() => {
@@ -96,12 +99,12 @@
 		}
 		return words.length ? b : { x0: -200, y0: -200, x1: 200, y1: 200 };
 	});
-	const BASE = $derived(Math.min(0.86, (width - 12) / (box0.x1 - box0.x0), (tall - 12) / (box0.y1 - box0.y0)));
+	const BASE = $derived(Math.min(0.86, (width - 12) / (box0.x1 - box0.x0), (tall - foot - 12) / (box0.y1 - box0.y0)));
 	const mid0 = $derived({ x: (box0.x0 + box0.x1) / 2, y: (box0.y0 + box0.y1) / 2 });
 	const near = $derived(close ?? { ...mid0, k: 1 });
 	const k = $derived(BASE * near.k);
 	const size = $derived({ w: width / BASE, h: tall / BASE });
-	const shift = $derived(`translate(${width / 2 - near.x * k}px, ${tall / 2 - near.y * k}px) scale(${k})`);
+	const shift = $derived(`translate(${width / 2 - near.x * k}px, ${midY - near.y * k}px) scale(${k})`);
 	const place = (p: { x: number; y: number }) => (narrow ? { x: p.y, y: p.x } : p);
 
 	/* ---- The circles ---- */
@@ -279,7 +282,7 @@
 			live = { uid: drag.uid, ...within(from.x + (ev.clientX - drag.x) / k, from.y + (ev.clientY - drag.y) / k), r: from.r };
 		} else if (frame) {
 			const b = frame.getBoundingClientRect();
-			const at = { x: (ev.clientX - b.left - width / 2) / k + near.x, y: (ev.clientY - b.top - tall / 2) / k + near.y };
+			const at = { x: (ev.clientX - b.left - width / 2) / k + near.x, y: (ev.clientY - b.top - midY) / k + near.y };
 			const [lo, hi] = radiusRange(from, settled.filter((o) => o.uid !== from.uid));
 			live = { uid: drag.uid, x: from.x, y: from.y, r: Math.min(hi, wordOf(drag.uid).r * 1.35, Math.max(lo, wordOf(drag.uid).r * 0.7, Math.hypot(at.x - from.x, at.y - from.y))) };
 		}
@@ -357,7 +360,7 @@
 			}
 			if (p === 'knob') {
 				const h = onEdge(c, c.head + 2.35);
-				return { x: h.x + Math.cos(c.head + 2.35) * 42, y: h.y + Math.sin(c.head + 2.35) * 42, at: { x: h.x, y: h.y, w: 40, h: 40, round: true } };
+				return { x: h.x + Math.cos(c.head + 2.35) * 54, y: h.y + Math.sin(c.head + 2.35) * 54, at: { x: h.x, y: h.y, w: 40, h: 40, round: true } };
 			}
 			if (p === 'shared') {
 				const g = model.groups.find((x) => x.uids.length > 1);
@@ -409,7 +412,7 @@
 		card = null;
 		if (!onspot || !frame || !down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 6) return;
 		const b = frame.getBoundingClientRect();
-		const at = place({ x: (ev.clientX - b.left - width / 2) / k + near.x, y: (ev.clientY - b.top - tall / 2) / k + near.y });
+		const at = place({ x: (ev.clientX - b.left - width / 2) / k + near.x, y: (ev.clientY - b.top - midY) / k + near.y });
 		touched = true;
 		onspot(at);
 	}
@@ -425,7 +428,7 @@
 		down = { x: ev.clientX, y: ev.clientY };
 		if (!frame) return;
 		const b = frame.getBoundingClientRect();
-		const p = { x: (ev.clientX - b.left - width / 2) / k + near.x, y: (ev.clientY - b.top - tall / 2) / k + near.y };
+		const p = { x: (ev.clientX - b.left - width / 2) / k + near.x, y: (ev.clientY - b.top - midY) / k + near.y };
 		const hit = now.find((c) => Math.hypot(p.x - c.x, p.y - c.y) < c.r + 10);
 		if (hit && !(ev.target as Element).closest('.over')) onact('pick', hit.uid);
 	}
