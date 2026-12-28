@@ -490,6 +490,7 @@ test.describe('settings and canvases', () => {
 		await a.goto('/en/about/');
 		await settle(a);
 		const dialog = async (page: Page) => {
+			await settle(page);           // right after a reload, the menu is not ready to be looked for or pressed
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			return page.getByRole('dialog');
@@ -537,6 +538,7 @@ test.describe('settings and canvases', () => {
 			}, option);
 		const dialog = async (page: Page) => {
 			await page.bringToFront();
+			await settle(page);
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			return page.getByRole('dialog');
