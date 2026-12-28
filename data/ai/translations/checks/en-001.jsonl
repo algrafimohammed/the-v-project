@@ -312,3 +312,22 @@
 {"key":"944d75b2e144328d","lang":"en","gloss":"the pot boiled and its boiling intensified, and it made a sound","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-28","version":"2","sig":"e77d31cb"}
 {"key":"f134368e5bccea71","lang":"en","gloss":"to light it","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-28","version":"2","sig":"e77d31cb"}
 {"key":"831be6b8744b0114","lang":"en","gloss":"to move something vigorously, like shaking it","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"5bf51059"}
+{"key":"7c9ed23fa5f270b1","lang":"en","gloss":"tar","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-28","version":"2","sig":"6bae3d5f"}
+{"key":"2e6cdc772d635a11","lang":"en","gloss":"vices or addiction to alcohol","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-28","version":"2","sig":"1b7bfa80"}
+{"key":"eaa19824f918cb35","lang":"en","gloss":"beverages","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-28","version":"2","sig":"1b7bfa80"}
+{"key":"aee791469b011764","lang":"en","gloss":"fashionable","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-28","version":"2","sig":"9a19768a"}
+{"key":"11da8e6795856b84","lang":"en","gloss":"magic","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-28","version":"2","sig":"9a19768a"}
+{"key":"ee4514a0943cc549","lang":"en","gloss":"desire, wish","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-28","version":"2","sig":"6bae3d5f"}
+{"key":"430eab50fa2cdbc7","lang":"en","gloss":"bewitched","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-28","version":"2","sig":"9a19768a"}
+{"key":"f1dceddb613e6dc0","lang":"en","gloss":"obedient","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"79aed6ef1305539b","lang":"en","gloss":"sheep's newborn","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"e0238b6a551dc0fe","lang":"en","gloss":"faun","ok":false,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309","problem":"other","reason":"faun is not fawn","better":"fawn"}
+{"key":"77cbf35dd804cbfe","lang":"en","gloss":"lamb","ok":false,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309","problem":"other","reason":"lamb is not pregnancy","better":"pregnancy"}
+{"key":"eb5b470b6779de46","lang":"en","gloss":"expression of astonishment for something considered indeed absurd","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"67dbfaccced065e2","lang":"en","gloss":"bastard","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"9b9990a98bdea28f","lang":"en","gloss":"illegitimate child","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"3bfb6b28a1660bdf","lang":"en","gloss":"roaring","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"e5c6b4b9d9ec9784","lang":"en","gloss":"wind","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"369b939ef8fc8383","lang":"en","gloss":"in company with","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"b37dcb061e82cf81","lang":"en","gloss":"warships, a collection of vessels","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
+{"key":"881cfbb69abb468b","lang":"en","gloss":"hole, breach","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","version":"2","sig":"fb94e309"}
