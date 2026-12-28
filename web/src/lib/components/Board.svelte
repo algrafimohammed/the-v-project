@@ -1605,7 +1605,7 @@
 		// A new tree grows for a moment; the view keeps taking it in until then.
 		if (uid === growingEty && performance.now() < growingUntil) {
 			// Alone on the canvas and larger than the view, all of it is shown.
-			if (extras.length === 1 && !circles.length && stage && (w * view.k > stage.clientWidth || h * view.k > stage.clientHeight - 80)) tick().then(() => plane?.fit());
+			if (extras.length === 1 && !circles.length && untrack(() => stageSize.w > 0 && (w * view.k > stageSize.w || h * view.k > stageSize.h - 80))) tick().then(() => plane?.fit());
 			else showNew(uid);
 		}
 	}
