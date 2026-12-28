@@ -1,5 +1,6 @@
 """The review's jobs follow one another by themselves, and AI-written meanings show only when a second model accepts them."""
 import json
+import threading
 import time
 from collections import Counter
 
@@ -322,3 +323,48 @@ def test_a_language_only_a_rarer_word_lacks_is_asked_for(monkeypatch):
     words = ai_queue.read_words(5)
     assert [(u.key, u.targets) for u in words.rest] == [(both.key, ["it"]), (other.key, ["it"])]
     assert both.targets == ["ar", "it", "fa"]
+
+
+def test_a_run_ends_without_an_answer_that_never_comes(linked, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(ai_queue, "LATE_MINUTES", 0.005)
+    never = threading.Event()
+    light = _named("gemini-light", "gemini")
+    monkeypatch.setattr(light, "_ask", lambda *a, **k: never.wait(20))
+    said, began = [], time.monotonic()
+    index = ai_review.Index(linked)
+    ai_queue.work(ai_queue.Models([(light, ai_translate.LIGHT)]), ai_queue.Words([_unit("top gloss")]), index,
+                  ai_queue.Settings(["ar", "it", "fa", "en"], tmp_path, pause=0.01, max_minutes=0.01), linked_dir=linked, log=said.append)
+    never.set()
+    assert time.monotonic() - began < 10 and any("ends without it" in s for s in said)
+
+
+def test_a_checker_for_rarer_words_never_sees_a_top_word(linked, tmp_path):  # noqa: F811
+    from dataclasses import replace
+    top, rest = [_unit(f"top gloss {n}") for n in range(30)], [_unit(f"other gloss {n}") for n in range(30)]
+    light = _named("gemini-light", "gemini")
+    for u in top[:15]:                                    # a rarer word with a top word's gloss, lacking one more language
+        assert len(u.targets) > 1
+    words = ai_queue.Words([replace(u, targets=u.targets[1:]) for u in top[:15]] + top[15:],
+                           [replace(u, targets=u.targets[:1]) for u in top[:15]] + rest)
+    rare, main = _named("rare"), _named("main")
+    rare.rarer_words_only = rare.translations_only = True
+    for m in (rare, main):                                # slow enough that both get a share
+        ask = m._ask
+        m._ask = lambda *a, ask=ask, **k: (time.sleep(0.02), ask(*a, **k))[1]
+    res = _work(linked, tmp_path, ai_queue.Models([(light, ai_translate.LIGHT)], [], None, _pool(main, rare)), words, check_batch=2)
+    by: dict[str, set] = {}
+    for p in (tmp_path / "translations" / "checks").glob("*.jsonl"):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            by.setdefault(r["model"], set()).add(r["key"])
+    assert by["rare"] and not by["rare"] & {u.key for u in top}
+    assert by["main"] >= {u.key for u in top}
+    assert not any(res.waiting.values())
+
+    # With nobody else to ask, the top words wait, and the run still ends.
+    alone = _named("rare")
+    alone.rarer_words_only = alone.translations_only = True
+    _work(linked, tmp_path / "alone", ai_queue.Models([(_named("gemini-light", "gemini"), ai_translate.LIGHT)], [], None, alone), words)
+    seen = [json.loads(line)["key"] for p in (tmp_path / "alone" / "translations" / "checks").glob("*.jsonl")
+            for line in p.read_text(encoding="utf-8").splitlines()]
+    assert seen and set(seen) == {u.key for u in rest}

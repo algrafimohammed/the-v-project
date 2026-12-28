@@ -3,9 +3,9 @@ name: ai-review
 # Two-model AI review of the meanings the dictionaries left unlinked (see data/ai/README.md).
 # Needs the repository secret GEMINI_API_KEY for the first vote, and for the second vote at least
 # one of: CLOUDFLARE_ACCOUNT_ID with CLOUDFLARE_API_TOKEN (Workers AI), GROQ_API_KEY (Groq),
-# OPENROUTER_API_KEY (OpenRouter). A checker without its secret is skipped; with none at all it
-# does nothing and succeeds. The repository variable SECOND_CHECKERS sets their order and caps;
-# TRANSLATION_CHECKERS (default all three) sets which of them check Gemini's translations first.
+# OPENROUTER_API_KEY (OpenRouter). ZAI_API_KEY (Z.ai) adds a checker of translations, for the words past
+# the top 3,000 only. A checker without its secret is skipped; with none at all it does nothing and succeeds. The repository variable SECOND_CHECKERS sets their order and caps;
+# TRANSLATION_CHECKERS (default all of them) sets which of them check Gemini's translations first.
 #
 # - Run it by hand from the Actions tab ("Run workflow"), e.g. with a small limit to test.
 # - The contributions Worker will start it with a repository_dispatch of type "review-entries"
@@ -88,11 +88,13 @@ jobs:
         working-directory: pipeline
         timeout-minutes: 310
         env:
+          PYTHONUNBUFFERED: "1"      # so a run that is cut off still shows what it was doing
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
           # Optional repository variables (Settings > Secrets and variables > Actions > Variables)
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_RPM: ${{ vars.GEMINI_RPM }}
@@ -113,6 +115,7 @@ jobs:
           GROQ_REQUESTS: ${{ vars.GROQ_REQUESTS }}
           GROQ_BATCH: ${{ vars.GROQ_BATCH }}
           OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+          ZAI_MODELS: ${{ vars.ZAI_MODELS }}
           OPENROUTER_REQUESTS: ${{ vars.OPENROUTER_REQUESTS }}
           LIMIT: ${{ inputs.limit || '0' }}
           LANGS: ${{ inputs.langs || 'ar fa it en' }}

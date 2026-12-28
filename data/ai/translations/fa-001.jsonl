@@ -626,3 +626,70 @@
 {"key":"dd751bf36056ed2f","from":"fa","text":"ذوق، شوق","lang":"ar","gloss":"ذوق، شوق.","before":"شوق، حماس","hands":["gemini-3.1-flash-lite","openrouter/nvidia/nemotron-3.5-super-vl:free"],"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","sig":"7a95c34b"}
 {"key":"dd751bf36056ed2f","from":"fa","text":"ذوق، شوق","lang":"en","gloss":"taste, zeal.","before":"zeal, enthusiasm","hands":["gemini-3.1-flash-lite","openrouter/nvidia/nemotron-3.5-super-vl:free"],"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","sig":"7a95c34b"}
 {"key":"dd751bf36056ed2f","from":"fa","text":"ذوق، شوق","lang":"it","gloss":"gusto, entusiasmo.","before":"entusiasmo, fervore","hands":["gemini-3.1-flash-lite","openrouter/nvidia/nemotron-3.5-super-vl:free"],"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-26","sig":"7a95c34b"}
+{"key":"79aed6ef1305539b","from":"fa","text":"نوزاد گوسفند","lang":"ar","gloss":"صغير الضأن المولود","before":"صغير الضأن","hands":["gemini-flash-lite-latest","openrouter/nvidia/nemotron-3.5-super-vl:free"],"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-28","sig":"8f312333"}
+{"key":"5f699ab51e03f246","from":"fa","text":"باقی ماندهٔ میوه و هر چیز دیگری پس از فشردن و گرفتن آبش","lang":"ar","gloss":"بقايا الفاكهة وأي شيء آخر بعد عصرها واستخراج مائها","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"5f699ab51e03f246","from":"fa","text":"باقی ماندهٔ میوه و هر چیز دیگری پس از فشردن و گرفتن آبش","lang":"en","gloss":"residue of fruit and anything else after pressing and extracting its juice","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"5f699ab51e03f246","from":"fa","text":"باقی ماندهٔ میوه و هر چیز دیگری پس از فشردن و گرفتن آبش","lang":"it","gloss":"residuo della frutta e di qualsiasi altra cosa dopo la spremitura e l'estrazione del succo","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"7f0b01ae639bc939","from":"fa","text":"قیم","lang":"ar","gloss":"وصي","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"7f0b01ae639bc939","from":"fa","text":"قیم","lang":"en","gloss":"guardian","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"7f0b01ae639bc939","from":"fa","text":"قیم","lang":"it","gloss":"tutore","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"a91ab5432759c37e","from":"fa","text":"بزرگ","lang":"ar","gloss":"كبير","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"a91ab5432759c37e","from":"fa","text":"بزرگ","lang":"en","gloss":"chief","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"a91ab5432759c37e","from":"fa","text":"بزرگ","lang":"it","gloss":"capo","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"d1d135354af456cb","from":"fa","text":"راعی","lang":"ar","gloss":"راع","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"d1d135354af456cb","from":"fa","text":"راعی","lang":"en","gloss":"guardian","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"d1d135354af456cb","from":"fa","text":"راعی","lang":"it","gloss":"custode","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"7c3c9848913fe4f0","from":"fa","text":"خر و گاو جوان","lang":"ar","gloss":"حمار وبقرة فتيان","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"7c3c9848913fe4f0","from":"fa","text":"خر و گاو جوان","lang":"en","gloss":"young donkey and cow","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"7c3c9848913fe4f0","from":"fa","text":"خر و گاو جوان","lang":"it","gloss":"giovane asino e mucca","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"1614da0ffba76876","from":"fa","text":"احتراق","lang":"ar","gloss":"احتراق","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"1614da0ffba76876","from":"fa","text":"احتراق","lang":"en","gloss":"combustion","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"1614da0ffba76876","from":"fa","text":"احتراق","lang":"it","gloss":"combustione","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"6f6b9fca0a456755","from":"fa","text":"باختن","pos":"noun","lang":"ar","gloss":"خسر","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"6f6b9fca0a456755","from":"fa","text":"باختن","pos":"noun","lang":"en","gloss":"to lose","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"6f6b9fca0a456755","from":"fa","text":"باختن","pos":"noun","lang":"it","gloss":"perdere","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"81bcc83c714cba90","from":"fa","text":"حرق","lang":"ar","gloss":"حرق","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"81bcc83c714cba90","from":"fa","text":"حرق","lang":"en","gloss":"burning","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"81bcc83c714cba90","from":"fa","text":"حرق","lang":"it","gloss":"combustione","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"b5ec56c4a2f06acf","from":"fa","text":"آتش‌گرفتن","lang":"ar","gloss":"اشتعل","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"b5ec56c4a2f06acf","from":"fa","text":"آتش‌گرفتن","lang":"en","gloss":"to catch fire","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"b5ec56c4a2f06acf","from":"fa","text":"آتش‌گرفتن","lang":"it","gloss":"prendere fuoco","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"920d807dbcf26f77","from":"fa","text":"دیوانه","lang":"ar","gloss":"مجنون","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"920d807dbcf26f77","from":"fa","text":"دیوانه","lang":"en","gloss":"insane, mad","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"920d807dbcf26f77","from":"fa","text":"دیوانه","lang":"it","gloss":"matto, pazzo","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"c85c6f9717f84bcd","from":"fa","text":"خو","lang":"ar","gloss":"خُلق، طبع","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"c85c6f9717f84bcd","from":"fa","text":"خو","lang":"en","gloss":"disposition, habit, temper","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"c85c6f9717f84bcd","from":"fa","text":"خو","lang":"it","gloss":"indole, abitudine, temperamento","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"e8a1bbdae3f39c8a","from":"fa","text":"استفراغ","lang":"ar","gloss":"قيء، إفراغ","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"e8a1bbdae3f39c8a","from":"fa","text":"استفراغ","lang":"en","gloss":"vomit, vomiting","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"e8a1bbdae3f39c8a","from":"fa","text":"استفراغ","lang":"it","gloss":"vomito","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"502943f1e032c6a1","from":"fa","text":"بمورد","lang":"ar","gloss":"في محله، مناسب","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"502943f1e032c6a1","from":"fa","text":"بمورد","lang":"en","gloss":"appropriate, timely","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"502943f1e032c6a1","from":"fa","text":"بمورد","lang":"it","gloss":"opportuno, appropriato","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"ff3045eacae6d5f9","from":"fa","text":"بانگ، فریاد","lang":"ar","gloss":"صرخة، صيحة","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"ff3045eacae6d5f9","from":"fa","text":"بانگ، فریاد","lang":"en","gloss":"clamour, cry, shout","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"ff3045eacae6d5f9","from":"fa","text":"بانگ، فریاد","lang":"it","gloss":"grido, clamore","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"5f9198b7486d05e9","from":"fa","text":"خم قیراندود که بزرگتر از سبو باشد","lang":"ar","gloss":"دن، جرة كبيرة مطلية بالقطران أكبر من الصراحية","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"5f9198b7486d05e9","from":"fa","text":"خم قیراندود که بزرگتر از سبو باشد","lang":"en","gloss":"a pitch-coated wine jar larger than a jug","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"5f9198b7486d05e9","from":"fa","text":"خم قیراندود که بزرگتر از سبو باشد","lang":"it","gloss":"un vaso da vino intriso di catrame, più grande di una brocca","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"ee59c22dc9aa90df","from":"fa","text":"سرکه","lang":"ar","gloss":"خلّ","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"ee59c22dc9aa90df","from":"fa","text":"سرکه","lang":"en","gloss":"vinegar","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"ee59c22dc9aa90df","from":"fa","text":"سرکه","lang":"it","gloss":"aceto","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"0cfe5ffc02f13a09","from":"fa","text":"زنی که کارهایش بی نظم و ترتیب باشد","lang":"ar","gloss":"امرأة أعمالها غير مرتبة ولا منظمة","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"0cfe5ffc02f13a09","from":"fa","text":"زنی که کارهایش بی نظم و ترتیب باشد","lang":"en","gloss":"a woman whose work or actions are untidy and disorganized","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"0cfe5ffc02f13a09","from":"fa","text":"زنی که کارهایش بی نظم و ترتیب باشد","lang":"it","gloss":"donna le cui azioni sono disordinate e senza regola","model":"gemini-3.6-flash","date":"2026-12-28","sig":"7a99b23d"}
+{"key":"3ad6db16a194d6f8","from":"fa","text":"باعث","lang":"ar","gloss":"مسبّب","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"3ad6db16a194d6f8","from":"fa","text":"باعث","lang":"en","gloss":"causing","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"3ad6db16a194d6f8","from":"fa","text":"باعث","lang":"it","gloss":"causante","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"edc745c9d9679e7c","from":"fa","text":"وسیله‌ساز","lang":"ar","gloss":"مُهيِّئ الوسائل","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"edc745c9d9679e7c","from":"fa","text":"وسیله‌ساز","lang":"en","gloss":"providing the means","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"edc745c9d9679e7c","from":"fa","text":"وسیله‌ساز","lang":"it","gloss":"che fornisce i mezzi","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"1cf3290f6ce4dbc6","from":"fa","text":"فال نیک، خوش یُمن","lang":"ar","gloss":"فأل حسن، ميمون","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"1cf3290f6ce4dbc6","from":"fa","text":"فال نیک، خوش یُمن","lang":"en","gloss":"good omen, auspicious","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"1cf3290f6ce4dbc6","from":"fa","text":"فال نیک، خوش یُمن","lang":"it","gloss":"buon auspicio, di buon augurio","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"e2947168096a1bab","from":"fa","text":"نژاد مردم آلمان یا هر یک از مردم آن","lang":"ar","gloss":"عرق الشعب الألماني أو أي واحد من أفراده","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"e2947168096a1bab","from":"fa","text":"نژاد مردم آلمان یا هر یک از مردم آن","lang":"en","gloss":"the race of the German people or any one of its people","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"e2947168096a1bab","from":"fa","text":"نژاد مردم آلمان یا هر یک از مردم آن","lang":"it","gloss":"la razza del popolo tedesco o uno qualsiasi dei suoi membri","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"559f3976317e32ab","from":"fa","text":"شهر هرات","lang":"ar","gloss":"مدينة هرات","model":"gemini-4-hydrogen","date":"2026-12-28","sig":"0d2c387d"}
+{"key":"559f3976317e32ab","from":"fa","text":"شهر هرات","lang":"en","gloss":"city of Herat","model":"gemini-4-hydrogen","date":"2026-12-28","sig":"0d2c387d"}
+{"key":"559f3976317e32ab","from":"fa","text":"شهر هرات","lang":"it","gloss":"città di Herat","model":"gemini-4-hydrogen","date":"2026-12-28","sig":"0d2c387d"}

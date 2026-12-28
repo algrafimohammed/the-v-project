@@ -11811,3 +11811,4 @@
 {"key":"78bf6f9030cf19ca","sense":"ar:تحرف|verb|84c55e3d","pick":"wk_7103005569da","reason":"digress means deviate","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-24","carried_from":"b261b66f8b56cfcb"}
 {"key":"63abb80f875740bd","sense":"ar:تماسك|verb|8ded69fc","pick":"wk_d72356b1b411","reason":"means to join closely together","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-24","carried_from":"776f2d768ca33af7"}
 {"key":"8a93cf6c2867f71a","sense":"ar:ثخن|verb|586d0a20","pick":"wk_011002ef9dbd","reason":"means become hard","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-24","carried_from":"8e076166105422c9"}
+{"key":"d449b8ab4443884d","sense":"ar:استرجع|verb|c26df8a6","pick":"wk_9358af4feeeb","reason":"Both mean to beg or beseech.","model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-19","carried_from":"a2f4c7a095de8cc1"}

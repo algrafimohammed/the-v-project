@@ -21,7 +21,7 @@ starts one only when nothing of the one before is left for its models:
 5. the glosses of every other word: translate, then check, as in step 0;
 6. the dictionaries' own links, which the app shows already (step 5).
 
-The models that propose (Gemini) and those that check (Workers AI, Groq, OpenRouter) each go through
+The models that propose (Gemini) and those that check (Workers AI, Groq, OpenRouter; Z.ai only for translations of words past the top 3,000) each go through
 this list in a lane of their own, side by side, since each has its own daily quota: a slow check holds up no
 translation, and the other way round. The checkers stay with the first job while its translations are still being
 made. `--only "linking"` does one job, and can be given more than once.
@@ -61,7 +61,7 @@ any other. The rest waits in `meanings/held.jsonl` for the Claude judge, when yo
    the light ones' quota. A translation made with older instructions shows until its replacement is saved. `--skip-translations` leaves them out.
 
    **A second model checks them.** Meanwhile the checkers in
-   `TRANSLATION_CHECKERS` (by default all three second checkers: Workers AI, Groq and OpenRouter) are asked, for each gloss and its translations, whether
+   `TRANSLATION_CHECKERS` (by default Workers AI, Groq, OpenRouter and, for the words past the top 3,000, Z.ai) are asked, for each gloss and its translations, whether
    each translation is acceptable: the same meaning in correct, natural language and the right
    script. Wording different from what the checker would write still passes. Most common words go
    first, 15 glosses a request, and a model never checks its own translations. A translation
