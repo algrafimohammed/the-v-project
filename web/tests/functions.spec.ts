@@ -8,8 +8,9 @@ async function open(page: Page, path: string, button: string) {
 	await expect(page.locator('.controls').getByRole('button', { name: button })).toBeEnabled();
 }
 
-test('the side menu lists the three functions, then Languages and About', async ({ page, isMobile }) => {
+test('the side menu lists the three functions, then Saved and Help', async ({ page, isMobile }) => {
 	await open(page, '/en/', 'Add +');
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	const nav = page.getByRole('navigation', { name: 'Main' });
 	const names = await nav.locator('a .label').allTextContents();
 	expect(names.map((n) => n.trim())).toEqual([
@@ -17,10 +18,8 @@ test('the side menu lists the three functions, then Languages and About', async 
 		'Translate a word',
 		'Study board',
 		'Saved',
-		'Languages',
-		'About'
+		'Help'
 	]);
-	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await nav.getByRole('link', { name: 'Translate a word' }).click();
 	await expect(page).toHaveURL(/\/en\/across\/$/);
 	await expect(page.getByRole('link', { name: 'Translate a word' })).toHaveAttribute(
@@ -32,11 +31,7 @@ test('the side menu lists the three functions, then Languages and About', async 
 test('one word in another language: a big circle with a pocket per meaning', async ({ page }) => {
 	await open(page, '/en/across/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page
-		.getByRole('dialog')
-		.getByRole('button', { name: /العربية/ })
-		.click();
-	await page.getByRole('combobox', { name: 'Search in Arabic' }).fill('عين');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('عين');
 	await page.keyboard.press('Enter');
 	// It asks which language to translate into before the circle appears (note 28).
 	await page.getByRole('dialog', { name: /^Translate .* into:/ }).getByRole('button', { name: 'English' }).click();
@@ -44,7 +39,7 @@ test('one word in another language: a big circle with a pocket per meaning', asy
 	// The same circle as on every screen: a head with move and remove, and the word large in the middle.
 	// (The mouse can rest on a meaning, whose card has a Move button of its own.)
 	await expect(page.getByRole('button', { name: /^Move (?!the card)/ })).toHaveCount(1);
-	await expect(page.locator('.bigword')).toHaveText('عَيْن');
+	await expect(page.locator('.bigword')).toHaveText('عين');
 	const pockets = page.getByRole('list', { name: /^Meanings of/ });
 	// The prototype's eight meanings first, then the dictionaries' meanings of the word.
 	await expect(pockets.locator('> li').nth(7)).toBeAttached();
@@ -168,8 +163,8 @@ test('what was kept while عالم, أم and گرم had two circles each still o
 test('screens keep their canvas when you leave and come back', async ({ page, isMobile }) => {
 	await open(page, '/en/?w=en%3Aeye', 'Add +');
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click();
-	await expect(page).toHaveURL(/\/en\/about\/$/);
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Help' }).click();
+	await expect(page).toHaveURL(/\/en\/help\/$/);
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Compare words' }).click();
 	await expect(page).toHaveURL(/\/en\/\?w=en%3Aeye/);
@@ -238,8 +233,7 @@ test('the Canvas screen adds a word, a note and shapes where you click, and keep
 	await menu.click();
 	await list.getByRole('button', { name: 'Word', exact: true }).click();
 	await page.mouse.click(plane.x + 200, plane.y + plane.height - 150);
-	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
-	await page.getByRole('combobox', { name: 'Search in English' }).fill('eye');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('eye');
 	// The list settles with the closest match first.
 	await expect(page.getByRole('option').first()).toContainText(/^\s*eye/);
 	await page.keyboard.press('Enter');
@@ -260,9 +254,8 @@ test('an etymology tree on the Canvas: labelled arrows, words that share a form,
 	await page.getByRole('group', { name: 'Add to the study board' }).getByRole('button', { name: 'Etymology' }).click();
 	const plane = (await page.locator('.plane').boundingBox())!;
 	await page.mouse.click(plane.x + plane.width / 2, plane.y + plane.height / 2);
-	await expect(page.getByRole('dialog').getByText('Which word’s etymology?')).toBeVisible();
-	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
-	await page.getByRole('combobox', { name: 'Search in English' }).fill('sugar');
+	await expect(page.getByRole('dialog', { name: 'Which word’s etymology?' })).toBeVisible();
+	await page.getByRole('combobox', { name: 'Which word’s etymology?' }).fill('sugar');
 	await expect(page.getByRole('option').first()).toContainText(/^\s*sugar/);
 	await page.keyboard.press('Enter');
 	const tree = page.getByRole('region', { name: 'Etymology of sugar' });
@@ -279,12 +272,14 @@ test('an etymology tree on the Canvas: labelled arrows, words that share a form,
 	// A step's card: its meanings, where it came from and went, and its source.
 	await tree.getByRole('button', { name: 'Details of çucre' }).focus();
 	await page.keyboard.press('Enter');
-	const stepCard = tree.getByRole('dialog', { name: 'Details of çucre' });
+	const stepCard = page.getByRole('group', { name: 'çucre' });
 	await expect(stepCard).toContainText('sugar (sweet crystalized powder)');
 	await expect(stepCard).toContainText('Came from');
 	await expect(stepCard).toContainText('Went on to');
 	await expect(stepCard.getByRole('link', { name: /Open on Wiktionary/ })).toHaveAttribute('href', 'https://en.wiktionary.org/wiki/%C3%A7ucre#Old_French');
-	await stepCard.getByRole('button', { name: 'Close the card' }).focus();
+	// Like any other card it is on the canvas until it is deleted, and it opens the step's own tree.
+	await expect(stepCard.getByRole('button', { name: 'Show the etymology of çucre' })).toBeVisible();
+	await stepCard.getByRole('button', { name: /^Delete the card of/ }).focus();
 	await page.keyboard.press('Enter');
 	await expect(stepCard).toHaveCount(0);
 	// A folded step opens and closes again from its own button.
@@ -318,10 +313,11 @@ test('an etymology tree on the Canvas: labelled arrows, words that share a form,
 	await tree.getByRole('button', { name: 'Put the arrows back' }).focus();
 	await page.keyboard.press('Enter');
 	await expect(tree.getByRole('button', { name: 'Put the arrows back' })).toHaveCount(0);
-	// The two trees grow together.
+	// Each tree is resized on its own: the second one isn't linked to the first.
 	await tree.getByRole('button', { name: 'Resize the etymology of sugar' }).focus();
 	await page.keyboard.press('ArrowRight');
-	await expect(page.locator('.ety .inner').nth(1)).toHaveAttribute('style', /scale\(1\.1\)/);
+	await expect(tree.locator('.inner')).toHaveAttribute('style', /scale\(1\.1\)/);
+	await expect(page.locator('.ety .inner').nth(1)).toHaveAttribute('style', /scale\(1\)/);
 	// Saved, it opens on the canvas again; the trees stay after a reload.
 	await tree.getByRole('group', { name: 'Controls for the etymology of sugar' }).getByRole('button', { name: 'Save' }).focus();
 	await page.keyboard.press('Enter');
@@ -367,7 +363,7 @@ test('pressing a tree frames it with its controls, and a double click inside lis
 	await expect(tree.locator('.frame.on')).toHaveCount(1);
 	await expect(page.locator('.plus-here')).toHaveCount(0);
 	await page.mouse.dblclick(at!.x, at!.y);
-	await expect(page.getByRole('menu').getByRole('menuitem')).toHaveText(['Move', 'Resize', 'Save', 'Close']);
+	await expect(page.getByRole('menu').getByRole('menuitem')).toHaveText(['Move', 'Save', 'Close']);
 	await page.keyboard.press('Escape');
 	await expect(page.getByRole('menu')).toHaveCount(0);
 	expect(await page.evaluate(() => getSelection()!.toString())).toBe('');
@@ -526,7 +522,7 @@ test('Advanced settings: IPA under each word, on the screen as a quick setting',
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
-	await expect(dialog.getByRole('tab')).toHaveText(['Customization', 'Accessibility', 'Preferences', 'Account', 'Licensing']);
+	await expect(dialog.getByRole('tab')).toHaveText(['Customization', 'Languages', 'Accessibility', 'Account', 'About', 'Licensing']);
 	await expect(dialog.getByRole('tab', { name: 'Customization' })).toHaveAttribute('aria-selected', 'true');
 	await dialog.getByRole('switch', { name: 'IPA under each word' }).check();
 	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
@@ -564,10 +560,13 @@ test('saved languages come first in lists and are the only ones offered for the 
 
 	await page.goto('/en/');
 	await page.waitForLoadState('networkidle');
+	// After a word, its nearest words are offered, those of the saved languages first.
+	await page.goto('/en/?w=ar%3Aعين');
+	await page.waitForLoadState('networkidle');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	const langs = await page.getByRole('dialog').getByRole('list').getByRole('button').allTextContents();
-	expect(langs[0]).toContain('English');
-	expect(langs[1]).toContain('Italiano');
+	const near = page.getByRole('list', { name: /^Closest to/ }).getByRole('button');
+	await expect(near.first()).toContainText('English');
+	await expect(near.nth(1)).toContainText('Italian');
 	await page.keyboard.press('Escape');
 
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
@@ -577,7 +576,7 @@ test('saved languages come first in lists and are the only ones offered for the 
 	await expect(site.getByRole('link', { name: 'فارسی' })).toHaveCount(0);
 });
 
-test('the words list lives behind the About page and takes suggestions', async ({ page }) => {
+test('the words list lives behind About and takes suggestions', async ({ page }) => {
 	await page.goto('/en/about/');
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('link', { name: /^Every word/ }).click();
@@ -608,6 +607,9 @@ test('a line put on the study board is drawn, and can be picked for linking', as
 	}
 	const line = page.locator('.extras svg.line');
 	expect((await line.boundingBox())!.width).toBeGreaterThan(100);
+	// The button is there once a thing is pressed.
+	const box = (await page.locator('.extras .box.square').boundingBox())!;
+	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 	await page.getByRole('button', { name: 'Link things' }).click();
 	await page.getByRole('button', { name: 'Move line', exact: true }).click();
 	await expect(line.locator('.halo')).toBeAttached();
@@ -631,8 +633,7 @@ test('an Arabic word whose readings repeat still gets its suggestions', async ({
 	page.on('pageerror', (e) => errors.push(e.message));
 	await open(page, '/en/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /العربية/ }).click();
-	const box = page.getByRole('combobox', { name: 'Search in Arabic' });
+	const box = page.getByRole('combobox', { name: 'Add a word' });
 	for (const w of ['بطر', 'فش']) {
 		await box.fill(w);
 		await expect(page.getByRole('option').filter({ has: page.locator('.hw', { hasText: /[ء-ي]/ }) }).first()).toBeVisible();
@@ -761,8 +762,7 @@ test('a board saved while its circles were smaller keeps its overlaps when added
 	expect(await part()).toBeLessThan(0.84);
 });
 
-test('the machine translation note can be switched off', async ({ page }) => {
-	await page.addInitScript(() => localStorage.setItem('advanced-settings', JSON.stringify({ markHelp: false, v: 2 })));
+test('machine translations are marked beside the word, beside each meaning or not at all', async ({ page }) => {
 	await page.route('**/eb/*.json', async (route) => {
 		const res = await route.fetch();
 		const body = (await res.json()) as Record<string, { c: Record<string, [string | Record<string, string>, ...unknown[]]> }>;
@@ -770,9 +770,25 @@ test('the machine translation note can be switched off', async ({ page }) => {
 		await route.fulfill({ response: res, json: body });
 	});
 	await open(page, '/ar/?w=en%3Aloot', 'أضف +');
+	const own = page.locator('.head .marker');
 	const marked = page.locator('[data-concept]', { has: page.locator('.marker') }).first();
+	// The usual: one mark by the circle's head; a meaning's own shows when it is reached.
+	await expect(own).toBeVisible();
+	await expect(marked.locator('.marker')).toBeHidden();
 	await marked.focus();
-	await expect(page.locator('.hcard')).toBeVisible();
+	await expect(marked.locator('.marker')).toBeVisible();
+	const as = async (aiMarks: string) => {
+		await page.evaluate((v) => localStorage.setItem('look', JSON.stringify({ aiMarks: v })), aiMarks);
+		await page.reload();
+		await expect(page.locator('[data-concept]').first()).toBeAttached();
+	};
+	await as('full');
+	await expect(own).toHaveCount(0);
+	await expect(marked.locator('.marker')).toBeVisible();
+	await as('none');
+	await expect(own).toHaveCount(0);
+	await marked.focus();
+	await expect(marked.locator('.marker')).toBeHidden();
 	await expect(page.locator('.marker-key')).toHaveCount(0);
 });
 
@@ -833,7 +849,7 @@ test('things inside an etymology tree’s box, between its steps, can be pressed
 	await expect(box).toHaveClass(/selected/);
 	// Beside it, still between the steps, a right click is the tree's.
 	await page.mouse.click(b.x - 13, mid.y, { button: 'right' });
-	await expect(page.getByRole('menuitem', { name: 'Resize' }).or(page.getByRole('button', { name: 'Resize' })).first()).toBeVisible();
+	await expect(page.getByRole('menuitem', { name: 'Close' }).or(page.getByRole('button', { name: 'Close', exact: true })).first()).toBeVisible();
 	await page.keyboard.press('Escape');
 	await page.mouse.click(mid.x, mid.y);
 	await expect(box).toHaveClass(/selected/);
@@ -1176,8 +1192,7 @@ test('the highlighted word stays highlighted when the root of what was typed arr
 	await page.route(/\/rk\//, async (route) => (await held, route.continue()));
 	await open(page, '/en/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /العربية/ }).click();
-	await page.getByRole('combobox', { name: 'Search in Arabic' }).fill('ناطحة');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('ناطحة');
 	const options = page.getByRole('option');
 	await expect(options.first()).toBeVisible();
 	const n = await options.count();
@@ -1228,9 +1243,9 @@ test('a font deleted, or replaced by another choice, while it is being read is n
 });
 
 test('a prebuilt page knows its own place: its other languages, the menu and what it is', async ({ page }) => {
-	const html = await (await page.request.get('/en/about/')).text();
-	for (const l of ['ar', 'it', 'fa']) expect(html).toContain(`hreflang="${l}" href="../../${l}/about/"`);
-	expect(html).toMatch(/<a [^>]*href="\.\.\/\.\.\/en\/about\/"[^>]*aria-current="page"/);
+	const html = await (await page.request.get('/en/help/')).text();
+	for (const l of ['ar', 'it', 'fa']) expect(html).toContain(`hreflang="${l}" href="../../${l}/help/"`);
+	expect(html).toMatch(/<a [^>]*href="\.\.\/\.\.\/en\/help\/"[^>]*aria-current="page"/);
 	expect(html).toMatch(/<meta name="description" content="[^"]{20,}/);
 });
 
@@ -1241,7 +1256,9 @@ test('on a phone the menu is closed before the app has loaded', async ({ browser
 	// The page as it is until the app's code arrives.
 	await page.route('**/_app/immutable/**/*.js', (route) => route.abort());
 	await page.goto('/en/');
-	expect((await page.locator('.sidebar').boundingBox())!.width).toBeLessThan(80);
+	// It is off the screen, and only its button shows.
+	await expect(page.locator('.sidebar')).toBeHidden();
+	await expect(page.locator('.rail-btn.float')).toBeVisible();
 	await ctx.close();
 });
 
@@ -1252,8 +1269,7 @@ const word = (uid: string, id: string, x: number, more: object = {}) => ({ uid, 
 test('a word with commas in it is one word, added from the list or opened from its address', async ({ page }) => {
 	await open(page, '/en/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
-	await page.getByRole('combobox', { name: 'Search in English' }).fill('Washington, D.C.');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('Washington, D.C.');
 	await expect(page.getByRole('option').first()).toContainText('Washington, D.C.');
 	await page.keyboard.press('Enter');
 	await expect(page.locator('.bigword')).toHaveText('Washington, D.C.');
@@ -1382,7 +1398,7 @@ test('a shape stops growing when the circle linked with it is at its largest, an
 	await expect(circle).toHaveAttribute('aria-valuenow', '270');
 });
 
-test('a saved word that is slow to open does not take over from a language picked meanwhile', async ({ page }) => {
+test('a saved word that is slow to open does not take over from what is typed meanwhile', async ({ page }) => {
 	let hold = false;
 	let go = () => {};
 	const held = new Promise<void>((r) => (go = r));
@@ -1400,8 +1416,8 @@ test('a saved word that is slow to open does not take over from a language picke
 	const saved = page.getByRole('button', { name: 'lighthouse' });
 	if (!(await saved.isVisible())) await page.locator('#add-pop-saved').click();
 	await saved.click();
-	await pop.getByRole('button', { name: /العربية/ }).click();
-	const search = page.getByRole('combobox', { name: 'Search in Arabic' });
+	const search = pop.getByRole('combobox', { name: 'Add a word' });
+	await search.fill('عين');
 	await expect(search).toBeVisible();
 	go();
 	await page.waitForTimeout(800);
@@ -1499,7 +1515,7 @@ test('while things are being linked, a card is resized by neither the mouse nor 
 	const card = page.locator('.hcard.world');
 	await expect(card).toHaveCount(1);
 	await page.waitForTimeout(400);
-	const width = () => card.evaluate((e) => (e as HTMLElement).offsetWidth);
+	const width = async () => Math.round((await card.boundingBox())!.width);
 	const size = card.getByRole('button', { name: 'Resize the card' });
 	const was = await width();
 	await page.getByRole('button', { name: 'Link things' }).click();
@@ -1522,7 +1538,7 @@ test('circles dragged with a shape land apart even when a tree is still loading'
 	const kept = {
 		...rest,
 		circles: [word('c1', 'en:eye', 0, { g: 'g1' }), word('c2', 'en:head', 3000)],
-		extras: [{ ...lay.extras[0], x: 0, y: 3000 }, { uid: 'a', kind: 'square', x: 0, y: 1200, w: 300, h: 300, g: 'g1' }],
+		extras: [{ ...lay.extras[0], x: 0, y: 3000, w: 700 }, { uid: 'a', kind: 'square', x: 0, y: 1200, w: 300, h: 300, g: 'g1' }],
 		r0: {}
 	};
 	await page.addInitScript((v) => localStorage.setItem(`tab:${sessionStorage.getItem('tab')}:layout:canvas`, v), JSON.stringify(kept));
@@ -1535,10 +1551,11 @@ test('circles dragged with a shape land apart even when a tree is still loading'
 	});
 	await page.goto('/en/canvas/?w=en%3Aeye,en%3Ahead');
 	await expect(page.locator('.circle')).toHaveCount(2);
+	// The tree waits, with its word alone, until all of it can be drawn.
 	const frame = page.locator('.ety .frame');
-	await expect(frame).toHaveCount(1);
+	await expect(page.locator('.ety')).toHaveCount(1);
 	await page.waitForTimeout(500);
-	const size = await frame.getAttribute('style');
+	await expect(frame).toHaveCount(0);
 	const circles = () => page.locator('.circle').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width / 2 })));
 	const [a, b] = await circles();
 	const s = (await page.locator('.extras .box').boundingBox())!;
@@ -1549,7 +1566,7 @@ test('circles dragged with a shape land apart even when a tree is still loading'
 	await page.mouse.down();
 	await page.mouse.move(from.x + (b.x - a.x), from.y + (b.y - a.y), { steps: 8 });
 	go();
-	await expect(frame).not.toHaveAttribute('style', size!);
+	await expect(frame).toHaveCount(1);
 	await page.mouse.up();
 	// Not one on top of the other.
 	await expect
@@ -1668,8 +1685,7 @@ test('Enter opens the root of an Arabic word the app doesn’t have, before the 
 	});
 	await open(page, '/en/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /العربية/ }).click();
-	await page.getByRole('combobox', { name: 'Search in Arabic' }).fill('استكتابي');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('استكتابي');
 	await page.keyboard.press('Enter');
 	await expect(page.locator('#root-title')).toContainText('ك ت ب');
 });
@@ -1729,8 +1745,7 @@ test('Enter pressed before the list has caught up takes the first word for what 
 	});
 	await open(page, '/en/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
-	const box = page.getByRole('combobox', { name: 'Search in English' });
+	const box = page.getByRole('combobox', { name: 'Add a word' });
 	await box.fill('house');
 	await expect(page.getByRole('option').first()).toContainText('house');
 	slow = true;
@@ -1748,8 +1763,7 @@ test('two typing mistakes in a long word still find it, and the etymologies of t
 	page.on('request', (r) => r.url().includes('/tb/') && trees.push(r.url()));
 	await open(page, '/en/', 'Add +');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /English/ }).click();
-	await page.getByRole('combobox', { name: 'Search in English' }).fill('tommorow');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('tommorow');
 	const first = page.getByRole('option').first();
 	await expect(first).toContainText('tomorrow', { timeout: 20_000 });
 	await expect(first).toContainText('Did you mean');

@@ -101,10 +101,8 @@ export interface Workspace {
 	allStepMeaningsHelp: string;
 	edgePointers: string;
 	edgePointersHelp: string;
-	markHelp: string;
-	markHelpHelp: string;
 	/** The look choices in the settings: each one's name, help and the names of its choices. */
-	look: Record<'buttonWords' | 'navLevel' | 'quickWords' | 'quickPlace' | 'darkShade' | 'lightShade' | 'palette' | 'font', { name: string; help: string; values: Record<string, string> }>;
+	look: Record<'aiMarks' | 'buttonWords' | 'navLevel' | 'quickWords' | 'quickPlace' | 'darkShade' | 'lightShade' | 'palette' | 'font', { name: string; help: string; values: Record<string, string> }>;
 	lookTitle: string;
 	filterModeLabel: string;
 	accessTitle: string;
@@ -129,8 +127,6 @@ export interface Workspace {
 	creditsDataLicense: string;
 	creditsLink: string;
 	targetAsk: string;
-	filterByHide: string;
-	filterHide: string;
 	/** Each marker's name and card line (src/lib/markers.ts). */
 	markers: Record<MarkerKind, MarkerText>;
 	/** Link on a card that shows the wording a translation came from. */
@@ -241,14 +237,12 @@ const en: Workspace = {
 	fullTreesHelp: 'Shows every step of every branch. Otherwise a branch shows only the word it reaches, with “…” for the steps between.',
 	bubbles: 'Meaning bubbles',
 	bubblesHelp: 'Groups a word’s meanings in bubbles under the headings its dictionary gives them.',
-	hideOffensive: 'Hide offensive words',
-	hideOffensiveHelp: 'Leaves out meanings that a dictionary marks offensive, vulgar or derogatory.',
+	hideOffensive: 'Hide offensive words and meanings',
+	hideOffensiveHelp: 'Hides the meanings that a dictionary marks offensive, vulgar or derogatory, and the words that have no other meaning.',
 	allStepMeanings: 'All meanings on etymology steps',
 	allStepMeaningsHelp: 'Each step of an etymology lists all its meanings instead of the first two.',
 	edgePointers: 'Pointers to things out of view',
 	edgePointersHelp: 'Arrows on the edge of the canvas point to words, trees and notes you can’t see; press one to go there.',
-	markHelp: 'Explain machine translations when pointed at',
-	markHelpHelp: 'Pointing at a marked meaning says that a machine translated it. The mark stays either way.',
 	lookTitle: "Look",
 	accessTitle: "Accessibility",
 	readAloud: "Read aloud",
@@ -273,13 +267,12 @@ const en: Workspace = {
 	creditsDataLicense: "The words and meanings were selected from the sources above, rearranged and linked. The resulting word data is shared under",
 	creditsLink: "All sources and licenses",
 	targetAsk: "Translate {a} into:",
-	filterByHide: "Hide meanings with these tags",
-	filterHide: "Hide these",
 	look: {
 		buttonWords: { name: "Button names", help: "How much the buttons at the top right of the canvas say.", values: {"full": "All names", "some": "Some names", "none": "Icons only"} },
 		navLevel: { name: "Zoom buttons", help: "The zoom and recenter buttons at the bottom right.", values: {"full": "With zoom level", "some": "Small", "none": "Hidden"} },
 		quickWords: { name: "Names of the controls on the canvas", help: "How much the options you put on the canvas say.", values: {"full": "All names", "some": "Names of those switched on", "none": "Icons only"} },
 		quickPlace: { name: "Place of the controls on the canvas", help: "Where the options you put on the canvas sit.", values: {"corner": "Bottom right", "center": "Bottom center"} },
+		aiMarks: { name: "Machine translation marks", help: "Where a letter in a circle says that a machine translated a meaning. With the mark beside the word, point at a meaning to see whether it is one of them.", values: {"full": "Beside each meaning", "some": "Beside the word", "none": "Off"} },
 		darkShade: { name: "Dark theme shade", help: "The background when the dark theme is on.", values: {"gray": "Gray", "dark": "Dark", "black": "Black"} },
 		lightShade: { name: "Light theme shade", help: "The background when the light theme is on.", values: {"soft": "Soft gray", "white": "Off-white", "bright": "White"} },
 		palette: { name: "Colors", help: "Colors that stay easy to tell apart with color blindness.", values: {"standard": "Standard", "redgreen": "Red-green safe", "blueyellow": "Blue-yellow safe"} },
@@ -391,14 +384,12 @@ const ar: Workspace = {
 	fullTreesHelp: 'يعرض كل خطوة في كل فرع. وإلا فالفرع يعرض الكلمة التي يصل إليها فقط، و«…» مكان الخطوات بينهما.',
 	bubbles: 'فقاعات المعاني',
 	bubblesHelp: 'يجمع معاني الكلمة في فقاعات تحت العناوين التي يضعها لها القاموس.',
-	hideOffensive: 'أخفِ الكلمات المسيئة',
-	hideOffensiveHelp: 'يُخفي المعاني التي يصفها القاموس بأنها مسيئة أو بذيئة أو تحقيرية.',
+	hideOffensive: 'أخفِ الكلمات والمعاني المسيئة',
+	hideOffensiveHelp: 'يُخفي المعاني التي يصفها القاموس بأنها مسيئة أو بذيئة أو تحقيرية، والكلمات التي ليس لها معنى غيرها.',
 	allStepMeanings: 'كل المعاني في خطوات أصل الكلمة',
 	allStepMeaningsHelp: 'تعرض كل خطوة في أصل الكلمة معانيها كلها بدل أول معنيين.',
 	edgePointers: 'مؤشرات إلى ما خارج الشاشة',
 	edgePointersHelp: 'أسهم على حافة اللوحة تشير إلى الكلمات والأشجار والملاحظات التي لا تراها؛ اضغط سهمًا لتنتقل إليها.',
-	markHelp: 'توضيح الترجمة الآلية عند التأشير',
-	markHelpHelp: 'عند التأشير إلى معنى عليه علامة يظهر أنه مترجم آليًا. تبقى العلامة في الحالتين.',
 	lookTitle: "المظهر",
 	accessTitle: "إمكانية الوصول",
 	readAloud: "القراءة بصوت عالٍ",
@@ -423,13 +414,12 @@ const ar: Workspace = {
 	creditsDataLicense: "اختيرت الكلمات والمعاني من المصادر أعلاه وأُعيد ترتيبها وربطها، وتُنشر بيانات الكلمات الناتجة بترخيص",
 	creditsLink: "كل المصادر والرخص",
 	targetAsk: "ترجمة {a} إلى:",
-	filterByHide: "أخفِ المعاني التي تحمل هذه الوسوم",
-	filterHide: "أخفِ هذه",
 	look: {
 		buttonWords: { name: "أسماء الأزرار", help: "مقدار ما تعرضه الأزرار أعلى يمين اللوحة من كلمات.", values: {"full": "كل الأسماء", "some": "بعض الأسماء", "none": "أيقونات فقط"} },
 		navLevel: { name: "أزرار التكبير", help: "أزرار التكبير والتوسيط أسفل اليمين.", values: {"full": "مع نسبة التكبير", "some": "صغيرة", "none": "مخفية"} },
 		quickWords: { name: "أسماء الأدوات على اللوحة", help: "مقدار ما تعرضه الخيارات التي وضعتها على اللوحة من كلمات.", values: {"full": "كل الأسماء", "some": "أسماء المفعّل منها", "none": "أيقونات فقط"} },
 		quickPlace: { name: "مكان الأدوات على اللوحة", help: "موضع الخيارات التي وضعتها على اللوحة.", values: {"corner": "أسفل اليمين", "center": "أسفل الوسط"} },
+		aiMarks: { name: "علامات الترجمة الآلية", help: "موضع الحرف داخل الدائرة الذي يدل على أن المعنى مترجم آليًا. وحين تكون العلامة بجانب الكلمة، أشر إلى المعنى لتعرف إن كان مترجمًا آليًا.", values: {"full": "بجانب كل معنى", "some": "بجانب الكلمة", "none": "بلا علامات"} },
 		darkShade: { name: "درجة الوضع الداكن", help: "الخلفية حين يكون الوضع الداكن مفعّلًا.", values: {"gray": "رمادي", "dark": "داكن", "black": "أسود"} },
 		lightShade: { name: "درجة الوضع الفاتح", help: "الخلفية حين يكون الوضع الفاتح مفعّلًا.", values: {"soft": "رمادي فاتح", "white": "أبيض مائل", "bright": "أبيض"} },
 		palette: { name: "الألوان", help: "ألوان يسهل التمييز بينها مع عمى الألوان.", values: {"standard": "العادية", "redgreen": "مناسبة للأحمر والأخضر", "blueyellow": "مناسبة للأزرق والأصفر"} },
@@ -541,14 +531,12 @@ const it: Workspace = {
 	fullTreesHelp: 'Mostra ogni passaggio di ogni ramo. Altrimenti un ramo mostra solo la parola a cui arriva, con «…» per i passaggi in mezzo.',
 	bubbles: 'Bolle dei significati',
 	bubblesHelp: 'Raggruppa i significati di una parola in bolle sotto i titoli che le dà il dizionario.',
-	hideOffensive: 'Nascondi le parole offensive',
-	hideOffensiveHelp: 'Toglie i significati che un dizionario segna come offensivi, volgari o spregiativi.',
+	hideOffensive: 'Nascondi parole e significati offensivi',
+	hideOffensiveHelp: 'Nasconde i significati che un dizionario segna come offensivi, volgari o spregiativi, e le parole che non ne hanno altri.',
 	allStepMeanings: 'Tutti i significati nei passaggi dell’etimologia',
 	allStepMeaningsHelp: 'Ogni passaggio di un’etimologia elenca tutti i suoi significati invece dei primi due.',
 	edgePointers: 'Indicatori per ciò che è fuori vista',
 	edgePointersHelp: 'Frecce sul bordo della tela indicano parole, alberi e note che non vedi; premine una per andarci.',
-	markHelp: 'Spiega le traduzioni automatiche al passaggio',
-	markHelpHelp: 'Passando su un significato con il segno si legge che è tradotto automaticamente. Il segno resta comunque.',
 	lookTitle: "Aspetto",
 	accessTitle: "Accessibilità",
 	readAloud: "Leggi ad alta voce",
@@ -573,13 +561,12 @@ const it: Workspace = {
 	creditsDataLicense: "Parole e significati sono stati scelti dalle fonti qui sopra, riordinati e collegati. I dati risultanti sono condivisi con licenza",
 	creditsLink: "Tutte le fonti e le licenze",
 	targetAsk: "Tradurre {a} in:",
-	filterByHide: "Nascondi i significati con queste etichette",
-	filterHide: "Nascondi queste",
 	look: {
 		buttonWords: { name: "Nomi dei pulsanti", help: "Quanto dicono i pulsanti in alto a destra della tela.", values: {"full": "Tutti i nomi", "some": "Alcuni nomi", "none": "Solo icone"} },
 		navLevel: { name: "Pulsanti dello zoom", help: "I pulsanti di zoom e ricentra in basso a destra.", values: {"full": "Con il livello di zoom", "some": "Piccoli", "none": "Nascosti"} },
 		quickWords: { name: "Nomi dei comandi sul piano", help: "Quanto dicono le opzioni che hai messo sul piano.", values: {"full": "Tutti i nomi", "some": "I nomi di quelle attive", "none": "Solo icone"} },
 		quickPlace: { name: "Posto dei comandi sul piano", help: "Dove stanno le opzioni che hai messo sul piano.", values: {"corner": "In basso a destra", "center": "In basso al centro"} },
+		aiMarks: { name: "Segni di traduzione automatica", help: "Dove una lettera cerchiata dice che un significato è tradotto automaticamente. Con il segno accanto alla parola, passa su un significato per vedere se è uno di quelli.", values: {"full": "Accanto a ogni significato", "some": "Accanto alla parola", "none": "Nessuno"} },
 		darkShade: { name: "Tonalità del tema scuro", help: "Lo sfondo con il tema scuro.", values: {"gray": "Grigio", "dark": "Scuro", "black": "Nero"} },
 		lightShade: { name: "Tonalità del tema chiaro", help: "Lo sfondo con il tema chiaro.", values: {"soft": "Grigio chiaro", "white": "Bianco caldo", "bright": "Bianco"} },
 		palette: { name: "Colori", help: "Colori facili da distinguere anche con il daltonismo.", values: {"standard": "Standard", "redgreen": "Adatti a rosso-verde", "blueyellow": "Adatti a blu-giallo"} },
@@ -691,14 +678,12 @@ const fa: Workspace = {
 	fullTreesHelp: 'همهٔ گام‌های هر شاخه را نشان می‌دهد. وگرنه شاخه فقط واژه‌ای را که به آن می‌رسد نشان می‌دهد و «…» به جای گام‌های میان.',
 	bubbles: 'حباب‌های معنا',
 	bubblesHelp: 'معناهای یک واژه را زیر سرعنوان‌هایی که فرهنگ به آن‌ها داده در حباب‌ها گروه می‌کند.',
-	hideOffensive: 'واژه‌های توهین‌آمیز را پنهان کن',
-	hideOffensiveHelp: 'معناهایی را که فرهنگ توهین‌آمیز، رکیک یا تحقیرآمیز می‌داند کنار می‌گذارد.',
+	hideOffensive: 'واژه‌ها و معناهای توهین‌آمیز را پنهان کن',
+	hideOffensiveHelp: 'معناهایی را که فرهنگ توهین‌آمیز، رکیک یا تحقیرآمیز می‌داند پنهان می‌کند، و نیز واژه‌هایی را که معنای دیگری ندارند.',
 	allStepMeanings: 'همهٔ معناها در گام‌های ریشه‌شناسی',
 	allStepMeaningsHelp: 'هر گام ریشه‌شناسی همهٔ معناهایش را فهرست می‌کند، نه فقط دو تای اول.',
 	edgePointers: 'نشانگرهای چیزهای بیرون از دید',
 	edgePointersHelp: 'پیکان‌هایی در لبهٔ بوم به واژه‌ها، درخت‌ها و یادداشت‌هایی که نمی‌بینید اشاره می‌کنند؛ یکی را بزنید تا به آنجا بروید.',
-	markHelp: 'توضیح ترجمهٔ ماشینی هنگام اشاره',
-	markHelpHelp: 'با اشاره به معنایی که نشان دارد، نوشته می‌شود که ماشین آن را ترجمه کرده است. نشان در هر دو حال می‌ماند.',
 	lookTitle: "ظاهر",
 	accessTitle: "دسترس‌پذیری",
 	readAloud: "خواندن با صدای بلند",
@@ -723,13 +708,12 @@ const fa: Workspace = {
 	creditsDataLicense: "واژه‌ها و معناها از منابع بالا برگزیده، بازآرایی و به هم پیوند داده شده‌اند. داده‌های واژگانیِ حاصل با این مجوز منتشر می‌شود:",
 	creditsLink: "همهٔ منابع و مجوزها",
 	targetAsk: "ترجمهٔ {a} به:",
-	filterByHide: "معناهای دارای این برچسب‌ها را پنهان کن",
-	filterHide: "این‌ها را پنهان کن",
 	look: {
 		buttonWords: { name: "نام دکمه‌ها", help: "دکمه‌های بالا سمت راست بوم چقدر نوشته نشان دهند.", values: {"full": "همهٔ نام‌ها", "some": "برخی نام‌ها", "none": "فقط نماد"} },
 		navLevel: { name: "دکمه‌های بزرگ‌نمایی", help: "دکمه‌های بزرگ‌نمایی و وسط‌چینی پایین سمت راست.", values: {"full": "با درصد بزرگ‌نمایی", "some": "کوچک", "none": "پنهان"} },
 		quickWords: { name: "نام ابزارهای روی بوم", help: "گزینه‌هایی که روی بوم گذاشته‌اید چقدر نوشته نشان دهند.", values: {"full": "همهٔ نام‌ها", "some": "نام گزینه‌های روشن", "none": "فقط نماد"} },
 		quickPlace: { name: "جای ابزارهای روی بوم", help: "گزینه‌هایی که روی بوم گذاشته‌اید کجا باشند.", values: {"corner": "پایین سمت راست", "center": "پایین وسط"} },
+		aiMarks: { name: "نشان‌های ترجمهٔ ماشینی", help: "جای حرفِ درون دایره که می‌گوید معنایی را ماشین ترجمه کرده است. وقتی نشان کنار واژه است، به هر معنا اشاره کنید تا ببینید ترجمهٔ ماشینی است یا نه.", values: {"full": "کنار هر معنا", "some": "کنار واژه", "none": "خاموش"} },
 		darkShade: { name: "تهِ رنگ حالت تیره", help: "پس‌زمینه وقتی حالت تیره روشن است.", values: {"gray": "خاکستری", "dark": "تیره", "black": "سیاه"} },
 		lightShade: { name: "تهِ رنگ حالت روشن", help: "پس‌زمینه وقتی حالت روشن روشن است.", values: {"soft": "خاکستری روشن", "white": "سفید گرم", "bright": "سفید"} },
 		palette: { name: "رنگ‌ها", help: "رنگ‌هایی که با کوررنگی هم از هم جدا می‌مانند.", values: {"standard": "معمولی", "redgreen": "مناسب قرمز و سبز", "blueyellow": "مناسب آبی و زرد"} },

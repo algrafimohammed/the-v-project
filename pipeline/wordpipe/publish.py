@@ -33,6 +33,7 @@ import json
 import re
 import shutil
 import sqlite3
+import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -852,6 +853,55 @@ def apply_bridge(langs: dict[str, Language], alias: dict[str, str], concepts: di
             w.senses = out
 
 
+# Kinds of word the dictionaries take one for another: "yes" is an interjection, a particle or an adverb.
+_SAME_POS = {"intj": "adv", "particle": "adv"}
+
+
+def _bare_name(gloss: str, pos: str) -> str:
+    """A gloss without what stands before and after the word itself: "To eat." -> "eat", "an eye" -> "eye"."""
+    t = gloss.strip().strip("“”\"'.;,").strip().lower()
+    return re.sub(r"^to " if pos == "verb" else r"^(a|an|the) ", "", t)
+
+
+def name_english(langs: dict[str, Language]) -> dict[str, int]:
+    """Meanings that say nothing but an English word, like "yes" for نعم: that word is their translation.
+
+    The English word's id goes on each (`names`): the app shows it as the translation, and where both words
+    are on one canvas the meaning lies in both circles. Which of the English word's meanings it is stays
+    open, so nothing is claimed that the dictionary doesn't say. A meaning said twice for one word ("yes" as
+    an adverb and as an interjection) becomes one, with the sources of both."""
+    en = langs.get("en")
+    if not en:
+        return {}
+    kind = lambda p: _SAME_POS.get(p, p)  # noqa: E731
+    # The English words by how they are written and by kind of word.
+    by_name: dict[tuple[str, str], str] = {}
+    for w in en.words.values():
+        for s in w.senses:
+            by_name.setdefault((w.lemma.lower(), kind(s["pos"])), w.id)
+    st = {"named": 0, "merged": 0}
+    for lg in langs.values():
+        if lg.lang == "en":
+            continue
+        for w in lg.words.values():
+            seen: dict[tuple, dict] = {}
+            out = []
+            for s in w.senses:
+                if s.get("unlinked") and s.get("gl", "en") == "en":
+                    key = (_bare_name(s.get("own") or s["gloss"], s["pos"]), kind(s["pos"]), s.get("vocalized"))
+                    if first := seen.get(key):
+                        first["sources"] = [*first["sources"], *(x for x in s.get("sources") or [] if x not in first["sources"])]
+                        st["merged"] += 1
+                        continue
+                    if got := by_name.get(key[:2]):
+                        s = {**s, "names": got}
+                        st["named"] += 1
+                    seen[key] = s
+                out.append(s)
+            w.senses = out
+    return st
+
+
 def popularity(L: Language, concepts_langs: dict[str, int]) -> None:
     """A rough rank of how common a word is: prototype words first, then words with example sentences and
     with meanings that many languages share. The AI translation job picks its words by it; the app ranks
@@ -972,6 +1022,9 @@ def pack_sense(s: dict, entry_pos: str, heads: dict[str, int] | None = None) -> 
                     mt[lang[:-1]] = cut[i]
         if mt:
             extra["m"] = mt
+        if s.get("names"):
+            # The English word this meaning only names.
+            extra["w"] = s["names"]
         concept = ""
     out = [concept, 0 if s["pos"] == entry_pos else s["pos"], flags, round(s.get("confidence") or 0, 2)]
     if extra:
@@ -1145,6 +1198,9 @@ def _without_mark(steps: list[dict]) -> list[dict]:
 
 
 AFFIX = re.compile(r"^[-ـ]|[-ـ]$")
+# The same among earlier forms, where the hyphen of a rebuilt root like *pel- is only how roots are written.
+_STEP_AFFIX = re.compile(r"^\*?[-ـ]|^[^*].*[-ـ]$")
+_RUDE_TAGS = {label for label, use in USAGE_FROM_LABEL.items() if "offensive" in (use if isinstance(use, tuple) else (use,))}
 MAX_KIN = 400
 
 
@@ -1162,6 +1218,46 @@ def add_old_etymologies(L: dict, data_dir: Path = DATA) -> dict[str, list[dict]]
         w.entry["etymology"] = as_text(rows[0]["e"])
         w.entry["dict"] = [*(w.entry.get("dict") or []), "pianigiani"]
     return out
+
+
+def step_key(text: str) -> str:
+    """How an earlier form is looked up: letters and digits alone, without marks. The app makes the same key
+    from what is typed (etymology.ts stepKey)."""
+    t = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.category(c).startswith("M")).lower()
+    return "".join(c for c in t if unicodedata.category(c)[0] in "LN")
+
+
+def step_index(trees: dict[str, list], gl: dict[str, list], rude: dict[str, set[str]] | None = None) -> dict[str, list]:
+    """The first three letters of an earlier form (or of how it is read) -> the forms that start so.
+
+    Each is [language, form, a word whose tree has it, in how many trees, how it is read, its first meaning].
+    The app's own words are left out: its search finds those. A meaning the dictionary marks offensive
+    (`rude`) is not the one shown here: the list can't hide it when the settings ask for that."""
+    from .etymology import form_key, walk_forms
+    found: dict[tuple[str, str], list] = {}
+    for wid, ts in trees.items():
+        for t in ts:
+            # A form that stands on two branches of a tree is in one tree.
+            in_tree: set[tuple[str, str]] = set()
+            for n in walk_forms(t["e"]):
+                if not n["t"] or n.get("i") or n.get("b") or _STEP_AFFIX.search(n["t"]):
+                    continue
+                row = found.setdefault((n["l"], n["t"]), [n["l"], n["t"], wid, 0, n.get("r") or 0])
+                if (n["l"], n["t"]) not in in_tree:
+                    in_tree.add((n["l"], n["t"]))
+                    row[3] += 1
+                row[4] = row[4] or n.get("r") or 0
+    out: dict[str, list] = defaultdict(list)
+    for (lang, term), row in sorted(found.items(), key=lambda x: (-x[1][3], x[0])):
+        k = form_key(lang, term)
+        g = next((x for x in gl.get(k, []) if isinstance(x, str) and x not in (rude or {}).get(k, ())), None)
+        if g:
+            row.append(g if len(g) <= 60 else g[:59].rsplit(" ", 1)[0] + "…")
+        elif not row[4]:
+            row.pop()
+        for key in {step_key(term)[:3], step_key(row[4])[:3] if len(row) > 4 and row[4] else ""} - {""}:
+            out[key].append(row)
+    return dict(sorted(out.items()))
 
 
 def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str, list[dict]] | None = None,
@@ -1230,7 +1326,8 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
                         kin[node_key(n)].add(n["i"])
     # The words an earlier form leads to; a form only one word has tells nothing.
     kin_out = {k: sorted(v)[:MAX_KIN] for k, v in sorted(kin.items()) if len(v) > 1}
-    gl = _ety_meanings(trees, older, data_dir)
+    rude: dict[str, set[str]] = {}
+    gl = _ety_meanings(trees, older, data_dir, rude)
     # A word whose meanings come from other words' entries has them here too.
     for wid in trees:
         w = L[wid[:2]].words[wid] if concepts else None
@@ -1242,13 +1339,16 @@ def write_etymology(L: dict, web_dir: Path, data_dir: Path = DATA, old: dict[str
     gl = dict(sorted(gl.items()))
     tb_body, kin_body, gl_body = _dumps(trees), _dumps(kin_out), _dumps(gl)
     names_body = _dumps(dict(sorted({**older_names(data_dir), **names(data_dir)}.items())))
-    version = hashlib.sha256((tb_body + kin_body + gl_body + names_body).encode("utf-8")).hexdigest()[:12]
+    st = step_index(trees, gl, rude)
+    st_body = _dumps(st)
+    version = hashlib.sha256((tb_body + kin_body + gl_body + names_body + st_body).encode("utf-8")).hexdigest()[:12]
     out = web_dir / "ety" / version
     tb = _write_buckets(out / "tb", trees, _bucket_count(len(tb_body.encode()) // 5))
     kb = _write_buckets(out / "kin", kin_out, _bucket_count(len(kin_body.encode()) // 5))
     gb = _write_buckets(out / "gl", gl, _bucket_count(len(gl_body.encode()) // 5))
+    sb = _write_buckets(out / "st", st, _bucket_count(len(st_body.encode()) // 3))
     (out / "names.json").write_text(names_body, encoding="utf-8")
-    return {"version": version, "words": len(trees), "tb": tb, "kin": kb, "gl": gb}
+    return {"version": version, "words": len(trees), "tb": tb, "kin": kb, "gl": gb, "st": sb}
 
 
 MAX_GRAFT = 12
@@ -1289,11 +1389,12 @@ def _no_loops(steps: list[dict], seen: frozenset) -> list[dict]:
     return out
 
 
-def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path) -> dict[str, list]:
+def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path, rude: dict[str, set[str]] | None = None) -> dict[str, list]:
     """formKey -> [meanings…] (and a final 1 when they only say what form it is) for every form shown.
 
     Older forms take theirs from their own Wiktionary entries (data/etymology/older/); forms in the
     app's own languages from data/wiktionary/, matched on the written form with or without vowel marks.
+    `rude` is given the meanings their dictionary marks offensive, by formKey.
     """
     from .etymology import MARKS, form_key, walk_forms
     from .wiktionary import read_lang as read_wikt
@@ -1322,6 +1423,7 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
         # سَكِر "drunk"). An exact match wins; the bare one is used only when nothing matches exactly.
         exact: dict[str, list[str]] = {}
         loose: dict[str, list[str]] = {}
+        bad: dict[str, set[str]] = defaultdict(set)
         bare_of: dict[str, list[str]] = defaultdict(list)
         for t in terms:
             bare_of[MARKS.sub("", t)].append(t)
@@ -1332,6 +1434,8 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
                 x = shorten(plain(s.get("g") or ""))
                 if x and x not in g and len(g) < 3:
                     g.append(x)
+                    if _RUDE_TAGS & set(s.get("tags") or []):
+                        bad[t].add(x)
 
         per_pos: dict[str, list[str]] = {}
         for r in read_wikt(l, data_dir / "wiktionary"):
@@ -1351,6 +1455,8 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
             g = exact.get(t) or loose.get(t)
             if g:
                 out[form_key(l, t)] = g
+                if rude is not None and bad.get(t):
+                    rude[form_key(l, t)] = bad[t]
         out.update({k: g for k, g in per_pos.items() if g})
     return dict(sorted(out.items()))
 
@@ -1437,6 +1543,9 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
     _MT.update(load_translations(data_dir))
     ds, concepts, L, bridged = prepare(data_dir, langs, read, quiet)
     kinds = Kinds(L, concepts)
+    named = name_english(L)
+    if not quiet and named:
+        print(f"Meanings that only name an English word: {named['named']:,}; said twice for one word and made one: {named['merged']:,}", flush=True)
     _KIND.clear()
     _KIND.update(kinds.every)
     _BOTH.clear()

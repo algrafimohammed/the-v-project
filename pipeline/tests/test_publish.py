@@ -475,3 +475,54 @@ def test_the_words_that_were_there_stay_when_putting_new_ones_in_place_is_stoppe
     with pytest.raises(stop):
         publish._put_in_place(new, ready)
     assert (ready / "manifest.json").read_text(encoding="utf-8") == "old"
+
+
+def test_a_meaning_that_only_names_an_english_word_has_it_for_translation():
+    def lang(code, words):
+        lg = publish.Language(code, {}, {}, {})
+        for wid, senses in words.items():
+            w = publish.Word(id=wid, lang=code, lemma=wid[3:], entry={"pos": senses[0]["pos"]})
+            w.senses = senses
+            lg.words[wid] = w
+        return lg
+
+    def own(pos, gloss, name="Wiktionary"):
+        return {"concept": f"x|{pos}|{gloss}", "pos": pos, "status": "proposed", "sources": [{"type": "dictionary", "name": name}], "unlinked": True, "gl": "en", "gloss": gloss, "own": gloss}
+
+    L = {
+        "en": lang("en", {"en:yes": [own("intj", "Used to agree.")], "en:book": [own("noun", "Bound pages.")], "en:eat": [own("verb", "To take in food.")]}),
+        "ar": lang("ar", {"ar:نعم": [own("adv", "yes"), own("verb", "to live in comfort"), own("intj", "Yes.", "Wikidata")], "ar:كتاب": [own("noun", "a book"), own("verb", "to book")], "ar:أكل": [own("verb", "to eat")]}),
+    }
+    assert publish.name_english(L) == {"named": 3, "merged": 1}
+    yes, comfort = L["ar"].words["ar:نعم"].senses
+    assert yes["names"] == "en:yes" and [x["name"] for x in yes["sources"]] == ["Wiktionary", "Wikidata"]
+    assert "names" not in comfort
+    # The noun only: English "book" is no verb here.
+    assert [s.get("names") for s in L["ar"].words["ar:كتاب"].senses] == ["en:book", None]
+    assert publish.pack_sense(yes, "adv")[4]["w"] == "en:yes"
+
+
+def test_an_earlier_form_is_found_without_its_marks_and_by_how_it_is_read():
+    # The same values are checked in web/src/lib/etymology.test.ts.
+    assert publish.step_key("*pel-") == "pel"
+    assert publish.step_key("poliō") == "polio"
+    assert publish.step_key("ὀφθαλμός") == "οφθαλμος"
+    assert publish.step_key("أَكَلَ") == "اكل"
+    trees = {"en:polish": [{"p": ["verb"], "e": [{"k": ["bor"], "n": [{"l": "la", "t": "poliō"}, {"l": "grc", "t": "φίλος", "r": "phílos"}, {"l": "en", "t": "-ish"}, {"l": "en", "t": "polite", "i": "en:polite"}]}]}],
+             "it:pulire": [{"p": ["verb"], "e": [{"k": ["inh"], "n": [{"l": "la", "t": "poliō"}]}]}]}
+    st = publish.step_index(trees, {"la|poliō": ["to polish, to smooth"]})
+    assert st == {"pol": [["la", "poliō", "en:polish", 2, 0, "to polish, to smooth"]], "phi": [["grc", "φίλος", "en:polish", 1, "phílos"]], "φιλ": [["grc", "φίλος", "en:polish", 1, "phílos"]]}
+
+
+def test_rebuilt_roots_are_found_affixes_are_not_and_a_form_counts_once_in_a_tree():
+    root = {"l": "ine-pro", "t": "*pel-"}
+    trees = {"en:full": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}, {"l": "gem-pro", "t": "*-az"}, {"l": "la", "t": "re-"}]}, {"k": ["inh"], "n": [{**root}]}]}],
+             "it:pieno": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}]}]}]}
+    gl = {"ine-pro|*pel-": ["a rude word", "to fill"]}
+    st = publish.step_index(trees, gl, {"ine-pro|*pel-": {"a rude word"}})
+    assert st == {"pel": [["ine-pro", "*pel-", "en:full", 2, 0, "to fill"]]}
+
+
+def test_every_label_the_app_hides_keeps_a_meaning_out_of_the_search():
+    assert {"offensive", "vulgar", "derogatory", "slur", "pejorative", "taboo"} <= publish._RUDE_TAGS
+    assert not {"slang", "rare", "old"} & publish._RUDE_TAGS

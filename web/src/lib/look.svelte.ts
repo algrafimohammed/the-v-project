@@ -16,6 +16,8 @@ export const LOOK_CHOICES = {
 	quickWords: ['full', 'some', 'none'],
 	/** Where the options put on the canvas sit: beside the zoom buttons (the usual) or bottom center. */
 	quickPlace: ['corner', 'center'],
+	/** The mark of a machine translation: beside each meaning, one outside the word (the usual), or none. */
+	aiMarks: ['full', 'some', 'none'],
 	/** The dark theme's background: gray, dark (the usual) or black. */
 	darkShade: ['gray', 'dark', 'black'],
 	/** The light theme's background: soft gray, off-white (the usual) or pure white. */
@@ -35,6 +37,7 @@ const DEFAULTS: { [K in LookKey]: LookValue<K> } = {
 	navLevel: 'some',
 	quickWords: 'none',
 	quickPlace: 'corner',
+	aiMarks: 'some',
 	darkShade: 'dark',
 	lightShade: 'white',
 	palette: 'standard',
@@ -49,6 +52,7 @@ class Look {
 	navLevel = $state<LookValue<'navLevel'>>(DEFAULTS.navLevel);
 	quickWords = $state<LookValue<'quickWords'>>(DEFAULTS.quickWords);
 	quickPlace = $state<LookValue<'quickPlace'>>(DEFAULTS.quickPlace);
+	aiMarks = $state<LookValue<'aiMarks'>>(DEFAULTS.aiMarks);
 	darkShade = $state<LookValue<'darkShade'>>(DEFAULTS.darkShade);
 	lightShade = $state<LookValue<'lightShade'>>(DEFAULTS.lightShade);
 	palette = $state<LookValue<'palette'>>(DEFAULTS.palette);

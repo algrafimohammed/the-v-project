@@ -147,6 +147,9 @@ export function isHidden(s: Sense, hidden: Set<string>): boolean {
 	return hidden.size > 0 && allKeys(s).some((k) => hidden.has(k));
 }
 
+/** Whether nothing of a word is left once the hidden tags are: all its meanings carry one. */
+export const allHidden = (senses: Sense[], hidden: Set<string>): boolean => senses.length > 0 && senses.every((s) => isHidden(s, hidden));
+
 /** Tag keys present on the given links, by group, in the order the data lists them. */
 export function keysInUse(data: Data, senses: Sense[]): Record<TagGroup, string[]> {
 	const seen = new Set(senses.flatMap(allKeys));

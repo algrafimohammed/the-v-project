@@ -12,9 +12,7 @@ export interface NotesText {
 	ownPathOnlyHelp: string;
 	etyControls: string;
 	etyMove: string;
-	etySize: string;
 	etyMoveHint: string;
-	etySizeHint: string;
 	addHere: string;
 	saveShort: string;
 	quickShort: Record<import('./settings.svelte').QuickOption, string>;
@@ -57,12 +55,10 @@ const en: NotesText = {
 	ownPathOnlyHelp: 'Etymologies leave out the branches to other words.',
 	etyControls: 'Controls for the etymology of {w}',
 	etyMove: 'Move',
-	etySize: 'Resize',
 	etyMoveHint: 'Drag the etymology to move it',
-	etySizeHint: 'Drag the etymology outward to enlarge it, inward to shrink it',
 	addHere: 'Add here',
 	saveShort: 'Save',
-	quickShort: { ipaUnder: 'IPA', hideOld: 'Hide old', compactEty: 'Compact etymologies', showOriginal: 'Original wording', fullTrees: 'Full etymologies', bubbles: 'Bubbles', hideOffensive: 'Hide offensive', allStepMeanings: 'All step meanings', ownPathOnly: 'Own path only', edgePointers: 'Edge pointers', markHelp: 'Translation note' },
+	quickShort: { ipaUnder: 'IPA', hideOld: 'Hide old', compactEty: 'Compact etymologies', showOriginal: 'Original wording', fullTrees: 'Full etymologies', bubbles: 'Bubbles', hideOffensive: 'Hide offensive', allStepMeanings: 'All step meanings', ownPathOnly: 'Own path only', edgePointers: 'Edge pointers' },
 	quickRemove: 'Take “{a}” off the canvas',
 	quickKeys: 'Shift and the arrow keys change its place in the row; Delete takes it off the canvas.',
 	quickMoved: '“{a}” is now number {n} in the row.',
@@ -102,12 +98,10 @@ const ar: NotesText = {
 	ownPathOnlyHelp: 'تُحذف من أصول الكلمات الفروع المؤدية إلى كلمات أخرى.',
 	etyControls: 'أدوات أصل {w}',
 	etyMove: 'حرّك',
-	etySize: 'غيّر الحجم',
 	etyMoveHint: 'اسحب شجرة الأصل لتحريكها',
-	etySizeHint: 'اسحب شجرة الأصل إلى الخارج لتكبيرها وإلى الداخل لتصغيرها',
 	addHere: 'أضف هنا',
 	saveShort: 'احفظ',
-	quickShort: { ipaUnder: 'النطق', hideOld: 'إخفاء القديم', compactEty: 'أصول مختصرة', showOriginal: 'الصياغة الأصلية', fullTrees: 'أصول كاملة', bubbles: 'الفقاعات', hideOffensive: 'إخفاء المسيء', allStepMeanings: 'كل معاني الخطوات', ownPathOnly: 'مسارها وحده', edgePointers: 'مؤشرات الحافة', markHelp: 'توضيح الترجمة' },
+	quickShort: { ipaUnder: 'النطق', hideOld: 'إخفاء القديم', compactEty: 'أصول مختصرة', showOriginal: 'الصياغة الأصلية', fullTrees: 'أصول كاملة', bubbles: 'الفقاعات', hideOffensive: 'إخفاء المسيء', allStepMeanings: 'كل معاني الخطوات', ownPathOnly: 'مسارها وحده', edgePointers: 'مؤشرات الحافة' },
 	quickRemove: 'أزل «{a}» من اللوحة',
 	quickKeys: 'ينقله مفتاح Shift مع الأسهم في الصف، ويزيله مفتاح Delete من اللوحة.',
 	quickMoved: 'صار «{a}» رقم {n} في الصف.',
@@ -147,12 +141,10 @@ const it: NotesText = {
 	ownPathOnlyHelp: 'Le etimologie non mostrano i rami verso altre parole.',
 	etyControls: 'Comandi dell’etimologia di {w}',
 	etyMove: 'Sposta',
-	etySize: 'Ridimensiona',
 	etyMoveHint: 'Trascina l’etimologia per spostarla',
-	etySizeHint: 'Trascina l’etimologia verso l’esterno per ingrandirla, verso l’interno per rimpicciolirla',
 	addHere: 'Aggiungi qui',
 	saveShort: 'Salva',
-	quickShort: { ipaUnder: 'IPA', hideOld: 'Nascondi vecchi', compactEty: 'Etimologie compatte', showOriginal: 'Testo originale', fullTrees: 'Etimologie complete', bubbles: 'Bolle', hideOffensive: 'Nascondi offensivi', allStepMeanings: 'Tutti i significati', ownPathOnly: 'Solo il suo percorso', edgePointers: 'Frecce ai bordi', markHelp: 'Nota di traduzione' },
+	quickShort: { ipaUnder: 'IPA', hideOld: 'Nascondi vecchi', compactEty: 'Etimologie compatte', showOriginal: 'Testo originale', fullTrees: 'Etimologie complete', bubbles: 'Bolle', hideOffensive: 'Nascondi offensivi', allStepMeanings: 'Tutti i significati', ownPathOnly: 'Solo il suo percorso', edgePointers: 'Frecce ai bordi' },
 	quickRemove: 'Togli «{a}» dal piano',
 	quickKeys: 'Maiusc e le frecce ne cambiano il posto nella fila; Canc lo toglie dal piano.',
 	quickMoved: '«{a}» è ora il numero {n} della fila.',
@@ -192,12 +184,10 @@ const fa: NotesText = {
 	ownPathOnlyHelp: 'شاخه‌هایی که به واژه‌های دیگر می‌رسند نشان داده نمی‌شوند.',
 	etyControls: 'ابزارهای ریشهٔ {w}',
 	etyMove: 'جابه‌جایی',
-	etySize: 'تغییر اندازه',
 	etyMoveHint: 'ریشه را بکشید تا جابه‌جا شود',
-	etySizeHint: 'ریشه را به بیرون بکشید تا بزرگ شود و به درون تا کوچک شود',
 	addHere: 'افزودن در اینجا',
 	saveShort: 'ذخیره',
-	quickShort: { ipaUnder: 'آوانگاری', hideOld: 'پنهان کردن کهنه‌ها', compactEty: 'ریشهٔ فشرده', showOriginal: 'متن اصلی', fullTrees: 'ریشهٔ کامل', bubbles: 'حباب‌ها', hideOffensive: 'پنهان کردن توهین‌آمیز', allStepMeanings: 'همهٔ معنی‌های گام', ownPathOnly: 'فقط راه خودش', edgePointers: 'نشانگرهای لبه', markHelp: 'توضیح ترجمه' },
+	quickShort: { ipaUnder: 'آوانگاری', hideOld: 'پنهان کردن کهنه‌ها', compactEty: 'ریشهٔ فشرده', showOriginal: 'متن اصلی', fullTrees: 'ریشهٔ کامل', bubbles: 'حباب‌ها', hideOffensive: 'پنهان کردن توهین‌آمیز', allStepMeanings: 'همهٔ معنی‌های گام', ownPathOnly: 'فقط راه خودش', edgePointers: 'نشانگرهای لبه' },
 	quickRemove: 'برداشتن «{a}» از بوم',
 	quickKeys: 'Shift و کلیدهای جهت جایش را در ردیف عوض می‌کنند؛ Delete آن را از بوم برمی‌دارد.',
 	quickMoved: '«{a}» اکنون شمارهٔ {n} ردیف است.',

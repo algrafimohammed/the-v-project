@@ -566,11 +566,18 @@ class Dictionary {
 		const old = this.entries.get(id);
 		this.entries.set(id, entry);
 		if (old) {
+			// A meaning that named an English word and no longer does, or names another: that word leaves its list.
+			for (const s of old.senses) {
+				if (!s.names || entry.senses.some((x) => x.concept === s.concept && x.names === s.names)) continue;
+				const list = this.byConcept.get(s.concept);
+				const i = list?.findIndex((w) => w.id === s.names) ?? -1;
+				if (i >= 0) list!.splice(i, 1);
+			}
 			for (const [concept, list] of this.byConcept) {
 				const i = list.indexOf(old);
 				if (i < 0) continue;
-				// Newer data can have taken a meaning from the word.
-				if (entry.senses.some((s) => s.concept === concept)) list[i] = entry;
+				// Newer data can have taken a meaning from the word; another word's meaning that names it stays its own.
+				if (entry.senses.some((s) => s.concept === concept) || (isUnlinked(concept) && !concept.startsWith(`${id}|`))) list[i] = entry;
 				else list.splice(i, 1);
 			}
 		}
@@ -579,6 +586,15 @@ class Dictionary {
 			if (!list) {
 				if (isUnlinked(s.concept)) this.byConcept.set(s.concept, [entry]);
 			} else if (!list.includes(entry)) list.push(entry);
+			// A meaning that only names an English word has that word for its translation.
+			if (!s.names) continue;
+			let en = this.entries.get(s.names);
+			if (!en) {
+				en = stubEntry([s.names, 0, s.pos, 'd'], s.concept);
+				this.entries.set(en.id, en);
+			}
+			const words = this.byConcept.get(s.concept)!;
+			if (!words.includes(en)) words.push(en);
 		}
 		return entry;
 	}
@@ -792,8 +808,9 @@ class Dictionary {
 			await Promise.all(langs.filter((l) => this.hasDb(l)).map((l) => ask(l, off)));
 		}
 		// Start each language's download only after this search has its answer,
-		// so the first results never wait behind it.
-		for (const l of langs) this.use(l);
+		// so the first results never wait behind it. Of several languages, those written in the letters typed.
+		const arabic = /[\u0600-\u06FF]/.test(query);
+		for (const l of langs) if (langs.length === 1 || arabic === (l === 'ar' || l === 'fa')) this.use(l);
 		// The data changed meanwhile: these rows may be the older ones.
 		if (epoch !== this.epoch) return this.search(query, langs, limit, guess);
 		const top = mergeRows(rows, limit);
@@ -812,6 +829,10 @@ class Dictionary {
 			if (c && !this.concepts[c]) firstConcepts.set(r.lang, [...(firstConcepts.get(r.lang) ?? []), c]);
 			hits.push({ entry, score: r.score, fuzzy: r.fuzzy });
 		}
+		// The word as it was typed comes before those that only sound or are spelled like it, in every language.
+		const typed = bareAr(query.trim().toLowerCase());
+		const same = (h: Hit) => Number(h.score >= 100 && bareAr(h.entry.lemma.toLowerCase()) === typed);
+		hits.sort((a, b) => same(b) - same(a));
 		// The first meaning's gloss shows beside each word in the list.
 		await Promise.all(
 			[...firstConcepts].map(async ([lang, ids]) => {

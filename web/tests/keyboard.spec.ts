@@ -32,16 +32,14 @@ test('the landing page is a blank canvas with a small tip, shown until closed', 
 	await expect(page.locator('.start-tip')).toHaveCount(0);
 });
 
-test('add words with the keyboard: a small pop-up, languages in a column, then search', async ({ page }) => {
+test('add words with the keyboard: a small pop-up with one search for every language', async ({ page }) => {
 	await ready(page);
 	await add(page).focus();
 	await page.keyboard.press('Enter');
 	const pop = page.getByRole('dialog', { name: 'Add a word' });
 	await expect(pop).toBeVisible();
 	await expect(pop).toHaveAttribute('aria-modal', 'false');
-	await expect(pop.getByRole('button', { name: /العربية/ })).toBeFocused();
-	await page.keyboard.press('Enter');
-	const box = page.getByRole('combobox', { name: 'Search in Arabic' });
+	const box = page.getByRole('combobox', { name: 'Add a word' });
 	await expect(box).toBeFocused();
 	// The hint sits under the box and never covers it.
 	const hintId = (await box.getAttribute('aria-describedby'))!.split(' ')[0];
@@ -60,17 +58,10 @@ test('add words with the keyboard: a small pop-up, languages in a column, then s
 	// The Add button keeps its place once there are words.
 	await expect(add(page)).toBeFocused();
 
-	// A second and a third word; the second language starts from the best match.
-	for (const [lang, word] of [
-		['English', 'eyes'],
-		['Italian', 'occhio']
-	]) {
+	// A second and a third word, in other languages: the same search finds them.
+	for (const word of ['eyes', 'occhio']) {
 		await page.keyboard.press('Enter');
-		await page
-			.getByRole('dialog')
-			.getByRole('button', { name: new RegExp(lang) })
-			.click();
-		const search = page.getByRole('combobox', { name: `Search in ${lang}` });
+		const search = page.getByRole('combobox', { name: 'Add a word' });
 		await search.fill(word);
 		await page.keyboard.press('Enter'); // Enter with nothing highlighted takes the best match
 		await expect(add(page)).toBeFocused();
@@ -199,11 +190,11 @@ async function escaped(page: Page) {
 			const uids = ul.dataset.uids!.split('+');
 			// A meaning with no room at this size waits unseen until you zoom in.
 			for (const t of ul.querySelectorAll('li:not(.out) > .meaning .m-text')) {
-				// Every piece of text that is drawn: the mark's label is there for screen readers only.
+				// Every piece of text that is drawn: the mark's label is there for screen readers only, and the mark for the meaning pointed at.
 				const rects: DOMRect[] = [];
 				const walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
 				for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-					if (n.parentElement!.closest('.sr-only')) continue;
+					if (n.parentElement!.closest('.sr-only, .marker.away')) continue;
 					const range = document.createRange();
 					range.selectNodeContents(n);
 					rects.push(...range.getClientRects());
@@ -402,7 +393,7 @@ test('the side menu collapses to an icon rail and remembers it', async ({ page, 
 	await ready(page);
 	await page.getByRole('button', { name: 'Collapse menu' }).click();
 	await expect(page.getByRole('button', { name: 'Expand menu' })).toHaveAttribute('aria-expanded', 'false');
-	await expect(page.getByRole('link', { name: 'Languages', exact: true })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Help', exact: true })).toBeVisible();
 	await page.reload();
 	await page.waitForLoadState('networkidle');
 	await expect(page.getByRole('button', { name: 'Expand menu' })).toBeVisible();

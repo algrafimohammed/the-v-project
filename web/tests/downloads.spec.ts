@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 // Whole dictionaries download by themselves here, as for a person (other tests turn this off).
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('a saved language downloads, stays on the device and answers searches offline', async ({ page, context }) => {
+test('a saved language downloads, stays on the device and answers searches offline', async ({ page, context, isMobile }) => {
 	test.setTimeout(120_000);
 	await page.goto('/en/languages/');
 	const persian = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Persian' }) });
@@ -17,12 +17,12 @@ test('a saved language downloads, stays on the device and answers searches offli
 	await page.evaluate(() => navigator.serviceWorker.ready);
 
 	// Offline, a word beyond the most common ones still comes from the device.
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('link', { name: 'Compare words' }).first().click();
 	await expect(page.locator('.controls').getByRole('button', { name: 'Add +' })).toBeEnabled();
 	await context.setOffline(true);
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /فارسی/ }).click();
-	const search = page.getByRole('combobox', { name: 'Search in Persian' });
+	const search = page.getByRole('combobox', { name: 'Add a word' });
 	await search.fill('آبخیزداری');
 	await expect(page.getByRole('option', { name: /آبخیزداری/ }).first()).toBeVisible();
 	await page.keyboard.press('Enter');

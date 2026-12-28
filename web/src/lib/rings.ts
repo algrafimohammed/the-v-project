@@ -10,6 +10,8 @@ import { deepest, farther, inRegion, nearer, type Box, type Circle, type Placed 
 
 /** Zoomed far out, text on the canvas is never drawn smaller than this on screen, in pixels. */
 export const MIN_TEXT = 9;
+/** Where there is no room for that size, a meaning is drawn down to this one before it is left out. Under it no one can read it. */
+export const LEAST_TEXT = 7;
 /** Size of a meaning's text at scale 1, in canvas units. */
 export const TEXT = 15.5;
 
@@ -363,6 +365,60 @@ function pack(r: Region, items: RingItem[], at: Spots, s: number, pad: number, a
 const SCALES = [1.75, 1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.92, 0.85, 0.78, 0.71, 0.65, 0.59, 0.53, 0.47, 0.41, 0.35, 0.28, 0.22];
 const memo = new Map<string, { placed: Placed[]; s: number }>();
 
+/** How a circle's text was laid out last, from its middle: what `stayPut` starts from. */
+export interface LaidOut {
+	r: number;
+	s: number;
+	at: Map<string, { x: number; y: number; w: number; h: number; lines: number }>;
+}
+export const laidOut = (c: Circle, got: { placed: Placed[]; s: number }): LaidOut => ({
+	r: c.r,
+	s: got.s,
+	at: new Map(got.placed.map((p) => [p.key, { x: p.x - c.x, y: p.y - c.y, w: p.w, h: p.h, lines: p.lines }]))
+});
+
+/**
+ * A circle's text after something beside it changed: all that still has its place keeps it, and only what
+ * a neighbour now lies on moves, to the nearest free spot. Null when that can't be done, or when so much
+ * has to move that a fresh layout is better.
+ */
+export function stayPut(r: Region, items: RingItem[], was: LaidOut): { placed: Placed[]; s: number } | null {
+	const c = r.ins[0];
+	if (r.ins.length !== 1 || Math.abs(c.r - was.r) > 1) return null;
+	const boxes: Shape[] = r.fixed.filter((b) => Math.abs(b.x - c.x) < c.r + b.w && Math.abs(b.y - c.y) < c.r + b.h);
+	const placed: Placed[] = [];
+	const put = (it: RingItem, x: number, y: number, size: { w: number; h: number; lines: number }) => {
+		const p = { key: it.key, uids: r.uids, x, y, w: size.w, h: size.h, lines: size.lines, ...(it.round ? { round: true } : {}) };
+		placed.push(p);
+		boxes.push(p);
+	};
+	const moving: { it: RingItem; from: { x: number; y: number }; size: { w: number; h: number; lines: number } }[] = [];
+	for (const it of items) {
+		const k = it.fixed ? 1 : was.s;
+		const old = was.at.get(it.key);
+		const sizes = [{ w: it.w, h: it.h, lines: it.lines }, ...(it.alt ?? [])].map((z) => ({ w: z.w * k, h: z.h * k, lines: z.lines }));
+		if (!old) {
+			moving.push({ it, from: r.centre, size: sizes[sizes.length - 1] });
+			continue;
+		}
+		// Its text is another size now (a language, a font): everything starts afresh.
+		const size = sizes.find((z) => Math.abs(z.w - old.w) < 1 && Math.abs(z.h - old.h) < 1);
+		if (!size) return null;
+		const x = c.x + old.x;
+		const y = c.y + old.y;
+		if (inRegion(x, y, size.w, size.h, r.ins, r.outs, 2, it.round) && !boxes.some((b) => touches({ x, y, w: size.w, h: size.h, round: it.round }, b, 2))) put(it, x, y, size);
+		else moving.push({ it, from: { x, y }, size });
+	}
+	if (moving.length > Math.max(4, items.length * 0.5)) return null;
+	// The largest first, while there is most room.
+	for (const { it, from, size } of moving.sort((a, b) => b.size.w * b.size.h - a.size.w * a.size.h)) {
+		const got = freeSpot(from, { ...size, round: it.round }, r.ins, r.outs, boxes, c.r * 1.6);
+		if (!got) return null;
+		put(it, got.x, got.y, size);
+	}
+	return { placed, s: was.s };
+}
+
 /**
  * Lays a region's items out in rings, most important first: the largest text at which all fit, then
  * as much space between them as there is, so they spread over the whole region evenly.
@@ -501,21 +557,54 @@ export function enlarge(size: number, k: number, min = MIN_TEXT): number {
 }
 
 /**
- * Which items show when each is drawn `e` times its size in its own place: the most important ones
- * first, and any that would lie on one already shown is left out until there is room.
+ * How far out the zoom has to be before meanings start to leave: never while the whole of what they belong
+ * to doesn't fit on the screen. The larger a diagram is, and the more things are joined in it, the farther out.
  */
-export function declutter<T extends { key: string; x: number; y: number; w: number; h: number; e: number }>(items: T[], taken: Shape[], inside: (x: number, y: number, w: number, h: number, it: T) => boolean = () => true): Set<string> {
-	const out = new Set<string>();
+export function leaveZoom(circles: Circle[], screen: { w: number; h: number }): number {
+	if (!circles.length || !screen.w || !screen.h) return Infinity;
+	const w = Math.max(...circles.map((c) => c.x + c.r)) - Math.min(...circles.map((c) => c.x - c.r));
+	const h = Math.max(...circles.map((c) => c.y + c.r)) - Math.min(...circles.map((c) => c.y - c.r));
+	return (Math.min(screen.w / w, screen.h / h) * 0.9) / (1 + 0.12 * (circles.length - 1));
+}
+
+/**
+ * Which items show, and how many times its size each is drawn in its own place: as large as wanted (`e`)
+ * or, with no room for that, the largest that has room, down to `least`. The most important ones come
+ * first, and any that would lie on one already shown is left out until there is room. With `all`, each
+ * one's own place is kept for it: the others grow around it, and only text no one could read is left out.
+ */
+export function declutter<T extends { key: string; x: number; y: number; w: number; h: number; e: number; least?: number }>(
+	items: T[],
+	taken: Shape[],
+	inside: (x: number, y: number, w: number, h: number, it: T) => boolean = () => true,
+	all = false
+): Map<string, number> {
+	const out = new Map<string, number>();
 	const boxes: Shape[] = [...taken];
-	for (const it of items) {
-		if (it.e <= 1) {
-			out.add(it.key);
-			boxes.push(it);
-			continue;
+	const own = new Map<string, Shape>();
+	if (all)
+		for (const it of items) {
+			const e = Math.max(1, Math.min(it.e, it.least ?? it.e));
+			own.set(it.key, { x: it.x, y: it.y, w: it.w * e, h: it.h * e });
 		}
-		const me = { x: it.x, y: it.y, w: it.w * it.e, h: it.h * it.e };
-		if (!inside(me.x, me.y, me.w, me.h, it) || boxes.some((b) => touches(me, b, 2))) continue;
-		out.add(it.key);
+	for (const it of items) {
+		own.delete(it.key);
+		const least = Math.min(it.e, it.least ?? it.e);
+		let e = it.e;
+		let me: Shape = it;
+		for (; ; e = Math.max(least, e * 0.9)) {
+			// At its own size everything has a place: the layout gave it one.
+			if (e <= 1) break;
+			me = { x: it.x, y: it.y, w: it.w * e, h: it.h * e };
+			const free = (b: Shape) => !touches(me, b, 2);
+			if (inside(me.x, me.y, me.w, me.h, it) && boxes.every(free) && (e <= least || [...own.values()].every(free))) break;
+			if (e <= least) {
+				e = 0;
+				break;
+			}
+		}
+		if (!e) continue;
+		out.set(it.key, e);
 		boxes.push(me);
 	}
 	return out;
@@ -546,36 +635,69 @@ export function freeSpot(at: { x: number; y: number }, size: { w: number; h: num
 const POCKET_GLOSS = 14.5;
 const POCKET_WORD = 19;
 
-/** The smallest pocket that holds a gloss in full, `width` pixels long on one line, with `words` words under it. */
-export function pocketSize(width: number, words: number): { p: number; w: number } {
-	const rest = Math.max(1, words) * POCKET_WORD * 1.35 + 8;
+/** What stands between two words of a line, a comma and a space, against the size of the words. */
+const COMMA = 0.62;
+/** How many of these words, side by side with commas between them, fill at most `lines` lines `wide` wide, and how many lines they take. */
+function flow(widths: number[], size: number, wide: number, lines = Infinity): { words: number; lines: number } {
+	let used = 0;
+	let x = Infinity;
+	for (const [i, w0] of widths.entries()) {
+		const w = (w0 / POCKET_WORD + COMMA) * size;
+		// One written across its neighbours helps no one.
+		if (w > wide * 1.12) return { words: i, lines: used };
+		if (x + w > wide) {
+			if (used + 1 > lines) return { words: i, lines: used };
+			used++;
+			x = 0;
+		}
+		x += w;
+	}
+	return { words: widths.length, lines: used };
+}
+
+/**
+ * The smallest pocket that holds a gloss in full, `width` pixels long on one line, with its words under it
+ * (each one's width given): it grows with the length of the meaning and with every word that translates it.
+ */
+export function pocketSize(width: number, words: number[]): { p: number; w: number } {
 	let best = { p: Infinity, w: 120 };
-	for (let w = 104; w <= 340; w += 12) {
+	const longest = Math.max(0, ...words) + COMMA * POCKET_WORD;
+	for (let w = 104; w <= 440; w += 12) {
+		if (longest > w && w < 428) continue;
 		const lines = Math.ceil(width / (w * 0.88));
-		const h = lines * POCKET_GLOSS * 1.35 + rest;
+		const h = lines * POCKET_GLOSS * 1.35 + Math.max(1, flow(words, POCKET_WORD, w).lines) * POCKET_WORD * 1.35 + 8;
 		// The corners of the text block, less a little: its first and last lines are rarely full.
-		const p = Math.hypot(w / 2, h / 2) * 0.97 + 10;
+		const p = Math.hypot(w / 2, h / 2) * 0.99 + 12;
 		if (p < best.p) best = { p, w };
 	}
 	return { p: Math.round(Math.max(70, best.p)), w: best.w };
 }
 
 /**
- * How a pocket's text is drawn at zoom k: never too small to read. The words come first, then the meaning
- * when there is room for the whole of it; `lines` is 0 when there isn't, and all of it shows close in.
+ * How a pocket's text is drawn at zoom k: at a size that reads easily when all of it has room, else
+ * smaller, down to the least that can be read. Then the words come first, and the meaning only when there
+ * is room for the whole of it; `lines` is 0 when there isn't, and all of it shows close in.
  */
 export function pocketText(p: number, w: number, width: number, wordWidths: number[], k: number): { gloss: number; word: number; lines: number; words: number; w: number; empty: boolean } {
-	const words = wordWidths.length;
-	const gloss = POCKET_GLOSS * enlarge(POCKET_GLOSS, k);
-	const word = POCKET_WORD * enlarge(POCKET_WORD, k, MIN_TEXT + 1);
-	const all = Math.ceil(((width / POCKET_GLOSS) * gloss) / (w * 0.88));
-	if (gloss === POCKET_GLOSS && word === POCKET_WORD) return { gloss, word, lines: 99, words, w, empty: true };
-	const wide = Math.min(p * 1.6, w * 1.15);
+	const n = wordWidths.length;
+	const near = enlarge(POCKET_GLOSS, k);
+	const far = Math.max(1, LEAST_TEXT / (POCKET_GLOSS * k));
+	if (near === 1) return { gloss: POCKET_GLOSS, word: POCKET_WORD, lines: 99, words: n, w, empty: true };
+	const wide = Math.min(p * 1.7, w * 1.15);
 	const room = 2 * Math.sqrt(Math.max(0, (p - 6) ** 2 - (wide / 2) ** 2));
-	const fits = Math.floor(Math.max(room, p * 1.1) / (word * 1.35));
-	// The words before the first that is wider than the pocket: one written across its neighbours helps no one.
-	const long = wordWidths.findIndex((x) => (x / POCKET_WORD) * word > p * 2.02);
-	const fit = Math.min(words, fits, long < 0 ? words : long);
-	const left = room - Math.max(1, fit) * word * 1.35 - 6;
-	return { gloss, word, lines: Math.floor(left / (gloss * 1.35)) >= all ? all : 0, words: fit, w: wide, empty: p > gloss * 3 };
+	for (let e = near; ; e = Math.max(far, e * 0.92)) {
+		const gloss = POCKET_GLOSS * e;
+		// The words are already the larger of the two: far out they grow less.
+		const word = Math.max(gloss, POCKET_WORD * Math.max(1, e * 0.85));
+		const lines = Math.ceil(((width / POCKET_GLOSS) * gloss) / (wide * 0.88));
+		const got = flow(wordWidths, word, wide, Math.max(1, Math.floor(Math.max(room, p * 1.1) / (word * 1.35))));
+		const glossH = lines * gloss * 1.35;
+		// With no words for it the meaning has the pocket to itself; that there are none is said where a line is free.
+		const fits = got.words === n && glossH + (n ? Math.max(1, got.lines) * word * 1.35 : 0) + 6 <= room;
+		if (!fits && e > far) continue;
+		// It is all such a pocket has to say, so as much of it as fits is better than nothing.
+		const some = n ? 0 : Math.floor((room - 6) / (gloss * 1.35));
+		if (!fits && some >= 2) return { gloss, word, lines: some, words: 0, w: wide, empty: false };
+		return { gloss, word, lines: fits ? lines : 0, words: got.words, w: wide, empty: fits ? glossH + gloss * 1.4 <= room : p > gloss * 3 };
+	}
 }

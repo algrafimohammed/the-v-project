@@ -79,12 +79,12 @@
 	const SECTIONS = $derived<[string, QuickOption[]][]>([
 		[x.groupWords, ['bubbles', 'ipaUnder', 'edgePointers']],
 		[x.groupEty, ['fullTrees', 'ownPathOnly', 'allStepMeanings', 'compactEty']],
-		[m.tabPreferences, ['hideOffensive', 'hideOld', 'showOriginal', 'markHelp']]
+		[m.tabPreferences, ['hideOffensive', 'hideOld', 'showOriginal']]
 	]);
 	/** Where a choice stands among its values, as its picture takes it. */
 	const lookPic = (k: LookKey) => settingPic(k === 'darkShade' ? 'shade' : k === 'quickWords' ? 'buttonWords' : k, (k === 'darkShade' || k === 'lightShade' ? [...LOOK_CHOICES[k]] : less(k)).indexOf(look[k] as never), locale);
 	/** Choices that go from less to more, as sliders; their values from less to more. */
-	const SLIDERS: LookKey[] = ['buttonWords', 'quickWords', 'navLevel'];
+	const SLIDERS: LookKey[] = ['aiMarks', 'buttonWords', 'quickWords', 'navLevel'];
 	const less = (k: LookKey) => [...LOOK_CHOICES[k]].reverse();
 	// Each option's name and help have the option's own key in the messages ("bubbles", "bubblesHelp").
 	const optName = (o: QuickOption) => m[o];

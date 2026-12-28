@@ -4,7 +4,8 @@
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import { glossOf } from '#lib/db/pack.ts';
 	import { displayLemma } from '#lib/data.ts';
-	import { settings } from '#lib/settings.svelte.ts';
+	import { OFFENSIVE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { allHidden } from '#lib/tags.ts';
 	import Gloss from '#lib/components/Gloss.svelte';
 	import Marker from '#lib/components/Marker.svelte';
 	import MicButton from '#lib/components/MicButton.svelte';
@@ -80,7 +81,9 @@
 	const total = $derived(counts.reduce((n, [, c]) => n + c, 0));
 	const data = $derived(ready && dictionary.ready ? (void dictionary.version, dictionary.view()) : null);
 	let filter = $state('');
-	let hits = $state<Hit[]>([]);
+	let found = $state.raw<Hit[]>([]);
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
+	const hits = $derived(settings.hideOffensive ? found.filter((h) => !allHidden(h.entry.senses, OFFENSIVE)) : found);
 	let missed = $state(false);
 	let searched = $state('');
 	let heard = $state('');
@@ -96,7 +99,7 @@
 		clearTimeout(timer);
 		const mine = ++seq;
 		if (!q || !ready) {
-			hits = [];
+			found = [];
 			searched = '';
 			return;
 		}
@@ -104,7 +107,7 @@
 		timer = setTimeout(async () => {
 			const got = await dictionary.search(q, LOCALES, 60, () => mine === seq);
 			if (mine === seq) {
-				hits = got.hits;
+				found = got.hits;
 				missed = got.missed;
 				searched = q;
 			}

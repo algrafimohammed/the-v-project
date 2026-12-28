@@ -649,8 +649,8 @@ so its tooltips open upwards. */
 	display: flex;
 	flex-direction: column;
 	width: min(20rem, calc(100% - 1.5rem));
-	max-width: calc(100% - 1rem);
-	max-height: min(var(--card-room, 100%), calc(100% - 1rem));
+	max-width: calc((100% - 1rem) / var(--z, 1));
+	transform-origin: 0 0;
 	overflow: hidden;
 	background: var(--surface);
 	color: var(--text);
@@ -768,9 +768,28 @@ so its tooltips open upwards. */
 .hc-body {
 	flex: 1;
 	min-height: 0;
+	padding: 0.7rem 0.85rem 0.85rem;
+}
+/* On a computer a card is as tall as what it says. On a phone, and for a card on the window rather than on the canvas, the screen is its limit and its body scrolls. */
+.hcard.fixed {
+	max-height: calc((100% - 1rem) / var(--z, 1));
+}
+/* A preview is made smaller to fit, down to half its size: only what is still too long then scrolls. */
+.hcard:not(.world, .fixed) {
+	max-height: calc((100% - 1rem) * 2);
+}
+.hcard:not(.world) .hc-body {
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: 0.7rem 0.85rem 0.85rem;
+}
+@media (pointer: coarse), (max-width: 640px) {
+	.hcard:not(.world) {
+		max-height: min(var(--card-room, 100%), calc((100% - 1rem) / var(--z, 1)));
+	}
+	.hcard .hc-body {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
 }
 /* The parts of a card stand apart, each under a hairline; everything in them starts at the same edge. */
 .hc-body > * {
@@ -1078,32 +1097,72 @@ so its tooltips open upwards. */
 	}
 }
 
-/* The title of the sort panel, and at its end whether the picked tags show or hide (note 27). */
+/* The sort panel: whether the picked tags show or hide, then the tags in columns, so that little of it is out of view. */
+.stage .sort-panel {
+	width: min(48rem, var(--room, 100vw) - 1.5rem);
+	/* It ends above the zoom buttons, unless that leaves too little of it. */
+	max-height: max(var(--tall, 100dvh) - 8.6rem, min(17rem, var(--tall, 100dvh) - 5.5rem));
+	scrollbar-width: thin;
+}
 .stage .filter-top {
 	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 0.6rem;
-	margin-bottom: 0.4rem;
-}
-.stage .filter-top .popover-title {
-	margin: 0;
-	line-height: 1.35;
-}
-.stage .filter-switch {
-	display: inline-flex;
-	flex: none;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.4rem;
-	font-size: 0.85rem;
+	gap: 0.5rem;
+	margin-bottom: 0.7rem;
+}
+.stage .fgroups {
+	columns: 14rem;
+	column-gap: 1.2rem;
+}
+/* Lines of text, not a flex box: a column may end between two lines, and never cuts a tag in half. */
+.stage .fgroups .filter-options {
+	display: block;
+}
+.stage .fgroups .filter-chip {
+	margin-block: 0.14rem;
+	margin-inline-end: 0.3rem;
+	break-inside: avoid;
+}
+@media (max-height: 26rem) {
+	.stage .sort-panel {
+		padding-bottom: 3.6rem;
+	}
+}
+.stage .two {
+	display: inline-flex;
+	padding: 2px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+}
+.stage .two label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 0.9rem;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	font-weight: 600;
 	cursor: pointer;
+}
+.stage .two label.on {
+	background: var(--accent);
+	color: var(--accent-text);
+}
+.stage .two input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.stage .two label:has(input:focus-visible) {
+	outline: 3px solid var(--focus);
+	outline-offset: 1px;
 }
 .stage .drop-rare {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
 	min-height: 36px;
-	margin-bottom: 0.5rem;
 	padding: 0 0.75rem;
 	border: 1px solid var(--border);
 	border-radius: 999px;

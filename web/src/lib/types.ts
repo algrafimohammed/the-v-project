@@ -23,6 +23,8 @@ export interface Sense {
 	history?: string;
 	/** A meaning no link reaches yet, so no other word is known to share it. */
 	unlinked?: boolean;
+	/** The English word this meaning only names ("yes" for نعم): that word is its translation. */
+	names?: string;
 	/** Headings it is nested under (indexes into the entry's heads), outermost first. */
 	heads?: number[];
 	/** This meaning is itself the heading with this index: the bubble other meanings sit in. */

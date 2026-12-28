@@ -37,6 +37,7 @@
 		notes,
 		langs,
 		source,
+		rootWords,
 		glossOf,
 		meaningHref,
 		onmeaning,
@@ -52,6 +53,8 @@
 		/** The languages shown, in the person's order. */
 		langs: Lang[];
 		source: EtymologySource;
+		/** The app's words from an Arabic root, by id. */
+		rootWords: (root: string) => Promise<string[]>;
 		glossOf: (id: string) => { text: string; lang?: string; marks?: MarkerKind[] };
 		meaningHref: (id: string) => string;
 		onmeaning: (id: string) => void;
@@ -102,11 +105,10 @@
 
 <div class="list-view" dir={LOCALE_DIR[locale]} data-scroll>
 	<p class="list-top">
-		<button type="button" class="btn back" onclick={onback}>
-			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style={rtl ? 'transform: scaleX(-1)' : undefined}
+		<button type="button" class="btn back" aria-label={m.listBack} title={m.listBack} onclick={onback}>
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style={rtl ? 'transform: scaleX(-1)' : undefined}
 				><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg
 			>
-			{m.listBack}
 		</button>
 	</p>
 	{#each diagrams as d (d.key)}
@@ -179,8 +181,8 @@
 
 	{#each etymologies as e (e.uid)}
 		<section class="list-row" aria-labelledby="lw-{e.uid}">
-			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {m.langName[e.ety.lang]}</span></h2>
-			<div class="list-col"><EtyList ety={e.ety} {source} {locale} /></div>
+			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {(m.langName as Record<string, string>)[e.ety.lang] ?? ''}</span></h2>
+			<div class="list-col"><EtyList ety={e.ety} {source} {rootWords} {locale} /></div>
 		</section>
 	{/each}
 

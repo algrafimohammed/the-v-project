@@ -23,6 +23,8 @@ export interface PackedExtra {
 	m?: Partial<Record<Lang, string>>;
 	/** The word with the vowels it has in this meaning, when they aren't the entry's own. */
 	v?: string;
+	/** The English word it only names. */
+	w?: string;
 }
 export interface PackedEntry {
 	p: string;
@@ -111,6 +113,7 @@ export function expandEntry(id: string, p: PackedEntry): { entry: Entry; own: Re
 		if (extra?.e) s.example = extra.e;
 		if (extra?.y) s.history = extra.y;
 		if (extra?.v) s.vocalized = extra.v;
+		if (extra?.w) s.names = extra.w;
 		if (extra?.h?.length) s.heads = extra.h;
 		if (extra?.o !== undefined) s.isHead = extra.o;
 		return s;

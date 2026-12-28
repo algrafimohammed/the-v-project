@@ -160,11 +160,6 @@
 							<circle cx="5" cy="12" r="2.5" fill="currentColor" /><circle cx="19" cy="6" r="2.5" fill="currentColor" /><circle cx="19" cy="18" r="2.5" fill="currentColor" />
 							<path d="M7 11l9.5-4.5M7 13l9.5 4.5" stroke="currentColor" stroke-width="1.8" />
 						</svg>
-					{:else if o === 'markHelp'}
-						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-							<circle cx="8" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
-							<path d="M10 4h10v7h-6l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
 					{:else if o === 'edgePointers'}
 						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 							<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />

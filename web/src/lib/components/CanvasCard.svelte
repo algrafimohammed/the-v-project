@@ -1,10 +1,13 @@
 <script lang="ts">
-	import type { Locale } from '#lib/i18n.ts';
+	import { senseOf } from '#lib/data.ts';
+	import { LOCALE_DIR, type Locale } from '#lib/i18n.ts';
 	import type { Data, Entry, Sense } from '#lib/types.ts';
 	import type { Extra } from './Extras.svelte';
-	import type { CardItem } from '#lib/cards.svelte.ts';
+	import { cardSize, cardZoom, roomy, type CardItem } from '#lib/cards.svelte.ts';
 	import WordCard from './WordCard.svelte';
 	import MeaningCard from './MeaningCard.svelte';
+	import StepCard from './StepCard.svelte';
+	import type { EtymologySource } from '#lib/etymology.ts';
 
 	/**
 	 * A card the person pressed open: a thing of the canvas like a note, which moves and zooms with it
@@ -31,6 +34,8 @@
 		onsaveword,
 		wordSaved,
 		onety,
+		source,
+		onstep,
 		href,
 		onsavemeaning,
 		meaningSaved,
@@ -63,6 +68,9 @@
 		onsaveword: (e: Entry) => void;
 		wordSaved: (id: string) => boolean;
 		onety: (e: Entry) => void;
+		source: EtymologySource;
+		/** Opens the tree of a step of an etymology. */
+		onstep: (id: string, title: string) => void;
 		href: string | null;
 		onsavemeaning: (concept: string) => void;
 		meaningSaved: (id: string) => boolean;
@@ -76,7 +84,7 @@
 		c.k === 'meaning'
 			? [...new Set([...(c.words ?? []), ...also])].flatMap((id) => {
 					const w = data.entries.get(id);
-					const sense: Sense | undefined = w?.senses.find((s) => s.concept === c.id);
+					const sense: Sense | undefined = w && senseOf(data, w, c.id);
 					return w && sense ? [{ entry: w, sense }] : [];
 				})
 			: []
@@ -99,14 +107,20 @@
 	});
 
 	/** Where it was when a drag began. */
-	let from = { x: 0, y: 0 };
+	let from = { x: 0, y: 0, s: 1 };
 	const host = $derived({
 		px: k * c.s,
 		w: c.w,
-		h: c.h,
-		grab: () => (from = { x: e.x, y: e.y }),
+		h: roomy() ? undefined : c.h,
+		grab: () => (from = { x: e.x, y: e.y, s: c.s }),
 		move: (dx: number, dy: number) => onchange(e.uid, { x: Math.round(from.x + dx * c.s), y: Math.round(from.y + dy * c.s) }),
-		size: (w: number, h: number, dx: number) => onchange(e.uid, { x: Math.round(from.x + dx * c.s), w: Math.round(w * c.s), h: Math.round(h * c.s), card: { ...c, w, h } }),
+		scale: (f: number) => {
+			// Between half and three times its usual size on the screen, whatever the zoom.
+			const s = Math.min(Math.max(3 / k, from.s), Math.max(Math.min(0.5 / k, from.s), from.s * f));
+			// The next one of its kind opens as large.
+			cardSize.set(c.k, (s * k) / cardZoom(k));
+			onchange(e.uid, { x: Math.round(LOCALE_DIR[locale] === 'rtl' ? from.x + c.w * (from.s - s) : from.x), card: { ...c, s } });
+		},
 		drop: oncommit,
 		remove: () => onremove(e.uid),
 		onlink: onlink ? () => onlink(e.uid) : undefined,
@@ -131,13 +145,15 @@
 			onadd={onaddmeaning}
 			{onwords}
 		/>
+	{:else if c.k === 'step' && c.step}
+		<StepCard bind:this={shell} bind:card={node} {...shared} step={c.step} {source} onety={onstep} />
 	{:else if entry}
 		<WordCard
 			bind:this={shell}
 			bind:card={node}
 			{...shared}
 			{entry}
-			sense={c.c ? entry.senses.find((s) => s.concept === c.c) : undefined}
+			sense={c.c ? senseOf(data, entry, c.c) : undefined}
 			{onadd}
 			onsave={onsaveword}
 			isSaved={wordSaved(entry.id)}
