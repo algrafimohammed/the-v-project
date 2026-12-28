@@ -1,20 +1,20 @@
 {
  "rule": "Share of checked translations the check rejected. stands_out: far from the rest (over 3 standard errors, and at least 1.5 times higher or lower). too_few: under 100 checked, no conclusion.",
- "checked": 85904,
- "rejected": 8053,
+ "checked": 114950,
+ "rejected": 10912,
  "by": {
   "translator": [
    {
     "value": "gemini/gemini-3.1-flash-lite",
-    "checked": 49618,
-    "rejected": 5078,
-    "rate": 0.1023
+    "checked": 78002,
+    "rejected": 7831,
+    "rate": 0.1004
    },
    {
     "value": "gemini/gemini-3.5-flash-lite",
-    "checked": 19079,
-    "rejected": 1808,
-    "rate": 0.0948,
+    "checked": 19215,
+    "rejected": 1831,
+    "rate": 0.0953,
     "judge_kept": 282
    },
    {
@@ -26,32 +26,32 @@
    },
    {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, as repairer",
-    "checked": 893,
-    "rejected": 136,
-    "rate": 0.1523,
+    "checked": 1311,
+    "rejected": 187,
+    "rate": 0.1426,
     "judge_kept": 1,
     "stands_out": "high"
    },
    {
     "value": "groq/openai/gpt-oss-120b, as repairer",
-    "checked": 154,
-    "rejected": 41,
-    "rate": 0.2662,
+    "checked": 197,
+    "rejected": 54,
+    "rate": 0.2741,
     "judge_kept": 2,
     "stands_out": "high"
    },
    {
     "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, as repairer",
-    "checked": 83,
-    "rejected": 25,
-    "rate": 0.3012,
-    "too_few": true
+    "checked": 138,
+    "rejected": 37,
+    "rate": 0.2681,
+    "stands_out": "high"
    },
    {
     "value": "groq/qwen/qwen3.8-27b, as repairer",
-    "checked": 57,
-    "rejected": 20,
-    "rate": 0.3509,
+    "checked": 67,
+    "rejected": 27,
+    "rate": 0.403,
     "judge_kept": 1,
     "too_few": true
    },
@@ -66,10 +66,16 @@
   "instructions": [
    {
     "value": "2",
-    "checked": 64408,
-    "rejected": 6374,
-    "rate": 0.099,
+    "checked": 65571,
+    "rejected": 6512,
+    "rate": 0.0993,
     "judge_kept": 286
+   },
+   {
+    "value": "2-verbs",
+    "checked": 33359,
+    "rejected": 3455,
+    "rate": 0.1036
    },
    {
     "value": "1",
@@ -77,12 +83,6 @@
     "rejected": 941,
     "rate": 0.0588,
     "stands_out": "low"
-   },
-   {
-    "value": "2-verbs",
-    "checked": 5476,
-    "rejected": 734,
-    "rate": 0.134
    },
    {
     "value": "2-strong",
@@ -95,53 +95,53 @@
   "checker": [
    {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, check instructions 2",
-    "checked": 35136,
-    "rejected": 4471,
-    "rate": 0.1272,
+    "checked": 50459,
+    "rejected": 6600,
+    "rate": 0.1308,
     "judge_kept": 136,
     "stands_out": "high"
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 2",
-    "checked": 14167,
-    "rejected": 1504,
-    "rate": 0.1062,
+    "checked": 18310,
+    "rejected": 1878,
+    "rate": 0.1026,
     "judge_kept": 31
    },
    {
     "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, check instructions 2",
-    "checked": 6128,
-    "rejected": 189,
-    "rate": 0.0308,
+    "checked": 12623,
+    "rejected": 353,
+    "rate": 0.028,
     "stands_out": "low"
    },
    {
     "value": "groq/qwen/qwen3.8-27b, check instructions 2",
-    "checked": 5102,
-    "rejected": 127,
-    "rate": 0.0249,
+    "checked": 6126,
+    "rejected": 148,
+    "rate": 0.0242,
     "judge_kept": 3,
     "stands_out": "low"
+   },
+   {
+    "value": "groq/openai/gpt-oss-20b, check instructions 2",
+    "checked": 5862,
+    "rejected": 407,
+    "rate": 0.0694,
+    "judge_kept": 66
+   },
+   {
+    "value": "groq/openai/gpt-oss-120b, check instructions 2",
+    "checked": 5469,
+    "rejected": 580,
+    "rate": 0.1061,
+    "judge_kept": 50
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 1",
     "checked": 5017,
     "rejected": 340,
     "rate": 0.0678
-   },
-   {
-    "value": "groq/openai/gpt-oss-20b, check instructions 2",
-    "checked": 4819,
-    "rejected": 336,
-    "rate": 0.0697,
-    "judge_kept": 66
-   },
-   {
-    "value": "groq/openai/gpt-oss-120b, check instructions 2",
-    "checked": 4451,
-    "rejected": 480,
-    "rate": 0.1078,
-    "judge_kept": 50
    },
    {
     "value": "@cf/google/gemma-4-26b-a4b-it, check instructions 1",
@@ -168,7 +168,8 @@
     "value": "groq/openai/gpt-oss-20b, check instructions 1",
     "checked": 2262,
     "rejected": 143,
-    "rate": 0.0632
+    "rate": 0.0632,
+    "stands_out": "low"
    },
    {
     "value": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, check instructions 1",
@@ -194,15 +195,15 @@
   "glosses_a_request": [
    {
     "value": "40",
-    "checked": 49622,
-    "rejected": 5082,
-    "rate": 0.1024
+    "checked": 78006,
+    "rejected": 7835,
+    "rate": 0.1004
    },
    {
     "value": "20",
-    "checked": 19079,
-    "rejected": 1808,
-    "rate": 0.0948,
+    "checked": 19215,
+    "rejected": 1831,
+    "rate": 0.0953,
     "judge_kept": 282
    },
    {
@@ -214,9 +215,9 @@
    },
    {
     "value": "15",
-    "checked": 1187,
-    "rejected": 222,
-    "rate": 0.187,
+    "checked": 1713,
+    "rejected": 305,
+    "rate": 0.1781,
     "judge_kept": 4,
     "stands_out": "high"
    }
@@ -224,104 +225,104 @@
   "language": [
    {
     "value": "ar",
-    "checked": 29837,
-    "rejected": 2796,
-    "rate": 0.0937,
+    "checked": 39635,
+    "rejected": 3792,
+    "rate": 0.0957,
     "judge_kept": 80
    },
    {
     "value": "fa",
-    "checked": 28711,
-    "rejected": 4027,
-    "rate": 0.1403,
+    "checked": 38504,
+    "rejected": 5407,
+    "rate": 0.1404,
     "judge_kept": 161,
     "stands_out": "high"
    },
    {
     "value": "it",
-    "checked": 27097,
-    "rejected": 1216,
-    "rate": 0.0449,
+    "checked": 36497,
+    "rejected": 1694,
+    "rate": 0.0464,
     "judge_kept": 44,
     "stands_out": "low"
    },
    {
     "value": "en",
-    "checked": 259,
-    "rejected": 14,
-    "rate": 0.0541,
+    "checked": 314,
+    "rejected": 19,
+    "rate": 0.0605,
     "judge_kept": 1
    }
   ],
   "from": [
    {
     "value": "en",
-    "checked": 85118,
-    "rejected": 7979,
-    "rate": 0.0937,
+    "checked": 113984,
+    "rejected": 10821,
+    "rate": 0.0949,
     "judge_kept": 283
    },
    {
     "value": "fa",
-    "checked": 416,
+    "checked": 417,
     "rejected": 38,
-    "rate": 0.0913,
+    "rate": 0.0911,
     "judge_kept": 3
    },
    {
-    "value": "it",
-    "checked": 187,
-    "rejected": 15,
-    "rate": 0.0802
+    "value": "ar",
+    "checked": 293,
+    "rejected": 32,
+    "rate": 0.1092
    },
    {
-    "value": "ar",
-    "checked": 183,
+    "value": "it",
+    "checked": 256,
     "rejected": 21,
-    "rate": 0.1148
+    "rate": 0.082
    }
   ],
   "kind": [
    {
     "value": "phrase",
-    "checked": 39680,
-    "rejected": 3138,
-    "rate": 0.0791,
+    "checked": 51536,
+    "rejected": 4063,
+    "rate": 0.0788,
     "judge_kept": 129
    },
    {
     "value": "several parts",
-    "checked": 20874,
-    "rejected": 2104,
-    "rate": 0.1008,
+    "checked": 29974,
+    "rejected": 3037,
+    "rate": 0.1013,
     "judge_kept": 62
    },
    {
     "value": "verb",
-    "checked": 12487,
-    "rejected": 1518,
-    "rate": 0.1216,
+    "checked": 16855,
+    "rejected": 2117,
+    "rate": 0.1256,
     "judge_kept": 50
    },
    {
     "value": "one word",
-    "checked": 8323,
-    "rejected": 733,
-    "rate": 0.0881,
+    "checked": 10314,
+    "rejected": 919,
+    "rate": 0.0891,
     "judge_kept": 37
    },
    {
     "value": "with a label",
-    "checked": 3212,
-    "rejected": 307,
-    "rate": 0.0956,
+    "checked": 4282,
+    "rejected": 405,
+    "rate": 0.0946,
     "judge_kept": 6
    },
    {
     "value": "grammar note",
-    "checked": 1328,
-    "rejected": 253,
-    "rate": 0.1905,
+    "checked": 1989,
+    "rejected": 371,
+    "rate": 0.1865,
     "judge_kept": 2,
     "stands_out": "high"
    }
@@ -329,85 +330,122 @@
   "checker_and_language": [
    {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, check instructions 2, fa",
-    "checked": 11854,
-    "rejected": 2462,
-    "rate": 0.2077,
+    "checked": 16995,
+    "rejected": 3502,
+    "rate": 0.2061,
     "judge_kept": 97,
     "stands_out": "high"
    },
    {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, check instructions 2, ar",
-    "checked": 11763,
-    "rejected": 1367,
-    "rate": 0.1162,
+    "checked": 16867,
+    "rejected": 2097,
+    "rate": 0.1243,
     "judge_kept": 24
    },
    {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, check instructions 2, it",
-    "checked": 11409,
-    "rejected": 636,
-    "rate": 0.0557,
+    "checked": 16461,
+    "rejected": 993,
+    "rate": 0.0603,
     "judge_kept": 14,
     "stands_out": "low"
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 2, ar",
-    "checked": 4923,
-    "rejected": 514,
-    "rate": 0.1044,
+    "checked": 6437,
+    "rejected": 641,
+    "rate": 0.0996,
     "judge_kept": 9
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 2, fa",
-    "checked": 4690,
-    "rejected": 778,
-    "rate": 0.1659,
+    "checked": 6009,
+    "rejected": 979,
+    "rate": 0.1629,
     "judge_kept": 17,
     "stands_out": "high"
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 2, it",
-    "checked": 4506,
-    "rejected": 207,
-    "rate": 0.0459,
+    "checked": 5812,
+    "rejected": 253,
+    "rate": 0.0435,
     "judge_kept": 5,
     "stands_out": "low"
    },
    {
     "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, check instructions 2, ar",
-    "checked": 2274,
-    "rejected": 84,
-    "rate": 0.0369,
+    "checked": 4442,
+    "rejected": 143,
+    "rate": 0.0322,
     "stands_out": "low"
    },
    {
     "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, check instructions 2, fa",
-    "checked": 1944,
-    "rejected": 75,
-    "rate": 0.0386,
+    "checked": 4143,
+    "rejected": 140,
+    "rate": 0.0338,
     "stands_out": "low"
    },
    {
     "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, check instructions 2, it",
-    "checked": 1876,
-    "rejected": 30,
-    "rate": 0.016,
+    "checked": 3990,
+    "rejected": 69,
+    "rate": 0.0173,
     "stands_out": "low"
    },
    {
     "value": "groq/qwen/qwen3.8-27b, check instructions 2, ar",
-    "checked": 1836,
-    "rejected": 60,
-    "rate": 0.0327,
+    "checked": 2168,
+    "rejected": 67,
+    "rate": 0.0309,
     "judge_kept": 1,
     "stands_out": "low"
    },
    {
     "value": "groq/openai/gpt-oss-20b, check instructions 2, ar",
-    "checked": 1823,
-    "rejected": 168,
-    "rate": 0.0922,
+    "checked": 2158,
+    "rejected": 194,
+    "rate": 0.0899,
     "judge_kept": 25
+   },
+   {
+    "value": "groq/qwen/qwen3.8-27b, check instructions 2, fa",
+    "checked": 2066,
+    "rejected": 35,
+    "rate": 0.0169,
+    "stands_out": "low"
+   },
+   {
+    "value": "groq/openai/gpt-oss-120b, check instructions 2, ar",
+    "checked": 2063,
+    "rejected": 308,
+    "rate": 0.1493,
+    "judge_kept": 21,
+    "stands_out": "high"
+   },
+   {
+    "value": "groq/openai/gpt-oss-20b, check instructions 2, fa",
+    "checked": 1961,
+    "rejected": 149,
+    "rate": 0.076,
+    "judge_kept": 28
+   },
+   {
+    "value": "groq/qwen/qwen3.8-27b, check instructions 2, it",
+    "checked": 1875,
+    "rejected": 44,
+    "rate": 0.0235,
+    "judge_kept": 2,
+    "stands_out": "low"
+   },
+   {
+    "value": "groq/openai/gpt-oss-120b, check instructions 2, fa",
+    "checked": 1872,
+    "rejected": 195,
+    "rate": 0.1042,
+    "judge_kept": 19
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 1, ar",
@@ -417,18 +455,11 @@
     "stands_out": "low"
    },
    {
-    "value": "groq/openai/gpt-oss-120b, check instructions 2, ar",
-    "checked": 1718,
-    "rejected": 261,
-    "rate": 0.1519,
-    "judge_kept": 21,
-    "stands_out": "high"
-   },
-   {
-    "value": "groq/qwen/qwen3.8-27b, check instructions 2, fa",
-    "checked": 1694,
-    "rejected": 29,
-    "rate": 0.0171,
+    "value": "groq/openai/gpt-oss-20b, check instructions 2, it",
+    "checked": 1724,
+    "rejected": 63,
+    "rate": 0.0365,
+    "judge_kept": 13,
     "stands_out": "low"
    },
    {
@@ -445,40 +476,10 @@
     "stands_out": "low"
    },
    {
-    "value": "groq/openai/gpt-oss-20b, check instructions 2, fa",
-    "checked": 1582,
-    "rejected": 120,
-    "rate": 0.0759,
-    "judge_kept": 28
-   },
-   {
-    "value": "groq/qwen/qwen3.8-27b, check instructions 2, it",
-    "checked": 1561,
-    "rejected": 38,
-    "rate": 0.0243,
-    "judge_kept": 2,
-    "stands_out": "low"
-   },
-   {
-    "value": "groq/openai/gpt-oss-120b, check instructions 2, fa",
-    "checked": 1489,
-    "rejected": 156,
-    "rate": 0.1048,
-    "judge_kept": 19
-   },
-   {
-    "value": "groq/openai/gpt-oss-20b, check instructions 2, it",
-    "checked": 1397,
-    "rejected": 47,
-    "rate": 0.0336,
-    "judge_kept": 13,
-    "stands_out": "low"
-   },
-   {
     "value": "groq/openai/gpt-oss-120b, check instructions 2, it",
-    "checked": 1230,
-    "rejected": 62,
-    "rate": 0.0504,
+    "checked": 1517,
+    "rejected": 76,
+    "rate": 0.0501,
     "judge_kept": 10,
     "stands_out": "low"
    },
@@ -563,16 +564,23 @@
    },
    {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, check instructions 2, en",
-    "checked": 110,
-    "rejected": 6,
-    "rate": 0.0545,
+    "checked": 136,
+    "rejected": 8,
+    "rate": 0.0588,
     "judge_kept": 1
    },
    {
     "value": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, check instructions 2, en",
-    "checked": 48,
+    "checked": 52,
     "rejected": 5,
-    "rate": 0.1042,
+    "rate": 0.0962,
+    "too_few": true
+   },
+   {
+    "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, check instructions 2, en",
+    "checked": 48,
+    "rejected": 1,
+    "rate": 0.0208,
     "too_few": true
    },
    {
@@ -594,13 +602,6 @@
     "checked": 41,
     "rejected": 5,
     "rate": 0.122,
-    "too_few": true
-   },
-   {
-    "value": "workers-ai/@cf/google/gemma-4-26b-a4b-it, check instructions 2, en",
-    "checked": 34,
-    "rejected": 0,
-    "rate": 0.0,
     "too_few": true
    },
    {
@@ -626,6 +627,20 @@
    },
    {
     "value": "groq/openai/gpt-oss-20b, check instructions 2, en",
+    "checked": 19,
+    "rejected": 1,
+    "rate": 0.0526,
+    "too_few": true
+   },
+   {
+    "value": "groq/qwen/qwen3.8-27b, check instructions 2, en",
+    "checked": 17,
+    "rejected": 2,
+    "rate": 0.1176,
+    "too_few": true
+   },
+   {
+    "value": "groq/openai/gpt-oss-120b, check instructions 2, en",
     "checked": 17,
     "rejected": 1,
     "rate": 0.0588,
@@ -646,13 +661,6 @@
     "too_few": true
    },
    {
-    "value": "groq/openai/gpt-oss-120b, check instructions 2, en",
-    "checked": 14,
-    "rejected": 1,
-    "rate": 0.0714,
-    "too_few": true
-   },
-   {
     "value": "openrouter/nvidia/nemotron-3.5-super-vl:free, check instructions 1, it",
     "checked": 14,
     "rejected": 1,
@@ -664,13 +672,6 @@
     "checked": 12,
     "rejected": 1,
     "rate": 0.0833,
-    "too_few": true
-   },
-   {
-    "value": "groq/qwen/qwen3.8-27b, check instructions 2, en",
-    "checked": 11,
-    "rejected": 0,
-    "rate": 0.0,
     "too_few": true
    },
    {
@@ -712,154 +713,154 @@
   "kind_and_language": [
    {
     "value": "phrase, ar",
-    "checked": 13640,
-    "rejected": 952,
-    "rate": 0.0698,
+    "checked": 17649,
+    "rejected": 1248,
+    "rate": 0.0707,
     "judge_kept": 37
    },
    {
     "value": "phrase, fa",
-    "checked": 13506,
-    "rejected": 1701,
-    "rate": 0.1259,
+    "checked": 17522,
+    "rejected": 2181,
+    "rate": 0.1245,
     "judge_kept": 78
    },
    {
     "value": "phrase, it",
-    "checked": 12371,
-    "rejected": 475,
-    "rate": 0.0384,
+    "checked": 16156,
+    "rejected": 619,
+    "rate": 0.0383,
     "judge_kept": 14,
     "stands_out": "low"
    },
    {
     "value": "several parts, ar",
-    "checked": 7306,
-    "rejected": 767,
+    "checked": 10383,
+    "rejected": 1090,
     "rate": 0.105,
     "judge_kept": 13
    },
    {
     "value": "several parts, fa",
-    "checked": 6899,
-    "rejected": 975,
-    "rate": 0.1413,
+    "checked": 9931,
+    "rejected": 1406,
+    "rate": 0.1416,
     "judge_kept": 40,
     "stands_out": "high"
    },
    {
     "value": "several parts, it",
-    "checked": 6652,
-    "rejected": 362,
-    "rate": 0.0544,
+    "checked": 9638,
+    "rejected": 541,
+    "rate": 0.0561,
     "judge_kept": 9,
     "stands_out": "low"
    },
    {
     "value": "verb, ar",
-    "checked": 4561,
-    "rejected": 665,
-    "rate": 0.1458,
+    "checked": 6035,
+    "rejected": 920,
+    "rate": 0.1524,
     "judge_kept": 15,
     "stands_out": "high"
    },
    {
     "value": "verb, fa",
-    "checked": 3985,
-    "rejected": 661,
-    "rate": 0.1659,
+    "checked": 5435,
+    "rejected": 897,
+    "rate": 0.165,
     "judge_kept": 21,
     "stands_out": "high"
    },
    {
     "value": "verb, it",
-    "checked": 3941,
-    "rejected": 192,
-    "rate": 0.0487,
+    "checked": 5385,
+    "rejected": 300,
+    "rate": 0.0557,
     "judge_kept": 14,
     "stands_out": "low"
    },
    {
     "value": "one word, ar",
-    "checked": 2792,
-    "rejected": 247,
-    "rate": 0.0885,
+    "checked": 3462,
+    "rejected": 317,
+    "rate": 0.0916,
     "judge_kept": 15
    },
    {
     "value": "one word, it",
-    "checked": 2745,
-    "rejected": 132,
-    "rate": 0.0481,
+    "checked": 3395,
+    "rejected": 157,
+    "rate": 0.0462,
     "judge_kept": 6,
     "stands_out": "low"
    },
    {
     "value": "one word, fa",
-    "checked": 2709,
-    "rejected": 350,
-    "rate": 0.1292,
+    "checked": 3376,
+    "rejected": 441,
+    "rate": 0.1306,
     "judge_kept": 15
    },
    {
     "value": "with a label, ar",
-    "checked": 1118,
-    "rejected": 116,
-    "rate": 0.1038
+    "checked": 1485,
+    "rejected": 149,
+    "rate": 0.1003
    },
    {
     "value": "with a label, fa",
-    "checked": 1074,
-    "rejected": 149,
-    "rate": 0.1387,
+    "checked": 1435,
+    "rejected": 201,
+    "rate": 0.1401,
     "judge_kept": 5
    },
    {
     "value": "with a label, it",
-    "checked": 1018,
-    "rejected": 42,
-    "rate": 0.0413,
+    "checked": 1360,
+    "rejected": 55,
+    "rate": 0.0404,
     "judge_kept": 1,
     "stands_out": "low"
    },
    {
     "value": "grammar note, fa",
-    "checked": 538,
-    "rejected": 191,
-    "rate": 0.355,
+    "checked": 805,
+    "rejected": 281,
+    "rate": 0.3491,
     "judge_kept": 2,
     "stands_out": "high"
    },
    {
     "value": "grammar note, ar",
-    "checked": 420,
-    "rejected": 49,
-    "rate": 0.1167
+    "checked": 621,
+    "rejected": 68,
+    "rate": 0.1095
    },
    {
     "value": "grammar note, it",
-    "checked": 370,
-    "rejected": 13,
-    "rate": 0.0351,
+    "checked": 563,
+    "rejected": 22,
+    "rate": 0.0391,
     "stands_out": "low"
    },
    {
     "value": "phrase, en",
-    "checked": 163,
-    "rejected": 10,
-    "rate": 0.0613
+    "checked": 209,
+    "rejected": 15,
+    "rate": 0.0718
    },
    {
     "value": "one word, en",
-    "checked": 77,
+    "checked": 81,
     "rejected": 4,
-    "rate": 0.0519,
+    "rate": 0.0494,
     "judge_kept": 1,
     "too_few": true
    },
    {
     "value": "several parts, en",
-    "checked": 17,
+    "checked": 22,
     "rejected": 0,
     "rate": 0.0,
     "too_few": true
