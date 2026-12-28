@@ -73,7 +73,7 @@
 
 {#snippet step(cx: number, cy: number, r: number, word: string, lang: string, cls = '')}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<g class="st {cls}" role="button" tabindex="0" aria-label="{word}, {lang}" onclick={() => press(`s:${word}: ${lang}`)} onkeydown={(ev) => key(ev, `s:${word}: ${lang}`)}><circle {cx} {cy} {r} /><text class="w" lang="en" x={cx} y={cy + (r > 40 ? 7 : 5)} style="font-size: {r > 40 ? 21 : word.length > 7 ? 12.4 : 15}px">{word}</text><text class="l" x={cx} y={cy - r - 7} lang={locale}>{lang}</text></g>
+	<g class="st {cls}" role="button" tabindex="0" aria-label="{word}, {lang}" onclick={() => press(`s:${word}: ${lang}`)} onkeydown={(ev) => key(ev, `s:${word}: ${lang}`)}><circle {cx} {cy} {r} /><text class="w" lang="en" x={cx} y={cy + (r > 40 ? 7 : 5)} style="font-size: {r > 40 ? 21 : word.length > 7 ? 12.4 : 15}px">{word}</text><text class="l" aria-hidden="true" x={cx} y={cy - r - 7} lang={locale}>{lang}</text></g>
 {/snippet}
 {#snippet arrow(path: string, cls = '')}<path class="a {cls}" d={path} marker-end="url(#{uid}-{cls || 'tip'})" />{/snippet}
 {#snippet hot(what: What, name: string, body: import('svelte').Snippet)}

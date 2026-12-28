@@ -138,7 +138,8 @@ export function clash(a: Point & Foot, b: Point & Foot, pad = APART): boolean {
 	if (Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + pad) return true;
 	const na = a.note && { ...a.note, x: a.x + a.note.x, y: a.y + a.note.y };
 	const nb = b.note && { ...b.note, x: b.x + b.note.x, y: b.y + b.note.y };
-	return (!!na && boxHit(b, na, pad / 2)) || (!!nb && boxHit(a, nb, pad / 2)) || (!!na && !!nb && Math.abs(na.x - nb.x) < (na.w + nb.w) / 2 + pad / 2 && Math.abs(na.y - nb.y) < (na.h + nb.h) / 2 + pad / 2);
+	// A note also keeps clear of the symbol that stands out from the circle's edge.
+	return (!!na && boxHit(b, na, pad / 2 + 40)) || (!!nb && boxHit(a, nb, pad / 2 + 40)) || (!!na && !!nb && Math.abs(na.x - nb.x) < (na.w + nb.w) / 2 + pad / 2 && Math.abs(na.y - nb.y) < (na.h + nb.h) / 2 + pad / 2);
 }
 
 export function boundsOf(all: (Point & Foot)[]): { x0: number; y0: number; x1: number; y1: number } {

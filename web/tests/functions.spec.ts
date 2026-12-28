@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { openBubble } from './settings';
 
 /** The screens beside Compare: one word in another language, words for a meaning, languages, words list. */
 
@@ -522,12 +523,10 @@ test('Advanced settings: IPA under each word, on the screen as a quick setting',
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
-	await expect(dialog.getByRole('tab')).toHaveText(['Customization', 'Languages', 'Accessibility', 'Account', 'About', 'Licensing']);
-	await expect(dialog.getByRole('tab', { name: 'Customization' })).toHaveAttribute('aria-selected', 'true');
+	await expect(dialog.getByRole('heading', { level: 3 })).toHaveText(['Customization', 'Accessibility', 'Languages', 'About', 'Account', 'Licensing']);
+	await openBubble(dialog, 'Words');
 	await dialog.getByRole('switch', { name: 'IPA under each word' }).check();
 	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
-	await dialog.getByRole('tab', { name: 'Account' }).click();
-	await expect(dialog).toContainText('sync code');
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeHidden();
 	if (isMobile) await page.keyboard.press('Escape');
@@ -722,6 +721,7 @@ test('a font that cannot be kept leaves the font in use as it was', async ({ pag
 	const size = await page.evaluate(() => document.fonts.size);
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	await page.locator('dialog[open]').getByRole('button', { name: 'Font', exact: true }).click();
 	await page.locator('input[type=file]').first().setInputFiles('node_modules/@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-latin-wght-normal.woff2');
 	await expect(page.getByText('This file could not be read as a font.')).toBeAttached();
 	expect(await page.evaluate(() => [...document.fonts].filter((f) => /Own Font/.test(f.family)).length)).toBe(0);
@@ -1220,6 +1220,7 @@ test('a font deleted, or replaced by another choice, while it is being read is n
 	const settings = async () => {
 		if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 		await page.getByRole('button', { name: 'Advanced settings' }).click();
+		await page.locator('dialog[open]').getByRole('button', { name: 'Font', exact: true }).click();
 	};
 	await open(page, '/en/', 'Add +');
 	await settings();
@@ -1236,6 +1237,7 @@ test('a font deleted, or replaced by another choice, while it is being read is n
 	expect(await drawn()).toBe(0);
 	// Chosen again, and deleted before it was read.
 	await pick.selectOption(own);
+	await page.locator('dialog[open]').getByRole('button', { name: 'Your fonts' }).click();
 	await page.locator('dialog[open]').getByRole('button', { name: /noto-naskh|noto naskh/i }).first().click();
 	await page.waitForTimeout(3000);
 	expect(await drawn()).toBe(0);
@@ -1717,6 +1719,7 @@ test('a quick setting is dropped where it is let go while the hint about a new o
 	if (small) await menu.click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
+	await openBubble(dialog, 'Words');
 	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeHidden();

@@ -139,7 +139,8 @@
 			const h = onEdge(c, headAngle(c, cs));
 			fixed.push({ x: h.x, y: h.y, w: 150, h: 46 });
 			lod.words[c.uid] = 1;
-			lod.heads[c.uid] = 1;
+			// Large enough for a finger, however small the picture.
+			lod.heads[c.uid] = Math.max(1, 0.82 / k);
 		}
 		// Which circles hold each meaning: together where those overlap, on its own in the others.
 		const regions = new Map<string, string[]>();
@@ -351,11 +352,12 @@
 			if (p === 'word') return box({ x: c.x + c.centre.x, y: c.y + c.centre.y, w: c.centre.w, h: c.centre.h * 0.7 }, { x: 0, y: 0 });
 			if (p === 'head') {
 				const h = onEdge(c, c.head);
-				return { x: h.x + Math.cos(c.head) * 38 - 70, y: h.y + Math.sin(c.head) * 6 - 24, at: { x: h.x, y: h.y, w: 132, h: 48 } };
+				const side = Math.abs(Math.cos(c.head)) > 0.5;
+				return { x: side ? h.x : h.x - 92, y: side ? h.y - 42 : h.y, at: { x: h.x, y: h.y, w: 132, h: 48 } };
 			}
 			if (p === 'knob') {
 				const h = onEdge(c, c.head + 2.35);
-				return { x: h.x + Math.cos(c.head + 2.35) * 30, y: h.y + Math.sin(c.head + 2.35) * 30, at: { x: h.x, y: h.y, w: 40, h: 40, round: true } };
+				return { x: h.x + Math.cos(c.head + 2.35) * 42, y: h.y + Math.sin(c.head + 2.35) * 42, at: { x: h.x, y: h.y, w: 40, h: 40, round: true } };
 			}
 			if (p === 'shared') {
 				const g = model.groups.find((x) => x.uids.length > 1);
@@ -369,7 +371,7 @@
 			const b = own?.bubbles?.find((x) => (p === 'title' ? model.lod.bubbles[x.key].open : p === 'bubble' || !model.lod.bubbles[x.key].open)) ?? own?.bubbles?.at(p === 'title' ? 0 : -1);
 			if (!b) return null;
 			if (p === 'title') return box(b.label);
-			if (p === 'count') return model.lod.bubbles[b.key].open ? null : { x: b.x + move.x + b.r * ((own?.bubbles ?? []).some((o) => o !== b && o.x > b.x) ? -1.02 : 1.02), y: b.y + move.y + b.r * 0.42, at: { x: b.x + move.x, y: b.y + move.y + b.r * 0.3, w: b.r * 1.2, h: 34 } };
+			if (p === 'count') return model.lod.bubbles[b.key].open ? null : { x: b.x + move.x + b.r * ((own?.bubbles ?? []).some((o) => o !== b && o.x > b.x) ? -1.16 : 1.16), y: b.y + move.y + b.r * 0.42, at: { x: b.x + move.x, y: b.y + move.y + b.r * 0.3, w: b.r * 1.2, h: 34 } };
 			const out = ring(b.x + move.x, b.y + move.y, b.r + 12, -Math.PI * 0.78);
 			return { ...out, at: { ...out.at, w: b.r * 2, h: b.r * 2 } };
 		})
@@ -434,7 +436,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <div class="demo stage" role="group" aria-label={label} dir="ltr" style="height: {tall}px" bind:this={frame} bind:clientWidth={width} onclick={spot} onpointerdowncapture={pressIn}>
 	{#if width}
-		<div class="world" class:glide={ms(1) > 0} style="transform: {shift}">
+		<div class="world" class:glide={ms(1) > 0} style="transform: {shift}; --dk: {k}">
 			{#each now.filter((c) => wordOf(c.uid).box) as c (c.uid)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="thing" class:picked={picking?.includes(c.uid)} style="transform: translate({c.x}px, {c.y}px) translate(-50%, -50%)" {dir} onpointerdown={(ev) => begin(c.uid, 'move', ev)}>{@render box?.(wordOf(c.uid))}</div>
@@ -544,6 +546,9 @@
 		outline: 3px dashed var(--accent);
 		outline-offset: 6px;
 		border-radius: var(--radius);
+	}
+	.world :global(.knob) {
+		--kn: calc(25px / var(--dk)) !important;
 	}
 	.nb {
 		position: absolute;

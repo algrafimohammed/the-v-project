@@ -151,6 +151,8 @@
 	}
 	/** Lets a circle go: the two that share options join where they overlap, and any other finds the nearest free place. */
 	function drop(key: TabKey, to: Point) {
+		// Who has moved one has no more need of the note that says how.
+		if (tip) tipDone();
 		const now = { ...at, [key]: to };
 		const pair: TabKey | null = key === 'customization' ? 'accessibility' : key === 'accessibility' ? 'customization' : null;
 		if (pair) {
@@ -197,16 +199,28 @@
 	/** The topics of About are only a symbol and a name, readable from farther. */
 	const nearTopic = $derived(k >= 0.44);
 	const opens = (key: TabKey) => (key === 'about' ? nearTopic : near);
-	const middle = $derived(stage.w < 640 ? 118 : 70);
-	const lookAt = (p: Point, r: number, most = 1.15) => plane?.lookAt(p.x, p.y, Math.min(most, Math.min(stage.w, stage.h - 64 - middle) / (r * 2.06)));
+	let tip = $state(false);
+	let tipH = $state(0);
+	const small = $derived(stage.w < 640);
+	/** The tip shows only while all the circles do: closer, it would lie over what is being read. */
+	const tipShown = $derived(tip && k < (small ? 0.44 : READS));
+	const middle = $derived(small ? Math.max(118, tipShown ? tipH + 72 : 0) : 70);
+	// Its lines are known only once it shows: then the circles are fitted again above it, unless someone has already moved.
+	let fittedTip = false;
+	$effect(() => {
+		if (!tipShown || !tipH || !small || fittedTip) return;
+		fittedTip = true;
+		tick().then(() => plane?.fit(false));
+	});
+	const lookAt = (p: Point, r: number, least = 0) => plane?.lookAt(p.x, p.y, Math.max(least, Math.min(1.15, Math.min(stage.w, stage.h - 64 - middle) / (r * 2.06))));
 	function goTab(key: TabKey) {
 		note = null;
 		const l = lay[key];
 		if (l.note) plane?.lookAt(at[key].x, at[key].y + (l.note.h + 34) / 2, Math.min(1.15, (stage.w - 24) / l.note.w, (stage.h - 64 - middle) / (l.r * 2 + l.note.h + 80)));
 		else lookAt(at[key], l.r);
 	}
-	/** A press on a circle that is too far to use goes to it. */
-	const goIn = (tab: TabKey, d: Disc) => lookAt({ x: at[tab].x + d.x, y: at[tab].y + d.y }, Math.max(d.r, 300));
+	/** A press on a circle that is too far to use goes to it, near enough to use it on a narrow phone too. */
+	const goIn = (tab: TabKey, d: Disc) => lookAt({ x: at[tab].x + d.x, y: at[tab].y + d.y }, Math.max(d.r, 300), READS + 0.02);
 	export async function go(key?: TabKey) {
 		await tick();
 		if (key) goTab(key);
@@ -241,7 +255,8 @@
 			out.push({ key, label: TAB[key].name, x: sw / 2 + dx * f, y: sh / 2 + dy * f, side: fx < fy ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'top' : 'bottom', angle: (Math.atan2(dy, dx) * 180) / Math.PI });
 		}
 		const d2 = (o: (typeof out)[number]) => Math.hypot(at[o.key].x * view.k + view.x - sw / 2, at[o.key].y * view.k + view.y - sh / 2);
-		if (sw < 640) out.sort((a, b) => d2(a) - d2(b)).splice(3);
+		// On a phone, only along the top and the bottom: at the sides they would lie over the options being read.
+		if (sw < 640) return spreadPointers(out.filter((o) => o.side === 'top' || o.side === 'bottom').sort((a, b) => d2(a) - d2(b)).slice(0, 3), sw, sh, [{ x0: 0, y0: 0, x1: sw, y1: 60 }, { x0: sw - 170, y0: sh - 60, x1: sw, y1: sh }]);
 		return out.length ? spreadPointers(out, sw, sh, [{ x0: 0, y0: 0, x1: sw, y1: 60 }, { x0: sw - 170, y0: sh - 60, x1: sw, y1: sh }]) : out;
 	});
 
@@ -400,7 +415,6 @@
 
 	/* ---- The first words on the canvas ---- */
 	const TIP = 'settings-canvas-tip';
-	let tip = $state(false);
 	function tipDone() {
 		tip = false;
 		try {
@@ -564,7 +578,7 @@
 			{#snippet inside()}
 				{@const s = closedText(tp.name, d.r, k)}
 				{#if nearTopic || !s.heading}{@render topicIcon(tp.icon, nearTopic ? 38 : 84)}{/if}
-				{#if nearTopic || s.heading}<span class="t-name" style="font-size: {nearTopic ? 21 : s.size}px">{tp.name}</span>{/if}
+				{#if nearTopic || s.heading}<span class="t-name" style="font-size: {nearTopic ? ([...tp.name].length > 34 ? 16.5 : 21) : s.size}px">{tp.name}</span>{/if}
 			{/snippet}
 			{#if tp.href}
 				<a class="whole" data-no-pan aria-label={tp.name} href="{base}/{locale}/{tp.href}/" onclick={onleave}>{@render inside()}</a>
@@ -586,7 +600,10 @@
 
 {#snippet picture()}
 	<!-- Four words, and the meaning they share where all four overlap. -->
-	<button type="button" class="four" data-pan id="sc-what" style={box({ x: 0, y: 0, r: 215 })} aria-label={topic.what.name} aria-expanded={note?.key === 'what'} onclick={() => openTopic('what', { x: 0, y: 0, r: 190 })}>{@html fourWords(x.shared)}</button>
+	<div class="four" style={box({ x: 0, y: 0, r: 215 })}>
+		{@html fourWords(x.shared)}
+		<button type="button" class="over" data-pan id="sc-what" aria-label={topic.what.name} aria-expanded={note?.key === 'what'} onclick={() => openTopic('what', { x: 0, y: 0, r: 190 })}></button>
+	</div>
 {/snippet}
 
 {#snippet flow()}
@@ -617,7 +634,7 @@
 								<span class="b-head" {dir} style="top: {px(b.r + b.head.y - b.head.h / 2)}; height: {b.head.h}px">{BUBBLE[b.key]}</span>
 							{:else}
 								{@const s = closedText(BUBBLE[b.key], b.r, k)}
-								<button type="button" class="whole" data-pan title={m.openBubble} style="font-size: {s.size}px" {dir} aria-label="{BUBBLE[b.key]}, {w.settings(b.items.length, num(locale, b.items.length))}" onclick={() => lookAt({ x: at[key].x + b.x, y: at[key].y + b.y }, b.r)}>
+								<button type="button" class="whole" data-pan title={m.openBubble} style="font-size: {s.size}px" {dir} aria-label="{BUBBLE[b.key]}, {w.settings(b.items.length, num(locale, b.items.length))}" onclick={() => lookAt({ x: at[key].x + b.x, y: at[key].y + b.y }, b.r, READS + 0.02)}>
 									{#if s.heading}<b>{BUBBLE[b.key]}</b>{/if}
 									{#if key !== 'about'}<small>{w.settings(b.items.length, num(locale, b.items.length))}</small>{/if}
 								</button>
@@ -693,8 +710,8 @@
 			<span class="edge-lbl">{o.label}</span>
 		</button>
 	{/each}
-	{#if tip}
-		<div class="note tip" {dir} transition:pop={{ from: 'bottom' }}>
+	{#if tipShown}
+		<div class="note tip" {dir} bind:offsetHeight={tipH} transition:pop={{ from: 'bottom' }}>
 			<p><b>{w.tipsTitle}.</b>{#each w.tips as line (line)}{' '}<span>{line}</span>{/each}</p>
 			<button type="button" class="n-x" aria-label={m.dismissHint} onclick={tipDone}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg></button>
 		</div>
@@ -1078,7 +1095,10 @@
 	.four {
 		display: grid;
 		place-items: center;
-		padding: 0;
+	}
+	.over {
+		position: absolute;
+		inset: 0;
 		border: 0;
 		border-radius: 50%;
 		background: none;
@@ -1146,7 +1166,12 @@
 		height: 130px;
 		background: repeating-linear-gradient(color-mix(in srgb, var(--note-border) 55%, transparent) 0 14px, transparent 14px 38px);
 	}
+	/* The layer has no width of its own, and a picture is never wider than what holds it. */
+	.arrows {
+		max-width: none;
+	}
 	.tie {
+		max-width: none;
 		width: 1px;
 		height: 1px;
 		overflow: visible;

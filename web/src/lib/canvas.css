@@ -97,6 +97,10 @@
 	background: var(--chip-bg);
 	border-color: var(--accent);
 }
+/* While its list is open, a filled button keeps its fill: its text would not be seen on the pale one. */
+.stage .ctl.primary[aria-expanded='true'] {
+	background: var(--accent);
+}
 .stage .ctl:disabled {
 	opacity: 0.45;
 	cursor: not-allowed;

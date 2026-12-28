@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { openBubble } from './settings';
 import { LOCK } from '../src/lib/db/protocol';
 import { STORED_NAME } from '../src/lib/name';
 
@@ -489,7 +490,9 @@ test.describe('settings and canvases', () => {
 		const dialog = async (page: Page) => {
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
-			return page.getByRole('dialog');
+			const open = page.getByRole('dialog');
+			await openBubble(open, 'Words');
+			return open;
 		};
 		// Kept once, so that what fills the device leaves an older choice behind.
 		await (await dialog(a)).getByRole('switch', { name: 'IPA under each word' }).click();
@@ -536,7 +539,9 @@ test.describe('settings and canvases', () => {
 			await page.bringToFront();
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
-			return page.getByRole('dialog');
+			const open = page.getByRole('dialog');
+			await openBubble(open, 'Words');
+			return open;
 		};
 		// Both settings pages open at once, each from before the other's change.
 		const [da, db] = [await dialog(a), await dialog(b)];

@@ -5,8 +5,6 @@
  * them say the same.
  */
 import type { Locale } from './i18n';
-import type { LooksText } from './i18n-looks';
-import type { ScreenKey } from './i18n-manual';
 
 const svg = (w: number, h: number, body: string) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${body}</svg>`;
 const [C, O, V, G, M, T] = ['var(--a)', 'var(--b)', 'var(--both)', 'var(--l-it)', 'var(--muted)', 'var(--text)'];
