@@ -770,7 +770,8 @@ def test_requests_name_a_plain_client(monkeypatch):
         status = 200
         def __enter__(self): return self
         def __exit__(self, *a): return False
-        def read(self): return b'{"ok": true}'
+        parts = [b'{"ok": ', b"true}"]
+        def read1(self, n): return self.parts.pop(0) if self.parts else b""
 
     def fake_urlopen(req, timeout=0):
         seen.update(dict(req.header_items()))
@@ -778,6 +779,15 @@ def test_requests_name_a_plain_client(monkeypatch):
     monkeypatch.setattr(ai_models.urllib.request, "urlopen", fake_urlopen)
     assert ai_models._post("https://example.invalid/x", {"Authorization": "Bearer k"}, {}) == (200, {"ok": True})
     assert seen["User-agent"] == ai_models.USER_AGENT and "Python-urllib" not in seen["User-agent"]
+
+    # A service that keeps the line open with blanks is given up, whatever the socket's own timeout says.
+    class Blanks(Resp):
+        def read1(self, n): return b" "
+
+    monkeypatch.setattr(ai_models.urllib.request, "urlopen", lambda req, timeout=0: Blanks())
+    monkeypatch.setattr(ai_models, "ANSWER_SECONDS", 0.05)
+    with pytest.raises(ai_models.ReviewError, match="TimeoutError"):
+        ai_models._post("https://example.invalid/x", {}, {}, timeout=0)
 
 
 def test_openrouter_skips_a_model_whose_provider_fails(monkeypatch):
@@ -957,6 +967,104 @@ def test_every_results_file_says_how_two_versions_of_it_join():
     files = [str(p.relative_to(root)) for p in (DATA / "ai").rglob("*.json*") if p.parent.name != "quality"]
     out = subprocess.run(["git", "check-attr", "merge", "--", *files], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
     assert files and [l for l in out if l.endswith(": unspecified") or l.endswith(": auto")] == []
+
+
+def test_zai_waits_when_busy_and_stops_when_its_allowance_is_gone(monkeypatch):
+    monkeypatch.setattr(ai_models.time, "sleep", lambda s: None)
+    calls = []
+    err = lambda code, msg: (429, {"error": {"code": code, "message": msg}})
+    good = (200, {"model": "glm-4.7-flash", "choices": [{"message": {"content": '{"answers": []}', "reasoning_content": "hm"}}], "usage": {}})
+    monkeypatch.setattr(ai_models, "_post", _fake_post([err("1302", "Rate limit reached"), err("1305", "Overloaded"), good], calls))
+    z = ai_models.ZAI("k", ["glm-4.7-flash"], thinking=False)
+    for why in ("Rate limit", "Overloaded"):
+        with pytest.raises(ai_models.ReviewError, match=why):                 # one try: the batch goes to another checker
+            z.ask_json("data", "system", {}, lambda obj: obj)
+    assert z.ask_json("data", "system", {}, lambda obj: obj) == {"answers": []}
+    assert z.model == "zai/glm-4.7-flash" and not z.stopped and ai_models.maker(z.model) == "z-ai"
+    monkeypatch.setattr(ai_models, "_post", _fake_post([err("1308", "Usage limit reached, resets at 08:00")], calls))
+    with pytest.raises(ai_models.QuotaExhausted, match="resets at 08:00"):
+        ai_models.ZAI("k", ["glm-4.7-flash"]).ask_json("data", "system", {}, lambda obj: obj)
+
+
+def test_zai_checks_translations_but_not_links():
+    env = {"ZAI_API_KEY": "z", "GROQ_API_KEY": "g", "GROQ_MODELS": "m1"}
+    links, translations = ai_models.checkers_from_env(env)
+    assert isinstance(links, ai_models.Groq)
+    assert [m.model for m in translations.members] == ["groq/m1", "zai/glm-4.5-flash"]
+    assert not ai_models.may_mend("zai/glm-4.5-flash")
+    others = ai_models.beyond_translations(translations)                      # roots and written meanings: not tested
+    assert others.model == "groq/m1" and ai_models.beyond_translations(others) is others
+    assert ai_models.beyond_translations(translations.members[1]) is None and ai_models.beyond_translations(None) is None
+    assert ai_models.for_top_words(translations).model == "groq/m1"            # it misses too many serious mistakes
+    assert ai_models.for_top_words(translations.members[1]) is None
+    assert [m.model for m in ai_models.translation_checkers({**env, "TRANSLATION_CHECKERS": "groq"})] == ["groq/m1"]
+
+
+def test_no_key_of_any_service_is_printed():
+    key = "0123456789abcdef0123456789abcdef.AbCdEfGh12345678"
+    out = ai_models.error_text({"error": {"message": f"key {key} is wrong"}})
+    assert "AbCdEfGh" not in out and "89abcdef" not in out and out.endswith("is wrong")
+
+
+def test_probe_tries_a_model_on_every_job(monkeypatch, capsys):
+    from wordpipe import ai_probe
+    monkeypatch.setattr(ai_probe, "_reviewer", lambda *a: ai_models.Mock("gemini"))
+    ai_probe.links("q|links|zai|mock|30|20|now", {})
+    rows = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert sum("key" in r for r in rows) == 30 and not any("rules" in r or "error" in r for r in rows)
+
+    class Roots(ai_models.Reviewer):
+        def _ask(self, text, system="", schema=None):
+            raise ai_models.QuotaExhausted("none left")
+
+    monkeypatch.setattr(ai_probe, "_reviewer", lambda *a: Roots())
+    ai_probe.arabic_roots("q|roots|zai|mock|110", {})
+    rows = [json.loads(l) for l in capsys.readouterr().out.splitlines() if l.startswith("{")]
+    assert len(rows) == 221 and rows[-1]["all"]["answered"] == 0
+    ai_probe.meanings("q|meanings|saved|40|saved|zai/mock", {})
+    rows = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert len(rows[0]["words"]) == 120 and rows[1]["writer"] == "saved" and len(rows[1]["meanings"]) == 120
+
+
+def test_probe_runs_one_services_tests_in_turn(monkeypatch):
+    from wordpipe import ai_probe
+    order, now = [], []
+
+    def fake(spec, env):
+        now.append(spec)
+        assert "|zai|" not in spec or not [x for x in now if "|zai|" in x and x != spec]
+        order.append(spec)
+        ai_models.time.sleep(0.01)
+        now.remove(spec)
+
+    monkeypatch.setattr(ai_probe, "quality", fake)
+    specs = ["q|check|zai|a|v7|45", "q|check|groq|b|v7|45", "q|check|zai|c|v7|15"]
+    ai_probe.run({"PROBE_ONLY": ",".join(specs)})
+    assert sorted(order) == sorted(specs) and [x for x in order if "|zai|" in x] == [specs[0], specs[2]]
+
+
+def test_probe_measures_how_many_checks_a_service_does(monkeypatch, capsys):
+    from wordpipe import ai_probe, ai_translate
+    units = [ai_translate.Unit(f"k{i}", "en", f"gloss {i}", ["ar", "it"], "word", "en", "noun") for i in range(6)]
+    monkeypatch.setattr(ai_translate, "top_units", lambda: units)
+    monkeypatch.setattr(ai_translate, "load_checks", lambda out: {("k0", "ar", "x"): {}})
+    monkeypatch.setattr(ai_translate, "latest_translations", lambda out: {(u.key, l): {"gloss": "x"} for u in units for l in u.targets})
+
+    class Checker(ai_models.Reviewer):
+        model, asked = "fake", []
+
+        def _ask(self, text, system="", schema=None):
+            items = json.loads(text.split("\n", 1)[1])["items"]
+            self.asked.append(sum(len(i["translations"]) for i in items))
+            if len(self.asked) == 2:
+                raise ai_models.ReviewError("busy")
+            return {"checks": [{"item": i["id"], "lang": l, "ok": True} for i in items for l in i["translations"]]}
+
+    monkeypatch.setattr(ai_probe, "_reviewer", lambda *a: Checker())
+    ai_probe.load("q|load|zai|fake|v7|4|1|5", {})
+    out = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert Checker.asked == [4, 4, 3]                                     # 12 translations, one of them checked already
+    assert out[-1]["requests"] == 3 and out[-1]["checked"] == 7 and out[-1]["failed"] == 1 and out[1]["error"] == "busy"
 
 
 def test_probe_compares_the_linking_rules_on_the_same_meanings(monkeypatch, capsys):
