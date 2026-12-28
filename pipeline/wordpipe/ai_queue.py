@@ -27,6 +27,7 @@ from .ai_models import Reviewer, beyond_translations
 
 JOBS = ("translations", "linking", "roots", "meanings", "other translations", "dictionary links")
 STRONG_MINUTES = 60.0       # an often busy strong model gets no more than this part of a run for the top words
+LATE_MINUTES = 8.0          # how long past its time a run waits for the last answers before it writes its results
 
 
 @dataclass
@@ -230,7 +231,9 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
     for t in threads:
         t.start()
     for t in threads:
-        t.join()
+        t.join(max(0.0, started + (s.max_minutes + LATE_MINUTES) * 60 - time.monotonic()) if s.max_minutes else None)
+    if any(t.is_alive() for t in threads):    # the answers it has are saved already; the one it waits for is asked again
+        log(f"An answer was still awaited {LATE_MINUTES:g} minutes after the time was up; the run ends without it.")
     if broken:
         raise broken[0]
     if out_of_time():

@@ -1,5 +1,6 @@
 """The review's jobs follow one another by themselves, and AI-written meanings show only when a second model accepts them."""
 import json
+import threading
 import time
 from collections import Counter
 
@@ -322,3 +323,16 @@ def test_a_language_only_a_rarer_word_lacks_is_asked_for(monkeypatch):
     words = ai_queue.read_words(5)
     assert [(u.key, u.targets) for u in words.rest] == [(both.key, ["it"]), (other.key, ["it"])]
     assert both.targets == ["ar", "it", "fa"]
+
+
+def test_a_run_ends_without_an_answer_that_never_comes(linked, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(ai_queue, "LATE_MINUTES", 0.005)
+    never = threading.Event()
+    light = _named("gemini-light", "gemini")
+    monkeypatch.setattr(light, "_ask", lambda *a, **k: never.wait(20))
+    said, began = [], time.monotonic()
+    index = ai_review.Index(linked)
+    ai_queue.work(ai_queue.Models([(light, ai_translate.LIGHT)]), ai_queue.Words([_unit("top gloss")]), index,
+                  ai_queue.Settings(["ar", "it", "fa", "en"], tmp_path, pause=0.01, max_minutes=0.01), linked_dir=linked, log=said.append)
+    never.set()
+    assert time.monotonic() - began < 10 and any("ends without it" in s for s in said)

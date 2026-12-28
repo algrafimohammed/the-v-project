@@ -770,7 +770,8 @@ def test_requests_name_a_plain_client(monkeypatch):
         status = 200
         def __enter__(self): return self
         def __exit__(self, *a): return False
-        def read(self): return b'{"ok": true}'
+        parts = [b'{"ok": ', b"true}"]
+        def read1(self, n): return self.parts.pop(0) if self.parts else b""
 
     def fake_urlopen(req, timeout=0):
         seen.update(dict(req.header_items()))
@@ -778,6 +779,15 @@ def test_requests_name_a_plain_client(monkeypatch):
     monkeypatch.setattr(ai_models.urllib.request, "urlopen", fake_urlopen)
     assert ai_models._post("https://example.invalid/x", {"Authorization": "Bearer k"}, {}) == (200, {"ok": True})
     assert seen["User-agent"] == ai_models.USER_AGENT and "Python-urllib" not in seen["User-agent"]
+
+    # A service that keeps the line open with blanks is given up, whatever the socket's own timeout says.
+    class Blanks(Resp):
+        def read1(self, n): return b" "
+
+    monkeypatch.setattr(ai_models.urllib.request, "urlopen", lambda req, timeout=0: Blanks())
+    monkeypatch.setattr(ai_models, "ANSWER_SECONDS", 0.05)
+    with pytest.raises(ai_models.ReviewError, match="TimeoutError"):
+        ai_models._post("https://example.invalid/x", {}, {}, timeout=0)
 
 
 def test_openrouter_skips_a_model_whose_provider_fails(monkeypatch):

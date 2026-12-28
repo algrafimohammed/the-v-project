@@ -88,6 +88,7 @@ jobs:
         working-directory: pipeline
         timeout-minutes: 310
         env:
+          PYTHONUNBUFFERED: "1"      # so a run that is cut off still shows what it was doing
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -208,12 +208,27 @@ def parse_answers(obj, by_id: dict[str, Item], cand_ids: dict[str, dict[str, str
 USER_AGENT = "dictionary-review/1.0"
 
 
+ANSWER_SECONDS = 600         # the longest one answer may take from first byte to last
+
+
+def _read(r, until: float) -> bytes:
+    """The whole answer. The socket's own timeout starts again with every byte, so a service that keeps the line open with
+    blanks could hold a run for ever; past `until` the answer is given up."""
+    out = []
+    while part := r.read1(65536):
+        out.append(part)
+        if time.monotonic() > until:
+            raise TimeoutError
+    return b"".join(out)
+
+
 def _post(url: str, headers: dict, body: dict, timeout: int = 120) -> tuple[int, dict | str]:
+    until = time.monotonic() + max(timeout, ANSWER_SECONDS)
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, **headers})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read().decode("utf-8", "replace")
+            raw = _read(r, until).decode("utf-8", "replace")
             status = r.status
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace")
