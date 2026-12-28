@@ -85,6 +85,25 @@
 		const next = settings.quick[Math.min(i, settings.quick.length - 1)];
 		requestAnimationFrame(() => (next ? row?.querySelector<HTMLElement>(`[data-opt="${next}"] .ctl`) : document.querySelector<HTMLElement>('.plane'))?.focus({ preventScroll: true }));
 	}
+	/* ---- Resting on an option shows what it does; passing over the row, or going to its x, shows nothing ---- */
+	const REST = 900;
+	let hint = $state<QuickOption | null>(null);
+	let resting: ReturnType<typeof setTimeout> | undefined;
+	function rest(o: QuickOption, ev?: PointerEvent) {
+		clearTimeout(resting);
+		if (ev && ev.pointerType !== 'mouse') return;
+		// Already reading one: the next shows at once.
+		if (hint) hint = o;
+		else resting = setTimeout(() => !held && settings.quick.includes(o) && (hint = o), REST);
+	}
+	function leave() {
+		clearTimeout(resting);
+		resting = setTimeout(() => (hint = null), 120);
+	}
+	$effect(() => () => clearTimeout(resting));
+	$effect(() => {
+		if (held || (hint && !settings.quick.includes(hint))) hint = null;
+	});
 	// The hint goes at the first click anywhere, the option itself included: no need to press Got it.
 	function dismiss() {
 		if (settings.justAdded) settings.justAdded = null;
@@ -97,6 +116,19 @@
 
 {#if settings.quick.length}
 	<div class="quick-wrap" data-no-pan>
+		{#if hint}
+			{@const o = hint}
+			<!-- Rested on: what it does, in a picture of before and after. It stands beside the row, level with it, so it covers
+			     neither the x above the option nor the canvas over it. The button's own name says it to screen readers. -->
+			<div class="q-hint" aria-hidden="true" {dir} lang={locale} transition:pop={{ from: 'bottom' }}>
+				<span class="q-text"><b>{label[o]}</b><span class="q-help">{m[`${o}Help`]}</span></span>
+				<span class="q-pics" dir="ltr">
+					<span class:now={!settings[o]}>{@html settingPic(o, false, locale)}</span>
+					<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					<span class:now={settings[o]}>{@html settingPic(o, true, locale)}</span>
+				</span>
+			</div>
+		{/if}
 		{#if settings.justAdded && settings.quick.includes(settings.justAdded)}
 			<p class="quick-hint" role="status" {dir} transition:pop={{ from: 'bottom' }}>
 				<span>{fill(m.addedHint, { a: label[settings.justAdded] })}</span>
@@ -105,7 +137,7 @@
 		{/if}
 		<div class="cluster quick" role="group" aria-label={m.quickGroup} dir="ltr" bind:this={row}>
 			{#each settings.quick as o (o)}
-				<span class="q-item" class:held={held === o} data-opt={o} animate:flip={{ duration: ms(180) }} transition:pop={{ from: 'center' }}>
+				<span class="q-item" class:held={held === o} data-opt={o} role="presentation" onpointerenter={(ev) => rest(o, ev)} onpointerleave={leave} onfocusin={(ev) => (ev.target as Element).matches(':focus-visible') && rest(o)} onfocusout={leave} animate:flip={{ duration: ms(180) }} transition:pop={{ from: 'center' }}>
 				<button
 					type="button"
 					class="q-x"
@@ -186,16 +218,6 @@
 					{/if}
 					{#if words(o)}<span class="q-name" lang={locale} {dir}>{m.quickShort[o]}</span>{/if}
 				</button>
-				<!-- Pointed at: what it does, in a picture of before and after. The button's own name says it to screen readers. -->
-				<span class="q-hint" aria-hidden="true" {dir} lang={locale}>
-					<b>{label[o]}</b>
-					<span class="q-help">{m[`${o}Help`]}</span>
-					<span class="q-pics" dir="ltr">
-						<span class:now={!settings[o]}>{@html settingPic(o, false, locale)}</span>
-						<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-						<span class:now={settings[o]}>{@html settingPic(o, true, locale)}</span>
-					</span>
-				</span>
 				</span>
 			{/each}
 		</div>
@@ -206,6 +228,7 @@
 
 <style>
 	.quick-wrap {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
@@ -288,7 +311,7 @@
 		position: absolute;
 		inset: -4px -6px -9px;
 	}
-	/* Only once the pointer rests on the option: passing over the row, or pressing an option, shows none. */
+	/* Its x comes first, a moment after the pointer stops on it. */
 	.q-item:hover .q-x,
 	.q-item:has(:focus-visible) .q-x,
 	.q-item.held .q-x {
@@ -302,62 +325,52 @@
 	}
 	.q-hint {
 		position: absolute;
-		bottom: calc(100% + 18px);
-		left: 50%;
+		right: calc(100% + 0.6rem);
+		bottom: 0;
 		z-index: 4;
-		display: grid;
-		gap: 0.15rem;
-		width: 17rem;
-		padding: 0.65rem 0.75rem;
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		width: max-content;
+		max-width: min(31rem, calc(100vw - 34rem));
+		padding: 0.4rem 0.5rem 0.4rem 0.9rem;
 		border: 1px solid var(--hairline);
-		border-radius: var(--radius);
+		border-radius: 1.4rem;
 		background: var(--surface);
-		box-shadow: 0 8px 24px var(--shadow);
+		box-shadow: 0 6px 20px var(--shadow);
 		font-size: 0.86rem;
-		line-height: 1.4;
-		text-align: start;
+		line-height: 1.35;
 		pointer-events: none;
-		opacity: 0;
-		visibility: hidden;
-		translate: -50% 4px;
-		transition: opacity 0.14s, translate 0.14s, visibility 0s 0.14s;
 	}
-	/* The bar sits in the corner: hints of the options near the edge open towards the canvas. */
-	.q-item:nth-last-child(-n + 3) .q-hint {
-		left: auto;
-		right: 0;
-		translate: 0 4px;
+	:global(.quick-center) .q-hint {
+		max-width: calc(50vw - 20rem);
 	}
-	:global(.quick-center) .q-item .q-hint {
-		left: 50%;
-		right: auto;
-		translate: -50% 4px;
+	.q-hint:dir(rtl) {
+		padding: 0.4rem 0.9rem 0.4rem 0.5rem;
 	}
-	@media (hover: hover) {
-		.q-item:not(.held):hover .q-hint {
-			opacity: 1;
-			visibility: visible;
-			transition-delay: 0.35s;
+	.q-text > * {
+		display: block;
+	}
+	/* No room for it beside the row: the settings say the same. */
+	@media (max-width: 1000px) {
+		.q-hint {
+			display: none;
 		}
-	}
-	.q-item:not(.held):has(.q-btn:focus-visible) .q-hint {
-		opacity: 1;
-		visibility: visible;
 	}
 	.q-help {
 		color: var(--muted);
 		font-size: 0.8rem;
 	}
 	.q-pics {
-		display: grid;
-		grid-template-columns: 1fr auto 1fr;
+		flex: none;
+		display: flex;
 		align-items: center;
-		gap: 0.3rem;
-		margin-block-start: 0.35rem;
+		gap: 0.25rem;
 	}
 	.q-pics > span {
 		display: block;
-		padding: 0.2rem;
+		width: 4.6rem;
+		padding: 0.1rem;
 		border: 1.5px solid var(--hairline);
 		border-radius: 0.45rem;
 		background: var(--plane-bg);

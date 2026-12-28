@@ -4,6 +4,6 @@
 </script>
 
 <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-	<circle cx="4.6" cy="17.6" r="3.2" /><path d="M7.8 17.6h8.4" /><circle cx="19.4" cy="17.6" r="3.2" />
-	<path d="M6.5 15L15.8 2.4" stroke-width="1.7" /><path d="M7.7 6.100l7.2 5.2" stroke-width="2.3" />
+	<circle cx="4.400" cy="19.200" r="3" /><path d="M7.400 19.200h9.200" /><circle cx="19.600" cy="19.200" r="3" />
+	<path d="M6.200 15.700L7.700 13.100M12.600 4.600L14.200 1.800" stroke-width="1.900" /><path d="M7.900 6.700l4.400 4.400M12.300 6.700l-4.400 4.400" stroke-width="2.200" />
 </svg>

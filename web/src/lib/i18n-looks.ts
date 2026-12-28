@@ -11,9 +11,6 @@ export interface LooksText {
 	/** The way a meaning takes to the screen, as three steps. */
 	from: string;
 	flow: [string, string][];
-	factWords: string;
-	factMeanings: string;
-	factLinks: string;
 	/** The four sections of the About page as questions, in their order. */
 	asks: [string, string, string, string];
 	/** "Not dirty", the meaning the four words of the picture share. */
@@ -31,8 +28,6 @@ export interface LooksText {
 	kinds: [string, string, string, string];
 	foldParts: [string, string][];
 	open: string;
-	branchFolded: string;
-	olderFolded: string;
 	tryTree: string;
 	sayOpen: string;
 	sayFolded: string;
@@ -57,9 +52,6 @@ const en: LooksText = {
 	copied: 'Copied',
 	from: 'Where the meanings come from',
 	flow: [['Open dictionaries', 'Wiktionary, WordNet, Wikidata and others'], ['Two AI models check', 'A link AI suggests shows only when both agree'], ['Your screen', 'Text a machine translated carries a mark']],
-	factWords: 'words',
-	factMeanings: 'shared meanings',
-	factLinks: 'links between them',
 	asks: ['What is it?', 'Where do the meanings come from, and is AI used?', 'May I reuse the words?', 'Does it work for everyone?'],
 	shared: ['not', 'dirty'],
 	help: 'How to use it',
@@ -80,8 +72,6 @@ const en: LooksText = {
 	kinds: ['Word', 'Translate a word', 'Etymology', 'Note'],
 	foldParts: [['The arrow under a circle', 'folds the older steps before it.'], ['The dashed button', 'holds the folded steps. Press it to bring them back.'], ['Three dots', 'are a folded branch. Press them to open it.'], ['The arrow on a branch', 'folds it back into the dots.']],
 	open: 'Open',
-	branchFolded: 'A branch folded',
-	olderFolded: 'The older steps folded',
 	tryTree: 'Try it: press the small arrows, the dots and the dashed button.',
 	sayOpen: 'Everything is open. The arrow under hēafod folds the older steps, and the one under capo folds its branch.',
 	sayFolded: 'The older steps are folded, and the branch that starts from them goes too. Press the dashed button to bring them back.',
@@ -105,9 +95,6 @@ const ar: LooksText = {
 	copied: 'نُسخ',
 	from: 'من أين تأتي المعاني',
 	flow: [['معاجم مفتوحة', 'ويكاموس وWordNet وويكي بيانات وغيرها'], ['نموذجان يفحصان', 'لا يظهر رابط يقترحه الذكاء الاصطناعي إلا إذا اتفقا'], ['شاشتك', 'على النص المترجم آليًا علامة']],
-	factWords: 'كلمة',
-	factMeanings: 'معنى مشترك',
-	factLinks: 'رابط بينها',
 	asks: ['ما هذا؟', 'من أين تأتي المعاني، وهل يُستعمل الذكاء الاصطناعي؟', 'هل لي أن أعيد استعمال الكلمات؟', 'هل يناسب الجميع؟'],
 	shared: ['غير', 'متسخ'],
 	help: 'كيف تستعمله',
@@ -128,8 +115,6 @@ const ar: LooksText = {
 	kinds: ['كلمة', 'ترجم كلمة', 'أصل كلمة', 'ملاحظة'],
 	foldParts: [['السهم تحت الدائرة', 'يطوي الخطوات الأقدم قبلها.'], ['الزر المتقطع الإطار', 'فيه الخطوات المطوية. اضغطه لتعود.'], ['ثلاث نقاط', 'فرع مطوي. اضغطها لتفتحه.'], ['السهم على الفرع', 'يطويه من جديد إلى النقاط.']],
 	open: 'مفتوحة',
-	branchFolded: 'فرع مطوي',
-	olderFolded: 'الخطوات الأقدم مطوية',
 	tryTree: 'جرّب: اضغط الأسهم الصغيرة والنقاط والزر المتقطع الإطار.',
 	sayOpen: 'كل شيء مفتوح. السهم تحت hēafod يطوي الخطوات الأقدم، والذي تحت capo يطوي فرعه.',
 	sayFolded: 'الخطوات الأقدم مطوية، ومعها الفرع الذي يبدأ منها. اضغط الزر المتقطع الإطار لتعود.',
@@ -153,9 +138,6 @@ const it: LooksText = {
 	copied: 'Copiato',
 	from: 'Da dove vengono i significati',
 	flow: [['Dizionari aperti', 'Wiktionary, WordNet, Wikidata e altri'], ['Due modelli di IA controllano', 'Un collegamento proposto dall’IA compare solo se concordano'], ['Il tuo schermo', 'Il testo tradotto da una macchina ha un segno']],
-	factWords: 'parole',
-	factMeanings: 'significati condivisi',
-	factLinks: 'collegamenti',
 	asks: ['Che cos’è?', 'Da dove vengono i significati, e si usa l’IA?', 'Posso riusare le parole?', 'Funziona per tutti?'],
 	shared: ['non', 'sporco'],
 	help: 'Come si usa',
@@ -176,8 +158,6 @@ const it: LooksText = {
 	kinds: ['Parola', 'Traduci una parola', 'Etimologia', 'Nota'],
 	foldParts: [['La freccia sotto un cerchio', 'chiude i passi più antichi.'], ['Il pulsante tratteggiato', 'contiene i passi chiusi. Premilo per riaprirli.'], ['Tre puntini', 'sono un ramo chiuso. Premili per aprirlo.'], ['La freccia su un ramo', 'lo richiude nei puntini.']],
 	open: 'Aperto',
-	branchFolded: 'Un ramo chiuso',
-	olderFolded: 'I passi più antichi chiusi',
 	tryTree: 'Prova: premi le frecce piccole, i puntini e il pulsante tratteggiato.',
 	sayOpen: 'È tutto aperto. La freccia sotto hēafod chiude i passi più antichi, quella sotto capo chiude il suo ramo.',
 	sayFolded: 'I passi più antichi sono chiusi, e con loro il ramo che ne parte. Premi il pulsante tratteggiato per riaprirli.',
@@ -201,9 +181,6 @@ const fa: LooksText = {
 	copied: 'رونوشت شد',
 	from: 'معناها از کجا می‌آیند',
 	flow: [['فرهنگ‌های آزاد', 'ویکی‌واژه، وردنت، ویکی‌داده و دیگران'], ['دو مدل بررسی می‌کنند', 'پیوند پیشنهادی هوش مصنوعی فقط با توافق هر دو نشان داده می‌شود'], ['صفحهٔ شما', 'متن ترجمهٔ ماشینی نشان دارد']],
-	factWords: 'واژه',
-	factMeanings: 'معنای مشترک',
-	factLinks: 'پیوند میان آن‌ها',
 	asks: ['این چیست؟', 'معناها از کجا می‌آیند و آیا هوش مصنوعی به کار می‌رود؟', 'آیا می‌توانم واژه‌ها را به کار ببرم؟', 'آیا برای همه کار می‌کند؟'],
 	shared: ['آلوده', 'نیست'],
 	help: 'چگونه به کار می‌رود',
@@ -224,8 +201,6 @@ const fa: LooksText = {
 	kinds: ['واژه', 'ترجمهٔ واژه', 'ریشهٔ واژه', 'یادداشت'],
 	foldParts: [['پیکان زیر دایره', 'گام‌های کهن‌تر پیش از آن را تا می‌کند.'], ['دکمهٔ خط‌چین', 'گام‌های تاشده را دارد. بزنید تا برگردند.'], ['سه نقطه', 'شاخه‌ای تاشده است. بزنید تا باز شود.'], ['پیکان روی شاخه', 'آن را دوباره به نقطه‌ها برمی‌گرداند.']],
 	open: 'باز',
-	branchFolded: 'یک شاخهٔ تاشده',
-	olderFolded: 'گام‌های کهن‌تر تاشده',
 	tryTree: 'امتحان کنید: پیکان‌های کوچک، نقطه‌ها و دکمهٔ خط‌چین را بزنید.',
 	sayOpen: 'همه‌چیز باز است. پیکان زیر hēafod گام‌های کهن‌تر را تا می‌کند و پیکان زیر capo شاخه‌اش را.',
 	sayFolded: 'گام‌های کهن‌تر و شاخه‌ای که از آن‌ها آغاز می‌شود تا شده‌اند. دکمهٔ خط‌چین را بزنید تا برگردند.',

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { siteBase } from '#lib/base.ts';
-	import { choices } from '#lib/choices.svelte.ts';
 	import { CONTACT_EMAIL } from '#lib/contact.ts';
 	import { num, t, type Locale } from '#lib/i18n.ts';
 	import { aboutSections } from '#lib/i18n-about.ts';
@@ -29,8 +28,6 @@
 	const pre = $derived(inWindow ? 'w-' : '');
 	const H = $derived(inWindow ? 'h2' : 'h1');
 	const H2 = $derived(inWindow ? 'h3' : 'h2');
-	/** The question whose answer shows, in the look with questions. */
-	let q = $state(0);
 	let copied = $state(false);
 	async function copy() {
 		try {
@@ -51,8 +48,6 @@
 		{ href: 'etymology', name: m.explainTitle },
 		{ href: 'credits', name: m.creditsLink }
 	]);
-	const goal = $derived(MANUAL[locale].goal.replace(/^[^:]+: ?/, ''));
-	const facts = $derived<[number, string][]>(counts ? [[counts.entries, x.factWords], [counts.concepts, x.factMeanings], [counts.links, x.factLinks]] : []);
 </script>
 
 {#snippet icon(k: Icon, size = 24)}
@@ -99,63 +94,29 @@
 	</div>
 {/snippet}
 
-<div class="about" data-look={choices.about} class:inWindow>
-	{#if choices.about === 'A'}
-		<div class="hero">
-			<div>
-				<svelte:element this={H} class="title">{m.aboutTitle}</svelte:element>
-				<p class="goal">{sections[0].body[0]}</p>
-				<div class="bigs">{#each links as l (l.href)}{@render big(l)}{/each}</div>
-			</div>
-			<div class="four" aria-hidden="true">{@html fourWords(x.shared)}</div>
-		</div>
-		<svelte:element this={H2} class="h">{x.from}</svelte:element>
-		<ol class="flow still">
-			{#each x.flow as [name, text], i (i)}
-				<li><span class="ring r{i}">{@render icon((['book', 'check', 'screen'] as const)[i], 30)}</span><b>{name}</b><small>{text}</small></li>
-			{/each}
-		</ol>
-		{@render contact()}
-		{@render fold(1)}
-		{@render foot()}
-	{:else if choices.about === 'B'}
-		<svelte:element this={H} class="title">{m.aboutTitle}</svelte:element>
-		<div class="qa">
-			{#each sections as s, i (s.id)}
-				<svelte:element this={H2} class="qh"
-					><button type="button" class:on={q === i} aria-expanded={q === i} aria-controls="{pre}ans-{i}" onclick={() => (q = q === i ? -1 : i)}
-						>{x.asks[i]}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></button
-					></svelte:element
-				>
-				<div class="ans" id="{pre}ans-{i}" hidden={q !== i}>
-					{#if i === 0}<div class="four" aria-hidden="true">{@html fourWords(x.shared)}</div>{/if}
-					<div>{#each s.body as p, j (j)}<p>{p}</p>{/each}</div>
-				</div>
-			{/each}
-		</div>
-		<div class="bigs three">{#each links as l (l.href)}{@render big(l)}{/each}</div>
-		{@render contact()}
-		{@render foot()}
-	{:else}
-		<div class="mid">
-			<svg class="mk" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="var(--a)" opacity=".85" /><circle cx="20" cy="12" r="9" fill="var(--b)" opacity=".85" /></svg>
+<div class="about">
+	<div class="hero">
+		<div>
 			<svelte:element this={H} class="title">{m.aboutTitle}</svelte:element>
-			<p class="goal">{goal[0].toUpperCase() + goal.slice(1)}</p>
-			<dl class="facts still">
-				{#each facts as [n, name], i (name)}<div class="r{i}"><dd>{num(locale, n)}</dd><dt>{name}</dt></div>{/each}
-			</dl>
+			<p class="goal">{sections[0].body[0]}</p>
+			<div class="bigs">{#each links as l (l.href)}{@render big(l)}{/each}</div>
 		</div>
-		<div class="bigs three">{#each links as l (l.href)}{@render big(l)}{/each}</div>
-		{@render contact()}
-		{@render fold(0)}
-		{@render foot()}
-	{/if}
+		<div class="four" aria-hidden="true">{@html fourWords(x.shared)}</div>
+	</div>
+	<svelte:element this={H2} class="h">{x.from}</svelte:element>
+	<ol class="flow still">
+		{#each x.flow as [name, text], i (i)}
+			<li><span class="ring r{i}">{@render icon((['book', 'check', 'screen'] as const)[i], 30)}</span><b>{name}</b><small>{text}</small></li>
+		{/each}
+	</ol>
+	{@render contact()}
+	{@render fold(1)}
+	{@render foot()}
 </div>
 
 <style>
 	:global([dir='rtl'] .steady) .title,
-	:global([dir='rtl'] .steady) .h,
-	:global([dir='rtl'] .steady) .qh {
+	:global([dir='rtl'] .steady) .h {
 		max-width: none;
 	}
 	.about {
@@ -165,9 +126,6 @@
 	.title {
 		margin: 0 0 0.4rem;
 		font-size: 2rem;
-	}
-	.inWindow .title {
-		font-size: 1.6rem;
 	}
 	.goal {
 		font-size: 1.08rem;
@@ -368,100 +326,9 @@
 	.fine {
 		font-size: 0.8rem;
 	}
-	/* Questions */
-	.qa {
-		margin-block-start: 0.8rem;
-	}
-	.qh {
-		margin: 0;
-		font-size: 1.08rem;
-	}
-	.qh button {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		width: 100%;
-		min-height: 56px;
-		padding: 0.5rem 0.3rem;
-		border: 0;
-		border-block-end: 1px solid var(--hairline);
-		background: none;
-		font-weight: 650;
-		text-align: start;
-		cursor: pointer;
-	}
-	.qh button:hover,
-	.qh button.on {
-		color: var(--accent);
-	}
-	.qh svg {
-		flex: none;
-		transition: rotate 0.18s;
-	}
-	.qh .on svg {
-		rotate: 180deg;
-	}
-	.ans:not([hidden]) {
-		display: flex;
-		align-items: center;
-		gap: 1.5rem;
-		padding: 0.9rem 0.3rem 0.4rem;
-	}
-	.ans .four {
-		flex: 0 0 15rem;
-	}
-	/* One screen */
-	.mid {
-		display: grid;
-		justify-items: center;
-		text-align: center;
-	}
-	.mk {
-		width: 6.5rem;
-	}
-	.facts {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		margin: 0.2rem 0;
-	}
-	.facts > div {
-		--c: var(--a);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		width: 9.5rem;
-		height: 9.5rem;
-		margin-inline: -0.6rem;
-		padding: 0.8rem;
-		border: 2px solid var(--c);
-		border-radius: 50%;
-		background: color-mix(in srgb, var(--c) 15%, transparent);
-	}
-	.facts .r1 {
-		--c: var(--both);
-	}
-	.facts .r2 {
-		--c: var(--l-it);
-	}
-	.facts dd {
-		margin: 0;
-		font-size: 1.35rem;
-		font-weight: 750;
-		line-height: 1.3;
-	}
-	.facts dt {
-		color: var(--muted);
-		max-width: 5.4rem;
-		font-size: 0.82rem;
-		line-height: 1.3;
-		text-align: center;
-	}
 	@media (max-width: 720px) {
 		.hero,
-		.bigs.three {
+	.bigs.three {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.hero .four {
@@ -502,30 +369,12 @@
 			border-block-start: 0;
 			border-inline-start: 2px dashed var(--border);
 		}
-		.ans:not([hidden]) {
-			flex-direction: column;
-		}
-		.ans .four {
-			flex: none;
-		}
 		.contact {
 			gap: 0.6rem;
 		}
 		.contact a {
 			font-size: 0.8rem;
 			white-space: nowrap;
-		}
-		.facts > div {
-			width: 7.2rem;
-			height: 7.2rem;
-			margin-inline: -0.5rem;
-			padding: 0.4rem;
-		}
-		.facts dd {
-			font-size: 1rem;
-		}
-		.facts dt {
-			font-size: 0.72rem;
 		}
 	}
 </style>
