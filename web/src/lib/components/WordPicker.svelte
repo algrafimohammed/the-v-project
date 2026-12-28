@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { fill, t, type Locale } from '#lib/i18n.ts';
 	import { displayLemma } from '#lib/data.ts';
 	import { glossOf } from '#lib/db/pack.ts';
@@ -88,6 +88,8 @@
 	const hits = $derived(found.filter((h) => !tooRude(h.entry)));
 	let searching = $state(false);
 	let searched = $state('');
+	/** What the words listed were found for: by the last search, or by what is on this device while that one is on its way. */
+	let shownFor = $state('');
 	/** Whether files the last search needed couldn't be reached. */
 	let missed = $state(false);
 	let pending: Promise<Hit[]> | null = null;
@@ -106,10 +108,11 @@
 			return query.trim() === q;
 		};
 		const p = dictionary.search(q, undefined, 12, guess).then((got) => {
-			if (mine === seq) {
+			// (Words for what has been typed since may show already.)
+			if (mine === seq && (shownFor === q || shownFor !== query.trim())) {
 				keepingRow(() => (found = got.hits));
 				missed = got.missed;
-				searched = q;
+				searched = shownFor = q;
 				searching = false;
 			}
 			return got.hits;
@@ -127,7 +130,8 @@
 		pending = p;
 		return p;
 	}
-	let debounce: ReturnType<typeof setTimeout> | undefined;
+	/** Takes back the search that waits for a pause in the typing. */
+	let notYet = () => {};
 	// Only whether words can be read matters here, not each word that arrives.
 	const haveData = $derived(!!data);
 	// A dictionary that finishes downloading may have more words: search again.
@@ -140,13 +144,20 @@
 			found = [];
 			rootHits = { q: '', list: [] };
 			stepHits = { q: '', list: [], root: '' };
-			searched = '';
+			searched = shownFor = '';
 			searching = false;
 			return;
 		}
-		clearTimeout(debounce);
-		debounce = setTimeout(() => runSearch(q), 90);
-		return () => clearTimeout(debounce);
+		let off = false;
+		notYet = () => (off = true);
+		const wait = untrack(() => dictionary.pause(90));
+		wait.then(() => {
+			if (!off) runSearch(q);
+		});
+		untrack(() => dictionary.early(q, 12, () => !off)).then((hits) => {
+			if (!off && hits.length && searched !== q) keepingRow(() => ([found, shownFor] = [hits, q]));
+		});
+		return notYet;
 	});
 	/**
 	 * What the list shows. When a word fits what was typed exactly, words come first; when none does, the
@@ -174,7 +185,7 @@
 			...all.filter((r) => !whole(r))
 		];
 	}
-	const rows = $derived(allRows(searched, hits, rootHits.q === searched ? rootHits.list : [], stepHits.q === searched ? stepHits : null));
+	const rows = $derived(allRows(shownFor, hits, rootHits.q === shownFor ? rootHits.list : [], stepHits.q === shownFor ? stepHits : null));
 	const total = $derived(rows.length);
 	// The etymologies of the first words listed are read after a pause in the typing, so one asked for next is there.
 	$effect(() => {
@@ -302,7 +313,7 @@
 					take(rows[expanded && active >= 0 ? active : 0]);
 					break;
 				}
-				clearTimeout(debounce);
+				notYet();
 				const words = runSearch(q, true);
 				const roots = pendingRoots;
 				const forms = onform ? pendingForms : null;
@@ -367,6 +378,7 @@
 			{oninput}
 			{onkeydown}
 			onfocus={() => {
+				dictionary.warm();
 				if (editing && hits.length) open = true;
 			}}
 		/>

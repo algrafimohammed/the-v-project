@@ -386,6 +386,11 @@ export async function run(op: string, args: any): Promise<unknown> {
 			return (await reader(args.lang))?.search(args.queries, args.limit, args.off) ?? [];
 		case 'searchConcepts':
 			return (await reader(args.lang))?.searchConcepts(args.text, args.limit) ?? {};
+		case 'warm': {
+			const r = await reader(args.lang);
+			if (r instanceof Lookup) for (const _ of r.warm()) await new Promise((next) => setTimeout(next));
+			return null;
+		}
 		case 'countConcepts':
 			return countConcepts();
 		default:

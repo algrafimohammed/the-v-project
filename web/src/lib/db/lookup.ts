@@ -72,6 +72,26 @@ export class Lookup {
 		return (this.inside = { text: new TextDecoder('utf-16le').decode(all.subarray(0, p)), at: Int32Array.from(at), n: Int32Array.from(ns) });
 	}
 
+	/** What a first search would otherwise wait for, in steps short enough for a search to come in between. */
+	*warm(): Generator<void> {
+		const { words } = this;
+		void words.pops;
+		yield;
+		void words.uses;
+		yield;
+		if (words.n) this.entries([`${words.lang}:${words.lemma(0, words.keyOf(0))}`]);
+		yield;
+		void this.ownKeys;
+		yield;
+		for (const p of words.places) {
+			p.find('wk_000000000000');
+			yield;
+			void p.terms;
+			yield;
+		}
+		void this.about;
+	}
+
 	/** The most common of the rows that are told, as many as `most`; of equally common ones, the first told. */
 	private common(most: number) {
 		const { pops } = this.words;

@@ -824,6 +824,32 @@ class Dictionary {
 
 	/* ---- Search ---- */
 
+	/** Searches the worker is at now. */
+	private asks = new Set<Promise<unknown>>();
+	private asking<T>(job: Promise<T>): Promise<T> {
+		this.asks.add(job);
+		const done = () => this.asks.delete(job);
+		job.then(done, done);
+		return job;
+	}
+
+	/**
+	 * What a search waits for after a key is pressed. With whole dictionaries on the device it needs no file
+	 * from the site, so it goes at once, or as soon as the search before it is over. Otherwise it waits for a
+	 * pause of `ms` in the typing.
+	 */
+	async pause(ms: number): Promise<void> {
+		const here = this.allHere;
+		await new Promise((r) => setTimeout(r, here ? 0 : ms));
+		while (here && this.asks.size) await Promise.allSettled([...this.asks]);
+	}
+
+	/** Reads the dictionaries on this device ahead of a first search, when someone goes to a search box. */
+	warm() {
+		if (!this.ready) return;
+		for (const lang of LOCALES) if (this.hasDb(lang) && !this.langs[lang].old) this.call('warm', { lang }).catch(() => {});
+	}
+
 	/**
 	 * Finds words in `langs` by any of their keys (lemma, forms, transliteration). Searches the
 	 * downloaded data of each language, and looks the whole query up in the per-word files of
@@ -838,7 +864,7 @@ class Dictionary {
 		const rows: (SearchRow & { lang: Lang; rec?: WordRecord })[] = [];
 		let missed = false;
 		const ask = async (lang: Lang, off: 0 | 1 | 2) => {
-			const got = await this.call<SearchRow[]>('search', { lang, queries, limit, off }).catch(() => [] as SearchRow[]);
+			const got = await this.asking(this.call<SearchRow[]>('search', { lang, queries, limit, off })).catch(() => [] as SearchRow[]);
 			rows.push(...got.map((r) => ({ ...r, lang })));
 		};
 		await Promise.all(
@@ -870,6 +896,34 @@ class Dictionary {
 		for (const l of langs) if (langs.length === 1 || arabic === (l === 'ar' || l === 'fa')) this.use(l);
 		// The data changed meanwhile: these rows may be the older ones.
 		if (epoch !== this.epoch) return this.search(query, langs, limit, guess);
+		return { hits: await this.hitsOf(query, rows, limit), missed };
+	}
+
+	/** Whether every language's whole dictionary is on this device, as new as the site's. */
+	private get allHere() {
+		return Object.values(this.langs).every((l) => l.db === 'full' && !l.stale && !l.old);
+	}
+
+	/**
+	 * What the dictionaries on this device find, at once: shown until a search that also needs files from the
+	 * site has its answer. `still` is asked once the searches before it are over: the person may have typed on.
+	 */
+	async early(query: string, limit: number, still: () => boolean): Promise<Hit[]> {
+		const queries = queryKeys(compactKey(query));
+		if (!queries.length || this.allHere) return [];
+		while (this.asks.size) await Promise.allSettled([...this.asks]);
+		if (!still()) return [];
+		const epoch = this.epoch;
+		const rows = await Promise.all(
+			LOCALES.filter((l) => this.hasDb(l) && !this.langs[l].old).map(async (lang) =>
+				(await this.asking(this.call<SearchRow[]>('search', { lang, queries, limit, off: 0 })).catch(() => [] as SearchRow[])).map((r) => ({ ...r, lang }))
+			)
+		);
+		return epoch === this.epoch ? this.hitsOf(query, rows.flat(), limit) : [];
+	}
+
+	/** The best of the rows found, as words, each with its first meaning read. */
+	private async hitsOf(query: string, rows: (SearchRow & { lang: Lang; rec?: WordRecord })[], limit: number): Promise<Hit[]> {
 		const top = mergeRows(rows, limit);
 		const hits: Hit[] = [];
 		const firstConcepts = new Map<Lang, string[]>();
@@ -898,7 +952,7 @@ class Dictionary {
 			})
 		);
 		this.version++;
-		return { hits, missed };
+		return hits;
 	}
 
 	/* ---- Arabic roots and patterns ---- */
@@ -934,7 +988,7 @@ class Dictionary {
 		const found = new Map<string, number>();
 		await Promise.all(
 			LOCALES.filter((l) => this.hasDb(l)).map(async (lang) => {
-				const got = await this.call<Record<string, string>>('searchConcepts', { lang, text, limit }).catch(() => ({}) as Record<string, string>);
+				const got = await this.asking(this.call<Record<string, string>>('searchConcepts', { lang, text, limit })).catch(() => ({}) as Record<string, string>);
 				let i = 0;
 				for (const [id, j] of Object.entries(got)) {
 					this.addConcept(id, JSON.parse(j) as PackedConcept);
