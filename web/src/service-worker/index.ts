@@ -10,6 +10,7 @@ import { resolve } from '$app/paths';
 import { self as sw } from '$app/service-worker';
 import { adsOn } from '#lib/ads.ts';
 import { ADS_CACHE, ADS_FLAG, openForAds } from '#lib/ads-policy.ts';
+import { FILES_AT } from '#lib/db/protocol.ts';
 
 // The lists hold paths without the slash in front; requests are matched by the whole path.
 const at = (list: { path: string }[]) => list.map((f) => resolve('/') + f.path);
@@ -24,9 +25,11 @@ const ANY = { ignoreVary: true };
 /** Fonts only the font choice in the settings uses (src/routes/[locale]/+layout.svelte), and .woff copies for browsers too old to run this. */
 const OPTIONAL = /\/(?:noto-sans-arabic|amiri|atkinson-hyperlegible)-[^/]+\.woff2$/;
 const NEVER = /\.woff$/;
+/** SQLite: only a device with dictionaries from before the word files needs it, until they have been replaced. */
+const OLD = /\/workers\/(?:chunks\/legacy|assets\/sqlite3)-/;
 const LATER = build.filter((f) => OPTIONAL.test(f));
 const ASSETS = [
-	...build.filter((f) => !OPTIONAL.test(f) && !NEVER.test(f)),
+	...build.filter((f) => !OPTIONAL.test(f) && !NEVER.test(f) && !OLD.test(f)),
 	// _headers is read by the host, never served, so it can't be cached.
 	...at(assets).filter((f) => !f.startsWith('/data/') && f !== '/_headers'),
 	// The screens of every language; word pages are many and load from the network.
@@ -36,11 +39,18 @@ const ASSETS = [
 /** Behind whatever the page itself is reading. */
 const quietly = (files: string[]) => files.map((f) => new Request(f, { priority: 'low' }));
 
+/** Whether the device has dictionaries of a version of the app before December 2026. */
+const oldFiles = () =>
+	navigator.storage.getDirectory().then((d) => d.getDirectoryHandle(FILES_AT[0])).then(
+		() => true,
+		() => false
+	);
+
 sw.addEventListener('install', (event) => {
 	event.waitUntil(
 		caches
 			.open(SHELL)
-			.then((c) => c.addAll(quietly(ASSETS)))
+			.then(async (c) => c.addAll(quietly([...ASSETS, ...((await oldFiles()) ? build.filter((f) => OLD.test(f)) : [])])))
 			.then(() => sw.skipWaiting())
 	);
 });
