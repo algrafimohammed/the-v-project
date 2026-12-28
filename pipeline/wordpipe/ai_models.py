@@ -722,7 +722,8 @@ class ZAI(OpenAIChat):
     key_name = "ZAI_API_KEY"
     daily = r'"code": *"?1(113|308|309|31\d|32\d)\b'
     timeout = 600             # it sends nothing until it has finished thinking
-    translations_only = True  # the only job it was tested for
+    translations_only = True  # it did no better than the present models at any other job (tests of Dec 27)
+    rarer_words_only = True   # it missed 16 of 26 serious mistakes, the main checker 7 of 23: not for the top words
     tries = 1                 # an answer can take ten minutes, so a batch that fails goes to another checker at once
 
     def __init__(self, *args, thinking: bool = True, **kwargs):
@@ -1156,13 +1157,23 @@ def translation_checkers(env=os.environ, built: dict | None = None, neuron_budge
     return out
 
 
-def beyond_translations(checker: Reviewer | None) -> Reviewer | None:
-    """The checkers of translations that may do another job too (roots, written meanings)."""
+def _without(checker: Reviewer | None, limit: str) -> Reviewer | None:
+    """This pool without the members that have this limit."""
     if checker is None:
         return None
     members = getattr(checker, "members", [checker])
-    able = [m for m in members if not getattr(m, "translations_only", False)]
+    able = [m for m in members if not getattr(m, limit, False)]
     return checker if len(able) == len(members) else _pool(able, rotate=True)
+
+
+def beyond_translations(checker: Reviewer | None) -> Reviewer | None:
+    """The checkers of translations that may do another job too (roots, written meanings)."""
+    return _without(checker, "translations_only")
+
+
+def for_top_words(checker: Reviewer | None) -> Reviewer | None:
+    """The checkers of translations that may check the most used words too, not only the rarer ones."""
+    return _without(checker, "rarer_words_only")
 
 
 def _pool(members: list[Reviewer], rotate: bool = False) -> Reviewer | None:

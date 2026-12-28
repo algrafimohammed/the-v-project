@@ -995,6 +995,8 @@ def test_zai_checks_translations_but_not_links():
     others = ai_models.beyond_translations(translations)                      # roots and written meanings: not tested
     assert others.model == "groq/m1" and ai_models.beyond_translations(others) is others
     assert ai_models.beyond_translations(translations.members[1]) is None and ai_models.beyond_translations(None) is None
+    assert ai_models.for_top_words(translations).model == "groq/m1"            # it misses too many serious mistakes
+    assert ai_models.for_top_words(translations.members[1]) is None
     assert [m.model for m in ai_models.translation_checkers({**env, "TRANSLATION_CHECKERS": "groq"})] == ["groq/m1"]
 
 

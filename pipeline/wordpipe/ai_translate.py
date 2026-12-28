@@ -35,7 +35,7 @@ ai_queue).
 The check (check_run) asks a different model whether each translation is acceptable: the same
 meaning, in correct and natural language, as a dictionary would put it. Different wording from what
 the checker would write is fine. It runs after translating and before linking, with the checkers in
-TRANSLATION_CHECKERS (by default Workers AI, Groq, OpenRouter and Z.ai), most common words first.
+TRANSLATION_CHECKERS (by default Workers AI, Groq, OpenRouter and, past the top words, Z.ai), most common words first.
 
 The request is guarded like the review: fixed instructions, the glosses passed as JSON data that
 the instructions say to treat only as text, a fixed answer shape, and every answer checked

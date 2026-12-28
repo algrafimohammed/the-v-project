@@ -3,8 +3,8 @@ name: ai-review
 # Two-model AI review of the meanings the dictionaries left unlinked (see data/ai/README.md).
 # Needs the repository secret GEMINI_API_KEY for the first vote, and for the second vote at least
 # one of: CLOUDFLARE_ACCOUNT_ID with CLOUDFLARE_API_TOKEN (Workers AI), GROQ_API_KEY (Groq),
-# OPENROUTER_API_KEY (OpenRouter). ZAI_API_KEY (Z.ai) adds a checker of translations. A checker without its secret is skipped; with none at all it
-# does nothing and succeeds. The repository variable SECOND_CHECKERS sets their order and caps;
+# OPENROUTER_API_KEY (OpenRouter). ZAI_API_KEY (Z.ai) adds a checker of translations, for the words past
+# the top 3,000 only. A checker without its secret is skipped; with none at all it does nothing and succeeds. The repository variable SECOND_CHECKERS sets their order and caps;
 # TRANSLATION_CHECKERS (default all of them) sets which of them check Gemini's translations first.
 #
 # - Run it by hand from the Actions tab ("Run workflow"), e.g. with a small limit to test.

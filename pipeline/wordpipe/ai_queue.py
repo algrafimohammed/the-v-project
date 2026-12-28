@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import LANGS, ai_meanings, ai_review, ai_roots, ai_translate
-from .ai_models import Reviewer, beyond_translations
+from .ai_models import Reviewer, beyond_translations, for_top_words
 
 JOBS = ("translations", "linking", "roots", "meanings", "other translations", "dictionary links")
 STRONG_MINUTES = 60.0       # an often busy strong model gets no more than this part of a run for the top words
@@ -143,17 +143,29 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
         rep.waiting[lane, job] = res.waiting[slot]
         rep.asked_keys.update(dict.fromkeys(res.asked_keys))
 
-    def check_translations(job: str, units: list) -> int:
-        limit = allowance("check", s.check_limit)
-        if not units or limit is None or not s.check_translations or not _alive(_members(models.checker)):
-            return 0
-        cr = ai_translate.check_run(units, models.checker, out_dir=tout, batch=s.check_batch, limit=limit, max_minutes=left(), log=log)
-        spent["check"] += cr.asked
-        did("check", job, cr.checked)
-        rep.did["rejected", job] += cr.not_acceptable
-        rep.did["mended", job] += cr.repaired
-        rep.waiting["check", job] = cr.waiting
-        return cr.checked
+    top_checker = for_top_words(models.checker)
+    top_keys = {u.key for u in words.top}
+    # A gloss can belong to a top word and to a rarer one: only a checker trusted with the top words sees it.
+    shared = [u for u in words.rest if u.key in top_keys]
+    rarer = [u for u in words.rest if u.key not in top_keys]
+
+    def check_translations(job: str, *parts: tuple[list, Reviewer | None]) -> int:
+        """Check these glosses, each part by its own checkers."""
+        n, waiting = 0, {}
+        for k, (units, checker) in enumerate(parts):
+            limit = allowance("check", s.check_limit)
+            if not units or limit is None or not s.check_translations or not _alive(_members(checker)):
+                continue
+            cr = ai_translate.check_run(units, checker, out_dir=tout, batch=s.check_batch, limit=limit, max_minutes=left(), log=log)
+            spent["check"] += cr.asked
+            did("check", job, cr.checked)
+            rep.did["rejected", job] += cr.not_acceptable
+            rep.did["mended", job] += cr.repaired
+            waiting[k] = cr.waiting
+            n += cr.checked
+        if waiting:
+            rep.waiting["check", job] = sum(waiting.values())
+        return n
 
     def propose_lane() -> None:
         try:
@@ -189,10 +201,10 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
             before = sum(n for (lane, _), n in rep.did.items() if lane == "check")
             while "translations" not in s.skip:
                 # New translations of the top words keep coming: stay with them until the translators are through.
-                n = check_translations("translations", words.top)
+                n = check_translations("translations", (words.top, top_checker))
                 if n and not s.check_limit:
                     continue
-                if not proposing.is_set() or out_of_time() or not _alive(_members(models.checker)):
+                if not proposing.is_set() or out_of_time() or not _alive(_members(top_checker)):
                     break
                 time.sleep(s.pause)
             for job in JOBS[1:]:
@@ -209,7 +221,7 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
                     did("check", job, r.checked)
                     rep.waiting["check", job] = r.waiting
                 else:
-                    check_translations(job, words.rest)
+                    check_translations(job, (shared, top_checker), (rarer, models.checker))
             if last_pass and sum(n for (lane, _), n in rep.did.items() if lane == "check") == before:
                 return                        # nothing new came since the pass before
             if s.check_limit and last_pass:
