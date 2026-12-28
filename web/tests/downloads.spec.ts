@@ -39,6 +39,38 @@ test('a saved language downloads, stays on the device and answers searches offli
 	await expect(persian.getByText('Not downloaded yet.')).toBeVisible();
 });
 
+test('meanings that two languages share are fetched once, also when one language is slower than the other', async ({ page, context }) => {
+	const asked: string[] = [];
+	context.on('request', (r) => /\/data\/concepts\/.*\.bin/.test(r.url()) && asked.push(r.url().split('/').at(-1)!));
+	// Arabic's own file comes late: by then Persian's download has brought the meanings that both need.
+	await context.route(/\/data\/ar\/[^/]+\/full\.bin/, async (r) => {
+		await new Promise((go) => setTimeout(go, 3000));
+		await r.continue();
+	});
+	await page.goto('/en/languages/');
+	for (const name of [/Arabic/, /Persian/]) await page.getByRole('checkbox', { name }).check();
+	for (const name of ['Arabic', 'Persian'])
+		await expect(page.getByRole('listitem').filter({ has: page.getByRole('heading', { name }) }).getByText(/All .* words on this device\./)).toBeVisible({ timeout: 30_000 });
+	expect(asked.sort()).toEqual([...new Set(asked)]);
+	expect(asked.length).toBeGreaterThan(0);
+});
+
+test('the space the site uses is what its files take, also where the browser counts it wrong', async ({ page }) => {
+	await page.addInitScript(() => {
+		const real = navigator.storage.estimate.bind(navigator.storage);
+		// What Chrome says after an older version's files were removed.
+		navigator.storage.estimate = async () => {
+			const e = (await real()) as StorageEstimate & { usageDetails?: Record<string, number> };
+			const off = 4_290_000_000;
+			return { ...e, usage: e.usage! + off, usageDetails: { ...e.usageDetails, fileSystem: (e.usageDetails?.fileSystem ?? 0) + off } };
+		};
+	});
+	await page.goto('/en/languages/');
+	await page.getByRole('checkbox', { name: /Persian/ }).check();
+	await expect(page.getByText(/All .* words on this device\./)).toBeVisible({ timeout: 25_000 });
+	await expect(page.getByText(/This site uses \d{1,2}(\.\d)? MB on this device\./)).toBeVisible();
+});
+
 test('words show before anything is downloaded, from the per-word files', async ({ page }) => {
 	await page.addInitScript(() => localStorage.setItem('dl-auto', '0'));
 	await page.goto('/en/?w=en%3Aeyeball,it%3Apupilla');

@@ -88,6 +88,17 @@ export interface Found {
 	missed: boolean;
 }
 
+/** The size of all the files this site keeps on the device. */
+async function filesSize(): Promise<number> {
+	const inside = async (d: FileSystemDirectoryHandle): Promise<number> => {
+		let n = 0;
+		for await (const h of (d as unknown as { values(): AsyncIterable<FileSystemHandle> }).values())
+			n += h.kind === 'file' ? (await (h as FileSystemFileHandle).getFile()).size : await inside(h as FileSystemDirectoryHandle);
+		return n;
+	};
+	return inside(await navigator.storage.getDirectory());
+}
+
 class Dictionary {
 	manifest = $state.raw<Manifest | null>(null);
 	tags = $state.raw<Record<string, TagCategory>>({});
@@ -532,8 +543,13 @@ class Dictionary {
 
 	/** Bytes the browser says this site uses, and how much it may use. */
 	async usage(): Promise<{ usage: number; quota: number } | null> {
-		const est = await navigator.storage?.estimate?.().catch(() => null);
-		return est ? { usage: est.usage ?? 0, quota: est.quota ?? 0 } : null;
+		const est: (StorageEstimate & { usageDetails?: { fileSystem?: number } }) | null | undefined = await navigator.storage?.estimate?.().catch(() => null);
+		if (!est) return null;
+		let usage = est.usage ?? 0;
+		// Chrome can go on counting an older version's files wrong after they are gone, by up to 4 GB: the files say what they are.
+		const counted = est.usageDetails?.fileSystem;
+		if (counted) usage += (await filesSize().catch(() => counted)) - counted;
+		return { usage, quota: est.quota ?? 0 };
 	}
 
 	/* ---- The words read so far ---- */

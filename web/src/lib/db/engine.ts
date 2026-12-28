@@ -98,7 +98,7 @@ async function look(at: FileSystemDirectoryHandle) {
 	await Promise.all(
 		all.map(async (h) => {
 			const f = await h.getFile();
-			if (whole(new Uint8Array(await f.slice(0, 16).arrayBuffer()), f.size)) files.add(h.name);
+			if ((NAME.test(h.name) || SHARED.test(h.name)) && whole(new Uint8Array(await f.slice(0, 16).arrayBuffer()), f.size)) files.add(h.name);
 			else await at.removeEntry(h.name).catch(() => {});
 		})
 	);
@@ -225,7 +225,10 @@ async function drop(name: string) {
 	await dir?.removeEntry(name).catch(() => {});
 }
 
-/** Writes a file so that it counts only once all of it is there: its first bytes, which say what it is, come last. */
+/**
+ * Writes a file so that it counts only once all of it is there: the browser puts it in place when it is
+ * closed, or, where it can't (Safari before 26), the first bytes, which say what it is, come last.
+ */
 async function keep(name: string, bytes: Uint8Array) {
 	if (!dir) {
 		held.set(name, bytes);
@@ -233,19 +236,29 @@ async function keep(name: string, bytes: Uint8Array) {
 		return;
 	}
 	const h = await dir.getFileHandle(name, { create: true });
-	const to = await h.createSyncAccessHandle();
 	try {
-		to.truncate(0);
-		if (to.write(bytes.subarray(16), { at: 16 }) !== bytes.length - 16) throw new Error('no room on the device');
-		to.flush();
-		to.write(bytes.subarray(0, 16), { at: 0 });
-		to.flush();
+		// Chrome counts what is written this way right; what goes through an access handle it forgets when it is
+		// closed, and once such a file is removed it takes the site to use 4 GB.
+		if (h.createWritable) {
+			const to = await h.createWritable();
+			await to.write(bytes as Uint8Array<ArrayBuffer>);
+			await to.close();
+		} else {
+			const to = await h.createSyncAccessHandle();
+			try {
+				to.truncate(0);
+				if (to.write(bytes.subarray(16), { at: 16 }) !== bytes.length - 16) throw new Error('no room on the device');
+				to.flush();
+				to.write(bytes.subarray(0, 16), { at: 0 });
+				to.flush();
+			} finally {
+				to.close();
+			}
+		}
 	} catch (e) {
-		to.close();
 		await drop(name);
 		throw e;
 	}
-	to.close();
 	files.add(name);
 }
 
@@ -293,6 +306,11 @@ async function download({ lang, kind, version, files: wanted }: InstallArgs): Pr
 		}
 	};
 	for (const f of needed) {
+		// Another language's download may have brought it meanwhile: writing it again would take it from under whoever reads it.
+		if (files.has(f.name)) {
+			progress(f.name, f.parts.reduce((a, p) => a + p.bytes, 0));
+			continue;
+		}
 		let job = coming.get(f.name);
 		if (!job) {
 			job = fetchAll(f, (n) => progress(f.name, n))
