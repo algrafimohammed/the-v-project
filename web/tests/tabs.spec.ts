@@ -535,16 +535,16 @@ test.describe('settings and canvases', () => {
 				const s = JSON.parse(localStorage.getItem('advanced-settings') ?? '{}');
 				return s[o];
 			}, option);
-		const dialog = async (page: Page) => {
+		const dialog = async (page: Page, bubble: 'Words' | 'Etymologies') => {
 			await page.bringToFront();
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			const open = page.getByRole('dialog');
-			await openBubble(open, 'Words');
+			await openBubble(open, bubble);
 			return open;
 		};
 		// Both settings pages open at once, each from before the other's change.
-		const [da, db] = [await dialog(a), await dialog(b)];
+		const [da, db] = [await dialog(a, 'Words'), await dialog(b, 'Etymologies')];
 		await da.getByRole('switch', { name: 'IPA under each word' }).click();
 		await expect(db.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
 		await db.getByRole('switch', { name: 'Open etymology trees in full' }).click();
