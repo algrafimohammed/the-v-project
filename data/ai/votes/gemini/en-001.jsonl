@@ -6960,3 +6960,83 @@
 {"key":"a8d9f4cafb428953","sense":"en:Kent|name|cadf594e","pick":"wk_0f94ce221821","reason":"Washington is the correct state.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"6b5d43bda6ff9989","sense":"en:Kent|name|f557694c","pick":"wk_e00ea326f6b9","reason":"Georgetown is a district of Washington, D.C.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"75718ae68c541b08","sense":"en:Kent|name|f67ec647","pick":"wk_509b2e4c5332","reason":"British Columbia is the correct province.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"057efcfb6dbe9bdd","sense":"en:Genesis|name|719752d8","pick":"wk_91d0bfa2d5f2","reason":"Genesis is a female given name of modern usage.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ad1bc2175028e4df","sense":"en:Kent|name|f98302e7","pick":"wk_60e95232e3e8","reason":"Kent is a city in California, matching the placename category.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"167a4c933b4e5171","sense":"en:Kent|name|fb083fe3","pick":"wk_0f0bcf01ad9d","reason":"MacDonald is a place name in West Virginia.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7092631c9494cc07","sense":"en:Kent|name|fe0be61a","pick":"wk_846dd9295f47","reason":"Berlin is a place name in Ohio, matching the category.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e8569c59a876a332","sense":"en:Kermanshah|name|831629d6","pick":"wk_41ccde03e700","reason":"Kermanshah is a province in Iran, and Kurd is a related demonym.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"621a84f42a356847","sense":"en:Kermanshah|name|8a42d965","pick":"wk_27d06cea493f","reason":"Ilam is a county and province in Iran.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b20c013cfa32d9a3","sense":"en:Kerman|name|4164fab3","pick":"wk_11affb5c3fba","reason":"Ardabil is a province of Iran.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a506eaae66e639d6","sense":"en:Kerman|name|8a42d965","pick":"wk_27d06cea493f","reason":"Ilam is a county and province in Iran.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c31b947df13e0a05","sense":"en:Kerry|name|1f07f3c3","pick":"wk_d2e8e8603ea7","reason":"Aberedw is a village in Powys, Wales.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a33a827398b76db0","sense":"en:Kerry|name|482aae7e","pick":"wk_59ecafd08ab8","reason":"Kerry is a male given name transferred from a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d8caeff121617216","sense":"en:Kerry|name|5afb48fe","pick":null,"reason":"no matching surname candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5722085005688dd3","sense":"en:Kerry|name|7586bc79","pick":null,"reason":"no matching locality candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9cbc21b3f50bdfd2","sense":"en:Kerry|name|b222a6a7","pick":null,"reason":"no matching female given name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3e626527eb092fe9","sense":"en:Kerry|name|fda43fdc","pick":null,"reason":"no matching county candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5b3df3bcc82d3ea4","sense":"en:Ket|name|559a5368","pick":null,"reason":"no matching river candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a4847b6c8c42e6c7","sense":"en:Kevin|name|c5df1b5a","pick":null,"reason":"no matching working class male meaning","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e35d69f7510e1fd4","sense":"en:Khabarovsk|name|1ec04160","pick":null,"reason":"no matching city candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4c845f295ff86b67","sense":"en:Khadija|name|82be9e45","pick":null,"reason":"no matching candidate for first wife","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c7677157a01d1626","sense":"en:Khan Younus|name|3a409c62","pick":null,"reason":"no matching city candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2f7f7ba93e956f38","sense":"en:Khan Younus|name|3d577bb3","pick":null,"reason":"no matching settlement candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b5ae13dd25f75acc","sense":"en:Khan Younus|name|a2e2c17a","pick":null,"reason":"None of the candidates represent the city of Khan Younus.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7269aad15e923e0a","sense":"en:Khan Younus|name|baa29284","pick":null,"reason":"None of the candidates represent the Khan Younus governorate.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"fda52b55da3e3430","sense":"en:Kharijite|noun|ea647eb9","pick":"wk_a9b7717887e1","reason":"Bigot captures the negative connotation of the term.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"aad0a9cf1732c7e8","sense":"en:Kharkiv|name|7eb81a54","pick":"wk_4ae2da7391d8","reason":"Kharkiv is the city mentioned in the gloss.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0cb21ddc77ae4648","sense":"en:Kharkiv|name|bc9c0ef8","pick":"wk_4ae2da7391d8","reason":"Kharkiv is the city mentioned in the gloss.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d9673393b3746881","sense":"en:Kharkiv|name|fe42c7ee","pick":null,"reason":"None of the candidates represent the Kharkiv river.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e652faca41b96265","sense":"en:Khartoum|name|5c2d469d","pick":"wk_6307d8112c76","reason":"Seat of government is the definition of a capital city.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"06e7f254bc6d6558","sense":"en:Khartoum|name|7aac1d8b","pick":"wk_632764491d19","reason":"Khartoum is the capital of Sudan.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"68ce3744d1536bb9","sense":"en:Khazar|noun|e4eee8ec","pick":null,"reason":"The term is a slur and does not match the candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"562a554216bb6630","sense":"en:Kherson|name|0897aa04","pick":null,"reason":"None of the candidates represent the city of Kherson.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"38f158f883d729d8","sense":"en:Kherson|name|2128571d","pick":"wk_57bfc18243e2","reason":"Kherson is a port city.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6cc9a5985a86b901","sense":"en:Kherson|name|69cfb184","pick":"wk_57bfc18243e2","reason":"Kherson is a port city.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"41d7cf2038e145a2","sense":"en:Kherson|name|ab438e8c","pick":"wk_57bfc18243e2","reason":"Kherson is a port city.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"183bf972ff541060","sense":"en:Khitan|name|458d7963","pick":null,"reason":"Khitan empire does not match the candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0bb5de8d3dc47994","sense":"en:Khorasan|name|5a4d1940","pick":"wk_e8be788726e5","reason":"Both refer to the historical region of Khorasan.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"113ec2de07f2dc5f","sense":"en:Khorramabad|name|549e5fd2","pick":null,"reason":"No candidate matches the city of Khorramabad.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1b25ab2aa701667e","sense":"en:Khorramabad|name|8a42d965","pick":null,"reason":"No candidate matches Khorramabad county.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"057b787cf6ab74e5","sense":"en:Khwarazmshah|noun|33b6266d","pick":null,"reason":"No exact matching ruler title.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6448a667619a8828","sense":"en:Khwarazmshah|noun|5b6e26ad","pick":null,"reason":"No matching Khwarazmshah title candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0f354bd9a3000594","sense":"en:Kiel|name|e774cb34","pick":null,"reason":"Kiel is a city, not a country or region.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"28f8d1781030db00","sense":"en:Kim|name|00235180","pick":"wk_3b306a0244cb","reason":"Kim is a given name.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f1122ee0aeaa1efc","sense":"en:King Kong|name|917cbd9e","pick":null,"reason":"No candidate matches the poker hand meaning.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"47dce32aa472dbc4","sense":"en:King Kong|name|e216a53d","pick":"wk_15bd43dca601","reason":"Matches playing card meaning.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e690fd15b2927201","sense":"en:King tangor|name|f67dbd3f","pick":null,"reason":"No exact match for the king tangor cultivar.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3e5c08ef34296811","sense":"en:Kingdom of Bohemia|name|45d62d87","pick":null,"reason":"No matching former European country listed.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b9e171c6bf19f087","sense":"en:Kingdom of Heaven|name|021747fb","pick":null,"reason":"No candidate matches the place description.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"84330e27ed8b698b","sense":"en:Kingdom of Italy|name|0d48165c","pick":null,"reason":"Kingdom of Italy is not matched by East Germany.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9672a179f21835ae","sense":"en:Kingdom of Italy|name|74588687","pick":null,"reason":"No synonym match for this medieval kingdom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e0d81c9f45390032","sense":"en:Kingdom of Italy|name|8887f861","pick":null,"reason":"No matching historical Italian kingdom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"47bbcb9972ca28d9","sense":"en:Kingdom of Italy|name|c6a8db66","pick":null,"reason":"No matching historical Italian kingdom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1ae0c69a22d54242","sense":"en:Kikuyu|name|4c5ea201","pick":null,"reason":"No exact matching people group candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0362e25720c97a22","sense":"en:Kikuyu|name|dd06f97d","pick":null,"reason":"No specific Kikuyu language candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9e01bc2e8380c731","sense":"en:Kilgoreite|name|ca3ae476","pick":"wk_684493a5a50e","reason":"Resident of Texas","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"535ffd8a24e5223e","sense":"en:Kilgore|name|11fd20c0","pick":"wk_af086c6b665e","reason":"Placename meaning","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"34dc30e13bd05768","sense":"en:Kilgore|name|2e6743ea","pick":"wk_af086c6b665e","reason":"Placename definition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c983677cb1aa04c7","sense":"en:Kilgore|name|6c883795","pick":null,"reason":"Scottish Gaelic origin not directly in candidates","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"16a0c7c409e291e0","sense":"en:Kilgore|name|7bdee38e","pick":"wk_af086c6b665e","reason":"Placename definition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c454f639edbdee18","sense":"en:Kilgore|name|8e89abee","pick":"wk_af086c6b665e","reason":"Placename definition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"589e09047c8ead47","sense":"en:Killeen|name|d9c9f36c","pick":"wk_f1de663e8ab8","reason":"State in USA","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2e442797ee743454","sense":"en:Killeen|name|dc9e38c2","pick":"wk_17d88462b279","reason":"Family name definition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"044c69efcc2fdd68","sense":"en:Kingdom of Italy|name|df95853f","pick":null,"reason":"No matching candidate for the early medieval Italian kingdom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2031858c34b93644","sense":"en:Kingdom of Naples|name|4cf52f9d","pick":null,"reason":"No direct matching puppet state candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f672acfc59a29dde","sense":"en:Kingdom of Naples|name|9a8e6089","pick":"wk_677c7e3d1faa","reason":"Matches the historical Kingdom of Naples definition.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2f7d6c2af263ac25","sense":"en:Kingdom of Sikkim|name|1e7fd8c4","pick":null,"reason":"No matching former kingdom of Sikkim candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"01e8616f4bb76a94","sense":"en:Kingston|name|01af4a80","pick":"wk_ca803d257fa8","reason":"Matches Illinois state location context.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"64883638af548bf7","sense":"en:Kingston|name|01e2573d","pick":"wk_c95423b5a5e9","reason":"Matches New York state location context.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"42a7705c4a85d2f9","sense":"en:Kingston|name|030c5ee6","pick":"wk_9fefc4657f76","reason":"Matches Greater London area.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"faf48d36c7141559","sense":"en:Kingston|name|076b961e","pick":"wk_ac44a2ef8f7d","reason":"Matches Prince Edward Island location.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"54655ca4a660947f","sense":"en:Kingston|name|0a5577c9","pick":"wk_2513d19d5824","reason":"Matches Dorset county location.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b546786e20e81eab","sense":"en:Kingston|name|118a069d","pick":"wn_09114696-n","reason":"Matches New Mexico state.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7e4f54e30e9701d5","sense":"en:Kingston|name|14c41aaf","pick":"wk_143fd8df8155","reason":"Kings County is located in New Brunswick, Canada.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9a7364869ce43ee0","sense":"en:Kingston|name|15ba7b67","pick":"wk_70332d3c66dd","reason":"Roane County is in Tennessee.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8ae4414c02a3efa9","sense":"en:Kingston|name|198b7951","pick":"wk_776ad6160197","reason":"Portsmouth is located in Hampshire.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"84bb2edd1dea659d","sense":"en:Kingston|name|1f617ef6","pick":"wk_491a0fddfa19","reason":"Newfoundland and Labrador is the province.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"35ae788fcf2e4ed3","sense":"en:Kingston|name|22228036","pick":null,"reason":"Milton Keynes is in Buckinghamshire, not listed among candidates.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1b0592b67e8ed98a","sense":"en:Kingston|name|2239f37f","pick":"wk_7844c3bcdf5c","reason":"Tuscola County is in Michigan.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1987cb173a90a726","sense":"en:Kingston|name|22a08523","pick":"wk_a98c9a1ab7ca","reason":"Frontenac County is in Ontario.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"09b23a082e99ec0e","sense":"en:Kingston|name|22cd6b4a","pick":"wk_121cf97e58a9","reason":"Logan is in Queensland.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"bc7332d0bc5b5ec8","sense":"en:Kingston|name|256fd84d","pick":"wk_17d88462b279","reason":"Kingston is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ee05efa25606da2b","sense":"en:Kingston|name|27c67f52","pick":"wk_2513d19d5824","reason":"Isle of Purbeck is in Dorset.","model":"gemini-flash-lite-latest","date":"2026-12-28"}

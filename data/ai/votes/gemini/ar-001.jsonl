@@ -24969,3 +24969,83 @@
 {"key":"1b8eeaa3fe1cc0ea","sense":"ar:من غير|prep|0d4e654c","pick":"wk_0c72b25ab9cf","reason":"Without matches the preposition.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"1bb74c0e6ed4e161","sense":"ar:من قبل|prep|51de2b83","pick":"wk_832adaa6bba8","reason":"Before matches earlier in time.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"ba7a14388c0d602b","sense":"ar:من لزم الرقاد حرم المراد|proverb|0b403415","pick":"wk_ff9833d16c17","reason":"No pain, no gain matches the work/effort proverb.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"dd9922e612729cbc","sense":"ar:من|verb|47efbf0a","pick":"wn_00076114-v","reason":"The Arabic verb 'man' can mean to lose interest or bore.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f54296de40c5372f","sense":"ar:من|verb|5015b363","pick":"wk_3577b6d219cc","reason":"The Arabic verb 'man' can mean to criticize or rebuke.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"4f6523f34ef9f184","sense":"ar:من|verb|6ae44256","pick":"wk_32f2540be1b5","reason":"The Arabic verb 'man' can mean to diminish or reduce.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d3ca01f8f41f83d8","sense":"ar:من|verb|98c88891","pick":"wk_40d006681652","reason":"The Arabic verb 'man' can mean to grant or bestow.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"98b4362db6d2cc7b","sense":"ar:من|verb|b0fced33","pick":"wk_5cba19447b45","reason":"The Arabic verb 'man' can mean to cut off or truncate.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7dbdcdcd4dc06d41","sense":"ar:منار|noun|5ed8b0fd","pick":"wk_88b8d578dfe1","reason":"Manar refers to a landmark or waymark.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cec1090e26aee21a","sense":"ar:مناص|noun|9c47736d","pick":"wk_a90b2d79be3b","reason":"Manas refers to avoidance or keeping clear of something.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c2be46a84ab6cb8e","sense":"ar:مناعة|noun|ff866a3d","pick":"wk_51a38739bcc5","reason":"Mana'a refers to immunity or resistance.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c9d89d076b964bfd","sense":"ar:منافاة|noun|d8ad729b","pick":"wk_fa33fe35bc08","reason":"Munafa'a refers to incompatibility or contradiction.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5dcf316893313021","sense":"ar:مناقلة|noun|6e62186b","pick":"wk_9209e3fda5c3","reason":"Manaqala refers to interaction or exchange between people.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b35064c8def8af6e","sense":"ar:مناقلة|noun|7bb8224a","pick":"wk_7a7c30513d07","reason":"mutual transfer and exchange match","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"924d08578e174f1e","sense":"ar:مناقلة|noun|b0022046","pick":"wk_54e3cb2c1a63","reason":"fastest gait of a horse matches","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f9d332fdbc5ffd4a","sense":"ar:مناقيش|noun|18db2f8a","pick":"wk_18c1aa0ea4b0","reason":"flatbread similar to pizza","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"541890ac6cf61cc3","sense":"ar:منال|name|4a39695a","pick":null,"reason":"no matching female given name candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2cc8b8814bd98cbc","sense":"ar:منال|noun|e60dd6ef","pick":"wk_7bc086721433","reason":"attainment matches achievement and obtaining","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5eb53f7c48c48ab8","sense":"ar:مناهض|adj|2874101a","pick":null,"reason":"no matching general opposing candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d5f6f7f4a735c482","sense":"ar:مناهض|noun|67809524","pick":"wk_8121c48352d6","reason":"opponent matches opposer","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c4352f38fb9d2cb5","sense":"ar:مناهضة|noun|4d217ce9","pick":"wk_8b03bfd6e019","reason":"antagonist as chemical receptor blocker","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ec47dbc7295545ee","sense":"ar:مناهضة|noun|fb11b12f","pick":"wn_01169317-n","reason":"resistance matches opposition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"15487092ec8ef590","sense":"ar:منبت|adj|e674e470","pick":"wk_db073fd96c66","reason":"fertile land matches","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e394288a1de1ba92","sense":"ar:منبت|noun|6186126f","pick":"wk_19355d50f96c","reason":"Source is a direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7e0ba109c1ff8b56","sense":"ar:منبسط|adj|0217fbdc","pick":"wk_1555ca32c9a1","reason":"Glad is a synonym for the meaning of the word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d979f1bb2b5b6683","sense":"ar:منبسط|adj|30da904f","pick":"wk_f60a9c8cb8be","reason":"Wide is a direct translation of the meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bbc844e8d089c1cd","sense":"ar:منبع|noun|5b09cc04","pick":"wk_139f6c3409ec","reason":"Well is a direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b8dbf33efa020118","sense":"ar:منبع|noun|b0896035","pick":"wk_19355d50f96c","reason":"Source is a direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"99265478dace8e51","sense":"ar:منة الله|name|a04d1a15","pick":null,"reason":"None of the candidates match the given name.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0f2dab05cfd1aaff","sense":"ar:منتخب|noun|68e1cc61","pick":null,"reason":"None of the candidates represent a national team.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5e6538324a53585c","sense":"ar:منتخب|noun|babc97ac","pick":"wk_276c45d7a764","reason":"Voter is the direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f9a86338fc858e73","sense":"ar:منتدى|noun|2c9f220e","pick":"wk_858bd0eeedfe","reason":"Forum is the direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1c9863823c69482c","sense":"ar:منتشر|adj|99e6bbfe","pick":"wk_636e40a7d428","reason":"Circulating is the direct translation of the Arabic word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"006aedbfe07f3ee4","sense":"ar:منتشر|adj|b4f6a2da","pick":"wn_00540977-a","reason":"Both mean dispersed or distributed over an area.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0c93d8cb43d12b6e","sense":"ar:منتصب|adj|38205be5","pick":"wk_7218ca66b657","reason":"Both refer to erectness resulting from stimulation.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"127d3fa4ba641fec","sense":"ar:منتصب|adj|9d32121f","pick":"wk_68093cf6c6c5","reason":"Both mean vertical and erect.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f5fc414b04aea546","sense":"ar:منتظم|adj|049e0aa8","pick":"wk_d4859ca2b772","reason":"Both mean organized.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"933b3595fc3597d3","sense":"ar:منتفع|adj|d0d537b5","pick":null,"reason":"No candidate matches a profiting person.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"699d0a3a9eb84f48","sense":"ar:منتقد|adj|de9f13ec","pick":"wk_0c2c1c9db94b","reason":"Both mean critical or inclined to find fault.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5d8f7205d13e9044","sense":"ar:منتقد|noun|cb6c38de","pick":"wk_4d4ff46fa5e8","reason":"Both mean a critic.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d129c8b488e9a542","sense":"ar:منثور|adj|adc8449c","pick":"wk_c4fe28bfae9b","reason":"Both mean scattered.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a37d0330bc7d58bc","sense":"ar:منجاة|noun|fd647fed","pick":"wk_435a609f1a2b","reason":"Both relate to escape from danger.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f89df005bbf38134","sense":"ar:منجل|noun|1ce3ff27","pick":"wk_7e0260c459fe","reason":"Both refer to a large cutting tool/machete.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"08858ea49e73fa7a","sense":"ar:مندثر|adj|9269bb4c","pick":"wk_f51cbb26ade9","reason":"Direct match for the extinction of a species or group.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b2641dd5eb341813","sense":"ar:مندس|adj|6c423dba","pick":"wn_01352067-a","reason":"Matches intrusive meaning.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ca9caf1ded8ccad7","sense":"ar:مندل|noun|8d229f22","pick":null,"reason":"No candidate matches this specific fortunetelling practice.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d0b424e1a4d877f4","sense":"ar:مندليفيوم|noun|2eb5abee","pick":"wk_e7e3611b93ee","reason":"Chemical element mendelevium.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c62a5a8c3f930294","sense":"ar:مندوب|adj|a054a5b0","pick":"wk_1932b7c3a5da","reason":"Laudable matches pious/praiseworthy sense.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2c402dbfa1db78c1","sense":"ar:مندوب|adj|e11b3db4","pick":null,"reason":"No candidate matches mourned after death.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3e8a984b5720f7eb","sense":"ar:منذر|noun|32339611","pick":null,"reason":"Warner is a given name, not warner.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"963f56eecdf2e7f3","sense":"ar:منزع|noun|291d87bb","pick":"wk_f3b580cb6ea4","reason":"Dart as a missile weapon like an arrow.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e1fd2446d84699a0","sense":"ar:منزل|noun|0301ccb5","pick":null,"reason":"No exact stopover or halting place match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0f6d2c7878beb3d0","sense":"ar:منزل|noun|3d5dfea6","pick":null,"reason":"No candidate for road relay point.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e80c472b4456dc7e","sense":"ar:منجم|noun|52483bed","pick":"wn_10105462-n","reason":"Matches definition of fortune teller","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"185b40b6788c0565","sense":"ar:منجى|noun|6ed8e7cb","pick":"wk_07e654693317","reason":"Sanctuary as a place of safety","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"67bb7f54b239d3bb","sense":"ar:منحبكجي|adj|c6cfbf75","pick":"wk_5034a1fdd91c","reason":"Pertaining to an authoritarian regime supporter","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4a1f070647b4eb83","sense":"ar:منحبكجي|noun|cb5d5b7f","pick":"wk_f80b8b5986b1","reason":"Supporter of regime or cause","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4cce300956adb385","sense":"ar:منحصر|adj|7c987ac3","pick":"wk_4ebeabe30636","reason":"Exclusive meaning","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"558d9c4cfea6396d","sense":"ar:منحن|adj|594f9b7b","pick":"wk_00bbbdb6925b","reason":"Crooked or curved meaning","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"31736a1202ce5aaf","sense":"ar:منحوت|adj|0ab03ab9","pick":"wn_00317008-a","reason":"Carved from stone or wood","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a9f25d393ed1be18","sense":"ar:منحوت|adj|80747e48","pick":null,"reason":"Portmanteau concept not in candidates","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7977fb17d1dd512d","sense":"ar:منحوس|adj|b6d49ae2","pick":"wk_d615d4ba1452","reason":"Unlucky and unfortunate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"566f5f6b22e9c867","sense":"ar:منخل|noun|585ac707","pick":"wd_Q381155","reason":"Sieve or sifter","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f868ef60cdfe5683","sense":"ar:منزل|noun|ac947385","pick":"wk_52963a6fef8e","reason":"Matches lunar mansion definition.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"39c958e3da5f01a6","sense":"ar:منزلق|noun|e75e1be6","pick":null,"reason":"No candidate matches slide as a general chute.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0e385477e6513683","sense":"ar:منزه|noun|4cbce2da","pick":"wk_c6976806b2f8","reason":"Matches belvedere.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c34712cfb49032fc","sense":"ar:منزه|noun|8e4ae1ee","pick":"wk_ba6358cbf145","reason":"Matches resort place.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d83c237a2a474e20","sense":"ar:منزو|adj|150824e9","pick":"wk_b4ad6f40fc86","reason":"Matches isolated.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d4345157d42446ad","sense":"ar:منسج|noun|b1d52c2b","pick":"wk_c38548dbef29","reason":"Matches offal.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b7487a5bdaf4f849","sense":"ar:منسج|noun|c442260c","pick":"wk_38c480dec99f","reason":"Matches diaphragm muscle anatomy.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c0fcd3b62a986dc3","sense":"ar:منسج|noun|f885ecfa","pick":"wk_3cb5cffaca34","reason":"Matches manufacturing place.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6d0c3070f24634f0","sense":"ar:منسجم|adj|e0671bb6","pick":"wk_03d66579d4b5","reason":"Matches concordant and harmonious.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"eb44cd2350710ee2","sense":"ar:منسف|noun|72a6c930","pick":"wk_fe96a1284cab","reason":"Matches tray for serving food.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7344cfa177cec7fc","sense":"ar:منسف|noun|fa3dacbb","pick":null,"reason":"Mansaf is a specific traditional dish, no candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"450c8ebe4a94cc15","sense":"ar:منسق|adj|1a0f1a82","pick":"wn_00552315-a","reason":"Coordinating matches the meaning of the participle.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5aa1b2f630aa6c92","sense":"ar:منسوب|adj|ad60c535","pick":"wk_559e3e93c22f","reason":"Level matches the sense of height reference.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"03feee5322fec7ef","sense":"ar:منشار|noun|f4748720","pick":null,"reason":"A spot for drying fruit has no exact match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"cf1dd3e38f71645c","sense":"ar:منشغل|adj|d3fc505d","pick":"wk_0d93ab35c7ea","reason":"Busy means engaged or occupied.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ce986ff84778f3df","sense":"ar:منشفة|noun|1c89d508","pick":"wk_586c5b134b15","reason":"A wiper is something used for wiping, like a towel.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"742eff2d5b0610f9","sense":"ar:منشفة|noun|9fbc77dc","pick":"wk_8252b34afece","reason":"Napkin is used for wiping.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7c31bdc9a376a309","sense":"ar:منصرف|adj|338b01e8","pick":null,"reason":"Triptotical is a specific grammatical term with no exact match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1e84ef1bc98fce6a","sense":"ar:منصرف|noun|a4d1fdd0","pick":"wk_6d02fa035f4f","reason":"Outlay means money spent.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6e9732a266c093db","sense":"ar:منصف|noun|5b6e2489","pick":null,"reason":"A just man does not match bridegroom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}

@@ -23319,3 +23319,83 @@
 {"key":"8c153da2db1c917e","sense":"it:Guicciardi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guicciardi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"9d2f6ac8cd01daf1","sense":"it:Guidetti|name|47e736b8","pick":null,"reason":"Guidetti is not matched by any candidate.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"5e20796cdf154d84","sense":"it:Guidi|name|47e736b8","pick":null,"reason":"Guidi is not matched.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"0662cfd070143367","sense":"it:Guidobaldi|name|47e736b8","pick":"wk_64579728dd96","reason":"Guidobaldi is a surname originating as a patronymic.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"6ec7d896993295e3","sense":"it:Guidobaldo|name|43ee5836","pick":"wk_135494a3e75b","reason":"Guidobaldo is a male given name of Germanic origin.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cbcdd64111ab29b3","sense":"it:Guidone|name|43e397cf","pick":"wk_17d88462b279","reason":"Guidone is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e9d347da462ead63","sense":"it:Guidoni|name|43e397cf","pick":"wk_17d88462b279","reason":"Guidoni is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a2bf8e610ff6a853","sense":"it:Guidotti|name|43e397cf","pick":"wk_17d88462b279","reason":"Guidotti is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5b5b6b2059066996","sense":"it:Guinigi|name|214324ec","pick":"wk_52b53cc9917a","reason":"Guinigi is a noble family name.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a3171b463073fbb1","sense":"it:Guinigi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guinigi is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"39eaef0b4999fee7","sense":"it:Guinizzelli|name|43e397cf","pick":"wk_17d88462b279","reason":"Guinizzelli is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1ed4d87c96118711","sense":"it:Guiotto|name|43e397cf","pick":"wk_17d88462b279","reason":"Guiotto is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"6b347b7fdde61b7a","sense":"it:Guittone|name|9d39240e","pick":"wk_3c51f46abd58","reason":"Guittone d'Arezzo was an Italian poet.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"28d6d140d5c45285","sense":"it:Guittone|name|b190a654","pick":null,"reason":"no matching male given name candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4976751d8bff07cd","sense":"it:Gulfo|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means name that indicates family","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8fc85c234edaabb6","sense":"it:Gulinelli|name|267fdcc1","pick":null,"reason":"no matching noble family candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"753cd0b61f7495fa","sense":"it:Gulinelli|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means family name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8bd98e5def3fae41","sense":"it:Guliti|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means family name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"af9b19262808a82a","sense":"it:Gullaci|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means family name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a772e51f6853b9f9","sense":"it:Gullotta|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means family name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f0cef0fc3ef5b2bc","sense":"it:Gullo|name|e0804958","pick":null,"reason":"no exact matching Sicilian surname","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"13e097cbba57bcfe","sense":"it:Gulotta|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means family name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f856e563fb968ac0","sense":"it:Gumina|name|43e397cf","pick":"wk_17d88462b279","reason":"surname means family name","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6335678d7965fc1b","sense":"it:Gurnari|name|43e397cf","pick":"wk_17d88462b279","reason":"Gurnari is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b33789d3e77844f2","sense":"it:Gusmeroli|name|43e397cf","pick":"wk_17d88462b279","reason":"Gusmeroli is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"86bb3b08d026ab92","sense":"it:Gusperti|name|43e397cf","pick":"wk_17d88462b279","reason":"Gusperti is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9b16392f8b48fbcc","sense":"it:Gussio|name|43e397cf","pick":"wk_17d88462b279","reason":"Gussio is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d09538129120369d","sense":"it:Gussone|name|43e397cf","pick":"wk_17d88462b279","reason":"Gussone is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2ba159aad00a595d","sense":"it:Gussoni|name|43e397cf","pick":"wk_17d88462b279","reason":"Gussoni is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"22354837ee89a930","sense":"it:Gustinelli|name|43e397cf","pick":"wk_17d88462b279","reason":"Gustinelli is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"06bc691773f9a7cf","sense":"it:Guttadauro|name|43e397cf","pick":"wk_17d88462b279","reason":"Guttadauro is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"90c40639faed6fe2","sense":"it:Guttuari|name|43e397cf","pick":"wk_17d88462b279","reason":"Guttuari is a surname.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"408e76466bc60749","sense":"it:Guttuari|name|ee41da76","pick":null,"reason":"None of the candidates match the noble family.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9cc9a2d9bc22a6a2","sense":"it:Guzzanti|name|43e397cf","pick":"wk_17d88462b279","reason":"Guzzanti is an Italian surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a7ce08ba54f6e023","sense":"it:Guzzardo|name|43e397cf","pick":"wk_17d88462b279","reason":"Guzzardo is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e4f0351136b59fcc","sense":"it:Guzzetta|name|43e397cf","pick":"wk_17d88462b279","reason":"Guzzetta is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f17b4f44d99f4757","sense":"it:Guzzi|name|43e397cf","pick":"wk_17d88462b279","reason":"Guzzi is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"12ef3f1790c4c4e4","sense":"it:Hadar|name|41758e16","pick":"wn_09219349-n","reason":"Hadar is Beta Centauri.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d8a2c06326347d8e","sense":"it:Halloween|noun|7413f591","pick":"wk_11d72022a95c","reason":"Halloween is October 31st.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f595cb4b0b4babb4","sense":"it:Hamal|name|e0e6ad0d","pick":null,"reason":"Hamal is Alpha Arietis, not listed.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1a8645136c2757ff","sense":"it:Hauschild|name|4b327368","pick":null,"reason":"Hauschild is not among the German surnames.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"068de5363e6a5103","sense":"it:Hepburn|name|96a47e0f","pick":null,"reason":"Hepburn is an English surname, not matched.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"79e30f8564e36139","sense":"it:Hitler|name|a78c693d","pick":null,"reason":"Hitler is a German surname not listed.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"276f85fcf6bdca07","sense":"it:Iacchetti|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a family surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"be01a8d522d0e39f","sense":"it:Iacente|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a family surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7e0e0ae5e7ab380a","sense":"it:Iachini|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a family surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"01924e7542a3327a","sense":"it:Iaciofano|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a family surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"22b6dcfb37acc636","sense":"it:Iacobelli|name|47e736b8","pick":null,"reason":"None of the specific patronymic surnames match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0a60e83832efec85","sense":"it:Iacobini|name|47e736b8","pick":null,"reason":"No matching specific patronymic surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b82bfb96b3cdddb7","sense":"it:Iacoboni|name|47e736b8","pick":null,"reason":"No matching specific patronymic surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"36577fe7bcddcf93","sense":"it:Iacobucci|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a family surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ba93ae0f06041cd7","sense":"it:Iacoe|name|47e736b8","pick":null,"reason":"No matching specific patronymic surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8ee972fd3975b427","sense":"it:Iacolare|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a family surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6dbc40e254877cb1","sense":"it:Hollywood|name|7ec614b4","pick":"wk_77cca5bd9dc0","reason":"Matches the motion picture industry definition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"bfdd1d8d93ab62b1","sense":"it:Hollywood|name|ef2c6820","pick":"wk_a791658c41b3","reason":"Area of Los Angeles definition matches","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5e8cc3ddc8b6c83c","sense":"it:Holodomor|noun|ce94f512","pick":"wk_275d234477c1","reason":"Matches the Ukrainian famine","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7c5e3d090dc98eee","sense":"it:Honda|name|0ab20050","pick":"wk_94c4f437440d","reason":"Brand of car manufactured","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"84bddd0c12e393c7","sense":"it:Honda|name|d45b16ac","pick":"wk_f5274dc74d86","reason":"Automotive manufacturer","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3cd9a23dd18ed20e","sense":"it:Honorati|name|43e397cf","pick":"wk_17d88462b279","reason":"Indicates a surname","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c282e08497323ea2","sense":"it:Hussein|name|a905033a","pick":null,"reason":"Arabic given name not matched","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f31be01678eba4c3","sense":"it:ISO|name|02b5f938","pick":"wk_5f6ed1118686","reason":"International organization","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"977819678bda0577","sense":"it:ITA|adj|bb2b5ced","pick":"wk_5af272c5969e","reason":"Pertaining to Italian language","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0bf87a3212b0bb4c","sense":"it:Iaccarino|name|43e397cf","pick":"wk_17d88462b279","reason":"Surname definition","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9cb24841d93d76ef","sense":"it:Iacomino|name|47e736b8","pick":null,"reason":"No matching patronymic surname candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9028ee12cc7148c8","sense":"it:Iacona|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c3755975ba71e1d3","sense":"it:Iaconesi|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2ffbd82b9ddcb7ad","sense":"it:Iaconisi|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d0b15c474a5684b4","sense":"it:Iacono|name|e0804958","pick":null,"reason":"No specific Sicilian surname candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6cfe3ce257ff5a20","sense":"it:Iacovelli|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e20ce8054938b62d","sense":"it:Iaculli|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0380f8455f42c798","sense":"it:Iacuzio|name|47e736b8","pick":null,"reason":"No matching patronymic surname candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ba76391ad9d56d69","sense":"it:Iacuzzi|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"36ffb1efafca8661","sense":"it:Iadanza|name|43e397cf","pick":"wk_17d88462b279","reason":"Matches surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8dd4d36e494cf22a","sense":"it:Iaderosa|name|43e397cf","pick":"wk_17d88462b279","reason":"Iaderosa is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a34f8456ce43adb1","sense":"it:Iadicicco|name|43e397cf","pick":"wk_17d88462b279","reason":"Iadicicco is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"30d0ef1220daf654","sense":"it:Iafelice|name|43e397cf","pick":"wk_17d88462b279","reason":"Iafelice is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e38036dfc6246541","sense":"it:Iafrate|name|43e397cf","pick":"wk_17d88462b279","reason":"Iafrate is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7c873f1da76033d1","sense":"it:Iaiunese|name|43e397cf","pick":"wk_17d88462b279","reason":"Iaiunese is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"36278403b9bf66e7","sense":"it:Iaià|name|43e397cf","pick":"wk_17d88462b279","reason":"Iaià is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"97e392e0d27f3ae4","sense":"it:Iamoni|name|43e397cf","pick":"wk_17d88462b279","reason":"Iamoni is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"85fa381ff855a679","sense":"it:Iandico|name|43e397cf","pick":"wk_17d88462b279","reason":"Iandico is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"08c6078fdd06ef97","sense":"it:Iandolo|name|43e397cf","pick":"wk_17d88462b279","reason":"Iandolo is a surname.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e7b2d9f2877294e6","sense":"it:Ianes|name|47e736b8","pick":null,"reason":"Ianes is a specific patronymic surname, no exact match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}

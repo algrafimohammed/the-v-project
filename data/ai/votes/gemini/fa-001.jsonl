@@ -10942,3 +10942,83 @@
 {"key":"5f1f530c37a0f3a7","sense":"fa:فیزیکی|adj|066fd4c0","pick":"wk_3420fb4a7bba","reason":"Physical related to physics matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"4f101f1664de3394","sense":"fa:فیزیکی|adj|db87574d","pick":"wk_c97f3428363b","reason":"Material and tangible physical matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
 {"key":"266fc7685969842e","sense":"fa:فیصل|name|6f3cb526","pick":null,"reason":"Faisal is not listed.","model":"gemini-flash-lite-latest","date":"2026-12-27"}
+{"key":"5702cad7bffa364e","sense":"fa:فیصله|noun|582d2915","pick":"wn_07177924-n","reason":"Faysala refers to a conclusive resolution or settlement of a matter.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7823371b07d87c2c","sense":"fa:فیض|noun|fd1cf5e2","pick":"wk_f1cec75fdf6a","reason":"Feyz refers to grace, often in a spiritual or divine sense.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8376850c3cdb7cc5","sense":"fa:فیلترشکن|noun|64f6fd50","pick":"wk_114fe019e178","reason":"Filter-shekan is software used to bypass internet filtering.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d61b0191563782ef","sense":"fa:فیلم سوپر|noun|36bf13f5","pick":"wk_127774a1ad17","reason":"Film-e super refers to a pornographic film.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ef1441099ddf0ccf","sense":"fa:فیلمنامه|noun|39aa77f4","pick":"wk_ca8b0f882df8","reason":"Filmnameh is a screenplay or script for a movie.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d0eaddc398dad118","sense":"fa:فیلمی|noun|272bd6ff","pick":"wk_2d5382caa6e1","reason":"Filmi refers to movies or film.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"572e4b2a96926d0d","sense":"fa:فیلم‌نوشت|noun|245672d4","pick":"wk_023e06457d9f","reason":"Film-nevesht refers to a continuity script.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a446030136742b41","sense":"fa:فیلیپین|name|3f75f0d6","pick":"wk_d7777b70b9f9","reason":"Filipin refers to the Philippines.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2ea94f3a56968f9f","sense":"fa:فیلیپینی|adj|18964ab0","pick":"wk_37e124077dbe","reason":"Filipini refers to Filipino, pertaining to the Philippines.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ef3e3c98a93b7035","sense":"fa:فیل‌مرغ|noun|4bafc9eb","pick":"wk_23833e0795f5","reason":"Fil-morgh refers to the elephant bird, a type of ratite.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"514dbe868a36466b","sense":"fa:فیمابین|prep|00379359","pick":"wk_213784c8ed8b","reason":"in between means between","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4abb2fc863b3828d","sense":"fa:فیوت کردن|verb|bbbd4767","pick":"wk_e551f60acb83","reason":"to entice matches picking up flirtatiously","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9c0a0513d1b2890e","sense":"fa:فیوز|noun|81a5b34c","pick":"wk_436a6ef27ea8","reason":"electrical fuse matches","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7cb65b626db5fdfd","sense":"fa:قائل شدن|verb|f0e2e03d","pick":null,"reason":"no matching verb candidate for attitude","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"966751a4c7807e9a","sense":"fa:قائل|adj|4b28a2b1","pick":null,"reason":"no matching belief candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"773e8badbf94ba2b","sense":"fa:قاب|noun|39d88b57","pick":"wk_4e5f4fd2ede1","reason":"frame as rigid mounting","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"deebee9406d480ec","sense":"fa:قاب|noun|648934a1","pick":"wk_f1d3bf0fd788","reason":"case as box or covering","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8532f7e3eafa904d","sense":"fa:قابل تردید|adj|27afd028","pick":"wk_57ef8aa427e7","reason":"doubtful matches questionable and disputable","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a3fcc371bad45a66","sense":"fa:قابل ندارد|phrase|e61c0f2a","pick":"wk_ad82e9eea369","reason":"don't mention it matches polite response","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1071ada6f6b1ca57","sense":"fa:قابل|adj|3d678494","pick":"wn_00510050-a","reason":"competent matches qualified and capable","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"aef072ca0e09703c","sense":"fa:قابل|adj|7dbdbe66","pick":"wk_735c483a1ed2","reason":"Worthy is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c0ccf082da29e0a2","sense":"fa:قابل|adj|b070bf53","pick":"wn_00001740-a","reason":"Able is the meaning of the suffix -able.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"6cf65afc93f6a7e5","sense":"fa:قابل‌فهم|adj|b544a168","pick":"wk_4412916679f7","reason":"Understandable is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8a436cca3664b11b","sense":"fa:قابک|noun|39d88b57","pick":"wk_4e5f4fd2ede1","reason":"Frame is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"3d05022bba8e2cfd","sense":"fa:قاتولیقه|noun|afc6df8b","pick":"wk_3e6b289f71ff","reason":"Catholic is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ebcd8725d3e5ccd1","sense":"fa:قاتی|adj|b67d3f23","pick":"wk_b1ba5c0d8595","reason":"Confused is a direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a66f22516d3e9aa2","sense":"fa:قاتی|adj|b746d792","pick":"wk_9dba79fe07ea","reason":"Mixed is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cce69f769c107ce5","sense":"fa:قاجار|noun|f5b91bf0","pick":"wk_b2a996c4c412","reason":"Qajar is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f64ef3da2ca86a31","sense":"fa:قاجاریه|name|f910094b","pick":"wk_deabaa308d33","reason":"Qajar is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"27287e5e8c8f0af5","sense":"fa:قادر|adj|47b02b05","pick":"wk_482597c06d59","reason":"Powerful is the direct translation of the Persian word.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5b69cf7b81e70f5f","sense":"fa:قادر|adj|7c5884c5","pick":"wn_00001740-a","reason":"Both mean having the ability or means to do something.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"71303ec2352fa5d9","sense":"fa:قادر|name|e4a452f8","pick":null,"reason":"No candidate matches the given Arabic male name.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4432789a8ea64c1b","sense":"fa:قارن|name|5f121cf9","pick":null,"reason":"No candidate matches the Persian given name Qarin.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"114eee8cd0b1ce7a","sense":"fa:قاره|noun|9ea1fa05","pick":"wk_7fda6a26d7b0","reason":"Both mean lamentation.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a566c54eaa3545d4","sense":"fa:قاره|noun|a05d478d","pick":"wk_ae0fb3e67e6a","reason":"Both mean a loud cry or shout.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"309a626d69496424","sense":"fa:قاره|noun|d1c79aa3","pick":"wk_471a1a140d8f","reason":"Both mean a shout.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c7342d42e7127be8","sense":"fa:قارچ‌کش|noun|4430f6e5","pick":"wd_Q193237","reason":"Both mean fungicide.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7188b1bd1c3731bd","sense":"fa:قاری|noun|24b55fe8","pick":"wk_11d6b2b71e18","reason":"Both mean a person who recites or reads works.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f7ea1dd4d497086c","sense":"fa:قاسم|name|212dbf8a","pick":"wk_08c379039c4c","reason":"Both represent the given name Qasim.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9556d8ef33d30b87","sense":"fa:قاصر|adj|a54d4f54","pick":"wk_78f68d184bd0","reason":"Both mean lacking in ability or coming short.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fd870b317d881dd2","sense":"fa:قانون‌گذاری|noun|364ec02b","pick":"wk_b0308ebd806e","reason":"Matches the act of legislating.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"cfb8e73220b72cf0","sense":"fa:قاووت|noun|f1482a75","pick":null,"reason":"No candidate accurately matches ghavoot.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2c8acbd2b546e5ff","sense":"fa:قاپو|noun|3c5b4927","pick":"wk_4c6029ebde8c","reason":"Gate refers to an opening or passage.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6c39595e7dcff961","sense":"fa:قبا کردن|verb|b01f15a7","pick":"wk_66bac65dee3b","reason":"To tear or rip open.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6f6bcac6cec82e82","sense":"fa:قبا|noun|c1466b1e","pick":null,"reason":"Quva is not among the main listed cities.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"29c1ee3b6ce7f87e","sense":"fa:قبادوقیه|name|73ea5076","pick":"wk_4b6e390bd49d","reason":"Cappadocia historical region.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"755e29e2c57bc119","sense":"fa:قبال|noun|d33bf9ce","pick":"wk_ca89d70ad8af","reason":"Reverse/facing side matches opposite side.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"412129884cd9b83e","sense":"fa:قبراق|adj|d4362077","pick":"wk_87d776a892e7","reason":"Vigorous matches physically strong and active.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8f89aae246f97312","sense":"fa:قبرس|name|fbd14652","pick":"wk_804035837a17","reason":"Cyprus island and country.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8f3ae2c7ba25a3d5","sense":"fa:قبض|noun|15fd758d","pick":"wk_618dde5cb544","reason":"Written acknowledgement matches receipt.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f81b1c17afcae47a","sense":"fa:قاطی|adj|8a0307d1","pick":"wk_9dba79fe07ea","reason":"Synonymous with mixed","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ee009f7c7e07b104","sense":"fa:قاغذ|noun|c36e42d2","pick":null,"reason":"No matching candidate for Persian variant spelling","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7d42e10672b5b228","sense":"fa:قالب‌بندی|noun|5b4cda60","pick":"wk_dd4238af45d1","reason":"Directly means formatting","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"02e5d2e21f8cf773","sense":"fa:قالیباف|name|5d2a11e7","pick":"wk_17d88462b279","reason":"Indicates a surname","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"26df63d076d6c0ea","sense":"fa:قالین|noun|7a4b6439","pick":null,"reason":"No matching spelling variant candidate","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"283163ecc39e0f83","sense":"fa:قانع|adj|340401a7","pick":"wk_8e7accec6a49","reason":"Persuasive and convincing","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"44f96a8a3cacf735","sense":"fa:قانون اساسی|noun|ef757395","pick":"wd_Q7755","reason":"Constitution principle","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e29276388d47644e","sense":"fa:قانون بقاء انرژی|noun|fb58f6cb","pick":"wk_553591e4e051","reason":"Conservation of energy","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"bb6d291f4f1369f5","sense":"fa:قانون گو|noun|a85ccce1","pick":null,"reason":"Specific legal officer not present","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b5b95bf066310ea7","sense":"fa:قانون گو|noun|b14b8dad","pick":null,"reason":"No exact matching legal explainer role","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"53b3f181395d0f94","sense":"fa:قبض|noun|589da845","pick":"wk_20f0f7f87c8e","reason":"Exact match for constipation.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c3ad49b726f3dbeb","sense":"fa:قبضه کردن|verb|1e7423ba","pick":"wk_83310d49f696","reason":"Matches monopolize.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8c6fba822252908c","sense":"fa:قبضه کردن|verb|a67bb8d9","pick":"wk_2a42ee9c3bd8","reason":"Matches take control of.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"63af20e01d454751","sense":"fa:قبضه|noun|304fac3e","pick":"wk_8e9188c7c550","reason":"Matches power to enforce rules.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"870d482621518ec1","sense":"fa:قبضه|noun|6b212374","pick":"wk_93764a9bc8a5","reason":"Matches hilt of a sword.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"977c944202dfd302","sense":"fa:قبضه|noun|b19b34c7","pick":"wn_13767350-n","reason":"Matches amount held in hand.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"31ed855e0c0b8f4c","sense":"fa:قبل|adj|dfb86865","pick":"wk_105ce3c47568","reason":"Matches prior.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7da4a4011d023a45","sense":"fa:قبلتین|name|155cad90","pick":"wk_2a4e064a5199","reason":"Matches qibla concept.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"488532a2ff752ff9","sense":"fa:قبله زرتشت|noun|b3a5b87b","pick":null,"reason":"No matching Zoroastrian qibla candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"93a47eb3071f670b","sense":"fa:قبه|name|57f26e0e","pick":null,"reason":"No matching Quba district candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a0e24d0c6b07da93","sense":"fa:قبه|name|876beb06","pick":null,"reason":"Quba is a city in Azerbaijan, none of the candidates match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5ea361f14c390dc1","sense":"fa:قبه‌یخ|noun|6aba3501","pick":null,"reason":"Ice rise is a specific geographical feature, no candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"95adae67d491a972","sense":"fa:قبیح|adj|5377f790","pick":"wk_61e88db1152d","reason":"Ugly translates the aesthetic sense.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"887b09203142d24d","sense":"fa:قبیح|adj|95f79256","pick":"wk_c3f5c05f6b0e","reason":"Obscene is a synonym.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2eb1b63e5c165c11","sense":"fa:قبیل|noun|a478a4b7","pick":"wk_147cdb49347d","reason":"Kind means sort or type.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"240a2d487f2cff3f","sense":"fa:قت|noun|1bec51a5","pick":"wk_9ef75afca4e2","reason":"Clover is another name for the plant.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1040fc198dbc83d6","sense":"fa:قحط|adj|d1d5bc14","pick":"wk_3e5afa250ecd","reason":"Scarce means in low supply.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"92a4489e1c53be97","sense":"fa:قحط|noun|bc3c9b33","pick":"wk_0de62a744596","reason":"Famine means an extreme shortage of food.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d483544f03b30860","sense":"fa:قدح|noun|846886d6","pick":"wk_c8ae65deea92","reason":"Calumny means disparagement or false accusation.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2816e28e0afcfd7e","sense":"fa:قدح|noun|91c03171","pick":"wk_73794e5b166d","reason":"Goblet is a drinking vessel.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
