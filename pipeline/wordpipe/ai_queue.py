@@ -69,6 +69,7 @@ class Report:
     items: list = field(default_factory=list)
     counts: dict = field(default_factory=dict)
     order: list = field(default_factory=list)      # (lane, job) in the order they had work
+    late: bool = False                             # an answer was still awaited when the run ended
 
 
 def _alive(models: list) -> bool:
@@ -87,6 +88,7 @@ def members(*pools: Reviewer | None) -> list[Reviewer]:
 def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, log: Callable[[str], None] = print, **review) -> Report:
     """Run both lanes until their work, their models or the time run out. `review` goes to ai_review.run."""
     started, rep = time.monotonic(), Report()
+    ai_review.begin_run()
     tout, mout, rout = s.out_dir / "translations", s.out_dir / "meanings", s.out_dir / "roots"
     counts: dict = {}
     items = ai_review.review_items(index, s.langs, counts=counts, out_dir=s.out_dir, **review) if not {"linking", "dictionary links"} <= s.skip else []
@@ -244,7 +246,8 @@ def work(models: Models, words: "Words", index: ai_review.Index, s: Settings, lo
         t.start()
     for t in threads:
         t.join(max(0.0, started + (s.max_minutes + LATE_MINUTES) * 60 - time.monotonic()) if s.max_minutes else None)
-    if any(t.is_alive() for t in threads):    # the answers it has are saved already; the one it waits for is asked again
+    if any(t.is_alive() for t in threads):    # the answers it has are saved already; the one it waits for may still come while the results are made
+        rep.late = True
         log(f"An answer was still awaited {LATE_MINUTES:g} minutes after the time was up; the run ends without it.")
     if broken:
         raise broken[0]
