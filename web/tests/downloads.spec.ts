@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 /** Each language downloads to the device when it is first used, and then works offline. */
@@ -60,14 +61,16 @@ for (const [name, off] of [
 	['refuses it', "FileSystemFileHandle.prototype.createWritable = () => Promise.reject(new DOMException('no', 'NotAllowedError'));"]
 ])
 	test(`a language downloads and stays where the browser’s usual way to write a file ${name}`, async ({ page, context }) => {
+		// The scripts that write files, from the build itself: a reload can take away an answer that is still being read.
+		const at = 'build/_app/immutable/';
+		const scripts = readdirSync(at, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.js') && readFileSync(at + f, 'utf8').includes('createWritable'));
+		expect(scripts.length).toBeGreaterThan(0);
 		let changed = 0;
-		await context.route(/\/_app\/immutable\/.*\.js$/, async (r) => {
-			const answer = await r.fetch();
-			const text = await answer.text();
-			if (!text.includes('createWritable')) return r.fulfill({ response: answer });
-			changed++;
-			await r.fulfill({ response: answer, body: off + text });
-		});
+		for (const f of scripts)
+			await context.route(`**/_app/immutable/${f.replaceAll('\\', '/')}`, (r) => {
+				changed++;
+				return r.fulfill({ contentType: 'text/javascript', body: off + readFileSync(at + f, 'utf8') });
+			});
 		await page.goto('/en/languages/');
 		await page.getByRole('checkbox', { name: /Persian/ }).check();
 		await expect(page.getByText(/All .* words on this device\./)).toBeVisible({ timeout: 25_000 });
