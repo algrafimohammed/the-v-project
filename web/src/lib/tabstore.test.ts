@@ -38,6 +38,7 @@ async function page(own: Record<string, string>) {
 	read('screen:canvas');
 	return { write, read, say };
 }
+const room = () => Object.entries(device).reduce((n, [k, v]) => n + k.length + v.length, 0);
 const canvas = (text: string) => JSON.stringify({ circles: [], extras: [{ kind: 'note', text }] });
 
 beforeEach(() => {
@@ -99,11 +100,59 @@ describe('each tab’s own canvas', () => {
 		const own = session();
 		const a = await page(own);
 		a.write('layout:canvas', canvas('mine'));
-		const room = () => Object.entries(device).reduce((n, [k, v]) => n + k.length + v.length, 0);
 		quota = room();
 		a.say('pagehide');
 		const again = await page(own);
 		expect(again.read('layout:canvas')).toBe(canvas('mine'));
+	});
+
+	it('is not lost, nor another tab’s, when there is no room for it on the way back', async () => {
+		for (const persisted of [true, false]) {
+			device = {};
+			quota = Infinity;
+			const own = session();
+			let a = await page(own);
+			a.write('layout:canvas', canvas('mine, a long note '.repeat(20)));
+			a.say('pagehide', { persisted });
+			const b = await page(session());
+			b.write('layout:canvas', canvas('of the new tab'));
+			quota = room() + 150;
+			const back = async () => {
+				if (persisted) a.say('pageshow', { persisted });
+				else a = await page(own);
+			};
+			await back();
+			expect(a.read('layout:canvas')).toBe(canvas('mine, a long note '.repeat(20)));
+			// Something small finds room: the note is still there, after a reload too.
+			a.write('screen:compare', '?w=a');
+			expect(a.read('layout:canvas')).toBe(canvas('mine, a long note '.repeat(20)));
+			a.say('pagehide', { persisted });
+			await back();
+			expect(a.read('layout:canvas')).toBe(canvas('mine, a long note '.repeat(20)));
+			expect(a.read('screen:compare')).toBe('?w=a');
+			expect(b.read('layout:canvas')).toBe(canvas('of the new tab'));
+			// Once there is room it is kept as any other.
+			quota = Infinity;
+			a.write('screen:compare', '?w=b');
+			expect(device[`tab:${own.tab}:layout:canvas`]).toBe(canvas('mine, a long note '.repeat(20)));
+			expect(own['tab-away']).toBeUndefined();
+		}
+	});
+
+	it('is as it was left after a reload, though the last change found no room', async () => {
+		const own = session();
+		const a = await page(own);
+		a.write('layout:canvas', canvas('mine'));
+		quota = room();
+		expect(a.write('layout:canvas', canvas('mine, with more in it'))).toBe(false);
+		expect(a.read('layout:canvas')).toBe(canvas('mine, with more in it'));
+		// A tab made as a copy of this one has it as well, and leaves this one its own.
+		const copy = await page({ ...own });
+		copy.write('layout:canvas', canvas('the copy, changed'));
+		expect(a.read('layout:canvas')).toBe(canvas('mine, with more in it'));
+		a.say('pagehide');
+		const again = await page(own);
+		expect(again.read('layout:canvas')).toBe(canvas('mine, with more in it'));
 	});
 
 	it('says when something could not be kept', async () => {

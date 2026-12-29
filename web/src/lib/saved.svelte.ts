@@ -6,6 +6,7 @@
 import type { Screen } from './board';
 import { nowIds } from './ids';
 import { onServer } from './settings-store';
+import type { ItemSettings } from './settings.svelte';
 import { keep } from './tabstore';
 
 export type SavedType = 'diagram' | 'canvas' | 'element' | 'etymology';
@@ -28,6 +29,8 @@ export interface SavedItem {
 	/** A note's text, or an etymology tree as the person left it. */
 	text?: string;
 	ety?: unknown;
+	/** The settings it was made with, which it opens with. Items saved before they were kept open with the person's own. */
+	settings?: ItemSettings;
 	/** A small picture of a diagram or canvas, for the grid on the Saved screen. */
 	preview?: SavedPreview;
 	at: string;
@@ -50,8 +53,8 @@ export const newId = () => `s${Date.now().toString(36)}${Math.random().toString(
 const MEMORY = 5;
 const after = (was: SavedItem | undefined) => (was ? [...(was.after ?? []), was.at].slice(-MEMORY) : undefined);
 
-/** What is in an item, whatever it is called and whenever it was saved. */
-export const contentOf = (x: SavedItem) => JSON.stringify([x.query, x.layout, x.text, x.ety]);
+/** What is in an item, its settings with it, whatever it is called and whenever it was saved. */
+export const contentOf = (x: SavedItem) => JSON.stringify([x.query, x.layout, x.text, x.ety, ...(x.settings ? [x.settings] : [])]);
 
 /** How long another tab's list may still have been written without knowing of a change made here, in ms. */
 const CROSSING = 1000;

@@ -50,7 +50,6 @@ export interface Extra {
 	recenter: string;
 	zoomLabel: string;
 	planeHelp2: string;
-	filterBy: string;
 	wordsForThisMeaning: string;
 	dictionaryCredit: string;
 	addToCanvas: string;
@@ -130,7 +129,6 @@ const en: Extra = {
 	zoomLabel: 'Zoom',
 	planeHelp2:
 		'Drag to move the canvas, scroll or pinch to zoom. Double-click an empty spot to add a word there. Drag a word by its head to move it; drop it on another circle to overlap them, or away to separate. Drag a circle’s edge to resize it.',
-	filterBy: 'Show only meanings with these tags',
 	wordsForThisMeaning: 'Words for this meaning in every language',
 	dictionaryCredit: 'From {a}',
 	addToCanvas: 'Add {a} to the compare canvas',
@@ -204,7 +202,6 @@ const ar: Extra = {
 	zoomLabel: 'التكبير',
 	planeHelp2:
 		'اسحب لتحريك المخطط، ومرّر أو اقرص للتكبير. انقر مرتين على مكان فارغ لتضيف كلمة فيه. اسحب الكلمة من رأسها لتحريكها؛ أفلتها على دائرة أخرى لتتداخلا، أو بعيدًا لتنفصلا. اسحب حافة الدائرة لتغيير حجمها.',
-	filterBy: 'اعرض فقط المعاني التي لها هذه الوسوم',
 	wordsForThisMeaning: 'كلمات هذا المعنى في كل اللغات',
 	dictionaryCredit: 'من {a}',
 	addToCanvas: 'أضف {a} إلى مخطط المقارنة',
@@ -279,7 +276,6 @@ const it: Extra = {
 	zoomLabel: 'Zoom',
 	planeHelp2:
 		'Trascina per spostare il piano, scorri o pizzica per lo zoom. Fai doppio clic in un punto vuoto per aggiungere lì una parola. Trascina una parola dalla testa per spostarla; lasciala su un altro cerchio per sovrapporli, o lontano per separarli. Trascina il bordo di un cerchio per ridimensionarlo.',
-	filterBy: 'Mostra solo i significati con queste etichette',
 	wordsForThisMeaning: 'Parole per questo significato in ogni lingua',
 	dictionaryCredit: 'Da {a}',
 	addToCanvas: 'Aggiungi {a} al diagramma di confronto',
@@ -354,7 +350,6 @@ const fa: Extra = {
 	zoomLabel: 'بزرگ‌نمایی',
 	planeHelp2:
 		'برای جابه‌جایی صفحه بکشید و برای بزرگ‌نمایی بچرخانید یا دو انگشتی کنید. روی جای خالی دوبار کلیک کنید تا واژه‌ای همان‌جا افزوده شود. واژه را از سرش بکشید تا جابه‌جا شود؛ روی دایرهٔ دیگری رها کنید تا هم‌پوشانی کنند، یا دور تا جدا شوند. لبهٔ دایره را بکشید تا اندازه‌اش عوض شود.',
-	filterBy: 'فقط معناهایی با این برچسب‌ها نشان داده شوند',
 	wordsForThisMeaning: 'واژه‌های این معنا در همهٔ زبان‌ها',
 	dictionaryCredit: 'از {a}',
 	addToCanvas: 'افزودن {a} به نمودار مقایسه',
