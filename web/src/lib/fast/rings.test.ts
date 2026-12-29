@@ -33,6 +33,9 @@ function item(q: R, i: number, plain: boolean): RingItem {
 	};
 }
 
+// 120 diagrams each: more than the usual five seconds on a slow machine.
+const LONG = 60_000;
+
 describe('places found by WebAssembly', () => {
 	it('is made from rings.c as it is now (npm run rings)', () => {
 		const now = createHash('sha256').update(readFileSync(new URL('./rings.c', import.meta.url), 'utf8').replaceAll('\r\n', '\n')).digest('hex');
@@ -55,7 +58,7 @@ describe('places found by WebAssembly', () => {
 			else expect(here.placed.some((p) => p.tight) || here.s === 0.22).toBe(true);
 			expect(ringLayout(region, items).placed).toHaveLength(items.length);
 		}
-	});
+	}, LONG);
 
 	it('are those the page finds without it, in the smallest circle that holds them', () => {
 		const q = random(11);
@@ -70,5 +73,5 @@ describe('places found by WebAssembly', () => {
 			expect(got).toEqual(solveAround(items, middle, head, 10, start));
 			expect(ringsAround(items, middle, head, 10, 60)).toEqual(got);
 		}
-	});
+	}, LONG);
 });
