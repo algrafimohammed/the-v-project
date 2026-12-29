@@ -9,7 +9,7 @@
 	 * Advanced options the person put on the screen, as toggles, with a hint when one is added.
 	 * Pointing at one shows an x that takes it off; holding one lets it be dragged to another place.
 	 */
-	let { locale }: { locale: Locale } = $props();
+	let { locale, raised = false }: { locale: Locale; /** On a phone, a saved item's own bar sits right above: the hint goes over it. */ raised?: boolean } = $props();
 	const m = $derived(t(locale));
 	const dir = $derived(LOCALE_DIR[locale]);
 	// Each option's name has the option's own key in the messages.
@@ -67,8 +67,8 @@
 	function keys(o: QuickOption, ev: KeyboardEvent) {
 		if (ev.shiftKey && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
 			ev.preventDefault();
-			settings.moveQuick(o, settings.quick.indexOf(o) + (ev.key === 'ArrowRight' ? 1 : -1));
-			notice = fill(m.quickMoved, { a: label[o], n: num(locale, settings.quick.indexOf(o) + 1) });
+			settings.moveQuick(o, settings.onScreen.indexOf(o) + (ev.key === 'ArrowRight' ? 1 : -1));
+			notice = fill(m.quickMoved, { a: label[o], n: num(locale, settings.onScreen.indexOf(o) + 1) });
 			const el = ev.currentTarget as HTMLElement;
 			requestAnimationFrame(() => el.focus());
 		} else if (ev.key === 'Delete' || ev.key === 'Backspace') {
@@ -77,15 +77,16 @@
 		}
 	}
 	function takeOff(o: QuickOption) {
-		const i = settings.quick.indexOf(o);
+		const i = settings.onScreen.indexOf(o);
 		settings.setQuick(o, false);
 		// By name: the one taken off is still in the row while it fades. With none left, the canvas.
-		const next = settings.quick[Math.min(i, settings.quick.length - 1)];
+		const next = settings.onScreen[Math.min(i, settings.onScreen.length - 1)];
 		requestAnimationFrame(() => (next ? row?.querySelector<HTMLElement>(`[data-opt="${next}"] .ctl`) : document.querySelector<HTMLElement>('.plane'))?.focus({ preventScroll: true }));
 	}
 	// The hint goes at the first click anywhere, the option itself included: no need to press Got it.
 	function dismiss() {
 		if (settings.justAdded) settings.justAdded = null;
+		settings.itemNote = false;
 	}
 </script>
 
@@ -93,16 +94,22 @@
      It goes on release, not on press: the buttons below it move up when it goes, and a press must land where it started. -->
 <svelte:window onpointermove={move} onpointercancel={stop} onpointerup={(ev) => (stop(), !(ev.target as Element).closest?.('dialog') && dismiss())} />
 
-{#if settings.quick.length}
-	<div class="quick-wrap" data-no-pan>
+{#if settings.onScreen.length}
+	<div class="quick-wrap" class:raised data-no-pan>
 		{#if settings.justAdded && settings.quick.includes(settings.justAdded)}
 			<p class="quick-hint" role="status" {dir} transition:pop={{ from: 'bottom' }}>
 				<span>{fill(m.addedHint, { a: label[settings.justAdded] })}</span>
 				<button type="button" class="btn" onclick={() => (settings.justAdded = null)}>{m.gotIt}</button>
 			</p>
+		{:else if settings.itemNote}
+			<!-- A saved item with settings of its own was opened. -->
+			<p class="quick-hint" role="status" {dir} transition:pop={{ from: 'bottom' }}>
+				<span>{m.itemSettings}</span>
+				<button type="button" class="btn" onclick={() => (settings.itemNote = false)}>{m.gotIt}</button>
+			</p>
 		{/if}
 		<div class="cluster quick" role="group" aria-label={m.quickGroup} dir="ltr" bind:this={row}>
-			{#each settings.quick as o (o)}
+			{#each settings.onScreen as o (o)}
 				<span class="q-item" class:held={held === o} data-opt={o} animate:flip={{ duration: ms(180) }} transition:pop={{ from: 'center' }}>
 				<button
 					type="button"
@@ -117,10 +124,11 @@
 					type="button"
 					class="ctl icon sm q-btn"
 					class:named={words(o)}
+					class:differs={settings.differs(o)}
 					aria-pressed={settings[o]}
 					aria-label={label[o]}
-					aria-describedby="quick-keys"
-					title={label[o]}
+					aria-describedby={settings.differs(o) ? 'quick-differs quick-keys' : 'quick-keys'}
+					title={settings.differs(o) ? `${label[o]} (${m.itemDiffers})` : label[o]}
 					onpointerdown={(ev) => down(o, ev)}
 					onkeydown={(ev) => keys(o, ev)}
 					oncontextmenu={(ev) => wasHeld && ev.preventDefault()}
@@ -159,11 +167,6 @@
 							<circle cx="5" cy="12" r="2.5" fill="currentColor" /><circle cx="19" cy="6" r="2.5" fill="currentColor" /><circle cx="19" cy="18" r="2.5" fill="currentColor" />
 							<path d="M7 11l9.5-4.5M7 13l9.5 4.5" stroke="currentColor" stroke-width="1.8" />
 						</svg>
-					{:else if o === 'markHelp'}
-						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-							<circle cx="8" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
-							<path d="M10 4h10v7h-6l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
 					{:else if o === 'edgePointers'}
 						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 							<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -197,6 +200,7 @@
 				</span>
 			{/each}
 		</div>
+		<p id="quick-differs" class="sr-only">{m.itemDiffers}</p>
 		<p id="quick-keys" class="sr-only">{m.quickKeys}</p>
 		<p class="sr-only" role="status">{notice}</p>
 	</div>
@@ -254,13 +258,25 @@
 		border-radius: 2px;
 		background: currentColor;
 	}
+	/* The open item has it otherwise than the person does. */
+	.q-btn.differs::before {
+		content: '';
+		position: absolute;
+		top: 4px;
+		right: 4px;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
 	.q-name {
 		font-size: 0.82rem;
 		white-space: nowrap;
 	}
 	.q-x {
+		/* All of it above the option and the row's edge. */
 		position: absolute;
-		top: -15px;
+		bottom: calc(100% + 7px);
 		left: 50%;
 		z-index: 3;
 		display: grid;
@@ -277,20 +293,25 @@
 		opacity: 0;
 		scale: 0.6;
 		pointer-events: none;
-		transition: opacity 0.12s, scale 0.12s;
+		transition: opacity 0.12s, scale 0.12s, pointer-events 0s;
 	}
 	/* It reaches down to the option, so the pointer keeps it while it moves up to it. */
 	.q-x::after {
 		content: '';
 		position: absolute;
-		inset: -4px -6px -6px;
+		inset: -4px -6px -9px;
 	}
+	/* Only once the pointer rests on the option: passing over the row, or pressing an option, shows none. */
 	.q-item:hover .q-x,
-	.q-item:focus-within .q-x,
+	.q-item:has(:focus-visible) .q-x,
 	.q-item.held .q-x {
 		opacity: 1;
 		scale: 1;
 		pointer-events: auto;
+		transition-delay: 0.3s;
+	}
+	.q-item.held .q-x {
+		transition-delay: 0s;
 	}
 	.q-x:hover {
 		border-color: var(--danger, #e5484d);
@@ -315,5 +336,13 @@
 		box-shadow: 0 6px 20px var(--shadow);
 		font-size: 0.9rem;
 		line-height: 1.4;
+	}
+	.quick-hint .btn {
+		flex: none;
+	}
+	@media (max-width: 640px) {
+		.raised .quick-hint {
+			margin-block-end: 3.6rem;
+		}
 	}
 </style>
