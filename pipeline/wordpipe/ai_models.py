@@ -231,8 +231,11 @@ def _post(url: str, headers: dict, body: dict, timeout: int = 120) -> tuple[int,
             raw = _read(r, until).decode("utf-8", "replace")
             status = r.status
     except urllib.error.HTTPError as e:
-        raw = e.read().decode("utf-8", "replace")
         status = e.code
+        try:
+            raw = _read(e, until).decode("utf-8", "replace")
+        except OSError:                 # its text never came, or too slowly: the number says enough
+            raw = ""
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise ReviewError(f"network error: {e.__class__.__name__}") from None
     try:
@@ -1136,7 +1139,7 @@ def second_checkers(env=os.environ, neuron_budget: float = 9000, max_requests: i
     for name, cap in parse_checkers(env.get("SECOND_CHECKERS", "")):
         if name not in built:
             built[name] = _build(name, env, cap or max_requests, neuron_budget)
-        members += built[name]
+        members += [m for m in built[name] if not _limited(m, "translations_only")]      # whatever the order names
     return members
 
 
@@ -1157,12 +1160,17 @@ def translation_checkers(env=os.environ, built: dict | None = None, neuron_budge
     return out
 
 
+def _limited(checker: Reviewer, limit: str) -> bool:
+    """Does this checker have this limit? One with a cap on its share has the limits of the checker inside."""
+    return getattr(getattr(checker, "inner", checker), limit, False)
+
+
 def _without(checker: Reviewer | None, limit: str) -> Reviewer | None:
     """This pool without the members that have this limit."""
     if checker is None:
         return None
     members = getattr(checker, "members", [checker])
-    able = [m for m in members if not getattr(m, limit, False)]
+    able = [m for m in members if not _limited(m, limit)]
     return checker if len(able) == len(members) else _pool(able, rotate=True)
 
 

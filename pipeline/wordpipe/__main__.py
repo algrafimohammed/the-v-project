@@ -466,36 +466,49 @@ def _ai_review(a) -> int:
     settings = ai_queue.Settings(a.langs, out, max_minutes=a.max_minutes, batch=a.batch, batch_second=a.batch_second, check_batch=a.check_batch,
                                  translate_batch=a.translate_batch, limit=a.limit, translate_limit=a.translate_limit, check_limit=a.check_limit,
                                  second_opinion_on_none=a.second_opinion_on_none, skip=frozenset(skip), check_translations=not a.skip_translation_check)
-    try:
-        res = ai_queue.work(models, words, index, settings)
-    finally:                          # a run that breaks off has used its share of the day too
+
+    def save_usage() -> None:
         if not a.mock:
             for m in _workers_ai(workers, tcheck):
                 ai_review.save_usage(m.neurons(), out)
-    lines = ["In this run:"] + [f"  - {job} of Arabic words: switched off by the repository variable AI_{job.upper()}"
-                                for job in ("roots", "meanings") if job in skip and not a.only]
-    for lane, job in res.order:
-        n = res.did[lane, job]
-        extra = f" ({res.did['rejected', job]:,} rejected, {res.did['mended', job]:,} mended)" if lane == "check" and "translations" in job else ""
-        lines.append(f"  - {job}: {'proposed' if lane == 'propose' else 'checked'} {n:,}{extra}")
-    for u in ai_models.usage_by_model([m for m, _ in models.proposers] + ai_queue.members(workers, tcheck)):
-        lines.append(f"{u['model']}: {u['requests']} requests, {u['failed']} failed, {u['input_tokens']:,} tokens in, {u['output_tokens']:,} out"
-                     + (f"; stopped: {u['stopped']}" if u.get("stopped") else ""))
-    if words.top:
-        tout = out / "translations"
-        ai_translate.write_held(tout)
-        lines += ai_translate.write_quality(tout)
-        lines.append(ai_translate.summary(ai_translate.write_meta(words.top, tout, words.rest)))
-        lines.append(ai_roots.summary(ai_roots.write_meta(out / "roots", words.rootless)))
-        lines.append(ai_meanings.summary(ai_meanings.write_meta(out / "meanings", words.unmeaned)))
-    if a.show_votes and res.asked_keys:
-        lines.append("")
-        lines.append(ai_review.vote_table(list(res.asked_keys), res.items, index, out))
-        lines.append("")
-    if not a.no_decide:
-        same = set(a.langs) == set(LANGS) and not a.skip_checks
-        meta = ai_review.decide(out_dir=out, index=index, prepared=(res.items, res.counts) if same and res.items else None)
-        lines.append(ai_review.summary(meta))
+    try:
+        res = ai_queue.work(models, words, index, settings)
+    finally:                          # a run that breaks off has used its share of the day too
+        save_usage()
+
+    def results() -> list[str]:
+        lines = ["In this run:"] + [f"  - {job} of Arabic words: switched off by the repository variable AI_{job.upper()}"
+                                    for job in ("roots", "meanings") if job in skip and not a.only]
+        for lane, job in res.order:
+            n = res.did[lane, job]
+            extra = f" ({res.did['rejected', job]:,} rejected, {res.did['mended', job]:,} mended)" if lane == "check" and "translations" in job else ""
+            lines.append(f"  - {job}: {'proposed' if lane == 'propose' else 'checked'} {n:,}{extra}")
+        for u in ai_models.usage_by_model([m for m, _ in models.proposers] + ai_queue.members(workers, tcheck)):
+            lines.append(f"{u['model']}: {u['requests']} requests, {u['failed']} failed, {u['input_tokens']:,} tokens in, {u['output_tokens']:,} out"
+                         + (f"; stopped: {u['stopped']}" if u.get("stopped") else ""))
+        if words.top:
+            tout = out / "translations"
+            ai_translate.write_held(tout)
+            lines += ai_translate.write_quality(tout)
+            lines.append(ai_translate.summary(ai_translate.write_meta(words.top, tout, words.rest)))
+            lines.append(ai_roots.summary(ai_roots.write_meta(out / "roots", words.rootless)))
+            lines.append(ai_meanings.summary(ai_meanings.write_meta(out / "meanings", words.unmeaned)))
+        if a.show_votes and res.asked_keys:
+            lines.append("")
+            lines.append(ai_review.vote_table(list(res.asked_keys), res.items, index, out))
+            lines.append("")
+        if not a.no_decide:
+            same = set(a.langs) == set(LANGS) and not a.skip_checks
+            meta = ai_review.decide(out_dir=out, index=index, prepared=(res.items, res.counts) if same and res.items else None)
+            lines.append(ai_review.summary(meta))
+        return lines
+
+    had = ai_review.added()
+    lines = results()
+    if res.late:                      # an answer that came while the results were made counts in them, and in the day's use
+        if ai_review.end_run() != had:
+            lines = results()
+        save_usage()
     text = "\n".join(lines)
     print(text)
     step = os.environ.get("GITHUB_STEP_SUMMARY")
