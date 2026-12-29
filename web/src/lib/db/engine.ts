@@ -1,245 +1,276 @@
 /// <reference lib="webworker" />
 /**
- * SQLite (WASM) over the languages' databases, for the one tab that has them open (worker.ts decides
- * which). They are kept in the origin private file system through the opfs-sahpool VFS, which needs no
- * special server headers but lets only one page at a time have the files. Where it can't start, a
- * language's core pack is kept in memory instead and the rest comes from the small per-word files.
+ * The languages' word files (store.js), for the one tab that answers for all (worker.ts decides which).
+ * They are kept in the origin private file system, each written once and never changed, and a language's
+ * are read into memory, still packed, when something of it is asked for. Where the browser can't keep
+ * files, a language's common words are in memory alone and the rest comes from the small per-word files.
+ *
+ * A device that has databases from an older version of the app goes on reading them (legacy.ts), until the
+ * word files that replace them are down.
  */
-import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
-// The package doesn't name this file for others to import, so it is given by its place.
-import wasmUrl from '../../../node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?url';
-import { FILES_AT, POOL, type Installed, type Kind, type News, type State } from './protocol';
+import { FILES_AT, WORDS_AT, type FileInfo, type Installed, type Kind, type News, type State } from './protocol';
+import { countMeanings, Lookup } from './lookup';
 import { part } from './part';
-import { unpacked } from './unpack';
-import { conceptIds, concepts, entries, prepare, search, searchConcepts } from './queries';
+import { Meanings, Pack, whole, Words } from './store.js';
 
-type Sqlite3 = Awaited<ReturnType<typeof sqlite3InitModule>>;
-type DB = InstanceType<Sqlite3['oo1']['DB']>;
-type Pool = Awaited<ReturnType<Sqlite3['installOpfsSAHPoolVfs']>>;
-type Part = { name: string; bytes: number };
+type Legacy = typeof import('./legacy');
+type Reader = NonNullable<ReturnType<Legacy['reader']>>;
+/** A language's words as they can be read, and what they are. */
+interface Language {
+	kind: Kind;
+	version: string;
+	/** The word file, and the files of shared meanings it needs. */
+	files: string[];
+	reads?: Promise<Lookup | null>;
+}
 
-let sqlite3: Sqlite3 | null = null;
-let pool: Pool | null = null;
-const open = new Map<string, { db: DB; kind: Kind; version: string; file: string }>();
-/** Files being downloaded into: listed by the pool, but not databases yet. */
-const importing = new Set<string>();
+let dir: FileSystemDirectoryHandle | null = null;
 /** Told of downloads and changes, for every tab. */
 let tell: (news: News) => void = () => {};
+/** The word files that are here, whole. */
+const files = new Set<string>();
+/** Those that are only in memory. */
+const held = new Map<string, Uint8Array>();
+const languages = new Map<string, Language>();
+/** The files of shared meanings that are open: languages read the same one. */
+const shared = new Map<string, Promise<Meanings>>();
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+let legacy: Legacy | null = null;
+let code: Promise<Legacy> | null = null;
+/** The languages in databases of an older version of the app. */
+let old: Installed = {};
 
-let code: Promise<WebAssembly.Module> | null = null;
+/** "<language>-<core or full>-<version>", and for a whole language which files of shared meanings it needs; or one of those. */
+const NAME = /^([a-z]{2})-(core|full)-([0-9a-f]+)((?:-[a-z]{2}\.[0-9a-f]+)*)$/;
+const SHARED = /^[a-z]{2}\.[0-9a-f]+$/;
+const parse = (name: string) => {
+	const m = NAME.exec(name);
+	return m && { lang: m[1], kind: m[2] as Kind, version: m[3], files: [name, ...m[4].split('-').slice(1)] };
+};
+
+async function folder(path: string[], create = false): Promise<FileSystemDirectoryHandle | null> {
+	let at = await navigator.storage.getDirectory();
+	try {
+		for (const name of path) at = await at.getDirectoryHandle(name, { create });
+		return at;
+	} catch (e) {
+		if ((e as DOMException).name === 'NotFoundError') return null;
+		throw e;
+	}
+}
+const inside = (d: FileSystemDirectoryHandle) => (d as unknown as { values(): AsyncIterable<FileSystemHandle> }).values();
+
+/** Whether an older version of the app left databases here. The first bytes of each of its files say which it is, if any. */
+async function hasOld(): Promise<boolean> {
+	const at = await folder(FILES_AT).catch(() => null);
+	if (!at) return false;
+	try {
+		for await (const h of inside(at)) {
+			if (h.kind !== 'file') continue;
+			if (/^\/[a-z]{2}-(?:core|full)-/.test(await (await (h as FileSystemFileHandle).getFile()).slice(0, 64).text())) return true;
+		}
+	} catch {
+		// Another page has them open.
+		return true;
+	}
+	return false;
+}
+
 /**
- * Reads SQLite's code without starting it. A tab that may have to take over does this while it can: when
- * the time comes there may be no connection, and the browser needn't have kept the file.
+ * Reads the code that opens an older version's databases, where there are some. A tab that may have to take
+ * over does this while it can: when the time comes there may be no connection.
  */
-export function ready(): Promise<WebAssembly.Module> {
-	code ??= fetch(wasmUrl)
-		.then((r) => {
-			if (!r.ok) throw new Error(`SQLite: HTTP ${r.status}`);
-			return r.arrayBuffer();
-		})
-		.then((b) => WebAssembly.compile(b));
+export async function ready(): Promise<void> {
+	if (!(await hasOld().catch(() => false))) return;
+	code ??= import('./legacy').then(async (l) => (await l.ready(), l));
 	code.catch(() => (code = null));
-	return code;
+	await code;
 }
 
 export async function start(onnews: (news: News) => void) {
 	tell = onnews;
-	if (sqlite3) return;
-	const module = await ready();
-	sqlite3 = await new Promise<Sqlite3>((resolve, reject) => {
-		const instantiateWasm = (imports: WebAssembly.Imports, done: (i: WebAssembly.Instance) => void) => {
-			WebAssembly.instantiate(module, imports).then(done, reject);
-			return {};
-		};
-		// (The option is in the library, not in its types.)
-		(sqlite3InitModule as (o: object) => ReturnType<typeof sqlite3InitModule>)({ instantiateWasm }).then(resolve, reject);
-	});
+}
+
+/** Looks at what is on the device. A file cut short by a crash goes. */
+async function look(at: FileSystemDirectoryHandle) {
+	const all: FileSystemFileHandle[] = [];
+	for await (const h of inside(at)) if (h.kind === 'file') all.push(h as FileSystemFileHandle);
+	await Promise.all(
+		all.map(async (h) => {
+			const f = await h.getFile();
+			if ((NAME.test(h.name) || SHARED.test(h.name)) && whole(new Uint8Array(await f.slice(0, 16).arrayBuffer()), f.size)) files.add(h.name);
+			else await at.removeEntry(h.name).catch(() => {});
+		})
+	);
+	choose();
+}
+
+/** The best file of each language: a whole one before the common words, if the meanings it needs are here. */
+function choose() {
+	for (const name of files) {
+		const p = parse(name);
+		if (!p || !p.files.every((f) => files.has(f))) continue;
+		const cur = languages.get(p.lang);
+		if (!cur || (p.kind === 'full' && cur.kind === 'core')) languages.set(p.lang, p);
+	}
 }
 
 /**
- * Whether the files are free to open, by opening and closing one. Asking the VFS itself each time would
- * register it again and write an error to the console. Throws where the browser can't keep files at all.
- */
-async function filesFree(): Promise<boolean> {
-	let dir = await navigator.storage.getDirectory();
-	try {
-		for (const name of FILES_AT) dir = await dir.getDirectoryHandle(name);
-	} catch (e) {
-		if ((e as DOMException).name === 'NotFoundError') return true;
-		throw e;
-	}
-	for await (const h of (dir as unknown as { values(): AsyncIterable<FileSystemHandle> }).values()) {
-		if (h.kind !== 'file') continue;
-		try {
-			(await (h as FileSystemFileHandle).createSyncAccessHandle()).close();
-			return true;
-		} catch {
-			return false;
-		}
-	}
-	return true;
-}
-
-/**
- * Opens the files, waiting up to `patience` for another page to let go of them: one that has just
- * closed may take a moment, and a tab with an older version of the app keeps them until it closes.
- * "never" means that this browser can't keep them.
+ * Finds the files. An older version's databases can be in use by a tab that still runs it: they are waited
+ * for up to `patience`, and then "busy" says that they may be had later. "never" means that this browser can't keep files.
  */
 export async function openFiles(patience: number): Promise<'open' | 'busy' | 'never'> {
-	if (pool) return 'open';
-	const until = Date.now() + patience;
-	for (let wait = 25; ; wait = Math.min(wait * 2, 400)) {
+	if (!dir) {
 		try {
-			if (await filesFree()) {
-				// (forceReinitIfPreviouslyFailed is in the library, not yet in its types.)
-				const options = { name: POOL, initialCapacity: 12, forceReinitIfPreviouslyFailed: true };
-				const p = await sqlite3!.installOpfsSAHPoolVfs(options);
-				if (p.isPaused()) await p.unpauseVfs();
-				try {
-					await p.reserveMinimumCapacity(16);
-				} catch (e) {
-					// It holds the files already: let go, or this tab would find them taken by itself from now on.
-					p.pauseVfs();
-					throw e;
-				}
-				// What was only in memory until now gives way to what is on the device.
-				closeAll();
-				pool = p;
-			}
-		} catch (e) {
-			const text = e instanceof Error ? e.message : String(e);
-			if (/Missing required OPFS/.test(text) || typeof navigator.storage?.getDirectory !== 'function') return 'never';
+			dir = await folder([WORDS_AT], true);
+			// What was only in memory until now gives way to what is on the device.
+			closeAll();
+			await look(dir!);
+		} catch {
+			dir = null;
+			return 'never';
 		}
-		if (pool) {
-			// The databases too, before anyone is answered: a search that waited for this may be next.
-			installed();
-			return 'open';
-		}
-		if (Date.now() + wait > until) return 'busy';
-		await sleep(wait);
 	}
+	if (legacy || !(await hasOld())) {
+		if (!legacy) void clear();
+		return 'open';
+	}
+	code ??= import('./legacy').then(async (l) => (await l.ready(), l));
+	const l = await code.catch(() => ((code = null), null));
+	// Without the code (no connection, and it wasn't kept) the word files are all there is.
+	if (!l) return 'open';
+	const got = await l.openFiles(patience);
+	if (got !== 'open') return got === 'busy' ? 'busy' : 'open';
+	legacy = l;
+	old = l.installed();
+	for (const lang of Object.keys(old)) if (languages.get(lang)?.kind === 'full') await dropOld(lang);
+	return 'open';
+}
+
+async function dropOld(lang: string) {
+	if (!old[lang]) return;
+	delete old[lang];
+	await legacy?.remove(lang);
+	if (Object.keys(old).length) return;
+	legacy = null;
+	await clear();
+}
+/** The older version's place goes, once nothing in it is needed. Another page may still have it open: then it stays until the next time. */
+async function clear() {
+	const root = await navigator.storage.getDirectory();
+	await root.removeEntry(FILES_AT[0], { recursive: true }).catch(() => {});
 }
 
 export function closeAll() {
-	for (const o of open.values()) o.db.close();
-	open.clear();
+	languages.clear();
+	shared.clear();
+	files.clear();
+	held.clear();
 }
 
-export const state = (): State => ({ opfs: !!pool, installed: installed() });
+/** Whether an older version's database is still the best there is of a language. */
+const byOld = (lang: string) => !!old[lang] && (!languages.has(lang) || (old[lang][0].kind === 'full' && languages.get(lang)!.kind === 'core'));
 
-/** How many different meanings the open dictionaries hold; worked out once for each set of them. */
-let counted: { key: string; n: number } | null = null;
-function countConcepts(): number {
-	const key = [...open].map(([lang, o]) => `${lang}:${o.kind}:${o.version}`).join();
-	if (counted?.key !== key) {
-		const all = new Set<string>();
-		for (const { db } of open.values()) for (const id of conceptIds(db)) all.add(id);
-		counted = { key, n: all.size };
-	}
-	return counted.n;
+export function state(): State {
+	return { opfs: !!dir, installed: installed() };
 }
-
-/** Throws when the database holds another version, or isn't whole. */
-function checkVersion(db: DB, version: string) {
-	const meta: Record<string, string> = {};
-	for (const r of db.selectArrays('SELECT k, v FROM meta') as [string, string][]) meta[r[0]] = r[1];
-	if (meta.version !== version && meta.of !== version) throw new Error(`expected version ${version}, got ${meta.version}`);
-}
-
-/** Opens one of the pool's files and checks it: a download cut short leaves a file SQLite calls malformed. */
-function openFile(file: string, version: string): DB {
-	const db = prepare(new pool!.OpfsSAHPoolDb(file) as unknown as DB);
-	try {
-		checkVersion(db, version);
-		return db;
-	} catch (e) {
-		db.close();
-		throw e;
-	}
-}
-
-function parseName(file: string): { lang: string; kind: Kind; version: string } | null {
-	const m = /^\/([a-z]{2})-(core|full)-([0-9a-f]+)\.db$/.exec(file);
-	return m ? { lang: m[1], kind: m[2] as Kind, version: m[3] } : null;
-}
-
-/** What is on the device, opening the best database of each language (full before core). */
 function installed(): Installed {
 	const out: Installed = {};
-	if (!pool) {
-		for (const [lang, o] of open) out[lang] = [{ kind: o.kind, version: o.version, memory: true }];
-		return out;
-	}
-	const files = pool
-		.getFileNames()
-		.filter((f) => !importing.has(f))
-		.map((f) => ({ f, p: parseName(f) }))
-		.filter((x) => x.p);
-	for (const { f, p } of files) (out[p!.lang] ??= []).push({ kind: p!.kind, version: p!.version, file: f });
-	for (const [lang, list] of Object.entries(out)) {
-		list.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'full' ? -1 : 1));
-		while (list.length) {
-			const best = list[0];
-			const cur = open.get(lang);
-			if (cur?.file === best.file) break;
-			try {
-				const db = openFile(best.file!, best.version);
-				cur?.db.close();
-				open.set(lang, { db, kind: best.kind, version: best.version, file: best.file! });
-				break;
-			} catch {
-				// Not a whole database: it goes, and the next best one serves.
-				pool.unlink(best.file!);
-				list.shift();
-			}
-		}
-		if (!list.length) delete out[lang];
-	}
+	for (const [lang, l] of languages) out[lang] = [{ kind: l.kind, version: l.version, ...(held.has(l.files[0]) ? { memory: true } : { file: l.files[0] }) }];
+	for (const lang of Object.keys(old)) if (byOld(lang)) out[lang] = old[lang].map((x) => ({ ...x, old: true }));
+	out[SHARED_KEY] = [...files].filter((f) => SHARED.test(f)).map((file) => ({ kind: 'full', version: file, file }));
 	return out;
 }
+const SHARED_KEY = 'shared';
 
-/** The parts as one stream of the database's bytes, unpacked unless the server already did. */
-async function bytes(base: string, parts: Part[], progress: (n: number) => void) {
-	let loaded = 0;
-	async function* all() {
-		for (const p of parts)
-			for await (const value of part(base + p.name, p.bytes, loaded > 0)) {
-				loaded += value.byteLength;
-				progress(loaded);
-				yield value;
-			}
-	}
-	const source = all();
-	// Read as fast as it is unpacked and written, no faster: the rest needn't wait in memory.
-	const raw = new ReadableStream<Uint8Array>({
-		async pull(ctrl) {
-			const { done, value } = await source.next();
-			if (done) ctrl.close();
-			else ctrl.enqueue(value);
+const read = async (name: string) => held.get(name) ?? new Uint8Array(await (await (await dir!.getFileHandle(name)).getFile()).arrayBuffer());
+
+/** The words of a language, open. A file that can't be read goes, and the language counts as not downloaded. */
+function reads(lang: string): Promise<Lookup | null> {
+	const l = languages.get(lang);
+	if (!l) return Promise.resolve(null);
+	return (l.reads ??= (async () => {
+		try {
+			const [pack, ...others] = await Promise.all([
+				read(l.files[0]).then((b) => Pack.open(b)),
+				...l.files.slice(1).map((name) => {
+					let s = shared.get(name);
+					if (!s) {
+						shared.set(name, (s = read(name).then(async (b) => new Meanings(await Pack.open(b)))));
+						s.catch(() => shared.delete(name));
+					}
+					return s;
+				})
+			]);
+			return new Lookup(new Words(pack, others));
+		} catch (e) {
+			console.warn(`The words of ${lang} could not be read:`, e);
+			if (languages.get(lang) !== l) return reads(lang);
+			languages.delete(lang);
+			await Promise.all(l.files.map(drop));
+			choose();
+			tell({ type: 'state', ...state() });
+			return reads(lang);
 		}
-	});
-	return unpacked(raw);
+	})());
+}
+async function reader(lang: string): Promise<Reader | Lookup | null> {
+	return (byOld(lang) && legacy?.reader(lang)) || (await reads(lang));
 }
 
-/** The smallest bytes the pool accepts as a database (its header and one 512-byte page). */
-function placeholder(): Uint8Array {
-	const b = new Uint8Array(512);
-	b.set(new TextEncoder().encode('SQLite format 3\0'));
-	b[16] = 2; // page size 512
-	b[17] = 0;
-	return b;
+async function drop(name: string) {
+	files.delete(name);
+	held.delete(name);
+	shared.delete(name);
+	await dir?.removeEntry(name).catch(() => {});
 }
 
-/** A database held in memory, given back when it is closed. */
-function inMemory(data: Uint8Array): DB {
-	const { capi, wasm, oo1 } = sqlite3!;
-	const p = wasm.allocFromTypedArray(data);
-	const db = new oo1.DB();
-	const flags = capi.SQLITE_DESERIALIZE_FREEONCLOSE | capi.SQLITE_DESERIALIZE_READONLY;
-	db.checkRc(capi.sqlite3_deserialize(db.pointer!, 'main', p, data.byteLength, data.byteLength, flags));
-	return db;
+/**
+ * Writes a file the way Chrome counts right: what goes through an access handle it forgets when it is closed, and
+ * once such a file is removed it takes the site to use 4 GB. False where the browser hasn't got this way, or refuses it.
+ */
+async function putWhole(h: FileSystemFileHandle, bytes: Uint8Array): Promise<boolean> {
+	if (!h.createWritable) return false;
+	try {
+		const to = await h.createWritable();
+		await to.write(bytes as Uint8Array<ArrayBuffer>);
+		await to.close();
+		return true;
+	} catch (e) {
+		if ((e as DOMException).name === 'QuotaExceededError') throw e;
+		return false;
+	}
+}
+
+/**
+ * Writes a file so that it counts only once all of it is there: the browser puts it in place when it is
+ * closed, or, where it can't (Safari before 26), the first bytes, which say what it is, come last.
+ */
+async function keep(name: string, bytes: Uint8Array) {
+	if (!dir) {
+		held.set(name, bytes);
+		files.add(name);
+		return;
+	}
+	const h = await dir.getFileHandle(name, { create: true });
+	try {
+		if (!(await putWhole(h, bytes))) {
+			const to = await h.createSyncAccessHandle();
+			try {
+				to.truncate(0);
+				if (to.write(bytes.subarray(16), { at: 16 }) !== bytes.length - 16) throw new Error('no room on the device');
+				to.flush();
+				to.write(bytes.subarray(0, 16), { at: 0 });
+				to.flush();
+			} finally {
+				to.close();
+			}
+		}
+	} catch (e) {
+		await drop(name);
+		throw e;
+	}
+	files.add(name);
 }
 
 /** Downloads running now: tabs that ask for the same one share it. */
@@ -247,9 +278,9 @@ const installs = new Map<string, Promise<Installed>>();
 interface InstallArgs {
 	lang: string;
 	kind: Kind;
-	base: string;
-	parts: Part[];
 	version: string;
+	/** The language's file first, then the shared meanings it needs. */
+	files: FileInfo[];
 }
 function install(a: InstallArgs): Promise<Installed> {
 	const key = `${a.lang}:${a.kind}:${a.version}`;
@@ -265,95 +296,107 @@ function install(a: InstallArgs): Promise<Installed> {
 	return job;
 }
 
-async function download({ lang, kind, base, parts, version }: InstallArgs): Promise<Installed> {
-	// Already here: never download it again over itself (the same file name would be overwritten).
-	const have = open.get(lang);
+/** Shared meanings two languages need are downloaded once, also when both are asked for at the same time. */
+const coming = new Map<string, Promise<void>>();
+
+async function download({ lang, kind, version, files: wanted }: InstallArgs): Promise<Installed> {
+	// Already here: never download it again.
+	const have = languages.get(lang);
 	if (have && have.version === version && (have.kind === kind || have.kind === 'full')) return installed();
-	const into = pool;
-	const total = parts.reduce((a, p) => a + p.bytes, 0);
+	const needed = wanted.filter((f) => !files.has(f.name));
+	const total = needed.reduce((a, f) => a + f.parts.reduce((b, p) => b + p.bytes, 0), 0);
+	const loaded = new Map<string, number>();
 	let last = 0;
-	const stream = await bytes(base, parts, (n) => {
+	const progress = (name: string, n: number) => {
+		loaded.set(name, n);
+		const all = [...loaded.values()].reduce((a, b) => a + b, 0);
 		const now = Date.now();
-		if (now - last > 150 || n === total) {
+		if (now - last > 150 || all === total) {
 			last = now;
-			tell({ type: 'progress', lang, kind, loaded: n, total });
+			tell({ type: 'progress', lang, kind, loaded: all, total });
 		}
-	});
-	const reader = stream.getReader();
-	if (into) {
-		const file = `/${lang}-${kind}-${version}.db`;
-		// The pool picks a free file slot for a chunked import only when it finishes, so two
-		// downloads at once would write into the same slot. Claiming the slot first, with a
-		// placeholder imported in one synchronous step, gives each download its own.
-		importing.add(file);
-		try {
-			into.importDb(file, placeholder());
-			await into.importDb(file, async () => {
-				const { done, value } = await reader.read();
-				return done ? undefined : value;
-			});
-		} catch (e) {
-			into.unlink(file);
-			throw e;
-		} finally {
-			importing.delete(file);
+	};
+	for (const f of needed) {
+		// Another language's download may have brought it meanwhile: writing it again would take it from under whoever reads it.
+		if (files.has(f.name)) {
+			progress(f.name, f.parts.reduce((a, p) => a + p.bytes, 0));
+			continue;
 		}
-		let db: DB;
-		try {
-			db = openFile(file, version);
-		} catch (e) {
-			into.unlink(file);
-			throw new Error(`${lang} ${kind}: ${e instanceof Error ? e.message : e}`);
+		let job = coming.get(f.name);
+		if (!job) {
+			job = fetchAll(f, (n) => progress(f.name, n))
+				.then((bytes) => keep(f.name, bytes))
+				.finally(() => coming.delete(f.name));
+			coming.set(f.name, job);
 		}
-		const cur = open.get(lang);
-		// A full database replaces everything older; a core pack never replaces a full database.
-		if (!cur || kind === 'full' || cur.kind === 'core') {
-			cur?.db.close();
-			open.set(lang, { db, kind, version, file });
-		} else db.close();
-		for (const f of into.getFileNames()) {
-			const p = parseName(f);
-			if (!p || p.lang !== lang || f === file || importing.has(f)) continue;
-			if (kind === 'full' || (p.kind === 'core' && p.version !== version)) {
-				if (open.get(lang)?.file === f) continue;
-				into.unlink(f);
-			}
-		}
-	} else {
-		const chunks: Uint8Array[] = [];
-		let size = 0;
-		for (;;) {
-			const { done, value } = await reader.read();
-			if (done) break;
-			chunks.push(value);
-			size += value.byteLength;
-		}
-		// The files became free in the meantime: this belongs there now.
-		if (pool) return download({ lang, kind, base, parts, version });
-		const all = new Uint8Array(size);
-		let at = 0;
-		for (const c of chunks) {
-			all.set(c, at);
-			at += c.byteLength;
-		}
-		const db = prepare(inMemory(all));
-		open.get(lang)?.db.close();
-		open.set(lang, { db, kind, version, file: '' });
+		await job;
+		progress(f.name, f.parts.reduce((a, p) => a + p.bytes, 0));
 	}
+	const names = wanted.map((f) => f.name);
+	const cur = languages.get(lang);
+	// A whole language replaces everything older; the common words never replace a whole one.
+	if (!cur || kind === 'full' || cur.kind === 'core') {
+		const l: Language = { kind, version, files: names };
+		languages.set(lang, l);
+		// It is in use once it can be read.
+		if (!(await reads(lang)) || languages.get(lang) !== l) throw new Error(`${lang} ${kind}: not a whole word file`);
+	}
+	if (old[lang] && (kind === 'full' || old[lang][0].kind === 'core')) await dropOld(lang);
+	for (const name of [...files]) {
+		const p = parse(name);
+		if (p?.lang === lang && !names.includes(name) && (kind === 'full' || p.kind === 'core')) await drop(name);
+	}
+	await tidy();
 	return installed();
 }
 
-function remove(lang: string) {
-	const cur = open.get(lang);
-	cur?.db.close();
-	open.delete(lang);
-	if (pool) for (const f of pool.getFileNames()) if (parseName(f)?.lang === lang && !importing.has(f)) pool.unlink(f);
+/** Shared meanings that no language here needs go. */
+async function tidy() {
+	const used = new Set([...files].flatMap((f) => parse(f)?.files ?? []));
+	for (const f of [...files]) if (SHARED.test(f) && !used.has(f) && !coming.size) await drop(f);
+}
+
+/** A download's bytes, all of them. */
+async function fetchAll(f: FileInfo, progress: (n: number) => void): Promise<Uint8Array> {
+	const size = f.parts.reduce((a, p) => a + p.bytes, 0);
+	const all = new Uint8Array(size);
+	let at = 0;
+	for (const p of f.parts)
+		for await (const value of part(f.base + p.name, p.bytes, at > 0)) {
+			if (at + value.byteLength > size) throw new Error(`${p.name}: more than there should be`);
+			all.set(value, at);
+			progress((at += value.byteLength));
+		}
+	if (!whole(all, at)) throw new Error(`${f.name}: not a whole word file`);
+	return all;
+}
+
+async function remove(lang: string) {
+	languages.delete(lang);
+	await dropOld(lang);
+	for (const name of [...files]) if (parse(name)?.lang === lang) await drop(name);
+	await tidy();
 	const now = state();
 	tell({ type: 'state', ...now });
 	return now.installed;
 }
 
-const db = (lang: string) => open.get(lang)?.db ?? null;
+/** How many different meanings the languages here have; worked out once for each set of them. */
+let counted: { key: string; n: Promise<number> } | null = null;
+function countConcepts(): Promise<number> {
+	const key = JSON.stringify(installed());
+	if (counted?.key !== key)
+		counted = {
+			key,
+			n: (async () => {
+				const all = await Promise.all(Object.keys(installed()).filter((l) => l !== SHARED_KEY).map(reader));
+				const now = all.filter((r): r is Lookup => r instanceof Lookup);
+				const before = all.filter((r): r is Reader => !!r && !(r instanceof Lookup));
+				return before.length ? new Set([...now, ...before].flatMap((r) => r.conceptIds())).size : countMeanings(now);
+			})()
+		};
+	return counted.n;
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function run(op: string, args: any): Promise<unknown> {
@@ -365,13 +408,18 @@ export async function run(op: string, args: any): Promise<unknown> {
 		case 'remove':
 			return remove(args.lang);
 		case 'entries':
-			return entries(db(args.lang), args.ids);
+			return (await reader(args.lang))?.entries(args.ids) ?? {};
 		case 'concepts':
-			return concepts(db(args.lang), args.ids);
+			return (await reader(args.lang))?.concepts(args.ids) ?? { c: {}, q: {} };
 		case 'search':
-			return search(db(args.lang), args.queries, args.limit, args.off);
+			return (await reader(args.lang))?.search(args.queries, args.limit, args.off) ?? [];
 		case 'searchConcepts':
-			return searchConcepts(db(args.lang), args.text, args.limit);
+			return (await reader(args.lang))?.searchConcepts(args.text, args.limit) ?? {};
+		case 'warm': {
+			const r = await reader(args.lang);
+			if (r instanceof Lookup) for (const _ of r.warm()) await new Promise((next) => setTimeout(next));
+			return null;
+		}
 		case 'countConcepts':
 			return countConcepts();
 		default:

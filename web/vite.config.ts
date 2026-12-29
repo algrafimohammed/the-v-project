@@ -18,6 +18,18 @@ function appHtmlScriptHashes() {
 
 export default defineConfig({
 	plugins: [
+		{
+			// SvelteKit gives the parts of the word worker no names. The service worker needs one: the part only a
+			// device with databases from before December 2026 uses (src/service-worker/index.ts).
+			name: 'worker-part-names',
+			config: {
+				order: 'post',
+				handler: (config) => {
+					const output = config.worker?.rolldownOptions?.output;
+					if (output && !Array.isArray(output)) output.chunkFileNames = '_app/immutable/workers/chunks/[name]-[hash].js';
+				}
+			}
+		},
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter({ fallback: undefined, strict: true }),
@@ -34,7 +46,8 @@ export default defineConfig({
 				}
 			},
 			prerender: {
-				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/'],
+				// The pages of the menu lead to the rest, but for these: About opens from the settings.
+				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/', '/ar/about/', '/en/about/', '/it/about/', '/fa/about/'],
 				handleHttpError: 'fail',
 				handleMissingId: 'fail'
 			}

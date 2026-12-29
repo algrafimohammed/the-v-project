@@ -13,6 +13,7 @@
     "dev": "vite dev",
     "prebuild": "node scripts/data-fresh.mjs",
     "build": "vite build",
+    "rings": "node scripts/rings-wasm.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "vitest run",

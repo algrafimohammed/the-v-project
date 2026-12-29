@@ -48,6 +48,7 @@ export interface EtyManifest {
 	tb: { count: number };
 	kin: { count: number };
 	gl?: { count: number };
+	st?: { count: number };
 }
 
 /** Sources of etymologies other than Wiktionary: the short credit shown beside a tree, and the full one. */
@@ -58,6 +59,45 @@ export const ETY_SOURCES: Record<string, { short: string; full: string }> = {
 export const formKey = (l: string, t: string) => `${l}|${t.normalize('NFC')}`;
 /** The key a form's meanings and family are kept under (pipeline/wordpipe/etymology.py node_key). */
 export const keyOf = (f: Pick<EtyForm, 'l' | 't' | 'b'>) => formKey(f.l, f.b ?? f.t);
+
+/**
+ * How an earlier form is looked up: letters and digits alone, without marks, so "polio" finds poliō and
+ * "pel" finds *pel-. The build makes the same key (pipeline/wordpipe/publish.py step_key).
+ */
+export const stepKey = (text: string) =>
+	text
+		.normalize('NFKD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replace(/[^\p{L}\p{N}]/gu, '');
+
+/**
+ * The id of a tree that starts from an earlier form and not from one of the app's words: "~", its language,
+ * the form, and a word whose tree has it (none for an Arabic root, which the word lists know).
+ */
+export const stepId = (l: string, t: string, word = '') => `~${l}|${t}|${word}`;
+export function stepOfId(id: string): { l: string; t: string; word: string } | null {
+	if (!id.startsWith('~')) return null;
+	const [l, t, word = ''] = id.slice(1).split('|');
+	return l && t ? { l, t, word } : null;
+}
+/** Whether a tree's word is an Arabic root on its own. */
+export const isRootId = (id: string) => {
+	const s = stepOfId(id);
+	return !!s && s.l === 'ar' && !s.word;
+};
+
+/** An earlier form as the search shows it. */
+export interface StepHit {
+	l: string;
+	t: string;
+	/** A word whose tree has it. */
+	word: string;
+	/** How many trees have it. */
+	n: number;
+	r?: string;
+	g?: string;
+}
 
 const none = (): Record<string, unknown> => ({});
 
@@ -133,6 +173,39 @@ export class EtymologySource {
 		return b[key] as Meanings | undefined;
 	}
 
+	/** The earlier forms, of any language, that start as `text` does: an exact one first, then those in most trees. */
+	async steps(text: string, limit = 8): Promise<StepHit[]> {
+		const key = stepKey(text);
+		if (!key || !this.manifest()?.st) return [];
+		// Three letters as the build counts them: a letter of an old script can take two places in a string.
+		const three = [...key].slice(0, 3).join('');
+		const b = await this.file((m) => `st/${bucketOf(three, m.st?.count ?? 1)}.json`).catch(none);
+		const rows = (b[three] as [string, string, string, number, (string | 0)?, string?][] | undefined) ?? [];
+		const got = rows.flatMap(([l, t, word, n, r, g]) => {
+			const keys = [stepKey(t), ...(r ? [stepKey(r)] : [])];
+			return keys.some((k) => k.startsWith(key)) ? [{ l, t, word, n, ...(r ? { r } : {}), ...(g ? { g } : {}), whole: keys.includes(key) }] : [];
+		});
+		return got.sort((a, b) => Number(b.whole) - Number(a.whole) || b.n - a.n).slice(0, limit).map(({ whole: _, ...x }) => x);
+	}
+
+	/** An earlier form with the steps before it, as a word's tree has it. */
+	async form(id: string): Promise<EtyForm | null> {
+		const s = stepOfId(id);
+		if (!s) return null;
+		const own: EtyForm = { l: s.l, t: s.t };
+		if (!s.word) return own;
+		let best: EtyForm | null = null;
+		const look = (steps: EtyStep[]) => {
+			for (const st of steps)
+				for (const f of st.n) {
+					if (f.l === s.l && f.t === s.t && (!best || (f.e?.length ?? 0) > (best.e?.length ?? 0))) best = f;
+					look(f.e ?? []);
+				}
+		};
+		for (const t of await this.trees(s.word)) look(t.e);
+		return best ?? own;
+	}
+
 	async names(): Promise<Record<string, string>> {
 		return (await this.file(() => 'names.json').catch(none)) as Record<string, string>;
 	}
@@ -158,9 +231,12 @@ export function languageName(code: string, locale: string, english: Record<strin
 
 /** What the user changed on one tree on the canvas; the tree itself is copied in at spawn. */
 export interface EtyState {
-	/** The word, e.g. "fa:مغازه". */
+	/** The word, e.g. "fa:مغازه", or an earlier form or a root of its own (stepId). */
 	word: string;
-	lang: Lang;
+	/** Its language: one of the app's, or any other for an earlier form. */
+	lang: string;
+	/** For an earlier form: how it is read, and what else the dictionary says of it. */
+	form?: EtyForm;
 	/** The word as shown. */
 	title: string;
 	/** The word's trees as they were when the user put it on the canvas: their own copy. */
@@ -177,8 +253,6 @@ export interface EtyState {
 	moved?: Record<string, { x: number; y: number } | { to: string }>;
 	/** Size, 1 = as built. */
 	s?: number;
-	/** Other trees this one is joined to: they scale together. */
-	links?: string[];
 }
 
 export type NodeKind = 'word' | 'form' | 'root' | 'stub' | 'more' | 'kin' | 'skip';
@@ -531,7 +605,7 @@ export function branchOf(id: string, word: EtyForm, trees: EtyTree[], key: strin
 }
 
 /** True when a branch is drawn rather than listed: shorter ways first, then fewer of one language. */
-export function pickBranches(all: Branch[], max = 3): Branch[] {
+export function pickBranches(all: Branch[], max = 3, each = 2): Branch[] {
 	const sorted = [...all].sort((a, b) => a.path.length - b.path.length || a.id.localeCompare(b.id));
 	const out: Branch[] = [];
 	const langs = new Map<string, number>();
@@ -540,7 +614,7 @@ export function pickBranches(all: Branch[], max = 3): Branch[] {
 	for (const b of sorted) {
 		const l = b.id.slice(0, 2);
 		const first = b.path[0] ? keyOf(b.path[0].form) : b.id;
-		if ((langs.get(l) ?? 0) >= 2 || firsts.has(first)) continue;
+		if ((langs.get(l) ?? 0) >= each || firsts.has(first)) continue;
 		firsts.add(first);
 		out.push(b);
 		langs.set(l, (langs.get(l) ?? 0) + 1);
@@ -604,6 +678,8 @@ export function layoutCircles(sh: CircleShown): Layout {
 		return t;
 	};
 	const top = build('w', sh.word, 0, 'word', new Set([keyOf(sh.word)]));
+	const own = sh.branches?.[keyOf(sh.word)] ?? [];
+	if (!top.kids.length && !top.stub && own.length >= RING_FROM && own.every((b) => b.path.length === 1)) return ringOf(sh, own, top.r, R);
 
 	// Column widths: the widest circle at each depth.
 	const colW = new Array(maxDepth + 1).fill(STUB_W / 2);
@@ -668,7 +744,8 @@ export function layoutCircles(sh: CircleShown): Layout {
 	type Lane = { from: LNode; items: (Branch['path'][number] & { word?: string })[]; hidden: number; x0: number; x1: number; h: number; id: string };
 	const lanes: Lane[] = [];
 	const depthOf = (n: LNode) => cx.findIndex((c) => Math.abs(c - (n.x + n.w / 2)) < 1);
-	for (const n of forms.sort((a, b) => a.x - b.x || a.y - b.y)) {
+	// The words that grew from the word itself come first: nothing stands between it and them.
+	for (const n of forms.sort((a, b) => Number(b.kind === 'word') - Number(a.kind === 'word') || a.x - b.x || a.y - b.y)) {
 		const key = keyOf(n.form!);
 		const d = depthOf(n);
 		(branches[key] ?? []).forEach((b, bi) => {
@@ -694,11 +771,20 @@ export function layoutCircles(sh: CircleShown): Layout {
 	const treeTop = Math.min(...nodes.map((n) => n.y));
 	let yNext = treeBottom + BAND_GAP;
 	let yUp = treeTop - BAND_GAP;
+	// The first of them goes straight on from it: that side of the tree is empty.
+	const on = lanes.find((l) => l.from.kind === 'word' && l.items.length);
+	if (on) {
+		const y = on.from.y + on.from.h / 2 - on.h / 2;
+		rows.push({ y, h: on.h, spans: [], up: false });
+		yNext = Math.max(yNext, y + on.h + BAND_GAP);
+		yUp = Math.min(yUp, y - BAND_GAP);
+	}
+	const [yDown0, yUp0] = [yNext, yUp];
 	for (const ln of lanes) {
 		const fits = rows.filter((r) => r.spans.every(([a, b]) => ln.x1 < a || ln.x0 > b) && r.h >= ln.h);
-		let row = fits.sort((a, b) => Math.abs(a.y - ln.from.y) - Math.abs(b.y - ln.from.y))[0];
+		let row = ln === on ? rows[0] : fits.filter((r) => !on || r !== rows[0]).sort((a, b) => Math.abs(a.y - ln.from.y) - Math.abs(b.y - ln.from.y))[0];
 		if (!row) {
-			const up = ln.items.length > 0 && yNext - treeBottom > treeTop - yUp;
+			const up = ln.items.length > 0 && yNext - yDown0 > yUp0 - yUp;
 			if (up) {
 				yUp -= ln.h;
 				row = { y: yUp, h: ln.h, spans: [], up };
@@ -754,6 +840,41 @@ export function layoutCircles(sh: CircleShown): Layout {
 	const w = Math.max(...nodes.map((n) => n.x + n.w)) + PAD;
 	const h = Math.max(...nodes.map((n) => n.y + n.h)) + PAD;
 	return { nodes, edges, w, h };
+}
+
+/** From how many words on they stand in a ring around the root they all come from straight. */
+const RING_FROM = 5;
+/** A root with its words around it, each next to the last, and those not drawn in a list under the ring. */
+function ringOf(sh: CircleShown, own: Branch[], r0: number, R: (f: EtyForm) => number): Layout {
+	const rs = own.map((b) => R(b.path[0].form));
+	const angles = (ring: number) => rs.map((r, i) => 2 * Math.asin(Math.min(1, (r + rs[(i + 1) % rs.length] + ROW_GAP) / 2 / ring)));
+	// The smallest ring that holds them all, with room for the arrows' names.
+	let ring = r0 + COL_GAP + Math.max(...rs);
+	while (angles(ring).reduce((a, x) => a + x, 0) > 2 * Math.PI) ring += 8;
+	const gaps = angles(ring);
+	const spare = (2 * Math.PI - gaps.reduce((a, x) => a + x, 0)) / rs.length;
+	const nodes: LNode[] = [{ id: 'w', kind: 'word', x: -r0, y: -r0, w: r0 * 2, h: r0 * 2, form: sh.word, oldest: true }];
+	const edges: LEdge[] = [];
+	let a = -Math.PI / 2;
+	own.forEach((b, i) => {
+		const id = `w>${i}.0`;
+		const { form, kinds, u } = b.path[0];
+		nodes.push({ id, kind: 'kin', x: Math.cos(a) * ring - rs[i], y: Math.sin(a) * ring - rs[i], w: rs[i] * 2, h: rs[i] * 2, form, word: b.id });
+		edges.push({ id, from: 'w', to: id, kinds, uncertain: !!(u || form.u), dotted: false });
+		a += gaps[i] + spare;
+	});
+	const words = sh.kin?.[keyOf(sh.word)] ?? [];
+	if (words.length) {
+		const y = Math.max(...nodes.map((n) => n.y + n.h)) + BAND_GAP;
+		const isOpen = !!sh.open?.includes('w+');
+		const { cols, per } = listBox(words.length);
+		const x = isOpen ? -(24 + cols * LIST_COL) / 2 : -(STUB_W + 40) / 2;
+		nodes.push({ id: 'w+', kind: 'more', x, y, w: STUB_W + 40, h: 34, count: words.length });
+		if (isOpen) words.forEach((k, i) => nodes.push({ id: `w+${i}`, kind: 'kin', x: x + 24 + Math.floor(i / per) * LIST_COL, y: y + 42 + (i % per) * 40, w: STUB_W + 16, h: 34, word: k.id }));
+	}
+	const [x0, y0] = [Math.min(...nodes.map((n) => n.x)) - PAD, Math.min(...nodes.map((n) => n.y)) - PAD];
+	for (const n of nodes) [n.x, n.y] = [n.x - x0, n.y - y0];
+	return { nodes, edges, w: Math.max(...nodes.map((n) => n.x + n.w)) + PAD, h: Math.max(...nodes.map((n) => n.y + n.h)) + PAD };
 }
 
 /** How deep the circle style shows a branch before it folds by default. */
