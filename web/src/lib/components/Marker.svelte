@@ -1,14 +1,17 @@
 <script lang="ts">
 	import { t, type Locale } from '#lib/i18n.ts';
-	import { settings } from '#lib/settings.svelte.ts';
+	import { look } from '#lib/look.svelte.ts';
 	import { MARKER_LETTER, type MarkerKind } from '#lib/markers.ts';
 
-	/** A marker: a faint letter in a small circle beside a meaning's text. Screen readers hear its name. */
-	let { kind, locale, quiet = false }: { kind: MarkerKind; locale: Locale; /** Its name shows elsewhere when pointed at (the canvas says it in its corner). */ quiet?: boolean } = $props();
+	/**
+	 * A marker: a faint letter in a small circle beside a meaning's text. Screen readers hear its name.
+	 * On a canvas the circle's head carries one for all its meanings, unless the settings ask for one beside each.
+	 */
+	let { kind, locale, quiet = false, always = false, title }: { kind: MarkerKind; locale: Locale; /** Its name shows elsewhere when pointed at (the canvas says it in its corner). */ quiet?: boolean; /** Where the words beside it are about the mark: it shows whatever the settings say. */ always?: boolean; /** What it says when pointed at, other than its name. */ title?: string } = $props();
 	const m = $derived(t(locale));
 </script>
 
-<span class="marker" data-mark={kind} title={settings.markHelp && !quiet ? m.markers[kind].label : undefined}
+<span class="marker" class:off={!always && look.aiMarks === 'none'} class:away={quiet && look.aiMarks === 'some'} data-mark={kind} title={title ?? (quiet ? undefined : m.markers[kind].label)}
 	><span aria-hidden="true">{MARKER_LETTER[kind][locale]}</span><span class="sr-only">({m.markers[kind].label})</span></span
 >
 
@@ -26,6 +29,17 @@
 		vertical-align: 0.15em;
 		opacity: 0.6;
 		font-weight: 400;
+	}
+	.off {
+		display: none;
+	}
+	/* The canvas: only on the meaning pointed at or reached with the keyboard, without moving its text. */
+	.away {
+		position: absolute;
+		visibility: hidden;
+	}
+	:global(:is(.meaning, .pk-item):is(:hover, :focus-visible)) .away {
+		visibility: visible;
 	}
 	.sr-only {
 		position: absolute;

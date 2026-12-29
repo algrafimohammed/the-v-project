@@ -37,8 +37,7 @@ test('the app runs under its content security policy: search, saved theme, added
 	expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');
 	// A search opens the dictionary in its worker (SQLite compiled to WebAssembly).
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
-	await page.getByRole('dialog').getByRole('button', { name: /العربية/ }).click();
-	await page.getByRole('combobox', { name: 'Search in Arabic' }).fill('عين');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('عين');
 	await expect(page.getByRole('option').first()).toBeVisible();
 	// A font added from the person's own file is drawn from its bytes, as the font menu does.
 	const drawn = await page.evaluate(async () => {

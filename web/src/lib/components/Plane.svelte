@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
+	import { isPinch, pageZoom } from '#lib/pagezoom.svelte.ts';
 	import { clampZoom, fitView, zoomAt, type Bounds, type View } from '#lib/layout.ts';
 
 	/**
@@ -61,8 +62,12 @@
 
 	export function fit(smooth = true) {
 		const { w, h } = size();
-		setView(bounds ? fitView(bounds, w, h, 24, insetTop, insetBottom) : { x: w / 2, y: h / 2, k: 1 }, smooth);
+		fitted = bounds ? fitView(bounds, w, h, 24, insetTop, insetBottom) : { x: w / 2, y: h / 2, k: 1 };
+		setView({ ...fitted }, smooth);
 	}
+	/** What fitting last gave: the person hasn't moved the plane since while the view is still that. */
+	let fitted: View | null = null;
+	const untouched = () => !!fitted && view.x === fitted.x && view.y === fitted.y && view.k === fitted.k;
 
 	export function zoomBy(factor: number) {
 		const { w, h } = size();
@@ -121,12 +126,17 @@
 	onMount(() => {
 		// When the plane's own size changes (a window resized, the menu opened or closed), what was in the
 		// middle stays in the middle, at the same zoom. The first report is only its starting size.
-		let last: { w: number; h: number } | null = null;
+		// When a strip under the plane comes or goes (AdStrip.svelte), the window staying as it is, everything
+		// stays where it is, or is fitted to the new room if the person hasn't moved it: a view kept for the
+		// next visit would otherwise slide a little further each time.
+		let last: { w: number; h: number; window: number } | null = null;
 		const ro = new ResizeObserver(() => {
 			const { w, h } = size();
 			if (last && !last.w) fit(false);
-			else if (last && (w !== last.w || h !== last.h)) setView({ ...view, x: view.x + (w - last.w) / 2, y: view.y + (h - last.h) / 2 });
-			last = { w, h };
+			else if (last && w === last.w && h !== last.h && innerHeight === last.window) {
+				if (untouched()) fit(false);
+			} else if (last && (w !== last.w || h !== last.h)) setView({ ...view, x: view.x + (w - last.w) / 2, y: view.y + (h - last.h) / 2 });
+			last = { w, h, window: innerHeight };
 		});
 		if (viewport) ro.observe(viewport);
 		return () => ro.disconnect();
@@ -138,6 +148,8 @@
 	}
 
 	function onwheel(ev: WheelEvent) {
+		// The page itself is enlarged: the pinch goes to the browser, which can make it smaller again.
+		if (pageZoom.on && isPinch(ev)) return;
 		// A card or list that scrolls takes the wheel while it still has room to scroll that way.
 		const box = ev.target instanceof Element ? ev.target.closest<HTMLElement>('[data-scroll]') : null;
 		if (box && !ev.ctrlKey && box.scrollHeight > box.clientHeight) {
@@ -161,6 +173,8 @@
 
 	function onpointerdown(ev: PointerEvent) {
 		if (isControl(ev.target) || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+		// The page itself is enlarged: a second finger is for the browser, which can make it smaller again.
+		if (pageZoom.on && ev.pointerType === 'touch' && !ev.isPrimary) return reset();
 		// A mouse is one pointer, and a first finger starts a new touch: anything still held from
 		// before is stale (its release was missed), and would hold the plane still or make one
 		// finger zoom instead of drag.
@@ -219,6 +233,8 @@
 	function onkeydown(ev: KeyboardEvent) {
 		// Only when the plane itself has focus, so arrow keys still work in fields and menus.
 		if (ev.target !== viewport) return;
+		// The browser's own: it puts the page back to its usual size, as the app itself says to.
+		if (ev.key === '0' && (ev.ctrlKey || ev.metaKey)) return;
 		const step = ev.shiftKey ? 240 : 80;
 		const k = ev.key;
 		if (k === 'ArrowLeft') panBy(step, 0);
@@ -262,6 +278,7 @@
 <div
 	class="plane"
 	class:dragging
+	class:page-zoomed={pageZoom.on}
 	bind:this={viewport}
 	role="region"
 	aria-label={label}
@@ -315,6 +332,9 @@
 		user-select: none;
 		-webkit-user-select: none;
 		background-color: var(--plane-bg);
+	}
+	.plane.page-zoomed {
+		touch-action: pinch-zoom;
 	}
 	.dots {
 		position: absolute;

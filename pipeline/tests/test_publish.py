@@ -1,5 +1,4 @@
 """The per-language downloads (publish.py), built from a small fixture instead of the full dictionaries."""
-import gzip
 import json
 import re
 import sqlite3
@@ -37,11 +36,17 @@ def test_build_writes_each_language(small_data, tmp_path):
     for kind in ("core", "full"):
         for part in en[kind]["parts"]:
             assert (base / part["name"]).stat().st_size == part["bytes"]
-    raw = gzip.decompress(b"".join((base / p["name"]).read_bytes() for p in en["full"]["parts"]))
-    full = tmp_path / "en.sqlite"
-    full.write_bytes(raw)
-    db = sqlite3.connect(full)
-    assert dict(db.execute("SELECT k, v FROM meta"))["version"] == en["version"]
+            # A word file, whole: its first bytes say what it is and how long.
+            raw = (base / part["name"]).read_bytes()
+            assert raw[:4] == b"WDS1" and int.from_bytes(raw[4:8], "big") == len(raw)
+    # The meanings it shares with other languages, in files of their own.
+    concepts = m["concepts"]
+    assert en["full"]["needs"] and set(en["full"]["needs"]) <= set(concepts["shared"])
+    for f in concepts["shared"].values():
+        for part in f["parts"]:
+            assert (out / "web" / "concepts" / concepts["version"] / part["name"]).stat().st_size == part["bytes"]
+    # The same words as a database, which the app's tests compare the word files with.
+    db = sqlite3.connect(out / "tmp" / "en-full.sqlite")
     # Forms and form pages find the word.
     ids = {k: n for k, n in db.execute("SELECT k, e.id FROM keys JOIN entries e USING (n)")}
     assert ids["eyes"] == "en:eye" and ids["eyen"] == "en:eye"
@@ -111,6 +116,21 @@ def test_buckets_and_examples(small_data, tmp_path):
     cm = m["concepts"]
     cb = json.loads((out / "web" / "concepts" / cm["version"] / "cb" / f"{publish.bucket('eye_organ', cm['cb']['count'])}.json").read_text(encoding="utf-8"))
     assert "it:pupilla" in [r[0] for r in cb["eye_organ"]["q"]]
+
+
+def test_a_word_that_does_not_come_back_stops_the_build(small_data, tmp_path, monkeypatch):
+    # The packing reads every word back; one that isn't as it was must not be published.
+    real = publish._app_entry
+    monkeypatch.setattr(publish, "_app_entry", lambda w: {**real(w), "s": [["no_such_meaning", 0, "pd", 0]]})
+    with pytest.raises(RuntimeError, match="no meaning no_such_meaning"):
+        build(small_data, tmp_path)
+    assert not (tmp_path / "out" / "web").exists()
+
+
+def test_the_core_pack_keeps_to_its_size(small_data, tmp_path, monkeypatch):
+    monkeypatch.setattr(publish, "CORE_WORDS", 1)
+    m, _ = build(small_data, tmp_path)
+    assert m["languages"]["en"]["core_entries"] == 1 < m["languages"]["en"]["entries"]
 
 
 def test_version_follows_the_data(small_data, tmp_path):
@@ -449,6 +469,28 @@ def test_a_change_beside_the_entries_gives_a_new_version(small_data, tmp_path):
     assert version(third) != version(second) and version(third, "it") == version(second, "it")
 
 
+def test_a_folder_of_words_is_named_by_what_is_in_it(small_data, tmp_path, monkeypatch):
+    first, out = build(small_data, tmp_path, "a")
+    for lang, m in first["languages"].items():
+        folder = out / "web" / lang / m["version"]
+        assert folder.is_dir() and [p.name for p in folder.parent.iterdir()] == [m["version"]]
+    assert [p.name for p in (out / "web" / "concepts").iterdir()] == [first["concepts"]["version"]]
+    # The same words cut into other files: a device that has read some of the old ones must not read these as theirs.
+    monkeypatch.setattr(publish, "_bucket_count", lambda _n: 32)
+    second, _ = build(small_data, tmp_path, "b")
+    assert all(second["languages"][x]["version"] != first["languages"][x]["version"] for x in first["languages"])
+    assert second["concepts"]["version"] != first["concepts"]["version"] and second["data_version"] != first["data_version"]
+
+
+def test_letters_that_take_two_places_in_a_string_are_packed_whole(small_data, tmp_path):
+    # Two Gothic words that differ first in a letter whose first half is the same. The packing reads every word back.
+    more = {**ROWS, "en": [*ROWS["en"], *({"w": w, "pos": "noun", "of": ["eye"]} for w in ("𐌰𐌿𐌲𐍉", "𐌰𐌿𐌲𐌰", "𐌰𐌿𐌲"))]}
+    out = tmp_path / "out"
+    m = publish.build_all(small_data, out / "web", out / "site", quiet=True, read=lambda lang, _d: (more[lang], []), tmp_dir=out / "tmp")
+    keys = {k for p in (out / "web" / "en" / m["languages"]["en"]["version"] / "kb").iterdir() for k in json.loads(p.read_text(encoding="utf-8"))}
+    assert {"𐌰𐌿𐌲𐍉", "𐌰𐌿𐌲𐌰", "𐌰𐌿𐌲"} <= keys
+
+
 def test_a_word_that_is_only_another_spelling_waits_for_a_meaning(tmp_path):
     from wordpipe import morphology
     write_jsonl(tmp_path / "morphology" / "ar.jsonl", [{"w": w, "v": w, "root": "ك ت ب", "pos": "noun"} for w in ("كتاب", "كتيب")])
@@ -475,3 +517,90 @@ def test_the_words_that_were_there_stay_when_putting_new_ones_in_place_is_stoppe
     with pytest.raises(stop):
         publish._put_in_place(new, ready)
     assert (ready / "manifest.json").read_text(encoding="utf-8") == "old"
+
+
+def test_a_meaning_that_only_names_an_english_word_has_it_for_translation():
+    def lang(code, words):
+        lg = publish.Language(code, {}, {}, {})
+        for wid, senses in words.items():
+            w = publish.Word(id=wid, lang=code, lemma=wid[3:], entry={"pos": senses[0]["pos"]})
+            w.senses = senses
+            lg.words[wid] = w
+        return lg
+
+    def own(pos, gloss, name="Wiktionary"):
+        return {"concept": f"x|{pos}|{gloss}", "pos": pos, "status": "proposed", "sources": [{"type": "dictionary", "name": name}], "unlinked": True, "gl": "en", "gloss": gloss, "own": gloss}
+
+    L = {
+        "en": lang("en", {"en:yes": [own("intj", "Used to agree.")], "en:book": [own("noun", "Bound pages.")], "en:eat": [own("verb", "To take in food.")]}),
+        "ar": lang("ar", {"ar:نعم": [own("adv", "yes"), own("verb", "to live in comfort"), own("intj", "Yes.", "Wikidata")], "ar:كتاب": [own("noun", "a book"), own("verb", "to book")], "ar:أكل": [own("verb", "to eat")]}),
+    }
+    assert publish.name_english(L) == {"named": 3, "merged": 1}
+    yes, comfort = L["ar"].words["ar:نعم"].senses
+    assert yes["names"] == "en:yes" and [x["name"] for x in yes["sources"]] == ["Wiktionary", "Wikidata"]
+    assert "names" not in comfort
+    # The noun only: English "book" is no verb here.
+    assert [s.get("names") for s in L["ar"].words["ar:كتاب"].senses] == ["en:book", None]
+    assert publish.pack_sense(yes, "adv")[4]["w"] == "en:yes"
+
+
+def test_a_meaning_said_twice_keeps_the_topic_of_either():
+    word = lambda wid, senses: publish.Word(id=wid, lang=wid[:2], lemma=wid[3:], entry={"pos": "adj"}, senses=senses)
+    own = lambda **tags: {"concept": f"x|{len(tags)}", "pos": "adj", "status": "proposed", "sources": [], "unlinked": True, "gl": "en", "gloss": "Cretaceous", "own": "Cretaceous", **({"tags": tags} if tags else {})}
+    L = {l: publish.Language(l, {}, {}, {}) for l in ("en", "it")}
+    L["en"].words["en:Cretaceous"] = word("en:Cretaceous", [own()])
+    L["it"].words = {"it:a": word("it:a", [own(usage=["formal"]), own(usage=["rare"], domain=["geology"])]),
+                     "it:b": word("it:b", [own(domain=["history"]), own(domain=["geology", "history"])]), "it:c": word("it:c", [own(), own()])}
+    assert publish.name_english(L)["merged"] == 3
+    assert [L["it"].words[f"it:{x}"].senses[0].get("tags") for x in "abc"] == [{"usage": ["formal"], "domain": ["geology"]}, {"domain": ["history", "geology"]}, None]
+
+
+def test_an_earlier_form_is_found_without_its_marks_and_by_how_it_is_read():
+    # The same values are checked in web/src/lib/etymology.test.ts.
+    assert publish.step_key("*pel-") == "pel"
+    assert publish.step_key("poliō") == "polio"
+    assert publish.step_key("ὀφθαλμός") == "οφθαλμος"
+    assert publish.step_key("أَكَلَ") == "اكل"
+    trees = {"en:polish": [{"p": ["verb"], "e": [{"k": ["bor"], "n": [{"l": "la", "t": "poliō"}, {"l": "grc", "t": "φίλος", "r": "phílos"}, {"l": "en", "t": "-ish"}, {"l": "en", "t": "polite", "i": "en:polite"}]}]}],
+             "it:pulire": [{"p": ["verb"], "e": [{"k": ["inh"], "n": [{"l": "la", "t": "poliō"}]}]}]}
+    st = publish.step_index(trees, {"la|poliō": ["to polish, to smooth"]})
+    polio, philos = ["la", "poliō", "en:polish", 2, 0, "to polish, to smooth"], ["grc", "φίλος", "en:polish", 1, "phílos"]
+    assert st == {"pol": [polio], "phi": [philos], "φιλ": [philos], "po": [polio], "ph": [philos], "φι": [philos]}
+
+
+def test_two_letters_find_the_forms_that_are_no_longer_and_those_in_the_most_trees(monkeypatch):
+    monkeypatch.setattr(publish, "STEP_TWO", 2)
+    form = lambda t: {"p": [], "e": [{"k": ["inh"], "n": [{"l": "la", "t": t}]}]}
+    trees = {**{f"en:a{i}": [form("oculus"), form("ocior")] for i in range(3)}, "en:b": [form("octo"), form("oc")]}
+    st = publish.step_index(trees, {})
+    # The short one is there however rare; the longer ones only as many as fit, the most common first.
+    assert sorted(r[1] for r in st["oc"]) == ["oc", "ocior", "oculus"] and [r[1] for r in st["oct"]] == ["octo"]
+
+
+def test_a_form_with_only_offensive_meanings_says_so():
+    trees = {"en:x": [{"p": [], "e": [{"k": ["inh"], "n": [{"l": "ang", "t": "fūl"}, {"l": "ang", "t": "gōd"}, {"l": "ang", "t": "nān"}]}]}]}
+    st = publish.step_index(trees, {"ang|fūl": ["a rude word", "another"], "ang|gōd": ["good", "a rude word"]},
+                            {"ang|fūl": {"a rude word", "another"}, "ang|gōd": {"a rude word"}})
+    assert st["ful"] == [["ang", "fūl", "en:x", 1, 0, "", 1]]
+    # Older languages have no such labels: a rude English word in the meaning says it. Animals and plain words for the body stay.
+    shown = lambda *gl: publish.step_index(trees, {"ang|nān": list(gl)})["nan"][0][5:]
+    for x in ("to fuck", "to shit, defecate", "arse/ass, anus", "whore, prostitute", "to piss; to excrete urine"):
+        assert shown(x) == ["", 1] and shown(x, "a rose") == ["a rose"], x
+    for x in ("donkey, ass", "cock, a male bird", "bitch (female dog)", "arsenic", "penis", "assassin", "fissure, chink", "Scunthorpe"):
+        assert shown(x) == [x], x
+    assert st["god"] == [["ang", "gōd", "en:x", 1, 0, "good"]] and st["nan"] == [["ang", "nān", "en:x", 1]]
+
+
+def test_rebuilt_roots_are_found_affixes_are_not_and_a_form_counts_once_in_a_tree():
+    root = {"l": "ine-pro", "t": "*pel-"}
+    trees = {"en:full": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}, {"l": "gem-pro", "t": "*-az"}, {"l": "la", "t": "re-"}]}, {"k": ["inh"], "n": [{**root}]}]}],
+             "it:pieno": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}]}]}]}
+    gl = {"ine-pro|*pel-": ["a rude word", "to fill"]}
+    st = publish.step_index(trees, gl, {"ine-pro|*pel-": {"a rude word"}})
+    pel = ["ine-pro", "*pel-", "en:full", 2, 0, "to fill"]
+    assert st == {"pel": [pel], "pe": [pel]}
+
+
+def test_every_label_the_app_hides_keeps_a_meaning_out_of_the_search():
+    assert {"offensive", "vulgar", "derogatory", "slur", "pejorative", "taboo"} <= publish._RUDE_TAGS
+    assert not {"slang", "rare", "old"} & publish._RUDE_TAGS

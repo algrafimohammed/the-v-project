@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { fill, num, t, LOCALE_DIR, type Locale } from '#lib/i18n.ts';
-	import { formKey, keyOf, formsOf, glossesOf, languageName, STEP_KINDS, type EtyState, type EtyStep, type EtymologySource, type Meanings, type StepKind } from '#lib/etymology.ts';
+	import { formKey, keyOf, formsOf, glossesOf, isRootId, languageName, STEP_KINDS, type EtyState, type EtyStep, type EtymologySource, type Meanings, type StepKind } from '#lib/etymology.ts';
 
 	/** An etymology as text: every step back, each under the form it came into, with its meanings in full. */
-	let { ety, source, locale }: { ety: EtyState; source: EtymologySource; locale: Locale } = $props();
+	let { ety, source, rootWords, locale }: { ety: EtyState; source: EtymologySource; /** The app's words from an Arabic root, by id. */ rootWords: (root: string) => Promise<string[]>; locale: Locale } = $props();
 	const m = $derived(t(locale));
 	const tree = $derived(ety.trees[ety.n ?? 0] ?? ety.trees[0]);
 	let names = $state<Record<string, string>>({});
@@ -13,7 +13,29 @@
 		source.names().then((n) => !gone && (names = n));
 		const keys = [...new Set([formKey(ety.lang, ety.title), ...formsOf(tree?.e ?? []).map((f) => f.key)])];
 		Promise.all(keys.map(async (k) => [k, (await source.meanings(k)) ?? null] as const)).then((got) => {
-			if (!gone) means = Object.fromEntries(got);
+			if (!gone) means = { ...means, ...Object.fromEntries(got) };
+		});
+		return () => (gone = true);
+	});
+	/** A root on its own has no steps before it: the words made from it are what its tree shows. */
+	let made = $state.raw<string[]>([]);
+	const root = $derived(isRootId(ety.word) ? (ety.form?.t ?? ety.title) : '');
+	/** They couldn't be loaded, and how many times the person asked for them again. */
+	let failed = $state(false);
+	let again = $state(0);
+	$effect(() => {
+		void again;
+		made = [];
+		failed = false;
+		if (!root) return;
+		let gone = false;
+		rootWords(root).then(async (ids) => {
+			if (gone) return;
+			made = ids;
+			const got = await Promise.all(ids.map(async (id) => [formKey('ar', id.slice(3)), (await source.meanings(formKey('ar', id.slice(3))).catch(() => undefined)) ?? null] as const));
+			if (!gone) means = { ...means, ...Object.fromEntries(got) };
+		}, () => {
+			if (!gone) failed = true;
 		});
 		return () => (gone = true);
 	});
@@ -40,7 +62,20 @@
 {/snippet}
 
 {#if ety.trees.length > 1}<p class="muted">{fill(m.etyWhich, { n: num(locale, (ety.n ?? 0) + 1), m: num(locale, ety.trees.length) })}</p>{/if}
-<div dir={LOCALE_DIR[locale]}>{@render steps(tree?.e ?? [], 0)}</div>
+<div dir={LOCALE_DIR[locale]}>
+	{@render steps(tree?.e ?? [], 0)}
+	{#if failed}
+		<p class="muted" role="alert">{m.rootFail} <button type="button" class="btn" onclick={() => again++}>{m.retry}</button></p>
+	{/if}
+	{#if made.length}
+		<ul class="ety-steps">
+			{#each made as id (id)}
+				{@const g = glossesOf(means[formKey('ar', id.slice(3))] ?? undefined).list}
+				<li><bdi class="hw" lang="ar" dir="auto">{id.slice(3)}</bdi>{#if g.length}<span class="gl" lang="en" dir="auto">{g.join('; ')}</span>{/if}</li>
+			{/each}
+		</ul>
+	{/if}
+</div>
 
 <style>
 	.ety-steps {

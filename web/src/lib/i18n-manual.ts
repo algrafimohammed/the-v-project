@@ -9,7 +9,8 @@ export type SymbolKey =
 	| 'link' | 'undo' | 'redo' | 'save' | 'trash' | 'list' | 'sort' | 'add'
 	| 'zoom' | 'recenter' | 'pointer'
 	| 'move' | 'grip' | 'corner' | 'close' | 'chain' | 'mic' | 'speaker' | 'mark' | 'analyzer'
-	| 'download' | 'rename' | 'toBoard';
+	| 'download' | 'rename' | 'toBoard'
+	| 'fold' | 'folded' | 'heading' | 'turn';
 export type ScreenKey = 'compare' | 'across' | 'canvas' | 'saved' | 'languages';
 
 export interface Manual {
@@ -36,7 +37,8 @@ const GROUPS: SymbolKey[][] = [
 	['link', 'redo', 'undo', 'save', 'trash', 'list', 'sort', 'add'],
 	['zoom', 'recenter', 'pointer'],
 	['move', 'grip', 'corner', 'close', 'chain', 'mic', 'speaker', 'mark', 'analyzer'],
-	['toBoard', 'rename', 'download', 'trash']
+	['toBoard', 'rename', 'download', 'trash'],
+	['heading', 'fold', 'folded', 'turn']
 ];
 const groups = (...titles: string[]) => titles.map((title, i) => ({ title, keys: GROUPS[i] }));
 
@@ -67,10 +69,12 @@ const en: Manual = {
 		canvas: [
 			'The arrow beside the add button chooses what to add: a word, a translated word, words for a meaning, an etymology, a note or a shape.',
 			'Click where it should go.',
+			'An etymology can start from a word, an Arabic root such as ك ت ب, or an older form such as a Latin word.',
 			'Link things so that they move and resize together, and save the board to come back to it.'
 		],
 		saved: [
 			'Open a saved item to look at it or change it. Nothing on the other screens changes.',
+			'It opens with the settings it was saved with. Your own come back when you leave it.',
 			'Add it to the study board you have open, or to a saved one.'
 		],
 		languages: ['Tick the languages you use, so that they come first in every list.', 'Download a language in full to use it without internet, or remove it.']
@@ -89,7 +93,7 @@ const en: Manual = {
 	],
 	treeMore: 'What each label means',
 	symbols: 'What each symbol means',
-	groups: groups('At the top of the canvas', 'At the edges of the canvas', 'On words, cards and search boxes', 'On Saved and Languages'),
+	groups: groups('At the top of the canvas', 'At the edges of the canvas', 'On words, cards and search boxes', 'On Saved and Languages', 'On groups of meanings and etymologies'),
 	symbol: {
 		link: ['Link', 'Pick things and link them, so that they move and resize together.'],
 		undo: ['Undo', 'Takes back the last change.'],
@@ -109,7 +113,11 @@ const en: Manual = {
 		chain: ['Chain', 'This thing is linked to others. Press it to unlink it.'],
 		mic: ['Microphone', 'Say the word instead of typing it. Switched on in the settings.'],
 		speaker: ['Speaker', 'Reads it aloud. Switched on in the settings.'],
-		mark: ['Letter in a circle', 'This text was translated by a machine. The card shows the original.'],
+		mark: ['Letter in a circle', 'Beside a word: a machine translated some of its meanings. Point at a meaning to see whether it is one of them; its card shows the original.'],
+		heading: ['Name on a small circle’s rim', 'The meaning that the ones inside belong to: they are finer senses of it. Press it for its card.'],
+		fold: ['Arrow on a circle', 'Closes the steps behind that circle into three dots, so that a long tree gets shorter.'],
+		folded: ['Dots between two circles', 'A closed part: the steps between are hidden and the oldest form stays in view. Press the dots to open it again.'],
+		turn: ['1/3 with arrows', 'The word has several etymologies. The arrows turn to the one before and the one after.'],
 		analyzer: ['Dashed “analyzer”', 'A root or pattern worked out by a program, not taken from a dictionary. “AI” in its place: two AI models agreed on the root.'],
 		download: ['Download', 'Brings the language to this device; the number is its size.'],
 		rename: ['Pencil', 'Renames a saved item.'],
@@ -120,10 +128,10 @@ const en: Manual = {
 		['Drag an empty spot', 'Moves the canvas.'],
 		['Scroll or pinch', 'Zooms.'],
 		['Double click an empty spot', 'Shows a small + that adds something there.'],
-		['Double click a tree', 'Shows what you can do with it: move, resize, save, close.'],
+		['Double click a tree', 'Shows what you can do with it: move, save, close.'],
 		['Press a word or a meaning', 'Its card joins the canvas and stays until you delete it. Pointing at one only shows the card.'],
 		['Right click', 'Shows what you can do with the thing under the pointer.'],
-		['Hold a meaning, then drag', 'Moves it inside its own part of the circle.'],
+		['Hold a meaning, then drag', 'Moves it inside its own part of the circle. Not on a phone.'],
 		['Ctrl + Z, Ctrl + Y', 'Undo and redo.'],
 		['Delete', 'Removes what you last pressed.'],
 		['Arrow keys on a handle', 'Move or resize without a mouse.'],
@@ -158,9 +166,10 @@ const ar: Manual = {
 		canvas: [
 			'السهم بجانب زر الإضافة يختار ما تضيفه: كلمة أو كلمة مترجمة أو كلمات لمعنى أو أصل كلمة أو ملاحظة أو شكل.',
 			'انقر الموضع الذي تريده فيه.',
+			'يبدأ الأصل من كلمة، أو من جذر عربي مثل ك ت ب، أو من صيغة أقدم مثل كلمة لاتينية.',
 			'اربط الأشياء لتتحرك ويتغير حجمها معًا، واحفظ اللوحة لتعود إليها.'
 		],
-		saved: ['افتح عنصرًا محفوظًا لتراه أو تعدّله. لا يتغير شيء في الشاشات الأخرى.', 'أضفه إلى لوحة الدراسة المفتوحة الآن أو إلى لوحة محفوظة.'],
+		saved: ['افتح عنصرًا محفوظًا لتراه أو تعدّله. لا يتغير شيء في الشاشات الأخرى.', 'يُفتح بالإعدادات التي حُفظ بها، وتعود إعداداتك حين تخرج منه.', 'أضفه إلى لوحة الدراسة المفتوحة الآن أو إلى لوحة محفوظة.'],
 		languages: ['علّم اللغات التي تستعملها لتأتي أولًا في كل قائمة.', 'نزّل لغة كاملة لتستعملها دون إنترنت، أو احذفها.']
 	},
 	tree: 'شجرات أصول الكلمات',
@@ -177,7 +186,7 @@ const ar: Manual = {
 	],
 	treeMore: 'معنى كل كلمة على الأسهم',
 	symbols: 'معنى كل رمز',
-	groups: groups('في أعلى اللوحة', 'على أطراف اللوحة', 'على الكلمات والبطاقات وخانات البحث', 'في المحفوظات واللغات'),
+	groups: groups('في أعلى اللوحة', 'على أطراف اللوحة', 'على الكلمات والبطاقات وخانات البحث', 'في المحفوظات واللغات', 'على مجموعات المعاني وأصول الكلمات'),
 	symbol: {
 		link: ['ربط', 'اختر أشياء واربطها لتتحرك ويتغير حجمها معًا.'],
 		undo: ['تراجع', 'يلغي آخر تغيير.'],
@@ -197,7 +206,11 @@ const ar: Manual = {
 		chain: ['سلسلة', 'هذا الشيء مربوط بغيره. اضغطها لتفكّه.'],
 		mic: ['ميكروفون', 'انطق الكلمة بدل كتابتها. يُشغَّل من الإعدادات.'],
 		speaker: ['مكبر صوت', 'يقرأ بصوت مسموع. يُشغَّل من الإعدادات.'],
-		mark: ['حرف في دائرة', 'هذا النص مترجم آليًا، والبطاقة تعرض الأصل.'],
+		mark: ['حرف في دائرة', 'بجانب الكلمة: بعض معانيها مترجم آليًا. أشر إلى معنى لتعرف إن كان منها، وبطاقته تعرض الأصل.'],
+		heading: ['الاسم على حافة الدائرة الصغيرة', 'المعنى الذي تنتمي إليه المعاني التي بداخلها، فهي معانٍ أدق منه. اضغطه لترى بطاقته.'],
+		fold: ['السهم على الدائرة', 'يطوي الخطوات التي وراء تلك الدائرة في ثلاث نقاط، فتقصر الشجرة الطويلة.'],
+		folded: ['نقاط بين دائرتين', 'جزء مطوي: الخطوات بينهما مخفية وأقدم صيغة تبقى ظاهرة. اضغط النقاط لتفتحه من جديد.'],
+		turn: ['1/3 مع سهمين', 'للكلمة أكثر من أصل. ينتقل السهمان إلى الأصل السابق والتالي.'],
 		analyzer: ['«المحلل» بإطار متقطع', 'جذر أو وزن استخرجه برنامج ولم يؤخذ من معجم. وإن ظهر مكانه «ذكاء اصطناعي» فقد اتفق نموذجان على الجذر.'],
 		download: ['تنزيل', 'ينزّل اللغة إلى هذا الجهاز، والرقم حجمها.'],
 		rename: ['قلم', 'يغيّر اسم عنصر محفوظ.'],
@@ -208,10 +221,10 @@ const ar: Manual = {
 		['اسحب موضعًا فارغًا', 'يحرّك اللوحة.'],
 		['مرّر العجلة أو باعد إصبعيك', 'يقرّب ويبعد.'],
 		['انقر مرتين موضعًا فارغًا', 'تظهر علامة + صغيرة تضيف شيئًا هناك.'],
-		['انقر الشجرة مرتين', 'يظهر ما يمكنك فعله بها: تحريك وتغيير حجم وحفظ وإغلاق.'],
+		['انقر الشجرة مرتين', 'يظهر ما يمكنك فعله بها: تحريك وحفظ وإغلاق.'],
 		['اضغط كلمة أو معنى', 'تنضم بطاقته إلى اللوحة وتبقى حتى تحذفها. أما التأشير إليه فيعرض البطاقة فقط.'],
 		['انقر بالزر الأيمن', 'يظهر ما يمكنك فعله بما تحت المؤشر.'],
-		['أمسك معنًى ثم اسحبه', 'ينتقل داخل جزئه من الدائرة.'],
+		['أمسك معنًى ثم اسحبه', 'ينتقل داخل جزئه من الدائرة. لا يعمل ذلك على الهاتف.'],
 		['Ctrl + Z، Ctrl + Y', 'تراجع وإعادة.'],
 		['Delete', 'يزيل آخر ما ضغطته.'],
 		['مفاتيح الأسهم على مقبض', 'تحرّك أو تغيّر الحجم دون فأرة.'],
@@ -246,9 +259,10 @@ const it: Manual = {
 		canvas: [
 			'La freccia accanto al pulsante sceglie che cosa aggiungere: una parola, una parola tradotta, parole per un significato, un’etimologia, una nota o una forma.',
 			'Fai clic dove deve andare.',
+			'Un’etimologia può partire da una parola, da una radice araba come ك ت ب o da una forma più antica, come una parola latina.',
 			'Collega le cose perché si spostino e si ridimensionino insieme, e salva la lavagna per ritrovarla.'
 		],
-		saved: ['Apri un elemento salvato per guardarlo o modificarlo. Le altre schermate non cambiano.', 'Aggiungilo alla lavagna di studio aperta ora o a una salvata.'],
+		saved: ['Apri un elemento salvato per guardarlo o modificarlo. Le altre schermate non cambiano.', 'Si apre con le impostazioni con cui è stato salvato. Le tue tornano quando esci.', 'Aggiungilo alla lavagna di studio aperta ora o a una salvata.'],
 		languages: ['Spunta le lingue che usi, così vengono per prime in ogni elenco.', 'Scarica una lingua intera per usarla senza internet, oppure rimuovila.']
 	},
 	tree: 'Alberi etimologici',
@@ -265,7 +279,7 @@ const it: Manual = {
 	],
 	treeMore: 'Che cosa vuol dire ogni etichetta',
 	symbols: 'Che cosa vuol dire ogni simbolo',
-	groups: groups('In alto sul piano', 'Ai bordi del piano', 'Su parole, schede e caselle di ricerca', 'In Salvati e Lingue'),
+	groups: groups('In alto sul piano', 'Ai bordi del piano', 'Su parole, schede e caselle di ricerca', 'In Salvati e Lingue', 'Sui gruppi di significati e sulle etimologie'),
 	symbol: {
 		link: ['Collega', 'Scegli delle cose e collegale, così si spostano e si ridimensionano insieme.'],
 		undo: ['Annulla', 'Toglie l’ultima modifica.'],
@@ -285,7 +299,11 @@ const it: Manual = {
 		chain: ['Catena', 'Questa cosa è collegata ad altre. Premila per scollegarla.'],
 		mic: ['Microfono', 'Di’ la parola invece di scriverla. Si attiva nelle impostazioni.'],
 		speaker: ['Altoparlante', 'Legge ad alta voce. Si attiva nelle impostazioni.'],
-		mark: ['Lettera in un cerchio', 'Questo testo è tradotto da una macchina. La scheda mostra l’originale.'],
+		mark: ['Lettera in un cerchio', 'Accanto a una parola: una macchina ha tradotto alcuni dei suoi significati. Passa su un significato per vedere se è uno di quelli; la sua scheda mostra l’originale.'],
+		heading: ['Nome sul bordo di un cerchio piccolo', 'Il significato a cui appartengono quelli all’interno, che ne sono sfumature. Premilo per la sua scheda.'],
+		fold: ['Freccia su un cerchio', 'Chiude i passaggi dietro quel cerchio in tre puntini, così un albero lungo si accorcia.'],
+		folded: ['Puntini tra due cerchi', 'Una parte chiusa: i passaggi in mezzo sono nascosti e la forma più antica resta in vista. Premi i puntini per riaprirla.'],
+		turn: ['1/3 con frecce', 'La parola ha più etimologie. Le frecce passano alla precedente e alla successiva.'],
 		analyzer: ['«Analizzatore» tratteggiato', 'Una radice o uno schema ricavati da un programma, non da un dizionario. Se al suo posto c’è «IA», due modelli di IA concordano sulla radice.'],
 		download: ['Scarica', 'Porta la lingua su questo dispositivo; il numero è la dimensione.'],
 		rename: ['Matita', 'Rinomina un elemento salvato.'],
@@ -296,7 +314,7 @@ const it: Manual = {
 		['Trascina un punto vuoto', 'Sposta il piano.'],
 		['Rotellina o due dita', 'Zoom.'],
 		['Doppio clic su un punto vuoto', 'Mostra un piccolo + che aggiunge qualcosa lì.'],
-		['Doppio clic su un albero', 'Mostra che cosa puoi farne: sposta, ridimensiona, salva, chiudi.'],
+		['Doppio clic su un albero', 'Mostra che cosa puoi farne: sposta, salva, chiudi.'],
 		['Premi una parola o un significato', 'La sua scheda si aggiunge al piano e resta finché non la elimini. Passarci sopra la mostra soltanto.'],
 		['Clic destro', 'Mostra che cosa puoi fare con la cosa sotto il puntatore.'],
 		['Tieni premuto un significato e trascina', 'Lo sposta dentro la sua parte del cerchio.'],
@@ -334,9 +352,10 @@ const fa: Manual = {
 		canvas: [
 			'پیکان کنار دکمهٔ افزودن می‌گوید چه بیفزایید: واژه، واژهٔ ترجمه‌شده، واژه‌های یک معنا، ریشه‌شناسی، یادداشت یا شکل.',
 			'جایی را که باید برود کلیک کنید.',
+			'ریشه‌شناسی می‌تواند از یک واژه، از ریشه‌ای عربی مانند ك ت ب یا از صورتی کهن‌تر مانند واژه‌ای لاتین آغاز شود.',
 			'چیزها را به هم پیوند دهید تا با هم جابه‌جا و بزرگ و کوچک شوند، و تخته را ذخیره کنید تا به آن برگردید.'
 		],
-		saved: ['مورد ذخیره‌شده را باز کنید تا ببینید یا تغییرش دهید. صفحه‌های دیگر عوض نمی‌شوند.', 'آن را به تختهٔ مطالعه‌ای که باز است یا به یک تختهٔ ذخیره‌شده بیفزایید.'],
+		saved: ['مورد ذخیره‌شده را باز کنید تا ببینید یا تغییرش دهید. صفحه‌های دیگر عوض نمی‌شوند.', 'با تنظیماتی باز می‌شود که با آن ذخیره شده است و وقتی خارج شوید تنظیمات خودتان برمی‌گردد.', 'آن را به تختهٔ مطالعه‌ای که باز است یا به یک تختهٔ ذخیره‌شده بیفزایید.'],
 		languages: ['زبان‌هایی را که به کار می‌برید علامت بزنید تا در هر فهرست اول بیایند.', 'یک زبان را کامل بارگیری کنید تا بی‌اینترنت کار کند، یا آن را حذف کنید.']
 	},
 	tree: 'درخت‌های ریشه‌شناسی',
@@ -353,7 +372,7 @@ const fa: Manual = {
 	],
 	treeMore: 'معنای هر نوشتهٔ روی پیکان‌ها',
 	symbols: 'هر نماد چه معنایی دارد',
-	groups: groups('بالای بوم', 'در لبه‌های بوم', 'روی واژه‌ها، کارت‌ها و کادرهای جستجو', 'در ذخیره‌شده‌ها و زبان‌ها'),
+	groups: groups('بالای بوم', 'در لبه‌های بوم', 'روی واژه‌ها، کارت‌ها و کادرهای جستجو', 'در ذخیره‌شده‌ها و زبان‌ها', 'روی گروه‌های معنا و ریشه‌شناسی'),
 	symbol: {
 		link: ['پیوند', 'چند چیز را برگزینید و پیوند دهید تا با هم جابه‌جا و بزرگ و کوچک شوند.'],
 		undo: ['برگرداندن', 'آخرین تغییر را پس می‌گیرد.'],
@@ -373,7 +392,11 @@ const fa: Manual = {
 		chain: ['زنجیر', 'این چیز به چیزهای دیگر پیوند دارد. آن را بزنید تا جدا شود.'],
 		mic: ['میکروفون', 'واژه را به جای نوشتن بگویید. در تنظیمات روشن می‌شود.'],
 		speaker: ['بلندگو', 'بلند می‌خواند. در تنظیمات روشن می‌شود.'],
-		mark: ['حرفی در دایره', 'این متن را ماشین ترجمه کرده است. کارت متن اصلی را نشان می‌دهد.'],
+		mark: ['حرفی در دایره', 'کنار واژه: برخی از معناهایش را ماشین ترجمه کرده است. به هر معنا اشاره کنید تا ببینید از آن‌هاست یا نه؛ کارتش متن اصلی را نشان می‌دهد.'],
+		heading: ['نام روی لبهٔ دایرهٔ کوچک', 'معنایی که معناهای درون دایره زیرمجموعهٔ آن‌اند. برای دیدن کارتش آن را فشار دهید.'],
+		fold: ['پیکان روی دایره', 'گام‌های پشت آن دایره را در سه نقطه می‌بندد تا درخت بلند کوتاه شود.'],
+		folded: ['نقطه‌ها میان دو دایره', 'بخشی بسته: گام‌های میانی پنهان‌اند و کهن‌ترین صورت پیداست. نقطه‌ها را فشار دهید تا دوباره باز شود.'],
+		turn: ['1/3 با پیکان‌ها', 'واژه چند ریشه‌شناسی دارد. پیکان‌ها به قبلی و بعدی می‌روند.'],
 		analyzer: ['«تحلیلگر» با خط‌چین', 'ریشه یا وزنی که یک برنامه یافته، نه فرهنگ لغت. اگر به جایش «هوش مصنوعی» باشد، دو مدل بر ریشه توافق دارند.'],
 		download: ['بارگیری', 'زبان را به این دستگاه می‌آورد؛ عدد، اندازهٔ آن است.'],
 		rename: ['مداد', 'نام مورد ذخیره‌شده را عوض می‌کند.'],
@@ -384,7 +407,7 @@ const fa: Manual = {
 		['جای خالی را بکشید', 'بوم جابه‌جا می‌شود.'],
 		['چرخ موس یا دو انگشت', 'بزرگ‌نمایی می‌کند.'],
 		['دوبار کلیک روی جای خالی', '+ کوچکی نشان می‌دهد که آنجا چیزی می‌افزاید.'],
-		['دوبار کلیک روی درخت', 'نشان می‌دهد با آن چه می‌توان کرد: جابه‌جایی، تغییر اندازه، ذخیره، بستن.'],
+		['دوبار کلیک روی درخت', 'نشان می‌دهد با آن چه می‌توان کرد: جابه‌جایی، ذخیره، بستن.'],
 		['زدن روی واژه یا معنا', 'کارتش به بوم افزوده می‌شود و تا حذفش نکنید می‌ماند. اشاره به آن فقط کارت را نشان می‌دهد.'],
 		['کلیک راست', 'نشان می‌دهد با چیز زیر نشانگر چه می‌توان کرد.'],
 		['معنا را نگه دارید و بکشید', 'درون بخش خودش از دایره جابه‌جا می‌شود.'],

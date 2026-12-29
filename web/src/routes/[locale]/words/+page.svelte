@@ -4,13 +4,14 @@
 	import { dictionary } from '#lib/dictionary.svelte.ts';
 	import { glossOf } from '#lib/db/pack.ts';
 	import { displayLemma } from '#lib/data.ts';
-	import { settings } from '#lib/settings.svelte.ts';
+	import { OFFENSIVE_KEYS, settings } from '#lib/settings.svelte.ts';
+	import { allHidden } from '#lib/tags.ts';
 	import Gloss from '#lib/components/Gloss.svelte';
 	import Marker from '#lib/components/Marker.svelte';
 	import MicButton from '#lib/components/MicButton.svelte';
 	import type { Hit } from '#lib/search.ts';
 	import type { Entry } from '#lib/types.ts';
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { prefs } from '#lib/prefs.svelte.ts';
 
 	const base = siteBase();
@@ -80,12 +81,13 @@
 	const total = $derived(counts.reduce((n, [, c]) => n + c, 0));
 	const data = $derived(ready && dictionary.ready ? (void dictionary.version, dictionary.view()) : null);
 	let filter = $state('');
-	let hits = $state<Hit[]>([]);
+	let found = $state.raw<Hit[]>([]);
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
+	const hits = $derived(settings.hideOffensive ? found.filter((h) => !allHidden(h.entry.senses, OFFENSIVE)) : found);
 	let missed = $state(false);
 	let searched = $state('');
 	let heard = $state('');
 	let again = $state(0);
-	let timer: ReturnType<typeof setTimeout> | undefined;
 	/** Counts the searches, so that only the latest one shows its answer. */
 	let seq = 0;
 	// A language that finishes downloading brings its words into the results already shown.
@@ -93,22 +95,22 @@
 	$effect(() => {
 		void dbs;
 		const q = filter.trim();
-		clearTimeout(timer);
 		const mine = ++seq;
 		if (!q || !ready) {
-			hits = [];
+			found = [];
 			searched = '';
 			return;
 		}
 		void again;
-		timer = setTimeout(async () => {
+		untrack(() => dictionary.pause(250)).then(async () => {
+			if (mine !== seq) return;
 			const got = await dictionary.search(q, LOCALES, 60, () => mine === seq);
 			if (mine === seq) {
-				hits = got.hits;
+				found = got.hits;
 				missed = got.missed;
 				searched = q;
 			}
-		}, 250);
+		});
 	});
 	const firstGloss = (e: Entry) => glossOf(data?.concepts[e.senses[0]?.concept], locale, { original: settings.showOriginal });
 	const compareHref = (e: Entry) => `${base}/${locale}/?w=${encodeURIComponent(e.id)}`;
@@ -136,7 +138,7 @@
 	<p>{total ? m.wordsIntro(total) : m.loading}</p>
 {/if}
 {#if counts.length}
-	<ul class="counts">
+	<ul class="counts still">
 		{#each counts as [l, n] (l)}<li><span>{m.langName[l]}</span> <strong>{num(locale, n)}</strong></li>{/each}
 	</ul>
 {/if}
@@ -145,7 +147,7 @@
 <div class="filter">
 	<label class="field-label" for="filter">{m.filterWords}</label>
 	<div class="box" class:voice={settings.voiceInput}>
-		<input id="filter" type="search" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="filter-hint" bind:value={filter} />
+		<input id="filter" onfocus={() => dictionary.warm()} type="search" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="filter-hint" bind:value={filter} />
 		<MicButton lang={locale} {locale} ontext={(x) => (filter = x)} onstate={(x) => (heard = x)} />
 	</div>
 	<p id="filter-hint" class="hint">{m.filterWordsHint}</p>
@@ -154,7 +156,7 @@
 </div>
 
 {#if hits.length}
-	<ul class="hits">
+	<ul class="hits still">
 		{#each hits as h (h.entry.id)}
 			<li>
 				<a href={compareHref(h.entry)} lang={h.entry.lang} hreflang={h.entry.lang}><bdi class="hw">{displayLemma(h.entry)}</bdi></a>
@@ -197,7 +199,7 @@
 	</form>
 	{#if suggestions.length}
 		<h3>{m.suggestQueued(suggestions.length)}</h3>
-		<ul class="queued">
+		<ul class="queued still">
 			{#each suggestions as sg, i (sg.at)}
 				<li>
 					<span class="muted">{m.langName[sg.lang]}:</span> <bdi lang={sg.lang} class="hw">{sg.word}</bdi> · <bdi>{sg.meaning}</bdi>

@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { siteBase } from '#lib/base.ts';
+	import { myIpa } from '#lib/myipa.svelte.ts';
 	import { addHref } from '#lib/prefs.svelte.ts';
 	import CardShell, { type CardHost } from './CardShell.svelte';
 	import SpeakButton from './SpeakButton.svelte';
@@ -38,6 +40,7 @@
 		pinned,
 		x,
 		y,
+		z = 1,
 		card = $bindable(null),
 		onadd,
 		onsave,
@@ -61,6 +64,7 @@
 		pinned: boolean;
 		x: number;
 		y: number;
+		z?: number;
 		card?: HTMLElement | null;
 		/** Leave out to hide the Add button (the word is already the one on the canvas). */
 		onadd?: (e: Entry) => void;
@@ -73,7 +77,7 @@
 		/** What the card is about, so that another word's card starts from its own place. */
 		item: string;
 		onpin?: () => void;
-		ondrop?: (at: { x: number; y: number }) => void;
+		ondrop?: (at: { x: number; y: number }, z: number, sized?: boolean) => void;
 		/** Set for a card that is a thing on the canvas. */
 		host?: CardHost;
 		quick?: boolean;
@@ -96,6 +100,20 @@
 	});
 	const forms = $derived((entry.forms ?? []).filter((f) => f !== entry.lemma && f !== entry.vocalized));
 	const facts = $derived(!!(entry.of?.length || entry.root || entry.etymology || dialect.length || forms.length || sense?.history));
+
+	/** The pronunciation the person wrote for it, and the one being written. */
+	const mine = $derived(entry.ipa ? undefined : myIpa.get(entry.id));
+	let ipaDraft = $state<string | null>(null);
+	let ipaInput: HTMLInputElement | undefined = $state();
+	const wordId = $derived(entry.id);
+	$effect(() => {
+		void wordId;
+		ipaDraft = null;
+	});
+	function keepIpa() {
+		myIpa.set(entry.id, ipaDraft ?? '');
+		ipaDraft = null;
+	}
 
 	// Example sentences download only when asked for.
 	let examples = $state<Example[] | null>(null);
@@ -139,6 +157,7 @@
 	{pinned}
 	{x}
 	{y}
+	{z}
 	{item}
 	addable={!!onadd}
 	{onclose}
@@ -156,11 +175,12 @@
 			<SpeakButton text={displayLemma(entry)} lang={entry.lang} {locale} {tab} />
 			<span class="lang">{m.langName[entry.lang]}</span>
 		</p>
-		{#if entry.translit || entry.ipa}
+		{#snippet said(text: string)}<span class="sr-only">{m.ipa}: </span><span class="ipa" lang="{entry.lang}-fonipa" dir="ltr">{text}</span>{/snippet}
+		{#if entry.translit || entry.ipa || mine}
 			<p class="translit">
 				{#if entry.translit}<span lang="{entry.lang}-Latn">{entry.translit}</span>{/if}
-				{#if entry.translit && entry.ipa}<span aria-hidden="true"> · </span>{/if}
-				{#if entry.ipa}<span class="sr-only">{m.ipa}: </span><span class="ipa" lang="{entry.lang}-fonipa" dir="ltr">{entry.ipa}</span>{/if}
+				{#if entry.translit && (entry.ipa || mine)}<span aria-hidden="true"> · </span>{/if}
+				{#if entry.ipa}{@render said(entry.ipa)}{:else if mine}{@render said(mine)} <span class="amark">{m.ipaMine}</span>{/if}
 			</p>
 		{/if}
 	{/snippet}
@@ -181,6 +201,19 @@
 				<button type="button" class="hc-btn" tabindex={tab} onclick={() => onety(entry)}>{m.addKindEty}</button>
 			{/if}
 		</div>
+	{/if}
+
+	{#if !entry.ipa}
+		<!-- No dictionary says how it is pronounced: the person can write it, for this device. -->
+		{#if ipaDraft === null}
+			<p class="hc-row"><button type="button" class="hc-btn" tabindex={tab} onclick={() => ((ipaDraft = mine ?? ''), tick().then(() => ipaInput?.focus()))}>{mine ? m.ipaEdit : m.ipaAdd}</button></p>
+		{:else}
+			<form class="ipa-form" onsubmit={(ev) => (ev.preventDefault(), keepIpa())}>
+				<label for="ipa-{id}">{m.ipa}</label>
+				<input id="ipa-{id}" bind:this={ipaInput} bind:value={ipaDraft} dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="/…/" maxlength="80" tabindex={tab} onkeydown={(ev) => ev.key === 'Escape' && (ev.preventDefault(), ev.stopPropagation(), (ipaDraft = null))} />
+				<button type="submit" class="hc-btn main" tabindex={tab}>{m.saveShort}</button>
+			</form>
+		{/if}
 	{/if}
 
 	{#if facts}
@@ -286,6 +319,23 @@
 		margin: 0;
 		color: var(--muted);
 		font-style: italic;
+	}
+	.ipa-form {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-block: 0.5rem;
+	}
+	.ipa-form label {
+		font-size: 0.85em;
+		color: var(--muted);
+	}
+	.ipa-form input {
+		flex: 1;
+		min-width: 0;
+		min-height: 36px;
+		padding: 0.2rem 0.5rem;
+		font-size: 1em;
 	}
 	.ipa {
 		font-family: 'Charis SIL', 'Doulos SIL', 'Gentium Plus', 'Noto Sans', 'Segoe UI', sans-serif;

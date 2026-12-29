@@ -7,12 +7,23 @@ export interface InstalledDb {
 	version: string;
 	file?: string;
 	memory?: boolean;
+	/** A database of an older version of the app: the word files take its place as soon as they can. */
+	old?: boolean;
 }
-/** The folder in the browser's private files where SQLite keeps the databases: "." and the pool's name, then its own folder for them. */
+/** The folder in the browser's private files where the word files are. */
+export const WORDS_AT = `${STORED_NAME}-words`;
+/** Where versions of the app before December 2026 kept SQLite databases: "." and the pool's name, then SQLite's own folder for them. */
 export const POOL = STORED_NAME;
 export const FILES_AT = [`.${POOL}`, '.opaque'];
 
-/** Databases on the device per language, the best (full before core) first. */
+/** A file to download, and what it is called on the device. */
+export interface FileInfo {
+	name: string;
+	base: string;
+	parts: { name: string; bytes: number }[];
+}
+
+/** What is on the device per language, the best (full before core) first; under "shared", the files of meanings that languages share. */
 export type Installed = Record<string, InstalledDb[]>;
 
 /** What every tab can read: whether it is kept on the device, and each language's databases. */
@@ -51,10 +62,10 @@ export type Res = { type: 'result'; id: number; ok: true; result: unknown } | { 
  * asking tab's own channel (`${CHANNEL}:${from}`), so the other tabs never have to unpack them.
  *
  * The number is the version of these messages: change it with them, so that tabs still running an older
- * version of the app don't misread them. The lock's name never changes: it stands for the files.
+ * version of the app don't misread them. The lock stands for the word files: whoever has it writes them.
  */
-export const CHANNEL = `${STORED_NAME}-db-1`;
-export const LOCK = `${STORED_NAME}-db`;
+export const CHANNEL = `${STORED_NAME}-db-2`;
+export const LOCK = WORDS_AT;
 export type TabMsg =
 	| { t: 'who'; from: string }
 	| { t: 'ping' }

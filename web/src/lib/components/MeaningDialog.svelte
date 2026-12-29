@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { fill, LOCALES, t, type Locale } from '#lib/i18n.ts';
 	import { displayLemma } from '#lib/data.ts';
 	import { glossOf } from '#lib/db/pack.ts';
@@ -9,6 +9,7 @@
 	import Gloss from './Gloss.svelte';
 	import Marker from './Marker.svelte';
 	import MicButton from './MicButton.svelte';
+	import MicLang, { micLang } from './MicLang.svelte';
 	import { settings } from '#lib/settings.svelte.ts';
 
 	/**
@@ -79,7 +80,9 @@
 			return;
 		}
 		searching = true;
-		const timer = setTimeout(async () => {
+		let off = false;
+		untrack(() => dictionary.pause(150)).then(async () => {
+			if (off) return;
 			// Meanings whose gloss matches, and the meanings of a word typed in full.
 			const [byGloss, words] = await Promise.all([dictionary.searchConcepts(q), dictionary.search(q, undefined, 3, () => false).then((r) => r.hits)]);
 			const exact = words.filter((h) => h.score >= 100).map((h) => h.entry.id);
@@ -90,8 +93,8 @@
 				found = [...new Set([...ofWords, ...byGloss])];
 				searching = false;
 			}
-		}, 150);
-		return () => clearTimeout(timer);
+		});
+		return () => (off = true);
 	});
 	const hits = $derived.by(() => {
 		const q = searchKey(query);
@@ -192,10 +195,11 @@
 		<label class="search">
 			<span class="step">{m.meaningSearch}</span>
 			<span class="field" class:mic={settings.voiceInput}>
-				<input bind:this={input} type="search" bind:value={query} {onkeydown} autocomplete="off" spellcheck="false" aria-describedby="meaning-count" />
-				{#if showing}<MicButton lang={locale} {locale} ontext={heard} />{/if}
+				<input bind:this={input} type="search" bind:value={query} {onkeydown} onfocus={() => dictionary.warm()} autocomplete="off" spellcheck="false" aria-describedby="meaning-count" />
+				{#if showing}<MicButton lang={micLang(locale)} {locale} ontext={heard} />{/if}
 			</span>
 		</label>
+		{#if showing}<MicLang {locale} />{/if}
 		<p id="meaning-count" class="muted count" role="status">{!query.trim() ? (total ? m.meaningsTotal(total) : '') : shown ? m.meanings(shown) : searching ? m.searching : m.noMeaningFound}</p>
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<ul class="hits" aria-label={m.meaningSearch} onkeydown={listKeys}>

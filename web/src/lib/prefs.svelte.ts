@@ -115,10 +115,14 @@ class Prefs {
 		this.setJSON(`layout:${this.key(screen)}`, value);
 	}
 
+	/** Where an open item's settings are kept, for a reload. */
+	settingsKey = (screen: Key) => `settings:${screen}`;
+
 	/** Forgets a saved item's own canvas once it is closed. */
 	forget(screen: Key) {
 		this.setJSON(`layout:${screen}`, null);
 		this.setJSON(`saved-sig:${screen}`, null);
+		write(this.settingsKey(screen), null);
 		if (this.screens[screen] !== undefined) this.screens = { ...this.screens, [screen]: undefined };
 		write(`screen:${screen}`, null);
 	}
