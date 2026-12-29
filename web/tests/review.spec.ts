@@ -86,21 +86,39 @@ test('linked circles move together', async ({ page }) => {
 test('a meaning moves after a hold, inside its own part of the diagram; on a phone the canvas moves instead', async ({ page, isMobile }) => {
 	test.skip(!!isMobile, 'Meanings stay in place on a phone: tests/dec27.spec.ts');
 	await ready(page);
-	// The first meaning that nothing covers (on a phone the menu can sit over the left edge).
+	// A meaning that nothing covers, and a place with room for it in its own part: on a full one it goes to the nearest free place.
 	const all = page.locator('button.meaning:not(.shared)');
-	const free = await all.evaluateAll((els) =>
-		els.findIndex((e) => {
-			const r = e.getBoundingClientRect();
-			return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
-		})
-	);
-	const m = all.nth(free);
+	const go = await all.evaluateAll((els) => {
+		const box = (e: Element) => e.getBoundingClientRect();
+		const rings = [...document.querySelectorAll('.board .ring circle')].map(box).map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, r: r.width / 2 }));
+		const things = [...document.querySelectorAll('.board button, .board .bubble, .controls, .tools')].filter((e) => !e.closest('.ring') && box(e).width);
+		for (const [i, e] of els.entries()) {
+			const r = box(e);
+			const [cx, cy] = [r.x + r.width / 2, r.y + r.height / 2];
+			if (!e.contains(document.elementFromPoint(cx, cy))) continue;
+			const others = things.filter((o) => o !== e && !e.contains(o)).map(box);
+			const within = (x: number, y: number) => rings.map((c) => Math.hypot(x - c.x, y - c.y) < c.r - 12).join();
+			const without = (x: number, y: number) => rings.map((c) => Math.hypot(x - c.x, y - c.y) < c.r + 12).join();
+			const part = within(cx, cy);
+			for (let d = 15; d <= 90; d += 5)
+				for (let a = 0; a < 24; a++) {
+					const [dx, dy] = [d * Math.cos((a * Math.PI) / 12), d * Math.sin((a * Math.PI) / 12)];
+					const corners = [r.left, r.right].flatMap((x) => [r.top, r.bottom].map((y) => [x + dx, y + dy] as const));
+					if (!corners.every(([x, y]) => within(x, y) === part && without(x, y) === part)) continue;
+					if (others.some((o) => o.left < r.right + dx + 10 && o.right > r.left + dx - 10 && o.top < r.bottom + dy + 10 && o.bottom > r.top + dy - 10)) continue;
+					return { i, dx, dy };
+				}
+		}
+		return null;
+	});
+	expect(go).toBeTruthy();
+	const m = all.nth(go!.i);
 	const text = (await m.textContent())!.trim();
 	const b = (await m.boundingBox())!;
 	await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
 	await page.mouse.down();
 	await page.waitForTimeout(500);
-	await page.mouse.move(b.x + b.width / 2 + 12, b.y + b.height / 2 + 16, { steps: 6 });
+	await page.mouse.move(b.x + b.width / 2 + go!.dx, b.y + b.height / 2 + go!.dy, { steps: 6 });
 	await expect(page.locator('.held')).toHaveCount(1);
 	await page.mouse.up();
 	await expect(page.locator('.held')).toHaveCount(0);
@@ -110,7 +128,7 @@ test('a meaning moves after a hold, inside its own part of the diagram; on a pho
 	// It is where it was put, not back in its old place.
 	await expect(page.getByRole('status').filter({ hasText: /^Moved .+\.$/ })).toBeAttached();
 	const now = (await page.locator('button.meaning:not(.shared)', { hasText: text }).first().boundingBox())!;
-	expect(Math.hypot(now.x + now.width / 2 - (b.x + b.width / 2), now.y + now.height / 2 - (b.y + b.height / 2))).toBeGreaterThan(5);
+	expect(Math.hypot(now.x + now.width / 2 - (b.x + b.width / 2 + go!.dx), now.y + now.height / 2 - (b.y + b.height / 2 + go!.dy))).toBeLessThan(2);
 	await expect(page.locator('#card-panel:not([inert])')).toBeHidden();
 });
 
