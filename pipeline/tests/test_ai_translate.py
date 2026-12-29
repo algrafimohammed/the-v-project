@@ -1,5 +1,6 @@
 """Machine translation of the top words' glosses: which glosses, guarded answers, resuming."""
 import json
+import threading
 from dataclasses import replace
 from types import SimpleNamespace as NS
 
@@ -344,6 +345,29 @@ def test_a_checker_mends_a_missing_part_and_another_makers_model_rechecks_it(tmp
     assert row["before"] == "organo" and row["hands"] == ["gemini-x", "gpt-1"]
     sigs = ai_translate.load_signatures(out)
     assert sigs[row["sig"]]["stage"] == "repair" and sigs[row["sig"]]["model"] == "gpt-1"
+
+
+def test_the_run_cannot_end_between_a_rejection_and_its_repair(tmp_path, monkeypatch):
+    # Otherwise the next run finds the translation checked, and never mends it.
+    out, u = _one(tmp_path)
+    ending, append_check = threading.Thread(target=ai_review.end_run), ai_translate._append_check
+
+    def then_the_run_ends(*a):
+        append_check(*a)
+        ending.start()
+        ending.join(0.3)
+
+    monkeypatch.setattr(ai_translate, "_append_check", then_the_run_ends)
+    pool = ai_models.SecondCheck([_Says("gpt-1", bad="organo", fix=lambda t: "organo della vista")])
+    checking = threading.Thread(target=lambda: ai_translate.check_run([u], pool, out_dir=out, log=lambda s: None))
+    ai_review.begin_run()
+    try:
+        checking.start()
+        checking.join(30)
+        ending.join(30)
+    finally:
+        ai_review.begin_run()
+    assert [r["gloss"] for r in ai_translate.latest_translations(out).values()] == ["organo della vista"]
 
 
 def test_a_mended_text_shows_only_after_its_recheck_and_waits_when_nobody_else_is_left(tmp_path):
