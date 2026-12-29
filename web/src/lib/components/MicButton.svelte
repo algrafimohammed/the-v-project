@@ -29,6 +29,11 @@
 	$effect(() => {
 		if (!settings.voiceInput) stop?.();
 	});
+	// Another language chosen: what is listening now listens for the old one.
+	$effect(() => {
+		void lang;
+		return () => stop?.();
+	});
 
 	const reason = $derived(why === null ? '' : (why === 'language' || why === 'unsupported') && here().browser === 'brave' && lang !== 'en' ? mt.whyBrave : mt.why[why]);
 

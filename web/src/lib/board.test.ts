@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardCheck, moveCheck, boardQuery, inOrder, parseBoard, rightOf } from './board';
+import { boardCheck, moveCheck, boardQuery, inOrder, parseBoard, rightOf, withWaiting } from './board';
 
 describe('parseBoard and boardQuery', () => {
 	it('reads words, words across and meanings, and writes them back', () => {
@@ -42,6 +42,19 @@ describe('parseBoard and boardQuery', () => {
 		expect(parseBoard('?w=en%3AWashington%2C%20D.C.,en%3Aeye', 'compare').map((r) => r.id)).toEqual(['en:Washington, D.C.', 'en:eye']);
 		expect(parseBoard('?w=en:Washington,+D.C.,en:eye', 'compare').map((r) => r.id)).toEqual(['en:Washington, D.C.', 'en:eye']);
 		expect(parseBoard('?w=en%3AWashington%2C%20D.C.&l=it', 'across')).toEqual([{ kind: 'a', id: 'en:Washington, D.C.', l: 'it' }]);
+	});
+
+	it('keeps a circle that waits for its word, in its place', () => {
+		const was = parseBoard('?w=en:a,en:b,en:c&x=it:d~en', 'canvas');
+		const waits = (r: { id: string }) => r.id === 'en:b' || r.id === 'it:d';
+		const shown = was.filter((r) => !waits(r));
+		expect(withWaiting(shown, was, waits)).toEqual(was);
+		// One added, and the one before it taken off.
+		const next = [{ kind: 'w' as const, id: 'en:c' }, { kind: 'w' as const, id: 'en:e' }];
+		expect(boardQuery(withWaiting(next, was, waits))).toBe(boardQuery(parseBoard('?w=en:b,en:c,en:e&x=it:d~en', 'canvas')));
+		// Looked up again meanwhile: it is there once.
+		expect(withWaiting([...shown, { kind: 'w', id: 'en:b' }], was, waits).filter((r) => r.id === 'en:b')).toHaveLength(1);
+		expect(withWaiting(shown, was, () => false)).toEqual(shown);
 	});
 
 	it('drops an unknown target language and writes nothing for an empty canvas', () => {

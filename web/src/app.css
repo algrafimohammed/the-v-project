@@ -338,6 +338,25 @@ main:focus {
 	padding-inline: 1rem;
 }
 
+/* A page keeps its frame in every language: columns, buttons and boxes stay where they are, and only the
+   text inside them, with its own lists, reads from the right in Arabic and Persian. What is laid out in
+   boxes but is a list for screen readers has the class "still". */
+[dir='rtl'] .steady,
+[dir='rtl'] .steady :where(div, nav, section, form, fieldset, select, .switch, input[type='range'], .still):not([dir], .steady [dir='ltr'] *) {
+	direction: ltr;
+}
+[dir='rtl'] .steady :where(h1, h2, h3, h4, p, ul:not(.still), ol:not(.still), li, dt, dd, label, legend, summary, button, input:not(.switch, [type='range']), textarea, .btn):not([dir], .steady [dir='ltr'] *) {
+	direction: rtl;
+}
+/* Headings and text end at the same line, so the two stay one column. */
+[dir='rtl'] .steady :where(h1, h2, h3, h4, p) {
+	max-width: 44rem;
+}
+/* A line that holds only buttons is part of the frame. */
+[dir='rtl'] .steady :where(p.acts, p:has(> .btn:only-child)):not([dir]) {
+	direction: ltr;
+}
+
 .skip {
 	position: absolute;
 	inset-inline-start: 0.5rem;
@@ -360,6 +379,26 @@ main:focus {
 .hw:lang(fa) {
 	font-size: 1.15em;
 	font-weight: 600;
+}
+
+/* A choice in a menu (the side menu's pages, the app's languages): the one in use, and in a list the one
+   pointed at or reached with the keyboard. One look for all of them, so a new one is given here alone. */
+.menu-link {
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+.menu-link:hover {
+	background: var(--chip-bg);
+}
+.menu-link[aria-current],
+.site-langs .menu-link:is(:hover, :focus-visible) {
+	background: var(--chip-bg);
+	box-shadow: inset 4px 0 0 var(--accent);
+	color: var(--accent);
+}
+.site-langs .menu-link:focus-visible {
+	outline: 1px solid transparent;
 }
 
 /* Buttons and fields */

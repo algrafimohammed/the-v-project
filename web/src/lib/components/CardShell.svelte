@@ -7,8 +7,8 @@
 		h?: number;
 		grab: () => void;
 		move: (dx: number, dy: number) => void;
-		/** A new size; dx is how far its left side went, in a card written from the right. */
-		size: (w: number, h: number, dx: number) => void;
+		/** Its size times f, text and all, counted from when it was grabbed; the corner across from the one held stays. */
+		scale: (f: number) => void;
 		drop: () => void;
 		remove: () => void;
 		/** While things are being linked: a press picks it. */
@@ -27,7 +27,8 @@
 	/**
 	 * The one template of every card in the app: a word, a meaning, an Arabic root. A head that can be
 	 * dragged, with the title, what belongs to it and Close; the card's own parts under it; and a corner
-	 * that resizes it. The size a person gives a card is kept, for that kind of card, on this device.
+	 * that resizes it, what it says along with it. The size a person gives a card is kept, for that kind of
+	 * card, on this device.
 	 * With a host it is a thing on the canvas: the host places it, moves it and keeps its size.
 	 */
 	let {
@@ -38,6 +39,7 @@
 		pinned,
 		x,
 		y,
+		z = 1,
 		item,
 		fixed = false,
 		addable = false,
@@ -61,6 +63,8 @@
 		pinned: boolean;
 		x: number;
 		y: number;
+		/** How large it is drawn, 1 as built; a card on the canvas has its own. */
+		z?: number;
 		/** What the card is about: another one starts from its own place again. */
 		item: string;
 		/** Placed on the window rather than on the canvas. */
@@ -75,7 +79,7 @@
 		/** Taking hold of a preview keeps it open. */
 		onpin?: () => void;
 		/** A preview the person dragged or resized was let go there. */
-		ondrop?: (at: { x: number; y: number }) => void;
+		ondrop?: (at: { x: number; y: number }, z: number, sized?: boolean) => void;
 		/** A click on the body, outside its links and buttons. */
 		onbody?: () => void;
 		onpointerenter?: () => void;
@@ -96,9 +100,11 @@
 	let moved = $state<{ item: string; x: number; y: number } | null>(null);
 	const at = $derived(host ? { x: 0, y: 0 } : moved && moved.item === item ? moved : { x, y });
 	$effect(() => cardSize.load());
-	const size = $derived(host ? { w: host.w, h: host.h } : cardSize.of[kind]);
+	/** The size it is being given, until the canvas takes it over. */
+	let grown = $state<{ item: string; z: number } | null>(null);
+	const zoom = $derived(host ? 1 : grown && grown.item === item ? grown.z : fixed ? cardSize.z(kind) : z);
 
-	type Drag = { mode: 'move' | 'size'; pid: number; sx: number; sy: number; x: number; y: number; w: number; h: number };
+	type Drag = { mode: 'move' | 'size'; pid: number; sx: number; sy: number; x: number; y: number; w: number; h: number; z: number; px: number };
 	let drag = $state<Drag | null>(null);
 	/** A drag that ends over the body is not a click on it. */
 	let dragged = false;
@@ -114,22 +120,20 @@
 		host?.grab();
 		(ev.currentTarget as Element).setPointerCapture?.(ev.pointerId);
 		dragged = false;
-		drag = { mode, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, x: at.x, y: at.y, w: card.offsetWidth, h: card.offsetHeight };
+		drag = { mode, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, x: at.x, y: at.y, w: card.offsetWidth * zoom, h: card.offsetHeight * zoom, z: zoom, px: host?.px ?? 1 };
 	}
 	function placeAt(px: number, py: number) {
 		const b = bounds();
 		// The head never leaves the screen, so the card can always be taken hold of again.
-		moved = { item, x: Math.max(8 - (card?.offsetWidth ?? 0) + 80, Math.min(px, b.w - 80)), y: Math.max(4, Math.min(py, b.h - 44)) };
+		moved = { item, x: Math.max(8 - (card?.offsetWidth ?? 0) * zoom + 80, Math.min(px, b.w - 80)), y: Math.max(4, Math.min(py, b.h - 44)) };
 	}
-	/** A card on the canvas given a new size: the next one of its kind opens as large. */
-	function hostSize(w: number, h: number, w0: number) {
-		const to = { w: Math.round(Math.max(240, Math.min(w, 900))), h: Math.round(Math.max(140, Math.min(h, 1200))) };
-		cardSize.set(kind, to.w, to.h);
-		host?.size(to.w, to.h, dir === 'rtl' ? w0 - to.w : 0);
-	}
-	function sizeTo(w: number, h: number) {
-		const b = bounds();
-		cardSize.set(kind, Math.round(Math.max(240, Math.min(w, b.w - 16))), Math.round(Math.max(140, Math.min(h, b.h - 16))));
+	/** A new size for a card not on the canvas yet, or never on it: f times what it was, from where it was. */
+	function sizeTo(f: number, d: Pick<Drag, 'x' | 'y' | 'w' | 'z'>) {
+		const to = Math.min(3, Math.max(0.5, d.z * f));
+		grown = { item, z: to };
+		if (fixed) cardSize.set(kind, to);
+		// The corner is at the end of the line, so in a right-to-left card it is the left one and the right side stays.
+		placeAt(dir === 'rtl' ? d.x + d.w - (d.w * to) / d.z : d.x, d.y);
 	}
 	function move(ev: PointerEvent) {
 		if (!drag || ev.pointerId !== drag.pid) return;
@@ -140,27 +144,20 @@
 			dragged = true;
 			if (!pinned) onpin?.();
 		}
-		if (host) {
-			const px = dx / host.px;
-			const py = dy / host.px;
-			if (drag.mode === 'move') host.move(px, py);
-			else hostSize(drag.w + (dir === 'rtl' ? -px : px), drag.h + py, drag.w);
-			return;
-		}
-		if (drag.mode === 'move') placeAt(drag.x + dx, drag.y + dy);
-		else {
-			// The corner is at the end of the line, so in a right-to-left card it is the left one and the right side stays.
-			const wide = dir === 'rtl' ? -dx : dx;
-			sizeTo(drag.w + wide, drag.h + dy);
-			placeAt(dir === 'rtl' ? drag.x + drag.w - cardSize.of[kind]!.w : drag.x, drag.y);
-		}
+		if (drag.mode === 'move') return host ? host.move(dx / host.px, dy / host.px) : placeAt(drag.x + dx, drag.y + dy);
+		// How far along its diagonal the corner went, against its size when the drag began.
+		const [w, h] = host ? [drag.w * drag.px, drag.h * drag.px] : [drag.w, drag.h];
+		const f = Math.max(0.1, 1 + ((dir === 'rtl' ? -dx : dx) * w + dy * h) / (w * w + h * h));
+		if (host) host.scale(f);
+		else sizeTo(f, drag);
 	}
 	function end(ev: PointerEvent) {
 		if (!drag || ev.pointerId !== drag.pid) return;
-		if (drag.mode === 'size') cardSize.keep();
+		const sized = drag.mode === 'size';
+		if (sized) cardSize.keep();
 		drag = null;
 		if (host) host.drop();
-		else if (dragged) ondrop?.(at);
+		else if (dragged) ondrop?.(at, zoom, sized);
 		setTimeout(() => (dragged = false));
 	}
 	const STEP: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -169,21 +166,19 @@
 		if (!d || !card) return;
 		ev.preventDefault();
 		const by = ev.shiftKey ? 80 : 20;
+		const f = 1 + ((d[0] * (dir === 'rtl' ? -1 : 1) + d[1]) * by) / 320;
 		if (host) {
 			host.grab();
 			if (mode === 'move') host.move(d[0] * by, d[1] * by);
 			else {
-				hostSize(card.offsetWidth + d[0] * by * (dir === 'rtl' ? -1 : 1), card.offsetHeight + d[1] * by, card.offsetWidth);
+				host.scale(f);
 				cardSize.keep();
 			}
 			return host.drop();
 		}
 		if (mode === 'move') placeAt(at.x + d[0] * by, at.y + d[1] * by);
 		else {
-			const w = card.offsetWidth;
-			const x0 = at.x;
-			sizeTo(w + d[0] * by * (dir === 'rtl' ? -1 : 1), card.offsetHeight + d[1] * by);
-			placeAt(dir === 'rtl' ? x0 + w - cardSize.of[kind]!.w : x0, at.y);
+			sizeTo(f, { x: at.x, y: at.y, w: card.offsetWidth * zoom, z: zoom });
 			cardSize.keep();
 		}
 	}
@@ -205,9 +200,9 @@
 	bind:this={card}
 	role={host ? 'group' : pinned ? 'dialog' : undefined}
 	aria-label={pinned ? label : undefined}
-	style="left: {at.x}px; top: {at.y}px{size ? `; width: ${size.w}px${size.h ? `; height: ${size.h}px` : ''}` : ''}"
+	style="left: {at.x}px; top: {at.y}px{host ? `; width: ${host.w}px${host.h ? `; height: ${host.h}px` : ''}` : zoom === 1 ? '' : `; --z: ${zoom}; transform: scale(${zoom})`}"
 	{dir}
-	transition:pop={{ duration: ms(quick || host ? 0 : 150) }}
+	transition:pop={{ from: '0 0', duration: ms(quick || host ? 0 : 150) }}
 	onkeydown={(ev) => {
 		if (ev.key !== 'Escape') return;
 		ev.preventDefault();
@@ -215,7 +210,7 @@
 		onclose(true);
 	}}
 	onclick={(ev) => {
-		if (dragged || (ev.target as Element).closest('a, button, .hc-head, .hc-size')) return;
+		if (dragged || (ev.target as Element).closest('a, button, form, .hc-head, .hc-size')) return;
 		onbody?.();
 	}}
 	{onpointerenter}
