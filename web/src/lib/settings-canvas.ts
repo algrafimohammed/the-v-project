@@ -1,22 +1,22 @@
-import { ringsAround, type RingItem } from './rings';
-
 /**
  * Where everything on the settings canvas stands. Every tab is a circle, as a word is on the other canvases;
  * its options are circles in it, some of them gathered in bubbles. Customization and Accessibility share a few
  * options, so the two overlap and those sit in the part they share. Circles that share nothing never overlap.
+ * Nothing is packed by chance: what is of one kind is of one size, evenly spaced around the middle.
  */
 export type TabKey = 'customization' | 'languages' | 'accessibility' | 'account' | 'about' | 'licensing';
 /** In the order they are read. */
 export const TAB_KEYS: TabKey[] = ['customization', 'accessibility', 'languages', 'about', 'account', 'licensing'];
 
-/** Sizes on the canvas at zoom 1: an option's circle, a language's, a topic's. */
-export const OPT = 232;
-export const LANG = 244;
+/** Sizes on the canvas at zoom 1: an option's circle and a topic's. */
+export const OPT = 250;
 export const TOPIC = 176;
-const NOTE = { w: 380, h: 190 };
-/** Room between circles that share nothing, and between those in one circle. */
+/** A circle that only opens a note. */
+const PLAIN = 165;
+/** Room between circles that share nothing, between those in one circle, and between those and its edge. */
 const APART = 80;
-const PAD = 16;
+const GAP = 16;
+const EDGE = 16;
 
 export interface Point {
 	x: number;
@@ -25,160 +25,161 @@ export interface Point {
 export interface Disc extends Point {
 	r: number;
 }
-/** What a tab holds: options on their own and options in bubbles, by name, with their diameters. */
-export interface TabSpec {
-	loose: [key: string, d: number][];
-	bubbles: { key: string; items: [key: string, d: number][] }[];
-	title: { w: number; h: number };
-	/** Something in the middle of the circle, so that the title goes to its top. */
-	middle?: { w: number; h: number; round?: boolean };
-	/** The least radius. */
-	least: number;
-	/** A note under the circle. */
-	note?: boolean;
-}
-export interface PlacedBubble extends Disc {
-	key: string;
-	/** Where its title goes, from its own middle. */
-	head: { y: number; w: number; h: number };
-	items: (Disc & { key: string })[];
+export type Keyed = Disc & { key: string };
+export interface PlacedBubble extends Keyed {
+	/** Where its title goes, from its own middle, and the line under it. */
+	head: { y: number; h: number };
+	items: Keyed[];
 }
 /** A tab's circle laid out, everything measured from its middle. */
 export interface PlacedTab {
 	r: number;
-	title: Point & { w: number; h: number };
+	title: Point & { w: number };
 	bubbles: PlacedBubble[];
-	loose: (Disc & { key: string })[];
-	note?: Point & { w: number; h: number };
+	loose: Keyed[];
 }
 
-const HEAD = { w: 220, h: 40 };
-const round = (key: string, d: number): RingItem => ({ key, w: d, h: d, lines: 1, round: true });
+const TAU = Math.PI * 2;
+const at = (a: number, d: number): Point => ({ x: Math.cos(a) * d, y: Math.sin(a) * d });
+/** How far from the middle circles of this size stand so that `n` of them go around it without touching. */
+const around = (n: number, d: number) => (d + GAP) / 2 / Math.sin(Math.PI / n);
 
-function layBubble(key: string, items: [string, number][]): Omit<PlacedBubble, 'x' | 'y'> {
-	const top = (r: number) => -r + 30 + HEAD.h / 2;
-	const got = ringsAround(items.map(([k, d]) => round(k, d)), null, (r) => [{ x: 0, y: top(r), ...HEAD }], PAD);
-	return { key, r: got.r, head: { y: top(got.r), ...HEAD }, items: got.placed.map((p) => ({ key: p.key, x: p.x, y: p.y, r: p.w / 2 })) };
+/** Options in a bubble, under its title: four in a square, three in a triangle, five in a ring. The same size for the same options, however many. */
+export function layBubble(key: string, items: string[], d: number, r = bubbleRadius(items.length, d)): Omit<PlacedBubble, 'x' | 'y'> {
+	const s = (d + GAP) / 2;
+	const spots: Point[] =
+		items.length === 4
+			? [{ x: -s, y: -s }, { x: s, y: -s }, { x: -s, y: s }, { x: s, y: s }]
+			: items.length === 3
+				? [{ x: -s, y: -s * 0.72 }, { x: s, y: -s * 0.72 }, { x: 0, y: s * 1.02 }]
+				: items.map((_, i) => at(Math.PI / 2 + ((i - (items.length - 1) / 2) * TAU) / items.length, around(items.length, d)));
+	const top = Math.min(...spots.map((p) => p.y)) - d / 2;
+	const h = Math.min(46, (r + top) * 0.62);
+	return { key, r, head: { y: top - 5 - h / 2, h }, items: items.map((k, i) => ({ key: k, ...spots[i], r: d / 2 })) };
+}
+function bubbleRadius(n: number, d: number): number {
+	return (n > 4 ? around(n, d) + 12 : ((d + GAP) / 2) * Math.SQRT2) + d / 2 + EDGE;
 }
 
-/** A tab on its own, or beside the one it shares options with: `other` is where that one's circle is for a radius of this one. */
-export function layTab(spec: TabSpec, other?: (r: number) => { at: Disc; title: Point }): PlacedTab {
-	const bubbles = spec.bubbles.map((b) => layBubble(b.key, b.items));
-	const items = [...bubbles.map((b) => ({ ...round(b.key, b.r * 2), first: true })), ...spec.loose.map(([k, d]) => round(k, d))];
-	const titleAt = (r: number): Point => (other ? other(r).title : spec.middle ? { x: 0, y: -r + 60 + spec.title.h / 2 } : { x: 0, y: 0 });
-	const middle = other || !items.length ? null : spec.middle ? { x: 0, y: 0, ...spec.middle } : { x: 0, y: 0, ...spec.title };
-	const fixed = (r: number) => [
-		// The handle on the rim.
-		{ x: 0, y: -r, w: 90, h: 90 },
-		...(middle && !spec.middle ? [] : [{ ...titleAt(r), ...spec.title }]),
-		...(other ? [{ x: other(r).at.x, y: other(r).at.y, w: other(r).at.r * 2, h: other(r).at.r * 2, round: true }] : [])
-	];
-	const got = items.length ? ringsAround(items, middle, fixed, PAD, spec.least) : { r: spec.least, placed: [] };
-	const at = new Map(got.placed.map((p) => [p.key, p]));
-	return {
-		r: got.r,
-		title: { ...titleAt(got.r), ...spec.title },
-		bubbles: bubbles.map((b) => ({ ...b, x: at.get(b.key)!.x, y: at.get(b.key)!.y })),
-		loose: spec.loose.map(([k, d]) => ({ key: k, x: at.get(k)!.x, y: at.get(k)!.y, r: d / 2 })),
-		...(spec.note ? { note: { x: 0, y: got.r + 34 + NOTE.h / 2, ...NOTE } } : {})
-	};
-}
-
-export interface PlacedPair {
+export interface Pair {
+	/** The two circles, laid out for how they stand. */
 	a: PlacedTab;
 	b: PlacedTab;
-	/** From the middle of the first circle to that of the second. */
+	/** From the middle of the first circle to that of the second while they overlap. */
 	d: number;
-	/** The options both have, from the middle of the first. */
-	shared: (Disc & { key: string })[];
+	/** The options both have, from the middle of the first. None while they are apart. */
+	shared: Keyed[];
 }
 
-/** Two tabs that overlap, `angle` from the first to the second: the overlap is just wide enough for what they share. */
-export function layPair(a: TabSpec, b: TabSpec, shared: [string, number][], angle: number): PlacedPair {
-	const ux = Math.cos(angle);
-	const uy = Math.sin(angle);
-	const most = Math.max(...shared.map(([, d]) => d));
-	const across = (i: number) => (i - (shared.length - 1) / 2) * (most + PAD);
-	/** The least width of an overlap of circles this large that holds what they share, one beside the other across it. */
-	const lens = (ra: number, rb: number): number => {
-		for (let w = most + 20; w < Math.min(ra, rb) * 1.6; w += 8) {
-			const t = ra - w / 2;
-			const d = ra + rb - w;
-			if (shared.every(([, size], i) => Math.hypot(t, across(i)) + size / 2 + 12 <= ra && Math.hypot(d - t, across(i)) + size / 2 + 12 <= rb)) return w;
+/**
+ * Two tabs that share options. The first has bubbles, on four of five even places around its name; the fifth is for what
+ * it shares. `angle`, one of the four sides, is where the second stands; null when they are apart, and each has the shared options as its own.
+ * Neither changes size when they part or join.
+ */
+export function layPair(bubbles: { key: string; items: string[] }[], own: string[], shared: string[], angle: number | null): Pair {
+	const most = Math.max(...bubbles.map((b) => b.items.length));
+	const rb = bubbleRadius(Math.min(4, most), OPT);
+	const n = bubbles.length + 1;
+	const ring = around(n, rb * 2);
+	const ra = ring + rb + EDGE;
+	const o = OPT / 2;
+	// The second: what both have stands across the overlap, one beside the other.
+	const across = (i: number) => (i - (shared.length - 1) / 2) * (OPT + GAP);
+	const far = Math.abs(across(0));
+	const r2 = Math.max(around(own.length + shared.length, OPT), 165 + o + GAP) + o + EDGE + 40;
+	/** How far from each middle the row of what both have may stand and still be inside. */
+	const reach = (r: number) => Math.sqrt(Math.max(0, (r - o - 12) ** 2 - far ** 2));
+	const d = reach(ra) + reach(r2);
+	const side = angle ?? 0;
+	// Under or over the first, the row reads from left to right.
+	const way = Math.sin(side) > 0.5 ? -1 : 1;
+	const put = (main: number, cross: number): Point => ({ x: Math.cos(side) * main - Math.sin(side) * cross * way, y: Math.sin(side) * main + Math.cos(side) * cross * way });
+	const a: PlacedTab = {
+		r: ra,
+		title: { x: 0, y: 0, w: (ring - rb) * 1.75 },
+		bubbles: bubbles.map((b, i) => ({ ...layBubble(b.key, b.items, OPT, rb), ...at(side - ((i + 1) * TAU) / n, ring) })),
+		// Apart, what it shared stands together in the fifth place.
+		loose: angle === null ? shared.map((key, i) => ({ key, x: ring + at(-Math.PI / 2 + (i * TAU) / 3, around(3, OPT)).x, y: at(-Math.PI / 2 + (i * TAU) / 3, around(3, OPT)).y, r: o })) : []
+	};
+	const b: PlacedTab = { r: r2, title: { x: 0, y: 0, w: 330 }, bubbles: [], loose: [] };
+	if (angle === null) {
+		const all = [...shared, ...own];
+		b.loose = all.map((key, i) => ({ key, ...at(-Math.PI / 2 + (i * TAU) / all.length, r2 - o - EDGE), r: o }));
+	} else {
+		// Its own options on its free side, as many above its name as below; or beside one another with the name under them, where the free side is low and wide.
+		const flat = Math.abs(Math.cos(side)) > 0.5;
+		const cross = (i: number) => (i - (own.length - 1) / 2) * (flat ? OPT + 130 : OPT + GAP);
+		const least = (c: number) => Math.sqrt((ra + o + 14) ** 2 - c ** 2) - d;
+		const main = Math.max(...own.map((_, i) => least(cross(i))));
+		const room = Math.max(main, Math.sqrt((r2 - o - EDGE) ** 2 - cross(0) ** 2));
+		const m = flat ? (main + room) / 2 : main + 4;
+		b.loose = own.map((key, i) => ({ key, ...put(m, cross(i)), r: o }));
+		b.title = { ...put(flat ? (ra - d + r2) / 2 : (m + o + r2) / 2 - 6, 0), w: 330 };
+	}
+	return { a, b, d, shared: angle === null ? [] : shared.map((key, i) => ({ key, ...put(reach(ra), across(i)), r: o })) };
+}
+
+/** Circles of one size evenly around what is in the middle: the tab's name, or something else, and then the name has the top place in the ring. */
+export function layRing(keys: string[], d: number, title: number, middle = 0): PlacedTab {
+	const n = keys.length + (middle ? 1 : 0);
+	const ring = Math.max(around(n, d), (middle || title / 2) + d / 2 + 14);
+	return {
+		r: ring + d / 2 + EDGE,
+		title: { x: 0, y: middle ? -ring : 0, w: title },
+		bubbles: [],
+		loose: keys.map((key, i) => ({ key, ...at(-Math.PI / 2 + ((i + (middle ? 1 : 0)) * TAU) / n, ring), r: d / 2 }))
+	};
+}
+
+/** Two bubbles, one over and one under the tab's name. */
+export function layStack(bubbles: { key: string; items: string[] }[], d: number, title: number): PlacedTab {
+	const rb = Math.max(...bubbles.map((b) => bubbleRadius(b.items.length, d)));
+	return {
+		r: rb * 2 + 50 + EDGE,
+		title: { x: 0, y: 0, w: title },
+		bubbles: bubbles.map((b, i) => ({ ...layBubble(b.key, b.items, d, rb), x: 0, y: (i ? 1 : -1) * (rb + 50) })),
+		loose: []
+	};
+}
+
+/** Only its name: a press opens its note. */
+export const layPlain = (): PlacedTab => ({ r: PLAIN, title: { x: 0, y: 0, w: PLAIN * 1.6 }, bubbles: [], loose: [] });
+
+/** Whether two circles that share nothing are too close. */
+export const clash = (a: Disc, b: Disc, pad = APART): boolean => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + pad;
+
+export function boundsOf(all: Disc[]): { x0: number; y0: number; x1: number; y1: number } {
+	return {
+		x0: Math.min(...all.map((c) => c.x - c.r)),
+		x1: Math.max(...all.map((c) => c.x + c.r)),
+		// The symbol on the edge stands out over the top.
+		y0: Math.min(...all.map((c) => c.y - c.r)) - 40,
+		y1: Math.max(...all.map((c) => c.y + c.r))
+	};
+}
+
+/**
+ * Where they all stand at first, in the shape of the screen: the two that overlap, then the two large ones side by side,
+ * and the two small ones in the corners between. Along the screen on a computer, down it on a phone.
+ */
+export function firstPlaces(r: Record<TabKey, number>, d: number, tall: boolean): Record<TabKey, Point> {
+	const C = { x: 0, y: 0, r: r.customization };
+	const A = { x: d, y: 0, r: r.accessibility };
+	const beside = (c: number, size: number) => Math.max(...[C, A].map((o) => o.x + Math.sqrt(Math.max(0, (o.r + size + APART) ** 2 - c ** 2))));
+	const total = r.about + r.languages + APART / 2;
+	const [ya, yl] = [r.about - total, total - r.languages];
+	const x = Math.max(beside(ya, r.about), beside(yl, r.languages));
+	const big: Disc[] = [C, A, { x, y: ya, r: r.about }, { x, y: yl, r: r.languages }];
+	/** Along the edge of the largest circle, where it has the most room. */
+	const corner = (size: number, sign: 1 | -1): Point => {
+		const y = sign * (C.r - size);
+		let best = { x: d, y, room: -Infinity };
+		for (let x = 0; x < d + A.r * 2; x += 20) {
+			const room = Math.min(...big.map((o) => Math.hypot(o.x - x, o.y - y) - o.r - size));
+			if (room > best.room) best = { x, y, room };
 		}
-		return Math.min(ra, rb) * 1.6;
+		return best;
 	};
-	// Each circle's size asks for the other's: a few rounds settle both.
-	let ra = a.least;
-	let rb = b.least;
-	let pa: PlacedTab | undefined;
-	let pb: PlacedTab | undefined;
-	const beside = (sign: 1 | -1, r2: () => number) => (r: number) => {
-		const w = sign > 0 ? lens(r, r2()) : lens(r2(), r);
-		const d = r + r2() - w;
-		return { at: { x: sign * ux * d, y: sign * uy * d, r: r2() }, title: { x: (-sign * ux * w) / 2, y: (-sign * uy * w) / 2 } };
-	};
-	for (let n = 0; n < 3; n++) {
-		pb = layTab({ ...b, least: b.least }, beside(-1, () => ra));
-		rb = pb.r;
-		pa = layTab({ ...a, least: a.least }, beside(1, () => rb));
-		if (pa.r === ra && n) break;
-		ra = pa.r;
-	}
-	const w = lens(ra, rb);
-	const d = ra + rb - w;
-	const t = ra - w / 2;
-	return { a: pa!, b: pb!, d, shared: shared.map(([key, size], i) => ({ key, x: ux * t - uy * across(i), y: uy * t + ux * across(i), r: size / 2 })) };
-}
-
-type Foot = { r: number; note?: { x: number; y: number; w: number; h: number } };
-const boxHit = (c: Disc, n: { x: number; y: number; w: number; h: number }, pad: number) => Math.hypot(Math.max(Math.abs(c.x - n.x) - n.w / 2, 0), Math.max(Math.abs(c.y - n.y) - n.h / 2, 0)) < c.r + pad;
-/** Whether two tabs, each a circle and maybe a note under it, are too close. */
-export function clash(a: Point & Foot, b: Point & Foot, pad = APART): boolean {
-	if (Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + pad) return true;
-	const na = a.note && { ...a.note, x: a.x + a.note.x, y: a.y + a.note.y };
-	const nb = b.note && { ...b.note, x: b.x + b.note.x, y: b.y + b.note.y };
-	// A note also keeps clear of the symbol that stands out from the circle's edge.
-	return (!!na && boxHit(b, na, pad / 2 + 40)) || (!!nb && boxHit(a, nb, pad / 2 + 40)) || (!!na && !!nb && Math.abs(na.x - nb.x) < (na.w + nb.w) / 2 + pad / 2 && Math.abs(na.y - nb.y) < (na.h + nb.h) / 2 + pad / 2);
-}
-
-export function boundsOf(all: (Point & Foot)[]): { x0: number; y0: number; x1: number; y1: number } {
-	const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-	for (const c of all) {
-		b.x0 = Math.min(b.x0, c.x - c.r, c.note ? c.x + c.note.x - c.note.w / 2 : Infinity);
-		b.x1 = Math.max(b.x1, c.x + c.r, c.note ? c.x + c.note.x + c.note.w / 2 : -Infinity);
-		b.y0 = Math.min(b.y0, c.y - c.r - 40);
-		b.y1 = Math.max(b.y1, c.y + c.r, c.note ? c.y + c.note.y + c.note.h / 2 : -Infinity);
-	}
-	return b;
-}
-
-/** Places the others around those that stand already, one after the other, where the whole stays largest on a screen this wide for its height. */
-export function placeAround(standing: (Point & Foot)[], others: Foot[], aspect: number): Point[] {
-	const all = [...standing];
-	const out: Point[] = [];
-	const STEP = 60;
-	for (const o of others) {
-		const b = boundsOf(all);
-		const cx = (b.x0 + b.x1) / 2;
-		const cy = (b.y0 + b.y1) / 2;
-		const reach = o.r + APART + 40 + (o.note ? o.note.h : 0);
-		let best: Point = { x: b.x1 + reach, y: cy };
-		let least = Infinity;
-		for (let x = b.x0 - reach; x <= b.x1 + reach; x += STEP)
-			for (let y = b.y0 - reach; y <= b.y1 + reach; y += STEP) {
-				const at = { x, y, ...o };
-				const n = boundsOf([at]);
-				const w = Math.max(b.x1, n.x1) - Math.min(b.x0, n.x0);
-				const h = Math.max(b.y1, n.y1) - Math.min(b.y0, n.y0);
-				const cost = Math.max(w / aspect, h) + Math.min(w / aspect, h) * 0.12 + Math.hypot(x - cx, y - cy) * 0.05;
-				if (cost < least && !all.some((c) => clash(at, c))) {
-					least = cost;
-					best = { x, y };
-				}
-			}
-		all.push({ ...best, ...o });
-		out.push(best);
-	}
-	return out;
+	const flip = (p: Point): Point => (tall ? { x: p.y, y: p.x } : { x: p.x, y: p.y });
+	return { customization: flip(C), accessibility: flip(A), about: flip(big[2]), languages: flip(big[3]), account: flip(corner(r.account, -1)), licensing: flip(corner(r.licensing, 1)) };
 }

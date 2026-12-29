@@ -535,7 +535,7 @@ test.describe('settings and canvases', () => {
 				const s = JSON.parse(localStorage.getItem('advanced-settings') ?? '{}');
 				return s[o];
 			}, option);
-		const dialog = async (page: Page, bubble: 'Words' | 'Etymologies') => {
+		const dialog = async (page: Page, bubble: 'Words') => {
 			await page.bringToFront();
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
@@ -544,12 +544,12 @@ test.describe('settings and canvases', () => {
 			return open;
 		};
 		// Both settings pages open at once, each from before the other's change.
-		const [da, db] = [await dialog(a, 'Words'), await dialog(b, 'Etymologies')];
+		const [da, db] = [await dialog(a, 'Words'), await dialog(b, 'Words')];
 		await da.getByRole('switch', { name: 'IPA under each word' }).click();
 		await expect(db.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
-		await db.getByRole('switch', { name: 'Open etymology trees in full' }).click();
-		await expect(da.getByRole('switch', { name: 'Open etymology trees in full' })).toBeChecked();
-		expect([await set(a, 'ipaUnder'), await set(a, 'fullTrees')]).toEqual([true, true]);
+		await db.getByRole('switch', { name: 'Pointers to things out of view' }).click();
+		await expect(da.getByRole('switch', { name: 'Pointers to things out of view' })).not.toBeChecked();
+		expect([await set(a, 'ipaUnder'), await set(a, 'edgePointers')]).toEqual([true, false]);
 	});
 
 	test('the theme and the languages a person uses are the same in every tab', async ({ context }) => {

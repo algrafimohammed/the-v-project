@@ -57,8 +57,9 @@ test('pulled apart, both circles have the options they shared; pushed together o
 	await expect(font).toHaveCount(1);
 	const back = d.getByRole('button', { name: 'Put everything back' });
 	await expect(back).toBeDisabled();
-	const far = page.viewportSize()!.height * (isMobile ? 0.2 : 0.3);
-	await drag(page, grip, isMobile ? 0 : 150, far);
+	// Straight away from the other circle: down on a phone, to the side on a computer.
+	const { width, height } = page.viewportSize()!;
+	await drag(page, grip, isMobile ? 0 : width * 0.25, isMobile ? height * 0.2 : 0);
 	await expect(font).toHaveCount(2);
 	expect(gap(await ring(d, 'customization'), await ring(d, 'accessibility'))).toBeGreaterThan(0);
 	// Let go over the other circle, they are one diagram again.
@@ -70,9 +71,7 @@ test('pulled apart, both circles have the options they shared; pushed together o
 	await expect(back).toBeDisabled();
 	// From the keyboard too.
 	await grip.focus();
-	await page.keyboard.press('Shift+ArrowDown');
-	await page.keyboard.press('Shift+ArrowDown');
-	await page.keyboard.press('Shift+ArrowDown');
+	for (let i = 0; i < 3; i++) await page.keyboard.press(isMobile ? 'Shift+ArrowDown' : 'Shift+ArrowRight');
 	await expect(font).toHaveCount(2);
 });
 
@@ -82,6 +81,49 @@ test('a circle dropped on one it shares nothing with goes to a free place beside
 	const lang = await ring(d, 'languages');
 	await drag(page, d.getByRole('button', { name: 'Move Languages' }), about.x - lang.x, about.y - lang.y);
 	expect(gap(await ring(d, 'about'), await ring(d, 'languages'))).toBeGreaterThan(0);
+});
+
+test('every setting can be found by its name from far, and only what is gone into shows its options', async ({ page, isMobile }) => {
+	const d = await settings(page);
+	const look = d.getByRole('button', { name: /^Look, / });
+	if (!isMobile) for (const name of ['Zoom buttons', 'Dark theme shade', 'Names of controls', 'Place of controls']) await expect(look).toContainText(name);
+	await look.click();
+	const group = d.getByRole('group', { name: 'Look', exact: true });
+	await expect(group.getByRole('slider', { name: 'Zoom buttons' })).toBeInViewport({ ratio: 1 });
+	await expect(d.getByRole('switch')).toHaveCount(0);
+	await expect(d.getByRole('button', { name: /^Words, / })).toHaveCount(1);
+	// The row at the top goes to any other tab from there.
+	await d.getByRole('button', { name: 'Go to Languages' }).click();
+	await expect(d.getByRole('button', { name: 'Go to Languages' })).toHaveAttribute('aria-current', 'true');
+	await expect(d.getByRole('heading', { name: 'Languages' })).toBeInViewport({ ratio: 1 });
+	await expect(d.getByRole('button', { name: /^Look, / })).toHaveCount(1);
+});
+
+test('the keyboard goes on inside a bubble it opened, and “What it does” comes near enough to read', async ({ page, isMobile }) => {
+	const d = await settings(page);
+	await d.getByRole('button', { name: /^Preferences, / }).focus();
+	await page.keyboard.press('Enter');
+	await page.keyboard.press('Tab');
+	const pin = d.getByRole('group', { name: 'Preferences', exact: true }).getByRole('checkbox', { name: 'Add to the screen' }).first();
+	await expect(pin).toBeFocused();
+	const help = d.locator('#set-hideOffensive-h');
+	if (isMobile) {
+		await d.getByRole('button', { name: 'What it does' }).first().click();
+		await expect(d.getByRole('button', { name: 'What it does' })).toHaveCount(0);
+	}
+	await expect.poll(async () => (await help.boundingBox())!.height).toBeGreaterThan(30);
+	await expect(help).toBeInViewport({ ratio: 1 });
+});
+
+test('Account and Licensing open their words as a note', async ({ page }) => {
+	const d = await settings(page);
+	await d.getByRole('button', { name: 'Licensing', exact: true }).click();
+	const note = d.getByRole('group', { name: 'Licensing', exact: true });
+	await expect(note.getByRole('link')).toHaveAttribute('href', /credits/);
+	await expect(note).toBeInViewport({ ratio: 0.99 });
+	await d.getByRole('button', { name: 'Go to Account' }).click();
+	await expect(d.getByRole('group', { name: 'Account', exact: true })).toBeInViewport({ ratio: 0.99 });
+	await expect(note).toHaveCount(0);
 });
 
 test('an option switches on its own circle, and About opens notes that Escape closes one at a time', async ({ page }) => {

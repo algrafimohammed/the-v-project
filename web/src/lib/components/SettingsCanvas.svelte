@@ -6,7 +6,6 @@
 	import { choices } from '#lib/choices.svelte.ts';
 	import { CONTACT_EMAIL } from '#lib/contact.ts';
 	import { dictionary } from '#lib/dictionary.svelte.ts';
-	import { spreadPointers, type Side4 } from '#lib/edges.ts';
 	import { fonts } from '#lib/fonts.svelte.ts';
 	import { AUTONYM, fill, LOCALE_DIR, LOCALES, num, t, type Lang, type Locale } from '#lib/i18n.ts';
 	import { aboutSections } from '#lib/i18n-about.ts';
@@ -21,7 +20,7 @@
 	import { fourWords, settingPic } from '#lib/pics.ts';
 	import { prefs } from '#lib/prefs.svelte.ts';
 	import { zoomStep } from '#lib/rings.ts';
-	import { boundsOf, clash, LANG, layPair, layTab, OPT, placeAround, TAB_KEYS, TOPIC, type Disc, type PlacedTab, type Point, type TabKey, type TabSpec } from '#lib/settings-canvas.ts';
+	import { boundsOf, clash, firstPlaces, layPair, layPlain, layRing, layStack, OPT, TAB_KEYS, TOPIC, type Disc, type Keyed, type PlacedTab, type Point, type TabKey } from '#lib/settings-canvas.ts';
 	import { settings, type AccessOption, type QuickOption } from '#lib/settings.svelte.ts';
 	import type { View } from '#lib/layout.ts';
 	import MicHelp from './MicHelp.svelte';
@@ -57,67 +56,48 @@
 		prefs: ['hideOffensive', 'hideOld', 'showOriginal']
 	};
 	const isQuick = (k: string): k is QuickOption => QUICK.words.includes(k as never) || QUICK.ety.includes(k as never) || QUICK.prefs.includes(k as never);
+	const isLang = (k: string): k is Lang => (LOCALES as readonly string[]).includes(k);
 	const isAccess = (k: string): k is AccessOption => k === 'readAloud' || k === 'voiceInput';
 	/** Choices that go from less to more, as sliders. */
 	const SLIDERS = ['aiMarks', 'buttonWords', 'quickWords', 'navLevel'];
 	/** What Customization and Accessibility both have. */
-	const SHARED: [string, number][] = [['font', OPT], ['palette', OPT], ['buttonWords', OPT]];
-	const opts = (keys: string[], d = OPT) => keys.map((k): [string, number] => [k, d]);
+	const SHARED = ['font', 'palette', 'buttonWords'];
 	/** Only the shades of the theme in use: the other's would change nothing in view. */
 	const shade = $derived(look.dark ? 'darkShade' : 'lightShade');
 	const BUBBLE = $derived<Record<string, string>>({ words: x.groupWords, ety: x.groupEty, prefs: m.tabPreferences, look: m.lookTitle, ask: w.questions, pages: w.pages });
 	const TOPICS = ['what', 'review', 'sources', 'accessibility'];
 	const PAGES = ['help', 'contribute', 'words', 'etymology'];
-
-	const specs = $derived.by((): Record<TabKey, TabSpec> => {
-		const title = (width: number) => ({ w: width, h: 76 });
-		const about: TabSpec =
-			choices.about === 'F'
-				? { loose: opts(['contact'], TOPIC), bubbles: [{ key: 'ask', items: opts(TOPICS, TOPIC) }, { key: 'pages', items: opts(PAGES, TOPIC) }], title: title(330), least: 240 }
-				: choices.about === 'E'
-					? { loose: opts(['what', 'sources', 'accessibility', 'contact', ...PAGES], TOPIC), bubbles: [], title: title(260), middle: { w: TOPIC * 3 + 170, h: TOPIC + 10 }, least: 300 }
-					: { loose: opts([...TOPICS.slice(1), 'contact', ...PAGES], TOPIC), bubbles: [], title: title(260), middle: { w: 430, h: 430, round: true }, least: 300 };
-		return {
-			customization: { loose: [], bubbles: [{ key: 'words', items: opts(QUICK.words) }, { key: 'ety', items: opts(QUICK.ety) }, { key: 'prefs', items: opts([...QUICK.prefs, 'aiMarks']) }, { key: 'look', items: opts(['quickWords', 'navLevel', shade, 'quickPlace']) }], title: title(430), least: 400 },
-			accessibility: { loose: opts(['readAloud', 'voiceInput']), bubbles: [], title: title(330), least: 300 },
-			languages: { loose: [...opts([...LOCALES], LANG), ...opts(['onData'])], bubbles: [], title: title(330), least: 240 },
-			about,
-			account: { loose: [], bubbles: [], title: title(250), least: 170, note: true },
-			licensing: { loose: [], bubbles: [], title: title(250), least: 170, note: true }
-		};
-	});
+	const GROUPS = $derived([
+		{ key: 'words', items: QUICK.words as string[] },
+		{ key: 'prefs', items: [...QUICK.prefs, 'aiMarks'] },
+		{ key: 'look', items: ['quickWords', 'navLevel', shade, 'quickPlace'] },
+		{ key: 'ety', items: QUICK.ety as string[] }
+	]);
+	const aboutTab = $derived(
+		choices.about === 'F'
+			? layStack([{ key: 'ask', items: TOPICS }, { key: 'pages', items: [...PAGES, 'contact'] }], TOPIC, 330)
+			: choices.about === 'E'
+				? layRing(['what', 'sources', 'accessibility', 'contact', ...PAGES], TOPIC, 200, 352)
+				: layRing(['review', 'sources', 'accessibility', 'contact', ...PAGES], TOPIC, 200, 215)
+	);
 
 	/* ---- Where the circles stand ---- */
-	const FIRST_ANGLE = Math.PI / 6;
 	const REST: TabKey[] = ['about', 'languages', 'account', 'licensing'];
-	/** The angle from Customization to Accessibility while they overlap; null once they are apart. */
-	let angle = $state<number | null>(FIRST_ANGLE);
+	let stage = $state({ w: 0, h: 0 });
+	/** Along the screen on a computer, down it on a phone. */
+	const tall = $derived(stage.w < stage.h * 0.95);
+	const first = $derived(tall ? Math.PI / 2 : 0);
+	/** On which of the four sides of Customization Accessibility stands while they overlap: null once they are apart, 'first' until one is moved. */
+	let angle = $state<number | null | 'first'>('first');
+	const side = $derived(angle === 'first' ? first : angle);
 	/** Where the person has put them. */
 	let put = $state<Record<TabKey, Point> | null>(null);
-	let stage = $state({ w: 0, h: 0 });
 
-	function inner(at: number | null): Record<TabKey, PlacedTab> & { shared: (Disc & { key: string })[]; d: number } {
-		const alone = (k: TabKey) => layTab(specs[k]);
-		const rest = { languages: alone('languages'), about: alone('about'), account: alone('account'), licensing: alone('licensing') };
-		if (at === null) {
-			// Apart, each has all of its own: what they shared is in both.
-			const both = (k: TabKey) => layTab({ ...specs[k], loose: [...specs[k].loose, ...SHARED] });
-			return { ...rest, customization: both('customization'), accessibility: both('accessibility'), shared: [], d: 0 };
-		}
-		const p = layPair(specs.customization, specs.accessibility, SHARED, at);
-		return { ...rest, customization: p.a, accessibility: p.b, shared: p.shared, d: p.d };
-	}
-	const aspect = $derived(stage.w ? Math.min(1.9, Math.max(0.5, stage.w / Math.max(1, stage.h - 60))) : 1.8);
-	const start = $derived.by(() => {
-		const lay = inner(FIRST_ANGLE);
-		const a = { x: 0, y: 0 };
-		const b = { x: Math.cos(FIRST_ANGLE) * lay.d, y: Math.sin(FIRST_ANGLE) * lay.d };
-		const at = placeAround([{ ...a, r: lay.customization.r }, { ...b, r: lay.accessibility.r }], REST.map((k) => lay[k]), Math.round(aspect * 5) / 5);
-		return { customization: a, accessibility: b, ...Object.fromEntries(REST.map((k, i) => [k, at[i]])) } as Record<TabKey, Point>;
-	});
-	const lay = $derived(inner(angle));
+	const pair = $derived(layPair(GROUPS, ['readAloud', 'voiceInput'], SHARED, side));
+	const lay = $derived<Record<TabKey, PlacedTab>>({ customization: pair.a, accessibility: pair.b, languages: layRing([...LOCALES, 'onData'], OPT, 330), about: aboutTab, account: layPlain(), licensing: layPlain() });
+	const start = $derived(firstPlaces(Object.fromEntries(TAB_KEYS.map((key) => [key, lay[key].r])) as Record<TabKey, number>, pair.d, tall));
 	const at = $derived(put ?? start);
-	const foot = (k: TabKey, p: Point = at[k]) => ({ ...p, r: lay[k].r, note: lay[k].note });
+	const foot = (k: TabKey, p: Point = at[k]) => ({ ...p, r: lay[k].r });
 	const bounds = $derived(boundsOf(TAB_KEYS.map((k) => foot(k))));
 
 	/* ---- Moving a circle, by the symbol on its edge ---- */
@@ -151,39 +131,41 @@
 	}
 	/** Lets a circle go: the two that share options join where they overlap, and any other finds the nearest free place. */
 	function drop(key: TabKey, to: Point) {
-		// Who has moved one has no more need of the note that says how.
-		if (tip) tipDone();
 		const now = { ...at, [key]: to };
-		const pair: TabKey | null = key === 'customization' ? 'accessibility' : key === 'accessibility' ? 'customization' : null;
-		if (pair) {
+		const mate: TabKey | null = key === 'customization' ? 'accessibility' : key === 'accessibility' ? 'customization' : null;
+		if (mate) {
 			const from = now.customization;
 			const dx = now.accessibility.x - from.x;
 			const dy = now.accessibility.y - from.y;
 			// Pulled so far that less than a third of the overlap is left, they come apart.
-			const joined = Math.hypot(dx, dy) < lay.customization.r + lay.accessibility.r - (angle === null ? 30 : (lay.customization.r + lay.accessibility.r - lay.d) / 3);
-			angle = joined ? (Math.round(Math.atan2(dy, dx) / (Math.PI / 12)) * Math.PI) / 12 : null;
-			if (joined) {
-				const d = lay.d;
-				const [ux, uy] = [Math.cos(angle!), Math.sin(angle!)];
+			const joined = Math.hypot(dx, dy) < lay.customization.r + lay.accessibility.r - (side === null ? 30 : (lay.customization.r + lay.accessibility.r - pair.d) / 3);
+			// Joined, it stands squarely on the side it was let go on.
+			const to = joined ? (Math.round(Math.atan2(dy, dx) / (Math.PI / 2)) * Math.PI) / 2 : null;
+			angle = to;
+			if (to !== null) {
+				const d = pair.d;
+				const [ux, uy] = [Math.cos(to), Math.sin(to)];
 				now[key] = key === 'accessibility' ? { x: from.x + ux * d, y: from.y + uy * d } : { x: now.accessibility.x - ux * d, y: now.accessibility.y - uy * d };
 			}
 		}
 		// The one let go keeps its place among those that can stay; whatever it landed on makes room.
-		const settled: TabKey[] = angle !== null && pair ? [key, pair] : [key];
-		if (!pair) {
+		const settled: TabKey[] = side !== null && mate ? [key, mate] : [key];
+		if (!mate) {
 			const clear = nearestOk((dx, dy) => TAB_KEYS.every((o) => o === key || !clash({ ...foot(key), x: now[key].x + dx, y: now[key].y + dy }, foot(o, now[o]))), 6000, 40);
 			if (clear) now[key] = { x: now[key].x + clear.dx, y: now[key].y + clear.dy };
 		} else {
-			for (const o of [...(angle === null ? [pair] : []), ...REST]) {
+			for (const o of [...(side === null ? [mate] : []), ...REST]) {
 				const clear = nearestOk((dx, dy) => settled.every((s) => !clash({ ...foot(o, now[o]), x: now[o].x + dx, y: now[o].y + dy }, foot(s, now[s]))), 8000, 40);
 				if (clear) now[o] = { x: now[o].x + clear.dx, y: now[o].y + clear.dy };
 				settled.push(o);
 			}
 		}
 		put = now;
+		// Who has moved one has no more need of the note that says how.
+		if (tip) tipDone();
 	}
 	function reset() {
-		angle = FIRST_ANGLE;
+		angle = 'first';
 		put = null;
 		note = null;
 		tick().then(() => plane?.fit());
@@ -193,34 +175,78 @@
 	let view = $state<View>({ x: 0, y: 0, k: 1 });
 	let plane: Plane | undefined = $state();
 	const k = $derived(zoomStep(view.k));
-	/** From this zoom on, a circle's controls are large enough to use; before it, it shows its name. */
-	const READS = 0.62;
-	const near = $derived(k >= READS);
+	const small = $derived(stage.w < 640);
+	/** What all of them together are shown at. On a very large screen that alone is near: only closer than it is anything gone into. */
+	const whole = $derived(stage.w ? Math.min((stage.w - 48) / (bounds.x1 - bounds.x0), (stage.h - 180) / (bounds.y1 - bounds.y0)) : 0);
+	/** From this zoom on, an option's circle can be used; from CLOSE on, it has its explanation too. */
+	const READS = 0.56;
+	const CLOSE = 0.74;
+	const near = $derived(k >= Math.max(READS, whole * 1.2));
 	/** The topics of About are only a symbol and a name, readable from farther. */
-	const nearTopic = $derived(k >= 0.44);
-	const opens = (key: TabKey) => (key === 'about' ? nearTopic : near);
+	const nearTopic = $derived(k >= Math.max(0.42, whole * 1.15));
+	const close = $derived(k >= CLOSE);
+	const nearest = <T extends Disc>(list: T[], p: Point): T | undefined => list.reduce<T | undefined>((best, c) => (!best || Math.hypot(c.x - p.x, c.y - p.y) - c.r < Math.hypot(best.x - p.x, best.y - p.y) - best.r ? c : best), undefined);
+	/**
+	 * What has been gone into: the circle in the middle of the screen and, up close, the bubble in it. Only that shows
+	 * its options; the others stay as they are from far, and fainter, so that one thing is read at a time.
+	 */
+	const into = $derived.by((): { tab: TabKey; group: string } | null => {
+		if (k < Math.max(whole * 1.15, Math.min(0.42, whole * 1.7))) return null;
+		const c = { x: (stage.w / 2 - view.x) / view.k, y: ((stage.h + TOP - 16) / 2 - view.y) / view.k };
+		const tab = nearest(TAB_KEYS.map((key) => ({ key, ...foot(key) })), c)!.key;
+		if (tab !== 'customization') return { tab, group: '' };
+		const o = { x: c.x - at.customization.x, y: c.y - at.customization.y };
+		const both = pair.shared.length ? pair.shared : lay.customization.loose;
+		const mid = both[(both.length - 1) >> 1];
+		return { tab, group: nearest([...lay.customization.bubbles, { key: 'both', x: mid.x, y: mid.y, r: OPT }], o)!.key };
+	});
+	/** Whether a group of a circle's options shows them ready to use. */
+	const opens = (key: TabKey, group = '') => into?.tab === key && (key === 'about' ? nearTopic : near && (key !== 'customization' || into.group === group));
+	const bothOpen = $derived(opens('customization', 'both') || opens('accessibility'));
+	const faint = (key: TabKey, group = '') => !!into && (into.tab !== key || (key === 'customization' && near && !!group && into.group !== group));
+	let note = $state<{ key: string; tab: TabKey; x: number; y: number; from: Point; to: Point; scale: number } | null>(null);
 	let tip = $state(false);
 	let tipH = $state(0);
-	const small = $derived(stage.w < 640);
 	/** The tip shows only while all the circles do: closer, it would lie over what is being read. */
-	const tipShown = $derived(tip && k < (small ? 0.44 : READS));
-	const middle = $derived(small ? Math.max(118, tipShown ? tipH + 72 : 0) : 70);
+	const tipShown = $derived(tip && !into && !note && k <= whole * 1.12);
+	const middle = $derived(small ? Math.max(70, tipShown ? tipH + 72 : 0) : tipShown && tall ? tipH + 24 : tipShown && stage.w < stage.h * 1.85 ? tipH * 0.4 + 12 : 12);
+	/** What the top bar takes, and on a phone the row of tabs under it. */
+	const TOP = $derived(small ? 116 : 64);
 	// Its lines are known only once it shows: then the circles are fitted again above it, unless someone has already moved.
 	let fittedTip = false;
 	$effect(() => {
-		if (!tipShown || !tipH || !small || fittedTip) return;
+		if (!tipShown || !tipH || fittedTip) return;
 		fittedTip = true;
 		tick().then(() => plane?.fit(false));
 	});
-	const lookAt = (p: Point, r: number, least = 0) => plane?.lookAt(p.x, p.y, Math.max(least, Math.min(1.15, Math.min(stage.w, stage.h - 64 - middle) / (r * 2.06))));
+	/** Goes to a circle, as large as the screen lets it be. */
+	function lookAt(p: Point, r: number, least = 0) {
+		const z = Math.max(least, Math.min(1.5, Math.min(stage.w - 8, stage.h - TOP - 16) / (r * 2.05)));
+		// Up close nothing lies along the bottom but the zoom buttons in the corner.
+		plane?.lookAt(p.x, p.y - (middle - 16) / 2 / z, z);
+	}
+	/** A circle with nothing in it but its name: its words are in a note. */
+	const plain = (key: TabKey) => !lay[key].loose.length && !lay[key].bubbles.length;
 	function goTab(key: TabKey) {
 		note = null;
-		const l = lay[key];
-		if (l.note) plane?.lookAt(at[key].x, at[key].y + (l.note.h + 34) / 2, Math.min(1.15, (stage.w - 24) / l.note.w, (stage.h - 64 - middle) / (l.r * 2 + l.note.h + 80)));
-		else lookAt(at[key], l.r);
+		if (plain(key)) {
+			lookAt(at[key], 480);
+			setTimeout(() => openNote(key, key, { x: 0, y: 0, r: lay[key].r }), ms(240));
+		} else lookAt(at[key], lay[key].r);
 	}
 	/** A press on a circle that is too far to use goes to it, near enough to use it on a narrow phone too. */
-	const goIn = (tab: TabKey, d: Disc) => lookAt({ x: at[tab].x + d.x, y: at[tab].y + d.y }, Math.max(d.r, 300), READS + 0.02);
+	async function goIn(tab: TabKey, d: Disc, least = READS + 0.01) {
+		const from = document.activeElement;
+		lookAt({ x: at[tab].x + d.x, y: at[tab].y + d.y }, d.r, Math.max(least, whole * 1.25));
+		// The button pressed gives way to what it opened: the keyboard goes on from there.
+		await tick();
+		if (from && !from.isConnected) document.querySelector<HTMLElement>(`[data-tab=${tab}] [data-open]`)?.focus({ preventScroll: true });
+	}
+	/** A press on an option that is too far to use: to its circle where all of that can be used, else to the option and those by it. */
+	function goOption(tab: TabKey, d: Disc) {
+		if (Math.min(stage.w, stage.h - TOP - 16) / (lay[tab].r * 2.05) >= READS + 0.01 && tab !== 'customization') goIn(tab, { x: 0, y: 0, r: lay[tab].r });
+		else goIn(tab, { ...d, r: 300 });
+	}
 	export async function go(key?: TabKey) {
 		await tick();
 		if (key) goTab(key);
@@ -230,42 +256,17 @@
 	/** How large a tab's name is drawn: as on any circle, far out it stays large enough to read, within the room it has. */
 	function titleSize(key: TabKey): number {
 		const text = key === 'about' && choices.about === 'F' ? appName : TAB[key].name;
-		const room = lay[key].loose.length || lay[key].bubbles.length ? lay[key].title.w * 1.12 : lay[key].r * 1.75;
+		const room = lay[key].title.w;
 		const longest = Math.max(...text.split(' ').map((s) => [...s].length));
-		return Math.min(Math.max(46, 17 / k), room / (longest * 0.56));
+		return Math.min(Math.max(38, 17 / k), room / (longest * 0.56));
 	}
 	const appName = $derived(dir === 'rtl' ? NAME_AR : NAME_LATIN);
 
-	/* ---- Pointers to the circles out of view, as on the other canvases ---- */
-	const offscreen = $derived.by(() => {
-		const { w: sw, h: sh } = stage;
-		// An open note is what is being read: nothing points away from it.
-		if (!sw || !sh || note) return [];
-		const out: { key: TabKey; label: string; x: number; y: number; side: Side4; angle: number }[] = [];
-		for (const key of TAB_KEYS) {
-			const p = live(key);
-			const sx = view.x + p.x * view.k;
-			const sy = view.y + p.y * view.k;
-			const r = lay[key].r * view.k * 0.8;
-			if (sx + r > 0 && sx - r < sw && sy + r > 0 && sy - r < sh) continue;
-			const [dx, dy] = [sx - sw / 2, sy - sh / 2];
-			const fx = sw / 2 / Math.abs(dx || 1e-6);
-			const fy = sh / 2 / Math.abs(dy || 1e-6);
-			const f = Math.min(fx, fy);
-			out.push({ key, label: TAB[key].name, x: sw / 2 + dx * f, y: sh / 2 + dy * f, side: fx < fy ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'top' : 'bottom', angle: (Math.atan2(dy, dx) * 180) / Math.PI });
-		}
-		const d2 = (o: (typeof out)[number]) => Math.hypot(at[o.key].x * view.k + view.x - sw / 2, at[o.key].y * view.k + view.y - sh / 2);
-		// On a phone, only along the top and the bottom: at the sides they would lie over the options being read.
-		if (sw < 640) return spreadPointers(out.filter((o) => o.side === 'top' || o.side === 'bottom').sort((a, b) => d2(a) - d2(b)).slice(0, 3), sw, sh, [{ x0: 0, y0: 0, x1: sw, y1: 60 }, { x0: sw - 170, y0: sh - 60, x1: sw, y1: sh }]);
-		return out.length ? spreadPointers(out, sw, sh, [{ x0: 0, y0: 0, x1: sw, y1: 60 }, { x0: sw - 170, y0: sh - 60, x1: sw, y1: sh }]) : out;
-	});
-
 	/* ---- Notes: what takes reading opens beside its circle ---- */
-	let note = $state<{ key: string; tab: TabKey; x: number; y: number; from: Point; to: Point; scale: number } | null>(null);
 	let noteEl: HTMLElement | undefined = $state();
 	async function openNote(key: string, tab: TabKey, d: Disc) {
 		if (note?.key === key) return void (note = null);
-		const z = Math.max(view.k, 0.3);
+		const z = view.k;
 		const width = Math.min(380, stage.w - 32) / z;
 		const mid = { x: at[tab].x + d.x, y: at[tab].y + d.y };
 		const sx = view.x + mid.x * view.k;
@@ -288,7 +289,7 @@
 	}
 	/** A topic of About: from far the canvas first goes to it, and its note opens there. */
 	async function openTopic(key: string, d: Disc) {
-		if (k < 0.36) {
+		if (!nearTopic) {
 			goTab('about');
 			await new Promise((r) => setTimeout(r, ms(240)));
 		}
@@ -297,7 +298,7 @@
 	function closeNote() {
 		const key = note?.key;
 		note = null;
-		if (key) document.getElementById(`sc-${key}`)?.focus({ preventScroll: true });
+		if (key) (document.getElementById(`sc-${key}`) ?? document.getElementById(`adv-tab-${key}`))?.focus({ preventScroll: true });
 	}
 	/** Escape closes an open note first. True when it did. */
 	export function escape(): boolean {
@@ -310,9 +311,9 @@
 	const less = (key: LookKey) => [...LOOK_CHOICES[key]].reverse();
 	const lookPic = (key: LookKey) => settingPic(key === 'darkShade' ? 'shade' : key === 'quickWords' ? 'buttonWords' : key, (key === 'darkShade' || key === 'lightShade' ? [...LOOK_CHOICES[key]] : less(key)).indexOf(look[key] as never), locale);
 	const nameOf = (key: string): string =>
-		isQuick(key) || isAccess(key) ? m[key] : key === 'onData' ? m.dlOnData : (LOCALES as readonly string[]).includes(key) ? m.langName[key as Lang] : key in topic ? topic[key].name : m.look[key as LookKey].name;
+		isQuick(key) || isAccess(key) ? m[key] : key === 'onData' ? m.dlOnData : isLang(key) ? m.langName[key as Lang] : key in topic ? topic[key].name : m.look[key as LookKey].name;
 	const isOn = (key: string): boolean =>
-		isQuick(key) || isAccess(key) ? settings[key] : key === 'onData' ? dictionary.fullOnData : (LOCALES as readonly string[]).includes(key) ? prefs.saved.includes(key as Lang) : true;
+		isQuick(key) || isAccess(key) ? settings[key] : key === 'onData' ? dictionary.fullOnData : isLang(key) ? prefs.saved.includes(key as Lang) : true;
 
 	/** Said at once where speaking can't work at all, or not in every language. */
 	let micNote = $state('');
@@ -400,6 +401,8 @@
 		etymology: { name: m.explainTitle, icon: 'etymology', href: 'etymology' },
 		flow0: { name: x.flow[0][0], icon: 'help', body: [x.flow[0][1]] },
 		flow1: { name: x.flow[1][0], icon: 'review', body: [x.flow[1][1], ...(sections[1]?.body.slice(1) ?? [])] },
+		account: { name: m.tabAccount, icon: 'what', body: [m.accountText, m.accountLocal] },
+		licensing: { name: m.tabLicensing, icon: 'sources', body: [m.licensingData] },
 		flow2: { name: x.flow[2][0], icon: 'what', body: [x.flow[2][1]] }
 	});
 	let copied = $state(false);
@@ -416,6 +419,8 @@
 	/* ---- The first words on the canvas ---- */
 	const TIP = 'settings-canvas-tip';
 	function tipDone() {
+		// The room it took goes back to the circles, where all of them are in view.
+		if (tipShown) tick().then(() => plane?.fit());
 		tip = false;
 		try {
 			localStorage.setItem(TIP, '1');
@@ -423,6 +428,17 @@
 			/* private mode */
 		}
 	}
+	/** Names drawn alike in circles of one kind: all at the size that suits the longest, or, where one has no room, none of them. */
+	function alike(names: string[], r: number): { size: number; heading: boolean } {
+		// Arabic letters are narrower than the measure, which is for Latin ones.
+		const all = names.map((n) => closedText(n, dir === 'rtl' ? r * 1.15 : r, k));
+		return { size: Math.min(...all.map((a) => a.size)), heading: all.every((a) => a.heading) };
+	}
+	const topicText = $derived(alike([...TOPICS, ...PAGES, 'contact'].map((key) => topic[key].name), TOPIC / 2));
+	const optionText = $derived(alike([...SHARED, 'readAloud', 'voiceInput'].map(nameOf), OPT / 2));
+	const langText = $derived(alike([...LOCALES.map(nameOf), w.onData], OPT / 2));
+	const groupText = $derived(alike(GROUPS.map((g) => BUBBLE[g.key]), pair.a.bubbles[0].r));
+
 	const px = (v: number) => `${Math.round(v * 10) / 10}px`;
 	const box = (d: Disc) => `transform: translate(${px(d.x - d.r)}, ${px(d.y - d.r)}); width: ${px(d.r * 2)}; height: ${px(d.r * 2)}`;
 	const gripScale = $derived(Math.max(1, Math.min(2.6, 38 / (46 * k))));
@@ -487,7 +503,7 @@
 		<label class="name" id="{id}-n" for={id}>{m[key]}</label>
 		<p class="help" id="{id}-h">{m[`${key}Help`]}{#if key === 'voiceInput' && micNote}{' '}<b>{micNote}</b>{/if}</p>
 		<div class="foot">
-			{#if key === 'voiceInput'}<button type="button" class="more" id="sc-mic" aria-expanded={note?.key === 'mic'} onclick={() => openNote('mic', tab, d)}>{w.micHow}</button>{/if}
+				{#if key === 'voiceInput' && close}<button type="button" class="more" id="sc-mic" aria-expanded={note?.key === 'mic'} onclick={() => openNote('mic', tab, d)}>{w.micHow}</button>{/if}
 			<input type="checkbox" role="switch" class="switch" {id} checked={settings[key]} onchange={(e) => settings.set(key, e.currentTarget.checked)} aria-describedby="{id}-h" />
 		</div>
 	{:else if SLIDERS.includes(key)}
@@ -498,7 +514,7 @@
 		<label class="name" id="{id}-n" for={id}>{m.look[kk].name}</label>
 		<p class="help" id="{id}-h">{kk === 'aiMarks' ? w.aiMarksShort : m.look[kk].help}</p>
 		<input type="range" {id} class="slide" min="0" max={vals.length - 1} step="1" value={i} style="--at: {(i / (vals.length - 1)) * 100}%" aria-valuetext={m.look[kk].values[vals[i]]} aria-describedby="{id}-h" oninput={(e) => look.set(kk, vals[+e.currentTarget.value] as never)} />
-		<p class="now" aria-hidden="true">{m.look[kk].values[vals[i]]}</p>
+		<p class="now"><span aria-hidden="true">{m.look[kk].values[vals[i]]}</span></p>
 	{:else if key === 'darkShade' || key === 'lightShade' || key === 'quickPlace'}
 		{#if key !== 'quickPlace'}<div class="picture">{@html lookPic(key)}</div>{/if}
 		<p class="name" id="{id}-n">{m.look[key].name}</p>
@@ -514,7 +530,7 @@
 	{:else if key === 'font'}
 		<div class="picture">{@html settingPic('font', 0, locale)}</div>
 		<label class="name" id="{id}-n" for={id}>{m.look.font.name}</label>
-		<p class="help" id="{id}-h">{#if fontError}<b role="alert">{fontError}</b>{:else}{m.look.font.help}{/if}</p>
+		<p class="help" class:keep={!!fontError} id="{id}-h">{#if fontError}<b role="alert">{fontError}</b>{:else}{m.look.font.help}{/if}</p>
 		<div class="foot">
 			<select {id} class="list" aria-describedby="{id}-h" value={look.font === 'own' ? OWN + fonts.chosen : look.font} onchange={pickFont}>
 				<optgroup label={m.fontApp}>
@@ -527,7 +543,7 @@
 				{/if}
 				<option value="add">{m.fontAdd}</option>
 			</select>
-			{#if fonts.list.length}<button type="button" class="more" id="sc-fonts" aria-expanded={note?.key === 'fonts'} onclick={() => openNote('fonts', tab, d)}>{w.ownFonts}</button>{/if}
+				{#if fonts.list.length}<button type="button" class="more" id="sc-fonts" aria-expanded={note?.key === 'fonts'} onclick={() => openNote('fonts', tab, d)}>{w.ownFonts}</button>{/if}
 		</div>
 	{:else if key === 'onData'}
 		<label class="name" id="{id}-n" for={id}>{m.dlOnData}</label>
@@ -538,8 +554,8 @@
 		{@const st = dictionary.langs[l]}
 		{@const f = dictionary.manifest?.languages[l]}
 		<label class="name big" id="{id}-n" for={id}>{m.langName[l]}</label>
-		{#if AUTONYM[l] !== m.langName[l]}<p class="help" lang={l}>{AUTONYM[l]}</p>{/if}
-		<p class="help" id="{id}-h">
+		{#if AUTONYM[l] !== m.langName[l]}<p class="help keep" lang={l}>{AUTONYM[l]}</p>{/if}
+		<p class="help keep" id="{id}-h">
 			{#if st.busy}{m.dlProgress(st.busy.kind === 'full' ? m.dlFullPart : m.dlCorePart, m.mb(st.busy.loaded), m.mb(st.busy.total))}
 			{:else if st.error}<b role="alert">{m.dlError(st.error)}</b>
 			{:else if st.db === 'full'}{m.dlFull(num(locale, f?.entries ?? 0))}{:else if st.db === 'core'}{m.dlCore(num(locale, f?.core_entries ?? 0))}{:else}{m.dlNone}{/if}
@@ -562,7 +578,7 @@
 
 {#snippet sign(key: string)}
 	<!-- From too far for its name: its picture, or a language's letters. -->
-	{#if (LOCALES as readonly string[]).includes(key)}<span class="code" lang="en">{key.toUpperCase()}</span>
+	{#if isLang(key)}<span class="code" lang="en">{key.toUpperCase()}</span>
 	{:else if key === 'readAloud'}<svg viewBox="0 0 24 24" width="90" height="90" aria-hidden="true" focusable="false"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 	{:else if key === 'voiceInput'}<svg viewBox="0 0 24 24" width="90" height="90" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
 	{:else if key === 'onData'}<svg viewBox="0 0 24 24" width="90" height="90" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -570,15 +586,15 @@
 	{:else}<span class="picture wide">{@html isQuick(key) ? settingPic(key, settings[key], locale) : key === 'font' ? settingPic('font', 0, locale) : lookPic(key as LookKey)}</span>{/if}
 {/snippet}
 
-{#snippet disc(key: string, tab: TabKey, d: Disc, c = TAB[tab].c)}
+{#snippet disc(key: string, tab: TabKey, d: Disc, open: boolean, c = TAB[tab].c)}
 	{@const id = `set-${tab === 'accessibility' && SHARED.some(([s]) => s === key) ? 'b-' : ''}${key}`}
 	{@const tp = tab === 'about' ? topic[key] : undefined}
 	{#if tp}
 		<div class="opt topic on" style="{box(d)}; --c: {c}">
 			{#snippet inside()}
-				{@const s = closedText(tp.name, d.r, k)}
-				{#if nearTopic || !s.heading}{@render topicIcon(tp.icon, nearTopic ? 38 : 84)}{/if}
-				{#if nearTopic || s.heading}<span class="t-name" style="font-size: {nearTopic ? ([...tp.name].length > 34 ? 16.5 : 21) : s.size}px">{tp.name}</span>{/if}
+				{@const s = into?.tab === 'about' ? { size: Math.min(closedText(tp.name, d.r * 1.15, k).size, ([...tp.name].length > 22 ? 9.3 : 10.8) / k, (d.r * 1.72) / (Math.max(...tp.name.split(' ').map((q) => [...q].length)) * 0.58)), heading: true } : topicText}
+				{#if open || !s.heading}{@render topicIcon(tp.icon, open ? 38 : 84)}{/if}
+				{#if open || s.heading}<span class="t-name" style="font-size: {open ? ([...tp.name].length > 34 ? 16.5 : 21) : s.size}px">{tp.name}</span>{/if}
 			{/snippet}
 			{#if tp.href}
 				<a class="whole" data-no-pan aria-label={tp.name} href="{base}/{locale}/{tp.href}/" onclick={onleave}>{@render inside()}</a>
@@ -587,12 +603,14 @@
 			{/if}
 		</div>
 	{:else}
-		<div class="opt" class:on={isOn(key)} class:far={!near} style="{box(d)}; --c: {(LOCALES as readonly string[]).includes(key) ? `var(--l-${key})` : c}">
-			{#if near}
+		<div class="opt" class:on={isOn(key)} class:far={!open} class:close style="{box(d)}; --c: {isLang(key) ? `var(--l-${key})` : c}">
+			{#if open}
 				{@render body(key, tab, d, id)}
+				<!-- Not near enough for the explanation: this goes there. It is on the edge, as what changes a circle is on the other canvases. -->
+				{#if !close && !isLang(key)}<button type="button" class="ask" title={w.explain} aria-label={w.explain} aria-describedby="{id}-n" data-no-pan onclick={() => goIn(tab, { ...d, r: 150 }, 0.9)}>?</button>{/if}
 			{:else}
-				{@const s = closedText(key === 'onData' ? w.onData : nameOf(key), d.r, k)}
-				<button type="button" class="whole" data-pan style="font-size: {s.size}px" aria-label={nameOf(key)} onclick={() => goIn(tab, d)}>{#if s.heading}{key === 'onData' ? w.onData : nameOf(key)}{:else}{@render sign(key)}{/if}</button>
+				{@const s = tab === 'languages' ? langText : optionText}
+				<button type="button" class="whole" data-pan style="font-size: {s.size}px" aria-label={nameOf(key)} onclick={() => goOption(tab, d)}>{#if s.heading}{key === 'onData' ? w.onData : nameOf(key)}{:else}{@render sign(key)}{/if}</button>
 			{/if}
 		</div>
 	{/if}
@@ -613,56 +631,56 @@
 			<path d="M{x0} 0h58M{x0 + 48} -9l10 9-10 9" fill="none" stroke="var(--both)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 		{/each}
 	</svg>
-	{#each [0, 1, 2] as i (i)}{@render disc(`flow${i}`, 'about', { x: (i - 1) * (TOPIC + 76), y: 0, r: TOPIC / 2 }, ['var(--ety-root)', 'var(--both)', 'var(--accent)'][i])}{/each}
+	{#each [0, 1, 2] as i (i)}{@render disc(`flow${i}`, 'about', { x: (i - 1) * (TOPIC + 76), y: 0, r: TOPIC / 2 }, opens('about'), ['var(--ety-root)', 'var(--both)', 'var(--accent)'][i])}{/each}
 {/snippet}
 
 <div class="stage" dir="ltr" bind:clientWidth={stage.w} bind:clientHeight={stage.h} style="--k: {k}">
 	{#if stage.w}
-		<Plane bind:this={plane} bind:view {bounds} fitKey="settings" label={w.plane} helpId="settings-plane-help" insetTop={64} insetBottom={middle}>
+		<Plane bind:this={plane} bind:view {bounds} fitKey="settings" label={w.plane} helpId="settings-plane-help" insetTop={TOP} insetBottom={middle}>
 			{#each TAB_KEYS as key (key)}
 				{@const l = lay[key]}
 				{@const p = live(key)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<section class="tab {glide}" class:moving={drag?.key === key} data-tab={key} aria-labelledby="adv-tab-{key}" style="transform: translate({px(p.x)}, {px(p.y)}); --c: {TAB[key].c}" onfocusin={(ev) => plane?.reveal(ev.target as Element)}>
+				<section class="tab {glide}" class:moving={drag?.key === key} class:faint={faint(key)} class:deep={into?.tab === key && key === 'customization' && near} data-tab={key} aria-labelledby="adv-tab-{key}" style="transform: translate({px(p.x)}, {px(p.y)}); --c: {TAB[key].c}" onfocusin={(ev) => plane?.reveal(ev.target as Element)}>
 					<div class="ring" style={box({ x: 0, y: 0, r: l.r })} aria-hidden="true"></div>
 					<h3 style="transform: translate({px(l.title.x)}, {px(l.title.y)}) translate(-50%, -50%); font-size: {px(titleSize(key))}">
-						<button type="button" id="adv-tab-{key}" data-pan {dir} onclick={() => goTab(key)}>{key === 'about' && choices.about === 'F' ? appName : TAB[key].name}{#if key === 'about' && choices.about === 'F'}<span class="sr-only"> ({TAB[key].name})</span>{/if}</button>
+						<button type="button" id="adv-tab-{key}" data-pan {dir} aria-expanded={plain(key) ? note?.key === key : undefined} onclick={() => (plain(key) ? openNote(key, key, { x: 0, y: 0, r: l.r }) : goTab(key))}>{key === 'about' && choices.about === 'F' ? appName : TAB[key].name}{#if key === 'about' && choices.about === 'F'}<span class="sr-only"> ({TAB[key].name})</span>{/if}</button>
 					</h3>
 					{#each l.bubbles as b (b.key)}
-						<div class="bubble" class:closed={!opens(key)} role="group" aria-label={BUBBLE[b.key]} style="{box(b)}; --cap: {(((b.head.y + b.r + b.head.h / 2 + 6) / (b.r * 2)) * 100).toFixed(2)}%">
-							{#if opens(key)}
-								<span class="b-head" {dir} style="top: {px(b.r + b.head.y - b.head.h / 2)}; height: {b.head.h}px">{BUBBLE[b.key]}</span>
+						{@const open = opens(key, b.key)}
+						{@const names = b.items.map((o) => w.short[o.key] ?? nameOf(o.key))}
+						<div class="bubble" class:closed={!open} class:faint={faint(key, b.key)} role="group" aria-label={BUBBLE[b.key]} data-open={open ? '' : undefined} tabindex="-1" style="{box(b)}; --cap: {(((b.head.y + b.r + b.head.h / 2) / (b.r * 2)) * 100).toFixed(2)}%">
+							{#if open}
+								<span class="b-head" {dir} style="top: {px(b.r + b.head.y - b.head.h / 2)}; height: {b.head.h}px; font-size: {px(b.head.h * 0.62)}">{BUBBLE[b.key]}</span>
 							{:else}
-								{@const s = closedText(BUBBLE[b.key], b.r, k)}
-								<button type="button" class="whole" data-pan title={m.openBubble} style="font-size: {s.size}px" {dir} aria-label="{BUBBLE[b.key]}, {w.settings(b.items.length, num(locale, b.items.length))}" onclick={() => lookAt({ x: at[key].x + b.x, y: at[key].y + b.y }, b.r, READS + 0.02)}>
+								{@const s = key === 'about' ? closedText(BUBBLE[b.key], b.r, k) : groupText}
+								{@const size = Math.min(1.35, Math.max(0.88, (b.r * k) / 112)) / k}
+								{@const list = key !== 'about' && b.r * k >= 76}
+								<button type="button" class="whole" data-pan title={m.openBubble} style="font-size: {list ? 18.5 * size : s.size}px" {dir} aria-label="{BUBBLE[b.key]}, {w.settings(b.items.length, num(locale, b.items.length))}{list ? `: ${names.join(', ')}` : ''}" onclick={() => goIn(key, b)}>
 									{#if s.heading}<b>{BUBBLE[b.key]}</b>{/if}
-									{#if key !== 'about'}<small>{w.settings(b.items.length, num(locale, b.items.length))}</small>{/if}
+									{#if list}<span class="names" aria-hidden="true" style="font-size: {px(12.6 * size)}">{#each names as name (name)}<span>{name}</span>{/each}</span>
+									{:else if key !== 'about'}<small>{w.settings(b.items.length, num(locale, b.items.length))}</small>{/if}
 								</button>
 							{/if}
 						</div>
-						{#if opens(key)}<div class="in" {dir} role="group" aria-label={BUBBLE[b.key]}>{#each b.items as o (o.key)}{@render disc(o.key, key, { x: b.x + o.x, y: b.y + o.y, r: o.r })}{/each}</div>{/if}
+						{#if open}<div class="in" {dir} role="group" aria-label={BUBBLE[b.key]}>{#each b.items as o (o.key)}{@render disc(o.key, key, { x: b.x + o.x, y: b.y + o.y, r: o.r }, true)}{/each}</div>{/if}
 					{/each}
-					<div class="in" {dir}>
+					<div class="in" class:faint={faint(key, 'both')} {dir}>
 						{#if key === 'about' && choices.about === 'D'}{@render picture()}{/if}
 						{#if key === 'about' && choices.about === 'E'}{@render flow()}{/if}
-						{#each l.loose as o (o.key)}{@render disc(o.key, key, o)}{/each}
-						{#if key === 'customization'}{#each lay.shared as o (o.key)}{@render disc(o.key, key, o, 'var(--both)')}{/each}{/if}
+						{#each l.loose as o (o.key)}{@render disc(o.key, key, o, opens(key, 'both'))}{/each}
 					</div>
-					{#if l.note}
-						<!-- A circle that is only words: they are in its note, hung under it. -->
-						<svg class="tie" aria-hidden="true" focusable="false" style="transform: translate(-2px, {px(l.r)}); width: 4px; height: 36px"><path d="M2 0v36" /></svg>
-						<div class="note hung" class:far={!near} {dir} style="transform: translate({px(l.note.x - l.note.w / 2)}, {px(l.note.y - l.note.h / 2)}); width: {l.note.w}px; min-height: {l.note.h}px" data-no-pan>
-							{#if !near}<span class="lines" aria-hidden="true"></span>{/if}
-							<div class={near ? '' : 'sr-only'}>
-								{#if key === 'account'}<p>{m.accountText}</p><p class="muted">{m.accountLocal}</p>
-								{:else}<p>{m.licensingData}</p><p><a class="btn" href="{base}/{locale}/credits/" onclick={onleave}>{m.creditsLink}</a></p>{/if}
-							</div>
-						</div>
-					{/if}
 					<!-- The symbol on the edge moves the circle, with a pointer or the arrow keys. -->
 					<button type="button" class="grip" style="transform: translate(-50%, {px(-l.r)}) translateY(-50%) scale({gripScale})" title={fill(m.moveWord, { a: TAB[key].name })} aria-label={fill(m.moveWord, { a: TAB[key].name })} data-no-pan onpointerdown={(ev) => gripDown(key, ev)} onpointermove={gripMove} onpointerup={gripUp} onpointercancel={gripUp} onkeydown={(ev) => gripKeys(key, ev)}>{@render tabIcon(key, 24)}</button>
 				</section>
 			{/each}
+			{#if pair.shared.length}
+				<!-- What both circles have, over both. -->
+				{@const p = live('customization')}
+				<div class="tab {glide}" class:faint={!!into && !(into.tab === 'accessibility' || (into.tab === 'customization' && (!near || into.group === 'both')))} role="group" aria-label={TAB.accessibility.name} style="transform: translate({px(p.x)}, {px(p.y)})">
+					<div class="in" {dir}>{#each pair.shared as o (o.key)}{@render disc(o.key, 'customization', o, bothOpen, 'var(--both)')}{/each}</div>
+				</div>
+			{/if}
 			{#if note}
 				{@const n = note}
 				{@const p = at[n.tab]}
@@ -678,7 +696,8 @@
 								{#each fonts.list as f (f.id)}<li><bdi>{f.name}</bdi><button type="button" class="n-x" aria-label={fill(m.fontRemove, { a: f.name })} title={fill(m.fontRemove, { a: f.name })} onclick={() => dropFont(f.id)}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button></li>{/each}
 							</ul>
 						{:else}
-							{#each topic[n.key]?.body ?? [] as text, i (i)}<p>{text}</p>{/each}
+							{#each topic[n.key]?.body ?? [] as text, i (i)}<p class:muted={n.key === 'account' && i > 0}>{text}</p>{/each}
+							{#if n.key === 'licensing'}<p><a class="btn" href="{base}/{locale}/credits/" onclick={onleave}>{m.creditsLink}</a></p>{/if}
 							{#if n.key === 'contact'}
 								<p class="mail"><a href="mailto:{CONTACT_EMAIL}" dir="ltr">{CONTACT_EMAIL}</a><button type="button" class="btn" onclick={copy}><span role="status">{copied ? x.copied : x.copyEmail}</span></button></p>
 							{/if}
@@ -698,25 +717,25 @@
 	</div>
 	<div class="controls" data-no-pan>
 		<div class="cluster">
-			<button type="button" class="ctl icon only" disabled={!put && angle === FIRST_ANGLE} onclick={reset} aria-label={w.reset}>
+			<button type="button" class="ctl icon only" disabled={!put} onclick={reset} aria-label={w.reset}>
 				<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.300-5.200M19.500 3.500v4.500H15" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg>
 				<span class="lbl" {dir}>{w.reset}</span>
 			</button>
 		</div>
 	</div>
-	{#each offscreen as o (o.key)}
-		<button type="button" class="edge-ptr at-{o.side}" style="left: {o.x}px; top: {o.y}px" title={fill(m.goTo, { a: o.label })} aria-label={fill(m.goTo, { a: o.label })} onclick={() => goTab(o.key)}>
-			<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" style="transform: rotate({o.angle}deg)"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-			<span class="edge-lbl">{o.label}</span>
-		</button>
-	{/each}
+	<!-- To each tab from anywhere: up close the others are out of view. -->
+	<nav class="jump" aria-label={w.jump} data-no-pan {dir}>
+		{#each TAB_KEYS as key (key)}
+			<button type="button" class:here={into?.tab === key} aria-current={into?.tab === key ? 'true' : undefined} style="--c: {TAB[key].c}" title={TAB[key].name} aria-label={fill(m.goTo, { a: TAB[key].name })} onclick={() => goTab(key)}><i>{@render tabIcon(key, 18)}</i><span>{TAB[key].name}</span></button>
+		{/each}
+	</nav>
 	{#if tipShown}
 		<div class="note tip" {dir} bind:offsetHeight={tipH} transition:pop={{ from: 'bottom' }}>
 			<p><b>{w.tipsTitle}.</b>{#each w.tips as line (line)}{' '}<span>{line}</span>{/each}</p>
 			<button type="button" class="n-x" aria-label={m.dismissHint} onclick={tipDone}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg></button>
 		</div>
 	{/if}
-	<ZoomBar {locale} k={view.k} onzoom={(f) => plane?.zoomBy(f)} onfit={() => plane?.fit()} />
+	<ZoomBar {locale} k={view.k} onzoom={(f) => plane?.zoomBy(f)} onfit={() => ((note = null), plane?.fit())} />
 	<input bind:this={fileInput} type="file" class="file" tabindex="-1" aria-label={m.fontAdd} accept=".ttf,.otf,.woff,.woff2,font/*" onchange={addFont} />
 	<p class="sr-only" aria-live="polite">{said}</p>
 </div>
@@ -728,6 +747,82 @@
 		left: 0.75rem;
 		z-index: 15;
 		padding-right: 1.1rem;
+	}
+	.stage .cluster.back {
+		padding-inline-end: 1.1rem;
+	}
+	/* Each tab as a small circle, always in the same place. */
+	.jump {
+		position: absolute;
+		top: 0.75rem;
+		/* In the middle of what the title and the button to put back leave. */
+		left: calc(50% + 5.6rem);
+		z-index: 15;
+		display: flex;
+		gap: 0.15rem;
+		padding: 0.1rem 0.3rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: var(--surface);
+		box-shadow: 0 2px 10px var(--shadow);
+		transform: translateX(-50%);
+	}
+	.jump button {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 44px;
+		padding: 0 0.7rem 0 0.35rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: var(--muted);
+		font: inherit;
+		font-size: 0.9rem;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.jump button:dir(rtl) {
+		padding: 0 0.35rem 0 0.7rem;
+	}
+	.jump i {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border: 2px solid var(--c);
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--text);
+	}
+	.jump button:hover,
+	.jump .here {
+		color: var(--text);
+	}
+	.jump button:hover i,
+	.jump .here i {
+		background: color-mix(in srgb, var(--c) 32%, var(--surface));
+	}
+	.jump .here {
+		font-weight: 650;
+	}
+	@media (max-width: 1140px) {
+		.jump span {
+			display: none;
+		}
+		.jump button,
+		.jump button:dir(rtl) {
+			justify-content: center;
+			min-width: 46px;
+			padding: 0;
+		}
+	}
+	@media (max-width: 640px) {
+		.jump {
+			top: 4.1rem;
+			left: 50%;
+			gap: 0.35rem;
+		}
 	}
 	h2 {
 		margin: 0 0 0 0.35rem;
@@ -824,18 +919,50 @@
 			linear-gradient(transparent var(--cap, 0%), var(--bubble) var(--cap, 0%) calc(var(--cap, 0%) + 2px), transparent calc(var(--cap, 0%) + 2px)) border-box,
 			color-mix(in srgb, var(--bubble) 8%, transparent);
 	}
+	.bubble:focus {
+		outline: none;
+	}
 	.bubble.closed {
 		background: color-mix(in srgb, var(--bubble) 14%, transparent);
 	}
 	.bubble.closed:hover {
 		background: color-mix(in srgb, var(--bubble) 24%, transparent);
 	}
+	/* What has not been gone into stays as it is from far, only fainter. */
+	.faint > .ring {
+		border-color: color-mix(in srgb, var(--c) 35%, transparent);
+		background: none;
+	}
+	.faint > h3 button,
+	.deep > h3 button,
+	.faint .whole,
+	.bubble.faint .whole small {
+		color: var(--muted);
+		font-weight: 500;
+	}
+	.faint > .grip {
+		border-color: color-mix(in srgb, var(--c) 40%, var(--plane-bg));
+		background: var(--plane-bg);
+		box-shadow: none;
+		color: var(--muted);
+	}
+	.bubble.faint,
+	.tab.faint .bubble {
+		border-color: color-mix(in srgb, var(--bubble) 35%, transparent);
+		background: none;
+	}
+	.faint .opt.opt.opt {
+		border-color: color-mix(in srgb, var(--c) 30%, transparent);
+		background: none;
+	}
+	.faint :is(.opt svg, .four) {
+		opacity: 0.45;
+	}
 	.b-head {
 		position: absolute;
 		inset-inline: 0;
 		display: grid;
 		place-content: center;
-		font-size: 25px;
 		font-weight: 700;
 	}
 	.whole {
@@ -862,6 +989,13 @@
 	.far .whole {
 		cursor: zoom-in;
 	}
+	/* What a closed bubble holds, by name, so that nothing has to be opened to be found. */
+	.names {
+		display: grid;
+		font-weight: 450;
+		line-height: 1.5;
+		white-space: nowrap;
+	}
 	.whole small {
 		color: var(--muted);
 		font-size: 0.8em;
@@ -883,6 +1017,18 @@
 	.opt.on {
 		border-color: var(--c);
 		background: color-mix(in srgb, var(--c) 17%, var(--plane-bg));
+	}
+	/* At the zoom where it can just be used, an option is its picture, its name and its control, as large as they go. */
+	.opt:not(.close) .help:not(.keep) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.opt:not(.close, .far, .topic) {
+		--big: 1.3;
+		padding: 10px 20px;
 	}
 	.opt.far,
 	.opt.topic {
@@ -916,21 +1062,21 @@
 	}
 	.name {
 		margin: 2px 0 0;
-		font-size: 14.5px;
+		font-size: calc(16px * var(--big, 1));
 		font-weight: 650;
 		line-height: 1.25;
 	}
 	.name.big {
-		font-size: 21px;
+		font-size: calc(20px * var(--big, 1));
 	}
 	label.name {
 		cursor: pointer;
 	}
 	.help {
 		margin: 3px 0 0;
-		max-width: 196px;
+		max-width: 212px;
 		color: var(--muted);
-		font-size: 12px;
+		font-size: calc(13.5px * (var(--big, 1) + 2) / 3 * 1.0);
 		line-height: 1.3;
 	}
 	.help b {
@@ -938,7 +1084,10 @@
 	}
 	.now {
 		margin: 0;
-		font-size: 12.5px;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: calc(14px * var(--big, 1));
 		font-weight: 600;
 		line-height: 1.2;
 	}
@@ -961,6 +1110,39 @@
 		background: none;
 		color: var(--muted);
 		cursor: pointer;
+	}
+	.ask {
+		position: absolute;
+		top: 14.6%;
+		left: 85.4%;
+		display: grid;
+		place-items: center;
+		width: 46px;
+		height: 46px;
+		padding: 0;
+		border: 2px solid var(--c);
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--text);
+		font: inherit;
+		font-size: 24px;
+		font-weight: 700;
+		transform: translate(-50%, -50%);
+		cursor: zoom-in;
+	}
+	.ask:hover {
+		background: color-mix(in srgb, var(--c) 32%, var(--surface));
+	}
+	.foot,
+	.seg,
+	.list {
+		zoom: var(--big, 1);
+	}
+	.slide {
+		zoom: var(--big, 1);
+	}
+	.foot .list {
+		zoom: 1;
 	}
 	.pin:hover {
 		border-color: var(--accent);
@@ -1207,15 +1389,16 @@
 		left: 0.75rem;
 		z-index: 14;
 		display: flex;
-		align-items: center;
-		gap: 0.7rem;
-		max-width: calc(100% - 11rem);
-		padding: 0.35rem 0.5rem 0.35rem 0.9rem;
-		font-size: 0.88rem;
+		align-items: start;
+		gap: 0.4rem;
+		/* In the corner that the round shapes leave free. */
+		max-width: 14.5rem;
+		padding: 0.5rem 0.5rem 0.6rem 0.9rem;
+		font-size: 0.84rem;
 		line-height: 1.4;
 	}
 	.tip:dir(rtl) {
-		padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+		padding: 0.5rem 0.9rem 0.6rem 0.5rem;
 	}
 	.tip p {
 		margin: 0;
