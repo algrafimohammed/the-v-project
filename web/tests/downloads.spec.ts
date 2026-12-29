@@ -55,6 +55,27 @@ test('meanings that two languages share are fetched once, also when one language
 	expect(asked.length).toBeGreaterThan(0);
 });
 
+for (const [name, off] of [
+	['has not got it', 'delete FileSystemFileHandle.prototype.createWritable;'],
+	['refuses it', "FileSystemFileHandle.prototype.createWritable = () => Promise.reject(new DOMException('no', 'NotAllowedError'));"]
+])
+	test(`a language downloads and stays where the browser’s usual way to write a file ${name}`, async ({ page, context }) => {
+		let changed = 0;
+		await context.route(/\/_app\/immutable\/.*\.js$/, async (r) => {
+			const answer = await r.fetch();
+			const text = await answer.text();
+			if (!text.includes('createWritable')) return r.fulfill({ response: answer });
+			changed++;
+			await r.fulfill({ response: answer, body: off + text });
+		});
+		await page.goto('/en/languages/');
+		await page.getByRole('checkbox', { name: /Persian/ }).check();
+		await expect(page.getByText(/All .* words on this device\./)).toBeVisible({ timeout: 25_000 });
+		expect(changed).toBeGreaterThan(0);
+		await page.reload();
+		await expect(page.getByText(/All .* words on this device\./)).toBeVisible();
+	});
+
 test('the space the site uses is what its files take, also where the browser counts it wrong', async ({ page }) => {
 	await page.addInitScript(() => {
 		const real = navigator.storage.estimate.bind(navigator.storage);

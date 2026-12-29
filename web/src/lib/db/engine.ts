@@ -226,6 +226,23 @@ async function drop(name: string) {
 }
 
 /**
+ * Writes a file the way Chrome counts right: what goes through an access handle it forgets when it is closed, and
+ * once such a file is removed it takes the site to use 4 GB. False where the browser hasn't got this way, or refuses it.
+ */
+async function putWhole(h: FileSystemFileHandle, bytes: Uint8Array): Promise<boolean> {
+	if (!h.createWritable) return false;
+	try {
+		const to = await h.createWritable();
+		await to.write(bytes as Uint8Array<ArrayBuffer>);
+		await to.close();
+		return true;
+	} catch (e) {
+		if ((e as DOMException).name === 'QuotaExceededError') throw e;
+		return false;
+	}
+}
+
+/**
  * Writes a file so that it counts only once all of it is there: the browser puts it in place when it is
  * closed, or, where it can't (Safari before 26), the first bytes, which say what it is, come last.
  */
@@ -237,13 +254,7 @@ async function keep(name: string, bytes: Uint8Array) {
 	}
 	const h = await dir.getFileHandle(name, { create: true });
 	try {
-		// Chrome counts what is written this way right; what goes through an access handle it forgets when it is
-		// closed, and once such a file is removed it takes the site to use 4 GB.
-		if (h.createWritable) {
-			const to = await h.createWritable();
-			await to.write(bytes as Uint8Array<ArrayBuffer>);
-			await to.close();
-		} else {
+		if (!(await putWhole(h, bytes))) {
 			const to = await h.createSyncAccessHandle();
 			try {
 				to.truncate(0);

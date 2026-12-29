@@ -15,9 +15,8 @@
 import { createHash } from 'node:crypto';
 import { createReadStream, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism, totalmem } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { fileURLToPath } from 'node:url';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { gzipSync } from 'node:zlib';
 import { bitsFor, byLetter, formsText, gapBits, HOLE, lemmaFrom, lemmaPatch, MAGIC, marksOf, Meanings, NEAR, Pack, ROWS, SPLIT, STEP, TERMS, withMarks, Words, wordsIn } from '../../web/src/lib/db/store.js';
@@ -1027,7 +1026,8 @@ async function make(dir, job) {
 	return { kind, lang, version, bytes: file.length, sha256: createHash('sha256').update(file).digest('hex'), entries: words?.length, meanings: meanings.length, needs: beside.map((s) => ({ file: s.file, key: s.key })), parts };
 }
 
-if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
+// (By its name: the same folder can be written in more than one way, as on Windows or through a link.)
+if (isMainThread && basename(process.argv[1] ?? '') === 'pack.mjs') {
 	const dir = process.argv[2];
 	const job = JSON.parse(readFileSync(join(dir, 'job.json'), 'utf8'));
 	const { shared } = await meaningsOf(dir);
