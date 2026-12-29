@@ -67,14 +67,23 @@ function oneAway(q: string): Set<string> {
 }
 
 /** Letters at the start of a word that are looked at first, to find words two mistakes away without reading them all. */
-const START = 3;
+export const START = 3;
+/** Every spelling one mistake away from `q`. */
+export const spellings = (q: string) => [...oneAway(q)];
+/** How a word two mistakes away from `q` may start: "be" covers "bea" and "beu". */
+export function startsFor(q: string): string[] {
+	const starts = spellings(q.slice(0, START)).sort();
+	return starts.filter((p, i) => !starts.slice(0, i).some((x) => p.startsWith(x)));
+}
+/** The words found, by their number: how well each fits. */
+export type Hits = Map<number, { score: number; fuzzy: boolean }>;
 
 /** The words with a key one mistake away from `q`: every spelling that is, looked up. */
 function oneOff(d: Db, q: string): Set<number> {
 	const found = new Set<number>();
-	const spellings = forgiven(q.length) ? [...oneAway(q)] : [];
-	for (let i = 0; i < spellings.length; i += 400) {
-		const chunk = spellings.slice(i, i + 400);
+	const all = forgiven(q.length) ? spellings(q) : [];
+	for (let i = 0; i < all.length; i += 400) {
+		const chunk = all.slice(i, i + 400);
 		for (const [n] of d.selectArrays(`SELECT n FROM keys WHERE k IN (${placeholders(chunk.length)})`, chunk) as [number][]) found.add(n);
 	}
 	return found;
@@ -88,9 +97,7 @@ function twoOff(d: Db, q: string): Set<number> {
 	const found = new Set<number>();
 	if (forgiven(q.length) < 2) return found;
 	const END = '\u{10ffff}';
-	const starts = [...oneAway(q.slice(0, START))].sort();
-	// "be" covers "bea" and "beu".
-	const ranges = starts.filter((p, i) => !starts.slice(0, i).some((x) => p.startsWith(x)));
+	const ranges = startsFor(q);
 	const size = 'length(k) BETWEEN ?1 AND ?2';
 	const about = [q.length - 2, q.length + 2, q];
 	const byStart = `WITH p(a, b) AS (VALUES ${ranges.map((_, i) => `(?${4 + 2 * i}, ?${5 + 2 * i})`).join()}) SELECT keys.n FROM p CROSS JOIN keys ON k >= a AND k < b WHERE ${size} AND mistakes(k, ?3) <= 2`;

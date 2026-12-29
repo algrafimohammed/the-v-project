@@ -22,7 +22,7 @@ import { compactKey } from './normalize';
 import { prefs } from './prefs.svelte';
 import { EtymologySource, Gone } from './etymology';
 import { bucketOf, expandConcept, expandEntry, isUnlinked, langOf, stubEntry, type PackedConcept, type PackedEntry, type WordRecord, type WordRef } from './db/pack';
-import { FILES_AT, type Installed, type Kind, type Req, type Res, type SearchRow, type State } from './db/protocol';
+import { FILES_AT, WORDS_AT, type FileInfo, type Installed, type Kind, type Req, type Res, type SearchRow, type State } from './db/protocol';
 import { forgiven, mergeRows, queryKeys } from './db/queries';
 import { Recent } from './recent';
 import type { Concept, Data, Entry, Manifest, TagCategory } from './types';
@@ -44,6 +44,8 @@ export interface LangState {
 	error: string;
 	/** The device has an older version than the site. */
 	stale: boolean;
+	/** In a database of an older version of the app: it gives way to the word files, a tenth the size. */
+	old: boolean;
 }
 
 const MANIFEST_KEY = 'data-manifest';
@@ -54,17 +56,20 @@ const AUTO_KEY = 'dl-auto';
 
 type Waiter = { req: Req; resolve: (v: unknown) => void; reject: (e: Error) => void };
 
-const blankState = (): LangState => ({ db: 'none', version: '', memory: false, busy: null, error: '', stale: false });
+const blankState = (): LangState => ({ db: 'none', version: '', memory: false, busy: null, error: '', stale: false, old: false });
 
-/** Whether dictionaries may be on this device: false only when the place they are kept in was never made. */
+/** Whether dictionaries may be on this device: false only when the places they are kept in were never made. */
 async function keepsFiles(): Promise<boolean> {
-	try {
-		let dir = await navigator.storage.getDirectory();
-		for (const name of FILES_AT) dir = await dir.getDirectoryHandle(name);
-		return true;
-	} catch (e) {
-		return (e as DOMException)?.name !== 'NotFoundError';
-	}
+	const made = async (path: string[]) => {
+		try {
+			let dir = await navigator.storage.getDirectory();
+			for (const name of path) dir = await dir.getDirectoryHandle(name);
+			return true;
+		} catch (e) {
+			return (e as DOMException)?.name !== 'NotFoundError';
+		}
+	};
+	return (await made([WORDS_AT])) || made(FILES_AT);
 }
 
 /** A word of an Arabic root: one of the app's words, or one only the analyzer knows (no id). */
@@ -81,6 +86,17 @@ export interface RootWord {
 export interface Found {
 	hits: Hit[];
 	missed: boolean;
+}
+
+/** The size of all the files this site keeps on the device. */
+async function filesSize(): Promise<number> {
+	const inside = async (d: FileSystemDirectoryHandle): Promise<number> => {
+		let n = 0;
+		for await (const h of (d as unknown as { values(): AsyncIterable<FileSystemHandle> }).values())
+			n += h.kind === 'file' ? (await (h as FileSystemFileHandle).getFile()).size : await inside(h as FileSystemDirectoryHandle);
+		return n;
+	};
+	return inside(await navigator.storage.getDirectory());
 }
 
 class Dictionary {
@@ -151,7 +167,19 @@ class Dictionary {
 		this.version++;
 		// Languages the person uses get their data straight away.
 		for (const l of prefs.saved) this.use(l, true);
+		if (browser) void this.settled().then(() => this.replaceOld());
 	}
+
+	/** Databases of an older version of the app give way to the word files, whether their language is in use or not. */
+	private replaceOld() {
+		for (const l of LOCALES) {
+			if (!this.langs[l].old || this.replaced.has(l) || !this.fullAllowed() || read(AUTO_KEY) === '0') continue;
+			this.replaced.add(l);
+			void this.download(l, this.langs[l].db as Kind);
+		}
+	}
+	/** Tried once in a page: without a connection it can wait for the next. */
+	private replaced = new Set<Lang>();
 
 	private opened: Promise<void> | null = null;
 	/** Resolves once what the page opened with has been read: what can wait starts then. */
@@ -320,6 +348,7 @@ class Dictionary {
 		if (!this.ready) return;
 		if (JSON.stringify(LOCALES.map((l) => [this.langs[l].db, this.langs[l].version])) !== before) this.version++;
 		void this.newerData();
+		void this.afterReads().then(() => this.replaceOld());
 		// Kept in memory until now, for want of the files: what this tab uses can be kept properly.
 		if (found) for (const l of this.wanted) this.use(l, true);
 	}
@@ -374,7 +403,11 @@ class Dictionary {
 		void this.ensureEntries(words).then(() => this.ensureConcepts(meanings));
 	}
 
+	/** The files of shared meanings that are on the device. */
+	private shared = $state.raw(new Set<string>());
+
 	private apply(installed: Installed) {
+		this.shared = new Set((installed.shared ?? []).map((f) => f.version));
 		const old = LOCALES.filter((l) => this.langs[l].stale);
 		for (const l of LOCALES) {
 			const st = this.langs[l];
@@ -383,6 +416,7 @@ class Dictionary {
 			st.db = best?.kind ?? 'none';
 			st.version = best?.version ?? '';
 			st.memory = !!best?.memory;
+			st.old = !!best?.old;
 			st.stale = !!best && !!want && best.version !== want;
 		}
 		// The newest data took the place of older data that words may have been read from.
@@ -434,7 +468,26 @@ class Dictionary {
 		while (this.reading && Date.now() < until);
 	}
 
-	/** Downloads a language's core pack or full database; resolves once it is in use. */
+	/** The files a download brings: the language's own, and for the whole language the meanings it shares with others. */
+	private filesOf(lang: Lang, kind: Kind): FileInfo[] {
+		const m = this.manifest;
+		const f = m?.languages[lang];
+		if (!m || !f) return [];
+		const needs = kind === 'full' ? (f.full.needs ?? []) : [];
+		return [
+			{ name: [lang, kind, f.version, ...needs].join('-'), base: `${this.base}/data/${lang}/${f.version}/`, parts: f[kind].parts },
+			...needs.map((name) => ({ name, base: `${this.base}/data/concepts/${m.concepts.version}/`, parts: m.concepts.shared[name].parts }))
+		];
+	}
+
+	/** How many bytes a download still has to bring. */
+	size(lang: Lang, kind: Kind): number {
+		return this.filesOf(lang, kind)
+			.filter((f) => !this.shared.has(f.name))
+			.reduce((a, f) => a + f.parts.reduce((b, p) => b + p.bytes, 0), 0);
+	}
+
+	/** Downloads a language's core pack or all of it; resolves once it is in use. */
 	download(lang: Lang, kind: Kind): Promise<void> {
 		const key = `${lang}:${kind}`;
 		const running = this.installing.get(key);
@@ -443,13 +496,12 @@ class Dictionary {
 		if (!files || !this.works) return Promise.resolve();
 		const st = this.langs[lang];
 		st.error = '';
-		st.busy = { kind, loaded: 0, total: files[kind].gzip_bytes };
+		st.busy = { kind, loaded: 0, total: this.size(lang, kind) };
 		const job = this.call<Installed>('install', {
 			lang,
 			kind,
-			base: `${this.base}/data/${lang}/${files.version}/`,
-			parts: files[kind].parts,
-			version: files.version
+			version: files.version,
+			files: this.filesOf(lang, kind)
 		})
 			.then((installed) => {
 				this.apply(installed);
@@ -491,8 +543,13 @@ class Dictionary {
 
 	/** Bytes the browser says this site uses, and how much it may use. */
 	async usage(): Promise<{ usage: number; quota: number } | null> {
-		const est = await navigator.storage?.estimate?.().catch(() => null);
-		return est ? { usage: est.usage ?? 0, quota: est.quota ?? 0 } : null;
+		const est: (StorageEstimate & { usageDetails?: { fileSystem?: number } }) | null | undefined = await navigator.storage?.estimate?.().catch(() => null);
+		if (!est) return null;
+		let usage = est.usage ?? 0;
+		// Chrome can go on counting an older version's files wrong after they are gone, by up to 4 GB: the files say what they are.
+		const counted = est.usageDetails?.fileSystem;
+		if (counted) usage += (await filesSize().catch(() => counted)) - counted;
+		return { usage, quota: est.quota ?? 0 };
 	}
 
 	/* ---- The words read so far ---- */
@@ -566,11 +623,18 @@ class Dictionary {
 		const old = this.entries.get(id);
 		this.entries.set(id, entry);
 		if (old) {
+			// A meaning that named an English word and no longer does, or names another: that word leaves its list.
+			for (const s of old.senses) {
+				if (!s.names || entry.senses.some((x) => x.concept === s.concept && x.names === s.names)) continue;
+				const list = this.byConcept.get(s.concept);
+				const i = list?.findIndex((w) => w.id === s.names) ?? -1;
+				if (i >= 0) list!.splice(i, 1);
+			}
 			for (const [concept, list] of this.byConcept) {
 				const i = list.indexOf(old);
 				if (i < 0) continue;
-				// Newer data can have taken a meaning from the word.
-				if (entry.senses.some((s) => s.concept === concept)) list[i] = entry;
+				// Newer data can have taken a meaning from the word; another word's meaning that names it stays its own.
+				if (entry.senses.some((s) => s.concept === concept) || (isUnlinked(concept) && !concept.startsWith(`${id}|`))) list[i] = entry;
 				else list.splice(i, 1);
 			}
 		}
@@ -579,6 +643,15 @@ class Dictionary {
 			if (!list) {
 				if (isUnlinked(s.concept)) this.byConcept.set(s.concept, [entry]);
 			} else if (!list.includes(entry)) list.push(entry);
+			// A meaning that only names an English word has that word for its translation.
+			if (!s.names) continue;
+			let en = this.entries.get(s.names);
+			if (!en) {
+				en = stubEntry([s.names, 0, s.pos, 'd'], s.concept);
+				this.entries.set(en.id, en);
+			}
+			const words = this.byConcept.get(s.concept)!;
+			if (!words.includes(en)) words.push(en);
 		}
 		return entry;
 	}
@@ -617,6 +690,13 @@ class Dictionary {
 		this.complete.add(entry.id);
 	}
 
+	/** Words and meanings that couldn't be read: no connection, say. One the data doesn't have isn't among them. */
+	private unread = new Set<string>();
+	/** Whether a word or a meaning may still come: it couldn't be read, which doesn't say that there is none. */
+	mayCome(id: string): boolean {
+		return this.unread.has(id) || this.unread.has(this.ownerOf(id) ?? '');
+	}
+
 	/** Reads whole words (meanings, glosses and the words that share each meaning). */
 	async ensureEntries(ids: string[]): Promise<void> {
 		const todo = [...new Set(ids)].filter((id) => !this.complete.has(id) && (LOCALES as readonly string[]).includes(langOf(id)));
@@ -639,7 +719,12 @@ class Dictionary {
 					return ids.filter((id) => !found[id]);
 				};
 				const fromSite = async (ids: string[]) => {
-					const got = await Promise.all(ids.map((id) => this.bucket<WordRecord>(lang, 'eb', id).then((rec) => (rec ? (this.addRecord(id, rec), true) : false))));
+					const got = await Promise.all(
+						ids.map((id) => {
+							this.unread.delete(id);
+							return this.bucket<WordRecord>(lang, 'eb', id, () => this.unread.add(id)).then((rec) => (rec ? (this.addRecord(id, rec), true) : false));
+						})
+					);
 					return ids.filter((_, i) => !got[i]);
 				};
 				if (!this.hasDb(lang)) await fromSite(list);
@@ -727,6 +812,10 @@ class Dictionary {
 				if (!failed) this.listed.add(id);
 			}
 		}
+		for (const id of asked) {
+			if (failed && !this.concepts[id]) this.unread.add(id);
+			else this.unread.delete(id);
+		}
 		if (epoch !== this.epoch) {
 			for (const id of asked) {
 				this.listed.delete(id);
@@ -751,6 +840,32 @@ class Dictionary {
 
 	/* ---- Search ---- */
 
+	/** Searches the worker is at now. */
+	private asks = new Set<Promise<unknown>>();
+	private asking<T>(job: Promise<T>): Promise<T> {
+		this.asks.add(job);
+		const done = () => this.asks.delete(job);
+		job.then(done, done);
+		return job;
+	}
+
+	/**
+	 * What a search waits for after a key is pressed. With whole dictionaries on the device it needs no file
+	 * from the site, so it goes at once, or as soon as the search before it is over. Otherwise it waits for a
+	 * pause of `ms` in the typing.
+	 */
+	async pause(ms: number): Promise<void> {
+		const here = this.allHere;
+		await new Promise((r) => setTimeout(r, here ? 0 : ms));
+		while (here && this.asks.size) await Promise.allSettled([...this.asks]);
+	}
+
+	/** Reads the dictionaries on this device ahead of a first search, when someone goes to a search box. */
+	warm() {
+		if (!this.ready) return;
+		for (const lang of LOCALES) if (this.hasDb(lang) && !this.langs[lang].old) this.call('warm', { lang }).catch(() => {});
+	}
+
 	/**
 	 * Finds words in `langs` by any of their keys (lemma, forms, transliteration). Searches the
 	 * downloaded data of each language, and looks the whole query up in the per-word files of
@@ -765,7 +880,7 @@ class Dictionary {
 		const rows: (SearchRow & { lang: Lang; rec?: WordRecord })[] = [];
 		let missed = false;
 		const ask = async (lang: Lang, off: 0 | 1 | 2) => {
-			const got = await this.call<SearchRow[]>('search', { lang, queries, limit, off }).catch(() => [] as SearchRow[]);
+			const got = await this.asking(this.call<SearchRow[]>('search', { lang, queries, limit, off })).catch(() => [] as SearchRow[]);
 			rows.push(...got.map((r) => ({ ...r, lang })));
 		};
 		await Promise.all(
@@ -792,10 +907,39 @@ class Dictionary {
 			await Promise.all(langs.filter((l) => this.hasDb(l)).map((l) => ask(l, off)));
 		}
 		// Start each language's download only after this search has its answer,
-		// so the first results never wait behind it.
-		for (const l of langs) this.use(l);
+		// so the first results never wait behind it. Of several languages, those written in the letters typed.
+		const arabic = /[\u0600-\u06FF]/.test(query);
+		for (const l of langs) if (langs.length === 1 || arabic === (l === 'ar' || l === 'fa')) this.use(l);
 		// The data changed meanwhile: these rows may be the older ones.
 		if (epoch !== this.epoch) return this.search(query, langs, limit, guess);
+		return { hits: await this.hitsOf(query, rows, limit), missed };
+	}
+
+	/** Whether every language's whole dictionary is on this device, as new as the site's. */
+	private get allHere() {
+		return Object.values(this.langs).every((l) => l.db === 'full' && !l.stale && !l.old);
+	}
+
+	/**
+	 * What the dictionaries on this device find, at once: shown until a search that also needs files from the
+	 * site has its answer. `still` is asked once the searches before it are over: the person may have typed on.
+	 */
+	async early(query: string, limit: number, still: () => boolean): Promise<Hit[]> {
+		const queries = queryKeys(compactKey(query));
+		if (!queries.length || this.allHere) return [];
+		while (this.asks.size) await Promise.allSettled([...this.asks]);
+		if (!still()) return [];
+		const epoch = this.epoch;
+		const rows = await Promise.all(
+			LOCALES.filter((l) => this.hasDb(l) && !this.langs[l].old).map(async (lang) =>
+				(await this.asking(this.call<SearchRow[]>('search', { lang, queries, limit, off: 0 })).catch(() => [] as SearchRow[])).map((r) => ({ ...r, lang }))
+			)
+		);
+		return epoch === this.epoch ? this.hitsOf(query, rows.flat(), limit) : [];
+	}
+
+	/** The best of the rows found, as words, each with its first meaning read. */
+	private async hitsOf(query: string, rows: (SearchRow & { lang: Lang; rec?: WordRecord })[], limit: number): Promise<Hit[]> {
 		const top = mergeRows(rows, limit);
 		const hits: Hit[] = [];
 		const firstConcepts = new Map<Lang, string[]>();
@@ -812,6 +956,10 @@ class Dictionary {
 			if (c && !this.concepts[c]) firstConcepts.set(r.lang, [...(firstConcepts.get(r.lang) ?? []), c]);
 			hits.push({ entry, score: r.score, fuzzy: r.fuzzy });
 		}
+		// The word as it was typed comes before those that only sound or are spelled like it, in every language.
+		const typed = bareAr(query.trim().toLowerCase());
+		const same = (h: Hit) => Number(h.score >= 100 && bareAr(h.entry.lemma.toLowerCase()) === typed);
+		hits.sort((a, b) => same(b) - same(a));
 		// The first meaning's gloss shows beside each word in the list.
 		await Promise.all(
 			[...firstConcepts].map(async ([lang, ids]) => {
@@ -820,7 +968,7 @@ class Dictionary {
 			})
 		);
 		this.version++;
-		return { hits, missed };
+		return hits;
 	}
 
 	/* ---- Arabic roots and patterns ---- */
@@ -856,7 +1004,7 @@ class Dictionary {
 		const found = new Map<string, number>();
 		await Promise.all(
 			LOCALES.filter((l) => this.hasDb(l)).map(async (lang) => {
-				const got = await this.call<Record<string, string>>('searchConcepts', { lang, text, limit }).catch(() => ({}) as Record<string, string>);
+				const got = await this.asking(this.call<Record<string, string>>('searchConcepts', { lang, text, limit })).catch(() => ({}) as Record<string, string>);
 				let i = 0;
 				for (const [id, j] of Object.entries(got)) {
 					this.addConcept(id, JSON.parse(j) as PackedConcept);
