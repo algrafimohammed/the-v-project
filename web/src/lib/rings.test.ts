@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { inRegion, type Circle } from './canvas';
-import { declutter, enlarge, freeSpot, pocketSize, pocketText, ringLayout, ringsAround, touches, zoomStep, zoomStepUp, type Region, type RingItem } from './rings';
+import { declutter, enlarge, freeSpot, laidOut, leaveZoom, pocketSize, pocketText, ringLayout, ringsAround, stayPut, touches, zoomStep, zoomStepUp, type Region, type RingItem } from './rings';
 
 const circle = (r: number, x = 0, y = 0, uid = 'a'): Circle => ({ uid, x, y, r });
 const alone = (r: number, x = 0, y = 0): Region => ({ uids: ['a'], ins: [circle(r, x, y)], outs: [], centre: { x, y }, fixed: [{ x, y, w: 160, h: 70 }] });
@@ -67,8 +67,29 @@ describe('what shows at a zoom', () => {
 
 	it('leaves out what has no room, the last in the list first', () => {
 		const at = [0, 60, 120].map((x, i) => ({ key: `k${i}`, x, y: 0, w: 50, h: 20, e: 2 }));
-		expect([...declutter(at, [])]).toEqual(['k0', 'k2']);
+		expect([...declutter(at, []).keys()]).toEqual(['k0', 'k2']);
 		expect(declutter(at.map((x) => ({ ...x, e: 1 })), []).size).toBe(3);
+	});
+
+	it('draws a meaning smaller before leaving it out, and with all kept, only grows into what is free', () => {
+		const at = [0, 60, 120].map((x, i) => ({ key: `k${i}`, x, y: 0, w: 50, h: 20, e: 2, least: 1.1 }));
+		const some = declutter(at, []);
+		expect(some.get('k0')).toBe(2);
+		expect(some.has('k1')).toBe(false);
+		const all = declutter(at, [], () => true, true);
+		expect([...all.keys()]).toEqual(['k0', 'k1', 'k2']);
+		for (const e of all.values()) expect(e).toBeLessThan(1.2);
+	});
+
+	it('keeps every meaning until the whole circle is on the screen, and longer in a larger diagram', () => {
+		const screen = { w: 1000, h: 800 };
+		const one = leaveZoom([circle(400)], screen);
+		expect(one).toBeLessThan(1);
+		expect(one).toBeGreaterThan(0.8);
+		const two = leaveZoom([circle(400), circle(400, 500, 0, 'b')], screen);
+		expect(two).toBeLessThan(one);
+		// The same size with more things in it: later still.
+		expect(leaveZoom([circle(400), circle(400, 500, 0, 'b'), circle(200, 250, 0, 'c')], screen)).toBeLessThan(two);
 	});
 
 	it('steps the zoom, always at or below the real one', () => {
@@ -76,6 +97,33 @@ describe('what shows at a zoom', () => {
 			expect(zoomStep(k)).toBeLessThanOrEqual(k * 1.0001);
 			expect(zoomStep(k)).toBeGreaterThan(k / 1.13);
 		}
+	});
+});
+
+describe('a circle whose neighbour moves', () => {
+	it('keeps every meaning the neighbour does not cover where it was, and moves the rest clear of it', () => {
+		const its = items(12);
+		const first = ringLayout(alone(500), its);
+		const joined: Region = { ...alone(500), outs: [circle(300, 600, 0, 'b')] };
+		const got = stayPut(joined, its, laidOut(circle(500), first))!;
+		expect(got.placed).toHaveLength(12);
+		expect(clear(got.placed)).toBe(true);
+		let same = 0;
+		for (const p of got.placed) {
+			expect(inRegion(p.x, p.y, p.w, p.h, [circle(500)], [circle(300, 600, 0, 'b')], 0)).toBe(true);
+			const was = first.placed.find((x) => x.key === p.key)!;
+			const covered = !inRegion(was.x, was.y, was.w, was.h, [circle(500)], [circle(300, 600, 0, 'b')], 2);
+			if (!covered) {
+				expect([p.x, p.y]).toEqual([was.x, was.y]);
+				same++;
+			}
+		}
+		expect(same).toBeGreaterThan(6);
+	});
+	it('starts afresh when the circle or its text has another size', () => {
+		const first = laidOut(circle(500), ringLayout(alone(500), items(5)));
+		expect(stayPut(alone(400), items(5), first)).toBeNull();
+		expect(stayPut(alone(500), items(5, 160), first)).toBeNull();
 	});
 });
 
@@ -93,13 +141,23 @@ describe('a meaning put down by hand', () => {
 });
 
 describe('pockets of a word across', () => {
-	it('has room for the whole meaning, and shows words first zoomed out', () => {
-		const long = pocketSize(900, 2);
-		expect(long.p).toBeGreaterThan(pocketSize(80, 2).p);
+	it('grows with the length of the meaning and with how many words translate it', () => {
+		const long = pocketSize(900, [80, 60]);
+		expect(long.p).toBeGreaterThan(pocketSize(80, [80, 60]).p);
+		expect(pocketSize(80, Array(12).fill(80)).p).toBeGreaterThan(pocketSize(80, [80, 60]).p * 1.3);
 		expect(pocketText(long.p, long.w, 900, [80, 60], 1)).toMatchObject({ gloss: 14.5, words: 2 });
+	});
+
+	it('shows the words first zoomed out, never too small to read', () => {
+		const long = pocketSize(900, [80, 60]);
 		const far = pocketText(long.p, long.w, 900, [80, 60], 0.25);
-		expect(far.gloss * 0.25).toBeCloseTo(9);
-		expect(far.words).toBeGreaterThan(0);
+		expect(far.gloss * 0.25).toBeGreaterThanOrEqual(6.99);
+		expect(far.words).toBe(2);
+	});
+
+	it('puts short words side by side on one line', () => {
+		// Four words of 60 take two lines, not four.
+		expect(pocketSize(60, [60, 60, 60, 60]).p).toBeLessThan(100);
 	});
 
 	it('leaves out a word wider than its pocket', () => {

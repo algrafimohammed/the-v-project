@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { displayLemma } from '#lib/data.ts';
 	import { senseTagsByGroup } from '#lib/tags.ts';
 	import type { EtymologySource } from '#lib/etymology.ts';
@@ -37,7 +38,10 @@
 		notes,
 		langs,
 		source,
+		rootWords,
 		glossOf,
+		covers = () => false,
+		onuncover = () => {},
 		meaningHref,
 		onmeaning,
 		onback
@@ -52,12 +56,26 @@
 		/** The languages shown, in the person's order. */
 		langs: Lang[];
 		source: EtymologySource;
+		/** The app's words from an Arabic root, by id. */
+		rootWords: (root: string) => Promise<string[]>;
 		glossOf: (id: string) => { text: string; lang?: string; marks?: MarkerKind[] };
+		/** Whether a meaning is covered, by its links; a press shows it. */
+		covers?: (concept: string, senses: (Sense | undefined)[]) => boolean;
+		onuncover?: (concept: string) => void;
 		meaningHref: (id: string) => string;
 		onmeaning: (id: string) => void;
 		onback: () => void;
 	} = $props();
 
+	/** Shows a covered meaning; the focus passes from its button to what was under it. */
+	async function uncover(id: string, button: Element) {
+		const place = button.closest<HTMLElement>('li, td');
+		onuncover(id);
+		await tick();
+		const next = place?.querySelector<HTMLElement>('a, button');
+		if (place && !next) place.tabIndex = -1;
+		(next ?? place)?.focus({ preventScroll: true });
+	}
 	const m = $derived(t(locale));
 	const rtl = $derived(LOCALE_DIR[locale] === 'rtl');
 	const comma = $derived(rtl ? '، ' : ', ');
@@ -78,9 +96,10 @@
 	};
 </script>
 
-{#snippet gl(id: string)}
+{#snippet cover(id: string)}<button type="button" class="btn li-cover" aria-label={m.coveredHelp} title={m.coveredHelp} onclick={(ev) => uncover(id, ev.currentTarget)}>{m.covered}</button>{/snippet}
+{#snippet gl(id: string, senses: Sense[])}
 	{@const g = glossOf(id)}
-	<a
+	{#if covers(id, senses)}{@render cover(id)}{:else}<a
 		class="li-gloss"
 		href={meaningHref(id)}
 		onclick={(ev) => {
@@ -88,11 +107,11 @@
 			ev.preventDefault();
 			onmeaning(id);
 		}}><Gloss text={g.text} {locale} lang={g.lang} /></a
-	>{#each g.marks ?? [] as mk (mk)}<Marker kind={mk} {locale} />{/each}
+	>{#each g.marks ?? [] as mk (mk)}<Marker kind={mk} {locale} />{/each}{/if}
 {/snippet}
-{#snippet wordList(ws: Entry[], empty: string)}
+{#snippet wordList(ws: Entry[], empty: string, id: string)}
 	{#if ws.length}
-		{#each ws as w, i (w.id)}{#if i}{comma}{/if}<bdi class="hw" lang={w.lang}>{displayLemma(w)}</bdi>{/each}
+		{#each ws as w, i (w.id)}{#if i}{comma}{/if}{#if covers(id, [w.senses.find((s) => s.concept === id)])}{@render cover(id)}{:else}<bdi class="hw" lang={w.lang}>{displayLemma(w)}</bdi>{/if}{/each}
 	{:else}
 		<span class="muted">{empty}</span>
 	{/if}
@@ -102,11 +121,10 @@
 
 <div class="list-view" dir={LOCALE_DIR[locale]} data-scroll>
 	<p class="list-top">
-		<button type="button" class="btn back" onclick={onback}>
-			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style={rtl ? 'transform: scaleX(-1)' : undefined}
+		<button type="button" class="btn back" aria-label={m.listBack} title={m.listBack} onclick={onback}>
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style={rtl ? 'transform: scaleX(-1)' : undefined}
 				><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg
 			>
-			{m.listBack}
 		</button>
 	</p>
 	{#each diagrams as d (d.key)}
@@ -134,7 +152,7 @@
 								{#each col.items as it (it.concept)}
 									{@const tags = tagsOf(it)}
 									<li>
-										{@render gl(it.concept)}
+										{@render gl(it.concept, it.sides.map((x) => x.sense))}
 										{#if tags.length}<span class="li-tags">{#each tags as tg (tg)}<span class="li-tag">{tg}</span>{/each}</span>{/if}
 									</li>
 								{/each}
@@ -155,7 +173,7 @@
 				<thead><tr><th scope="col">{m.listMeaning}</th><th scope="col">{m.listWords}</th></tr></thead>
 				<tbody>
 					{#each a.pockets as pk (pk.concept)}
-						<tr><td>{@render gl(pk.concept)}</td><td>{@render wordList(pk.words, m.pocketEmpty)}</td></tr>
+						<tr><td>{@render gl(pk.concept, [pk.sense])}</td><td>{#if covers(pk.concept, [pk.sense])}{@render cover(pk.concept)}{:else}{@render wordList(pk.words, m.pocketEmpty, pk.concept)}{/if}</td></tr>
 					{/each}
 				</tbody>
 			</table>
@@ -170,7 +188,7 @@
 				<thead><tr><th scope="col">{m.language}</th><th scope="col">{m.listWords}</th></tr></thead>
 				<tbody>
 					{#each langs as l (l)}
-						<tr><th scope="row">{m.langName[l]}</th><td>{@render wordList(c.words.filter((w) => w.lang === l), m.noneYet)}</td></tr>
+						<tr><th scope="row">{m.langName[l]}</th><td>{@render wordList(c.words.filter((w) => w.lang === l), m.noneYet, c.concept)}</td></tr>
 					{/each}
 				</tbody>
 			</table>
@@ -179,8 +197,8 @@
 
 	{#each etymologies as e (e.uid)}
 		<section class="list-row" aria-labelledby="lw-{e.uid}">
-			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {m.langName[e.ety.lang]}</span></h2>
-			<div class="list-col"><EtyList ety={e.ety} {source} {locale} /></div>
+			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {(m.langName as Record<string, string>)[e.ety.lang] ?? ''}</span></h2>
+			<div class="list-col"><EtyList ety={e.ety} {source} {rootWords} {locale} /></div>
 		</section>
 	{/each}
 
@@ -222,6 +240,12 @@
 	.mini text {
 		fill: var(--text);
 		font-weight: 700;
+	}
+	.li-cover {
+		min-height: 0;
+		padding: 0.1rem 0.7rem;
+		border-style: dashed;
+		color: var(--muted);
 	}
 	.note {
 		margin: 0 0 0.6rem;

@@ -23,6 +23,8 @@ export interface Sense {
 	history?: string;
 	/** A meaning no link reaches yet, so no other word is known to share it. */
 	unlinked?: boolean;
+	/** The English word this meaning only names ("yes" for نعم): that word is its translation. */
+	names?: string;
 	/** Headings it is nested under (indexes into the entry's heads), outermost first. */
 	heads?: number[];
 	/** This meaning is itself the heading with this index: the bubble other meanings sit in. */
@@ -94,8 +96,9 @@ export interface LangFiles {
 	version: string;
 	entries: number;
 	core_entries: number;
-	core: { parts: PartInfo[]; gzip_bytes: number; bytes: number };
-	full: { parts: PartInfo[]; gzip_bytes: number; bytes: number };
+	core: { parts: PartInfo[]; bytes: number };
+	/** `needs`: the files of shared meanings that go with it (Manifest's concepts.shared). */
+	full: { parts: PartInfo[]; bytes: number; needs: string[] };
 	kb: { count: number };
 	eb: { count: number };
 	xb: { count: number };
@@ -109,7 +112,7 @@ export interface Manifest {
 	data_version: string;
 	languages: Record<Lang, LangFiles>;
 	/** Meanings by id with their words, for a meaning whose languages aren't downloaded. */
-	concepts: { version: string; cb: { count: number } };
+	concepts: { version: string; cb: { count: number }; shared: Record<string, { parts: PartInfo[]; bytes: number }> };
 	/** Etymology trees by word, and the words that share each earlier form. */
 	etymology?: import('./etymology').EtyManifest;
 	counts: { concepts: number; entries: number; links: number; links_by_status: Record<string, number> };

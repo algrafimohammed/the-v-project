@@ -2,11 +2,12 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { CONTACT_EMAIL } from '../src/lib/contact';
 import { NAME_AR, NAME_LATIN } from '../src/lib/name';
 
 /**
  * What goes to the browser must not point to the app's repository or name the code's license (the
- * owner's decision of 2026-12-25). This reads every built file.
+ * owner's decision of 2026-12-25), apart from the address people write to. This reads every built file.
  */
 function files(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(join(dir, f.name)) : [join(dir, f.name)]));
@@ -23,7 +24,7 @@ test('the built site has no link to the repository and no mention of the code li
 
 	// Pages, scripts and styles. The license as people write it, so that letters inside a random hash (AgPl) don't count.
 	for (const path of all.filter((p) => !p.startsWith(data))) {
-		const hit = /[Aa]lgrafi[Mm]ohammed|\bAGPL\b|\bagpl-\d|Affero/.exec(readFileSync(path, 'latin1'));
+		const hit = /[Aa]lgrafi[Mm]ohammed|\bAGPL\b|\bagpl-\d|Affero/.exec(readFileSync(path, 'latin1').replaceAll(CONTACT_EMAIL, ''));
 		if (hit) found.push(`${path}: ${hit[0]}`);
 	}
 	// The dictionaries: a language's database may be cut into parts (full-01.bin, full-02.bin…), joined

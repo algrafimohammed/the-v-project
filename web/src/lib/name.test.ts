@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { CHANNEL, FILES_AT, LOCK, POOL } from './db/protocol';
+import { CHANNEL, FILES_AT, WORDS_AT, POOL } from './db/protocol';
 import { NAME_AR, NAME_LATIN, STORED_NAME } from './name';
 
 const root = new URL('../../..', import.meta.url);
@@ -32,6 +32,6 @@ describe('the app’s name', () => {
 
 	it('leaves what browsers already hold under its old name', () => {
 		expect(createHash('sha256').update(STORED_NAME).digest('hex').slice(0, 16)).toBe('a2ba40a92192b208');
-		expect([POOL, FILES_AT[0], LOCK, CHANNEL.replace(/\d+$/, '')]).toEqual([STORED_NAME, `.${STORED_NAME}`, `${STORED_NAME}-db`, `${STORED_NAME}-db-`]);
+		expect([POOL, FILES_AT[0], WORDS_AT, CHANNEL.replace(/\d+$/, '')]).toEqual([STORED_NAME, `.${STORED_NAME}`, `${STORED_NAME}-words`, `${STORED_NAME}-db-`]);
 	});
 });

@@ -1,5 +1,4 @@
 """The per-language downloads (publish.py), built from a small fixture instead of the full dictionaries."""
-import gzip
 import json
 import re
 import sqlite3
@@ -37,10 +36,17 @@ def test_build_writes_each_language(small_data, tmp_path):
     for kind in ("core", "full"):
         for part in en[kind]["parts"]:
             assert (base / part["name"]).stat().st_size == part["bytes"]
-    raw = gzip.decompress(b"".join((base / p["name"]).read_bytes() for p in en["full"]["parts"]))
-    full = tmp_path / "en.sqlite"
-    full.write_bytes(raw)
-    db = sqlite3.connect(full)
+            # A word file, whole: its first bytes say what it is and how long.
+            raw = (base / part["name"]).read_bytes()
+            assert raw[:4] == b"WDS1" and int.from_bytes(raw[4:8], "big") == len(raw)
+    # The meanings it shares with other languages, in files of their own.
+    concepts = m["concepts"]
+    assert en["full"]["needs"] and set(en["full"]["needs"]) <= set(concepts["shared"])
+    for f in concepts["shared"].values():
+        for part in f["parts"]:
+            assert (out / "web" / "concepts" / concepts["version"] / part["name"]).stat().st_size == part["bytes"]
+    # The same words as a database, which the app's tests compare the word files with.
+    db = sqlite3.connect(out / "tmp" / "en-full.sqlite")
     assert dict(db.execute("SELECT k, v FROM meta"))["version"] == en["version"]
     # Forms and form pages find the word.
     ids = {k: n for k, n in db.execute("SELECT k, e.id FROM keys JOIN entries e USING (n)")}
@@ -111,6 +117,21 @@ def test_buckets_and_examples(small_data, tmp_path):
     cm = m["concepts"]
     cb = json.loads((out / "web" / "concepts" / cm["version"] / "cb" / f"{publish.bucket('eye_organ', cm['cb']['count'])}.json").read_text(encoding="utf-8"))
     assert "it:pupilla" in [r[0] for r in cb["eye_organ"]["q"]]
+
+
+def test_a_word_that_does_not_come_back_stops_the_build(small_data, tmp_path, monkeypatch):
+    # The packing reads every word back; one that isn't as it was must not be published.
+    real = publish._app_entry
+    monkeypatch.setattr(publish, "_app_entry", lambda w: {**real(w), "s": [["no_such_meaning", 0, "pd", 0]]})
+    with pytest.raises(RuntimeError, match="no meaning no_such_meaning"):
+        build(small_data, tmp_path)
+    assert not (tmp_path / "out" / "web").exists()
+
+
+def test_the_core_pack_keeps_to_its_size(small_data, tmp_path, monkeypatch):
+    monkeypatch.setattr(publish, "CORE_WORDS", 1)
+    m, _ = build(small_data, tmp_path)
+    assert m["languages"]["en"]["core_entries"] == 1 < m["languages"]["en"]["entries"]
 
 
 def test_version_follows_the_data(small_data, tmp_path):
@@ -475,3 +496,54 @@ def test_the_words_that_were_there_stay_when_putting_new_ones_in_place_is_stoppe
     with pytest.raises(stop):
         publish._put_in_place(new, ready)
     assert (ready / "manifest.json").read_text(encoding="utf-8") == "old"
+
+
+def test_a_meaning_that_only_names_an_english_word_has_it_for_translation():
+    def lang(code, words):
+        lg = publish.Language(code, {}, {}, {})
+        for wid, senses in words.items():
+            w = publish.Word(id=wid, lang=code, lemma=wid[3:], entry={"pos": senses[0]["pos"]})
+            w.senses = senses
+            lg.words[wid] = w
+        return lg
+
+    def own(pos, gloss, name="Wiktionary"):
+        return {"concept": f"x|{pos}|{gloss}", "pos": pos, "status": "proposed", "sources": [{"type": "dictionary", "name": name}], "unlinked": True, "gl": "en", "gloss": gloss, "own": gloss}
+
+    L = {
+        "en": lang("en", {"en:yes": [own("intj", "Used to agree.")], "en:book": [own("noun", "Bound pages.")], "en:eat": [own("verb", "To take in food.")]}),
+        "ar": lang("ar", {"ar:نعم": [own("adv", "yes"), own("verb", "to live in comfort"), own("intj", "Yes.", "Wikidata")], "ar:كتاب": [own("noun", "a book"), own("verb", "to book")], "ar:أكل": [own("verb", "to eat")]}),
+    }
+    assert publish.name_english(L) == {"named": 3, "merged": 1}
+    yes, comfort = L["ar"].words["ar:نعم"].senses
+    assert yes["names"] == "en:yes" and [x["name"] for x in yes["sources"]] == ["Wiktionary", "Wikidata"]
+    assert "names" not in comfort
+    # The noun only: English "book" is no verb here.
+    assert [s.get("names") for s in L["ar"].words["ar:كتاب"].senses] == ["en:book", None]
+    assert publish.pack_sense(yes, "adv")[4]["w"] == "en:yes"
+
+
+def test_an_earlier_form_is_found_without_its_marks_and_by_how_it_is_read():
+    # The same values are checked in web/src/lib/etymology.test.ts.
+    assert publish.step_key("*pel-") == "pel"
+    assert publish.step_key("poliō") == "polio"
+    assert publish.step_key("ὀφθαλμός") == "οφθαλμος"
+    assert publish.step_key("أَكَلَ") == "اكل"
+    trees = {"en:polish": [{"p": ["verb"], "e": [{"k": ["bor"], "n": [{"l": "la", "t": "poliō"}, {"l": "grc", "t": "φίλος", "r": "phílos"}, {"l": "en", "t": "-ish"}, {"l": "en", "t": "polite", "i": "en:polite"}]}]}],
+             "it:pulire": [{"p": ["verb"], "e": [{"k": ["inh"], "n": [{"l": "la", "t": "poliō"}]}]}]}
+    st = publish.step_index(trees, {"la|poliō": ["to polish, to smooth"]})
+    assert st == {"pol": [["la", "poliō", "en:polish", 2, 0, "to polish, to smooth"]], "phi": [["grc", "φίλος", "en:polish", 1, "phílos"]], "φιλ": [["grc", "φίλος", "en:polish", 1, "phílos"]]}
+
+
+def test_rebuilt_roots_are_found_affixes_are_not_and_a_form_counts_once_in_a_tree():
+    root = {"l": "ine-pro", "t": "*pel-"}
+    trees = {"en:full": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}, {"l": "gem-pro", "t": "*-az"}, {"l": "la", "t": "re-"}]}, {"k": ["inh"], "n": [{**root}]}]}],
+             "it:pieno": [{"p": ["adj"], "e": [{"k": ["inh"], "n": [{**root}]}]}]}
+    gl = {"ine-pro|*pel-": ["a rude word", "to fill"]}
+    st = publish.step_index(trees, gl, {"ine-pro|*pel-": {"a rude word"}})
+    assert st == {"pel": [["ine-pro", "*pel-", "en:full", 2, 0, "to fill"]]}
+
+
+def test_every_label_the_app_hides_keeps_a_meaning_out_of_the_search():
+    assert {"offensive", "vulgar", "derogatory", "slur", "pejorative", "taboo"} <= publish._RUDE_TAGS
+    assert not {"slang", "rare", "old"} & publish._RUDE_TAGS

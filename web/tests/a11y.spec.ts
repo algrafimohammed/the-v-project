@@ -102,17 +102,14 @@ test('open cards, the add pop-up, the filter and the settings pass axe too', asy
 	await page.keyboard.press('Escape');
 	await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
 	await axe(page);
-	await page
-		.getByRole('dialog')
-		.getByRole('button', { name: /English/ })
-		.click();
-	await page.getByRole('combobox', { name: 'Search in English' }).fill('te');
+	await page.getByRole('combobox', { name: 'Add a word' }).fill('te');
 	await expect(page.getByRole('listbox')).toBeVisible();
 	await axe(page);
 	await page.keyboard.press('Escape');
 	// The open menu shows the settings; a collapsed rail opens them from its gear.
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	const gear = page.getByRole('button', { name: 'Settings', exact: true });
-	if (await gear.count()) await gear.click();
+	if (!isMobile && (await gear.count())) await gear.click();
 	await page.getByRole('button', { name: 'Site language' }).click();
 	await axe(page);
 });
