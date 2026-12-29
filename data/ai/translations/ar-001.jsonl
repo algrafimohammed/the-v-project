@@ -519,3 +519,9 @@
 {"key":"705ba4c8546ea965","from":"ar","text":"فَتَّى الفتاةَ: خدّرها ومنعها من اللعب مع الصبيان","lang":"en","gloss":"فَتَّى the girl: kept her secluded and prevented her from playing with boys","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
 {"key":"705ba4c8546ea965","from":"ar","text":"فَتَّى الفتاةَ: خدّرها ومنعها من اللعب مع الصبيان","lang":"it","gloss":"فَتَّى la ragazza: la tenne segregata e le impedì di giocare con i ragazzi","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
 {"key":"705ba4c8546ea965","from":"ar","text":"فَتَّى الفتاةَ: خدّرها ومنعها من اللعب مع الصبيان","lang":"fa","gloss":"فَتَّی دختر را: او را در پرده نگه داشت و از بازی با پسران بازداشت","model":"gemini-helium","date":"2026-12-28","sig":"8ed350dd"}
+{"key":"30188b22e3006198","from":"ar","text":"تَشَتَّتَ الأمرُ: انتشر","lang":"en","gloss":"تَشَتَّتَ الأمرُ (the matter became scattered): it spread","model":"gemini-helium","date":"2026-12-29","sig":"8cd8681d"}
+{"key":"30188b22e3006198","from":"ar","text":"تَشَتَّتَ الأمرُ: انتشر","lang":"it","gloss":"تَشَتَّتَ الأمرُ (la faccenda si disperse): si diffuse","model":"gemini-helium","date":"2026-12-29","sig":"8cd8681d"}
+{"key":"30188b22e3006198","from":"ar","text":"تَشَتَّتَ الأمرُ: انتشر","lang":"fa","gloss":"تَشَتَّتَ الأمرُ (کار پراکنده شد): منتشر شد","model":"gemini-helium","date":"2026-12-29","sig":"8cd8681d"}
+{"key":"c83183365edc7796","from":"ar","text":"تَشَتَّتَ القومُ: تفرّقوا","lang":"en","gloss":"(of people) to disperse, to scatter","model":"gemini-3.6-flash","date":"2026-12-29","sig":"f7abfc0a"}
+{"key":"c83183365edc7796","from":"ar","text":"تَشَتَّتَ القومُ: تفرّقوا","lang":"it","gloss":"(di persone) disperdersi, separarsi","model":"gemini-3.6-flash","date":"2026-12-29","sig":"f7abfc0a"}
+{"key":"c83183365edc7796","from":"ar","text":"تَشَتَّتَ القومُ: تفرّقوا","lang":"fa","gloss":"(گروه مردم) پراکنده شدن، متفرق شدن","model":"gemini-3.6-flash","date":"2026-12-29","sig":"f7abfc0a"}

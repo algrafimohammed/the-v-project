@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -411,10 +412,12 @@ def load(spec: str, env) -> None:
     from .data import DATA as D
     _, _, service, model, version, size, lines, minutes = spec.split("|")
     words = json.loads((D / "ai" / "quality" / "instructions.json").read_text(encoding="utf-8"))[version]["check"]
-    checked = {k[:2] for k in t.load_checks(t.OUT)}
+    checked = t.load_checks(t.OUT)                        # of this very text: one mended since then waits again
     done = t.latest_translations(t.OUT)
-    waiting = [(u, l, done[u.key, l]["gloss"]) for u in t.top_units() for l in u.targets if (u.key, l) in done and (u.key, l) not in checked]
+    waiting = [(u, l, done[u.key, l]["gloss"]) for u in t.top_units() for l in u.targets if (u.key, l) in done and (u.key, l, done[u.key, l]["gloss"]) not in checked]
     members = [_reviewer(service, model, env) for _ in range(int(lines))]
+    for m in members:
+        m.tries = 1                                       # every request is counted by itself, a refused one too
     began, lock, state = time.monotonic(), threading.Lock(), {"at": 0, "refused": 0, "stop": ""}
     end, count, times = began + 60 * float(minutes), Counter(), []
 
@@ -607,7 +610,7 @@ def run(env=os.environ) -> int:
                 (repairs if x.startswith("q|repair|") else meanings if x.startswith("q|meanings|") else verbs if x.startswith("q|verbs|") else links if x.startswith("q|links|") else load if x.startswith("q|load|") else arabic_roots if x.startswith("q|roots|") else full if x.startswith("q|full|") else quality)(x, env)
             except Exception as e:
                 print(json.dumps({"q": x, "error": f"{e.__class__.__name__}: {error_text(str(e))}"}), flush=True)
-        in_turn = [x for x in specs if "|zai|" in x]           # one account that is easily "too busy": not against each other
+        in_turn = [x for x in specs if re.search(r"\bzai[|/]", x)]           # one account that is easily "too busy": not against each other
         with ThreadPoolExecutor(8) as pool:
             list(pool.map(lambda part: [one(x) for x in part], [[x] for x in specs if x not in in_turn] + [in_turn]))
     for f in (gemini, workers, openrouter, openrouter_models, groq, openrouter_class, gemini_class, gemini_translate, gemini_models):

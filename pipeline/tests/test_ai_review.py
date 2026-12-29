@@ -1000,6 +1000,43 @@ def test_zai_checks_translations_but_not_links():
     assert [m.model for m in ai_models.translation_checkers({**env, "TRANSLATION_CHECKERS": "groq"})] == ["groq/m1"]
 
 
+def test_zai_keeps_its_limits_whatever_the_settings_say():
+    env = {"ZAI_API_KEY": "z", "GROQ_API_KEY": "g", "GROQ_MODELS": "m1"}
+    _, capped = ai_models.checkers_from_env({**env, "TRANSLATION_CHECKERS": "groq:5,zai:3"})
+    assert [(m.model, m.cap) for m in capped.members] == [("groq/m1", 5), ("zai/glm-4.5-flash", 3)]
+    for able in (ai_models.for_top_words(capped), ai_models.beyond_translations(capped)):
+        assert able.model == "groq/m1" and able.cap == 5                       # a cap on the share stays
+    assert ai_models.for_top_words(capped.members[1]) is None
+    named = {**env, "SECOND_CHECKERS": "zai,groq"}                             # named for links: it checks none
+    links, translations = ai_models.checkers_from_env(named)
+    assert links.model == "groq/m1" and "zai/glm-4.5-flash" in [m.model for m in translations.members]
+    assert ai_models.from_env("workers", env=named).model == "groq/m1"
+    assert ai_models.from_env("workers", env={"ZAI_API_KEY": "z", "SECOND_CHECKERS": "zai"}) is None
+
+
+def test_an_error_that_arrives_too_slowly_is_given_up(monkeypatch):
+    import urllib.error
+    clock = [0.0]
+
+    class Slow:
+        def read1(self, n):
+            clock[0] += 100
+            return b" "                                                        # it keeps the line open and never ends
+
+        def read(self, *a):
+            raise AssertionError("read without a limit")
+
+        def close(self):
+            pass
+
+    def refuse(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 429, "slow down", {}, Slow())
+    monkeypatch.setattr(ai_models.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(ai_models.urllib.request, "urlopen", refuse)
+    assert ai_models._post("https://example.org", {}, {}) == (429, "")         # the number is known all the same
+    assert ai_models.ANSWER_SECONDS <= clock[0] <= ai_models.ANSWER_SECONDS + 200
+
+
 def test_no_key_of_any_service_is_printed():
     key = "0123456789abcdef0123456789abcdef.AbCdEfGh12345678"
     out = ai_models.error_text({"error": {"message": f"key {key} is wrong"}})
@@ -1032,7 +1069,7 @@ def test_probe_runs_one_services_tests_in_turn(monkeypatch):
 
     def fake(spec, env):
         now.append(spec)
-        assert "|zai|" not in spec or not [x for x in now if "|zai|" in x and x != spec]
+        assert "zai" not in spec or not [x for x in now if "zai" in x and x != spec]
         order.append(spec)
         ai_models.time.sleep(0.01)
         now.remove(spec)
@@ -1041,13 +1078,20 @@ def test_probe_runs_one_services_tests_in_turn(monkeypatch):
     specs = ["q|check|zai|a|v7|45", "q|check|groq|b|v7|45", "q|check|zai|c|v7|15"]
     ai_probe.run({"PROBE_ONLY": ",".join(specs)})
     assert sorted(order) == sorted(specs) and [x for x in order if "|zai|" in x] == [specs[0], specs[2]]
+    # Named as one of several members, or as the translator, it is the same account.
+    for job in ("repairs", "full", "meanings"):
+        monkeypatch.setattr(ai_probe, job, fake)
+    order.clear()
+    specs = ["q|check|zai|a|v7|45", "q|repair|graded|5|groq/b;zai/a", "q|full|fresh|5|zai/a|v7|15|groq/b", "q|meanings|saved|40|saved|zai/a"]
+    ai_probe.run({"PROBE_ONLY": ",".join(specs)})
+    assert order == specs
 
 
 def test_probe_measures_how_many_checks_a_service_does(monkeypatch, capsys):
     from wordpipe import ai_probe, ai_translate
     units = [ai_translate.Unit(f"k{i}", "en", f"gloss {i}", ["ar", "it"], "word", "en", "noun") for i in range(6)]
     monkeypatch.setattr(ai_translate, "top_units", lambda: units)
-    monkeypatch.setattr(ai_translate, "load_checks", lambda out: {("k0", "ar", "x"): {}})
+    monkeypatch.setattr(ai_translate, "load_checks", lambda out: {("k0", "ar", "x"): {}, ("k0", "it", "before it was mended"): {}})
     monkeypatch.setattr(ai_translate, "latest_translations", lambda out: {(u.key, l): {"gloss": "x"} for u in units for l in u.targets})
 
     class Checker(ai_models.Reviewer):
@@ -1065,6 +1109,20 @@ def test_probe_measures_how_many_checks_a_service_does(monkeypatch, capsys):
     out = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
     assert Checker.asked == [4, 4, 3]                                     # 12 translations, one of them checked already
     assert out[-1]["requests"] == 3 and out[-1]["checked"] == 7 and out[-1]["failed"] == 1 and out[1]["error"] == "busy"
+
+
+def test_probe_counts_every_request_to_zai(monkeypatch, capsys):
+    from wordpipe import ai_probe, ai_translate
+    units = [ai_translate.Unit("k", "en", "gloss", ["ar"], "word", "en", "noun")]
+    monkeypatch.setattr(ai_translate, "top_units", lambda: units)
+    monkeypatch.setattr(ai_translate, "load_checks", lambda out: {})
+    monkeypatch.setattr(ai_translate, "latest_translations", lambda out: {("k", "ar"): {"gloss": "x"}})
+    monkeypatch.setattr(ai_models.time, "sleep", lambda s: None)
+    calls = []
+    monkeypatch.setattr(ai_models, "_post", _fake_post([(429, {"error": {"code": "1305", "message": "Overloaded"}})] * 9, calls))
+    ai_probe.load("q|load|zai|glm-4.5-flash|v7|4|1|5", {"ZAI_API_KEY": "z"})
+    out = [json.loads(l) for l in capsys.readouterr().out.splitlines()]
+    assert len(calls) == 1 and (out[-1]["requests"], out[-1]["failed"]) == (1, 1)
 
 
 def test_probe_compares_the_linking_rules_on_the_same_meanings(monkeypatch, capsys):
@@ -1148,3 +1206,49 @@ def test_a_run_that_breaks_off_still_saves_what_it_used(monkeypatch, tmp_path):
     with pytest.raises(RuntimeError, match="a bug"):
         cli.main(["ai-review", "--out", str(tmp_path), "--skip-translations"])
     assert json.loads((tmp_path / ai_review.USAGE).read_text(encoding="utf-8"))["workers_neurons"] == 1234.5
+
+
+@pytest.mark.parametrize("late", [True, False])
+def test_an_answer_that_comes_while_the_results_are_made_counts_in_them(monkeypatch, tmp_path, late):
+    import threading
+    from wordpipe import __main__ as cli, ai_queue
+    used, seen, refused = [100.0], [], []
+    monkeypatch.setattr(cli, "_workers_ai", lambda *_pools: [ai_models.WorkersAI("account", "token")])
+    monkeypatch.setattr(ai_models.WorkersAI, "neurons", lambda _self: used[0])
+    monkeypatch.setattr(ai_queue, "read_words", lambda *_a: ai_queue.Words())
+    monkeypatch.setattr(ai_review, "Index", lambda *_a: None)
+    monkeypatch.setattr(ai_review, "summary", lambda meta: "the links")
+    path = tmp_path / "votes.jsonl"
+
+    def answer():
+        used[0] += 50
+        try:
+            ai_review.append_text(path, '{"a": 1}\n')
+        except ai_review.RunOver:
+            refused.append(1)
+
+    def elsewhere():
+        t = threading.Thread(target=answer)
+        t.start()
+        t.join()
+
+    def work(*_a, **_k):
+        ai_review.begin_run()
+        elsewhere()
+        return ai_queue.Report(late=late)
+
+    def decide(**_k):
+        seen.append(len(ai_review.read_rows(path)))
+        if late:
+            elsewhere()                                   # one more answer, each time the links are decided
+    monkeypatch.setattr(ai_queue, "work", work)
+    monkeypatch.setattr(ai_review, "decide", decide)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    try:
+        assert cli.main(["ai-review", "--out", str(tmp_path), "--skip-translations"]) == 0
+    finally:
+        ai_review.begin_run()
+    # The one that came during the first round counts in the second; from then on nothing is added behind its back.
+    assert seen == ([1, 2] if late else [1]) and len(refused) == (1 if late else 0)
+    assert len(ai_review.read_rows(path)) == seen[-1]
+    assert json.loads((tmp_path / ai_review.USAGE).read_text(encoding="utf-8"))["workers_neurons"] == (250.0 if late else 150.0)
