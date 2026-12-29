@@ -97,6 +97,8 @@ export interface StepHit {
 	n: number;
 	r?: string;
 	g?: string;
+	/** Every meaning the dictionary gives it is marked offensive. */
+	rude?: boolean;
 }
 
 const none = (): Record<string, unknown> => ({});
@@ -173,19 +175,23 @@ export class EtymologySource {
 		return b[key] as Meanings | undefined;
 	}
 
-	/** The earlier forms, of any language, that start as `text` does: an exact one first, then those in most trees. */
+	/**
+	 * The earlier forms, of any language, that start as `text` does: an exact one first, then those in most trees.
+	 * As many as `limit` beside the offensive ones, so that the list is as long without those.
+	 */
 	async steps(text: string, limit = 8): Promise<StepHit[]> {
 		const key = stepKey(text);
 		if (!key || !this.manifest()?.st) return [];
 		// Three letters as the build counts them: a letter of an old script can take two places in a string.
 		const three = [...key].slice(0, 3).join('');
 		const b = await this.file((m) => `st/${bucketOf(three, m.st?.count ?? 1)}.json`).catch(none);
-		const rows = (b[three] as [string, string, string, number, (string | 0)?, string?][] | undefined) ?? [];
-		const got = rows.flatMap(([l, t, word, n, r, g]) => {
+		const rows = (b[three] as [string, string, string, number, (string | 0)?, string?, 1?][] | undefined) ?? [];
+		const got = rows.flatMap(([l, t, word, n, r, g, rude]) => {
 			const keys = [stepKey(t), ...(r ? [stepKey(r)] : [])];
-			return keys.some((k) => k.startsWith(key)) ? [{ l, t, word, n, ...(r ? { r } : {}), ...(g ? { g } : {}), whole: keys.includes(key) }] : [];
+			return keys.some((k) => k.startsWith(key)) ? [{ l, t, word, n, ...(r ? { r } : {}), ...(g ? { g } : {}), ...(rude ? { rude: true } : {}), whole: keys.includes(key) }] : [];
 		});
-		return got.sort((a, b) => Number(b.whole) - Number(a.whole) || b.n - a.n).slice(0, limit).map(({ whole: _, ...x }) => x);
+		let clean = 0;
+		return got.sort((a, b) => Number(b.whole) - Number(a.whole) || b.n - a.n).filter((x) => clean < limit && (x.rude || ++clean)).map(({ whole: _, ...x }) => x);
 	}
 
 	/** An earlier form with the steps before it, as a word's tree has it. */

@@ -57,6 +57,12 @@ describe('parseBoard and boardQuery', () => {
 		expect(withWaiting(shown, was, () => false)).toEqual(shown);
 	});
 
+	it('keeps both circles of a word that is translated into two languages while they wait', () => {
+		const was = parseBoard('?x=ar:عين~en,ar:عين~it', 'across');
+		expect(withWaiting([{ kind: 'w', id: 'en:e' }], was, () => true).filter((r) => r.kind === 'a')).toEqual(was);
+		expect(withWaiting([was[0]], was, () => true)).toEqual(was);
+	});
+
 	it('drops an unknown target language and writes nothing for an empty canvas', () => {
 		expect(parseBoard('?x=ar:عين~xx', 'across')).toEqual([{ kind: 'a', id: 'ar:عين', l: undefined }]);
 		expect(boardQuery([])).toBe('');

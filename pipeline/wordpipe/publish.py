@@ -895,6 +895,10 @@ def name_english(langs: dict[str, Language]) -> dict[str, int]:
                     key = (_bare_name(s.get("own") or s["gloss"], s["pos"]), kind(s["pos"]), s.get("vocalized"))
                     if first := seen.get(key):
                         first["sources"] = [*first["sources"], *(x for x in s.get("sources") or [] if x not in first["sources"])]
+                        # Its topic too, when only the second one names it.
+                        fields = [(x.get("tags") or {}).get("domain") or [] for x in (first, s)]
+                        if set(fields[1]) - set(fields[0]):
+                            first["tags"] = {**(first.get("tags") or {}), "domain": list(dict.fromkeys([*fields[0], *fields[1]]))}
                         st["merged"] += 1
                         continue
                     if got := by_name.get(key[:2]):
@@ -1262,12 +1266,22 @@ def step_key(text: str) -> str:
     return "".join(c for c in t if unicodedata.category(c)[0] in "LN")
 
 
+# The entries of older languages carry no label for a rude meaning. One is told by its English: a word that is
+# rude in every use, or a slur. ("Ass" and "cock" are mostly animals there, and what is only of the body stays.)
+_RUDE_WORDS = re.compile(r"\b(?:(?:mother)?fuck\w*|(?:bull)?shit\w*|cunts?|piss(?:e[sd]|ing)?|whor(?:es?|ing|ish)|sluts?|turds?|bugger\w*|"
+                         r"(?:arse|ass)(?:holes?)?/\w+|arses?|a(?:rse|ss)holes?|bollocks|twats?|wank\w*|nigg(?:er|a)s?)\b", re.I)
+# How many of the forms that start with two letters are kept for a search that has only those yet.
+STEP_TWO = 24
+
+
 def step_index(trees: dict[str, list], gl: dict[str, list], rude: dict[str, set[str]] | None = None) -> dict[str, list]:
-    """The first three letters of an earlier form (or of how it is read) -> the forms that start so.
+    """The first three letters of an earlier form (or of how it is read) -> the forms that start so; and the
+    first two -> those that are no longer than that, and the ones in the most trees (STEP_TWO).
 
     Each is [language, form, a word whose tree has it, in how many trees, how it is read, its first meaning].
     The app's own words are left out: its search finds those. A meaning the dictionary marks offensive
-    (`rude`) is not the one shown here: the list can't hide it when the settings ask for that."""
+    (`rude`), or that is rude by its words, is not the one shown here. A form with no other has a 1 at the end: the list leaves it out when
+    the settings ask for that."""
     from .etymology import form_key, walk_forms
     found: dict[tuple[str, str], list] = {}
     for wid, ts in trees.items():
@@ -1283,15 +1297,25 @@ def step_index(trees: dict[str, list], gl: dict[str, list], rude: dict[str, set[
                     row[3] += 1
                 row[4] = row[4] or n.get("r") or 0
     out: dict[str, list] = defaultdict(list)
+    two: dict[str, list] = defaultdict(list)
     for (lang, term), row in sorted(found.items(), key=lambda x: (-x[1][3], x[0])):
         k = form_key(lang, term)
-        g = next((x for x in gl.get(k, []) if isinstance(x, str) and x not in (rude or {}).get(k, ())), None)
-        if g:
+        said = [x for x in gl.get(k, []) if isinstance(x, str)]
+        g = next((x for x in said if x not in (rude or {}).get(k, ()) and not _RUDE_WORDS.search(x)), None)
+        if said and not g:
+            row.extend(["", 1])
+        elif g:
             row.append(g if len(g) <= 60 else g[:59].rsplit(" ", 1)[0] + "…")
         elif not row[4]:
             row.pop()
-        for key in {step_key(term)[:3], step_key(row[4])[:3] if len(row) > 4 and row[4] else ""} - {""}:
+        keys = {step_key(term), step_key(row[4]) if len(row) > 4 and row[4] else ""} - {""}
+        for key in {x[:3] for x in keys}:
             out[key].append(row)
+        for key in {x[:2] for x in keys if len(x) > 2} - keys:
+            if len(two[key]) < STEP_TWO:
+                two[key].append(row)
+    for key, rows in two.items():
+        out[key].extend(rows)
     return dict(sorted(out.items()))
 
 
@@ -1496,8 +1520,21 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
     return dict(sorted(out.items()))
 
 
-def data_version_of(manifest_langs: dict) -> str:
-    return hashlib.sha256("".join(m["version"] for m in manifest_langs.values()).encode()).hexdigest()[:12]
+def data_version_of(manifest_langs: dict, concepts: str = "") -> str:
+    return hashlib.sha256(("".join(m["version"] for m in manifest_langs.values()) + concepts).encode()).hexdigest()[:12]
+
+
+def _named_by_content(folder: Path) -> str:
+    """Name a folder of finished files by what is in them, so that a file at one address is always the same
+    file: a device that read half of them before a new version finds that one whole, or gone."""
+    h = hashlib.sha256()
+    for p in sorted((p for p in folder.rglob("*") if p.is_file()), key=lambda p: p.relative_to(folder).as_posix()):
+        body = p.read_bytes()
+        h.update(f"{p.relative_to(folder).as_posix()}:{len(body)}:".encode())
+        h.update(body)
+    version = h.hexdigest()[:12]
+    folder.rename(folder.with_name(version))
+    return version
 
 
 def _record(w: Word, concepts: dict[str, dict], eq: dict[str, list]) -> dict:
@@ -1640,9 +1677,9 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
 
     manifest_langs = {}
     for lang, lg in L.items():
-        version, ordered = versions[lang]
+        _, ordered = versions[lang]
         ex, by_root, rkeys = beside[lang]
-        out = web_dir / lang / version
+        out = web_dir / lang / "new"
         out.mkdir(parents=True)
         core, full = published("core", lang, out, "core"), published("words", lang, out, "full")
 
@@ -1665,7 +1702,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         xb = _write_buckets(out / "xb", ex, _bucket_count(sum(len(_dumps(v)) for v in ex.values()) // 4))
 
         manifest_langs[lang] = {
-            "version": version,
+            "version": _named_by_content(out),
             "entries": len(ordered),
             "core_entries": packs["core", lang]["entries"],
             "core": core,
@@ -1675,12 +1712,13 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         }
 
     # Meanings by id, for a meaning opened on a device that has none of its languages yet.
-    cdir = web_dir / "concepts" / data_version_of(manifest_langs)
+    cdir = web_dir / "concepts" / "new"
     used_cs = {s["concept"] for lg in L.values() for w in lg.words.values() for s in w.senses if not s.get("unlinked")}
     cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c], _KIND.get(c, "")), "q": eq.get(c, [])} for c in sorted(used_cs)},
                         _bucket_count(len(used_cs) * 60))
     # The meanings that whole languages share, by the name they are kept under on a device.
     shared = {f"{lang}.{d['version']}": published(kind, lang, cdir, lang) for (kind, lang), d in packs.items() if kind == "shared"}
+    concepts_version = _named_by_content(cdir)
     shutil.rmtree(tmp / "pack")
 
     # Prebuilt pages: the prototype's words (the most common words, step 5, join them later).
@@ -1692,7 +1730,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
 
     ety = write_etymology(L, web_dir, data_dir, old, concepts)
 
-    data_version = data_version_of(manifest_langs)
+    data_version = data_version_of(manifest_langs, concepts_version)
     statuses: dict[str, int] = defaultdict(int)
     for lg in L.values():
         for w in lg.words.values():
@@ -1703,7 +1741,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         "data_version": data_version,
         "languages": manifest_langs,
         "bridged_concepts": bridged,
-        "concepts": {"version": data_version, "cb": cb, "shared": shared},
+        "concepts": {"version": concepts_version, "cb": cb, "shared": shared},
         **({"etymology": ety} if ety else {}),
         "counts": {
             "concepts": len(used_cs),

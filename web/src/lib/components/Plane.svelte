@@ -233,6 +233,8 @@
 	function onkeydown(ev: KeyboardEvent) {
 		// Only when the plane itself has focus, so arrow keys still work in fields and menus.
 		if (ev.target !== viewport) return;
+		// The browser's own: it puts the page back to its usual size, as the app itself says to.
+		if (ev.key === '0' && (ev.ctrlKey || ev.metaKey)) return;
 		const step = ev.shiftKey ? 240 : 80;
 		const k = ev.key;
 		if (k === 'ArrowLeft') panBy(step, 0);

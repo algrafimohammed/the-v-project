@@ -20,8 +20,13 @@
 	/** A root on its own has no steps before it: the words made from it are what its tree shows. */
 	let made = $state.raw<string[]>([]);
 	const root = $derived(isRootId(ety.word) ? (ety.form?.t ?? ety.title) : '');
+	/** They couldn't be loaded, and how many times the person asked for them again. */
+	let failed = $state(false);
+	let again = $state(0);
 	$effect(() => {
+		void again;
 		made = [];
+		failed = false;
 		if (!root) return;
 		let gone = false;
 		rootWords(root).then(async (ids) => {
@@ -29,7 +34,9 @@
 			made = ids;
 			const got = await Promise.all(ids.map(async (id) => [formKey('ar', id.slice(3)), (await source.meanings(formKey('ar', id.slice(3))).catch(() => undefined)) ?? null] as const));
 			if (!gone) means = { ...means, ...Object.fromEntries(got) };
-		}, () => {});
+		}, () => {
+			if (!gone) failed = true;
+		});
 		return () => (gone = true);
 	});
 	const kindText = (k: string) => ((STEP_KINDS as readonly string[]).includes(k) ? m.kinds[k as StepKind].label : k);
@@ -57,6 +64,9 @@
 {#if ety.trees.length > 1}<p class="muted">{fill(m.etyWhich, { n: num(locale, (ety.n ?? 0) + 1), m: num(locale, ety.trees.length) })}</p>{/if}
 <div dir={LOCALE_DIR[locale]}>
 	{@render steps(tree?.e ?? [], 0)}
+	{#if failed}
+		<p class="muted" role="alert">{m.rootFail} <button type="button" class="btn" onclick={() => again++}>{m.retry}</button></p>
+	{/if}
 	{#if made.length}
 		<ul class="ety-steps">
 			{#each made as id (id)}

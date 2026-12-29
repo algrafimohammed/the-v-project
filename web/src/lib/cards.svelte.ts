@@ -28,7 +28,8 @@ class CardSize {
 		}
 	}
 	set(kind: CardKind, z: number) {
-		this.of[kind] = this.now[kind] = Math.round(Math.min(3, Math.max(0.5, z)) * 100) / 100;
+		// Against the zoom it was given at (cardZoom, 0.75 to 1.35): half to three times on the screen is this much.
+		this.of[kind] = this.now[kind] = Math.round(Math.min(3 / 0.75, Math.max(0.5 / 1.35, z)) * 100) / 100;
 	}
 	z(kind: CardKind): number {
 		return this.of[kind] ?? 1;

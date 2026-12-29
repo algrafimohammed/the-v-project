@@ -84,6 +84,9 @@
 	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 	/** A word with nothing but offensive meanings, when Advanced settings hide them. */
 	const tooRude = (e: Entry) => settings.hideOffensive && allHidden(e.senses, OFFENSIVE);
+	/** The earlier forms found, as the setting is now. */
+	const STEPS = 8;
+	const formsNow = <T extends { list: StepHit[] }>(f: T): T => ({ ...f, list: f.list.filter((s) => !(settings.hideOffensive && s.rude)).slice(0, STEPS) });
 	/** The words found, as the setting is now. */
 	const hits = $derived(found.filter((h) => !tooRude(h.entry)));
 	let searching = $state(false);
@@ -99,6 +102,8 @@
 	type Forms = { list: StepHit[]; root: string };
 	let pendingForms: Promise<Forms> = Promise.resolve({ list: [], root: '' });
 	let seq = 0;
+	/** Goes up with every pick: an Enter that was still waiting for its words then picks nothing more. */
+	let picks = 0;
 	/** `now` when the person waits for the answer (Enter): looking for words two typing mistakes away otherwise waits for a pause. */
 	function runSearch(q: string, now = false): Promise<Hit[]> {
 		const mine = ++seq;
@@ -119,7 +124,7 @@
 		});
 		pendingRoots = dictionary.rootsOf(q).then((r) => r.slice(0, 3));
 		if (onform) {
-			pendingForms = Promise.all([dictionary.etymology.steps(q).catch(() => []), rootOf(q)]).then(([list, root]) => ({ list, root }));
+			pendingForms = Promise.all([dictionary.etymology.steps(q, STEPS).catch(() => []), rootOf(q)]).then(([list, root]) => ({ list, root }));
 			pendingForms.then((f) => {
 				if (mine === seq) keepingRow(() => (stepHits = { q, ...f }));
 			});
@@ -185,7 +190,7 @@
 			...all.filter((r) => !whole(r))
 		];
 	}
-	const rows = $derived(allRows(shownFor, hits, rootHits.q === shownFor ? rootHits.list : [], stepHits.q === shownFor ? stepHits : null));
+	const rows = $derived(allRows(shownFor, hits, rootHits.q === shownFor ? rootHits.list : [], stepHits.q === shownFor ? formsNow(stepHits) : null));
 	const total = $derived(rows.length);
 	// The etymologies of the first words listed are read after a pause in the typing, so one asked for next is there.
 	$effect(() => {
@@ -203,6 +208,7 @@
 		if (on) active = rows.findIndex((r) => rowKey(r) === rowKey(on));
 	}
 	function take(row: Row | undefined) {
+		picks++;
 		if (row?.hit) choose(row.hit.entry);
 		else if (row?.form) onform?.(stepId(row.form.l, row.form.t, row.form.word), row.form.t);
 		else if (row?.root) openRoot(row.root);
@@ -247,6 +253,7 @@
 	const tip = $derived(hints.showing === TIP);
 
 	function choose(e: Entry) {
+		picks++;
 		if (tip) hints.done(TIP);
 		editing = false;
 		open = false;
@@ -282,6 +289,7 @@
 	}
 
 	function clear() {
+		picks++;
 		editing = false;
 		open = false;
 		query = '';
@@ -314,6 +322,7 @@
 					break;
 				}
 				notYet();
+				const mine = picks;
 				const words = runSearch(q, true);
 				const roots = pendingRoots;
 				const forms = onform ? pendingForms : null;
@@ -322,8 +331,8 @@
 					// The setting as it is once everything is here.
 					const found = all.filter((h) => !tooRude(h.entry));
 					// This search's own answer: the list can still show an earlier one's. Roots can come a moment later.
-					const first = allRows(q, found, late, more)[0];
-					if (editing && query.trim() === q) take(first);
+					const first = allRows(q, found, late, more && formsNow(more))[0];
+					if (mine === picks && editing && query.trim() === q) take(first);
 				});
 				break;
 			}

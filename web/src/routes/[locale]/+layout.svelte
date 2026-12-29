@@ -171,6 +171,11 @@
 	/** Where each settings button comes from: the gear, below them in the narrow menu and at the start of the row in the open one. */
 	const away = (i: number) => (collapsed ? { x: 0, y: (4 - i) * 46, i: 3 - i } : { x: -i * 60, y: 0, i });
 
+	/** After a window opened from the menu closes. The Escape that closes it can close the menu on a phone too: then its button is what is left. */
+	async function focusBack(to: () => HTMLElement | undefined) {
+		await tick();
+		(narrow && collapsed ? floatBtn : to())?.focus();
+	}
 	async function toggleSettings() {
 		settingsOpen = !settingsOpen;
 		langsOpen = false;
@@ -408,8 +413,8 @@
 		<div class="scrim" aria-hidden="true" onclick={() => (collapsed = true)}></div>
 	{/if}
 
-	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
-	<ReportBox bind:this={reportBox} {locale} dataVersion={data.dataVersion} onclosed={() => (settingsOpen || !collapsed ? reportBtn : gearBtn)?.focus()} />
+	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => focusBack(() => (advBtn?.isConnected ? advBtn : gearBtn))} />
+	<ReportBox bind:this={reportBox} {locale} dataVersion={data.dataVersion} onclosed={() => focusBack(() => (settingsOpen || !collapsed ? reportBtn : gearBtn))} />
 	<RootCard {locale} />
 	<PageZoom {locale} canvas={isCanvas} />
 

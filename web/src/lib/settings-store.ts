@@ -24,6 +24,8 @@ const newer = new Set<string>();
 const loose = new Map<string, { at: number; under: string | null }>();
 /** When a setting was last changed, as far as this page knows. */
 let last = 0;
+/** When each was: a word from another tab that comes after a later choice changes nothing. */
+const when = new Map<string, number>();
 const listeners = new Set<(key: string) => void>();
 let channel: BroadcastChannel | null = null;
 let opened = false;
@@ -48,7 +50,9 @@ function note(key: string, value: string | null) {
 }
 function taken(): Record<string, number> {
 	try {
-		return JSON.parse(localStorage.getItem(TAKEN) ?? '{}') as Record<string, number>;
+		// A damaged one counts for nothing: no setting could be kept otherwise.
+		const got: unknown = JSON.parse(localStorage.getItem(TAKEN) ?? '{}');
+		return Object.fromEntries(Object.entries(got && typeof got === 'object' ? got : {}).filter((x): x is [string, number] => Number.isFinite(x[1])));
 	} catch {
 		return {};
 	}
@@ -78,9 +82,19 @@ export function keepSetting(key: string, value: string | null) {
 	} catch {
 		kept = false;
 	}
+	when.set(key, at);
 	note(key, kept ? null : value);
 	loose.delete(key);
-	if (kept && alone) return;
+	if (kept && alone) {
+		// Another tab may have an older choice that neither place took: this one is the later, even where it is what was there before.
+		try {
+			localStorage.setItem(TAKEN, JSON.stringify({ ...taken(), [key]: at }));
+		} catch {
+			/* the setting itself is kept */
+		}
+		channel?.postMessage({ key, value: null, at });
+		return;
+	}
 	channel?.postMessage({ key, value: kept ? null : value, at });
 	if (kept || value === null) {
 		writing = writing.then(() => store('readwrite', (s) => s.delete(key))).catch(() => {});
@@ -99,12 +113,19 @@ export function watchSettings(listener: (key: string) => void) {
 	listeners.add(listener);
 	if (opened) return;
 	opened = true;
-	void open();
+	read();
 	if (typeof window === 'undefined') return;
 	// A page that listens to other tabs can't be kept for the Back button, so it stops while it is away.
 	window.addEventListener('pagehide', () => (channel?.close(), (channel = null)));
-	window.addEventListener('pageshow', (ev) => ev.persisted && void open());
+	window.addEventListener('pageshow', (ev) => ev.persisted && read());
 }
+
+let reading: Promise<void> | null = null;
+function read() {
+	const now = (reading = open().finally(() => reading === now && (reading = null)));
+}
+/** While the bigger store is still being read, a promise for when it has been: what changes only a part of a setting waits for the whole of it. */
+export const stillReading = () => reading;
 
 async function open() {
 	newer.clear();
@@ -112,7 +133,9 @@ async function open() {
 	if (typeof BroadcastChannel !== 'undefined') {
 		channel = new BroadcastChannel(CHANNEL);
 		channel.onmessage = ({ data }: MessageEvent<{ key: string; value: string | null; at?: number }>) => {
+			if ((data.at ?? Infinity) < (when.get(data.key) ?? 0)) return;
 			last = Math.max(last, data.at ?? 0);
+			when.set(data.key, data.at ?? last);
 			loose.delete(data.key);
 			note(data.key, data.value);
 			tell(data.key);

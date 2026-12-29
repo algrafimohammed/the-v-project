@@ -83,9 +83,10 @@
 	</aside>
 	<AdsAbout bind:this={about} {locale} />
 {:else if showing}
-	<aside class="ad {place}" aria-label={a.label} bind:this={row} bind:clientWidth={room}>
-		<p {dir}>{a.label}</p>
+	<!-- With no ad small enough for the screen it only watches how wide it is, and nothing of it shows. -->
+	<aside class="ad {place}" class:none={!size} aria-label={a.label} bind:this={row} bind:clientWidth={room}>
 		{#if size}
+			<p {dir}>{a.label}</p>
 			{#key path}
 				<ins
 					class="adsbygoogle"
@@ -114,6 +115,14 @@
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius);
 		padding: 0.75rem 1rem;
+	}
+	.none {
+		visibility: hidden;
+		height: 0;
+		margin-block: 0;
+		border-block: 0;
+		padding-block: 0;
+		overflow: hidden;
 	}
 	.ask {
 		display: flex;

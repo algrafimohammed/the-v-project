@@ -738,6 +738,8 @@ function write({ kind, lang, version, words, meanings, shared = [] }) {
 			if (x % ROWS === 0) last = '';
 			let same = 0;
 			while (same < last.length && same < r.k.length && last[same] === r.k[same]) same++;
+			// A letter of an old script takes two places in a string: it is never cut in half.
+			if (same && (r.k.charCodeAt(same - 1) & 0xfc00) === 0xd800) same--;
 			const rec = new Record(sheet);
 			rec.put('drop', String(last.length - same), false);
 			rec.put('tail', r.k.slice(same));

@@ -274,8 +274,15 @@ export function countMeanings(all: Lookup[]): number {
 	const shared = new Map<Pack, Int32Array[]>();
 	const ids = new Set<number | string>();
 	let n = 0;
-	// Common words' files have all their meanings to themselves, so other files may have the same ones.
-	const mixed = all.some((l) => l.words.pack.head.kind === 'core');
+	// Common words' files have all their meanings to themselves, so other files may have the same ones; and languages
+	// from different versions of the words each have files of shared meanings of their own.
+	const packs = new Map<string, Pack>();
+	const another = (p: Pack) => {
+		const name = p.head.lang;
+		if (!packs.has(name)) packs.set(name, p);
+		return packs.get(name) !== p;
+	};
+	const mixed = all.some(({ words }) => words.pack.head.kind === 'core' || words.places.some((p, k) => k > 0 && another(p.pack)));
 	for (const { words } of all)
 		words.places.forEach((p, k) => {
 			const turn = words.uses.turn[k];

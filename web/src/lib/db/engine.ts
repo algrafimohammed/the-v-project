@@ -117,7 +117,8 @@ function choose() {
 
 /**
  * Finds the files. An older version's databases can be in use by a tab that still runs it: they are waited
- * for up to `patience`, and then "busy" says that they may be had later. "never" means that this browser can't keep files.
+ * for up to `patience`, and so is the code that reads them; then "busy" says that they may be had later. "never" means that
+ * this browser can't keep files.
  */
 export async function openFiles(patience: number): Promise<'open' | 'busy' | 'never'> {
 	if (!dir) {
@@ -136,9 +137,10 @@ export async function openFiles(patience: number): Promise<'open' | 'busy' | 'ne
 		return 'open';
 	}
 	code ??= import('./legacy').then(async (l) => (await l.ready(), l));
-	const l = await code.catch(() => ((code = null), null));
-	// Without the code (no connection, and it wasn't kept) the word files are all there is.
-	if (!l) return 'open';
+	// The code may be long in coming, or not come (a bad connection, and it wasn't kept): the word files that are
+	// here open without it, and it is tried again.
+	const l = await Promise.race([code.catch(() => ((code = null), null)), new Promise<null>((r) => setTimeout(r, patience, null))]);
+	if (!l) return 'busy';
 	const got = await l.openFiles(patience);
 	if (got !== 'open') return got === 'busy' ? 'busy' : 'open';
 	legacy = l;
@@ -190,24 +192,27 @@ function reads(lang: string): Promise<Lookup | null> {
 	const l = languages.get(lang);
 	if (!l) return Promise.resolve(null);
 	return (l.reads ??= (async () => {
+		const packs = l.files.map((name, i) => {
+			if (!i) return read(name).then((b) => Pack.open(b));
+			let s = shared.get(name);
+			if (!s) {
+				shared.set(name, (s = read(name).then(async (b) => new Meanings(await Pack.open(b)))));
+				s.catch(() => shared.delete(name));
+			}
+			return s;
+		}) as [Promise<Pack>, ...Promise<Meanings>[]];
 		try {
-			const [pack, ...others] = await Promise.all([
-				read(l.files[0]).then((b) => Pack.open(b)),
-				...l.files.slice(1).map((name) => {
-					let s = shared.get(name);
-					if (!s) {
-						shared.set(name, (s = read(name).then(async (b) => new Meanings(await Pack.open(b)))));
-						s.catch(() => shared.delete(name));
-					}
-					return s;
-				})
-			]);
+			const [pack, ...others] = await Promise.all(packs);
 			return new Lookup(new Words(pack, others));
 		} catch (e) {
 			console.warn(`The words of ${lang} could not be read:`, e);
 			if (languages.get(lang) !== l) return reads(lang);
 			languages.delete(lang);
-			await Promise.all(l.files.map(drop));
+			// Only the file that is broken goes: other languages may read the same meanings.
+			const bad = (await Promise.allSettled(packs)).flatMap((x, i) => (x.status === 'rejected' ? [l.files[i]] : []));
+			await Promise.all((bad.length ? bad : l.files.slice(0, 1)).map(drop));
+			// One that needs it and hasn't read it yet can't any more: its common words may be here.
+			for (const [other, o] of languages) if (!o.reads && !o.files.every((f) => files.has(f))) languages.delete(other);
 			choose();
 			tell({ type: 'state', ...state() });
 			return reads(lang);

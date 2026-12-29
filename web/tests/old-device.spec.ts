@@ -112,3 +112,43 @@ test('a tab with the older version of the app in the way: words still come, and 
 	await page.goto('/en/languages/');
 	await expect(persian(page).getByText(whole)).toBeVisible();
 });
+
+test.describe('the code that reads the old dictionary', () => {
+	test.use({ serviceWorkers: 'block' });
+	for (const [how, held] of [['never comes', false], ['is a long time coming', true]] as const)
+		test(`${how}: the languages that are on the device already open all the same`, async ({ context }) => {
+			// English comes down first, in the way of now.
+			const first = await context.newPage();
+			await first.goto('/en/languages/');
+			await first.evaluate(() => localStorage.setItem('dl-auto', '1'));
+			await first.getByRole('checkbox', { name: /English/ }).check();
+			const english = (page: Page) => page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'English' }) });
+			await expect(english(first).getByText(whole)).toBeVisible({ timeout: 50_000 });
+			await first.close();
+			await (await oldDevice(context)).close();
+			let go = () => {};
+			const wait = new Promise<void>((r) => (go = r));
+			let asked = 0;
+			await context.route(/\/workers\/chunks\/legacy-/, async (r) => {
+				asked++;
+				if (!held) return r.abort();
+				await wait;
+				await r.continue();
+			});
+			await context.route(/\/data\/en\//, (r) => r.abort());
+			const page = await context.newPage();
+			await page.goto('/en/languages/');
+			await expect(english(page).getByText(whole)).toBeVisible({ timeout: 20_000 });
+			await page.goto('/en/');
+			await expect(page.locator('.controls').getByRole('button', { name: 'Add +' })).toBeEnabled();
+			await page.locator('.controls').getByRole('button', { name: 'Add +' }).click();
+			await page.getByRole('combobox', { name: 'Add a word' }).fill('lighthouse');
+			await expect(page.getByRole('option', { name: /lighthouse/ }).first()).toBeVisible({ timeout: 15_000 });
+			expect(asked).toBeGreaterThan(0);
+			// It joins them when it does come.
+			go();
+			await context.unroute(/\/workers\/chunks\/legacy-/);
+			await page.goto('/en/languages/');
+			await expect(persian(page).getByText(whole)).toBeVisible({ timeout: 20_000 });
+		});
+});

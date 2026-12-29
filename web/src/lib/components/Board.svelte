@@ -217,6 +217,11 @@
 	/** For a word that has no such meaning itself: the meaning of another word that only names it. */
 	const naming = (concept: string) => (data?.byConcept.get(concept) ?? []).flatMap((e) => e.senses).find((s) => s.concept === concept && s.names);
 	const covers = (concept: string, senses: (Sense | undefined)[]) => covering && !uncoverAll && !uncovered.has(concept) && offends(senses.map((s) => s ?? naming(concept)));
+	/** A meaning in a circle of its own is covered when every word for it is one to hide; a single rude word doesn't make it one. */
+	const circleCovered = (c: Item) => {
+		const ws = c.kind === 'c' && covering ? (shapes.get(c.uid)?.words ?? []) : [];
+		return ws.length > 0 && ws.every((e) => covers(c.id, [data ? senseOf(data, e, c.id) : undefined]));
+	};
 	const uncover = (concept: string) => (uncovered = new Set([...uncovered, concept]));
 	// Hidden again later, all of them are.
 	$effect(() => {
@@ -377,7 +382,26 @@
 		}
 		await dictionary.ensureEntries([...words, ...owners]);
 		await dictionary.ensureConcepts(meanings.filter((c) => !isUnlinked(c)));
+		if (settings.hideOffensive) await readTags(refs);
 	}
+	/**
+	 * The words around a meaning come from its list, which gives their names alone. Whether one is offensive its own
+	 * entry says: for a person who hides those, the entries are read too, before the words show.
+	 */
+	const readTags = (refs: Ref[]) => {
+		const around = (r: Ref): Entry[] => {
+			if (!data || r.kind === 'w') return [];
+			if (r.kind === 'c') return data.byConcept.get(r.id) ?? [];
+			const l = targetOf(r);
+			return l ? (data.entries.get(r.id)?.senses ?? []).flatMap((s) => equivalents(data!, s.concept, l)) : [];
+		};
+		return dictionary.ensureEntries(refs.flatMap(around).filter((e) => e.partial).map((e) => e.id));
+	};
+	// The same when it is switched on, or a circle takes another language, while they are there.
+	const onCanvas = $derived(circles.map(refKey).join());
+	$effect(() => {
+		if (settings.hideOffensive && onCanvas) untrack(() => readTags(circles.map(({ kind, id, l }) => ({ kind, id, l }))));
+	});
 
 	$effect(() => {
 		const refs = urlRefs;
@@ -482,7 +506,8 @@
 		return current !== null;
 	}
 	/** Whether the saved item that is open had changes when the page was reloaded. */
-	const changedBefore = () => !!editing && !!prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed;
+	const changedBefore = () => !!editing && !!leftWith()?.changed;
+	const leftWith = () => prefs.getJSON<{ changed?: boolean; from?: string | null }>(`saved-sig:${store}`);
 
 	/** A small picture of the canvas for the Saved screen: each circle with its name, and the notes, shapes and trees. */
 	function previewOf(): SavedPreview {
@@ -512,11 +537,13 @@
 	let savedWith = $state.raw<ItemSettings>({});
 	const boardSaved = $derived(savedSig !== null && savedSig === current && !editing?.gone && (editing ? !settings.itemChanged : settings.match(savedWith)));
 	const HISTORY = 100;
-	// For a reload: whether the saved item that is open has changes.
+	// For a reload: whether the saved item that is open has changes, and the canvas it was saved as if that is another one now.
 	$effect(() => {
 		if (!editing || current === null) return;
-		const changed = savedSig !== current || settings.itemChanged;
-		untrack(() => prefs.setJSON(`saved-sig:${store}`, changed ? { changed } : null));
+		const other = savedSig !== current;
+		const changed = other || settings.itemChanged;
+		const from = savedSig ?? '';
+		untrack(() => prefs.setJSON(`saved-sig:${store}`, changed ? { changed, from: other ? from : null } : null));
 	});
 
 	/** Which words and meanings a kept canvas has, whatever their places. */
@@ -530,7 +557,10 @@
 			if (current === null) {
 				current = now;
 				// A saved item opens as it was saved, unless it was changed before a reload.
-				if (editing) savedSig = changedBefore() ? '' : now;
+				// Then it is compared with what it was saved as: changed back, it is saved again. With only its settings changed, the canvas is as saved.
+				// (A note from before this version of the app doesn't say which: then it stays changed.)
+				const left = leftWith();
+				if (editing) savedSig = !left?.changed || left.from === null ? now : (left.from ?? '');
 				return;
 			}
 			if (now === current) return;
@@ -1236,10 +1266,10 @@
 				s: c.s,
 				min: sh.min,
 				color,
-				name: c.kind === 'c' ? gloss(c.id) : displayLemma(e!),
+				name: shownCircle(c),
 				headText: c.kind === 'c' ? m.thisMeaning : c.kind === 'a' ? `${m.langName[e!.lang]} →` : m.langName[e!.lang],
 				marked: c.kind === 'c' ? !!glossMarks(c.id)?.length : visibleSenses(e!).some((s) => glossMarks(s.concept)?.length),
-				centre: { ...centre, x: centre.x - was.x, y: centre.y - was.y, card },
+				centre: { ...centre, x: centre.x - was.x, y: centre.y - was.y, card, ...(circleCovered(c) ? { covers: c.id } : {}) },
 				head: headAngle(was, model.words),
 				target,
 				pockets,
@@ -1306,7 +1336,7 @@
 		return {
 			diagrams,
 			across: here.filter((c) => c.kind === 'a').map((c) => ({ uid: c.uid, entry: entry(c.uid), l: c.l!, pockets: visibleSenses(entry(c.uid)).map((s) => ({ concept: s.concept, sense: s, words: wordsFor(s.concept, c.l!) })) })),
-			meanings: here.filter((c) => c.kind === 'c').map((c) => ({ uid: c.uid, concept: c.id, words: shapes.get(c.uid)!.words ?? [] })),
+			meanings: here.filter((c) => c.kind === 'c').map((c) => ({ uid: c.uid, concept: c.id, covered: circleCovered(c), words: shapes.get(c.uid)!.words ?? [] })),
 			etymologies: etyItems.map((e) => ({ uid: e.uid, ety: e.ety })),
 			notes: extras.filter((e) => e.kind === 'note' && e.text?.trim()).map((e) => ({ uid: e.uid, text: e.text! }))
 		};
@@ -1730,6 +1760,11 @@
 		}
 		return f;
 	}
+	/** The nearest factor to f that the circles linked with a thing can take. */
+	const holdBack = (uid: string, f: number) => {
+		const g = groupOf(uid);
+		return g ? groupFactor(circles.filter((c) => c.g === g), f) : f;
+	};
 	/** Grows or shrinks every other member of a group by the same factor, around the one that led. */
 	function scaleGroup(g: string, except: Set<string>, f: number, at: { x: number; y: number }) {
 		if (!isFinite(f) || f <= 0 || f === 1) return;
@@ -2512,7 +2547,7 @@
 	const card: CardState = new CardState(
 		() => stage,
 		(id) => centreOf(id),
-		() => cardZoom(view.k) * cardSize.z(activeWord ? 'word' : activeStep ? 'step' : 'meaning')
+		() => Math.min(3, cardZoom(view.k) * cardSize.z(activeWord ? 'word' : activeStep ? 'step' : 'meaning'))
 	);
 
 	/** Screen point at the middle of the circles an item belongs to, so its card opens facing away from them. */
@@ -2551,7 +2586,7 @@
 		}
 		if (id.startsWith('k:')) {
 			const c = circles.find((x) => x.uid === id.slice(2));
-			if (!c) return null;
+			if (!c || circleCovered(c)) return null;
 			// One word for each language, so the card stays short.
 			const words = (shapes.get(c.uid)?.words ?? []).filter((e) => !data || !covers(c.id, [senseOf(data, e, c.id)])).filter((e, i, all) => all.findIndex((x) => x.lang === e.lang) === i);
 			return { concept: c.id, sides: words.flatMap((entry) => { const sense = data && senseOf(data, entry, c.id); return sense ? [{ entry, sense }] : []; }), link: false };
@@ -2796,7 +2831,7 @@
 				if (el) items.push({ label: m.ctxDetails, run: () => pressCard(c.kind === 'c' ? 'k:' + uid : 'w:' + uid, el) });
 				if (e) items.push({ label: m.saveWord, run: () => saveWord(e) }, { label: fill(m.etyShowTree, { w: displayLemma(e) }), run: () => showEty(e) });
 				else if (c.kind === 'c') items.push({ label: m.saveMeaning, run: () => saveMeaning(c.id) });
-				items.push(...linkItem(uid), { label: fill(m.removeItem, { a: circleName(c) }), run: () => remove(uid), danger: true });
+				items.push(...linkItem(uid), { label: fill(m.removeItem, { a: shownCircle(c) }), run: () => remove(uid), danger: true });
 			} else if (kind === 'e') {
 				ev.preventDefault();
 				selected = uid;
@@ -2872,7 +2907,7 @@
 		const things: { key: string; label: string; x: number; y: number; rw: number; rh: number }[] = [];
 		for (const c of geo) {
 			const it = circles.find((x) => x.uid === c.uid);
-			things.push({ key: c.uid, label: it ? circleName(it) : '', x: c.x, y: c.y, rw: c.r, rh: c.r });
+			things.push({ key: c.uid, label: it ? shownCircle(it) : '', x: c.x, y: c.y, rw: c.r, rh: c.r });
 		}
 		for (const e of extras) {
 			const cx = byCorner(e) ? e.x + e.w / 2 : e.kind === 'line' ? e.x + e.w / 2 : e.x;
@@ -3015,10 +3050,12 @@
 	const titles = $derived({ compare: m.compareTitle, across: m.acrossTitle, meaning: m.meaningTitle, canvas: m.canvasTitle });
 	const helps = $derived({ compare: m.compareIntro, across: m.acrossHelp2, meaning: m.meaningHelpText, canvas: m.canvasHelp });
 	const circleName = (c: Item) => (c.kind === 'c' ? gloss(c.id) : entryOf(c) ? displayLemma(entryOf(c)!) : '');
+	/** The same where the person reads it: a covered circle doesn't say what it hides. */
+	const shownCircle = (c: Item) => (circleCovered(c) ? m.covered : circleName(c));
 </script>
 
 <svelte:head>
-	<title>{circles.length && data ? `${circles.map(circleName).join(' · ')} — ${m.titleSuffix}` : `${titles[screen]} — ${m.titleSuffix}`}</title>
+	<title>{circles.length && data ? `${circles.map(shownCircle).join(' · ')} — ${m.titleSuffix}` : `${titles[screen]} — ${m.titleSuffix}`}</title>
 	<meta name="description" content={helps[screen]} />
 	<!-- The two small files every visit starts with (dictionary.svelte.ts), asked for along with the page's code instead of after it. -->
 	<link rel="preload" as="fetch" crossorigin="anonymous" href="{base}/data/manifest.json" />
@@ -3230,6 +3267,7 @@
 							label={cardName(e.card)}
 							linkState={linkStateOf(e.uid)}
 							onchange={changeExtra}
+							{holdBack}
 							{covers}
 							onuncover={uncover}
 							onreach={(el) => plane?.reveal(el)}

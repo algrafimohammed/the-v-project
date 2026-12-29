@@ -22,6 +22,8 @@ const files: Lookup[] = [];
 const cores: Lookup[] = [];
 let manifest: Manifest;
 
+const openPack = (at: string, parts: { name: string }[]) => Pack.open(new Uint8Array(Buffer.concat(parts.map((p) => readFileSync(`${DATA}/${at}/${p.name}`)))));
+
 beforeAll(async () => {
 	if (!existsSync(`${SNAP}/en-full.sqlite`)) throw new Error('Run `python -m wordpipe build` in pipeline/ first.');
 	const sqlite3 = await sqlite3InitModule();
@@ -31,7 +33,7 @@ beforeAll(async () => {
 		dbs.push(prepare(new sqlite3.oo1.DB(file, 'r') as unknown as Db));
 	}
 	manifest = JSON.parse(readFileSync(`${DATA}/manifest.json`, 'utf8')) as Manifest;
-	const open = (at: string, parts: { name: string }[]) => Pack.open(new Uint8Array(Buffer.concat(parts.map((p) => readFileSync(`${DATA}/${at}/${p.name}`)))));
+	const open = openPack;
 	const shared = new Map<string, Meanings>();
 	for (const [name, f] of Object.entries(manifest.concepts.shared)) shared.set(name, new Meanings(await open(`concepts/${manifest.concepts.version}`, f.parts)));
 	for (const l of LANGS as Lang[]) {
@@ -228,6 +230,15 @@ describe('the word files beside the databases', () => {
 		expect(countMeanings([files[0], files[3]])).toBe(all(['ar', 'fa']));
 		expect(countMeanings([files[0], cores[1]])).toBe(new Set([...files[0].conceptIds(), ...cores[1].conceptIds()]).size);
 	});
+
+	it('count the meanings of languages from two versions of the words once', async () => {
+		// Persian as another version of the site has it: the same words, with files of shared meanings of its own.
+		const f = manifest.languages.fa;
+		const own = new Meanings(await openPack(`concepts/${manifest.concepts.version}`, manifest.concepts.shared[f.full.needs[0]].parts));
+		const others = files[3].words.places.slice(2) as Meanings[];
+		const older = new Lookup(new Words(await openPack(`fa/${f.version}`, f.full.parts), [own, ...others]));
+		expect(countMeanings([files[0], files[1], older])).toBe(countMeanings([files[0], files[1], files[3]]));
+	}, 60_000);
 
 	it('have the common words in a file of their own that needs no other', () => {
 		LANGS.forEach((l, i) => {

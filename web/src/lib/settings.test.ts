@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { settings, type QuickOption } from './settings.svelte';
-import { cardSize } from './cards.svelte';
+import { cardSize, cardZoom } from './cards.svelte';
 
 const kept = new Map<string, string>();
 beforeEach(() => {
@@ -107,5 +107,13 @@ describe('the size of a card', () => {
 		cardSize.keep();
 		expect(cardSize.of.meaning).toBeUndefined();
 		expect(JSON.parse(kept.get('card-size')!)).toEqual({ word: 1.2 });
+	});
+
+	it('stays as large as it was made, however far out the canvas was', () => {
+		// Three times on the screen, on a canvas zoomed so far out that a card opens at three quarters.
+		cardSize.set('meaning', 3 / cardZoom(0.3));
+		expect(cardZoom(0.3) * cardSize.z('meaning')).toBeCloseTo(3);
+		cardSize.set('meaning', 0.5 / cardZoom(3));
+		expect(cardZoom(3) * cardSize.z('meaning')).toBeCloseTo(0.5, 1);
 	});
 });

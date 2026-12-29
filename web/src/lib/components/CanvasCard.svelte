@@ -27,6 +27,7 @@
 		linkState,
 		onreach,
 		onchange,
+		holdBack = (_, f) => f,
 		onmeasure,
 		oncommit,
 		onremove,
@@ -62,6 +63,8 @@
 		/** Something in it took the focus. */
 		onreach: (el: Element) => void;
 		onchange: (uid: string, patch: Partial<Extra>) => void;
+		/** The nearest factor to f that what is linked with it can take. */
+		holdBack?: (uid: string, f: number) => number;
 		/** Its size as drawn, in world units; no change of the person's. */
 		onmeasure: (uid: string, w: number, h: number) => void;
 		oncommit: () => void;
@@ -138,7 +141,9 @@
 		move: (dx: number, dy: number) => onchange(e.uid, { x: Math.round(from.x + dx * c.s), y: Math.round(from.y + dy * c.s) }),
 		scale: (f: number) => {
 			// Between half and three times its usual size on the screen, whatever the zoom.
-			const s = Math.min(Math.max(3 / k, from.s), Math.max(Math.min(0.5 / k, from.s), from.s * f));
+			const want = Math.min(Math.max(3 / k, from.s), Math.max(Math.min(0.5 / k, from.s), from.s * f));
+			// A linked circle at its largest or smallest holds the card back too: they resize as one.
+			const s = c.s * holdBack(e.uid, want / c.s);
 			// The next one of its kind opens as large.
 			cardSize.set(c.k, (s * k) / cardZoom(k));
 			onchange(e.uid, { x: Math.round(LOCALE_DIR[locale] === 'rtl' ? from.x + c.w * (from.s - s) : from.x), card: { ...c, s } });

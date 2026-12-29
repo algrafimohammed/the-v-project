@@ -114,7 +114,8 @@ export function boardQuery(refs: Ref[]): string {
 /** Circles set anew, with those of the address (`was`) that wait for their word still in their places among them. */
 export function withWaiting(next: Ref[], was: Ref[], waits: (r: Ref) => boolean): Ref[] {
 	const out = [...next];
-	const at = (r: Ref) => out.findIndex((x) => x.kind === r.kind && x.id === r.id);
+	// One word into two languages is two circles.
+	const at = (r: Ref) => out.findIndex((x) => x.kind === r.kind && x.id === r.id && (r.kind !== 'a' || !r.l || !x.l || x.l === r.l));
 	was.forEach((r, i) => {
 		if (!waits(r) || at(r) >= 0) return;
 		let j = i - 1;

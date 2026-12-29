@@ -255,3 +255,55 @@ test('the circles stay in sight above the strip, and don’t slide from visit to
 	}
 	expect(Math.max(...seen) - Math.min(...seen)).toBeLessThanOrEqual(1);
 });
+
+test('an English page about a Persian word has an ad, as about any other', async ({ page }) => {
+	await google(page);
+	await allow(page);
+	const at = `/en/word/fa/${encodeURIComponent('چشم')}/`;
+	await page.goto(at);
+	await ad(page).scrollIntoViewIfNeeded();
+	await expect(ad(page).locator('iframe')).toBeVisible();
+	await page.goto(`/fa/word/fa/${encodeURIComponent('چشم')}/`);
+	await expect(page.locator('main')).toBeVisible();
+	await page.waitForTimeout(1200);
+	await expect(page.locator('ins')).toHaveCount(0);
+});
+
+test('a screen too narrow for any ad has no empty strip, and has one as soon as it is wide enough', async ({ page }) => {
+	const asked = await google(page);
+	await allow(page, '/en/word/en/eye/');
+	asked.length = 0;
+	await page.setViewportSize({ width: 280, height: 700 });
+	await page.reload();
+	await expect(page.locator('main')).toBeVisible();
+	await page.waitForTimeout(1200);
+	const strip = page.locator('aside.ad');
+	await expect(strip).toHaveCount(1);
+	await expect(strip).toBeHidden();
+	expect(await strip.evaluate((e) => (e as HTMLElement).offsetHeight)).toBe(0);
+	await expect(page.locator('ins')).toHaveCount(0);
+	expect(asked).toEqual([]);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await strip.scrollIntoViewIfNeeded();
+	await expect(ad(page).locator('iframe')).toBeVisible();
+});
+
+test('a no said while Google’s code is still loading counts: no ad is asked for', async ({ page }) => {
+	await google(page);
+	await allow(page);
+	let go = () => {};
+	const wait = new Promise<void>((r) => (go = r));
+	await page.route(/adsbygoogle\.js/, async (r) => {
+		await wait;
+		await r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: 'window.pushed = 0; window.adsbygoogle.push = () => window.pushed++;' });
+	});
+	const loading = page.waitForRequest(/adsbygoogle\.js/);
+	await page.reload();
+	await loading;
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	await page.getByRole('switch', { name: 'Ads from Google' }).click();
+	go();
+	await page.waitForFunction(() => 'pushed' in window);
+	await page.waitForTimeout(500);
+	expect(await page.evaluate(() => (window as unknown as { pushed: number }).pushed)).toBe(0);
+});

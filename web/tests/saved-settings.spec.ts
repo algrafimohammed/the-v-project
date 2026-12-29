@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { bucketOf } from '../src/lib/db/pack';
 
 /** A saved item opens with the settings it was made with, over the person's own, which stay as they are. */
 
@@ -24,6 +26,26 @@ async function device(page: Page, items: unknown[], own: Record<string, unknown>
 		[items, own]
 	);
 }
+/** A meaning that a dictionary marks offensive for every word that has it, from the build's own files. */
+function rudeMeaning(): { id: string; gloss: string } {
+	const json = (at: string) => JSON.parse(readFileSync(`build/data/${at}`, 'utf8'));
+	const m = json('manifest.json');
+	type Packed = { e: { s: unknown[][] } };
+	const entry = (id: string): Packed => {
+		const l = m.languages[id.slice(0, 2)];
+		return json(`${id.slice(0, 2)}/${l.version}/eb/${bucketOf(id, l.eb.count)}.json`)[id];
+	};
+	const rude = (s: unknown[]) => JSON.stringify(s).includes('"offensive"');
+	for (const w of ['fuck', 'shit', 'cunt', 'whore', 'bitch', 'dick', 'ass', 'piss'])
+		for (const s of entry(`en:${w}`).e.s.filter(rude)) {
+			const id = String(s[0]);
+			const c = id && (json(`concepts/${m.concepts.version}/cb/${bucketOf(id, m.concepts.cb.count)}.json`)[id] as { c: [Record<string, string>]; q: [string][] } | undefined);
+			if (!c || c.q.length < 2 || !/^[a-z ]{4,40}$/.test(c.c[0].en ?? '')) continue;
+			if (c.q.every(([x]) => entry(x).e.s.filter((y) => y[0] === id).every(rude))) return { id, gloss: c.c[0].en };
+		}
+	throw new Error('no such meaning');
+}
+
 const ownSettings = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('advanced-settings')!));
 const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('saved-items')!));
 const quick = (page: Page) => page.getByRole('group', { name: 'Quick settings' });
@@ -223,6 +245,95 @@ test('offensive meanings are covered in an open item for a person who hides them
 	await back(page).click();
 	await expect(page.getByRole('dialog')).toHaveCount(0);
 	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+});
+
+test('a setting changed in an open item and changed back after a reload is no change, and neither is a circle moved back', async ({ page }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true, bubbles: true })], { quick: ['ipaUnder', 'bubbles'] });
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	const mark = page.locator('.controls').getByRole('button', { name: /^(Saved|Save this diagram)/ });
+	await expect(mark).toHaveAttribute('aria-pressed', 'true');
+	const bubbles = page.locator('.quick [data-opt="bubbles"] .q-btn');
+	await ipa(page).click();
+	await bubbles.click();
+	await expect(mark).toHaveAttribute('aria-pressed', 'false');
+	await page.reload();
+	await ready(page);
+	await expect(mark).toHaveAttribute('aria-pressed', 'false');
+	await ipa(page).click();
+	await bubbles.click();
+	await expect(mark).toHaveAttribute('aria-pressed', 'true');
+	// The canvas itself: changed, reloaded, and changed back.
+	const size = page.getByRole('slider', { name: 'Size of the circle for pig' });
+	const was = await size.getAttribute('aria-valuenow');
+	await size.focus();
+	await page.keyboard.press('ArrowRight');
+	await expect(mark).toHaveAttribute('aria-pressed', 'false');
+	await page.reload();
+	await ready(page);
+	await expect(mark).toHaveAttribute('aria-pressed', 'false');
+	await size.focus();
+	await page.keyboard.press('ArrowLeft');
+	await expect(size).toHaveAttribute('aria-valuenow', was!);
+	await expect(mark).toHaveAttribute('aria-pressed', 'true');
+	await back(page).click();
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('a circle whose meaning is offensive itself is covered whole: its name, its card and the list say nothing until it is shown', async ({ page, isMobile }) => {
+	const { id, gloss } = rudeMeaning();
+	const own = { ...item('s1', 'x'), screen: 'meaning', query: `?c=${encodeURIComponent(id)}`, layout: { circles: [{ uid: 'c1', kind: 'c', id, x: 0, y: 0, s: 1 }], lastUid: 'c1', extras: [] } };
+	await device(page, [own], { hideOffensive: true });
+	await page.goto(`/en/saved/?open=s1&c=${encodeURIComponent(id)}`);
+	await ready(page);
+	const middle = page.locator('.bigword');
+	await expect(middle).toHaveText('Hidden');
+	await expect(page.getByText(gloss)).toHaveCount(0);
+	await expect(page).not.toHaveTitle(new RegExp(gloss.replace(/[^\w ]/g, '.')));
+	await expect(page.getByRole('button', { name: 'Move Hidden', exact: true })).toBeAttached();
+	if (!isMobile) await middle.hover();
+	await middle.focus();
+	await page.waitForTimeout(400);
+	await expect(page.locator('.hcard')).toHaveCount(0);
+	await page.locator('.controls').getByRole('button', { name: 'List', exact: true }).click();
+	await expect(page.locator('.list-view .list-head')).toContainText('Hidden');
+	await expect(page.getByText(gloss)).toHaveCount(0);
+	await page.locator('.list-view .back').click();
+	await middle.press('Enter');
+	await expect(middle).toHaveText(gloss);
+	await expect(middle).toBeFocused();
+	await middle.press('Enter');
+	await expect(page.locator('.hcard.world')).toContainText(gloss.slice(0, 12));
+});
+
+test('on a phone a drag from a covered meaning moves the canvas, and a press still shows the meaning', async ({ page, isMobile }) => {
+	test.skip(!isMobile, 'With a mouse a meaning is held and moved');
+	await device(page, [item('s1', 'pig', { bubbles: false })], { hideOffensive: true });
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await ready(page);
+	await page.waitForTimeout(600);
+	const covered = page.locator('.region .covered');
+	const n = await covered.count();
+	const at = await covered.evaluateAll((els) => {
+		for (const e of els) {
+			const r = e.getBoundingClientRect();
+			const [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
+			if (e.contains(document.elementFromPoint(x, y))) return { x, y };
+		}
+		return null;
+	});
+	// (Zoomed out, a phone may show none of them: then one is brought into the open.)
+	expect(at).not.toBeNull();
+	const left = () => page.locator('.plane .world').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e);
+	const was = await left();
+	const cdp = await page.context().newCDPSession(page);
+	const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: at!.y }] });
+	await touch('touchStart', at!.x);
+	for (let i = 1; i <= 6; i++) await touch('touchMove', at!.x + i * 8);
+	await touch('touchEnd', at!.x);
+	expect(Math.abs((await left()) - was)).toBeGreaterThan(20);
+	await expect(covered).toHaveCount(n);
 });
 
 test('a card about an offensive meaning is covered with it, in the menu too, and an open one goes when another tab hides them', async ({ page, context, isMobile }) => {

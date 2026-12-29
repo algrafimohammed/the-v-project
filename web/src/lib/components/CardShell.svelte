@@ -19,7 +19,7 @@
 </script>
 
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { flushSync, type Snippet } from 'svelte';
 	import { fill, LOCALE_DIR, t, type Locale } from '#lib/i18n.ts';
 	import { cardSize, type CardKind } from '#lib/cards.svelte.ts';
 	import { ms, pop } from '#lib/motion.ts';
@@ -133,7 +133,9 @@
 		grown = { item, z: to };
 		if (fixed) cardSize.set(kind, to);
 		// The corner is at the end of the line, so in a right-to-left card it is the left one and the right side stays.
-		placeAt(dir === 'rtl' ? d.x + d.w - (d.w * to) / d.z : d.x, d.y);
+		// Its width follows once it is drawn: on a phone a larger one has less room for its text, and is no wider.
+		flushSync();
+		placeAt(dir === 'rtl' ? d.x + d.w - (card ? card.offsetWidth * to : (d.w * to) / d.z) : d.x, d.y);
 	}
 	function move(ev: PointerEvent) {
 		if (!drag || ev.pointerId !== drag.pid) return;

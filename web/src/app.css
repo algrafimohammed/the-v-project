@@ -397,7 +397,7 @@ main:focus {
 	box-shadow: inset 4px 0 0 var(--accent);
 	color: var(--accent);
 }
-.site-langs .menu-link:focus-visible {
+.site-langs .menu-link:not([aria-current]):focus-visible {
 	outline: 1px solid transparent;
 }
 

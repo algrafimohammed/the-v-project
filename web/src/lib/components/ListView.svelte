@@ -8,7 +8,7 @@
 	export type ListCol = { key: string; words: Entry[]; items: ListItem[] };
 	export type ListDiagram = { key: string; words: Entry[]; circles: { uid: string; x: number; y: number; r: number; color: string; name: string }[]; cols: ListCol[] };
 	export type ListAcross = { uid: string; entry: Entry; l: Lang; pockets: { concept: string; sense: Sense; words: Entry[] }[] };
-	export type ListMeaning = { uid: string; concept: string; words: Entry[] };
+	export type ListMeaning = { uid: string; concept: string; /** Every word for it is one the person hides: its name is covered too. */ covered?: boolean; words: Entry[] };
 	export type ListEty = { uid: string; ety: EtyState };
 </script>
 
@@ -69,7 +69,7 @@
 
 	/** Shows a covered meaning; the focus passes from its button to what was under it. */
 	async function uncover(id: string, button: Element) {
-		const place = button.closest<HTMLElement>('li, td');
+		const place = button.closest<HTMLElement>('li, td, h2');
 		onuncover(id);
 		await tick();
 		const next = place?.querySelector<HTMLElement>('a, button');
@@ -183,7 +183,7 @@
 	{#each meanings as c (c.uid)}
 		{@const g = glossOf(c.concept)}
 		<section class="list-row" aria-labelledby="lw-{c.uid}">
-			<h2 id="lw-{c.uid}" class="list-head"><Gloss text={g.text} {locale} lang={g.lang} /> <span class="muted">· {m.thisMeaning}</span></h2>
+			<h2 id="lw-{c.uid}" class="list-head">{#if c.covered}{@render cover(c.concept)}{:else}<Gloss text={g.text} {locale} lang={g.lang} />{/if} <span class="muted">· {m.thisMeaning}</span></h2>
 			<table class="list-table">
 				<thead><tr><th scope="col">{m.language}</th><th scope="col">{m.listWords}</th></tr></thead>
 				<tbody>

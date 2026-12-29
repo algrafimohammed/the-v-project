@@ -81,6 +81,16 @@ describe('what shows at a zoom', () => {
 		for (const e of all.values()) expect(e).toBeLessThan(1.2);
 	});
 
+	it('counts only the room a meaning takes as it is drawn, not that of a larger size it was tried at', () => {
+		// The first has something above it, so it stays at its own size; the second then has its place beside it.
+		const at = [
+			{ key: 'a', x: 0, y: 0, w: 100, h: 20, e: 1.5, least: 1 },
+			{ key: 'b', x: 106, y: 0, w: 100, h: 20, e: 1.2, least: 1.02 }
+		];
+		const above = [{ x: 0, y: -22, w: 100, h: 20 }];
+		for (const all of [false, true]) expect([...declutter(at, above, () => true, all).keys()]).toEqual(['a', 'b']);
+	});
+
 	it('keeps every meaning until the whole circle is on the screen, and longer in a larger diagram', () => {
 		const screen = { w: 1000, h: 800 };
 		const one = leaveZoom([circle(400)], screen);

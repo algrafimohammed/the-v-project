@@ -40,11 +40,14 @@ const ASSETS = [
 const quietly = (files: string[]) => files.map((f) => new Request(f, { priority: 'low' }));
 
 /** Whether the device has dictionaries of a version of the app before December 2026. */
-const oldFiles = () =>
-	navigator.storage.getDirectory().then((d) => d.getDirectoryHandle(FILES_AT[0])).then(
+const oldFiles = async () => {
+	// An older browser has no such place, and so no such files: the app is kept there all the same.
+	if (!navigator.storage?.getDirectory) return false;
+	return navigator.storage.getDirectory().then((d) => d.getDirectoryHandle(FILES_AT[0])).then(
 		() => true,
 		() => false
 	);
+};
 
 sw.addEventListener('install', (event) => {
 	event.waitUntil(
@@ -138,7 +141,8 @@ async function cacheFirst(request: Request, cacheName: string): Promise<Response
  */
 async function forReader(page: Promise<Response>, path: string): Promise<Response> {
 	const res = await page;
-	if (/\/fa(\/|$)/.test(path)) return res;
+	// By the page's own language: an English page about a Persian word (/en/word/fa/…) has them.
+	if (path.slice(resolve('/').length).split('/')[0] === 'fa') return res;
 	const allowed = await caches.match(ADS_FLAG, { cacheName: ADS_CACHE }).catch(() => undefined);
 	return allowed ? openForAds(res) : res;
 }

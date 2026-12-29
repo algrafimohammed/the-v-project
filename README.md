@@ -177,6 +177,8 @@ concepts/<version>/<lang>.bin the meanings several languages share, each in one 
 concepts/<version>/cb/        meanings by id, for a meaning opened before its languages are here
 ```
 
+A `<version>` is worked out from the files in the folder, so an address always holds the same file.
+
 **The word files** (`.bin`) are a tenth the size of the SQLite databases they took the place of, and stay
 packed on the device and in memory: a word is unpacked when it is asked for. `pipeline/wordpipe/pack.mjs`
 (plain Node.js, nothing to install) writes them and `web/src/lib/db/store.js` says how they are laid out and

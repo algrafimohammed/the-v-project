@@ -96,7 +96,8 @@ class Ads {
 
 	/** Asks Google for the ad of the <ins> just put on the page. */
 	async ask(ins: HTMLElement) {
-		if (this.answer !== 'yes' || !this.open || this.failed) return;
+		const wanted = () => this.answer === 'yes' && this.open && !this.failed && ins.isConnected;
+		if (!wanted()) return;
 		if (LOOK_ONLY) {
 			ins.style.background = 'repeating-linear-gradient(45deg, #8886 0 12px, #8883 12px 24px)';
 			ins.dataset.adStatus = 'filled';
@@ -104,6 +105,8 @@ class Ads {
 		}
 		try {
 			await this.code();
+			// A no said while it loaded counts, and so does leaving the page.
+			if (!wanted()) return;
 			(window as unknown as { adsbygoogle: Queue }).adsbygoogle.push({});
 		} catch {
 			this.failed = true;

@@ -23,7 +23,7 @@
 		/** Whether some of its meanings are machine translated. */
 		marked: boolean;
 		/** The big text in the middle: a word, or a meaning's gloss. Its place is from the circle's own middle. */
-		centre: { x: number; y: number; w: number; h: number; font: number; text: string; lang?: string; sub?: string; card: string; gloss: boolean; ipa?: string };
+		centre: { x: number; y: number; w: number; h: number; font: number; text: string; lang?: string; sub?: string; card: string; gloss: boolean; ipa?: string; /** The meaning to show with a press, while it is covered. */ covers?: string };
 		/** Angle of the head on the edge; the resize knob sits a little further round. */
 		head: number;
 		/** For a word across: the language of the words in its pockets. */
@@ -262,8 +262,9 @@
 		clearTimeout(timer);
 		onhide();
 	}
+	let board: HTMLElement | undefined = $state();
 	/** A covered meaning opens no card, which would say what it hides. */
-	function coverEvents(concept: string) {
+	function coverEvents(concept: string, under?: () => HTMLElement | null | undefined) {
 		return {
 			onfocus: (ev: FocusEvent) => onfocusitem(ev.currentTarget as HTMLElement),
 			onclick: async (ev: MouseEvent) => {
@@ -276,7 +277,7 @@
 				const place = (ev.currentTarget as Element).closest('li');
 				onuncover(concept);
 				await tick();
-				place?.querySelector('button')?.focus({ preventScroll: true });
+				(under ? under() : place?.querySelector('button'))?.focus({ preventScroll: true });
 			}
 		};
 	}
@@ -445,7 +446,7 @@
 />
 
 <!-- Positions are transforms, so moving a circle repaints without redoing the page layout. -->
-<div class="board" class:live>
+<div class="board" class:live bind:this={board}>
 {#each circles as c (c.uid)}
 	<div
 		class="circle"
@@ -515,7 +516,7 @@
 				}}
 			>
 				{#if hid}
-					<button type="button" class="meaning covered" {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(l.concept)}>{@render cover()}</button>
+					<button type="button" class="meaning covered" data-pan={still || undefined} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(l.concept)}>{@render cover()}</button>
 				{:else if l.entry}
 					<button
 						type="button"
@@ -564,7 +565,7 @@
 					style="transform: translate({pk.x - pk.r}px, {pk.y - pk.r}px); width: {pk.r * 2}px; height: {pk.r * 2}px; --c: {pk.color}; --g: {pk.text.gloss}px; --w: {pk.text.word}px; --wide: {pk.text.w}px; --lines: {pk.text.lines}"
 				>
 					{#if hid}
-						<button type="button" class="pk-item covered" {dir} aria-label={m.coveredHelp} title={m.coveredHelp} style="font-size: {Math.max(pk.text.gloss, pk.text.word * 0.7)}px" {...coverEvents(pk.concept)}>{@render cover()}</button>
+						<button type="button" class="pk-item covered" data-pan={still || undefined} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} style="font-size: {Math.max(pk.text.gloss, pk.text.word * 0.7)}px" {...coverEvents(pk.concept)}>{@render cover()}</button>
 					{:else}
 					<button
 						type="button"
@@ -582,7 +583,7 @@
 						<ul class="pk-words" style="--sep: '{c.target && LOCALE_DIR[c.target.value] === 'rtl' ? '،' : ','}'" dir={c.target ? LOCALE_DIR[c.target.value] : undefined} aria-label={c.target ? m.langName[c.target.value] : undefined}>
 							{#each pk.words as w, wi (w.card)}
 								<li class:late={wi >= pk.text.words} class:last={wi === Math.min(pk.text.words, pk.words.length) - 1 && !(pk.more && pk.text.words >= pk.words.length)}>
-									{#if covers(pk.concept, [w.entry.senses.find((s) => s.concept === pk.concept)])}<button type="button" class="pk-item pk-word covered" {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(pk.concept)}>{@render cover()}</button>{:else}<button
+									{#if covers(pk.concept, [w.entry.senses.find((s) => s.concept === pk.concept)])}<button type="button" class="pk-item pk-word covered" data-pan={still || undefined} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(pk.concept)}>{@render cover()}</button>{:else}<button
 										type="button"
 										class="pk-item pk-word"
 										data-pan={still || undefined}
@@ -609,6 +610,20 @@
 
 {#each circles as c (c.uid)}
 	{@const id = c.centre.card}
+	{#if c.centre.covers}
+	<button
+		type="button"
+		class="bigword gloss covered"
+		data-pick="c:{c.uid}"
+		{dir}
+		aria-label={m.coveredHelp}
+		title={m.coveredHelp}
+		style="transform: translate({c.x + c.centre.x - c.centre.w / 2}px, {c.y + c.centre.y - c.centre.h / 2}px) scale({lod.words[c.uid] ?? 1}); width: {c.centre.w}px; height: {c.centre.h}px; font-size: {c.centre.font}px; --c: {c.color}"
+		{...coverEvents(c.centre.covers, () => board?.querySelector(`.bigword[data-pick="c:${c.uid}"]`))}
+		onpointerdown={(ev) => wordDown(c.uid, ev)}
+		onkeydown={(ev) => !onlink && moveKey(c.uid, ev)}>{@render cover()}</button
+	>
+	{:else}
 	<button
 		type="button"
 		class="bigword"
@@ -631,6 +646,7 @@
 				class="c-sub">{c.centre.sub}</span
 			>{/if}</button
 	>
+	{/if}
 
 	<!-- The head: drag it to move the circle; its buttons move it from the keyboard and remove it. -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->

@@ -177,4 +177,81 @@ describe('settings the browser has no room for', () => {
 		settings.setQuick('bubbles', true);
 		expect([settings.ipaUnder, settings.fullTrees, settings.quick]).toEqual([true, true, ['bubbles']]);
 	});
+
+	it('are kept though the note beside them is damaged', async () => {
+		for (const bad of ['null', '5', '"x"', '{"advanced-settings":"x"}', '{oops']) {
+			small.clear();
+			big.clear();
+			small.set('settings-taken', bad);
+			const a = await open();
+			a.settings.set('ipaUnder', true);
+			expect(JSON.parse(small.get('advanced-settings')!).ipaUnder).toBe(true);
+			state = 'full';
+			a.settings.set('fullTrees', true);
+			await vi.waitFor(() => expect(big.size).toBe(1));
+			state = 'open';
+			const b = await open();
+			await vi.waitFor(() => expect([b.settings.ipaUnder, b.settings.fullTrees]).toEqual([true, true]));
+		}
+	});
+
+	it('give way to a later choice of another tab, even one that is what was there before', async () => {
+		const heard: Record<string, ((ev: object) => void)[]> = {};
+		vi.stubGlobal('window', { addEventListener: (type: string, f: (ev: object) => void) => (heard[type] ??= []).push(f) });
+		const say = async (type: string) => {
+			heard[type]?.forEach((f) => f({ persisted: true }));
+			await new Promise((r) => setTimeout(r, 5));
+		};
+		const { settings, store } = await open();
+		settings.set('ipaUnder', false);
+		// A choice that neither place takes, in a tab that is then left for another page.
+		state = 'full';
+		bigFull = true;
+		settings.set('ipaUnder', true);
+		await say('pagehide');
+		state = 'open';
+		bigFull = false;
+		await new Promise((r) => setTimeout(r, 2));
+		const other = await open();
+		other.settings.set('ipaUnder', false);
+		await say('pageshow');
+		expect(JSON.parse(small.get('advanced-settings')!).ipaUnder).toBe(false);
+		expect(JSON.parse(store.readSetting('advanced-settings')!).ipaUnder).toBe(false);
+	});
+
+	it('hold the language of the microphone too', async () => {
+		vi.resetModules();
+		const store = await import('./settings-store');
+		state = 'full';
+		store.keepSetting('mic-lang', '"fa"');
+		await vi.waitFor(() => expect(big.size).toBe(1));
+		const b = await open();
+		await vi.waitFor(() => expect(b.store.readSetting('mic-lang')).toBe('"fa"'));
+	});
+});
+
+describe('pronunciations of the person’s own', () => {
+	async function openIpa() {
+		vi.stubGlobal('window', { addEventListener: () => {} });
+		vi.resetModules();
+		return (await import('./myipa.svelte')).myIpa;
+	}
+	it('stay when one is added before those in the bigger store have been read', async () => {
+		state = 'full';
+		const a = await openIpa();
+		a.set('en:a', 'eɪ');
+		a.set('en:b', 'biː');
+		await vi.waitFor(() => expect(JSON.parse(big.get('my-ipa')!.value)).toEqual({ 'en:a': '/eɪ/', 'en:b': '/biː/' }));
+		for (const now of ['full', 'open'] as const) {
+			state = now;
+			const b = await openIpa();
+			b.load();
+			b.set(`en:${now}`, 'x');
+			b.set('en:a', '');
+			expect([b.get(`en:${now}`), b.get('en:a')]).toEqual(['/x/', undefined]);
+			await vi.waitFor(() => expect(JSON.parse((now === 'full' ? big.get('my-ipa')?.value : small.get('my-ipa')) ?? '{}')).toMatchObject({ 'en:b': '/biː/', [`en:${now}`]: '/x/' }));
+			expect([b.get('en:b'), b.get('en:a')]).toEqual(['/biː/', undefined]);
+		}
+		expect(JSON.parse(small.get('my-ipa')!)).toEqual({ 'en:b': '/biː/', 'en:full': '/x/', 'en:open': '/x/' });
+	});
 });

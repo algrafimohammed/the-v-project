@@ -16,6 +16,8 @@
  * far; `version` changes whenever more arrives.
  */
 import { bareAr } from './patterns';
+import { OFFENSIVE_KEYS } from './settings.svelte';
+import { isHidden } from './tags';
 import { browser } from '$app/env';
 import { LOCALES, type Lang } from './i18n';
 import { compactKey } from './normalize';
@@ -50,6 +52,7 @@ export interface LangState {
 
 const MANIFEST_KEY = 'data-manifest';
 const TAGS_KEY = 'data-tags';
+const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 const FULL_ON_DATA_KEY = 'full-on-data';
 /** "0" stops whole dictionaries from downloading by themselves (the tests set it, to stay quick). */
 const AUTO_KEY = 'dl-auto';
@@ -952,8 +955,9 @@ class Dictionary {
 				entry = this.addEntry(r.id, JSON.parse(r.j) as PackedEntry);
 			}
 			if (!entry) continue;
-			const c = entry.senses[0]?.concept;
-			if (c && !this.concepts[c]) firstConcepts.set(r.lang, [...(firstConcepts.get(r.lang) ?? []), c]);
+			// The first one of all, and the first that isn't offensive: the list shows that one when the person hides those.
+			for (const c of new Set([entry.senses[0]?.concept, entry.senses.find((s) => !isHidden(s, OFFENSIVE))?.concept]))
+				if (c && !this.concepts[c]) firstConcepts.set(r.lang, [...(firstConcepts.get(r.lang) ?? []), c]);
 			hits.push({ entry, score: r.score, fuzzy: r.fuzzy });
 		}
 		// The word as it was typed comes before those that only sound or are spelled like it, in every language.

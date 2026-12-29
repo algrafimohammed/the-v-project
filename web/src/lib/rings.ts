@@ -605,8 +605,11 @@ export function declutter<T extends { key: string; x: number; y: number; w: numb
 		let e = it.e;
 		let me: Shape = it;
 		for (; ; e = Math.max(least, e * 0.9)) {
-			// At its own size everything has a place: the layout gave it one.
-			if (e <= 1) break;
+			// At its own size everything has a place: the layout gave it one. That is all it takes up, not the size tried last.
+			if (e <= 1) {
+				me = { x: it.x, y: it.y, w: it.w, h: it.h };
+				break;
+			}
 			me = { x: it.x, y: it.y, w: it.w * e, h: it.h * e };
 			const free = (b: Shape) => !touches(me, b, 2);
 			if (inside(me.x, me.y, me.w, me.h, it) && boxes.every(free) && (e <= least || [...own.values()].every(free))) break;

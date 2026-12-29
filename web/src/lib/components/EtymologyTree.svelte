@@ -143,6 +143,8 @@
 	let kinOf = $state.raw<Record<string, string[]>>({});
 	let kinTrees = $state.raw<Record<string, EtyTree[]>>({});
 	let means = $state.raw<Record<string, Meanings | null>>({});
+	/** A root's own words couldn't be loaded: they are asked for again with a press, or the next time anything is read. */
+	let rootMissed = $state(false);
 	const langName = (code: string) => languageName(code, locale, names);
 	/** Everything the tree needs is here: it can be drawn. */
 	let ready = $state(false);
@@ -215,11 +217,13 @@
 			return todo.length ? { ...have, ...Object.fromEntries(got.flat()) } : have;
 		};
 		const wide = !settings.ownPathOnly || isStep;
+		const known = rootMissed ? Object.fromEntries(Object.entries(kinOf).filter(([k]) => k !== selfKey)) : kinOf;
+		let missed = false;
 		const [nm, k1] = await Promise.all([
 			source.names().catch(() => ({})),
 			wide
-				? more(formsWith(tr).map((f) => f.key), kinOf, async (key) => {
-						const own = isRoot && key === selfKey ? await rootWords(form?.t ?? title).catch(() => []) : [];
+				? more(formsWith(tr).map((f) => f.key), known, async (key) => {
+						const own = isRoot && key === selfKey ? await rootWords(form?.t ?? title).catch(() => ((missed = true), [])) : [];
 						return [...new Set([...own, ...(await source.kin(key))])];
 					})
 				: kinOf
@@ -230,6 +234,7 @@
 		for (const bs of Object.values(wide ? branchesOf(ids, t1) : {})) for (const b of bs) for (const p of b.path) if (p.form.t) keys.push(keyOf(p.form));
 		const m1 = await more(keys, means, async (k) => (await source.meanings(k)) ?? null);
 		// Beside what another reading brought meanwhile.
+		if (wide) rootMissed = missed;
 		[names, kinOf, kinTrees, means] = [nm, { ...kinOf, ...k1 }, { ...kinTrees, ...t1 }, { ...means, ...m1 }];
 	}
 	let turn = 0;
@@ -1032,6 +1037,12 @@
 		</div>
 		{/key}
 		<p id="ety-help-{uid}" class="sr-only">{m.etyArrowHelp}</p>
+		{#if rootMissed}
+			<p class="missed" role="alert" data-no-pan style="top: {layout.h * s + 8 / k}px; transform: scale({1 / k})">
+				<bdi lang={locale} dir={ldir}>{m.rootFail}</bdi>
+				<button type="button" class="pill ety-t" onclick={() => gather(tree)}>{m.retry}</button>
+			</p>
+		{/if}
 		{#if framed}
 			{#each CORNERS as [c, ax, ay] (c)}
 				{@const at = `left: ${ax ? 0 : layout.w * s}px; top: ${ay ? 0 : layout.h * s}px; --u: ${1 / k}px`}
@@ -1107,6 +1118,25 @@
 	.title {
 		margin: 0 0.3rem;
 		font-size: 1rem;
+	}
+	/* Under the tree, the same size at any zoom. */
+	.missed {
+		position: absolute;
+		inset-inline-start: 0;
+		z-index: 5;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		width: max-content;
+		max-width: 18rem;
+		margin: 0;
+		padding: 0.5rem 0.7rem;
+		border: 1px solid var(--border);
+		border-radius: 0.7rem;
+		background: var(--surface);
+		color: var(--text);
+		font-size: 0.9rem;
+		transform-origin: 0 0;
 	}
 	.credit {
 		position: absolute;
