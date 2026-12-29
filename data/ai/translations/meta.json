@@ -36,20 +36,20 @@
   ],
   "checked": {
     "ar": {
-      "acceptable": 30057,
-      "not_acceptable": 2408
+      "acceptable": 38470,
+      "not_acceptable": 3066
     },
     "en": {
-      "acceptable": 272,
-      "not_acceptable": 11
+      "acceptable": 289,
+      "not_acceptable": 13
     },
     "it": {
-      "acceptable": 29906,
-      "not_acceptable": 1118
+      "acceptable": 38702,
+      "not_acceptable": 1443
     },
     "fa": {
-      "acceptable": 28072,
-      "not_acceptable": 3929
+      "acceptable": 36291,
+      "not_acceptable": 4999
     }
   },
   "check_models": [
@@ -66,9 +66,9 @@
     "checker": 254,
     "veto": 158
   },
-  "waiting_for_judge": 6785,
+  "waiting_for_judge": 8840,
   "other_words": {
     "glosses": 272096,
-    "glosses_done": 1443
+    "glosses_done": 3027
   }
 }

@@ -19443,3 +19443,225 @@
 {"key":"b8fc8eec90e48f55","sense":"en:bend down|verb|8e7fd35d","pick":"wn_01865203-v","reason":"Both mean to move the body downwards quickly.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
 {"key":"b070858f49f0fa53","sense":"en:bend over backwards|verb|c68b1ca5","pick":null,"reason":"Literal phrasing definition does not match idiom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
 {"key":"303e7208c595418a","sense":"en:bend sinister|noun|4e7b3733","pick":"wn_13953215-n","reason":"Both mean bastardy.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"928ba20e2f0d3428","sense":"en:Franklin|name|ac129c96","pick":"wk_3a54d588120a","reason":"Social class or rank in England.","model":"gemini-flash-lite-latest","date":"2026-12-27","carried_from":"dbd1ee5797d21749"}
+{"key":"ed8c3d45eecf046b","sense":"en:Genesis|name|719752d8","pick":"wk_91d0bfa2d5f2","reason":"Genesis is a female given name of modern usage.","model":"gemini-3.1-flash-lite","date":"2026-12-28","carried_from":"057efcfb6dbe9bdd"}
+{"key":"4657624a1d363de1","sense":"en:balloon|noun|a19160fc","pick":null,"reason":"None of the candidates matches balloon payment.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"60c1bff9fc524ae9","sense":"en:balloon|noun|cb99f1bf","pick":"wn_04113968-n","reason":"Round-bottom flask matches the spherical glass vessel.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"84cea2088ced662c","sense":"en:balloon|verb|995bed65","pick":null,"reason":"None of the candidates means traveling by air balloon.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0844995a923a0681","sense":"en:balloon|verb|a1a4fb2e","pick":"wk_b6c5bbe9bd8c","reason":"Put on weight matches gaining weight rapidly.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a93cdd80c498e2f8","sense":"en:balloon|verb|ef449e74","pick":"wn_00247830-v","reason":"Proliferate matches to increase rapidly.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1e06221a707d4c55","sense":"en:bandsman|noun|82f971b8","pick":null,"reason":"No candidate matches bandsman.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3eb0d6efa7999aa9","sense":"en:barrow|noun|bf62576c","pick":"wd_Q3363853","reason":"Drainer matches a vessel to drain salt.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fba823e8da2200fe","sense":"en:barrow|noun|ebb5078d","pick":"wk_89c1921538d2","reason":"Mountain matches barrow.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4010aec63de2f915","sense":"en:barry|adj|3507c34a","pick":"wk_bc7f5de18d4f","reason":"Lovely matches barry.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"221e4ec5bb2f111f","sense":"en:barry|adj|75d89da6","pick":"wk_16cc312ccbd4","reason":"Fine matches barry.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6ebc73372a689d5b","sense":"en:barry|adj|d504845e","pick":"wk_a6c6f29b11d1","reason":"Great matches barry.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"becd0d265100c0a1","sense":"en:barter|noun|850ea97f","pick":null,"reason":"No candidate matches goods or services used in exchange.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"30c4e16a0dabfd7d","sense":"en:barter|noun|fcc321de","pick":null,"reason":"No candidate matches barter as an exchange without money.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ef997896e1e37afa","sense":"en:bar|noun|0ffdd70a","pick":"wk_e949d964bcd5","reason":"Sandbar matches a ridge of sand.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"339cc8793110662f","sense":"en:bar|noun|1a301ce7","pick":null,"reason":"No candidate matches wireless signal or battery life bars.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a2cea8099e78c912","sense":"en:bar|noun|2674dd7c","pick":"wk_93910186cbb9","reason":"Crossbar matches bar.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1d71c508b144ba3e","sense":"en:bar|noun|305a5c2e","pick":"wk_7f1ed9a57be2","reason":"Backgammon matches backgammon board bar.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"16cfbc299558dadb","sense":"en:bar|noun|322ca166","pick":null,"reason":"No candidate matches measure of drugs.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a2c722f853026a74","sense":"en:bar|noun|333cfe01","pick":"wn_07001717-n","reason":"Bar chart matches bar symbol definition.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ccab9c607fc6597d","sense":"en:bar|noun|3d7aade6","pick":null,"reason":"No candidate matches bar as standard or expectation.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"eb9e769971394bb7","sense":"en:addition|noun|bb3263fb","pick":null,"reason":"None of the candidates match the chemical definition of addition.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e09753a1cafea309","sense":"en:avail|verb|31b89053","pick":"wk_b3817fe17117","reason":"To avail oneself of something is to take advantage of it.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cd5ee424cfce75fa","sense":"en:back|adv|7e9e6b1d","pick":"wk_a820f5896890","reason":"Counter can mean in an opposite direction.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bb6571895b8e5884","sense":"en:bag|verb|67b218d9","pick":"wk_4b211a541c61","reason":"To bag something is to gain or acquire it.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"84a93bd376eb77a7","sense":"en:balance of payments|noun|dface565","pick":null,"reason":"None of the candidates define the balance of payments.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7e6a984ceceddc6c","sense":"en:ballet|noun|76734eb2","pick":null,"reason":"None of the candidates match the heraldic meaning of ballet.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a989353a29a1c5a4","sense":"en:ballet|noun|e75eacf2","pick":"wk_99c4022a9e33","reason":"A ballet in music is a type of song with a refrain.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"238f9ade62170e9b","sense":"en:ballon|noun|803f7fd4","pick":null,"reason":"None of the candidates match the ballet term for jumping.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"67df0de1379e5efa","sense":"en:ballooning|noun|98b793cd","pick":null,"reason":"None of the candidates match the spider dispersal behavior.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7caa5908dd058ec2","sense":"en:ballooning|noun|a4966383","pick":null,"reason":"None of the candidates match the aeronautics field.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"992f0209940e9bda","sense":"en:balloonist|noun|6ae2df69","pick":"wk_8588af079afc","reason":"A balloonist is a profession.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"4e73e1f3dac36918","sense":"en:balloon|noun|019c6855","pick":"wk_c19a4c2f6ee7","reason":"A bombshell is a bomb or shell.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e98132e9ce7d38ad","sense":"en:balloon|noun|26706fa7","pick":"wk_3d7ed8527319","reason":"Tit is a slang term for a woman's breast.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b6cc2c361e87d5e1","sense":"en:balloon|noun|4636ed4f","pick":"wk_344315073c34","reason":"A speech bubble is the outline enclosing words in a cartoon.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"205040171471708d","sense":"en:balloon|noun|56dabb5c","pick":null,"reason":"None of the candidates match the architectural meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b7dd964d4e3f2ad6","sense":"en:balloon|noun|56dfd9aa","pick":"wk_283a8194fc48","reason":"A catheter is a tube inserted into the body.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"fd13b64bace21b49","sense":"en:balloon|noun|587646f4","pick":"wk_344315073c34","reason":"A speech bubble is a balloon in a cartoon.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"46e2d8248d34656e","sense":"en:balloon|noun|864542d0","pick":"wk_7f193dfcb17a","reason":"A snifter is a glass used for brandy.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a19307ddf2eb6b48","sense":"en:balloon|noun|960db146","pick":null,"reason":"None of the candidates match the drug container meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0ca40704f7ecae10","sense":"en:balloon|noun|a129d873","pick":null,"reason":"None of the candidates match the game played with a balloon.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"fe60dc71cd619f51","sense":"en:bar|noun|42473e28","pick":"wn_13712120-n","reason":"A bar is a dyne per square centimetre, a barye.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"65bd4698caff981e","sense":"en:bar|noun|4840b0f3","pick":"wk_e85df773c0b9","reason":"An antiparticle with charge flipped in sign.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"605936e6da2585c2","sense":"en:bar|noun|55a3259e","pick":"wn_06558088-n","reason":"An official order prohibiting an activity.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d80e5b34678a6ad3","sense":"en:bar|noun|571537e1","pick":null,"reason":"No exact matching candidate for this horse jaw space.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c346e072ea0d5815","sense":"en:bar|noun|6af08eb6","pick":null,"reason":"No matching candidate for the horse hoof part.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9e8611889a64680e","sense":"en:bar|noun|6c03e4d3","pick":null,"reason":"No matching candidate for a Xanax tablet.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7c95d64c1942b42d","sense":"en:bender|noun|5f9e3a45","pick":"wk_3ade20dbe922","reason":"A spree or frolic.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e4610228f4e5e449","sense":"en:bender|noun|62a66094","pick":"wk_6c1ce64b9a09","reason":"A suspended sentence.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"80ef9021435d4e5e","sense":"en:bender|noun|9775586d","pick":"wk_88b584c71fd9","reason":"A mandrel is a shape/bending aid for pipes.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b5f076e02fed0986","sense":"en:bender|noun|fc8e4e26","pick":null,"reason":"No candidate matches a simple shelter made of branches.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"84dc791cca850d7b","sense":"en:bending|noun|53d0016b","pick":"wk_0eb821f0bb50","reason":"Deviation from a straight course or line.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4396dd18d99a5d7a","sense":"en:bendy|adj|ac6636e3","pick":"wk_260ab247c9be","reason":"Flexible without breaking.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c7c330b7b1a0c83d","sense":"en:bend|noun|2781d16d","pick":null,"reason":"No exact candidate fits bend as purpose or turn.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3aa900a44c911d8e","sense":"en:bend|noun|4e85045a","pick":null,"reason":"No matching candidate for hard indurated clay.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2532dd0e0a27cc4a","sense":"en:bend|noun|503cf49b","pick":"wk_b23c31c14264","reason":"A glissando or pitch slide.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2d58f3531ab1ae59","sense":"en:bend|noun|5f712417","pick":null,"reason":"No candidate matches the leather trade bend definition.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"28fd8934ebbce0b2","sense":"en:bend|noun|8da620c6","pick":"wn_04544805-n","reason":"A wale is a thick plank on a ship.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2e14ac2637681138","sense":"en:bend|noun|9cd1beac","pick":"wk_ab7a8f296993","reason":"Frames or ribs forming a ship's hull.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f1628a5a4d8cdd19","sense":"en:bend|noun|c3684579","pick":null,"reason":"No matching candidate for decompression sickness.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5f85e26bc3abe868","sense":"en:bend|verb|1f523166","pick":"wk_16cf20439102","reason":"To apply oneself to a task or work.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"58ce718156770c29","sense":"en:benefit of the doubt|noun|e809376f","pick":null,"reason":"No candidate matches the cricket umpire principle.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ec14498d649854b8","sense":"en:benefit|noun|7dd5b8d7","pick":"wd_Q1077064","reason":"Beneficence matches beneficence.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4054fc3f969966e3","sense":"en:benefit|noun|c6ec38ea","pick":"wn_06332545-n","reason":"Benefactive role matches intended audience/recipient.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"aacd6ae795796ea9","sense":"en:benevolence|noun|3d179f41","pick":null,"reason":"No candidate matches forced loan under Edward IV.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f659bf47a1cb0f1b","sense":"en:benevolent|adj|d8b4ab3e","pick":"wk_a56cd46bf430","reason":"Altruistic matches altruistic.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"673ea8ce7bfe6fe2","sense":"en:bene|adj|fc19318d","pick":"wk_033d29961d97","reason":"Good matches good.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a4e1fec0550d75fb","sense":"en:benighted|adj|56f58ba7","pick":null,"reason":"No candidate matches intellectual or social darkness.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a8acb24233cc3708","sense":"en:benign|adj|1272a7f4","pick":"wn_00438166-a","reason":"Clement matches mild climate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"31b083cb06d41c26","sense":"en:bento|noun|a5015d67","pick":null,"reason":"No candidate matches modular card layout.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"be97e95b066ec1be","sense":"en:bento|noun|cb1ca9ab","pick":"wk_a97a2a0992ce","reason":"Bento matches Japanese takeaway lunch in a box.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c303200d55834e28","sense":"en:bento|noun|d875132f","pick":"wk_a97a2a0992ce","reason":"Bento matches Japanese takeaway lunch.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"04f5d0e0f49ad3b0","sense":"en:bento|noun|fea8bf23","pick":"wk_1af88efb5173","reason":"Grid matches menu icon of nine squares.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9a360edc16cf7067","sense":"en:bent|adj|09b20251","pick":"wk_7e55f1969659","reason":"Corrupt matches corrupt or dishonest.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c38df26c8f1a2a10","sense":"en:bent|adj|18bf793e","pick":"wk_eaca21814ebc","reason":"Homosexual matches homosexual.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"afa72ccb646eb39e","sense":"en:bent|adj|90ee6805","pick":"wk_7bc24df46273","reason":"High matches intoxicated by drugs.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b99d62dfa6805333","sense":"en:bent|adj|966d25f5","pick":"wk_7681ca9648f5","reason":"Annoyed matches annoyed or out of sorts.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"21e20abf73dfaf23","sense":"en:bent|noun|4c9815e2","pick":"wk_1ca474d0cac1","reason":"Impetus matches force or energy.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3f19a202fde8e29e","sense":"en:bent|noun|6621f108","pick":null,"reason":"No candidate matches transverse frame of a structure.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2f3d06bdeb696580","sense":"en:bent|noun|978eff3e","pick":"wk_96954cc8cc10","reason":"Curve matches curved line.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d7d4bb4ec4aa19ab","sense":"en:bent|noun|a38b5892","pick":"wk_49b47e701f5f","reason":"Course matches direction or chosen manner.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7da0a8876b6b55a0","sense":"en:bent|noun|e671a5af","pick":null,"reason":"No candidate matches the specific architectural definition.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c08755e2e7ef32f7","sense":"en:bent|noun|fcabe62e","pick":null,"reason":"None of the candidates match declivity or slope.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9b955905537f5b44","sense":"en:benzene|noun|02e08e67","pick":null,"reason":"None of the candidates mean phenyl group.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2bfe495ec4742ce1","sense":"en:benzoic|adj|216e2563","pick":null,"reason":"None of the candidates mean pertaining to benzoin.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"084a691541e47526","sense":"en:benzoin|noun|ee8fc5e4","pick":null,"reason":"None of the candidates match this specific aromatic hydroxy ketone.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c6adaf5fb154caf1","sense":"en:ben|adj|1ab5dcdf","pick":"wk_dfe05ed3e2a7","reason":"Inner means being or occurring inside.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2a934bbf6e0e09e8","sense":"en:ben|noun|03ae4e57","pick":null,"reason":"None of the candidates refer to the oil itself.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e13ae6cacdfa7f73","sense":"en:ben|noun|e2283fc9","pick":null,"reason":"None of the general tree candidates specify Moringa oleifera.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3bba20d5aefc2a21","sense":"en:ben|prep|6674c146","pick":"wk_0b941c9f8843","reason":"Within means spatially enclosed by or inside.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"902aa61fbc2bf0b9","sense":"en:bequeathable|adj|dfc08b3a","pick":"wk_96947caa9c7f","reason":"Saleable matches able to be sold, similar to bequeathable.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"febeeb17cd092f9e","sense":"en:bequest|noun|19bdfa00","pick":"wk_5eb39b2460d4","reason":"Legacy matches money or property bequeathed in a will.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ba609460cbe4087a","sense":"en:bequest|noun|78a9f715","pick":"wk_b7a39a5a7ed1","reason":"Heirloom matches something handed down or transmitted.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c3bfc237385104e1","sense":"en:berberine|noun|a398638c","pick":null,"reason":"None of the candidates match berberine specifically.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"93f86cf842646911","sense":"en:bereave|verb|52ae3a38","pick":"wk_f765e0b3b84e","reason":"Ravish matches seize and carry away by violence.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"504206598276a1f9","sense":"en:bereave|verb|55357601","pick":"wk_c071aab95d02","reason":"Rob matches to deprive of.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"20881f0c8fa1b23b","sense":"en:bereave|verb|7928e6a0","pick":"wk_5cba19447b45","reason":"Cut off matches to cut off or destroy life.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c9692a7f49af7882","sense":"en:bereave|verb|d514b7d1","pick":"wk_a85bfdbda485","reason":"Prevent matches to deprive of power or keep from happening.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"88f2c4bdace4d587","sense":"en:bereft|adj|fa889acd","pick":"wk_7d90921b2d36","reason":"Devoid matches lacking or completely without.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"54418bea985d81b5","sense":"en:bergamot|noun|38723a83","pick":"wk_2be5a017c79c","reason":"Mint matches the mint family plants.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"43d38b79d830fd90","sense":"en:bergamot|noun|5985cc38","pick":"wk_21e0ade0dab3","reason":"Tobacco matches snuff perfumed with bergamot.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b589f48cfb040588","sense":"en:bergamot|noun|6c00c9b6","pick":null,"reason":"No candidate matches bergamot mint.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"333e8984ed9480e4","sense":"en:bergamot|noun|aeb40120","pick":"wk_02d0a5e4be32","reason":"Refers to the fruit of bergamot.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0a69a28faa519f1f","sense":"en:bergamot|noun|d50a0e52","pick":null,"reason":"No pear candidate available.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4949d641c1a1b826","sense":"en:beriberi|noun|45aaf99a","pick":null,"reason":"No beriberi disease candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e15a24d4cc817d83","sense":"en:berkelium|noun|7de985a2","pick":null,"reason":"No berkelium candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5d1f8211fb0ee2cf","sense":"en:berkelium|noun|8a7a25e2","pick":"wd_Q11344","reason":"Refers to the chemical element.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9d0d95ec5acd4dbf","sense":"en:berm|noun|00946582","pick":"wk_6e78105580a6","reason":"A long mound of earth or embankment.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"83799afd888e7f80","sense":"en:berm|noun|073a109f","pick":"wn_09456207-n","reason":"A level terrace or shelf.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1745f08a74d838f8","sense":"en:berm|noun|1d00a0da","pick":null,"reason":"Strip between street and sidewalk not present.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c67abc73f9c88af4","sense":"en:berm|noun|1f55112f","pick":"wk_7cf95c1725ab","reason":"A narrow ledge or shelf.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9107b9fbfd8be8cc","sense":"en:berm|noun|56350207","pick":"wk_bcaf163a5753","reason":"A fortification wall ledge.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"327e43dc8cec3cf1","sense":"en:berm|noun|81d69210","pick":"wn_04565233-n","reason":"Wayside edge of a road.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"098a69345e4f4737","sense":"en:berm|noun|e0620a15","pick":null,"reason":"Mine terrace not matched.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8fd331f5ef3143e6","sense":"en:berm|noun|e538c0d8","pick":null,"reason":"Bench wall in open-pit mine.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2c1e11b58e1c2e28","sense":"en:berry|noun|2f97a6ac","pick":"wk_51a79e190785","reason":"Slang for dollar.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fa3a675ad28f59b9","sense":"en:berry|noun|5b83adc0","pick":"wk_d315ba27ad94","reason":"Coffee bean.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4730547b597855e3","sense":"en:berry|noun|5d083ec4","pick":"wk_3a36553616ae","reason":"Police car.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ec467e8cde36a481","sense":"en:berry|noun|f394131d","pick":"wk_1d354975cbca","reason":"Fish eggs or roe.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"db18332cd10b6d06","sense":"en:berserker|noun|b9e76773","pick":null,"reason":"No berserker warrior candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"39b6ae3eb29d2173","sense":"en:berserk|adj|25dbb075","pick":"wk_74c1c2e9aca8","reason":"Ecstatic feeling.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ee1365b919f4845b","sense":"en:berserk|adj|27712605","pick":"wk_2aef5d2d102f","reason":"Bizarre is a synonym for weird.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9d86bf59ddf21598","sense":"en:berserk|noun|b9e76773","pick":null,"reason":"No candidate matches the gloss.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"13a3ab52c91f117d","sense":"en:berth|noun|07f509c7","pick":"wk_57b0e4b4fc90","reason":"Matches nautical berth or parking place.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"831d6fe4642bfefb","sense":"en:berth|noun|0910726f","pick":null,"reason":"No exact matching candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"96ababbd830eb671","sense":"en:berth|noun|20dc39dd","pick":"wk_57b0e4b4fc90","reason":"Matches space for maneuvering.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"933e061724f3435d","sense":"en:berth|noun|2372ec32","pick":null,"reason":"No matching tournament position candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a5f924b355422eae","sense":"en:berth|noun|33461381","pick":"wk_f56146b975a7","reason":"Outlier matches something outside its proper place.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"583eeacebdf1e5b7","sense":"en:berth|noun|8f69b01c","pick":"wk_57b0e4b4fc90","reason":"Matches vehicle parking berth.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8efb81be73ed686f","sense":"en:berth|noun|a89fa442","pick":"wk_57b0e4b4fc90","reason":"Matches nautical berth.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2ff0d6b0b7fa8207","sense":"en:berth|noun|ade19b30","pick":"wk_327b3e55f71d","reason":"Economic role matches position job.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"223d282a8377783b","sense":"en:berth|noun|ceeabbb2","pick":"wk_57b0e4b4fc90","reason":"Matches nautical berth.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6501f966ebecee99","sense":"en:berth|noun|f3b732dc","pick":null,"reason":"No matching candidate for field position.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"51969b0beb2b9363","sense":"en:berth|verb|3e73c040","pick":"wk_877a0b456353","reason":"Matches providing a berth.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"27f2b19a2e277dcf","sense":"en:berth|verb|5de0a43a","pick":null,"reason":"No matching candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a71ee56321e0cd30","sense":"en:berth|verb|681da3a3","pick":"wk_877a0b456353","reason":"Vessel moving into berth matches.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"86cc4b0c0356a2ed","sense":"en:berth|verb|ce27dcfa","pick":"wk_877a0b456353","reason":"Matches bringing vessel into berth.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ee0143d03c6a9a83","sense":"en:beryllium|noun|1b40240a","pick":null,"reason":"Beryllium is element 4, candidates are other elements.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"15941b157719e401","sense":"en:beryllium|noun|4053a25b","pick":null,"reason":"Beryllium is element 4, candidates are other elements.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d0f326b731c0df2a","sense":"en:beryl|noun|0a136b69","pick":"wk_914003b6e066","reason":"Emerald is a gemstone form of beryl.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"98cac5920989a14b","sense":"en:beryl|noun|bc1b84bf","pick":null,"reason":"No exact beryl mineral formula candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7eaddfa3ff44a13a","sense":"en:bend|verb|7ba63b4a","pick":"wk_85fc3d68e05f","reason":"To bend is to change the direction or orientation of something.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1302938bc1ed8d5c","sense":"en:bend|verb|8c71fea6","pick":"wn_00393534-v","reason":"Bending a note in music often refers to flattening it.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0d43a6d4b10f37b5","sense":"en:bend|verb|cc1fb732","pick":"wk_c7ffcc31cd92","reason":"To bend to a task is to apply oneself to it.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c7894b467fb75c6e","sense":"en:bend|verb|cc67ef32","pick":"wk_31a4e6630c55","reason":"To bend something for a purpose is to adapt it.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b2f2b87bb76a01f7","sense":"en:bend|verb|ebc82109","pick":"wk_246d2e4b2b47","reason":"To bend is to yield or submit to another.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"80333292f55d83dd","sense":"en:bend|verb|febf8523","pick":"wn_02496816-v","reason":"To bend someone is to force them to submit.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"fb027b0b0fb3d3b0","sense":"en:beneath|prep|3f157f1e","pick":"wk_96c8ddfb0543","reason":"Beneath can mean lower in rank.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"3c97c4e8320c5f66","sense":"en:benediction|noun|0074aae7","pick":"wk_e9159d1364f4","reason":"Benediction is an invocation for divine help or blessing.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7a0a53f53ab1fbf6","sense":"en:benediction|noun|145efafe","pick":"wn_01040646-n","reason":"Consecration is the act of setting something apart for God.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"96472e5fac150d3b","sense":"en:benediction|noun|7471d734","pick":"wk_24516bfb07c4","reason":"Consecration is the ceremony used to institute an abbot.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"45521510acd016db","sense":"en:benefaction|noun|5c7e18ba","pick":"wk_8fd7f0cde436","reason":"Benefaction is an act of charity or almsgiving.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c8c9854bc1111deb","sense":"en:benefactor|noun|baab9280","pick":"wk_39f99e4eaa2b","reason":"Beneficence is the practice of doing good deeds.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"191b8cc895fd0a7d","sense":"en:beneficence|noun|90678b08","pick":"wk_ae3a29a9bb69","reason":"Beneficence is charitable behavior.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0662e239a63ce719","sense":"en:beneficence|noun|c584b63c","pick":"wk_da9cd3d58107","reason":"Beneficence implies a duty or obligation to act for others.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9ffe17d7bfbea519","sense":"en:benefice|noun|02fa7c7f","pick":"wk_09cea0fb96e1","reason":"A benefice is a reward for services rendered.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"55e5498ab8a72eff","sense":"en:beneficiary|noun|1966e4cb","pick":"wn_13360498-n","reason":"A beneficiary is one who benefits from a trust.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e73009f31bf24163","sense":"en:beneficiary|noun|9ae0a313","pick":"wk_85c029c4be51","reason":"A beneficiary is the person who receives an insurance payout.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ec0e80f987e92089","sense":"en:beneficiate|verb|1d165ac4","pick":null,"reason":"None of the candidates match the metallurgical meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"57a1b0bcde6323a6","sense":"en:benefit from|verb|2aa7e8d1","pick":"wk_b8daf8833766","reason":"To benefit from is to reap rewards.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e4f5ab2d0b7d5084","sense":"en:benefit of the doubt|noun|cb067a53","pick":"wk_6e3188ab8a5f","reason":"The benefit of the doubt involves trust and hope.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"688740934ac425b5","sense":"en:beseech|verb|f394ed94","pick":"wk_0a4760572b97","reason":"Implore is a direct synonym for beseech.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0f589f835744674f","sense":"en:beseem|verb|3fa6aee3","pick":"wk_7ba947d299dd","reason":"Seem is a direct synonym for beseem.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"67da352d42413770","sense":"en:beset|verb|1b9e3cd7","pick":"wk_bcdc95dd0643","reason":"Block is a synonym for beset in the sense of obstructing.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a10bcab89375b4e4","sense":"en:beset|verb|469e7408","pick":"wk_fced3f9f5302","reason":"Bestow is a synonym for give or present.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1737251ca4fe63bd","sense":"en:beset|verb|653551e9","pick":"wk_0dc36bbf2f22","reason":"Suit is a synonym for accord or go well with.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f77635fe25e506cd","sense":"en:beset|verb|7fef5b56","pick":"wk_9dccda471113","reason":"Befit is a synonym for being appropriate.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bc3f4fbcf1e52e14","sense":"en:beset|verb|8f5094b4","pick":"wk_45e427ddebde","reason":"Trust is the object placed on someone.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bf4b8aa3a045fadf","sense":"en:beset|verb|a4904525","pick":"wk_36d2aa80a8ef","reason":"Spend is a synonym for expend.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"039b8461e2612b50","sense":"en:beset|verb|d244a51e","pick":"wk_109957dffe73","reason":"Surround is a synonym for beset.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f70f6b319d60f8a3","sense":"en:beset|verb|e8925166","pick":"wk_6a839452d47d","reason":"Trouble is a synonym for negatively affect.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8e39a8644950dd13","sense":"en:beset|verb|ec6a7202","pick":"wk_4f6b2228efaa","reason":"Trap is a synonym for ensnare or entrap.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c9d6ff646f0e4a6b","sense":"en:beset|verb|eea16fc4","pick":"wk_c9e700b4920d","reason":"Arrange is a synonym for set in order.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"59d72867fdc312ca","sense":"en:beset|verb|efe43c5a","pick":"wk_bf6d7b715626","reason":"Besiege is a synonym for surrounding to compel surrender.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b079c1a11b744246","sense":"en:besides|prep|5eab7f73","pick":"wk_868cdb540e81","reason":"Next to is a synonym for beside.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0c120c24c4f3889f","sense":"en:beside|prep|4b8fd872","pick":"nel_634","reason":"Next to is a synonym for beside.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2e06c4542855223c","sense":"en:besiege|verb|f4c70fa9","pick":"wk_e25624f4cf0b","reason":"Demand is a synonym for besiege with requests.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"89e67157c142df33","sense":"en:besom|noun|ba9653ba","pick":"wk_de6a2ada877e","reason":"Scold is a synonym for a troublesome woman.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ec964876e9bc8eae","sense":"en:bespoke|noun|39bae894","pick":null,"reason":"No candidate matches custom-made clothes.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7a87a782afec98b0","sense":"en:best friend|noun|11ea1ba2","pick":"wk_07615b368cd1","reason":"Thing is a general term for an object.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"82b5f9ab50c510fb","sense":"en:best friend|noun|a9461b75","pick":"wk_c2efb5d32784","reason":"Friend is the definition of the term.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5c80c8096d683a76","sense":"en:best man|noun|19b093bf","pick":null,"reason":"None of the candidates match the meaning of best man.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0c3caea2406a2a50","sense":"en:bestiality|noun|10bc750e","pick":null,"reason":"None of the candidates match the meaning of a beast's trait.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9066387a179d198e","sense":"en:bestiality|noun|22727d08","pick":null,"reason":"None of the candidates match the meaning of an abstract entity.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8045c2b43d7c2f0b","sense":"en:bestiality|noun|527dae7f","pick":"wk_73de811a194d","reason":"Both refer to natural or inherent animal-like behavior.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0cb8c695a411e9ee","sense":"en:bestiality|noun|b104ce32","pick":null,"reason":"None of the candidates match the meaning of lower animal status.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f43d46ae598a9455","sense":"en:bestiality|noun|cd32ecde","pick":"wk_45e0dbbabb49","reason":"Both refer to the nature of an animal.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c9dcbc168700a462","sense":"en:bestiary|noun|40ee2dd7","pick":null,"reason":"None of the candidates match the meaning of a monster guidebook.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f3f38f66ac143c4e","sense":"en:bestie|noun|0148d430","pick":"wk_0f7dc9e622d2","reason":"Both refer to an especially close and trusted friend.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"444b5e2ab9165000","sense":"en:bestow|verb|0473a731","pick":"wk_916f5bb1254e","reason":"Both refer to the act of placing something somewhere.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7b23977eae55c479","sense":"en:bestow|verb|55f602e5","pick":"wk_bc0a367d0af4","reason":"Both refer to the act of conducting oneself.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"66dc621278c52ae4","sense":"en:bestow|verb|715f6966","pick":"wk_ecd41190c05c","reason":"Both refer to the act of utilizing or employing something.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bfd67bcbcb81b4d9","sense":"en:bestow|verb|829a08a7","pick":"wk_36d2aa80a8ef","reason":"Both refer to the act of paying out or spending money.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e04ac1b1a4fe5314","sense":"en:bestow|verb|d5d9f1b7","pick":"wk_c1a358444ca9","reason":"Both refer to the act of giving someone away in marriage.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"844cf617ea32e4ab","sense":"en:bestrew|verb|a5c41091","pick":null,"reason":"None of the candidates match the meaning of scattering about.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"64fa6e17a93733ca","sense":"en:bestride|verb|01ca59fa","pick":"wk_0bcf84a2ac84","reason":"Both refer to the act of governing or controlling.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c34494a310167f7b","sense":"en:best|noun|72462a34","pick":null,"reason":"None of the candidates match the meaning of supreme effort.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"52c0590a9a3af8d7","sense":"en:beta carotene|noun|abf1c3a9","pick":"wk_4d69a3fcece5","reason":"Both refer to vitamin A or its precursors.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"77a1a26d5c350de6","sense":"en:betaine|noun|54da98cb","pick":null,"reason":"None of the candidates match the chemical definition of betaine.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ff57ae3f3342d6bf","sense":"en:betaine|noun|7f2f9117","pick":null,"reason":"None of the candidates match the chemical derivative definition.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"932fee0f2e85cac6","sense":"en:betake|verb|8f054dcd","pick":"wk_8686936d73fc","reason":"Both refer to having recourse to an action.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5cbf4e2f1c848f97","sense":"en:beta|adj|2912632e","pick":null,"reason":"None of the candidates match the chemical position meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"33ee093250030101","sense":"en:beta|adj|3d3ad30a","pick":"wk_f84770c47f86","reason":"Both refer to being second in order.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"4982c56f36089eb4","sense":"en:beta|adj|9b2324a1","pick":"wk_501fc8aa40c4","reason":"Both refer to an initial or introductory stage.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cf21730f333926c2","sense":"en:beta|noun|1b50b73f","pick":null,"reason":"None of the candidates match the meaning of unused development content.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"60a8b963131a3e93","sense":"en:beta|noun|3178a043","pick":null,"reason":"No candidate matches the definition of a beta particle.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"211fa1d85030f491","sense":"en:beta|noun|6131fa56","pick":"wk_f1f6ecd19e09","reason":"Both refer to an academic grade or score.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c4e51986388ea2b5","sense":"en:beta|noun|6ae0a056","pick":null,"reason":"None of the candidates match the software testing phase.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f293d72d06fac27e","sense":"en:beta|noun|7533cee5","pick":null,"reason":"None of the candidates match the propeller control setting.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f6405778897d286d","sense":"en:beta|noun|9e93a5b7","pick":"wk_66c7edabe3ea","reason":"Both refer to a specific revision of software.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bd9bfd06b126245b","sense":"en:beta|noun|a4097f99","pick":null,"reason":"None of the candidates match the financial sensitivity metric.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"84315fc085c90f1f","sense":"en:beta|noun|c270fc32","pick":"wn_05154676-n","reason":"Both refer to a source of aid or information.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"caf9b7eca261698d","sense":"en:beta|noun|f4ad5080","pick":null,"reason":"None of the candidates match the fictional gender role.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"df5979667f2ded7b","sense":"en:beth|noun|3663ea93","pick":null,"reason":"None of the candidates match the second letter of the Syriac alphabet.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"02d87b57c1d19f58","sense":"en:beth|noun|81f15c67","pick":"wk_042df84bc219","reason":"Both refer to the second letter of the Aramaic/Hebrew alphabet.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"badbf4cc0a198e2d","sense":"en:betide|verb|c4bcb1ea","pick":"wk_1e0c69ce1a8d","reason":"Both mean to happen or befall.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"985499cad1011ce8","sense":"en:betony|noun|455194ae","pick":"wk_6e0b22100550","reason":"Both refer to the genus Stachys.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"3ff4076ed858c169","sense":"en:betony|noun|b79da8f8","pick":null,"reason":"None of the candidates match the genus Pedicularis.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2964457e23d07cf2","sense":"en:betray|verb|1a44ffe1","pick":"wk_99280d055b4b","reason":"Both mean to deceive or lead into error.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d09ca803bd51b6e0","sense":"en:betray|verb|244974c6","pick":"wk_812400b07125","reason":"Both refer to violating confidence by disclosing a secret.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5510e182dd4c9d7a","sense":"en:betroth|verb|942aef66","pick":"wk_5da0bef081b7","reason":"Both refer to pledging or binding oneself to a cause.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}

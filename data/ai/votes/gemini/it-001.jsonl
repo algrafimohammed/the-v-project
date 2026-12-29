@@ -35804,3 +35804,223 @@
 {"key":"f004cf7b36c36cde","sense":"it:borghigiano|adj|0ad9bf52","pick":"wk_4f080bcdd8c1","reason":"Both describe relational adjectives.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
 {"key":"567041b7f8086902","sense":"it:borghigiano|noun|7de93333","pick":"wk_38ca2219a5f1","reason":"Both refer to a villager.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
 {"key":"dcddd4cb13dbdeec","sense":"it:borghigiano|noun|d25bb7fa","pick":null,"reason":"No candidate matches an inhabitant of Borghi.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5351758e5d838938","sense":"it:autosostentamento|noun|3045ba59","pick":null,"reason":"No candidate matches self-support meaning.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"12eb1e406fd0e778","sense":"it:autospanditrice|noun|82e24e32","pick":null,"reason":"No candidate matches a self-propelled bitumen spreader.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"bde9256092e58602","sense":"it:autospazzatrice|noun|f2969ee1","pick":null,"reason":"No candidate corresponds to a street-cleaning vehicle.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ba09082aeab6c1ae","sense":"it:bamba|noun|8f6314ac","pick":"nel_336","reason":"Doll matches bamba.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e25a749a46f11273","sense":"it:bamba|noun|ba38f219","pick":"wk_936bfdb5bb52","reason":"Fool matches naive person or fool.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c5a340737c16e4b3","sense":"it:bamba|noun|eef56b51","pick":"wk_d5ce17eb8278","reason":"Cocaine matches bamba.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ed0212b3defb4882","sense":"it:bambinaio|noun|a1d3c127","pick":"wk_cb311d7815b6","reason":"Manny matches a male nanny.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"faee067f2607b726","sense":"it:bambinata|noun|1a630720","pick":"wn_04928760-n","reason":"Childishness matches bambinata.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ded97003198bb45c","sense":"it:bambinello|noun|ad17da0b","pick":"wk_69af90d66f79","reason":"Nativity matches baby Jesus.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a9bf4502a0a16a3c","sense":"it:bambinizzazione|noun|fc5d2b62","pick":null,"reason":"No candidate matches bambinizzazione.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"cb6b74d346868d76","sense":"it:bambocciaio|noun|bb999e6d","pick":null,"reason":"No candidate matches making or selling dummies.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ba8dec244bfee776","sense":"it:bamboccione|noun|8607a59b","pick":null,"reason":"No candidate matches a bachelor living with parents.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2831b25edd3fe61e","sense":"it:bamboleggiamento|noun|aa4d95ae","pick":null,"reason":"No candidate matches bamboleggiamento.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b06518c91975454b","sense":"it:bamboleggiare|verb|b5a66950","pick":"wk_8a5c1c274d6d","reason":"Twiddle matches playing around or fidgeting.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5bc89084c415e2bb","sense":"it:bambolona|noun|974da523","pick":"wn_09849012-n","reason":"Belle matches a beautiful and showy woman.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c6a35e0284e11faa","sense":"it:bambolotto|noun|931cb038","pick":"wk_5480bda02156","reason":"Baby face matches chubby baby.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"94c063b4af20e645","sense":"it:bambolo|noun|e41c11e5","pick":"wk_c6aaaa8a5402","reason":"Chick matches young attractive person/woman contextually.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b6dcef04bd745826","sense":"it:bambo|adj|a3999669","pick":"wk_d9a14909659f","reason":"Naive matches bambo.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5ea28bf93d6f4d4a","sense":"it:bambo|noun|0e93069c","pick":"wk_aa367fdcad7e","reason":"Child matches bambo.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"009b4f5240255dd9","sense":"it:bambo|noun|911294a1","pick":"wk_efe6af3cc152","reason":"Gosling matches foolish and naive young person.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"68bea66ad145f3a3","sense":"it:Macedonia|name|e57f8b4a","pick":null,"reason":"The item refers to a former Yugoslav republic, not the Greek region.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f9dd5aba1c1eb77d","sense":"it:Nogarole|name|355e0e7c","pick":null,"reason":"None of the candidates are surnames transferred from place names.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"19f2188782796106","sense":"it:articolessa|noun|aa10ec1a","pick":null,"reason":"None of the candidates mean a long and boring article.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"00942c297e157a44","sense":"it:autoricaricabile|adj|c2e3fe49","pick":"wk_e0e57ada11fd","reason":"Rechargeable means able to be recharged.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d39adcb942384bb8","sense":"it:autoridurre|verb|3e4ebee0","pick":null,"reason":"None of the candidates match the specific protest meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"dcacd6b9a1b5b4ed","sense":"it:autoriduzione|noun|c98c1feb","pick":null,"reason":"None of the candidates match the meaning of price reduction.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f5292d4ffd5750cf","sense":"it:autoriferimento|noun|bdb0e4c6","pick":"wk_33960615ba8d","reason":"Self-reference is the core of the self-reference effect.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"720d4f7065abf73c","sense":"it:autoriforma|noun|2191591d","pick":"wn_00261405-n","reason":"Self-reform is the improvement of one's own behavior.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"45ee0d8d0b48c57f","sense":"it:autorifornimento|noun|fbea7c8d","pick":"wk_bfc1f692f806","reason":"Self-service is the practice of serving oneself.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9dcc832dfe8cf113","sense":"it:autorimessa|noun|8d0ddfc4","pick":"wk_4f4d2ee3b8bb","reason":"A body shop is a workshop for car body repairs.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1d6385b5cae1b652","sense":"it:autoriparazione|noun|0524c716","pick":"wk_f864f4854eab","reason":"A mechanic is someone who repairs motor vehicles.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"67acf34000ee251c","sense":"it:autoritario|noun|3499cbc1","pick":"wk_1c2d7228ae49","reason":"An authoritarian is one who commands absolute obedience.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"13189563cd319bf2","sense":"it:autorizzare|verb|f8108694","pick":"wk_187d0a8cf612","reason":"To authorize can mean to justify or legitimate.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"87c08df7447510be","sense":"it:autorizzatorio|noun|2abb6437","pick":"wk_1899f7920b37","reason":"Authorization is the state of being authorized.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c06beadfd4178361","sense":"it:autoroulotte|noun|8d8f82d7","pick":"wk_4c4e8fb74b4e","reason":"A caravan is a vehicle used as a dwelling.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"35cedff986384e97","sense":"it:autoschediastico|adj|7b22e0ee","pick":"wk_98c30f783278","reason":"Impromptu means without prior preparation.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"88abef66348adac3","sense":"it:autoscioglimento|noun|1acef169","pick":"wk_dd4498723cb6","reason":"Dissolution is the termination of an organized body.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2120e97ddf65933a","sense":"it:autosospendersi|verb|a90cc091","pick":"wk_7a5661352cbe","reason":"To step down is to resign from a position.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2eda21c268316ec5","sense":"it:autosostenibile|adj|04c5830c","pick":"wk_14807ea98513","reason":"Feasible means that can be done.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d742ba7d606f27d0","sense":"it:autosostenibilità|noun|b1f6c1f6","pick":null,"reason":"None of the candidates match the financial self-sufficiency meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5774ed1e672b5939","sense":"it:banalissimo|adj|40634ee3","pick":"wk_4ac1b8a1c6d8","reason":"Refers to the superlative degree of the word.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8befad499f660390","sense":"it:banalissimo|adj|da89a85d","pick":null,"reason":"No candidate matches the superlative of ordinary.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b056748a02e3c84b","sense":"it:bancale|noun|0dc75f59","pick":"wk_48950d5e112d","reason":"A long bench with a back.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"baf2ffc6e8f08a27","sense":"it:borgognona|noun|53ee8e7c","pick":null,"reason":"No candidate matches a burgundy-style wine bottle.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"29767dce49a4fe01","sense":"it:boriarsi|verb|147b9ada","pick":"wk_2575b35fde85","reason":"To brag or boast.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"42f2e15580b4ec73","sense":"it:borlengo|noun|f45865d2","pick":null,"reason":"No exact Modena crepe candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"279b4828f08d41db","sense":"it:borlonaio|noun|1005f5d9","pick":null,"reason":"No candidate matches a worker who shells seeds.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7b76b5569da01e95","sense":"it:bormidese|noun|60b1bb11","pick":null,"reason":"No candidate is an inhabitant of Bormida.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2ef415213af94aa0","sense":"it:bormino|noun|e73fb3aa","pick":null,"reason":"No candidate is an inhabitant of Bormio.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"919afba3eb4f4c88","sense":"it:borraggio|noun|06cc62e5","pick":null,"reason":"No candidate matches wad used in tamping.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b44b128b09cc33f8","sense":"it:borro|noun|aa1ef3c9","pick":null,"reason":"No candidate matches a large collection ditch.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"717e3a638548cd49","sense":"it:borro|noun|cc34e9ff","pick":null,"reason":"No candidate matches a sloping canal from water erosion.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e6221d8d105a9790","sense":"it:borsa nera|noun|d3a92e04","pick":"wk_f41898e3317d","reason":"Black market.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"af9be7ad6fa1ba9c","sense":"it:borsanera|noun|d3a92e04","pick":"wk_f41898e3317d","reason":"Black market.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4543f7c651dc2898","sense":"it:borsanese|noun|836b7448","pick":null,"reason":"No candidate is an inhabitant of Borsano.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0bf33f7fd084be27","sense":"it:borsata|noun|8468f942","pick":null,"reason":"No candidate matches a blow with a handbag.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4b45c1d1820f230a","sense":"it:borsettiere|noun|03fd128e","pick":null,"reason":"No candidate matches handbag maker or seller.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3bc1dde7a06f1e54","sense":"it:boschereccio|adj|24b1ec2c","pick":"wn_01951197-a","reason":"Lacking refinement or finesse.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"dc78a1447b254cfc","sense":"it:boscimana|noun|52f177a3","pick":null,"reason":"No matching candidate for Bushwoman.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"7b5d55bb34b68586","sense":"it:boscosità|noun|53c38a2e","pick":null,"reason":"No candidate matches woodland density.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3760b7dd4b77ff47","sense":"it:botticelliano|adj|aea8fadf","pick":null,"reason":"No candidate matches the Botticelli-related adjective.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"162615fca07c313f","sense":"it:bottigliaio|noun|228319ca","pick":null,"reason":"No candidate specifies a worker making glass bottles.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"bb0ea608e9b66e21","sense":"it:bottiglietta|noun|f511eb13","pick":"wk_36b547810fdb","reason":"Vial matches small tube-shaped bottle.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e25c3ac88eb45ad4","sense":"it:bottinaggio|noun|d844607b","pick":null,"reason":"No candidate means gathering nectar or pollen.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d7470aa9f80859a1","sense":"it:bottinare|verb|f457dfcf","pick":"wk_2cebaffd3443","reason":"Plunder matches sack or plunder.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8738308352f62afc","sense":"it:bottinatura|noun|ecf7a965","pick":null,"reason":"No candidate means gathering nectar.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2209c5395f53dd72","sense":"it:bottoni|noun|4fe971fe","pick":null,"reason":"No candidate specifically matches button-shaped stuffed pasta.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3f92522c54d3592c","sense":"it:bovina|noun|14772dec","pick":null,"reason":"No candidate matches female bovine.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"146c2b0783e8d5e2","sense":"it:bovina|noun|75135aeb","pick":"wk_69860c27d245","reason":"Flop matches cow dung.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"97cd8c5a56094582","sense":"it:bovinicoltura|noun|aac6b454","pick":null,"reason":"No candidate matches cattle farming.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b20cec0108630efc","sense":"it:bovista gigantea|noun|a61d5576","pick":null,"reason":"No candidate matches giant puffball mushroom.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0cf7bdba2e0b6f1a","sense":"it:bovo|noun|e9d62cf7","pick":null,"reason":"No candidate matches small merchant sailing ship.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3782103b93692244","sense":"it:boyscout|noun|37d2b489","pick":"wn_09871681-n","reason":"Boy Scout matches boy scout.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"50ee8d7e369a26ab","sense":"it:bozzacchione|noun|766f8e9a","pick":null,"reason":"No candidate matches leaf curl in fruit.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8ab267fb042c0ee8","sense":"it:bozzato|noun|930a4bac","pick":"wn_02747541-n","reason":"Ashlar matches rectangular hewn stone block.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"98b0f40c2105c137","sense":"it:bozzettistica|noun|9b82ea7e","pick":"wn_07203016-n","reason":"Sketch matches brief literary description.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"71b5eda83be8f0c0","sense":"it:bozzolaio|noun|b239e245","pick":null,"reason":"No candidate matches seller of silkworm cocoons.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1a8be6a2e7cee203","sense":"it:bozzoloso|adj|d9ada706","pick":"wk_f069c0ef04bf","reason":"Lumpy matches knotty and lumpy.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"25672fa995c3fb5b","sense":"it:bozzolo|noun|60f819d4","pick":null,"reason":"No candidate matches portion of grain for miller.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d953d3bee3f026de","sense":"it:bracare|verb|6dac8746","pick":"wk_38c2739d5516","reason":"Pry matches being nosy and snooping.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a57ceaf740ca681d","sense":"it:bracciantale|adj|1c76dee9","pick":"wk_bf6d80c96f70","reason":"Agricultural means of or pertaining to agriculture.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2197c27dca9c96c7","sense":"it:bracciare|verb|df977960","pick":null,"reason":"None of the brace verbs match yard or spar.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"476e5ed83602862d","sense":"it:bracciere|noun|ffc1eaf6","pick":null,"reason":"No candidate corresponds to this gentleman's arm-holding role.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c3447506ede4acef","sense":"it:braccino corto|noun|e7dc9333","pick":"wk_f96e7294452a","reason":"Stinginess matches the quality of being tight-fisted.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2a862a24e9ce685a","sense":"it:brachetto|noun|5e476730","pick":null,"reason":"No candidate matches sparkling sweet red wine.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8ede894629918a0a","sense":"it:brachetto|noun|c6e0b3bd","pick":null,"reason":"No candidate matches this specific grape variety.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b4564729ffef7b58","sense":"it:brachico|adj|b0214468","pick":"wk_0da0e4b9661a","reason":"Brachial means pertaining or belonging to the arm.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"24d273b4a544df3e","sense":"it:brachigalba|noun|7a6b7d12","pick":"wn_01843065-n","reason":"Jacamar matches the bird of the genus Brachygalba.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1ab124780bcf13d9","sense":"it:braciaio|noun|5b2e77e5","pick":null,"reason":"No candidate matches a vessel for cold embers.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"01b58fe43ddbb2ee","sense":"it:bracino|noun|ca25f7b4","pick":null,"reason":"Barbecue does not match the charcoal pit tender.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3f22f13a43a1ef13","sense":"it:braciola|noun|4a58c150","pick":null,"reason":"None of the candidates mean an accidental razor cut.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b4f15208b46cd352","sense":"it:bragagna|noun|addbbc45","pick":"wk_242b01b86ce7","reason":"Fishing net matches a type of fishing net.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3da2e800d90348a5","sense":"it:bragagna|noun|b391ae46","pick":"wk_1ddc18d59be8","reason":"Fishing boat matches a type of fishing boat.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"a7b821ae84574d47","sense":"it:bragozzo|noun|a0270025","pick":"wk_1ddc18d59be8","reason":"Fishing boat matches small fishing boat.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fe24cc9e6e67c041","sense":"it:braida|noun|8cb3bf22","pick":"wk_5dbef72ade96","reason":"Lawn matches grass-covered ground near a town.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"efad73e3f68e935c","sense":"it:braidense|adj|ae3ffedd","pick":null,"reason":"None of the candidates relate to Bra in Piedmont.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b820df483f9ce5f5","sense":"it:braidense|noun|967d683a","pick":"wk_b3a477e66f12","reason":"Milanese matches inhabitant of Milan.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9181612380dfae2e","sense":"it:braidense|noun|dc78dfec","pick":null,"reason":"None of the candidates mean native of Bra.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fbf711848d0f2980","sense":"it:braidese|noun|00086fc7","pick":null,"reason":"None of the candidates relate to Bra.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"9d633a56b6ab9acd","sense":"it:brainrot|noun|44f91f70","pick":"wk_b82f2416eb57","reason":"Brain rot matches the exact Italian borrowing.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"b2279731992ee1c3","sense":"it:bramabile|adj|7bbce2c3","pick":"wn_00732960-a","reason":"Both mean desirable or covetable.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0d4540cc3c80c594","sense":"it:bramata|noun|a71edc81","pick":"wk_d5cc816bb7cc","reason":"Bramata is coarsely ground cornflour.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"02a788ca2dd6e483","sense":"it:brambilla|noun|1ce5c72b","pick":"wk_5365f2425123","reason":"Typification of a middle-class person.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d789ef4e0e85402f","sense":"it:brambillismo|noun|7a794c4e","pick":null,"reason":"No political views of Michela Vittoria Brambilla.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6ceb547ae2c5bc6a","sense":"it:brancardo|noun|126ead9b","pick":null,"reason":"No car door sill candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fa59d83797ae4428","sense":"it:brancicare|verb|6858f6ad","pick":"wk_979ce411d18e","reason":"To grope or paw.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ec68924a1a31edb0","sense":"it:brancicare|verb|ae410e69","pick":"wk_13c857487691","reason":"To grope or fumble.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1bd155a92df7e16a","sense":"it:brandeggiare|verb|d810f151","pick":"wk_622a8916f3de","reason":"To aim a weapon.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0cbdf1669020b339","sense":"it:brandeggio|noun|01127630","pick":null,"reason":"Swiveling does not match sexual swinging.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"697b5b0d3a529988","sense":"it:brandeggio|noun|a7289ad0","pick":"wk_2f06c230fc47","reason":"Horizontal and vertical rotation mount.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f9ae7c1f500d88ba","sense":"it:brandeggio|noun|d5bfee4c","pick":"wn_03219732-n","reason":"A camera dolly/support.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"8db47256e32da3c0","sense":"it:brando|noun|b9d9bd5c","pick":null,"reason":"Branle French dance not in candidates.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"ba4d0b334c16ae2c","sense":"it:brand|noun|13eda08a","pick":"wk_9e565140536f","reason":"A product brand symbol.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"577d222543593a97","sense":"it:brasatura|noun|06d8effe","pick":null,"reason":"Braising preparation not matched.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"d73651e5135d4e9d","sense":"it:brasca|noun|05d1ce01","pick":"wk_2450dea1b3bb","reason":"Cabbage plant.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"af1c9e6beea4750e","sense":"it:brasciola|noun|a1203651","pick":"wk_eb664a636693","reason":"Roulade of meat.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"45d1314566561f91","sense":"it:brasilio|noun|fb88f475","pick":null,"reason":"Red-tinted leather not matched.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"c5524d8ac22a837a","sense":"it:brassaggio|noun|5d893f0d","pick":"wn_00915140-n","reason":"Process of brewing beer.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"64cb2b0852a45add","sense":"it:bratteola|noun|20b7b01d","pick":"wk_e71f1b3c4a1e","reason":"A small bract on a flower.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"0b794fb8a0ea96e0","sense":"it:brav'uomo|noun|01b3854b","pick":"wd_Q749212","reason":"A good man/gentleman.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"18b394ef8b4cedde","sense":"it:braveria|noun|685756f1","pick":"wn_04838510-n","reason":"Audacity matches boldness and effrontery.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"22da29049cf1d09f","sense":"it:bravissimo|intj|d5f03780","pick":"wk_f633642721ee","reason":"Bravissimo means well done.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4f21f66501b1a411","sense":"it:brecciaio|noun|d2dd3a41","pick":null,"reason":"No exact candidate meaning found.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"210ab4439c288f2b","sense":"it:brecciato|adj|c7b8e3f8","pick":null,"reason":"No matching candidate found.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"93390d1a39d56d4c","sense":"it:brecciolino|noun|01853f28","pick":"wk_6004ea672497","reason":"Gravel used for roads matches brecciolino.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"2ab9e9b313e95ba6","sense":"it:bregnanese|noun|8a88cfa6","pick":null,"reason":"No Bregnano inhabitant candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"26ce906f5083bb2a","sense":"it:brelocco|noun|c1dd9a57","pick":"wk_9275b2a43dec","reason":"Head-turner matches eye-catching jewel.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"00c5825e0f8470c5","sense":"it:brendolano|noun|15000804","pick":null,"reason":"No Brendola inhabitant candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"af907ee312e57cd9","sense":"it:brenta|noun|197c4509","pick":"wk_61a817a03f73","reason":"Keg matches brenta.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"fdb770bf9bf40a01","sense":"it:bresciano|noun|4cdc95c9","pick":null,"reason":"No Brescia inhabitant candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6b61426e331bf35d","sense":"it:bretellaio|noun|ec9e3c66","pick":"wk_83e71975eec5","reason":"Brace matches suspenders.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"aec5eacb7f7b6b27","sense":"it:bretellina|noun|3001d4c2","pick":"wk_ba3f86caac71","reason":"Shoulder strap matches bretellina.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"5d9adb1a45db906b","sense":"it:bretto|adj|0f7aa57b","pick":"wk_a94ec0ffa1b7","reason":"Arid matches sterile soil.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"3f788826abacf2ec","sense":"it:bretto|adj|f567f215","pick":"wk_3f90ef606346","reason":"Miserable matches bretto.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"6b74ee9f9fd25ae9","sense":"it:breva|noun|f301739a","pick":null,"reason":"No matching wind candidate.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"90570fcd89a6c48d","sense":"it:brevettato|adj|4331350f","pick":"wn_02294777-a","reason":"Standard matches tried and true.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"1201a687c17f2291","sense":"it:brevettato|adj|82cf93b6","pick":"wn_01109914-a","reason":"Proprietary matches patented.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"f5617a0a27ef2070","sense":"it:brevettuale|adj|6612af2e","pick":null,"reason":"Patent adjective meaning doesn't match.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"e7ba156472a4ca9f","sense":"it:breve|adv|cc56ed1a","pick":"wk_397058508128","reason":"Briefly matches breve.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"4a55fb18d13b2b3f","sense":"it:breznevismo|noun|c551ac81","pick":null,"reason":"Dissent does not match political doctrines.","model":"gemini-flash-lite-latest","date":"2026-12-28"}
+{"key":"83dc015fd34bdba3","sense":"it:bosega|noun|724bfd5f","pick":"wk_68c327fdc7ad","reason":"Bosega is a specific type of grey mullet.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cfa1cf9cd2a491b1","sense":"it:bosniaco-erzegovino|adj|bdcc4579","pick":"wk_091e86946048","reason":"Bosniaco-erzegovino means Bosnian.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"74b34d76b42834ae","sense":"it:bosniaco-erzegovino|noun|d300c0de","pick":"wk_604fa7be152d","reason":"Bosniak is the term for a native or inhabitant of Bosnia.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"26d5063285f90820","sense":"it:bosniaco|noun|6084e5d1","pick":"wk_ff431a09757e","reason":"Bosnian is the name of the language.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2ad581e58680bc97","sense":"it:bosone di gauge|noun|3eb0cd1f","pick":"wk_292699f7ea7d","reason":"Gauge boson is a synonym for vector boson.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7364b2b1a267ed9d","sense":"it:bostoniano|noun|35684372","pick":null,"reason":"No candidate represents a native of Boston.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cd29bb928b448161","sense":"it:boswellia|noun|8f8f773f","pick":"wd_Q34740","reason":"Boswellia is a taxonomic genus.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"78a891d7256ed46d","sense":"it:botolo|noun|564d1c29","pick":null,"reason":"None of the candidates refer to a small dog.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bee6cb5225546a2a","sense":"it:botro|noun|524f1f61","pick":"wk_afaaed7ff3f2","reason":"A botro is a hollow or cavity in the ground.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"20b1968cd6f67d95","sense":"it:botro|noun|9b9bd63b","pick":"wk_08d2d9e20912","reason":"A botro can be a ditch or trench.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7828428d536d6d1f","sense":"it:botta segreta|noun|6f4f7fae","pick":null,"reason":"No candidate matches the meaning of a secret attack.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"61bc82fa35e5ad2c","sense":"it:bottaccione|noun|e5da9d12","pick":"wk_f8d38f5874a6","reason":"A reservoir is a lake held by a dam.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0dcedabd492aa872","sense":"it:bottaia|noun|b17e24e1","pick":"wk_30e977fdd3cc","reason":"A bottaia is a cellar for storing wine.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1538cc3b5bccaea6","sense":"it:bottame|noun|a141b405","pick":"wk_8a5a034f4bba","reason":"Bottame refers to barrels or casks.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d84d8acd43b27a1b","sense":"it:bottarella|noun|a601b1ab","pick":"wk_2578acbc7590","reason":"Bottarella is a colloquial term for a quickie.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8acb26b75f1088d6","sense":"it:bottazzo|noun|c4aaaaf0","pick":"wd_Q731988","reason":"A bottazzo is a part of a hull.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a4e6fd31281c2d51","sense":"it:botteghino|noun|cdf885a1","pick":"wk_f2016d8e4e2f","reason":"A botteghino is a kiosk or booth.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"2de9bc12fed2a3e5","sense":"it:botteguccia|noun|752b393c","pick":null,"reason":"No candidate matches the meaning of a small shop.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"fcf9b10d288126f0","sense":"it:botticella|noun|3c5d9726","pick":"wk_3dbdd4ef15d9","reason":"A botticella is a type of horse-drawn carriage.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ffe272c894895ca5","sense":"it:botticella|noun|55645677","pick":"wk_8a5a034f4bba","reason":"A botticella is a small barrel or cask.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"58788e6033f731ae","sense":"it:brianteo|noun|7fae3edc","pick":null,"reason":"No candidate matches the meaning of a native of Brianza.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"792f6de4f54d24b0","sense":"it:brianzolo|noun|7fae3edc","pick":null,"reason":"No candidate matches the meaning of a native of Brianza.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"1efe8339f3ab59fb","sense":"it:bricchetto|noun|265ff9ba","pick":"wk_1892a7088b7b","reason":"A jug is a type of pot or container.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"48bd78f1f567d094","sense":"it:briccola|noun|6725c853","pick":null,"reason":"None of the candidates describe a navigational pile.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8437d0b60077433e","sense":"it:bricconescamente|adv|1423e9ea","pick":"wn_00444484-r","reason":"Roguishly is the adverbial form of roguish.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"087f57fc65238a7e","sense":"it:bricoccola|noun|0af1d712","pick":"wk_e80f41001186","reason":"Apricot is the fruit.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f2085f3f1071a0a5","sense":"it:briffalda|noun|921f208a","pick":"wk_ae55e5032e78","reason":"Whore is a synonym for prostitute.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"659919f1f85efe97","sense":"it:brigadiere|noun|069d4d09","pick":"wk_1451a50dc6f2","reason":"Sergeant is a police rank equivalent to brigadiere.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bd05e930cbc4a7eb","sense":"it:brigasco|noun|3057db7a","pick":null,"reason":"No candidate matches the Brigasco dialect.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"fe17ac43bfa5e853","sense":"it:brigatismo|noun|fb6b2361","pick":"wk_edcef7d6d8ae","reason":"Terrorism is the general term for the concept.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"3cb94e4cacbea114","sense":"it:brigatista|noun|2ae29ae8","pick":"wd_Q12414919","reason":"Terrorist is the definition of a brigatista.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"360ff640dd07c10e","sense":"it:brighella|noun|2acf240e","pick":"wk_056f63dbcc84","reason":"Opportunist is a synonym for a cunning person.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f975d1e59c8e92ec","sense":"it:brigidino|noun|28d58a75","pick":"wk_2538a068ed6f","reason":"Wafer is a thin, flat biscuit.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9b9d1d24b92f1822","sense":"it:brillantare|verb|107ffda9","pick":"wk_746b96770e55","reason":"Facet is the action of cutting a gemstone.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"22f029cb2bdb02b7","sense":"it:brillantatura|noun|b7b5bb62","pick":"wn_04955160-n","reason":"Polish is the result of buffing.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"9c5885e6a26177a5","sense":"it:brillantissimo|adj|3d50afa4","pick":"wk_4ac1b8a1c6d8","reason":"Superlative is the grammatical degree.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0495441f775d8fe8","sense":"it:brillantissimo|adj|9a9981ad","pick":"wk_ad41091ee918","reason":"Splendid is a synonym for very bright.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8fb01c9a8708c71f","sense":"it:brillatoio|noun|abfc7f09","pick":null,"reason":"No candidate matches rice mill.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f4e038f56a9e7186","sense":"it:brillatoio|noun|c5ec1ed2","pick":"wk_8afd9c1b8e61","reason":"Decorticator is a machine for husking.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b56500f36dadae3e","sense":"it:brillatura|noun|30a92924","pick":"wn_04955160-n","reason":"Polish is the action of husking grain.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"6ed51f624b7646a5","sense":"it:brinare|verb|05976062","pick":"wk_7424c0047310","reason":"Both refer to covering something with frost.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"3a3afeb99db3b072","sense":"it:brinare|verb|6da24e49","pick":null,"reason":"None of the candidates match the meaning of being frosty.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b5efe0092f551e58","sense":"it:brindisino|noun|0be75668","pick":null,"reason":"None of the candidates match the dialect of Brindisi.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e8630d285a396438","sense":"it:brindisino|noun|668ee26e","pick":null,"reason":"None of the candidates match the meaning of a native of Brindisi.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a803cc79ff30a9cb","sense":"it:brisare|verb|2582e007","pick":null,"reason":"None of the candidates match the heraldic meaning of brisure.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ae42f2118f00755c","sense":"it:brisato|adj|d5fd2f78","pick":"wk_9bb4e7985d1d","reason":"Both refer to something that is not whole or is broken.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"979e1d2d2b6624bb","sense":"it:brisa|adv|42a42a50","pick":"wk_2842adf33170","reason":"Both refer to the meaning of at all or to any degree.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5a4315367b364462","sense":"it:brisa|noun|36d23a9d","pick":"wk_35b38e3cd1d9","reason":"Both refer to the edible mushroom Boletus edulis.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5ddb8f609e1deb98","sense":"it:briscolare|verb|64ebe87b","pick":"wk_3aeb2b711afc","reason":"Both refer to the act of hitting or slapping someone.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d43538b2507f1865","sense":"it:briscolone|noun|49e03fd5","pick":"wk_11bec42ab7dd","reason":"Both refer to a playing card of the trump suit.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ba20c9e341794191","sense":"it:briscolone|noun|e2990986","pick":null,"reason":"None of the candidates match the specific card game.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a05b5dbaf24d23c5","sense":"it:brissinese|noun|e8655187","pick":null,"reason":"None of the candidates match the meaning of a native of Bressanone.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d6695dcd8ef79626","sense":"it:britannico|adj|649df08a","pick":"wk_aaec282ef165","reason":"Both refer to something pertaining to England.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"3aea0f3d7f56448c","sense":"it:britanno|adj|649df08a","pick":"wk_aaec282ef165","reason":"Both refer to something pertaining to England.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ce4005a3790bc05f","sense":"it:brividio|noun|f8ec1cac","pick":null,"reason":"None of the candidates match the meaning of a shiver.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"a459be389b35c2a3","sense":"it:brocardo|noun|f76189a0","pick":"wk_bc72b752672f","reason":"Both refer to a concise expression of a general truth.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"ef0601fe3ff799ee","sense":"it:broccame|noun|c71e863e","pick":"wn_03523849-n","reason":"Both refer to nails used for hobnailing shoes.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"998924d0e0b94bde","sense":"it:brocchetta|noun|8bdc503e","pick":"wk_77bcd8fa52cd","reason":"Both refer to a small nail used for tacking.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"aa6dc87c2a7ce587","sense":"it:brocchiere|noun|63af1a14","pick":"wk_8cbdeb8875c4","reason":"Both refer to a buckler shield.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"bce1457a9eb49e42","sense":"it:brocciare|verb|6af04aec","pick":"wk_955c7566829e","reason":"Both refer to the act of prodding a horse.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5a9301519b7287e7","sense":"it:brocciare|verb|8bf36b85","pick":"wk_ce35f7a5a60c","reason":"Both mean to rouse or stir up.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"d51876b8a60a3945","sense":"it:brocciare|verb|a1cbc662","pick":null,"reason":"The candidates refer to discussion, not the mechanical tool.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"4d6efc680f4f2756","sense":"it:broccia|noun|630f1ece","pick":"wk_ebeeb3c741b5","reason":"The definition explicitly mentions broach as a synonym.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"8e48ab223e876845","sense":"it:brocciolo|noun|fe7a2ac2","pick":"wk_194ddd877d8c","reason":"The candidate is the correct species name.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"c42b1b3dca5329fc","sense":"it:broccio|noun|6388533c","pick":"wk_cb7e332643b7","reason":"Both refer to a spear-like weapon.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"b7c22dd1a1aa1862","sense":"it:broccolare|verb|5e651540","pick":"wk_522c6478eebb","reason":"Both mean to flirt or attempt to hook up.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"006a69e5406a9bdb","sense":"it:broccoletto|noun|3394d109","pick":null,"reason":"None of the candidates are diminutive forms of a vegetable.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"5fb4eb6be2ea2369","sense":"it:brochure|noun|32139ad1","pick":"wk_ea688a2a2953","reason":"Both refer to a booklet of informational matter.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"7b6ac1fa438d9d5a","sense":"it:brodetto|noun|4cf8b8a0","pick":"wk_620ffc9a8bf8","reason":"Both refer to a broth used as a base.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"db9245eb6293a54f","sense":"it:brodetto|noun|4d9076dc","pick":"wk_09b11ba6c855","reason":"Both refer to a type of fish stew.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"63d92e1f5119f6b9","sense":"it:brodino|noun|e95078c1","pick":"wk_bf4cdca09e15","reason":"Both refer to water used for washing dishes.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"6e90ea5396723775","sense":"it:brodoso|adj|a66eb5e5","pick":"wn_00756459-a","reason":"Both refer to being overly diluted or thin.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"6a693b4a23d4693e","sense":"it:broglio|noun|241b2807","pick":"wk_82699cc6b96a","reason":"Both refer to an act of deception or fraud.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"42785e9f3606a36b","sense":"it:broletto|noun|9eb83d05","pick":"wk_70c794bc65d8","reason":"Both refer to a town hall building.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0a6567a5b4d1dce9","sense":"it:bromoetano|noun|c0ce4cd6","pick":null,"reason":"The candidate is a different chemical compound.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"09eb589e6af3e509","sense":"it:bromuro di etile|noun|da1e7a15","pick":null,"reason":"The candidate is a different chemical compound.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f602eba6c85284a6","sense":"it:bromuro di metile|noun|8332e3c5","pick":"wk_a6486ef61209","reason":"Both refer to the same chemical compound.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"0b4ecc4b60782a13","sense":"it:broncio|adj|81fdccfc","pick":"wk_cf0d6aa3fe57","reason":"Both refer to being sulky.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"cd2ee9411390b674","sense":"it:broncolitico|noun|b0e4b187","pick":null,"reason":"None of the candidates match the broncholytic drug class.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"e125deb726c865f9","sense":"it:broncone|noun|4cdf2992","pick":"wk_d85ffcad82d3","reason":"Both refer to a branch or fork.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}

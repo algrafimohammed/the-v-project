@@ -693,3 +693,27 @@
 {"key":"559f3976317e32ab","from":"fa","text":"شهر هرات","lang":"ar","gloss":"مدينة هرات","model":"gemini-4-hydrogen","date":"2026-12-28","sig":"0d2c387d"}
 {"key":"559f3976317e32ab","from":"fa","text":"شهر هرات","lang":"en","gloss":"city of Herat","model":"gemini-4-hydrogen","date":"2026-12-28","sig":"0d2c387d"}
 {"key":"559f3976317e32ab","from":"fa","text":"شهر هرات","lang":"it","gloss":"città di Herat","model":"gemini-4-hydrogen","date":"2026-12-28","sig":"0d2c387d"}
+{"key":"651463adc1eafaf1","from":"fa","text":"چوب پوشش بام خانه","lang":"ar","gloss":"خشب تغطية سقف المنزل","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"651463adc1eafaf1","from":"fa","text":"چوب پوشش بام خانه","lang":"en","gloss":"roof timber of a house","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"651463adc1eafaf1","from":"fa","text":"چوب پوشش بام خانه","lang":"it","gloss":"legno per la copertura del tetto di una casa","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"c084566086aeb459","from":"fa","text":"شرف، رفعت، بزرگواری","lang":"ar","gloss":"شرف، رفعة، نبل","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"c084566086aeb459","from":"fa","text":"شرف، رفعت، بزرگواری","lang":"en","gloss":"honor, high rank, nobility","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"c084566086aeb459","from":"fa","text":"شرف، رفعت، بزرگواری","lang":"it","gloss":"onore, elevatezza, nobiltà d'animo","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"103e92a6bf2168ae","from":"fa","text":"حیله‌گر","lang":"ar","gloss":"مخادع، ماكر","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"103e92a6bf2168ae","from":"fa","text":"حیله‌گر","lang":"en","gloss":"crafty, cunning, deceitful","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"103e92a6bf2168ae","from":"fa","text":"حیله‌گر","lang":"it","gloss":"astuto, scaltro, ingannatore","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"2fa8a8257ae362e4","from":"fa","text":"حسابگر","lang":"ar","gloss":"حسابي، دقيق الحساب، محتسب","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"2fa8a8257ae362e4","from":"fa","text":"حسابگر","lang":"en","gloss":"calculating, shrewd","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"2fa8a8257ae362e4","from":"fa","text":"حسابگر","lang":"it","gloss":"calcolatore, accorto","model":"gemini-3.8-flash","date":"2026-12-28","sig":"320b35d0"}
+{"key":"cb457dcc4dd0d180","from":"fa","text":"سائس","lang":"ar","gloss":"سائس","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"cb457dcc4dd0d180","from":"fa","text":"سائس","lang":"en","gloss":"groom","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"cb457dcc4dd0d180","from":"fa","text":"سائس","lang":"it","gloss":"stalliere","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"f6e19d6960e6c414","from":"fa","text":"سیاست‌دان","lang":"ar","gloss":"سياسي","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"f6e19d6960e6c414","from":"fa","text":"سیاست‌دان","lang":"en","gloss":"politician","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"f6e19d6960e6c414","from":"fa","text":"سیاست‌دان","lang":"it","gloss":"politico","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"d98701dd2766c37f","from":"fa","text":"شکنبهٔ گوسفند","lang":"ar","gloss":"كرش الخروف","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"d98701dd2766c37f","from":"fa","text":"شکنبهٔ گوسفند","lang":"en","gloss":"sheep's tripe","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"d98701dd2766c37f","from":"fa","text":"شکنبهٔ گوسفند","lang":"it","gloss":"trippa di pecora","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"e5a929d7cc800b6f","from":"fa","text":"آن چه که بدان طلا کنند، دارویی که بر اندام مالند","lang":"ar","gloss":"ما يطلى به، دواء يدهن به الجسم","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"e5a929d7cc800b6f","from":"fa","text":"آن چه که بدان طلا کنند، دارویی که بر اندام مالند","lang":"en","gloss":"that which is used for coating or gilding, a liniment applied to the body","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}
+{"key":"e5a929d7cc800b6f","from":"fa","text":"آن چه که بدان طلا کنند، دارویی که بر اندام مالند","lang":"it","gloss":"ciò che si usa per dorare o spalmare, un unguento da applicare al corpo","model":"gemini-3.6-flash","date":"2026-12-28","sig":"bbbd9e5c"}

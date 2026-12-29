@@ -36,22 +36,21 @@
       "judged": 2452,
       "linked": 10327,
       "no-candidates": 22823,
-      "none": 5633,
+      "none": 5895,
       "queued": 47152,
       "spotcheck-waiting": 209,
       "vetoed": 270,
-      "waiting:gemini": 1516,
-      "waiting:workers": 6851,
+      "waiting:workers": 8105,
       "with-candidates": 24329
     },
     "en": {
       "check:links": 96644,
       "check:waiting:gemini": 96644,
       "no-candidates": 17210,
-      "none": 3512,
+      "none": 9857,
       "queued": 103640,
-      "waiting:gemini": 79390,
-      "waiting:workers": 3528,
+      "waiting:gemini": 66767,
+      "waiting:workers": 9806,
       "with-candidates": 86430
     },
     "it": {
@@ -60,12 +59,12 @@
       "judged": 1610,
       "linked": 5343,
       "no-candidates": 57475,
-      "none": 6395,
+      "none": 10020,
       "queued": 120618,
       "spotcheck-waiting": 114,
       "vetoed": 180,
-      "waiting:gemini": 40943,
-      "waiting:workers": 10462,
+      "waiting:gemini": 28318,
+      "waiting:workers": 19462,
       "with-candidates": 63143
     },
     "fa": {
@@ -74,12 +73,11 @@
       "judged": 784,
       "linked": 2977,
       "no-candidates": 11610,
-      "none": 1690,
+      "none": 2388,
       "queued": 26679,
       "spotcheck-waiting": 70,
       "vetoed": 84,
-      "waiting:gemini": 4467,
-      "waiting:workers": 5935,
+      "waiting:workers": 9704,
       "with-candidates": 15069
     }
   },
