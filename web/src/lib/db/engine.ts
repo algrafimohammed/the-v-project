@@ -145,14 +145,21 @@ export async function openFiles(patience: number): Promise<'open' | 'busy' | 'ne
 	if (got !== 'open') return got === 'busy' ? 'busy' : 'open';
 	legacy = l;
 	old = l.installed();
-	for (const lang of Object.keys(old)) if (languages.get(lang)?.kind === 'full') await dropOld(lang);
+	// The one that replaces it may be damaged: it is opened first, and one that can't be goes.
+	for (const lang of Object.keys(old)) if (languages.get(lang)?.kind === 'full' && (await reads(lang)) && languages.get(lang)?.kind === 'full') await dropOld(lang);
 	return 'open';
 }
 
 async function dropOld(lang: string) {
-	if (!old[lang]) return;
+	const was = old[lang];
+	if (!was) return;
 	delete old[lang];
-	await legacy?.remove(lang);
+	try {
+		await legacy?.remove(lang);
+	} catch (e) {
+		old[lang] = was;
+		throw e;
+	}
 	if (Object.keys(old).length) return;
 	legacy = null;
 	await clear();

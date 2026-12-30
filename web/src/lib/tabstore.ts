@@ -185,6 +185,9 @@ function back() {
 	onlost();
 }
 
+/** What every new tab starts with, when a change made here found no room and so didn't get there. */
+const behind = new Map<string, string | null>();
+
 /** There was no room even for the tab's name: that nothing is under it doesn't say that another tab gave it up. */
 let unnamed = false;
 
@@ -202,6 +205,16 @@ function settle(rename = false) {
 			unkept.delete(k);
 		} catch {
 			/* no room for this one */
+		}
+	}
+	for (const [k, had] of behind) {
+		if (unkept.has(k)) continue;
+		try {
+			// Another tab's change since then is the later one.
+			if (own.has(k) && local(k) === had) keep(k, own.get(k)!);
+			behind.delete(k);
+		} catch {
+			/* no room yet */
 		}
 	}
 	try {
@@ -281,12 +294,16 @@ export function writeKept(key: string, value: string | null): boolean {
 			if (value === null) {
 				own.delete(key);
 				unkept.delete(key);
+				behind.delete(key);
 			} else {
 				own.set(key, value);
 				unkept.add(key);
 			}
 			settle();
-			if (unkept.has(key)) return false;
+			if (unkept.has(key)) {
+				if (!ITEM.test(key) && !behind.has(key)) behind.set(key, local(key));
+				return false;
+			}
 		}
 		const to = canvas ? [...(value === null ? [`${TAB}${name}:${key}`] : []), ...(ITEM.test(key) ? [] : [key])] : [key];
 		for (const k of to) {

@@ -155,6 +155,30 @@ describe('each tab’s own canvas', () => {
 		expect(again.read('layout:canvas')).toBe(canvas('mine, with more in it'));
 	});
 
+	it('gives a new tab the latest canvas also when that one found room only later', async () => {
+		const a = await page(session());
+		a.write('layout:canvas', canvas('first'));
+		quota = room();
+		expect(a.write('layout:canvas', canvas('first, with more in it'))).toBe(false);
+		quota = Infinity;
+		a.write('screen:compare', '?w=a');
+		const b = await page(session());
+		expect(b.read('layout:canvas')).toBe(canvas('first, with more in it'));
+	});
+
+	it('leaves alone what another tab gave the new ones meanwhile', async () => {
+		const a = await page(session());
+		a.write('layout:canvas', canvas('first'));
+		const b = await page(session());
+		quota = room();
+		expect(a.write('layout:canvas', canvas('first, with more in it'))).toBe(false);
+		quota = Infinity;
+		b.write('layout:canvas', canvas('later'));
+		a.write('screen:compare', '?w=a');
+		expect((await page(session())).read('layout:canvas')).toBe(canvas('later'));
+		expect(a.read('layout:canvas')).toBe(canvas('first, with more in it'));
+	});
+
 	it('says when something could not be kept', async () => {
 		const a = await page(session());
 		expect(a.write('suggestions', '[]')).toBe(true);

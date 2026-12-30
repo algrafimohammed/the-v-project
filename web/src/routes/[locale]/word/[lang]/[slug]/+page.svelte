@@ -30,7 +30,7 @@
 	// Ads show only beside words with their meanings, and never beside one marked offensive (ads.ts).
 	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 	$effect(() => {
-		ads.words = !pd.meanings.length ? 'none' : pd.meanings.some((x) => isHidden(x.sense, OFFENSIVE)) ? 'offensive' : 'fine';
+		ads.words = !pd.meanings.length ? 'none' : pd.meanings.some((x) => x.rude || isHidden(x.sense, OFFENSIVE)) ? 'offensive' : 'fine';
 		return () => void (ads.words = 'none');
 	});
 </script>

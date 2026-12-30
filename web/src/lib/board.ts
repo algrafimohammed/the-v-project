@@ -114,13 +114,17 @@ export function boardQuery(refs: Ref[]): string {
 /** Circles set anew, with those of the address (`was`) that wait for their word still in their places among them. */
 export function withWaiting(next: Ref[], was: Ref[], waits: (r: Ref) => boolean): Ref[] {
 	const out = [...next];
-	// One word into two languages is two circles.
-	const at = (r: Ref) => out.findIndex((x) => x.kind === r.kind && x.id === r.id && (r.kind !== 'a' || !r.l || !x.l || x.l === r.l));
+	// One word into two languages is two circles, and so is one word twice: the second one of the address is the second one here.
+	const same = (x: Ref, r: Ref) => x.kind === r.kind && x.id === r.id && (r.kind !== 'a' || !r.l || !x.l || x.l === r.l);
+	const at = (i: number) => {
+		let before = was.slice(0, i).filter((x) => same(x, was[i])).length;
+		return out.findIndex((x) => same(x, was[i]) && before-- === 0);
+	};
 	was.forEach((r, i) => {
-		if (!waits(r) || at(r) >= 0) return;
+		if (!waits(r) || at(i) >= 0) return;
 		let j = i - 1;
-		while (j >= 0 && at(was[j]) < 0) j--;
-		out.splice(j < 0 ? 0 : at(was[j]) + 1, 0, r);
+		while (j >= 0 && at(j) < 0) j--;
+		out.splice(j < 0 ? 0 : at(j) + 1, 0, r);
 	});
 	return out;
 }
