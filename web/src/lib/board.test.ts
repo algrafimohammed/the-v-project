@@ -63,6 +63,14 @@ describe('parseBoard and boardQuery', () => {
 		expect(withWaiting([was[0]], was, () => true)).toEqual(was);
 	});
 
+	it('keeps a word that is there twice in both its places while it waits', () => {
+		const was = parseBoard('?w=en:b,en:a,en:b', 'canvas');
+		const waits = (r: { id: string }) => r.id === 'en:b';
+		expect(withWaiting([{ kind: 'w', id: 'en:a' }], was, waits)).toEqual(was);
+		expect(withWaiting([], was, waits).map((r) => r.id)).toEqual(['en:b', 'en:b']);
+		expect(withWaiting(was, was, waits)).toEqual(was);
+	});
+
 	it('drops an unknown target language and writes nothing for an empty canvas', () => {
 		expect(parseBoard('?x=ar:عين~xx', 'across')).toEqual([{ kind: 'a', id: 'ar:عين', l: undefined }]);
 		expect(boardQuery([])).toBe('');

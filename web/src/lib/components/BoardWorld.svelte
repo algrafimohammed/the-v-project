@@ -288,6 +288,8 @@
 	/** On a phone meanings stay where they are: a finger on one moves the canvas, as anywhere else on it. */
 	const phone = new MediaQuery('(pointer: coarse), (max-width: 640px)', false);
 	const still = $derived(phone.current);
+	/** A finger moves the canvas from a meaning on a computer with a touch screen too; a mouse there moves the meaning. */
+	const pan = $derived(still ? 'all' : 'touch');
 	const HOLD_MS = 350;
 	type Hold = { key: string; pid: number; gx: number; gy: number; sx: number; sy: number; ox: number; oy: number; on: boolean; t: ReturnType<typeof setTimeout> };
 	let hold: Hold | null = null;
@@ -516,12 +518,12 @@
 				}}
 			>
 				{#if hid}
-					<button type="button" class="meaning covered" data-pan={still || undefined} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(l.concept)}>{@render cover()}</button>
+					<button type="button" class="meaning covered" data-pan={pan} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(l.concept)}>{@render cover()}</button>
 				{:else if l.entry}
 					<button
 						type="button"
 						class="meaning word"
-						data-pan={still || undefined}
+						data-pan={pan}
 						class:active={active === l.card}
 						lang={l.entry.lang}
 						aria-expanded={active === l.card || !!kept(l.card)}
@@ -533,7 +535,7 @@
 					<button
 						type="button"
 						class="meaning"
-						data-pan={still || undefined}
+						data-pan={pan}
 						class:active={active === l.card}
 						class:shared={l.sides.length > 1}
 						data-key={l.key}
@@ -565,12 +567,12 @@
 					style="transform: translate({pk.x - pk.r}px, {pk.y - pk.r}px); width: {pk.r * 2}px; height: {pk.r * 2}px; --c: {pk.color}; --g: {pk.text.gloss}px; --w: {pk.text.word}px; --wide: {pk.text.w}px; --lines: {pk.text.lines}"
 				>
 					{#if hid}
-						<button type="button" class="pk-item covered" data-pan={still || undefined} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} style="font-size: {Math.max(pk.text.gloss, pk.text.word * 0.7)}px" {...coverEvents(pk.concept)}>{@render cover()}</button>
+						<button type="button" class="pk-item covered" data-pan={pan} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} style="font-size: {Math.max(pk.text.gloss, pk.text.word * 0.7)}px" {...coverEvents(pk.concept)}>{@render cover()}</button>
 					{:else}
 					<button
 						type="button"
 						class="pk-item pk-gloss"
-						data-pan={still || undefined}
+						data-pan={pan}
 						class:active={active === pid}
 						data-concept={pk.concept}
 						aria-expanded={active === pid || !!kept(pid)}
@@ -583,10 +585,10 @@
 						<ul class="pk-words" style="--sep: '{c.target && LOCALE_DIR[c.target.value] === 'rtl' ? '،' : ','}'" dir={c.target ? LOCALE_DIR[c.target.value] : undefined} aria-label={c.target ? m.langName[c.target.value] : undefined}>
 							{#each pk.words as w, wi (w.card)}
 								<li class:late={wi >= pk.text.words} class:last={wi === Math.min(pk.text.words, pk.words.length) - 1 && !(pk.more && pk.text.words >= pk.words.length)}>
-									{#if covers(pk.concept, [w.entry.senses.find((s) => s.concept === pk.concept)])}<button type="button" class="pk-item pk-word covered" data-pan={still || undefined} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(pk.concept)}>{@render cover()}</button>{:else}<button
+									{#if covers(pk.concept, [w.entry.senses.find((s) => s.concept === pk.concept)])}<button type="button" class="pk-item pk-word covered" data-pan={pan} {dir} aria-label={m.coveredHelp} title={m.coveredHelp} {...coverEvents(pk.concept)}>{@render cover()}</button>{:else}<button
 										type="button"
 										class="pk-item pk-word"
-										data-pan={still || undefined}
+										data-pan={pan}
 										class:active={active === w.card}
 										lang={w.entry.lang}
 										dir="auto"

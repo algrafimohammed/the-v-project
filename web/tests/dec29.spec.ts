@@ -83,6 +83,12 @@ test('with offensive words hidden, a word whose first meaning is one shows its n
 	await page.getByRole('combobox', { name: 'Add a word' }).fill(word);
 	const own = page.getByRole('option').filter({ hasText: 'English' }).filter({ has: page.locator('.hw').getByText(word, { exact: true }) });
 	await expect(own.first().locator('.line2')).toHaveText(/\w{2}/);
+	// The next one, not the first: by the texts of the build's own record.
+	const en = manifest().languages.en;
+	const rec = json(`en/${en.version}/eb/${bucketOf(`en:${word}`, en.eb.count)}.json`)[`en:${word}`];
+	const [first, next] = rec.e.s.map((x: any[]) => (x[0] ? rec.c[x[0]][0].en : x[4].g) as string);
+	await expect(own.first().locator('.line2')).toContainText(next);
+	await expect(own.first().locator('.line2')).not.toContainText(first);
 });
 
 test('with offensive words hidden, none stands around a meaning or in a pocket, also before anything is downloaded', async ({ page }) => {
@@ -107,6 +113,14 @@ test('with offensive words hidden, none stands around a meaning or in a pocket, 
 	const back = q.map(([w]) => w).find((w) => w.startsWith('it:') && !rude(w, c)) ?? 'it:prostituta';
 	const pocket = await words(`/en/across/?x=${encodeURIComponent(back)}~en`, '.pk-word');
 	for (const w of bad.filter((x) => !good.includes(x))) expect(pocket).not.toContain(w);
+	// A pocket whose own words are of both kinds: the others are there, and the offensive ones aren't.
+	const italian = (offensive: boolean) => q.map(([w]) => w).filter((w) => w.startsWith('it:') && rude(w, c) === offensive).map((w) => w.slice(3));
+	expect(italian(true).length).toBeGreaterThan(0);
+	expect(italian(false).length).toBeGreaterThan(0);
+	await ready(page, `/en/across/?x=${encodeURIComponent('en:prostitute')}~it`);
+	const inPocket = (w: string) => page.locator('.pk-word').filter({ hasText: w });
+	for (const w of italian(false)) await expect(inPocket(w)).not.toHaveCount(0);
+	for (const w of italian(true)) await expect(inPocket(w)).toHaveCount(0);
 });
 
 test('Ctrl and 0 is the browser’s own on the canvas, and 0 alone still shows all of it', async ({ page, isMobile }) => {

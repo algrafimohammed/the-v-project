@@ -50,6 +50,16 @@ describe('the words the app knows', () => {
 		expect(await dictionary.examples({ ...e, id: 'en:other' })).toEqual([]);
 	});
 
+	it('waits no longer for a word the downloaded words have whole, nor for a meaning it no longer has', async () => {
+		await dictionary.ensureEntries(['en:eye']);
+		expect(dictionary.mayCome('en:eye|noun|1')).toBe(true);
+		d.langs.en = { ...d.langs.en, db: 'full', version: 'v1' };
+		answers = { entries: () => ({ 'en:eye': JSON.stringify(packed('c1')) }), concepts: () => ({ c: { c1: JSON.stringify(['the organ']) }, q: {} }) };
+		await dictionary.ensureEntries(['en:eye']);
+		expect(d.complete.has('en:eye')).toBe(true);
+		expect([dictionary.mayCome('en:eye'), dictionary.mayCome('en:eye|noun|1')]).toEqual([false, false]);
+	});
+
 	it('tells a word or a meaning that could not be read from one there is not', async () => {
 		await Promise.all([dictionary.ensureEntries(['en:eye', 'en:none']), dictionary.ensureConcepts(['c9'])]);
 		expect(['en:eye', 'en:none', 'c9', 'en:eye|noun|1'].map((id) => dictionary.mayCome(id))).toEqual([true, true, true, true]);

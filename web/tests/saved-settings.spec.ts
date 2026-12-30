@@ -96,6 +96,35 @@ test('a setting changed in an open item is the item’s: leaving asks, saving ke
 	expect((await ownSettings(page)).ipaUnder).toBeUndefined();
 });
 
+test('a setting changed while the item is still loading is asked about too', async ({ page, isMobile }) => {
+	await device(page, [item('s1', 'pig', { ipaUnder: true })]);
+	let go = () => {};
+	const wait = new Promise<void>((r) => (go = r));
+	await page.context().route(/\/data\/(en|ar|it|fa)\//, async (r) => {
+		await wait;
+		await r.continue().catch(() => {});
+	});
+	await page.goto('/en/saved/?open=s1&w=en%3Apig');
+	await expect(back(page)).toBeVisible();
+	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	const set = page.getByRole('dialog', { name: 'Advanced settings' }).getByRole('switch', { name: 'IPA under each word' });
+	await expect(set).toBeChecked();
+	await set.click();
+	await expect(set).not.toBeChecked();
+	await page.keyboard.press('Escape');
+	await expect(page.locator('.bigword')).toHaveCount(0);
+	await back(page).click();
+	const ask = page.getByRole('dialog').filter({ has: page.getByRole('button', { name: 'Save changes' }) });
+	await expect(ask).toBeVisible();
+	go();
+	await ask.getByRole('button', { name: 'Save changes' }).click();
+	await expect(page.getByRole('heading', { name: 'Saved', level: 1 })).toBeVisible();
+	const [kept] = await stored(page);
+	expect(kept.settings.ipaUnder).toBe(false);
+	expect(kept.layout.circles).toHaveLength(1);
+});
+
 test('leaving a changed setting out puts nothing into the item or the person’s settings', async ({ page }) => {
 	await device(page, [item('s1', 'pig', { ipaUnder: true })]);
 	await page.goto('/en/saved/?open=s1&w=en%3Apig');
@@ -217,6 +246,8 @@ test('offensive meanings are covered in an open item for a person who hides them
 	expect(n).toBeGreaterThan(0);
 	expect(await all.count()).toBeGreaterThan(without);
 	await expect(covered.first()).toHaveText('Hidden');
+	// The canvas has come to rest: while it still moves into place, another meaning can come under the mouse.
+	await expect(page.locator('.plane .world.animate')).toHaveCount(0);
 	// No card says what it hides.
 	await covered.first().focus();
 	if (!isMobile) await covered.first().hover();

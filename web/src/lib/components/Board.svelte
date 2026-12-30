@@ -61,6 +61,7 @@
 	import CanvasCard from './CanvasCard.svelte';
 	import EtymologyTree from './EtymologyTree.svelte';
 	import { formKey, isRootId, stepOfId, type EtyState } from '#lib/etymology.ts';
+	import { adsOn } from '#lib/ads.ts';
 	import { ads } from '#lib/ads.svelte.ts';
 	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings, type ItemSettings } from '#lib/settings.svelte.ts';
 	import { saved, type SavedItem, type SavedPreview } from '#lib/saved.svelte.ts';
@@ -364,7 +365,12 @@
 
 	// Ads show only beside words, and never beside one marked offensive (ads.ts). While other words are
 	// being read, what was said of the last ones holds.
-	const rude = (r: Ref) => (r.kind === 'c' ? meaningWords(r.id) : [entryOf(r)]).some((e) => e?.senses.some((s) => (r.kind !== 'c' || s.concept === r.id) && isHidden(s, OFFENSIVE)));
+	const rudeIn = (concept: string, words: Entry[]) => words.some((e) => e.senses.some((s) => s.concept === concept && isHidden(s, OFFENSIVE)));
+	const rude = (r: Ref) => {
+		if (r.kind === 'c') return rudeIn(r.id, meaningWords(r.id));
+		const l = r.kind === 'a' && targetOf(r);
+		return !!entryOf(r)?.senses.some((s) => isHidden(s, OFFENSIVE) || (!!l && rudeIn(s.concept, wordsFor(s.concept, l))));
+	};
 	$effect(() => {
 		if (screen === 'canvas' || !data || (urlRefs.length && !urlRead)) return;
 		ads.words = !resolved.length ? 'none' : resolved.some(rude) ? 'offensive' : 'fine';
@@ -382,12 +388,14 @@
 		}
 		await dictionary.ensureEntries([...words, ...owners]);
 		await dictionary.ensureConcepts(meanings.filter((c) => !isUnlinked(c)));
-		if (settings.hideOffensive) await readTags(refs);
+		if (needsTags) await readTags(refs);
 	}
 	/**
 	 * The words around a meaning come from its list, which gives their names alone. Whether one is offensive its own
-	 * entry says: for a person who hides those, the entries are read too, before the words show.
+	 * entry says: for a person who hides those, and where an ad could stand beside them, the entries are read too,
+	 * before the words show.
 	 */
+	const needsTags = $derived(settings.hideOffensive || (adsOn() && screen !== 'canvas'));
 	const readTags = (refs: Ref[]) => {
 		const around = (r: Ref): Entry[] => {
 			if (!data || r.kind === 'w') return [];
@@ -400,7 +408,7 @@
 	// The same when it is switched on, or a circle takes another language, while they are there.
 	const onCanvas = $derived(circles.map(refKey).join());
 	$effect(() => {
-		if (settings.hideOffensive && onCanvas) untrack(() => readTags(circles.map(({ kind, id, l }) => ({ kind, id, l }))));
+		if (needsTags && onCanvas) untrack(() => readTags(circles.map(({ kind, id, l }) => ({ kind, id, l }))));
 	});
 
 	$effect(() => {
@@ -496,9 +504,9 @@
 			preview: previewOf()
 		};
 	}
-	/** Whether anything changed since the canvas opened or was last saved. Before it is back after a reload, what was so before counts. */
+	/** Whether anything changed since the canvas opened or was last saved. Before it is back after a reload, what was so before counts; its settings can change already. */
 	export function hasChanges(): boolean {
-		return current === null ? changedBefore() : savedSig !== current || (!!editing && settings.itemChanged);
+		return (current === null ? changedBefore() : savedSig !== current) || (!!editing && settings.itemChanged);
 	}
 	/** Waits for the canvas to be back as it was left; false when it isn't after a while (no connection, say). */
 	export async function whenBack(): Promise<boolean> {
@@ -1620,7 +1628,12 @@
 		lastExtra = { uid, sized: patch.w !== undefined || patch.h !== undefined };
 		// Linked things follow: the same growth, or the same move.
 		if (!cur?.g) return;
-		if (cur.card && patch.card && patch.card.s !== cur.card.s) return scaleGroup(cur.g, new Set([uid]), patch.card.s / cur.card.s, cur);
+		if (cur.card && patch.card && patch.card.s !== cur.card.s) {
+			scaleGroup(cur.g, new Set([uid]), patch.card.s / cur.card.s, cur);
+			// From right to left a card grows to the left: its corner moves, and they go with it.
+			if (patch.x !== undefined && patch.x !== cur.x) shiftGroup(cur.g, uid, patch.x - cur.x, 0);
+			return;
+		}
 		scaleGroup(cur.g, new Set([uid]), f, cur);
 		// Dragged by one edge, its middle moves too, and they go with it.
 		if (box || patch.w === undefined) {
