@@ -1,5 +1,7 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { bucketOf } from '../src/lib/db/pack';
 
 const WORDS = '/en/?w=en%3Aeye,it%3Aocchio';
 const QUESTION = 'Can this site show ads from Google?';
@@ -171,6 +173,72 @@ test('no ad beside a word that a dictionary marks offensive', async ({ page }) =
 	await expect(page.locator('ins')).toHaveCount(0);
 	expect(asked).toEqual([]);
 });
+
+test('no ad beside a translation that is offensive, nor beside a meaning with such a word around it', async ({ page }) => {
+	// An English word with nothing offensive about it, and an Italian one that is for the same meaning, from the build's own files.
+	const json = (at: string) => JSON.parse(readFileSync(`build/data/${at}`, 'utf8'));
+	const { en, it } = json('manifest.json').languages;
+	const rude = (s: unknown) => JSON.stringify(s).includes('"offensive"');
+	const rudeIn = (id: string, c: string) => json(`it/${it.version}/eb/${bucketOf(id, it.eb.count)}.json`)[id]?.e.s.some((s: unknown[]) => s[0] === c && rude(s));
+	const example = () => {
+		for (const f of readdirSync(`build/data/en/${en.version}/eb`))
+			for (const [id, r] of Object.entries(json(`en/${en.version}/eb/${f}`) as Record<string, { e: { s: unknown[] }; q: Record<string, [string][]> }>)) {
+				if (!/^en:[a-z]{4,9}$/.test(id) || rude(r.e.s)) continue;
+				for (const [c, q] of Object.entries(r.q)) if (q.some(([w]) => w.startsWith('it:') && rudeIn(w, c))) return { word: id, c };
+			}
+		throw new Error('no such word');
+	};
+	const { word, c } = example();
+	const asked = await google(page);
+	await allow(page);
+	for (const at of [`/en/across/?x=${encodeURIComponent(word)}~it`, `/en/meaning/?c=${encodeURIComponent(c)}`]) {
+		await page.goto(at);
+		await expect(page.locator('.bigword').first()).toBeVisible();
+		await page.waitForTimeout(1500);
+		await expect(page.locator('ins')).toHaveCount(0);
+	}
+	expect(asked).toEqual([]);
+	// Where nothing is offensive there is one.
+	await page.goto('/en/across/?x=en%3Ariver~it');
+	await expect(ad(page).locator('iframe')).toBeVisible();
+});
+
+test('a no said in one tab takes away what the ads kept in another', async ({ page, context }) => {
+	await google(page);
+	await allow(page);
+	const other = await context.newPage();
+	await google(other);
+	await other.goto(WORDS);
+	await circles(other);
+	await other.evaluate(() => sessionStorage.setItem('google_probe', '1'));
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	await page.getByRole('switch', { name: 'Ads from Google' }).click();
+	await expect.poll(() => other.evaluate(() => sessionStorage.getItem('google_probe'))).toBeNull();
+	await expect(ad(other)).toHaveCount(0);
+});
+
+for (const answered of [true, false])
+	test(`a strip that comes as the window grows leaves the whole canvas in sight, ${answered ? 'with an ad' : 'with the question'}`, async ({ page }) => {
+		await google(page);
+		if (answered) await allow(page);
+		const view = async () => {
+			let last = '';
+			const read = () => page.locator('.plane .world').evaluate((e) => getComputedStyle(e).transform);
+			await expect.poll(async () => { const now = await read(); const same = now === last; last = now; return same; }, { intervals: [400] }).toBe(true);
+			return last;
+		};
+		await page.setViewportSize({ width: 1280, height: 600 });
+		await page.goto('/en/?w=en%3Aeye');
+		await expect(page.locator('.bigword')).toHaveText('eye');
+		await view();
+		await page.setViewportSize({ width: 1280, height: 650 });
+		await expect(answered ? ad(page).locator('iframe') : question(page)).toBeVisible();
+		const seen = await view();
+		// What 0 on the keyboard does: all of it in sight.
+		await page.locator('.plane').focus();
+		await page.keyboard.press('0');
+		expect(await view()).toBe(seen);
+	});
 
 test('a phone has no ad and no question on the canvas, only at the end of a word’s page', async ({ page }) => {
 	await google(page);

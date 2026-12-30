@@ -1245,9 +1245,9 @@ def _check_round(units: list[Unit], checker: Reviewer, res: "CheckResult", *, ou
                     mended[r["from"]].append({"key": u.key, "from": r["from"], "text": r["text"], **({"pos": r["pos"]} if r.get("pos") else {}), "lang": lang, "gloss": better,
                                               "before": r["gloss"], "hands": [*hands_so_far, m.model], "model": m.model,
                                               "date": today, "sig": mender.of(m)})
-            for lang, rs in rows.items():
-                _append_check(out_dir, lang, rs)
-            with FILES:
+            with FILES:                       # a rejection and its repair together: the run can't end between the two
+                for lang, rs in rows.items():
+                    _append_check(out_dir, lang, rs)
                 newest = newer() if mended else {}
                 for src, rs in mended.items():
                     # The translator may have replaced the text while it was being checked: then its new one stands.

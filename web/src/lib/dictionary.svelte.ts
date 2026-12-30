@@ -736,7 +736,11 @@ class Dictionary {
 				else if (this.langs[lang].stale) {
 					const left = await fromSite(list);
 					if (left.length) await fromDb(left);
-				} else await fromSite(await fromDb(list));
+				} else {
+					const left = await fromDb(list);
+					for (const id of list) if (!left.includes(id)) this.unread.delete(id);
+					await fromSite(left);
+				}
 			})
 		);
 		if (epoch !== this.epoch) {

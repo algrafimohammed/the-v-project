@@ -29,6 +29,8 @@ class Ads {
 		window.addEventListener('storage', (e) => {
 			if (e.key !== ANSWER_KEY && e.key !== null) return;
 			this.read();
+			// What Google's code kept in this tab alone, only this tab can take away.
+			if (this.answer === 'no') this.clear();
 		});
 	}
 

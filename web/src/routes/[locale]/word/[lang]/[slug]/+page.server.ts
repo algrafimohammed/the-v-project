@@ -4,6 +4,8 @@ import { siteBase } from '#lib/base.ts';
 import { nowIds } from '#lib/ids.ts';
 import { glossOf } from '#lib/db/pack.ts';
 import { featuredIds, serverData } from '#lib/server/data.ts';
+import { OFFENSIVE_KEYS } from '#lib/settings.svelte.ts';
+import { isHidden } from '#lib/tags.ts';
 import type { Entry } from '#lib/types.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -20,6 +22,8 @@ export const entries: EntryGenerator = () => {
 			.concat(FORMER.map(([lang, slug]) => ({ locale, lang, slug })))
 	);
 };
+
+const OFFENSIVE = new Set(OFFENSIVE_KEYS);
 
 /** Only what this page shows: the word, its meanings and the words that share each meaning. */
 export const load: PageServerLoad = ({ params }) => {
@@ -42,7 +46,9 @@ export const load: PageServerLoad = ({ params }) => {
 		sense,
 		concept: data.concepts[sense.concept],
 		gloss: glossOf(data.concepts[sense.concept], locale),
-		others: (data.byConcept.get(sense.concept) ?? []).filter((e) => e.id !== entry.id).map((e) => slim(e, sense.concept))
+		others: (data.byConcept.get(sense.concept) ?? []).filter((e) => e.id !== entry.id).map((e) => slim(e, sense.concept)),
+		/** One of those is marked offensive in it: no ad stands beside it. */
+		rude: (data.byConcept.get(sense.concept) ?? []).some((e) => e.senses.some((s) => s.concept === sense.concept && isHidden(s, OFFENSIVE)))
 	}));
 	const tags = Object.fromEntries(
 		[...new Set(entry.senses.flatMap((s) => Object.keys(s.tags ?? {})))].map((k) => [k, data.tags[k]])
