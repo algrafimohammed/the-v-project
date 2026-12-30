@@ -251,7 +251,13 @@
 			heightsKnown = false;
 		}
 		// The notes' heights are known only once they show.
-		if (first || performance.now() - fittedAt < 500) tick().then(() => !changed && plane?.fit(false));
+		if (first || performance.now() - fittedAt < 500)
+			tick().then(() => {
+				if (changed) return;
+				// Someone who already opened something is looking at it: the canvas stays there.
+				if (grown || (open && open.item !== start)) return void (first && open && plane?.ensure(boundsOf([open])));
+				plane?.fit(false);
+			});
 	});
 	let heightsKnown = $state(false);
 	$effect(() => {
@@ -262,7 +268,14 @@
 	let root: HTMLElement | undefined = $state();
 	let noteEl: HTMLElement | undefined = $state();
 	const room = $derived({ w: stage.w - 24, h: stage.h - top - Math.max(24, low - 8) });
+	/** The notes' heights are measured and everything stands where it stays. */
+	async function ready() {
+		for (let i = 0; i < 40 && (!plane || !stage.w || !heightsKnown); i++) await new Promise((r) => setTimeout(r, 25));
+		await tick();
+	}
 	async function press(key: string) {
+		// A press before that would open a note where its circle no longer is.
+		if (!heightsKnown) await ready();
 		if (tip) tipDone();
 		const it = items[key];
 		if (it.act === 'pick') return onpick?.(key);
@@ -302,7 +315,10 @@
 		open.h = h;
 		open.y = side ? d.y : d.y + r + 26 / z + h / 2;
 		await tick();
-		plane?.ensure(boundsOf(it.big ? [{ ...open }] : [{ ...open }, { ...d }]));
+		// Its circle stays in view with it where both fit; otherwise the whole note comes first.
+		const both = boundsOf([{ ...open }, { ...d }]);
+		const fits = (both.y1 - both.y0) * z <= stage.h - top - low - 16 && (both.x1 - both.x0) * z <= stage.w - 32;
+		plane?.ensure(it.big || !fits ? boundsOf([{ ...open }]) : both);
 		if (focus) noteEl?.focus({ preventScroll: true });
 	}
 	/** Another note beside a circle, asked for from inside it. */
@@ -321,8 +337,8 @@
 	}
 	/** Goes to a circle and opens what it opens. */
 	export async function go(key: string) {
-		for (let i = 0; i < 40 && (!plane || !stage.w || !heightsKnown); i++) await new Promise((r) => setTimeout(r, 25));
-		const d = at[key] ?? at[key];
+		await ready();
+		const d = at[key];
 		if (!d) return;
 		plane?.ensure(boundsOf([d], 20));
 		await new Promise((r) => setTimeout(r, ms(230)));
