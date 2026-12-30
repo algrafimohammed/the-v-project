@@ -1713,7 +1713,10 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
 
     # Meanings by id, for a meaning opened on a device that has none of its languages yet.
     cdir = web_dir / "concepts" / "new"
-    used_cs = {s["concept"] for lg in L.values() for w in lg.words.values() for s in w.senses if not s.get("unlinked")}
+    by_lang = [{s["concept"] for w in lg.words.values() for s in w.senses if not s.get("unlinked")} for lg in L.values()]
+    used_cs = set().union(*by_lang)
+    # Shared across languages: words of two languages or more have it. The About page tells people this number.
+    shared_cs = sum(sum(c in cs for cs in by_lang) > 1 for c in used_cs)
     cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c], _KIND.get(c, "")), "q": eq.get(c, [])} for c in sorted(used_cs)},
                         _bucket_count(len(used_cs) * 60))
     # The meanings that whole languages share, by the name they are kept under on a device.
@@ -1745,6 +1748,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         **({"etymology": ety} if ety else {}),
         "counts": {
             "concepts": len(used_cs),
+            "shared_concepts": shared_cs,
             "entries": sum(m["entries"] for m in manifest_langs.values()),
             "links": sum(statuses.values()),
             "links_by_status": dict(statuses),

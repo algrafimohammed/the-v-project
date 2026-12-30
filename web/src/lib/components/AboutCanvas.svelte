@@ -25,7 +25,7 @@
 	const w = $derived(CIRCLE_CANVAS[locale]);
 	const rtl = $derived(LOCALE_DIR[locale] === 'rtl');
 	const counts = $derived(manifest?.counts);
-	const shownCounts = $derived<Record<string, number>>(counts ? { entries: counts.entries, concepts: counts.concepts, links: linkCount(counts) } : {});
+	const shownCounts = $derived<Record<string, number>>(counts ? { entries: counts.entries, concepts: counts.shared_concepts, links: linkCount(counts) } : {});
 	const sections = $derived(aboutSections(locale, counts));
 	const section = $derived(Object.fromEntries(sections.map((s) => [s.id, s])));
 	let canvas: CircleCanvas | undefined = $state();

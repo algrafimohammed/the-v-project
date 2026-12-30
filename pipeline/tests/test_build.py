@@ -19,6 +19,21 @@ def test_build_writes_working_db_and_downloads(tmp_path, small_data):
     assert set(m["languages"]) == {"ar", "en", "it", "fa"}
 
 
+def test_counts_as_shared_only_meanings_of_two_languages(tmp_path, small_data):
+    m = _build(small_data, tmp_path)
+    langs = {}
+    for lang, files in m["languages"].items():
+        for f in (tmp_path / "web" / lang / files["version"] / "eb").glob("*.json"):
+            for r in json.loads(f.read_text(encoding="utf-8")).values():
+                for sense in r["e"]["s"]:
+                    if sense[0]:
+                        langs.setdefault(sense[0], set()).add(lang)
+    c = m["counts"]
+    assert len(langs) == c["concepts"]
+    assert sum(len(v) > 1 for v in langs.values()) == c["shared_concepts"]
+    assert 0 < c["shared_concepts"] < c["concepts"]
+
+
 def test_data_version_changes_with_data(tmp_path, small_data):
     v1 = _build(small_data, tmp_path / "1")["data_version"]
     assert set_status("en:eye", "needle_eye", "approved", "test", data_dir=small_data) == 0

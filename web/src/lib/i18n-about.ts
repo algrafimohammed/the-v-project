@@ -15,7 +15,7 @@ export function aboutSections(locale: Locale, c: Manifest['counts'] | undefined)
 			return [
 				{ id: 'what', title: 'ما هذا', body: [
 					`${NAME_AR} أداة لمقارنة معاني الكلمات بين العربية الفصحى والإنجليزية والإيطالية والفارسية. لكل كلمة عدة معانٍ، وكل معنى مرتبط برمز ثابت مشترك بين اللغات، فنعرف متى تتقاطع كلمتان في معنى ومتى تفترقان.`,
-					...(c ? [`فيه الآن ${N(c.entries)} كلمة و${N(c.concepts)} معنى مشتركًا بين اللغات و${N(linkCount(c))} رابطًا بين الكلمات والمعاني. تُنزَّل كل لغة على جهازك أول مرة تستعملها، ثم تعمل دون اتصال.`] : [])
+					...(c ? [`فيه الآن ${N(c.entries)} كلمة و${N(c.shared_concepts)} معنى مشتركًا بين اللغات و${N(linkCount(c))} رابطًا بين الكلمات والمعاني. تُنزَّل كل لغة على جهازك أول مرة تستعملها، ثم تعمل دون اتصال.`] : [])
 				]},
 				{ id: 'review', title: 'المصادر والمراجعة', body: [
 					'أغلب المعاني والروابط من المعاجم المفتوحة: ويكاموس (عبر kaikki.org)، وشبكات الكلمات (WordNet) الإنجليزية والعربية والإيطالية والفارسية، وويكي بيانات، وويكاموس الإيطالي. تظهر فورًا وتحمل وسم المصدر «معجم»، ثم يفحصها نموذجان من الذكاء الاصطناعي لاحقًا ويُحذف ما يرفضانه معًا.',
@@ -32,7 +32,7 @@ export function aboutSections(locale: Locale, c: Manifest['counts'] | undefined)
 			return [
 				{ id: 'what', title: 'این چیست', body: [
 					`${NAME_AR} ابزاری برای مقایسهٔ معنای واژه‌ها در عربی فصیح، انگلیسی، ایتالیایی و فارسی است. هر واژه چند معنا دارد و هر معنا شناسه‌ای ثابت و مشترک میان زبان‌ها دارد؛ پس می‌بینیم دو واژه کجا هم‌معنا هستند و کجا از هم جدا می‌شوند.`,
-					...(c ? [`اکنون ${N(c.entries)} واژه، ${N(c.concepts)} معنای مشترک میان زبان‌ها و ${N(linkCount(c))} پیوند میان واژه و معنا دارد. هر زبان نخستین بار که آن را به کار ببرید روی دستگاهتان بارگیری می‌شود و پس از آن بدون اینترنت هم کار می‌کند.`] : [])
+					...(c ? [`اکنون ${N(c.entries)} واژه، ${N(c.shared_concepts)} معنای مشترک میان زبان‌ها و ${N(linkCount(c))} پیوند میان واژه و معنا دارد. هر زبان نخستین بار که آن را به کار ببرید روی دستگاهتان بارگیری می‌شود و پس از آن بدون اینترنت هم کار می‌کند.`] : [])
 				]},
 				{ id: 'review', title: 'منابع و بازبینی', body: [
 					'بیشتر معناها و پیوندها از فرهنگ‌های آزاد آمده‌اند: ویکی‌واژه (از راه kaikki.org)، وردنت‌های انگلیسی، عربی، ایتالیایی و فارسی، ویکی‌داده و ویکی‌واژهٔ ایتالیایی. این‌ها بی‌درنگ نشان داده می‌شوند و برچسب منبع «فرهنگ لغت» دارند؛ سپس دو مدل هوش مصنوعی آن‌ها را بررسی می‌کنند و آنچه هر دو رد کنند حذف می‌شود.',
@@ -49,7 +49,7 @@ export function aboutSections(locale: Locale, c: Manifest['counts'] | undefined)
 			return [
 				{ id: 'what', title: 'Che cos’è', body: [
 					`${NAME_LATIN} confronta i significati delle parole tra arabo standard moderno, inglese, italiano e persiano. Ogni parola ha diversi significati e ogni significato ha un identificativo stabile condiviso tra le lingue: così si vede dove due parole si incontrano e dove si separano.`,
-					...(c ? [`Ora contiene ${N(c.entries)} parole, ${N(c.concepts)} significati condivisi tra le lingue e ${N(linkCount(c))} collegamenti tra parole e significati. Ogni lingua si scarica sul tuo dispositivo la prima volta che la usi e poi funziona offline.`] : [])
+					...(c ? [`Ora contiene ${N(c.entries)} parole, ${N(c.shared_concepts)} significati condivisi tra le lingue e ${N(linkCount(c))} collegamenti tra parole e significati. Ogni lingua si scarica sul tuo dispositivo la prima volta che la usi e poi funziona offline.`] : [])
 				]},
 				{ id: 'review', title: 'Fonti e revisione', body: [
 					'La maggior parte dei significati e dei collegamenti viene da dizionari aperti: Wiktionary (tramite kaikki.org), i WordNet inglese, arabo, italiano e persiano, Wikidata e il Wikizionario. Compaiono subito con l’etichetta di fonte «dizionario»; poi due modelli di IA li controllano e quelli che entrambi rifiutano vengono tolti.',
@@ -66,7 +66,7 @@ export function aboutSections(locale: Locale, c: Manifest['counts'] | undefined)
 			return [
 				{ id: 'what', title: 'What this is', body: [
 					`${NAME_LATIN} compares what words mean across Modern Standard Arabic, English, Italian and Persian. Each word has several meanings, and each meaning has a stable ID shared by all languages, so you can see where two words meet and where they part.`,
-					...(c ? [`It now holds ${N(c.entries)} words, ${N(c.concepts)} meanings shared across languages and ${N(linkCount(c))} links between words and meanings. Each language downloads to your device the first time you use it, and then works offline.`] : [])
+					...(c ? [`It now holds ${N(c.entries)} words, ${N(c.shared_concepts)} meanings shared across languages and ${N(linkCount(c))} links between words and meanings. Each language downloads to your device the first time you use it, and then works offline.`] : [])
 				]},
 				{ id: 'review', title: 'Sources and review', body: [
 					'Most meanings and links come from open dictionaries: Wiktionary (through kaikki.org), the English, Arabic, Italian and Persian WordNets, Wikidata and the Italian Wiktionary. They show straight away with the Source tag “Dictionary”; two AI models check them later, and any link both reject is removed.',
