@@ -135,16 +135,25 @@
 			if (last && !last.w) fit(false);
 			else if (last && w === last.w && h !== last.h && innerHeight === last.window) {
 				if (untouched()) fit(false);
-			} else if (last && (w !== last.w || h !== last.h)) setView({ ...view, x: view.x + (w - last.w) / 2, y: view.y + (h - last.h) / 2 });
+			} else if (last && (w !== last.w || h !== last.h)) {
+				// Moved by the window and not by the person: a strip that comes with it, or later, still has it fitted to the room.
+				const asFitted = untouched();
+				if (asFitted && Math.abs(innerHeight - h - (last.window - last.h)) > 2) fit(false);
+				else {
+					setView({ ...view, x: view.x + (w - last.w) / 2, y: view.y + (h - last.h) / 2 });
+					if (asFitted) fitted = { ...view };
+				}
+			}
 			last = { w, h, window: innerHeight };
 		});
 		if (viewport) ro.observe(viewport);
 		return () => ro.disconnect();
 	});
 
-	function isControl(t: EventTarget | null) {
-		// A control that covers much of the canvas (data-pan) still lets a drag move it.
-		return t instanceof Element && !!t.closest('button:not([data-pan]), a, input, select, textarea, label, [data-no-pan]');
+	function isControl(t: EventTarget | null, touch: boolean) {
+		// A control that covers much of the canvas (data-pan) still lets a drag move it; one that a mouse drags itself ("touch"), a finger's only.
+		const own = touch ? 'button:not([data-pan])' : 'button:not([data-pan]), button[data-pan="touch"]';
+		return t instanceof Element && !!t.closest(`${own}, a, input, select, textarea, label, [data-no-pan]`);
 	}
 
 	function onwheel(ev: WheelEvent) {
@@ -172,7 +181,7 @@
 	}
 
 	function onpointerdown(ev: PointerEvent) {
-		if (isControl(ev.target) || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+		if (isControl(ev.target, ev.pointerType === 'touch') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
 		// The page itself is enlarged: a second finger is for the browser, which can make it smaller again.
 		if (pageZoom.on && ev.pointerType === 'touch' && !ev.isPrimary) return reset();
 		// A mouse is one pointer, and a first finger starts a new touch: anything still held from

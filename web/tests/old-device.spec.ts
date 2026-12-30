@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { FILES_AT, POOL, WORDS_AT } from '../src/lib/db/protocol';
+import { MAGIC } from '../src/lib/db/store.js';
 
 /** Devices that have databases from a version of the app before December 2026: they serve until the word files are down, and then go. */
 
@@ -100,6 +101,54 @@ test('an old dictionary removed on the Languages page goes from the device', asy
 	await persian(page).getByRole('button', { name: 'Remove from this device' }).click();
 	await expect(persian(page).getByText('Not downloaded yet.')).toBeVisible();
 	await expect.poll(() => places(page)).toEqual([false, true]);
+});
+
+test('the old dictionary stays while the file that is to replace it is damaged', async ({ context }) => {
+	const old = await oldDevice(context);
+	// Its first bytes are right, and nothing after them.
+	await old.evaluate(async (at) => {
+		const bytes = new Uint8Array(20);
+		new DataView(bytes.buffer).setUint32(0, at.magic);
+		new DataView(bytes.buffer).setUint32(4, bytes.length);
+		const folder = await (await navigator.storage.getDirectory()).getDirectoryHandle(at.name, { create: true });
+		const to = await (await folder.getFileHandle('fa-full-0a1b2c', { create: true })).createWritable();
+		await to.write(bytes);
+		await to.close();
+	}, { name: WORDS_AT, magic: MAGIC });
+	await old.close();
+	await context.route(/\/data\/fa\//, (r) => r.abort());
+	const page = await context.newPage();
+	await page.goto('/en/languages/');
+	await expect(persian(page).getByText(whole)).toBeVisible();
+	expect(await places(page)).toEqual([true, true]);
+	await page.goto('/en/');
+	await expect(page.locator('.controls').getByRole('button', { name: 'Add +' })).toBeEnabled();
+	await findRare(page);
+});
+
+test('a language that can’t be removed says so, and is still there', async ({ context }) => {
+	await (await oldDevice(context)).close();
+	const page = await context.newPage();
+	// The device refuses once.
+	await page.addInitScript(() => {
+		const post = Worker.prototype.postMessage;
+		let once = true;
+		Worker.prototype.postMessage = function (this: Worker, ...a: unknown[]) {
+			const m = a[0] as { id: number; op?: string };
+			if (m?.op !== 'remove' || !once) return Reflect.apply(post, this, a);
+			once = false;
+			setTimeout(() => this.dispatchEvent(new MessageEvent('message', { data: { id: m.id, ok: false, error: 'busy' } })));
+		} as typeof post;
+	});
+	await page.goto('/en/languages/');
+	await expect(persian(page).getByText(whole)).toBeVisible();
+	const remove = persian(page).getByRole('button', { name: 'Remove from this device' });
+	await remove.click();
+	await expect(persian(page).getByRole('alert')).toHaveText('Persian couldn’t be removed from this device. Try again.');
+	await expect(persian(page).getByText(whole)).toBeVisible();
+	await remove.click();
+	await expect(persian(page).getByText('Not downloaded yet.')).toBeVisible();
+	await expect(persian(page).getByRole('alert')).toHaveCount(0);
 });
 
 test('a tab with the older version of the app in the way: words still come, and its dictionary goes once it closes', async ({ context }) => {

@@ -39,10 +39,19 @@
 		await dictionary.download(l, kind);
 		refreshUsage();
 	}
+	/** The language that couldn't be removed when it was last asked for. */
+	let stays = $state<Lang | null>(null);
 	async function drop(l: Lang) {
-		await dictionary.remove(l);
-		said = m.dlRemoved(m.langName[l]);
-		refreshUsage();
+		said = '';
+		stays = null;
+		try {
+			await dictionary.remove(l);
+			said = m.dlRemoved(m.langName[l]);
+		} catch {
+			stays = l;
+		} finally {
+			refreshUsage();
+		}
 	}
 	const files = (l: Lang) => dictionary.manifest?.languages[l];
 	/** What a button shows comes first in its spoken name, so that "click 13 MB" finds it; then what it does. */
@@ -95,6 +104,7 @@
 					<p class="small" aria-hidden="true">{text}</p>
 				{/if}
 				{#if st.error}<p class="err" role="alert">{m.dlError(st.error)}</p>{/if}
+				{#if stays === l}<p class="err" role="alert">{m.dlNotRemoved(m.langName[l])}</p>{/if}
 				{#if f && dictionary.ready && !st.busy}
 					<div class="dl-actions">
 						{#if st.db !== 'full' && dictionary.persistent}

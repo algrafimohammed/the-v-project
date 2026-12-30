@@ -29,6 +29,7 @@ export interface DataText {
 	dlUpdate: string;
 	dlRemove: string;
 	dlRemoved: (lang: string) => string;
+	dlNotRemoved: (lang: string) => string;
 	dlOnData: string;
 	dlOnDataHelp: string;
 	dlUsage: (used: string) => string;
@@ -71,6 +72,7 @@ const en: DataText = {
 	dlUpdate: 'Update',
 	dlRemove: 'Remove from this device',
 	dlRemoved: (lang) => `${lang} removed from this device.`,
+	dlNotRemoved: (lang) => `${lang} couldn’t be removed from this device. Try again.`,
 	dlOnData: 'Download whole dictionaries on mobile data too',
 	dlOnDataHelp: 'Off by default, so whole dictionaries download only on Wi-Fi when your device says which it is using.',
 	dlUsage: (used) => `This site uses ${used} MB on this device.`,
@@ -107,6 +109,7 @@ const ar: DataText = {
 	dlUpdate: 'حدِّث',
 	dlRemove: 'احذفه من هذا الجهاز',
 	dlRemoved: (lang) => `حُذفت ${lang} من هذا الجهاز.`,
+	dlNotRemoved: (lang) => `تعذّر حذف ${lang} من هذا الجهاز. حاول مرة أخرى.`,
 	dlOnData: 'نزِّل المعاجم كاملة على بيانات الجوّال أيضًا',
 	dlOnDataHelp: 'مُطفأ في الأصل، فتُنزَّل المعاجم كاملة عبر Wi-Fi فقط حين يُخبر جهازك بنوع اتصاله.',
 	dlUsage: (used) => `يستعمل هذا الموقع ${used} م.ب على هذا الجهاز.`,
@@ -143,6 +146,7 @@ const it: DataText = {
 	dlUpdate: 'Aggiorna',
 	dlRemove: 'Rimuovi da questo dispositivo',
 	dlRemoved: (lang) => `${lang}: rimosso da questo dispositivo.`,
+	dlNotRemoved: (lang) => `${lang}: non è stato possibile rimuoverlo da questo dispositivo. Riprova.`,
 	dlOnData: 'Scarica i dizionari completi anche con i dati mobili',
 	dlOnDataHelp: 'Disattivato di base: i dizionari completi si scaricano solo con il Wi-Fi, quando il dispositivo dice quale connessione usa.',
 	dlUsage: (used) => `Questo sito occupa ${used} MB su questo dispositivo.`,
@@ -179,6 +183,7 @@ const fa: DataText = {
 	dlUpdate: 'به‌روزرسانی',
 	dlRemove: 'حذف از این دستگاه',
 	dlRemoved: (lang) => `${lang} از این دستگاه حذف شد.`,
+	dlNotRemoved: (lang) => `${lang} از این دستگاه حذف نشد. دوباره امتحان کنید.`,
 	dlOnData: 'فرهنگ‌های کامل را با دادهٔ همراه هم بارگیری کن',
 	dlOnDataHelp: 'به‌طور پیش‌فرض خاموش است، پس فرهنگ‌های کامل فقط با Wi-Fi بارگیری می‌شوند، وقتی دستگاه نوع اتصال را بگوید.',
 	dlUsage: (used) => `این سایت ${used} مگابایت از این دستگاه را به کار می‌برد.`,
