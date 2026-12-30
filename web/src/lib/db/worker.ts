@@ -56,7 +56,11 @@ function tell(news: News) {
 let code: Promise<Engine> | null = null;
 /** The code that opens the databases, read but not started. */
 function readCode(): Promise<Engine> {
-	code ??= import('./engine').then(async (e) => (await e.ready(), e));
+	code ??= import('./engine').then((e) => {
+		// What reads an older version's databases comes when it can: the rest doesn't wait for it.
+		void e.ready().catch(() => {});
+		return e;
+	});
 	code.catch(() => (code = null));
 	return code;
 }

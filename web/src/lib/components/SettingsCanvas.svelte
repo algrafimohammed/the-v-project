@@ -564,7 +564,7 @@
 		<div class="foot">
 			{#if f && dictionary.ready && !st.busy}
 				{#if (st.db !== 'full' && dictionary.persistent) || st.stale}
-					{@const does = m.dlGetFull(m.mb(f.full.gzip_bytes))}
+					{@const does = m.dlGetFull(m.mb(dictionary.size(l, 'full')))}
 					<button type="button" class="pin get" title={does} aria-label={does} onclick={() => get(l, 'full')}><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
 				{/if}
 				{#if st.db !== 'none' && !st.memory}

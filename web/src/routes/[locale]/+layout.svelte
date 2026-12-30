@@ -12,8 +12,13 @@
 	import { myIpa } from '#lib/myipa.svelte.ts';
 	import NewHints from '#lib/components/NewHints.svelte';
 	import PageZoom from '#lib/components/PageZoom.svelte';
+	import ReportBox from '#lib/components/ReportBox.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
 	import ChoiceBar from '#lib/components/ChoiceBar.svelte';
+	import { REPORT_TEXT } from '#lib/i18n-report.ts';
+	import AdStrip from '#lib/components/AdStrip.svelte';
+	import { adsOn, placeFor } from '#lib/ads.ts';
+	import { ads } from '#lib/ads.svelte.ts';
 	import '@fontsource-variable/noto-naskh-arabic';
 	import '@fontsource-variable/vazirmatn';
 	// Fonts for the font choice in the settings; each downloads only when it is chosen.
@@ -47,6 +52,11 @@
 			(here === `/${locale}/saved/` && browser && saved.items.some((x) => x.id === page.url.searchParams.get('open')))
 	);
 
+	/** Where an ad may stand on this screen, if anywhere (ads.ts). */
+	let width = $state(0);
+	let height = $state(0);
+	const adPlace = $derived(browser && adsOn() ? placeFor({ locale, path: here, words: ads.words, width, height }) : null);
+
 	type Item = { href: string; label: string; icon: string; screen?: Screen };
 	const nav = $derived<Item[][]>([
 		[
@@ -63,6 +73,8 @@
 	const linkFor = (item: Item) => `${base}${item.href}${item.screen && here !== item.href ? prefs.restore(item.screen) : ''}`;
 	let advanced: AdvancedSettings | undefined = $state();
 	let advBtn: HTMLButtonElement | undefined = $state();
+	let reportBox: ReportBox | undefined = $state();
+	let reportBtn: HTMLButtonElement | undefined = $state();
 
 	// Collapsed: an icon rail. On small screens the open menu covers the page and closes after a choice.
 	// Known from the start in the browser, so the menu doesn't open and slide shut as the page loads; until this
@@ -88,6 +100,7 @@
 		settings.load();
 		look.load();
 		myIpa.load();
+		ads.load();
 		keepOffline();
 		const mq = matchMedia(NARROW);
 		const apply = () => {
@@ -148,7 +161,7 @@
 		closeOverlay();
 	}
 
-	// Settings: three small buttons. The open menu shows them in a row; the collapsed rail has a gear that opens them.
+	// Settings: four small buttons. The open menu shows them in a row; the collapsed rail has a gear that opens them.
 	let settingsOpen = $state(false);
 	let langsOpen = $state(false);
 	let gearBtn: HTMLButtonElement | undefined = $state();
@@ -157,8 +170,13 @@
 	const siteLangs = $derived(prefs.shown(LOCALES).includes(locale) ? prefs.shown(LOCALES) : [locale, ...prefs.shown(LOCALES)]);
 
 	/** Where each settings button comes from: the gear, below them in the narrow menu and at the start of the row in the open one. */
-	const away = (i: number) => (collapsed ? { x: 0, y: (3 - i) * 46, i: 2 - i } : { x: -i * 60, y: 0, i });
+	const away = (i: number) => (collapsed ? { x: 0, y: (4 - i) * 46, i: 3 - i } : { x: -i * 60, y: 0, i });
 
+	/** After a window opened from the menu closes. The Escape that closes it can close the menu on a phone too: then its button is what is left. */
+	async function focusBack(to: () => HTMLElement | undefined) {
+		await tick();
+		(narrow && collapsed ? floatBtn : to())?.focus();
+	}
 	async function toggleSettings() {
 		settingsOpen = !settingsOpen;
 		langsOpen = false;
@@ -200,7 +218,7 @@
 	{/each}
 </svelte:head>
 
-<svelte:window onkeydown={onwindowkey} onpointerdown={onwindowdown} />
+<svelte:window onkeydown={onwindowkey} onpointerdown={onwindowdown} bind:innerWidth={width} bind:innerHeight={height} />
 
 <a class="skip" href="#main" {dir}>{m.skip}</a>
 
@@ -290,7 +308,7 @@
 
 		<div class="bottom settings">
 			{#if settingsOpen || !collapsed}
-				<!-- In the narrow menu the three come up out of the gear one by one, and go back into it. -->
+				<!-- In the narrow menu the four come up out of the gear one by one, and go back into it. -->
 				<div id="settings-menu" class="settings-row" class:out={collapsed && !settingsOpen} role="group" aria-label={m.settings} transition:pop={{ from: collapsed ? 'bottom' : 'left bottom', duration: 220 }}>
 					<button type="button" class="rail-btn" transition:emerge|global={away(0)} role="switch" aria-checked={look.dark} aria-label={m.darkMode} bind:this={firstSetting} onclick={toggleTheme}>
 						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
@@ -329,6 +347,22 @@
 							<circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
 						</svg>
 						<span class="tip up" aria-hidden="true" {dir}>{m.advanced}</span>
+					</button>
+					<button
+						type="button"
+						class="rail-btn"
+						transition:emerge|global={away(3)}
+						aria-label={REPORT_TEXT[locale].open}
+						aria-haspopup="dialog"
+						bind:this={reportBtn}
+						onclick={() => reportBox?.open()}
+					>
+						<!-- A speech bubble with an exclamation mark. -->
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+							<path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 17h-6.5L8 21v-4H5a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+							<path d="M12 7.2v3.8M12 13.7v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+						</svg>
+						<span class="tip up" aria-hidden="true" {dir}>{REPORT_TEXT[locale].open}</span>
 					</button>
 					{#if langsOpen}
 						<ul id="site-langs" class="site-langs" {dir} aria-label={m.siteLanguage} transition:pop={{ from: collapsed ? 'left' : 'bottom' }}>
@@ -380,20 +414,25 @@
 		<div class="scrim" aria-hidden="true" onclick={() => (collapsed = true)}></div>
 	{/if}
 
-	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => (advBtn?.isConnected ? advBtn : gearBtn)?.focus()} />
+	<AdvancedSettings bind:this={advanced} {locale} onclosed={() => focusBack(() => (advBtn?.isConnected ? advBtn : gearBtn))} />
+	<ReportBox bind:this={reportBox} {locale} dataVersion={data.dataVersion} onclosed={() => focusBack(() => (settingsOpen || !collapsed ? reportBtn : gearBtn))} />
 	<RootCard {locale} />
 	<PageZoom {locale} canvas={isCanvas} />
 	<ChoiceBar />
 
-	<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
-		{#if isCanvas}
-			{@render children()}
-		{:else}
-			<div class="wrap page steady">
+	<div class="view">
+		<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
+			{#if isCanvas}
 				{@render children()}
-			</div>
-		{/if}
-	</main>
+			{:else}
+				<div class="wrap page steady">
+					{@render children()}
+					{#if adPlace === 'page'}<AdStrip {locale} place="page" path={here} />{/if}
+				</div>
+			{/if}
+		</main>
+		{#if adPlace === 'canvas'}<AdStrip {locale} place="canvas" path={here} />{/if}
+	</div>
 </div>
 <NewHints {locale} {here} />
 
@@ -751,10 +790,17 @@
 		display: grid;
 	}
 
-	main {
-		position: relative;
+	/* The page, and under a canvas the strip an ad may have (AdStrip.svelte). */
+	.view {
+		display: flex;
+		flex-direction: column;
 		min-width: 0;
 		height: 100dvh;
+	}
+	main {
+		position: relative;
+		flex: 1;
+		min-height: 0;
 		overflow-y: auto;
 	}
 	main:focus {

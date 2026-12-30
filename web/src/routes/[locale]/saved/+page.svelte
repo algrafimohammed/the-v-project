@@ -8,6 +8,7 @@
 	import { PATHS, type Screen } from '#lib/board.ts';
 	import { prefs, type StoreKey } from '#lib/prefs.svelte.ts';
 	import { contentOf, saved, sortItems, type SavedItem, type SavedType, type SortOrder } from '#lib/saved.svelte.ts';
+	import { settings, type ItemSettings } from '#lib/settings.svelte.ts';
 	import { EXTRA_SIZE } from '#lib/components/Extras.svelte';
 	import Board from '#lib/components/Board.svelte';
 	import SavedThumb from '#lib/components/SavedThumb.svelte';
@@ -38,6 +39,8 @@
 
 	onMount(() => {
 		prefs.load();
+		// Before the items: one that is open puts its own settings over these.
+		settings.load();
 		saved.load();
 		const first = TABS.find((x) => saved.of(x).length);
 		if (first) tab = first;
@@ -93,15 +96,23 @@
 	/** While the open item is being laid out again. */
 	let again = false;
 	let own: SavedItem | null = null;
-	function holdOpen(x: SavedItem) {
+	function holdOpen(x: SavedItem, from = contentOf(x)) {
 		saved.held = own = $state.snapshot(x) as SavedItem;
-		based = contentOf(x);
+		based = from;
 		try {
 			sessionStorage.setItem(BASED, based);
 		} catch {
 			/* private mode or no room */
 		}
 	}
+	/** This page's opening of an item's settings; none for an item saved without them, which opens with the person's own. */
+	let turn = 0;
+	function useSettings(x: SavedItem, now: ItemSettings | null = null) {
+		settings.leaveItem(turn);
+		if (x.settings) turn = settings.openItem(prefs.settingsKey(storeOf(x.id)), x.settings, now);
+	}
+	/** Whether the open item changed since it was opened or saved: what is on it, or its settings. */
+	const changed = () => !!board?.hasChanges();
 	/** In the tab's session, for a reload: the open item, and what it held then. */
 	const MARK = 'saved-open';
 	const BASED = 'saved-based';
@@ -110,12 +121,13 @@
 		untrack(() => {
 			if (!x) {
 				laidOut = saved.held = null;
+				settings.leaveItem(turn);
 				return;
 			}
 			if (again) return;
 			if (laidOut === x.id) {
 				// Another tab saved changes to it, and there are none here: it shows as it is now.
-				if (!gone && contentOf(x) !== based && !board?.hasChanges()) layOutAgain(x);
+				if (!gone && contentOf(x) !== based && !changed()) layOutAgain(x);
 				return;
 			}
 			saved.twice = '';
@@ -130,12 +142,14 @@
 			}
 			const store = storeOf(x.id);
 			const reloaded = here === x.id && !!prefs.layout(store);
-			const changed = reloaded && !!prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed;
+			const dirty = reloaded && !!prefs.getJSON<{ changed?: boolean }>(`saved-sig:${store}`)?.changed;
 			// With nothing changed in it, it opens as it is saved now.
-			if (!reloaded || (was !== null && was !== contentOf(x) && !changed)) layOut(x);
-			holdOpen(x);
+			if (!reloaded || (was !== null && was !== contentOf(x) && !dirty)) {
+				layOut(x);
+				useSettings(x);
+			} else useSettings(x, prefs.getJSON<ItemSettings>(prefs.settingsKey(store)) ?? x.settings);
 			// Changed here before the reload, from what it held then: another tab may have saved it since.
-			if (changed && was !== null) based = was;
+			holdOpen(x, (dirty && was) || undefined);
 			laidOut = x.id;
 		});
 	});
@@ -147,13 +161,17 @@
 		layOut(x);
 		// What it was saved as here is beside it, as an item of its own.
 		if (saved.items.some((y) => y.id !== x.id && contentOf(y) === based)) saved.twice = x.title;
+		useSettings(x);
 		holdOpen(x);
 		await goto(editHref(x), { replace: true, reset: false });
 		again = false;
 		if (openId === x.id) laidOut = x.id;
 	}
 	// Opening an item makes this page again (it becomes a canvas): the new one may hold it by now.
-	onDestroy(() => own && saved.held === own && (saved.held = null));
+	onDestroy(() => {
+		if (own && saved.held === own) saved.held = null;
+		settings.leaveItem(turn);
+	});
 
 	/** Writes the open canvas back to the item, which holds what was saved last. If another tab changed it too, that version is kept beside it. */
 	function keepChanges() {
@@ -169,6 +187,7 @@
 			layout: st.layout,
 			sig: st.sig,
 			preview: st.preview,
+			settings: settings.forItem(),
 			...(openItem.type === 'etymology' && st.ety ? { ety: st.ety } : {}),
 			...(openItem.kind === 'note' ? { text: st.text ?? '' } : {})
 		};
@@ -182,6 +201,9 @@
 		if (!x) return;
 		holdOpen(x);
 		prefs.setJSON(`saved-sig:${storeOf(x.id)}`, null);
+		// One saved before items had settings has the person's now.
+		if (settings.ofItem('bubbles')) settings.keptItem();
+		else useSettings(x);
 	}
 
 	/* Leaving with changes asks first: save them, leave them out, or stay. */
@@ -189,10 +211,12 @@
 	/** Where to go once that is answered, worked out from the item as the answer leaves it. */
 	let pending: (() => string) | null = null;
 	let leaving = false;
+	/** Counts how often the question was closed: an answer that was still waiting then no longer counts. */
+	let closed = 0;
 	const listHref = () => `${base}/${locale}/saved/`;
 	beforeNavigate((nav) => {
 		if (nav.to?.url.pathname !== page.url.pathname) saved.twice = '';
-		if (leaving || !openItem || !board?.hasChanges()) return;
+		if (leaving || !openItem || !changed()) return;
 		const to = nav.to?.url;
 		// Moving within the item's own screen (a circle added, Back inside it) isn't leaving it.
 		if (to && to.pathname === page.url.pathname && to.searchParams.get('open') === openId) return;
@@ -205,7 +229,9 @@
 	async function leave(choice: 'keep' | 'discard') {
 		if (choice === 'keep') {
 			// Asked right after a reload, there may be nothing on the canvas to keep yet: the question stays until there is.
+			const [asked, item] = [closed, openId];
 			if (board && !(await board.whenBack())) return;
+			if (asked !== closed || !ask?.open || openId !== item) return;
 			keepChanges();
 		}
 		ask?.close();
@@ -221,7 +247,7 @@
 	/** Leaves for another place, asking first if the item changed. */
 	function leaveFor(to: () => string) {
 		pending = to;
-		if (board?.hasChanges()) ask?.showModal();
+		if (changed()) ask?.showModal();
 		else leave('discard');
 	}
 	const back = () => leaveFor(listHref);
@@ -383,7 +409,7 @@
 		</div>{/if}
 		<p class="ed-title"><span class="sr-only">{m.savedEditing}: </span><bdi lang={openItem.lang} dir="auto">{openItem.title}</bdi></p>
 	</div>
-	<dialog bind:this={ask} class="ask" aria-labelledby="ask-title" {dir}>
+	<dialog bind:this={ask} class="ask" onclose={() => closed++} aria-labelledby="ask-title" {dir}>
 		<h2 id="ask-title">{m.savedAskTitle}</h2>
 		<p>{fill(m.savedAskText, { a: openItem.title })}</p>
 		<div class="ask-actions">

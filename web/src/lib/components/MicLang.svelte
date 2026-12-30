@@ -1,12 +1,27 @@
 <script lang="ts" module>
-	import { prefs } from '#lib/prefs.svelte.ts';
+	import { keepSetting, onServer, readSetting, watchSettings } from '#lib/settings-store.ts';
 	import { LOCALES, type Lang, type Locale } from '#lib/i18n.ts';
 
 	const KEY = 'mic-lang';
+	const read = (): Lang | null => {
+		try {
+			return JSON.parse(readSetting(KEY) ?? 'null') as Lang | null;
+		} catch {
+			return null;
+		}
+	};
 	let picked = $state<Lang | null>(null);
+	let heard = false;
+	/** One the browser had no room for comes a moment after the page opens, from its bigger store. */
+	function listen() {
+		if (heard || onServer()) return;
+		heard = true;
+		picked = read();
+		watchSettings((key) => key === KEY && (picked = read()));
+	}
 	/** The language the microphone listens for: the one picked last, or the app's own. */
 	export function micLang(locale: Locale): Lang {
-		const kept = picked ?? prefs.getJSON<Lang>(KEY);
+		const kept = picked ?? (onServer() ? null : read());
 		return kept && (LOCALES as readonly string[]).includes(kept) ? kept : locale;
 	}
 </script>
@@ -19,6 +34,7 @@
 	let { locale }: { locale: Locale } = $props();
 	const m = $derived(t(locale));
 	const id = $props.id();
+	$effect(listen);
 </script>
 
 {#if settings.voiceInput}
@@ -29,7 +45,7 @@
 			value={micLang(locale)}
 			onchange={(ev) => {
 				picked = ev.currentTarget.value as Lang;
-				prefs.setJSON(KEY, picked);
+				keepSetting(KEY, JSON.stringify(picked));
 			}}
 		>
 			{#each LOCALES as l (l)}<option value={l} lang={l}>{AUTONYM[l]}</option>{/each}

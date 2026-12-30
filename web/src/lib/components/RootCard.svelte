@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { siteBase } from '#lib/base.ts';
 	import { tick, untrack } from 'svelte';
+	import { cardSize } from '#lib/cards.svelte.ts';
 	import { fill, t, type Locale } from '#lib/i18n.ts';
 	import { dictionary, type RootWord } from '#lib/dictionary.svelte.ts';
 	import { formRank, patternKey, tidyAr, patternNote, possiblePatterns } from '#lib/patterns.ts';
@@ -38,8 +39,11 @@
 		if (mine === asked) place();
 	}
 	async function place() {
+		cardSize.load();
 		await tick();
-		if (card) rootView.place(card.offsetWidth, card.offsetHeight);
+		// As large as it is drawn: the person may have made these cards larger.
+		const z = cardSize.z('root');
+		if (card) rootView.place(card.offsetWidth * z, card.offsetHeight * z);
 	}
 	$effect(() => {
 		void rootView.opened;

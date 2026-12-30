@@ -2,16 +2,17 @@
 
 For each language the build writes, under web/static/data/<lang>/<version>/:
 
-  core.bin              the most common words (a few MB), downloaded first
-  full-NN.bin           the whole language, in parts of at most PART_BYTES (Cloudflare Pages
-                        serves files up to 25 MiB), joined and unpacked on the device; both
-                        are gzip-compressed SQLite databases
+  core.bin              the most common words (at most CORE_BYTES), downloaded first
+  full.bin              the whole language, in parts of at most PART_BYTES if it is larger than that
+                        (Cloudflare Pages serves files up to 25 MiB). Both are word files, packed by
+                        pack.mjs and read by web/src/lib/db/store.js
   kb/<n>.json           search key -> word ids, for words the device hasn't downloaded yet
   eb/<n>.json           word id -> the word with its meanings and the words that share them
   xb/<n>.json           word id -> example sentences (Tatoeba), read only when asked for
 
-plus concepts/<version>/cb/<n>.json (meaning id -> its gloss and the words of every language
-that have it), and web/static/data/manifest.json lists them with sizes and a version per language, so a
+plus concepts/<version>/<lang>.bin (word files of the meanings that several languages share, each meaning
+in one of them; the manifest says which ones a whole language needs) and concepts/<version>/cb/<n>.json
+(meaning id -> its gloss and the words of every language that have it), and web/static/data/manifest.json lists them with sizes and a version per language, so a
 device downloads a language again only when that language changed.
 
 What a word shows (the decision recorded in data/ai/README.md):
@@ -30,9 +31,11 @@ import gc
 import gzip
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
+import subprocess
 import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -45,9 +48,10 @@ from .linking import exact_key, make_entries
 from .normalize import compact_key, plain, search_key, shorten
 from .wiktionary import MAX_CARD_FORMS, MAX_FORMS, _fix, clean_ety
 
-FORMAT_VERSION = 2          # bump when the shape of the published files changes
+FORMAT_VERSION = 3          # bump when the shape of the published files changes
 PART_BYTES = 20_000_000     # compressed bytes per snapshot part, under Pages' 25 MiB per file
-CORE_BYTES = 2_500_000      # aim for the core pack, compressed
+CORE_BYTES = 2_500_000      # aim for the core pack
+CORE_WORDS = 6000           # and no more words than this in it
 BUCKET_BYTES = 24_000       # aim for one bucket file, compressed
 EQ_PER_LANG = 6             # words per language listed for a meaning (the app shows at most five)
 MAX_DEF = 160
@@ -891,6 +895,10 @@ def name_english(langs: dict[str, Language]) -> dict[str, int]:
                     key = (_bare_name(s.get("own") or s["gloss"], s["pos"]), kind(s["pos"]), s.get("vocalized"))
                     if first := seen.get(key):
                         first["sources"] = [*first["sources"], *(x for x in s.get("sources") or [] if x not in first["sources"])]
+                        # Its topic too, when only the second one names it.
+                        fields = [(x.get("tags") or {}).get("domain") or [] for x in (first, s)]
+                        if set(fields[1]) - set(fields[0]):
+                            first["tags"] = {**(first.get("tags") or {}), "domain": list(dict.fromkeys([*fields[0], *fields[1]]))}
                         st["merged"] += 1
                         continue
                     if got := by_name.get(key[:2]):
@@ -1104,8 +1112,9 @@ def _gloss_text(c: dict) -> str:
 
 
 def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict], eq: dict[str, list], meta: dict, beside: str = "") -> str:
-    """Write one snapshot; returns the hash of its content (stable across SQLite versions) and of `beside`, what is
-    published in the same versioned folder: devices keep that folder for good, so any change in it needs a new one."""
+    """Write one language as a database, which the tests compare the packed words with; returns the hash of its
+    content (stable across SQLite versions) and of `beside`, what is published in the same versioned folder:
+    devices keep that folder for good, so any change in it needs a new one."""
     if path.exists():
         path.unlink()
     h = hashlib.sha256(beside.encode())
@@ -1142,8 +1151,38 @@ def write_db(path: Path, lang: str, words: list[Word], concepts: dict[str, dict]
     return version
 
 
-def _gz(path: Path) -> bytes:
-    return gzip.compress(path.read_bytes(), 9, mtime=0)
+def _pack(words: dict[str, tuple[str, list[Word]]], concepts: dict[str, dict], eq: dict[str, list], folder: Path) -> list[dict]:
+    """Pack the words of every language ({language: (version, words, the most common first)}) into word files
+    (pack.mjs, which reads each one back to check it); returns what it says of each file."""
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir()
+    langs_of: dict[str, list[str]] = {}
+    for lang, (_, ordered) in words.items():
+        # The core pack: the most common words, as many as fit in CORE_BYTES. The prototype's words are always
+        # in it: the app's examples and tips use them.
+        core = {w.id: n for n, w in enumerate(sorted(ordered, key=lambda w: not w.master)[:CORE_WORDS])}
+        with open(folder / f"{lang}.jsonl", "w", encoding="utf-8", newline="\n") as f:
+            for w in ordered:
+                f.write(_dumps([w.id, w.pop, sorted(w.keys.items()), _dumps(_app_entry(w)), core.get(w.id, -1)]) + "\n")
+                for s in w.senses:
+                    if not s.get("unlinked"):
+                        has = langs_of.setdefault(s["concept"], [])
+                        if lang not in has:
+                            has.append(lang)
+    with open(folder / "meanings.jsonl", "w", encoding="utf-8", newline="\n") as f:
+        for cid, has in langs_of.items():
+            c = concepts[cid]
+            f.write(_dumps([cid, _dumps(_app_concept(c, _KIND.get(cid, ""))), _gloss_text(c), _dumps(eq[cid]) if cid in eq else 0, has]) + "\n")
+    job = {"langs": [{"lang": lang, "version": v} for lang, (v, _) in words.items()], "core": CORE_BYTES}
+    (folder / "job.json").write_text(_dumps(job), encoding="utf-8")
+    node = os.environ.get("NODE") or shutil.which("node")
+    if not node:
+        raise RuntimeError("Node.js is needed to pack the words (https://nodejs.org), and was not found.")
+    r = subprocess.run([node, str(Path(__file__).with_name("pack.mjs")), str(folder)], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise RuntimeError(f"The words could not be packed:\n{r.stderr[-4000:]}")
+    return json.loads((folder / "done.json").read_text(encoding="utf-8"))
 
 
 def _write_parts(raw: bytes, out_dir: Path, stem: str) -> list[dict]:
@@ -1227,12 +1266,22 @@ def step_key(text: str) -> str:
     return "".join(c for c in t if unicodedata.category(c)[0] in "LN")
 
 
+# The entries of older languages carry no label for a rude meaning. One is told by its English: a word that is
+# rude in every use, or a slur. ("Ass" and "cock" are mostly animals there, and what is only of the body stays.)
+_RUDE_WORDS = re.compile(r"\b(?:(?:mother)?fuck\w*|(?:bull)?shit\w*|cunts?|piss(?:e[sd]|ing)?|whor(?:es?|ing|ish)|sluts?|turds?|bugger\w*|"
+                         r"(?:arse|ass)(?:holes?)?/\w+|arses?|a(?:rse|ss)holes?|bollocks|twats?|wank\w*|nigg(?:er|a)s?)\b", re.I)
+# How many of the forms that start with two letters are kept for a search that has only those yet.
+STEP_TWO = 24
+
+
 def step_index(trees: dict[str, list], gl: dict[str, list], rude: dict[str, set[str]] | None = None) -> dict[str, list]:
-    """The first three letters of an earlier form (or of how it is read) -> the forms that start so.
+    """The first three letters of an earlier form (or of how it is read) -> the forms that start so; and the
+    first two -> those that are no longer than that, and the ones in the most trees (STEP_TWO).
 
     Each is [language, form, a word whose tree has it, in how many trees, how it is read, its first meaning].
     The app's own words are left out: its search finds those. A meaning the dictionary marks offensive
-    (`rude`) is not the one shown here: the list can't hide it when the settings ask for that."""
+    (`rude`), or that is rude by its words, is not the one shown here. A form with no other has a 1 at the end: the list leaves it out when
+    the settings ask for that."""
     from .etymology import form_key, walk_forms
     found: dict[tuple[str, str], list] = {}
     for wid, ts in trees.items():
@@ -1248,15 +1297,25 @@ def step_index(trees: dict[str, list], gl: dict[str, list], rude: dict[str, set[
                     row[3] += 1
                 row[4] = row[4] or n.get("r") or 0
     out: dict[str, list] = defaultdict(list)
+    two: dict[str, list] = defaultdict(list)
     for (lang, term), row in sorted(found.items(), key=lambda x: (-x[1][3], x[0])):
         k = form_key(lang, term)
-        g = next((x for x in gl.get(k, []) if isinstance(x, str) and x not in (rude or {}).get(k, ())), None)
-        if g:
+        said = [x for x in gl.get(k, []) if isinstance(x, str)]
+        g = next((x for x in said if x not in (rude or {}).get(k, ()) and not _RUDE_WORDS.search(x)), None)
+        if said and not g:
+            row.extend(["", 1])
+        elif g:
             row.append(g if len(g) <= 60 else g[:59].rsplit(" ", 1)[0] + "…")
         elif not row[4]:
             row.pop()
-        for key in {step_key(term)[:3], step_key(row[4])[:3] if len(row) > 4 and row[4] else ""} - {""}:
+        keys = {step_key(term), step_key(row[4]) if len(row) > 4 and row[4] else ""} - {""}
+        for key in {x[:3] for x in keys}:
             out[key].append(row)
+        for key in {x[:2] for x in keys if len(x) > 2} - keys:
+            if len(two[key]) < STEP_TWO:
+                two[key].append(row)
+    for key, rows in two.items():
+        out[key].extend(rows)
     return dict(sorted(out.items()))
 
 
@@ -1461,8 +1520,21 @@ def _ety_meanings(trees: dict[str, list], older: dict[str, dict], data_dir: Path
     return dict(sorted(out.items()))
 
 
-def data_version_of(manifest_langs: dict) -> str:
-    return hashlib.sha256("".join(m["version"] for m in manifest_langs.values()).encode()).hexdigest()[:12]
+def data_version_of(manifest_langs: dict, concepts: str = "") -> str:
+    return hashlib.sha256(("".join(m["version"] for m in manifest_langs.values()) + concepts).encode()).hexdigest()[:12]
+
+
+def _named_by_content(folder: Path) -> str:
+    """Name a folder of finished files by what is in them, so that a file at one address is always the same
+    file: a device that read half of them before a new version finds that one whole, or gone."""
+    h = hashlib.sha256()
+    for p in sorted((p for p in folder.rglob("*") if p.is_file()), key=lambda p: p.relative_to(folder).as_posix()):
+        body = p.read_bytes()
+        h.update(f"{p.relative_to(folder).as_posix()}:{len(body)}:".encode())
+        h.update(body)
+    version = h.hexdigest()[:12]
+    folder.rename(folder.with_name(version))
+    return version
 
 
 def _record(w: Word, concepts: dict[str, dict], eq: dict[str, list]) -> dict:
@@ -1586,34 +1658,30 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         shutil.rmtree(web_dir)
     web_dir.mkdir()
 
-    manifest_langs = {}
-    side = ThreadPoolExecutor(1)
+    versions: dict[str, tuple[str, list[Word]]] = {}
+    beside = {}
     for lang, lg in L.items():
         ordered = sorted(lg.words.values(), key=lambda w: (-w.pop, w.id))
-        base_meta = {"lang": lang, "format": FORMAT_VERSION}
-        full_path = tmp / f"{lang}-full.sqlite"
         ex = {w.id: w.examples for w in ordered if w.examples}
         by_root, rkeys = root_index(ordered) if lang == "ar" else ({}, {})
-        version = write_db(full_path, lang, ordered, concepts, eq, {**base_meta, "kind": "full"}, _dumps([ex, by_root, rkeys]))
-        out = web_dir / lang / version
-        out.mkdir(parents=True)
-        # Compressed by a second thread while this one makes the core pack.
-        compressing = side.submit(_gz, full_path)
+        version = write_db(tmp / f"{lang}-full.sqlite", lang, ordered, concepts, eq, {"lang": lang, "format": FORMAT_VERSION, "kind": "full"},
+                           _dumps([FORMAT_VERSION, ex, by_root, rkeys]))
+        versions[lang] = version, ordered
+        beside[lang] = ex, by_root, rkeys
+    packs = {(d["kind"], d["lang"]): d for d in _pack(versions, concepts, eq, tmp / "pack")}
 
-        # The core pack: the most common words, as many as fit in CORE_BYTES (checked by building).
-        # The prototype's words are always in it: the app's examples and tips use them.
-        core = sorted(ordered, key=lambda w: not w.master)
-        n = min(len(core), 6000)
-        while True:
-            core_path = tmp / f"{lang}-core.sqlite"
-            write_db(core_path, lang, core[:n], concepts, eq, {**base_meta, "kind": "core", "of": version})
-            core_gz = _gz(core_path)
-            if len(core_gz) <= CORE_BYTES or n <= 500:
-                break
-            n = int(n * CORE_BYTES / len(core_gz) * 0.95)
-        core_parts = _write_parts(core_gz, out, "core")
-        full_gz = compressing.result()
-        full_parts = _write_parts(full_gz, out, "full")
+    def published(kind: str, lang: str, out: Path, stem: str) -> dict:
+        d = packs[kind, lang]
+        parts = _write_parts((tmp / "pack" / f"{lang}-{kind}.pack").read_bytes(), out, stem)
+        return {"parts": parts, "bytes": d["bytes"], **({"needs": [f"{x['file']}.{x['key']}" for x in d["needs"]]} if kind == "words" else {})}
+
+    manifest_langs = {}
+    for lang, lg in L.items():
+        _, ordered = versions[lang]
+        ex, by_root, rkeys = beside[lang]
+        out = web_dir / lang / "new"
+        out.mkdir(parents=True)
+        core, full = published("core", lang, out, "core"), published("words", lang, out, "full")
 
         # Buckets for words not downloaded yet.
         keys: dict[str, list[str]] = defaultdict(list)
@@ -1621,7 +1689,8 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
             for k in w.keys:
                 keys[k].append(w.id)
         records = {w.id: _record(w, concepts, eq) for w in ordered}
-        est = len(full_gz)
+        # About what they come to compressed: their size decides how many files they are cut into.
+        est = int(sum(len(_dumps(r).encode()) for r in records.values()) * 0.385)
         kb = _write_buckets(out / "kb", keys, _bucket_count(est // 4))
         eb = _write_buckets(out / "eb", records, _bucket_count(est))
         roots = {}
@@ -1633,21 +1702,24 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         xb = _write_buckets(out / "xb", ex, _bucket_count(sum(len(_dumps(v)) for v in ex.values()) // 4))
 
         manifest_langs[lang] = {
-            "version": version,
+            "version": _named_by_content(out),
             "entries": len(ordered),
-            "core_entries": n,
-            "core": {"parts": core_parts, "gzip_bytes": len(core_gz), "bytes": core_path.stat().st_size},
-            "full": {"parts": full_parts, "gzip_bytes": len(full_gz), "bytes": full_path.stat().st_size},
+            "core_entries": packs["core", lang]["entries"],
+            "core": core,
+            "full": full,
             "kb": kb, "eb": eb, "xb": xb, **roots,
             "stats": lg.stats,
         }
-    side.shutdown()
 
     # Meanings by id, for a meaning opened on a device that has none of its languages yet.
-    cdir = web_dir / "concepts" / data_version_of(manifest_langs)
+    cdir = web_dir / "concepts" / "new"
     used_cs = {s["concept"] for lg in L.values() for w in lg.words.values() for s in w.senses if not s.get("unlinked")}
     cb = _write_buckets(cdir / "cb", {c: {"c": _app_concept(concepts[c], _KIND.get(c, "")), "q": eq.get(c, [])} for c in sorted(used_cs)},
                         _bucket_count(len(used_cs) * 60))
+    # The meanings that whole languages share, by the name they are kept under on a device.
+    shared = {f"{lang}.{d['version']}": published(kind, lang, cdir, lang) for (kind, lang), d in packs.items() if kind == "shared"}
+    concepts_version = _named_by_content(cdir)
+    shutil.rmtree(tmp / "pack")
 
     # Prebuilt pages: the prototype's words (the most common words, step 5, join them later).
     featured = {}
@@ -1658,7 +1730,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
 
     ety = write_etymology(L, web_dir, data_dir, old, concepts)
 
-    data_version = data_version_of(manifest_langs)
+    data_version = data_version_of(manifest_langs, concepts_version)
     statuses: dict[str, int] = defaultdict(int)
     for lg in L.values():
         for w in lg.words.values():
@@ -1669,7 +1741,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         "data_version": data_version,
         "languages": manifest_langs,
         "bridged_concepts": bridged,
-        "concepts": {"version": data_version, "cb": cb},
+        "concepts": {"version": concepts_version, "cb": cb, "shared": shared},
         **({"etymology": ety} if ety else {}),
         "counts": {
             "concepts": len(used_cs),
@@ -1721,8 +1793,8 @@ def summary(manifest: dict) -> str:
     lines = [f"Data version {manifest['data_version']}: {manifest['counts']['entries']:,} words, "
              f"{manifest['counts']['links']:,} meanings ({manifest['bridged_concepts']} prototype meanings joined to dictionary ones)."]
     for lang, m in manifest["languages"].items():
-        lines.append(f"  {lang}: {m['entries']:,} words; core pack {m['core_entries']:,} words {_mb(m['core']['gzip_bytes'])}, "
-                     f"full {_mb(m['full']['gzip_bytes'])} in {len(m['full']['parts'])} part(s) "
-                     f"({_mb(m['full']['bytes'])} on the device); word files {m['eb']['count']} + {m['kb']['count']}, "
+        beside = sum(manifest["concepts"]["shared"][x]["bytes"] for x in m["full"]["needs"])
+        lines.append(f"  {lang}: {m['entries']:,} words; core pack {m['core_entries']:,} words {_mb(m['core']['bytes'])}, "
+                     f"full {_mb(m['full']['bytes'])} and {_mb(beside)} of shared meanings; word files {m['eb']['count']} + {m['kb']['count']}, "
                      f"example files {m['xb']['count']} ({_mb(m['xb']['gzip_bytes'])})")
     return "\n".join(lines)

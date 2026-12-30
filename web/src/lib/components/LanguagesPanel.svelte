@@ -98,12 +98,12 @@
 				{#if f && dictionary.ready && !st.busy}
 					<div class="dl-actions">
 						{#if st.db !== 'full' && dictionary.persistent}
-							<button type="button" class="btn dl-btn" aria-label={named(m.dlSize(m.mb(f.full.gzip_bytes)), m.dlGetFull(m.mb(f.full.gzip_bytes)))} title={m.dlGetFull(m.mb(f.full.gzip_bytes))} onclick={() => get(l, 'full')}>{@render down()}<span>{m.dlSize(m.mb(f.full.gzip_bytes))}</span></button>
+							<button type="button" class="btn dl-btn" aria-label={named(m.dlSize(m.mb(dictionary.size(l, 'full'))), m.dlGetFull(m.mb(dictionary.size(l, 'full'))))} title={m.dlGetFull(m.mb(dictionary.size(l, 'full')))} onclick={() => get(l, 'full')}>{@render down()}<span>{m.dlSize(m.mb(dictionary.size(l, 'full')))}</span></button>
 						{:else if st.stale}
 							<button type="button" class="btn" onclick={() => get(l, 'full')}>{m.dlUpdate}</button>
 						{/if}
 						{#if st.db === 'none'}
-							<button type="button" class="btn dl-btn" aria-label={named(`${m.dlSize(m.mb(f.core.gzip_bytes))} · ${m.dlCommonOnly}`, m.dlGetCore(m.mb(f.core.gzip_bytes)))} title={m.dlGetCore(m.mb(f.core.gzip_bytes))} onclick={() => get(l, 'core')}>{@render down()}<span>{m.dlSize(m.mb(f.core.gzip_bytes))} · {m.dlCommonOnly}</span></button>
+							<button type="button" class="btn dl-btn" aria-label={named(`${m.dlSize(m.mb(dictionary.size(l, 'core')))} · ${m.dlCommonOnly}`, m.dlGetCore(m.mb(dictionary.size(l, 'core'))))} title={m.dlGetCore(m.mb(dictionary.size(l, 'core')))} onclick={() => get(l, 'core')}>{@render down()}<span>{m.dlSize(m.mb(dictionary.size(l, 'core')))} · {m.dlCommonOnly}</span></button>
 						{:else if !st.memory}
 							<button type="button" class="btn quiet dl-btn" aria-label="{m.dlRemove}: {m.langName[l]}" title={m.dlRemove} onclick={() => drop(l)}>
 								<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>

@@ -267,6 +267,35 @@ def written_items(index: Index, out_dir: Path, counts: dict | None = None, keep:
 FILES = threading.RLock()
 
 
+class RunOver(Exception):
+    """An answer came after the run's results were made: it isn't kept, and is asked again."""
+
+
+class _Run:
+    """Who writes the results of the run under way, and what the other threads added to the files meanwhile."""
+    owner: threading.Thread | None = None
+    added = 0
+    over = False
+
+
+def begin_run() -> None:
+    with FILES:
+        _Run.owner, _Run.added, _Run.over = threading.current_thread(), 0, False
+
+
+def added() -> int:
+    """How many times the models' threads added answers in this run."""
+    with FILES:
+        return _Run.added
+
+
+def end_run() -> int:
+    """From here on nothing is added but by the thread that writes the results. Returns what `added` came to."""
+    with FILES:
+        _Run.over = True
+        return _Run.added
+
+
 def read_rows(path: Path) -> list[dict]:
     """The rows of one of the review's files; none when it doesn't exist."""
     with FILES:
@@ -279,6 +308,10 @@ def read_rows(path: Path) -> list[dict]:
 def append_text(path: Path, data: str) -> None:
     if data:
         with FILES:
+            if _Run.owner not in (None, threading.current_thread()):
+                if _Run.over:
+                    raise RunOver
+                _Run.added += 1
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("a", encoding="utf-8", newline="\n") as f:
                 f.write(data)

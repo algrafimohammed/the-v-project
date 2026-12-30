@@ -28,6 +28,7 @@
 	import { adjacency, deepest, headAngle, labelSize, nearestOk, onEdge, overlaps, radiusRange, wordBox, wordFont, wordPlace, type Circle } from '#lib/canvas.ts';
 	import { fill, LOCALE_DIR, num, t, type Locale } from '#lib/i18n.ts';
 	import { DEMO, DEMO_ACROSS } from '#lib/i18n-demo.ts';
+	import type { Sense } from '#lib/types.ts';
 	import { ms } from '#lib/motion.ts';
 	import { ringLayout, TEXT, type RingItem } from '#lib/rings.ts';
 	import BoardWorld, { type WBubble, type WCircle, type WGroup, type WLabel, type WLod } from './BoardWorld.svelte';
@@ -248,6 +249,7 @@
 			return {
 				key: mean,
 				concept: mean,
+				sense: { concept: mean } as unknown as Sense,
 				gloss: d.means[mean],
 				x: Math.cos(a) * (r - p - 14),
 				y: Math.sin(a) * (r - p - 14),

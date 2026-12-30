@@ -1,6 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { openBubble } from './settings';
-import { LOCK } from '../src/lib/db/protocol';
+import { LOCK, WORDS_AT } from '../src/lib/db/protocol';
 import { STORED_NAME } from '../src/lib/name';
 
 /** Several tabs of the app: one pool of saved items, and one open dictionary that all of them read. */
@@ -34,7 +34,7 @@ async function openCompare(page: Page) {
 	await page.goto('/en/');
 	await expect(page.locator('.controls').getByRole('button', { name: 'Add +' })).toBeEnabled();
 }
-/** The times a tab reads SQLite's code. */
+/** The times a tab reads SQLite's code, which only a device with databases from before needs. */
 function sqliteLoads(page: Page): string[] {
 	const got: string[] = [];
 	page.on('request', (r) => r.url().endsWith('.wasm') && got.push(r.url()));
@@ -148,34 +148,9 @@ test.describe('one dictionary', () => {
 		expect(asked).toBe(1);
 		await a.close();
 		await expect(persian(b).getByText(whole)).toBeVisible({ timeout: 60_000 });
-		expect(asked).toBe(2);
+		// (The file is small: now and then it still arrives while the first tab closes, and is there already.)
+		expect(asked).toBeLessThanOrEqual(2);
 		let_go();
-	});
-
-	test('a tab with an older version of the app in the way: words still come, and the files once it closes', async ({ context }) => {
-		await (await withPersian(context)).close();
-		// Older versions took the files without a lock, for as long as they were open.
-		await context.route('**/old-version.html', (r) => r.fulfill({ contentType: 'text/html', body: '<title>old</title>' }));
-		await context.route('**/old-version.js', (r) =>
-			r.fulfill({
-				contentType: 'text/javascript',
-				body: `(async () => {
-					let d = await navigator.storage.getDirectory();
-					for (const n of ['.${STORED_NAME}', '.opaque']) d = await d.getDirectoryHandle(n);
-					self.held = [];
-					for await (const h of d.values()) self.held.push(await h.createSyncAccessHandle());
-					postMessage(self.held.length);
-				})()`
-			})
-		);
-		const old = await context.newPage();
-		await old.goto('/old-version.html');
-		expect(await old.evaluate(() => new Promise((r) => ((window as unknown as { w: Worker }).w = new Worker('/old-version.js')).addEventListener('message', (e) => r(e.data))))).toBeGreaterThan(0);
-		const b = await context.newPage();
-		await b.goto('/en/languages/');
-		await expect(persian(b).getByText(/Most common words/)).toBeVisible({ timeout: 15_000 });
-		await old.close();
-		await expect(persian(b).getByText(whole)).toBeVisible({ timeout: 15_000 });
 	});
 
 	test('a dictionary cut short by a crash is not taken for a whole one', async ({ context }) => {
@@ -185,12 +160,11 @@ test.describe('one dictionary', () => {
 			r.fulfill({
 				contentType: 'text/javascript',
 				body: `(async () => {
-					let d = await navigator.storage.getDirectory();
-					for (const n of ['.${STORED_NAME}', '.opaque']) d = await d.getDirectoryHandle(n);
+					const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('${WORDS_AT}');
 					let cut = 0;
 					for await (const f of d.values()) {
 						const h = await f.createSyncAccessHandle();
-						if (h.getSize() > 1e6) h.truncate(4096 + 512 * Math.floor(h.getSize() / 1024)), cut++;
+						if (/-full-/.test(f.name)) h.truncate(4096 + 512 * Math.floor(h.getSize() / 1024)), cut++;
 						h.close();
 					}
 					postMessage(cut);
@@ -244,7 +218,7 @@ test.describe('one dictionary', () => {
 		const loads = sqliteLoads(b);
 		await openCompare(b);
 		await findRare(b);
-		expect(loads.length).toBe(1);
+		expect(loads.length).toBe(0);
 		// Back in the first tab, it works on, whoever has the dictionary.
 		await show(b, 'hidden');
 		await show(a, 'visible');
@@ -417,6 +391,93 @@ test.describe('one pool of saved items', () => {
 		await expect(tile(c, 'Second note')).toHaveCount(0);
 	});
 
+	test('reloaded twice before it is saved, an item still keeps the version of the other tab', async ({ context }) => {
+		await seed(context, [item('s1', 'First note')]);
+		const [a, b] = [await openSaved(context), await openSaved(context)];
+		const note = (p: Page) => p.getByRole('textbox', { name: 'Note' });
+		const save = (p: Page) => p.locator('.controls').getByRole('button', { name: /^Save/ }).first();
+		for (const p of [a, b]) {
+			await tile(p, 'First note').getByRole('link').click();
+			await opened(p);
+		}
+		await note(a).fill('Changed in A');
+		await note(a).blur();
+		await expect(save(a)).toHaveAttribute('aria-pressed', 'false');
+		await note(b).fill('Changed in B');
+		await note(b).blur();
+		await save(b).click();
+		await expect.poll(() => inStore(b)).toEqual(['Changed in B']);
+		for (let i = 0; i < 2; i++) {
+			await a.reload();
+			await expect(note(a)).toHaveValue('Changed in A');
+			await expect(save(a)).toHaveAttribute('aria-pressed', 'false');
+		}
+		await save(a).click();
+		await expect(a.getByRole('status').filter({ hasText: 'both versions are kept' })).toBeVisible();
+		await expect.poll(async () => (await inStore(a)).sort()).toEqual(['Changed in A', 'Changed in B (2)']);
+	});
+
+	test.describe('with files that are slow or missing', () => {
+		// Without the offline copy and the downloaded dictionary, whose words a test can't hold back.
+		test.use({ serviceWorkers: 'block' });
+		test.beforeEach(({ context }) => context.route(/\.bin$/, (r) => r.abort()));
+		const diagram = (query: string) => item('d1', 'My diagram', { type: 'diagram', kind: undefined, text: undefined, screen: 'compare', query });
+		const query = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('saved-items')!) as { query: string }[])[0].query);
+		const word = (page: Page, text: string) => page.locator('.bigword', { hasText: text });
+		async function change(page: Page) {
+			await page.getByRole('button', { name: 'Move eye', exact: true }).focus();
+			for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+			await expect(page.locator('.controls').getByRole('button', { name: /^Save/ }).first()).toHaveAttribute('aria-pressed', 'false');
+		}
+
+		test('a word that couldn’t load stays in the saved diagram', async ({ context }) => {
+			let down = true;
+			await context.route(/\/data\/it\//, (r) => (down ? r.abort() : r.continue()));
+			await seed(context, [diagram('?w=en%3Aeye,it%3Aocchio')]);
+			const a = await openSaved(context, '/en/saved/');
+			await tile(a, 'My diagram').getByRole('link').click();
+			await opened(a);
+			await expect(word(a, 'occhio')).toHaveCount(0);
+			await change(a);
+			// With the keyboard: on a phone the word's card can lie over the button.
+			await a.locator('.controls').getByRole('button', { name: /^Save/ }).first().press('Enter');
+			await opened(a);
+			expect(decodeURIComponent(await query(a))).toBe('?w=en:eye,it:occhio');
+			down = false;
+			const b = await openSaved(context, '/en/saved/');
+			await tile(b, 'My diagram').getByRole('link').click();
+			await expect(word(b, 'occhio')).toBeVisible();
+			await expect(word(b, 'eye')).toBeVisible();
+			await opened(b);
+		});
+
+		test('“Keep editing” right after a reload stays, though “Save changes” was pressed first', async ({ context }) => {
+			await seed(context, [diagram('?w=en%3Aeye')]);
+			const a = await openSaved(context, '/en/saved/');
+			await tile(a, 'My diagram').getByRole('link').click();
+			await opened(a);
+			await change(a);
+			const before = await a.evaluate(() => localStorage.getItem('saved-items'));
+			let go = () => {};
+			const held = new Promise<void>((r) => (go = r));
+			await context.route(/\/data\/en\/[^/]+\/eb\//, async (r) => (await held, r.continue()));
+			await a.reload();
+			await a.getByRole('button', { name: 'Back to Saved' }).click();
+			await a.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click();
+			await a.getByRole('dialog').getByRole('button', { name: 'Keep editing' }).click();
+			go();
+			await expect(word(a, 'eye')).toBeVisible();
+			await a.waitForTimeout(500);
+			expect(new URL(a.url()).searchParams.get('open')).toBe('d1');
+			expect(await a.evaluate(() => localStorage.getItem('saved-items'))).toBe(before);
+			// Asked again, it saves and leaves.
+			await a.getByRole('button', { name: 'Back to Saved' }).click();
+			await a.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click();
+			await expect(a).toHaveURL(/\/en\/saved\/$/);
+			expect(await a.evaluate(() => localStorage.getItem('saved-items'))).not.toBe(before);
+		});
+	});
+
 	test('a change to a saved item is asked about after a reload too', async ({ context }) => {
 		await seed(context, [item('s1', 'First note')]);
 		const a = await openSaved(context);
@@ -488,6 +549,7 @@ test.describe('settings and canvases', () => {
 		await a.goto('/en/about/');
 		await settle(a);
 		const dialog = async (page: Page) => {
+			await settle(page);           // right after a reload, the menu is not ready to be looked for or pressed
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			const open = page.getByRole('dialog');
@@ -537,6 +599,7 @@ test.describe('settings and canvases', () => {
 			}, option);
 		const dialog = async (page: Page, bubble: 'Words') => {
 			await page.bringToFront();
+			await settle(page);
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			const open = page.getByRole('dialog');

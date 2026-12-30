@@ -343,7 +343,7 @@ test('Arabic keeps the layout unflipped: menu on the left, controls on the right
 test('settings sit in the open menu: dark mode, site language and Advanced settings', async ({ page, isMobile }) => {
 	await ready(page);
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
-	// With the menu open the three settings are laid out in it, and there is no gear.
+	// With the menu open the settings are laid out in it, and there is no gear.
 	await expect(page.getByRole('button', { name: 'Settings', exact: true })).toHaveCount(0);
 	await expect(page.getByRole('group', { name: 'Settings' })).toBeVisible();
 	const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);

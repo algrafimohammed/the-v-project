@@ -7,6 +7,7 @@
  * Pure functions, so the geometry is tested apart from the page.
  */
 import { deepest, farther, inRegion, nearer, type Box, type Circle, type Placed } from './canvas';
+import { aroundFast, solveFast } from './fast/rings';
 
 /** Zoomed far out, text on the canvas is never drawn smaller than this on screen, in pixels. */
 export const MIN_TEXT = 9;
@@ -455,13 +456,18 @@ export function ringLayout(r: Region, items: RingItem[], max = 1.75): { placed: 
 }
 
 function solve(r: Region, items: RingItem[], max: number): { placed: Placed[]; s: number } {
+	const quick = solveFast(r, items, stepFor(r), max);
+	return quick ?? solveHere(r, items, max, quick === null);
+}
+/** The same without WebAssembly; `none` when it is known that nothing fits. */
+export function solveHere(r: Region, items: RingItem[], max: number, none = false): { placed: Placed[]; s: number } {
 	const at = spots(r, stepFor(r));
 	const PAD = 7;
 	const hows: How[] = items.some((i) => i.first && i.round) ? [{ rim: true }, { snug: true }, { rim: true, snug: true }] : [{}, { snug: true }];
 	// A size whose items together cover more than there is can't fit: those aren't tried.
 	const room = at.n * stepFor(r) ** 2;
 	const area = items.reduce((a, i) => a + (i.round ? (Math.PI / 4) * i.w * i.h : i.w * i.h), 0);
-	for (const s of SCALES) {
+	for (const s of none ? [] : SCALES) {
 		if (s > max || (area * s * s > room * 0.86 && s > 0.22)) continue;
 		for (const how of hows) {
 			let best = pack(r, items, at, s, PAD, false, how);
@@ -492,7 +498,8 @@ export function ringsAround(items: RingItem[], middle: Shape | null, fixedAt: (r
 	const key = JSON.stringify([items.map((i) => [i.key, Math.round(i.w), Math.round(i.h), i.lines, i.round]), middle && [middle.w, middle.h], f.map((b) => [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)]), pad, Math.round(from)]);
 	let got = around.get(key);
 	if (!got) {
-		got = solveAround(items, middle, fixedAt, pad, from);
+		const start = startOf(items, middle, pad, from);
+		got = aroundFast(items, middle, fixedAt, pad, start) ?? solveAround(items, middle, fixedAt, pad, start);
 		if (around.size > 600) around.clear();
 		around.set(key, got);
 	}
@@ -500,10 +507,15 @@ export function ringsAround(items: RingItem[], middle: Shape | null, fixedAt: (r
 }
 const around = new Map<string, { r: number; placed: Placed[] }>();
 
-function solveAround(items: RingItem[], middle: Shape | null, fixedAt: (r: number) => Shape[], pad: number, from: number): { r: number; placed: Placed[] } {
+/** The smallest size worth trying: anything smaller hasn't the room for what goes in it. */
+export function startOf(items: RingItem[], middle: Shape | null, pad: number, from: number): number {
 	const covered = items.reduce((a, i) => a + (i.round ? Math.PI * (i.w / 2 + pad / 2) ** 2 : (i.w + pad) * (i.h + pad)), 0) + (middle ? (middle.w + pad) * (middle.h + pad) : 0);
 	const most = Math.max(...items.map((i) => (i.round ? i.w / 2 : Math.hypot(i.w, i.h) / 2) + 8), 0);
-	const start = Math.max(from, Math.sqrt((covered * 1.1) / Math.PI), most);
+	return Math.max(from, Math.sqrt((covered * 1.1) / Math.PI), most);
+}
+
+/** The search without WebAssembly. */
+export function solveAround(items: RingItem[], middle: Shape | null, fixedAt: (r: number) => Shape[], pad: number, start: number): { r: number; placed: Placed[] } {
 	// Around a word everything circles the middle; with nothing there, the items may gather from any side.
 	const sides: [number, number][] = middle ? [[0, 0]] : [[0, 0], [0, 0.45], [0, 1], [-0.5, 0], [-1, 0.3], [0.5, 0.3], [0, -0.3]];
 	const regionAt = (r: number, side: [number, number]): Region => ({ uids: ['r'], ins: [{ uid: 'r', x: 0, y: 0, r }], outs: [], centre: { x: side[0] * r, y: side[1] * r }, fixed: [...(middle ? [middle] : []), ...fixedAt(r)] });
@@ -593,8 +605,11 @@ export function declutter<T extends { key: string; x: number; y: number; w: numb
 		let e = it.e;
 		let me: Shape = it;
 		for (; ; e = Math.max(least, e * 0.9)) {
-			// At its own size everything has a place: the layout gave it one.
-			if (e <= 1) break;
+			// At its own size everything has a place: the layout gave it one. That is all it takes up, not the size tried last.
+			if (e <= 1) {
+				me = { x: it.x, y: it.y, w: it.w, h: it.h };
+				break;
+			}
 			me = { x: it.x, y: it.y, w: it.w * e, h: it.h * e };
 			const free = (b: Shape) => !touches(me, b, 2);
 			if (inside(me.x, me.y, me.w, me.h, it) && boxes.every(free) && (e <= least || [...own.values()].every(free))) break;

@@ -18,6 +18,18 @@ function appHtmlScriptHashes() {
 
 export default defineConfig({
 	plugins: [
+		{
+			// SvelteKit gives the parts of the word worker no names. The service worker needs one: the part only a
+			// device with databases from before December 2026 uses (src/service-worker/index.ts).
+			name: 'worker-part-names',
+			config: {
+				order: 'post',
+				handler: (config) => {
+					const output = config.worker?.rolldownOptions?.output;
+					if (output && !Array.isArray(output)) output.chunkFileNames = '_app/immutable/workers/chunks/[name]-[hash].js';
+				}
+			}
+		},
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter({ fallback: undefined, strict: true }),

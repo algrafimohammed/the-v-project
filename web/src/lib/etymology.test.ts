@@ -179,3 +179,27 @@ describe('circle style', () => {
 		expect(wiktionaryUrl({ l: 'enm', t: 'sugre' }, 'Middle English')).toBe('https://en.wiktionary.org/wiki/sugre#Middle_English');
 	});
 });
+
+describe('the search for earlier forms', () => {
+	const source = (st: Record<string, unknown>) =>
+		new EtymologySource(
+			() => '',
+			() => ({ version: 'v', words: 1, tb: { count: 1 }, kin: { count: 1 }, st: { count: 1 } }) as never,
+			(async () => ({ ok: true, status: 200, json: async () => st })) as unknown as typeof fetch
+		);
+	const row = (t: string, n: number, ...more: unknown[]) => ['ang', t, 'en:x', n, ...more];
+
+	it('answers from the second letter on', async () => {
+		const s = source({ fu: [row('fūl', 9), row('fugol', 4)], ful: [row('fūl', 9)] });
+		expect((await s.steps('fu')).map((x) => x.t)).toEqual(['fūl', 'fugol']);
+		expect((await s.steps('ful')).map((x) => x.t)).toEqual(['fūl']);
+	});
+
+	it('says which have only offensive meanings, and finds as many beside them', async () => {
+		const s = source({ abc: [...Array.from({ length: 5 }, (_, i) => row(`abc${i}`, 50 - i, 0, '', 1)), ...Array.from({ length: 12 }, (_, i) => row(`abcd${i}`, 20 - i, 0, 'fine'))] });
+		const got = await s.steps('abc', 8);
+		expect(got.filter((x) => x.rude)).toHaveLength(5);
+		expect(got.filter((x) => !x.rude).map((x) => x.g)).toEqual(Array(8).fill('fine'));
+		expect(got[0]).toEqual({ l: 'ang', t: 'abc0', word: 'en:x', n: 50, rude: true });
+	});
+});

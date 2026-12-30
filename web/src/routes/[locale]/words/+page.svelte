@@ -11,7 +11,7 @@
 	import MicButton from '#lib/components/MicButton.svelte';
 	import type { Hit } from '#lib/search.ts';
 	import type { Entry } from '#lib/types.ts';
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { prefs } from '#lib/prefs.svelte.ts';
 
 	const base = siteBase();
@@ -88,7 +88,6 @@
 	let searched = $state('');
 	let heard = $state('');
 	let again = $state(0);
-	let timer: ReturnType<typeof setTimeout> | undefined;
 	/** Counts the searches, so that only the latest one shows its answer. */
 	let seq = 0;
 	// A language that finishes downloading brings its words into the results already shown.
@@ -96,7 +95,6 @@
 	$effect(() => {
 		void dbs;
 		const q = filter.trim();
-		clearTimeout(timer);
 		const mine = ++seq;
 		if (!q || !ready) {
 			found = [];
@@ -104,14 +102,15 @@
 			return;
 		}
 		void again;
-		timer = setTimeout(async () => {
+		untrack(() => dictionary.pause(250)).then(async () => {
+			if (mine !== seq) return;
 			const got = await dictionary.search(q, LOCALES, 60, () => mine === seq);
 			if (mine === seq) {
 				found = got.hits;
 				missed = got.missed;
 				searched = q;
 			}
-		}, 250);
+		});
 	});
 	const firstGloss = (e: Entry) => glossOf(data?.concepts[e.senses[0]?.concept], locale, { original: settings.showOriginal });
 	const compareHref = (e: Entry) => `${base}/${locale}/?w=${encodeURIComponent(e.id)}`;
@@ -148,7 +147,7 @@
 <div class="filter">
 	<label class="field-label" for="filter">{m.filterWords}</label>
 	<div class="box" class:voice={settings.voiceInput}>
-		<input id="filter" type="search" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="filter-hint" bind:value={filter} />
+		<input id="filter" onfocus={() => dictionary.warm()} type="search" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="filter-hint" bind:value={filter} />
 		<MicButton lang={locale} {locale} ontext={(x) => (filter = x)} onstate={(x) => (heard = x)} />
 	</div>
 	<p id="filter-hint" class="hint">{m.filterWordsHint}</p>
