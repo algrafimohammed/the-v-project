@@ -46,8 +46,10 @@
 	const search = $derived(browser ? page.url.search : '');
 	// The three functions are canvas pages: no page padding, the plane fills the main area.
 	// A saved item open on its own screen is a canvas page too.
+	/** About and its pages are canvases of notes and circles. */
+	const ABOUT = ['about/', 'credits/', 'etymology/', 'contribute/', 'words/'];
 	const isCanvas = $derived(
-		[`/${locale}/`, `/${locale}/across/`, `/${locale}/meaning/`, `/${locale}/canvas/`].includes(here) ||
+		['', 'across/', 'meaning/', 'canvas/', ...ABOUT].some((p) => here === `/${locale}/${p}`) ||
 			(here === `/${locale}/saved/` && browser && (saved.held?.id ?? '') === page.url.searchParams.get('open')) ||
 			(here === `/${locale}/saved/` && browser && saved.items.some((x) => x.id === page.url.searchParams.get('open')))
 	);

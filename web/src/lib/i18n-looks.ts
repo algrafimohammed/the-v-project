@@ -5,21 +5,15 @@ import type { ScreenKey } from './i18n-manual';
 export interface LooksText {
 	groupWords: string;
 	groupEty: string;
-	preview: string;
 	copyEmail: string;
 	copied: string;
 	/** The way a meaning takes to the screen, as three steps. */
 	from: string;
 	flow: [string, string][];
-	/** The four sections of the About page as questions, in their order. */
-	asks: [string, string, string, string];
 	/** "Not dirty", the meaning the four words of the picture share. */
 	shared: [string, string];
-	help: string;
 	contribute: string;
 	allWords: string;
-	allWordsText: string;
-	helpText: string;
 	/** What each picture of a screen shows. */
 	caps: Record<ScreenKey, string[]>;
 	next: string;
@@ -47,18 +41,13 @@ export interface LooksText {
 const en: LooksText = {
 	groupWords: 'Words',
 	groupEty: 'Etymologies',
-	preview: 'Preview',
 	copyEmail: 'Copy the address',
 	copied: 'Copied',
 	from: 'Where the meanings come from',
 	flow: [['Open dictionaries', 'Wiktionary, WordNet, Wikidata and others'], ['Two AI models check', 'A link AI suggests shows only when both agree'], ['Your screen', 'Text a machine translated carries a mark']],
-	asks: ['What is it?', 'Where do the meanings come from, and is AI used?', 'May I reuse the words?', 'Does it work for everyone?'],
 	shared: ['not', 'dirty'],
-	help: 'How to use it',
 	contribute: 'Contribute',
 	allWords: 'Every word',
-	allWordsText: 'Browse the full list, or suggest a missing word.',
-	helpText: 'Every screen and symbol, in pictures.',
 	caps: {
 		compare: ['Add a word.', 'Add another. They overlap where they share a meaning.', 'Drag one away to part them.'],
 		across: ['Pick a word and a language.', 'Each circle is one meaning, with its translation.'],
@@ -90,18 +79,13 @@ const en: LooksText = {
 const ar: LooksText = {
 	groupWords: 'الكلمات',
 	groupEty: 'أصول الكلمات',
-	preview: 'معاينة',
 	copyEmail: 'انسخ العنوان',
 	copied: 'نُسخ',
 	from: 'من أين تأتي المعاني',
 	flow: [['معاجم مفتوحة', 'ويكاموس وWordNet وويكي بيانات وغيرها'], ['نموذجان يفحصان', 'لا يظهر رابط يقترحه الذكاء الاصطناعي إلا إذا اتفقا'], ['شاشتك', 'على النص المترجم آليًا علامة']],
-	asks: ['ما هذا؟', 'من أين تأتي المعاني، وهل يُستعمل الذكاء الاصطناعي؟', 'هل لي أن أعيد استعمال الكلمات؟', 'هل يناسب الجميع؟'],
 	shared: ['غير', 'متسخ'],
-	help: 'كيف تستعمله',
 	contribute: 'ساهم',
 	allWords: 'كل الكلمات',
-	allWordsText: 'تصفّح القائمة كاملة، أو اقترح كلمة ناقصة.',
-	helpText: 'كل الشاشات والرموز بالصور.',
 	caps: {
 		compare: ['أضف كلمة.', 'أضف أخرى، فتتداخلان حيث تشتركان في معنى.', 'اسحب إحداهما بعيدًا لتفترقا.'],
 		across: ['اختر كلمة ولغة.', 'كل دائرة معنًى واحد مع ترجمته.'],
@@ -133,18 +117,13 @@ const ar: LooksText = {
 const it: LooksText = {
 	groupWords: 'Parole',
 	groupEty: 'Etimologie',
-	preview: 'Anteprima',
 	copyEmail: 'Copia l’indirizzo',
 	copied: 'Copiato',
 	from: 'Da dove vengono i significati',
 	flow: [['Dizionari aperti', 'Wiktionary, WordNet, Wikidata e altri'], ['Due modelli di IA controllano', 'Un collegamento proposto dall’IA compare solo se concordano'], ['Il tuo schermo', 'Il testo tradotto da una macchina ha un segno']],
-	asks: ['Che cos’è?', 'Da dove vengono i significati, e si usa l’IA?', 'Posso riusare le parole?', 'Funziona per tutti?'],
 	shared: ['non', 'sporco'],
-	help: 'Come si usa',
 	contribute: 'Contribuisci',
 	allWords: 'Tutte le parole',
-	allWordsText: 'Sfoglia l’elenco completo o proponi una parola che manca.',
-	helpText: 'Ogni schermata e simbolo, in immagini.',
 	caps: {
 		compare: ['Aggiungi una parola.', 'Aggiungine un’altra: si sovrappongono dove condividono un significato.', 'Trascinane una lontano per separarle.'],
 		across: ['Scegli una parola e una lingua.', 'Ogni cerchio è un significato, con la traduzione.'],
@@ -176,18 +155,13 @@ const it: LooksText = {
 const fa: LooksText = {
 	groupWords: 'واژه‌ها',
 	groupEty: 'ریشه‌ها',
-	preview: 'پیش‌نمایش',
 	copyEmail: 'رونوشت نشانی',
 	copied: 'رونوشت شد',
 	from: 'معناها از کجا می‌آیند',
 	flow: [['فرهنگ‌های آزاد', 'ویکی‌واژه، وردنت، ویکی‌داده و دیگران'], ['دو مدل بررسی می‌کنند', 'پیوند پیشنهادی هوش مصنوعی فقط با توافق هر دو نشان داده می‌شود'], ['صفحهٔ شما', 'متن ترجمهٔ ماشینی نشان دارد']],
-	asks: ['این چیست؟', 'معناها از کجا می‌آیند و آیا هوش مصنوعی به کار می‌رود؟', 'آیا می‌توانم واژه‌ها را به کار ببرم؟', 'آیا برای همه کار می‌کند؟'],
 	shared: ['آلوده', 'نیست'],
-	help: 'چگونه به کار می‌رود',
 	contribute: 'مشارکت',
 	allWords: 'همهٔ واژه‌ها',
-	allWordsText: 'فهرست کامل را ببینید یا واژه‌ای که نیست پیشنهاد دهید.',
-	helpText: 'همهٔ صفحه‌ها و نمادها با تصویر.',
 	caps: {
 		compare: ['یک واژه بیفزایید.', 'یکی دیگر بیفزایید؛ هر جا هم‌معنا باشند روی هم می‌افتند.', 'یکی را دور بکشید تا از هم جدا شوند.'],
 		across: ['یک واژه و یک زبان برگزینید.', 'هر دایره یک معناست با ترجمه‌اش.'],

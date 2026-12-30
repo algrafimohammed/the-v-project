@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { openBubble } from './settings';
+import { openSetting } from './settings';
 
-const HINTS = ['help-seen', 'help-across-seen', 'help-canvas-seen', 'ety-hint-seen', 'search-hint-seen', 'to-help-seen', 'to-board-seen'];
+const HINTS = ['help-seen', 'help-across-seen', 'help-canvas-seen', 'ety-hint-seen', 'search-hint-seen', 'to-help-seen', 'to-board-seen', 'circle-canvas-tip'];
 test.beforeEach(async ({ page }) => {
 	await page.addInitScript((keys) => {
 		for (const k of keys) localStorage.setItem(k, '1');
@@ -15,15 +15,14 @@ async function settings(page: Page): Promise<Locator> {
 	if (await menu.isVisible()) await menu.click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
-	await expect(dialog.getByRole('heading', { name: 'Customization' })).toBeVisible();
+	await expect(dialog.getByRole('tab', { name: 'Customization' })).toBeVisible();
+	await expect(dialog.locator('.disc').first()).toBeVisible();
 	return dialog;
 }
 const middle = async (l: Locator) => {
 	const b = (await l.boundingBox())!;
 	return { x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width / 2 };
 };
-const ring = (d: Locator, tab: string) => middle(d.locator(`[data-tab=${tab}] > .ring`));
-const gap = (a: { x: number; y: number; r: number }, b: { x: number; y: number; r: number }) => Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r;
 const drag = async (page: Page, l: Locator, dx: number, dy: number) => {
 	const at = await middle(l);
 	await page.mouse.move(at.x, at.y);
@@ -33,110 +32,164 @@ const drag = async (page: Page, l: Locator, dx: number, dy: number) => {
 	await page.waitForTimeout(350);
 };
 
-test('settings fill the screen as a canvas: a back arrow, and tabs as circles that overlap only where they share options', async ({ page }) => {
+/** No two circles overlap, and no heading is under one. */
+const overlapping = (d: Locator) =>
+	d.locator('.disc, .stage h3').evaluateAll((els) => {
+		const b = els.map((e) => ({ n: e.getAttribute('data-key') ?? e.textContent, disc: e.classList.contains('disc'), r: e.getBoundingClientRect() }));
+		const out: string[] = [];
+		for (const [i, p] of b.entries())
+			for (const q of b.slice(i + 1)) {
+				if (!p.disc && !q.disc) continue;
+				const [c, o] = p.disc ? [p, q] : [q, p];
+				const x = c.r.x + c.r.width / 2;
+				const y = c.r.y + c.r.height / 2;
+				const far = o.disc ? Math.hypot(x - o.r.x - o.r.width / 2, y - o.r.y - o.r.height / 2) - o.r.width / 2 : Math.hypot(Math.max(o.r.left - x, 0, x - o.r.right), Math.max(o.r.top - y, 0, y - o.r.bottom));
+				if (far < c.r.width / 2 - 1) out.push(`${p.n} and ${q.n}`);
+			}
+		return out;
+	});
+const places = (d: Locator) => d.locator('.disc').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-key')} ${['x', 'y', 'width'].map((k) => Math.round(e.getBoundingClientRect()[k as 'x'])).join()}`));
+const again = (d: Page | Locator) => d.getByRole('button', { name: 'Return the canvas to its original shape' });
+const tabOf = (d: Locator, name: string) => d.getByRole('tab', { name, exact: true });
+
+test('every settings tab is a canvas of its own, each setting a circle on it that overlaps no other', async ({ page }) => {
 	const d = await settings(page);
 	const { width, height } = page.viewportSize()!;
 	await expect.poll(() => d.boundingBox()).toEqual({ x: 0, y: 0, width, height });
-	const tabs = ['customization', 'accessibility', 'languages', 'about', 'account', 'licensing'];
-	const at = await Promise.all(tabs.map((t) => ring(d, t)));
-	for (const [i, a] of at.entries())
-		for (const [j, b] of at.entries()) {
-			if (j <= i) continue;
-			if (i === 0 && j === 1) expect(gap(a, b)).toBeLessThan(-20);
-			else expect(gap(a, b), `${tabs[i]} and ${tabs[j]}`).toBeGreaterThan(0);
-		}
+	for (const [name, n] of [['Customization', 18], ['Languages', 5], ['Accessibility', 5], ['Account', 1], ['Licensing', 2], ['About', 14]] as const) {
+		await tabOf(d, name).click();
+		await expect(d.getByRole('tabpanel', { name })).toBeVisible();
+		await expect(d.locator('.disc')).toHaveCount(n);
+		await page.waitForTimeout(400);
+		expect(await overlapping(d), name).toEqual([]);
+		await expect(again(d)).toHaveCount(0);
+	}
+	// The arrow keys go from tab to tab.
+	await tabOf(d, 'About').press('ArrowRight');
+	await expect(tabOf(d, 'Customization')).toBeFocused();
+	await expect(d.locator('.disc')).toHaveCount(18);
 	await d.getByRole('button', { name: 'Back to the app' }).click();
 	await expect(d).toBeHidden();
 	await expect(page.getByRole('button', { name: 'Advanced settings' })).toBeFocused();
 });
 
-test('pulled apart, both circles have the options they shared; pushed together or put back, they share them again', async ({ page, isMobile }) => {
+test('a press opens a circle where it stands: the others make room, and a second press or one beside it closes it', async ({ page }) => {
 	const d = await settings(page);
-	const grip = d.getByRole('button', { name: 'Move Accessibility' });
+	await page.waitForTimeout(300);
+	const before = await places(d);
 	const font = d.getByRole('button', { name: 'Font', exact: true });
-	await expect(font).toHaveCount(1);
-	const back = d.getByRole('button', { name: 'Put everything back' });
-	await expect(back).toBeDisabled();
-	// Straight away from the other circle: down on a phone, to the side on a computer.
-	const { width, height } = page.viewportSize()!;
-	await drag(page, grip, isMobile ? 0 : width * 0.25, isMobile ? height * 0.2 : 0);
-	await expect(font).toHaveCount(2);
-	expect(gap(await ring(d, 'customization'), await ring(d, 'accessibility'))).toBeGreaterThan(0);
-	// Let go over the other circle, they are one diagram again.
-	const c = await ring(d, 'customization');
-	const a = await ring(d, 'accessibility');
-	await drag(page, grip, (c.x - a.x) * 0.6, (c.y - a.y) * 0.6);
-	await expect(font).toHaveCount(1);
-	await back.click();
-	await expect(back).toBeDisabled();
-	// From the keyboard too.
-	await grip.focus();
-	for (let i = 0; i < 3; i++) await page.keyboard.press(isMobile ? 'Shift+ArrowDown' : 'Shift+ArrowRight');
-	await expect(font).toHaveCount(2);
-});
-
-test('a circle dropped on one it shares nothing with goes to a free place beside it', async ({ page }) => {
-	const d = await settings(page);
-	const about = await ring(d, 'about');
-	const lang = await ring(d, 'languages');
-	await drag(page, d.getByRole('button', { name: 'Move Languages' }), about.x - lang.x, about.y - lang.y);
-	expect(gap(await ring(d, 'about'), await ring(d, 'languages'))).toBeGreaterThan(0);
-});
-
-test('every setting can be found by its name from far, and only what is gone into shows its options', async ({ page, isMobile }) => {
-	const d = await settings(page);
-	const look = d.getByRole('button', { name: /^Look, / });
-	if (!isMobile) for (const name of ['Zoom buttons', 'Dark theme shade', 'Names of controls', 'Place of controls']) await expect(look).toContainText(name);
-	await look.click();
-	const group = d.getByRole('group', { name: 'Look', exact: true });
-	await expect(group.getByRole('slider', { name: 'Zoom buttons' })).toBeInViewport({ ratio: 1 });
-	await expect(d.getByRole('switch')).toHaveCount(0);
-	await expect(d.getByRole('button', { name: /^Words, / })).toHaveCount(1);
-	// The row at the top goes to any other tab from there.
-	await d.getByRole('button', { name: 'Go to Languages' }).click();
-	await expect(d.getByRole('button', { name: 'Go to Languages' })).toHaveAttribute('aria-current', 'true');
-	await expect(d.getByRole('heading', { name: 'Languages' })).toBeInViewport({ ratio: 1 });
-	await expect(d.getByRole('button', { name: /^Look, / })).toHaveCount(1);
-});
-
-test('the keyboard goes on inside a bubble it opened, and “What it does” comes near enough to read', async ({ page, isMobile }) => {
-	const d = await settings(page);
-	await d.getByRole('button', { name: /^Preferences, / }).focus();
-	await page.keyboard.press('Enter');
-	await page.keyboard.press('Tab');
-	const pin = d.getByRole('group', { name: 'Preferences', exact: true }).getByRole('checkbox', { name: 'Add to the screen' }).first();
-	await expect(pin).toBeFocused();
-	const help = d.locator('#set-hideOffensive-h');
-	if (isMobile) {
-		await d.getByRole('button', { name: 'What it does' }).first().click();
-		await expect(d.getByRole('button', { name: 'What it does' })).toHaveCount(0);
-	}
-	await expect.poll(async () => (await help.boundingBox())!.height).toBeGreaterThan(30);
-	await expect(help).toBeInViewport({ ratio: 1 });
-});
-
-test('Account and Licensing open their words as a note', async ({ page }) => {
-	const d = await settings(page);
-	await d.getByRole('button', { name: 'Licensing', exact: true }).click();
-	const note = d.getByRole('group', { name: 'Licensing', exact: true });
-	await expect(note.getByRole('link')).toHaveAttribute('href', /credits/);
-	await expect(note).toBeInViewport({ ratio: 0.99 });
-	await d.getByRole('button', { name: 'Go to Account' }).click();
-	await expect(d.getByRole('group', { name: 'Account', exact: true })).toBeInViewport({ ratio: 0.99 });
-	await expect(note).toHaveCount(0);
-});
-
-test('an option switches on its own circle, and About opens notes that Escape closes one at a time', async ({ page }) => {
-	const d = await settings(page);
-	await openBubble(d, 'Words');
-	const ipa = d.getByRole('switch', { name: 'IPA under each word' });
-	await ipa.check();
-	expect(await page.evaluate(() => JSON.parse(localStorage.getItem('advanced-settings')!).ipaUnder)).toBe(true);
+	await font.click();
+	await expect(font).toHaveAttribute('aria-expanded', 'true');
+	await expect(d.getByText('The letters of the whole app, in every language.')).toBeVisible();
+	await d.getByRole('combobox', { name: 'Font' }).selectOption('classic');
+	await page.waitForTimeout(300);
+	expect(await overlapping(d)).toEqual([]);
+	// Opened is not changed: there is nothing to put back.
+	await expect(again(d)).toHaveCount(0);
+	await font.press('Enter');
+	await expect(font).toHaveAttribute('aria-expanded', 'false');
 	await d.getByRole('button', { name: 'Recenter' }).click();
 	await page.waitForTimeout(350);
-	await d.getByRole('button', { name: 'About', exact: true }).click();
-	await page.waitForTimeout(350);
-	await d.getByRole('button', { name: 'Contact', exact: true }).click();
+	expect(await places(d)).toEqual(before);
+	expect(await page.evaluate(() => JSON.parse(localStorage.getItem('look') ?? '{}').font)).toBe('classic');
+});
+
+test('circles are moved, resized and hidden, and the button at the top right puts them all back; what is set stays', async ({ page }) => {
+	const d = await settings(page);
+	await page.waitForTimeout(300);
+	const before = await places(d);
+	const colors = await openSetting(d, 'palette');
+	await colors.getByRole('combobox').selectOption({ index: 1 });
+	// Moved by the symbol on its edge.
+	const was = await middle(colors);
+	await drag(page, d.getByRole('button', { name: 'Move Colors' }), 40, 110);
+	expect((await middle(colors)).y - was.y).toBeGreaterThan(60);
+	expect(await overlapping(d)).toEqual([]);
+	const back = again(d);
+	await expect(back).toBeVisible();
+	const b = (await back.boundingBox())!;
+	expect(b.x + b.width).toBeGreaterThan(page.viewportSize()!.width - 30);
+	expect(b.y).toBeLessThan(40);
+	await expect(d.locator('.hint-say')).toHaveText('Return the canvas to its original shape');
+	await back.click();
+	await page.waitForTimeout(400);
+	expect(await places(d)).toEqual(before);
+	await expect(back).toHaveCount(0);
+
+	// Resized by the dot: smaller, it holds less.
+	await openSetting(d, 'font');
+	const font = d.locator('.disc[data-key=font]');
+	const big = (await middle(font)).r;
+	await drag(page, d.getByRole('slider', { name: 'Size of Font' }), -60, -60);
+	expect((await middle(font)).r).toBeLessThan(big - 30);
+	expect(await overlapping(d)).toEqual([]);
+	await d.getByRole('slider', { name: 'Size of Font' }).press('ArrowUp');
+
+	// Hidden: only the circle goes.
+	await openSetting(d, 'palette');
+	await d.getByRole('button', { name: 'Hide Colors' }).click();
+	await expect(d.getByRole('button', { name: 'Colors', exact: true })).toHaveCount(0);
+	await expect(d.locator('.hint-say')).toContainText('The setting itself stays as it is.');
+	expect(await page.evaluate(() => JSON.parse(localStorage.getItem('look')!).palette)).not.toBe('standard');
+	await back.click();
+	await page.waitForTimeout(400);
+	expect(await places(d)).toEqual(before);
+});
+
+test('a tab that is left, or settings that are closed, come back in their original shape', async ({ page, isMobile }) => {
+	const d = await settings(page);
+	await page.waitForTimeout(300);
+	const before = await places(d);
+	await openSetting(d, 'font');
+	await d.getByRole('button', { name: 'Hide Font' }).click();
+	await expect(d.locator('.disc')).toHaveCount(17);
+	await tabOf(d, 'Languages').click();
+	await expect(again(d)).toHaveCount(0);
+	await tabOf(d, 'Customization').click();
+	await page.waitForTimeout(400);
+	expect(await places(d)).toEqual(before);
+	await openSetting(d, 'palette');
+	await d.getByRole('button', { name: 'Hide Colors' }).click();
+	await d.getByRole('button', { name: 'Back to the app' }).click();
+	const menu = page.getByRole('button', { name: 'Expand menu' });
+	if (isMobile && (await menu.getAttribute('aria-expanded')) === 'false') await menu.click();
+	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	await page.waitForTimeout(500);
+	expect(await places(d)).toEqual(before);
+	await expect(again(d)).toHaveCount(0);
+});
+
+test('everything on a circle works from the keyboard, and the focus goes on after a circle is hidden', async ({ page }) => {
+	const d = await settings(page);
+	await page.waitForTimeout(300);
+	const font = d.getByRole('button', { name: 'Font', exact: true });
+	await font.focus();
+	await page.keyboard.press('Enter');
+	await page.keyboard.press('Tab');
+	await expect(d.getByRole('combobox', { name: 'Font' })).toBeFocused();
+	await page.keyboard.press('Tab');
+	await expect(d.getByRole('button', { name: 'Move Font' })).toBeFocused();
+	await page.keyboard.press('ArrowDown');
+	await expect(again(d)).toBeVisible();
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Enter');
+	await expect(font).toHaveCount(0);
+	await expect(d.getByRole('button', { name: 'Colors', exact: true })).toBeFocused();
+	await page.keyboard.press('Escape');
+	await expect(d).toBeHidden();
+});
+
+test('Account and Licensing show their words in a note, and About opens notes that Escape closes one at a time', async ({ page }) => {
+	const d = await settings(page);
+	await tabOf(d, 'Licensing').click();
+	await expect(d.getByRole('group', { name: 'Licensing', exact: true })).toContainText('CC BY-SA 4.0');
+	await expect(d.getByRole('group', { name: 'Licensing', exact: true })).toBeInViewport({ ratio: 0.99 });
+	await expect(d.getByRole('link')).toHaveAttribute('href', /credits/);
+	await tabOf(d, 'Account').click();
+	await expect(d.getByRole('group', { name: 'Account', exact: true })).toBeInViewport({ ratio: 0.99 });
+	await tabOf(d, 'About').click();
+	await expect(d.getByRole('link', { name: 'Help' })).toHaveCount(0);
+	await d.getByRole('button', { name: 'Contact', exact: true }).press('Enter');
 	const note = d.getByRole('group', { name: 'Contact', exact: true });
 	await expect(note.getByRole('link')).toHaveAttribute('href', /^mailto:/);
 	await expect(note).toBeInViewport({ ratio: 0.95 });
@@ -145,6 +198,54 @@ test('an option switches on its own circle, and About opens notes that Escape cl
 	await expect(d).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(d).toBeHidden();
+});
+
+test('About and its pages are canvases of circles and notes; none of their circles overlap, and what is hidden comes back', async ({ page }) => {
+	for (const path of ['about', 'credits', 'etymology', 'contribute', 'words']) {
+		await page.goto(`/en/${path}/?nobar=1`);
+		await page.waitForLoadState('networkidle');
+		await expect(page.locator('.plane .disc').first()).toBeVisible();
+		await page.waitForTimeout(600);
+		expect(await overlapping(page.locator('main')), path).toEqual([]);
+		await expect(page.locator('main a[href*="/help/"]')).toHaveCount(0);
+	}
+	const add = page.getByRole('button', { name: 'Add a word', exact: true });
+	await page.getByRole('button', { name: /^Arabic/ }).focus();
+	const n = await page.locator('.disc').count();
+	await page.getByRole('button', { name: /^Hide Arabic/ }).press('Enter');
+	await expect(page.locator('.disc')).toHaveCount(n - 1);
+	await again(page).click();
+	await expect(page.locator('.disc')).toHaveCount(n);
+	await expect(add).toHaveCount(1);
+});
+
+test('contributing: a circle picks what to add, and what is written shows in the circle beside it', async ({ page }) => {
+	await page.goto('/en/contribute/?nobar=1');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: 'An etymology', exact: true }).click();
+	await expect(page.getByRole('button', { name: 'An etymology', exact: true })).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('textbox', { name: 'Word', exact: true }).fill('dental');
+	await page.getByRole('textbox', { name: 'Form', exact: true }).fill('dentalis');
+	await page.getByRole('button', { name: 'Add an older step' }).press('Enter');
+	await page.getByRole('textbox', { name: 'Form', exact: true }).last().fill('dens');
+	await expect(page.locator('.disc[data-key=look]')).toContainText('dental');
+	await expect(page.locator('.disc[data-key^=old]')).toHaveText([/dentalis/, /dens.*oldest/]);
+	await page.waitForTimeout(300);
+	expect(await overlapping(page.locator('main'))).toEqual([]);
+	await page.getByRole('textbox', { name: 'Word', exact: true }).press('Enter');
+	await expect(page.getByText('This is only a preview: nothing was sent.')).toBeAttached();
+});
+
+test('all words: a language’s circle looks in that one only, and each word found is a circle that opens it', async ({ page }) => {
+	await page.goto('/en/words/?nobar=1');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('searchbox', { name: 'Search words' }).fill('casa');
+	const found = page.locator('.disc a.whole');
+	await expect(found.first()).toBeAttached();
+	await expect(page.getByRole('link', { name: 'casa, Italian' })).toHaveAttribute('href', /\?w=it%3Acasa/);
+	await page.getByRole('button', { name: /^English/ }).click();
+	await expect(page.getByRole('button', { name: /^English/ })).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.getByRole('link', { name: 'casa, Italian' })).toHaveCount(0);
 });
 
 test('resting on a quick setting explains it beside the row: neither over its x nor over the canvas above', async ({ page, isMobile }) => {

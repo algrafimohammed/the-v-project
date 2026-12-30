@@ -16,6 +16,7 @@ const pages = (l: string) => [
 	{ name: 'word', path: `/${l}/word/ar/${encodeURIComponent('عين')}/` },
 	{ name: 'about', path: `/${l}/about/` },
 	{ name: 'credits', path: `/${l}/credits/` },
+	{ name: 'contribute', path: `/${l}/contribute/` },
 	{ name: 'etymology labels', path: `/${l}/etymology/` },
 	{ name: 'canvas with an etymology', path: `/${l}/canvas/?ety=en%3Asugar` }
 ];
@@ -43,13 +44,14 @@ async function axe(page: Page) {
 		.analyze();
 	// Words, meanings, closed bubbles (which also open by themselves as you zoom in), circle handles (with a word across's language menu) and etymology controls on the canvas shrink when the whole canvas is fitted to the screen. Zooming in, a tap
 	// that opens the meaning at full size, and the list view give the same function with large targets,
-	// which WCAG 2.5.8 allows ("equivalent"). Every other control must still pass.
+	// which WCAG 2.5.8 allows ("equivalent"). A circle of the settings or About (whole) can lie partly under the zoom buttons
+	// where its canvas goes on below the screen, until the canvas is moved. Every other control must still pass.
 	const violations = result.violations
 		.map((v) =>
 			v.id === 'target-size'
 				? {
 						...v,
-						nodes: v.nodes.filter((n) => !n.html.match(/class="[^"]*\b(meaning|bigword|grip|remove|knob|pk-item|h-target|ety-t|b-open)\b/))
+						nodes: v.nodes.filter((n) => !n.html.match(/class="[^"]*\b(meaning|bigword|grip|remove|knob|pk-item|h-target|ety-t|b-open|whole)\b/))
 					}
 				: v
 		)

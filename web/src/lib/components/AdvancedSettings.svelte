@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { LOCALE_DIR, type Locale } from '#lib/i18n.ts';
-	import type { TabKey } from '#lib/settings-canvas.ts';
 	import SettingsCanvas from './SettingsCanvas.svelte';
 
 	/** The settings over the whole screen, as a canvas of their own; the arrow at the top goes back to the app. */
@@ -10,7 +9,7 @@
 	let canvas: SettingsCanvas | undefined = $state();
 	let shown = $state(false);
 
-	export async function open(at?: TabKey) {
+	export async function open(at?: Parameters<SettingsCanvas['go']>[0]) {
 		shown = true;
 		dialog?.showModal();
 		await tick();

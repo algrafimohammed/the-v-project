@@ -1,3 +1,4 @@
+import { openSetting } from './settings';
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
@@ -193,10 +194,11 @@ test('a setting put on the screen by an item can be taken off, and Advanced sett
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
 	await expect(dialog.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
+	await openSetting(dialog, 'ipaUnder');
 	await expect(dialog.getByText('This changes only the saved item that is open.').first()).toBeVisible();
 	// "Hide offensive words" is always the person's own.
-	const mine = dialog.locator('.opt', { hasText: 'Hide offensive words' });
-	await expect(mine.locator('.item-only')).toHaveCount(0);
+	const mine = await openSetting(dialog, 'hideOffensive');
+	await expect(mine).not.toContainText('This changes only the saved item');
 	await mine.getByRole('switch').check();
 	expect((await ownSettings(page)).hideOffensive).toBe(true);
 	expect((await ownSettings(page)).quick).toEqual(['hideOld']);

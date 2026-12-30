@@ -1,5 +1,4 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { openBubble } from './settings';
 import { LOCK, WORDS_AT } from '../src/lib/db/protocol';
 import { STORED_NAME } from '../src/lib/name';
 
@@ -553,17 +552,17 @@ test.describe('settings and canvases', () => {
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			const open = page.getByRole('dialog');
-			await openBubble(open, 'Words');
+			await expect(open.getByRole('switch', { name: 'IPA under each word' })).toBeAttached();
 			return open;
 		};
 		// Kept once, so that what fills the device leaves an older choice behind.
-		await (await dialog(a)).getByRole('switch', { name: 'IPA under each word' }).click();
+		await (await dialog(a)).getByRole('switch', { name: 'IPA under each word' }).press('Space');
 		await fill(a);
 		await a.reload();
 		const set = await dialog(a);
 		await expect(set.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
-		await set.getByRole('switch', { name: 'IPA under each word' }).click();
-		await set.getByRole('switch', { name: 'Pointers to things out of view' }).click();
+		await set.getByRole('switch', { name: 'IPA under each word' }).press('Space');
+		await set.getByRole('switch', { name: 'Pointers to things out of view' }).press('Space');
 		await a.waitForTimeout(300);
 		await a.reload();
 		const again = await dialog(a);
@@ -574,6 +573,7 @@ test.describe('settings and canvases', () => {
 
 		await a.goto('/en/words/');
 		await settle(a);
+		await a.getByRole('button', { name: 'Add a word', exact: true }).press('Enter');
 		await fill(a);
 		await a.locator('#s-word').fill('zyx');
 		await a.locator('#s-meaning').fill('a word nobody has');
@@ -597,20 +597,20 @@ test.describe('settings and canvases', () => {
 				const s = JSON.parse(localStorage.getItem('advanced-settings') ?? '{}');
 				return s[o];
 			}, option);
-		const dialog = async (page: Page, bubble: 'Words') => {
+		const dialog = async (page: Page) => {
 			await page.bringToFront();
 			await settle(page);
 			if (await page.getByRole('button', { name: 'Expand menu' }).isVisible()) await page.getByRole('button', { name: 'Expand menu' }).click();
 			await page.getByRole('button', { name: 'Advanced settings' }).click();
 			const open = page.getByRole('dialog');
-			await openBubble(open, bubble);
+			await expect(open.getByRole('switch', { name: 'IPA under each word' })).toBeAttached();
 			return open;
 		};
 		// Both settings pages open at once, each from before the other's change.
-		const [da, db] = [await dialog(a, 'Words'), await dialog(b, 'Words')];
-		await da.getByRole('switch', { name: 'IPA under each word' }).click();
+		const [da, db] = [await dialog(a), await dialog(b)];
+		await da.getByRole('switch', { name: 'IPA under each word' }).press('Space');
 		await expect(db.getByRole('switch', { name: 'IPA under each word' })).toBeChecked();
-		await db.getByRole('switch', { name: 'Pointers to things out of view' }).click();
+		await db.getByRole('switch', { name: 'Pointers to things out of view' }).press('Space');
 		await expect(da.getByRole('switch', { name: 'Pointers to things out of view' })).not.toBeChecked();
 		expect([await set(a, 'ipaUnder'), await set(a, 'edgePointers')]).toEqual([true, false]);
 	});
