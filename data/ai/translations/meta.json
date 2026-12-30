@@ -32,24 +32,25 @@
     "gemini-helium",
     "groq/openai/gpt-oss-120b",
     "groq/qwen/qwen3.8-27b",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free"
   ],
   "checked": {
     "ar": {
-      "acceptable": 40709,
-      "not_acceptable": 3277
+      "acceptable": 53342,
+      "not_acceptable": 4937
     },
     "en": {
-      "acceptable": 307,
-      "not_acceptable": 17
+      "acceptable": 393,
+      "not_acceptable": 23
     },
     "it": {
-      "acceptable": 41098,
-      "not_acceptable": 1565
+      "acceptable": 54702,
+      "not_acceptable": 2360
     },
     "fa": {
-      "acceptable": 38596,
-      "not_acceptable": 5350
+      "acceptable": 51538,
+      "not_acceptable": 6913
     }
   },
   "check_models": [
@@ -58,17 +59,19 @@
     "groq/openai/gpt-oss-20b",
     "groq/qwen/qwen3.8-27b",
     "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
-    "openrouter/z-ai/glm-5.3:free"
+    "openrouter/z-ai/glm-5.3:free",
+    "zai/glm-4.5-flash"
   ],
   "judged": {
     "gemini": 277,
     "checker": 254,
     "veto": 158
   },
-  "waiting_for_judge": 9528,
+  "waiting_for_judge": 13552,
   "other_words": {
     "glosses": 272096,
-    "glosses_done": 4514
+    "glosses_done": 4991
   }
 }

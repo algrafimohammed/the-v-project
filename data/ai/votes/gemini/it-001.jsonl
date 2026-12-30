@@ -50541,3 +50541,203 @@
 {"key":"4f68d4a9060fd210","sense":"it:paturnia|noun|9a513fcc","pick":"wk_5538231df185","reason":"A feeling of sadness or depression.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
 {"key":"ca94da723fe704ed","sense":"it:paulista|noun|78157420","pick":null,"reason":"No candidate specifies the native of São Paulo.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
 {"key":"f8638a17a209b9bb","sense":"it:pauperie|noun|5ac8834c","pick":"wk_2b8c9fce8d30","reason":"Poverty is the state of being poor.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"99af1cb970eca204","sense":"it:cincinno|noun|9bdaada2","pick":"wk_456dcc0484a8","reason":"A lock is a length of hair.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ea3a64b8cc6bd4da","sense":"it:compravendere|verb|70a0c687","pick":"wk_e66c2931289d","reason":"Handle can mean to buy and sell.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8fe6b22f04147ee0","sense":"it:degnissimo|adj|9e773902","pick":"wk_4ac1b8a1c6d8","reason":"Degnissimo is the superlative form of degno.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2351dc315d74abc9","sense":"it:delicatissimo|adj|47d0399e","pick":"wk_4ac1b8a1c6d8","reason":"Delicatissimo is the superlative form of delicato.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"573d523570312be9","sense":"it:espianto|noun|4c11efa1","pick":"wk_30fe168a7ea7","reason":"An explant is a cutting removed from a plant.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8e63420d0bcff56e","sense":"it:forgiare|verb|7adb7c1e","pick":"wk_c22f7fca5ff2","reason":"Forgiare means to shape or fashion.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6f88e599a73d1b54","sense":"it:impurezza|noun|edfab9c1","pick":"wd_Q7216430","reason":"Impurezza refers to a substance within a material.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ea8ae50f827b81ee","sense":"it:insaccare|verb|a8393274","pick":"wk_fc3b410aafc3","reason":"Insaccare means to fill a container.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"230912895ba18480","sense":"it:malaugurio|noun|8d5bbe6a","pick":"wk_82e070fc9fe6","reason":"A jinx is a person or thing bringing bad luck.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5d118223538710e6","sense":"it:malavventurato|adj|6b58337e","pick":"wk_d615d4ba1452","reason":"Unlucky is a synonym for unfortunate.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"46157839bc8bfe88","sense":"it:malavvezzo|adj|5d5ede76","pick":"wk_2e78a4b79a2d","reason":"Spoilt describes an over-indulged child.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"0ce948b794fb24c7","sense":"it:malavvisato|adj|807cb5e9","pick":"wk_f35613b03896","reason":"Careless means not giving sufficient attention.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f6533744bd4060b0","sense":"it:malaysiano|noun|20e9bb2e","pick":"wk_bddfda23b2f4","reason":"Malaysiano means a native of Malaysia.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"1beabb6d1e8ab225","sense":"it:malazzato|adj|39f90459","pick":"wk_9a01ec904514","reason":"Ill means in poor health.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"755546ab101457df","sense":"it:malcauto|adj|b1cd7062","pick":"wk_8e2f3e167770","reason":"Rash means acting quickly without considering consequences.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5d6985084900f3ac","sense":"it:malcerto|adj|6f1fa906","pick":"wn_00341405-a","reason":"Uncertain means not certain to occur.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ee9e85a642697071","sense":"it:malconcio|adj|93f1b2a9","pick":"wk_51d22899055b","reason":"More dead than alive describes an extremely bad condition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7f9adc8e2cabe66e","sense":"it:malconoscente|adj|395434a6","pick":"wk_f8bfd899e34f","reason":"Ungrateful means not expressing gratitude.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5c8ce97c6dad79b0","sense":"it:malconsigliato|adj|c34790e0","pick":"wn_02036397-a","reason":"Misguided means wrong in judgment.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"cbc9ce8927adad16","sense":"it:malcostumato|adj|d881d362","pick":"wk_629b9461e3bf","reason":"Rude means bad-mannered.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"0c862356abbadc97","sense":"it:malcostumato|adj|df720276","pick":"wk_378abf551e77","reason":"Both mean shameless.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"1ba2a4c699e049f2","sense":"it:malcreato|adj|06458dcb","pick":"wk_629b9461e3bf","reason":"Both mean rude and bad-mannered.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"11a87b97c1d728c6","sense":"it:malcreato|adj|8c643cce","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"904b1687ea119c60","sense":"it:maldefinito|adj|71e2133a","pick":"wk_0157b84d6743","reason":"Both mean ill-defined.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f1bbeeeaf8c0dd29","sense":"it:maleficenza|noun|5ffb3126","pick":"wn_04846533-n","reason":"Both mean maleficence.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"04398d781f0d26e7","sense":"it:malefico|adj|b0015666","pick":"wk_79d071bc4607","reason":"Both refer to dark, sinister forces.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f2d7f94c80041166","sense":"it:malefico|adj|df84eef3","pick":"wn_00224366-a","reason":"Both mean baleful or sinister.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e84dc58ddc07dfa0","sense":"it:maleppeggio|noun|4bb45aa8","pick":"wk_93c27cfaf42a","reason":"Both refer to a pickaxe.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"22bc43e6163e4f95","sense":"it:malmostoso|adj|d24bfc49","pick":"wk_13edf5180442","reason":"Both mean sullen and brooding.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"6f6575e531bac091","sense":"it:malnato|adj|b35fb3cf","pick":"wk_14bb99b67467","reason":"Both mean wicked.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"9fa9a08fc5630daf","sense":"it:malora|noun|e1559d67","pick":"wk_d069008629ae","reason":"Both mean ruin.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"cffc136855511ed9","sense":"it:malo|adj|31ff6906","pick":"wn_01021301-a","reason":"Both mean unfit.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"5a0ccc631e0b31fb","sense":"it:malpaga|noun|001cea81","pick":"wk_a57e2a90fb4a","reason":"Both mean a crook or dishonest person.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"edb42eb73094f1b9","sense":"it:malpancista|noun|25651e61","pick":"wk_4641e2535f32","reason":"Both relate to dissent within a party.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"bd82de2f498281a0","sense":"it:malpancista|noun|f7b157f3","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"b4596fe940f5f03c","sense":"it:malpari|adj|1279c58d","pick":"wn_00732037-a","reason":"Both mean nonaligned.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"6fb656685ace8bfb","sense":"it:malpari|adj|b3de3b3f","pick":"wk_5798d5a1e88c","reason":"Both mean odd as a number.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"2b68e0786fa88e37","sense":"it:malpelo|adj|cf81175f","pick":"wk_78ed02613c8a","reason":"Both relate to red hair.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"0bd3581da37a1e4f","sense":"it:malpiglio|noun|aebe2d4b","pick":"wk_6892012bc3c7","reason":"Both mean a threat or menace.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"7a869c4a2c7ecbe3","sense":"it:malpratico|adj|55e1f7ff","pick":"wk_325ec5aa606d","reason":"Both mean inexperienced.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3497588bc6811c61","sense":"it:malprocedere|noun|ee9ca74b","pick":null,"reason":"None of the candidates match the meaning of incorrect method.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"c86b43418e953921","sense":"it:malproprio|adj|07d24b1c","pick":"wn_00135718-a","reason":"Inappropriate is a direct synonym for malproprio.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"cba66c755c63e2a6","sense":"it:malridotto|adj|ffd365d3","pick":"wk_0475ace23494","reason":"Shabby is a direct synonym for malridotto.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"b3bb2271f0f50b94","sense":"it:malsecco|noun|7fe18e61","pick":"wk_1bfb02a5cce3","reason":"Scab is a fungal disease of plants.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"df0ca68b68ea7088","sense":"it:malsoddisfatto|adj|4e0b6400","pick":"wk_8e6e0103a4f7","reason":"Dissatisfied is a direct synonym for malsoddisfatto.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"92fbe0444b0ebec6","sense":"it:malsofferente|adj|9ed7f130","pick":"wk_accacc3c572e","reason":"Impatient is a direct synonym for malsofferente.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7161a03205d978c2","sense":"it:malsofferente|adj|a756131a","pick":"wn_02436622-a","reason":"Intolerant is a direct synonym for malsofferente.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"388a6b9547f90c1b","sense":"it:maltaggio|noun|68712cc1","pick":"wk_3447b3551f40","reason":"Malting is the process of turning grain into malt.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"cbb50e57f1995144","sense":"it:manichetto|noun|43edfb3d","pick":"wk_c3e128c690d1","reason":"Cuff is the end of a shirt sleeve.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5544684741b2b450","sense":"it:manicomio|noun|74a44cae","pick":"wk_6765136c198a","reason":"Mess is a synonym for a bad situation.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"dd5ec0533cd98fd8","sense":"it:manide|noun|01f4ccf0","pick":"wk_9188442abfc8","reason":"Manide is a language of the Philippines.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e17ca4e049918e56","sense":"it:manieratamente|adv|694995ce","pick":"wn_00066527-r","reason":"Affectedly is a direct synonym for manieratamente.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8d81b060e6799575","sense":"it:maniere|noun|0b3e37bf","pick":"wk_85c56afc3b81","reason":"Manners is a synonym for etiquette.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"0a6356f2bf4d3482","sense":"it:manieroso|adj|460f49e9","pick":"wk_a278655e69ae","reason":"Affected is behaving in an artificial manner.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e5a6dd6714933835","sense":"it:manifattore|noun|1243c714","pick":"wk_ec92d1c86a73","reason":"Worker is a person who performs labor.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9834d53b9c072d74","sense":"it:manifatturare|verb|b0cc84dc","pick":"wk_f0d02763a3b8","reason":"Manufacture is a direct synonym for manifatturare.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"cd7e250c32ca2ff1","sense":"it:manifestamente|adv|40d907f3","pick":"wk_78f9e1fd94bd","reason":"Obviously is a direct synonym for manifestamente.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d0e602343667d909","sense":"it:manifestamento|noun|016952d7","pick":"wk_18b654ef4eb2","reason":"Manifestation is the act of becoming manifest.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a1129bd566ea1552","sense":"it:maniglione|noun|20364759","pick":"wn_03042139-n","reason":"Clevis is a coupler shaped like the letter U.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a2fb8b7e1c069b45","sense":"it:manimettere|verb|9f203d34","pick":"wk_f0dff98706f4","reason":"Censure is to criticize harshly.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"853784c8ebae6f9b","sense":"it:marxista-leninista|noun|3889ab66","pick":null,"reason":"None of the candidates represent the adjective Marxist-Leninist.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"4116be095ec52bc8","sense":"it:marzamino|noun|1dd6fa4a","pick":null,"reason":"No candidate matches the specific grape variety Marzamino.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e3e77d01dbbd0db5","sense":"it:marza|noun|43d82967","pick":"wk_3efa0aa77c23","reason":"A marza is a scion used for grafting.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"51a2273b522b48a4","sense":"it:marziale|noun|e161a7c3","pick":null,"reason":"The candidate is a proper name, not the adjective martial.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"c93735fa846e5833","sense":"it:marzialità|noun|1a558216","pick":"wn_04643875-n","reason":"Bellicosity is a synonym for martiality.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"36dac944d1d0d3d7","sense":"it:marzio|adj|113fe68f","pick":null,"reason":"None of the candidates refer to the god Mars.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"98957874af042ff7","sense":"it:marzio|adj|ba2dea16","pick":"wk_adfdf873bb89","reason":"Warlike is a synonym for marzio in this context.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"23cd632cac2191cf","sense":"it:marzirolo|noun|5228c970","pick":null,"reason":"No candidate matches the specific cheese variety.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"80e4c30d2ca7c444","sense":"it:meccanografico|adj|63a22514","pick":null,"reason":"No candidate matches the meaning of mechanical data processing.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"1a81f1b1c2c691a0","sense":"it:meccanografo|noun|31768f98","pick":"wk_2e9eb2ea789a","reason":"Data processing is the field of a data processing clerk.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"06874d1b4a4cf50f","sense":"it:meccatronica|noun|acf47f4f","pick":"wd_Q533188","reason":"Electromechanics is a synonym for meccatronica.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2de89ad4f725b93b","sense":"it:meccatronico|adj|de4332d7","pick":"wk_59b6e38c9939","reason":"Electromechanical is a synonym for meccatronico.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7af70a4a6fc25c29","sense":"it:mecchia|noun|38599ec8","pick":"wk_253ac6b9ba21","reason":"A bit is a rotary cutting tool used for drilling.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2b0e927632e42746","sense":"it:mecco|noun|1a88b4d6","pick":"wk_f707f462ee76","reason":"Adulterer is the definition of mecco.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e6d31c95cfab89b1","sense":"it:meche|noun|0a84e675","pick":"wn_04683136-n","reason":"Stripe is a synonym for a streak in hair.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"66c3cc9fe66d6680","sense":"it:meconio|noun|c5862e65","pick":"wk_8d9a713f7f8e","reason":"Opium is the definition of meconio.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d12721dab08b6ed3","sense":"it:medagliaio|noun|10a19220","pick":"wn_10305062-n","reason":"Medalist is the definition of medagliaio.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"62896e1b23e9051e","sense":"it:medaglia|noun|01ee3d4a","pick":null,"reason":"None of the candidates match the historical coin meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2be3e0116523fd14","sense":"it:medaglista|noun|12ef56fc","pick":null,"reason":"No candidate matches the definition of medalist.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"4a79f8f5bc5c6324","sense":"it:meda|noun|c31f77b1","pick":"wk_64f83a2154de","reason":"Beacon is the definition of meda.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f1b58415390029ef","sense":"it:medesimamente|adv|35ad97c0","pick":"wk_151e83624f8a","reason":"Both mean in a similar manner.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"13c0078ad5d4edef","sense":"it:medesimezza|noun|19d91da6","pick":"wk_60b280586ca6","reason":"Both refer to the quality of being the same.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f6f836141f068657","sense":"it:medesimità|noun|d9831e2e","pick":"wn_04742535-n","reason":"Both refer to the quality of being alike.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8ee257946dca376b","sense":"it:mediale|adj|c36e492e","pick":"wn_00779133-a","reason":"Both refer to the medial position.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ad0aa0a53bad147d","sense":"it:mediante|prep|b3b05dc2","pick":"wk_9e1467220c1e","reason":"Both mean as a result of or because of.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5e161acdab518bf8","sense":"it:mediastino|noun|3b7a6f5e","pick":"wn_10308938-n","reason":"Both refer to a domestic servant performing menial tasks.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"686a5eb149d9fdf4","sense":"it:mediateca|noun|1e3103e1","pick":"wk_17778a4a133a","reason":"Both refer to a place holding media collections.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"68f1f59e1a651079","sense":"it:mediato|adj|8a2c6bea","pick":"wk_7a928efc6705","reason":"Both mean not direct.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7b5b627ab76f8975","sense":"it:menare|verb|781c5c74","pick":"wk_0076cdefb81c","reason":"Both refer to the act of masturbation.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"331ca60ce0bbf1ac","sense":"it:menare|verb|8dc53825","pick":"wk_ecd41190c05c","reason":"Both refer to the act of employing or using.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"1aa21468e4cd4bed","sense":"it:menare|verb|9bea1f98","pick":"wk_41cb624d8b57","reason":"Both refer to the act of hitting or striking.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"38e18c742124a15d","sense":"it:menare|verb|a793077a","pick":"wk_7904602b1328","reason":"Both refer to the act of administering blows.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"df1c9a0a17f89c10","sense":"it:menare|verb|c5d0a298","pick":"wk_29c59940be98","reason":"Both refer to the act of producing or causing.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6823ef9beac5459b","sense":"it:menare|verb|ce8e95aa","pick":"wk_07258b38a423","reason":"Both refer to the consumption of time.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6bb8aa281f0c307d","sense":"it:menare|verb|effae65f","pick":"wk_3c3745125157","reason":"Both refer to the operation of a vehicle.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"fa7458f398283640","sense":"it:menata|noun|21163811","pick":"wk_eb5754fb4a18","reason":"Both refer to the act of beating.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6264a883eb4a72fa","sense":"it:menata|noun|988c4aad","pick":"wn_06713930-n","reason":"Both refer to a lengthy rebuke.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f01b0d8fd99f2c17","sense":"it:menatoio|noun|d302bfb4","pick":"wk_d3c6d671417f","reason":"Both refer to something that shakes.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"adb42f3cca178b0d","sense":"it:mena|noun|dce7748a","pick":"wk_354ab7fab8ec","reason":"Both refer to a plot or conspiracy.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"dd2a53854df0b282","sense":"it:menchero|adj|b99ad704","pick":"wk_a802181a51e3","reason":"Both refer to lacking good sense or judgment.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9d21a1146d2a16c4","sense":"it:manimettere|verb|e47cfb23","pick":"wk_d1d2a745cb8a","reason":"Means to break into or start consuming food or drink.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"302dd9b19f8a7bf3","sense":"it:manipolativo|adj|ebe00286","pick":"wn_00149461-a","reason":"Direct translation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"898aed52d03b78a5","sense":"it:manitoba|noun|8ed9339a","pick":"wk_5b551d58d3ee","reason":"Manitoba is a type of flour.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"ec40964fb9abee46","sense":"it:mannaro|adj|3b5e904b","pick":null,"reason":"No matching werewolf-like prefix meaning.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"9cea58e33c8c6df8","sense":"it:mannella|noun|d59795de","pick":"wk_2def9e5948be","reason":"Bundle of objects.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e730b956e8971421","sense":"it:mannese|adj|a27665e6","pick":"wn_03084548-a","reason":"Manx definition match.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"1149c034dfa341aa","sense":"it:manneto|noun|92e06ba4","pick":"wk_c0b5b5665a2a","reason":"Manna ash.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8d23bb4d53c66cdf","sense":"it:mano ferma|noun|747beee5","pick":"wk_eefed5506428","reason":"Maulstick steadies a painter's hand.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"cefa942b809ccbbb","sense":"it:martinella|noun|416cce7e","pick":null,"reason":"No specific Martinella grape variety listed.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"77c4354b9824e442","sense":"it:martinella|noun|7887319d","pick":"wk_99a7f5cc80cf","reason":"Tocsin is a signal bell.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"ff521d7a3013178d","sense":"it:martingala|noun|113f270e","pick":"wk_0c216f7d6a78","reason":"Dolman or short jacket.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"77e3e94d81430d4c","sense":"it:martinicca|noun|21c19e91","pick":null,"reason":"Wagon brake not specifically listed.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"2d768bc027d6fb98","sense":"it:martinismo|noun|b5bb4d03","pick":null,"reason":"Martinism is not listed.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"4f433309b638d932","sense":"it:martinitt|noun|381752fd","pick":"wk_f6a335c4e239","reason":"Orphanage institution.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e3a286487fc7c7b6","sense":"it:martirizzamento|noun|e7bf47c1","pick":"wk_ac07ee2d4429","reason":"Martyrdom.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"fefd1d10b48bdfe2","sense":"it:martoriamento|noun|9c542f18","pick":"wk_4e7106aacb8b","reason":"Torture.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"56b5d1c013ef0262","sense":"it:maruame|noun|fbfa7b37","pick":"wk_f717840eaf70","reason":"Discarded miscellaneous items.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a3bc24ecec37a137","sense":"it:maruano|noun|a73bbd45","pick":"wk_36fc77cf6893","reason":"Garbage, useless byproducts.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3457851522b82b93","sense":"it:maruano|noun|ba083804","pick":"wk_9e73ce6af8c7","reason":"Defect or flaw.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e7a73b28b5fca9c6","sense":"it:marupa|noun|db14c5ca","pick":"wk_136c56c7c90d","reason":"Wood from a species.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e403441cee06f40d","sense":"it:mencio|adj|a72874bf","pick":"wn_02404081-a","reason":"Limp and mencio both mean lacking rigidity.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f7f374df0e1d343f","sense":"it:mendacio|noun|1072524b","pick":"wk_27075cc27e74","reason":"Mendacio is a lie or falsehood.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"314ea1949d4b6200","sense":"it:mendare|verb|4edd1ef5","pick":"wk_410db12aa7a2","reason":"Mendare means to correct or remove error.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"4562ace8975165d9","sense":"it:mendicante|adj|3bde6c5d","pick":"wn_00714437-a","reason":"Mendicante means practicing beggary.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"288393ece2baf8b9","sense":"it:mendicità|noun|ce79e550","pick":"wk_56a56c505dd3","reason":"Mendicità means the state of being a beggar.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"dfac6f9dd90b9e6c","sense":"it:mendico|adj|ca018bf7","pick":"wn_00714437-a","reason":"Mendico means practicing beggary.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"eb27201c0a886040","sense":"it:mendoso|adj|934e24f3","pick":"wk_87ccb63e43e5","reason":"Mendoso means faulty or imperfect.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a0f7a999121563b7","sense":"it:menisco|noun|a0a37205","pick":"wk_dcb60c3e9c0a","reason":"Meniscus refers to a curved surface or lens shape.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"3ccd9cc41d371fcb","sense":"it:mesoalobio|adj|5e9f7dc8","pick":"wk_382186c53da5","reason":"Lotic refers to organisms living in flowing water.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"89254dc4f75f8001","sense":"it:mesoalobio|noun|423f17d8","pick":null,"reason":"None of the candidates match the specific organism definition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f6bc69bf86210853","sense":"it:mesoccone|noun|39d49ade","pick":null,"reason":"None of the candidates match the inhabitant of Mesocco.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f34edfac094e6675","sense":"it:mesomeria|noun|fb592a3c","pick":"wk_66ed7d920974","reason":"Mesomeria is a synonym for resonance in chemistry.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"13eb8bc4b007f797","sense":"it:mesonfalo|noun|ea45077c","pick":"wk_c5562d674639","reason":"Mesonfalo is a technical term for the navel.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"aa6c6bc8e0acc9af","sense":"it:meso|noun|e46ba0c0","pick":"wk_f55a1e0456cf","reason":"Meso refers to peritoneal folds, which are types of adhesions.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"fb467d0415ab4565","sense":"it:messa a punto|noun|7ac8832a","pick":"wk_5391be62f910","reason":"Messa a punto in computing refers to debugging.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"20038609faa4b0c6","sense":"it:messa al bando|noun|2580d49f","pick":"wk_e2ce2c893ff5","reason":"Messa al bando means a ban or prohibition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"78a2baaab9cb2b16","sense":"it:messa di voce|noun|263a178c","pick":"wk_1ee02aa60d31","reason":"Messa di voce is a technique used in bel canto singing.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d975eb3a8d739708","sense":"it:messa fuori corso|noun|cf0f4f0a","pick":"wk_1b9c8fa1656d","reason":"Messa fuori corso refers to taking something out of circulation.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"83c6b0cf20a59323","sense":"it:messa in opera|noun|8fa0eed8","pick":"wk_646425aba00b","reason":"Messa in opera means implementation.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f0dbe7e1c0ee0817","sense":"it:messa in opera|noun|c95eb7e0","pick":"wk_2b0edd3478a2","reason":"Messa in opera can mean installation.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"188e692e15245a06","sense":"it:messa in stato di accusa|noun|a99cd280","pick":"wk_b64615cfbbcd","reason":"Exact match for impeachment.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"da0f38d5d06eaa8e","sense":"it:messa in stato di accusa|noun|b3eaaa62","pick":"wn_07237409-n","reason":"Indictment means accusation of wrongdoing.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c1bb8bd644fcd8a1","sense":"it:messaggino|noun|9e10d451","pick":"wk_9ce21dd814e8","reason":"Messaggino corresponds to SMS.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"119212ed0a69563e","sense":"it:messaggio e-mail|noun|a88b7dcd","pick":"wk_20b98c367bf5","reason":"Email system matching.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"61a89c7fe68b993b","sense":"it:messaggistica|noun|e0d13220","pick":"wk_7eb7a4e661af","reason":"Chat matches messaggistica.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"520ac7571a34a82d","sense":"it:messianico|adj|2dc0f64a","pick":"wk_d19d84ea03e4","reason":"Messianico means messianic.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"977a4f5fb9819831","sense":"it:messicolo|adj|7a9bad8d","pick":null,"reason":"No suitable candidate for messicolo.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"caf271a1634bd845","sense":"it:messinese|noun|ce2f01df","pick":null,"reason":"No candidate is for Messina.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c5676490a6ad8036","sense":"it:minutaglia|noun|267b6b55","pick":null,"reason":"No candidate means whitebait.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"1d0acd8498339eb8","sense":"it:minutamente|adv|422e921f","pick":"wn_00102637-r","reason":"Finely matches minutamente.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d31fe5b694a2c3b9","sense":"it:minutamente|adv|fbc4efb2","pick":"wk_f0d8f0da7614","reason":"Meticulously matches minutamente.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"780a5311b7d76f89","sense":"it:minutare|verb|4fa3fbfa","pick":"wk_c96818a77b04","reason":"Ploughing soil to prepare for planting.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"60d66492439b8fe0","sense":"it:minutare|verb|7945f75e","pick":"wk_21af35c3ff64","reason":"Draft means to write a first version.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e18a03bf373dbefa","sense":"it:minutare|verb|7c7ae573","pick":"wk_e8395d2feec7","reason":"Mince means to chop finely into very small pieces.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e226121923d03c10","sense":"it:minutario|noun|a56c3a94","pick":"wk_4cd7ccb7d55a","reason":"Binder is a cover for unbound papers.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"ca9878629b4a5cd3","sense":"it:minuteria|noun|683220c8","pick":"wn_03795758-n","reason":"Watch movement matches minuteria.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"eb4e57ffc1d39ae4","sense":"it:minuteria|noun|cbae64de","pick":"wk_f5fd94ac1588","reason":"Bric-a-brac matches minuteria.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"ebba812899c9b5a9","sense":"it:minuterie|noun|683220c8","pick":"wn_03795758-n","reason":"Watch movement matches minuterie.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"26a55eed79702a94","sense":"it:minutiere|noun|4dbe81dd","pick":null,"reason":"No candidate for bric-a-brac seller.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a71b5e0e387b1510","sense":"it:minutino|adj|2d4515ef","pick":"wk_1ce0f9415f36","reason":"Puny matches minutino.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"b44f694deceeeb68","sense":"it:monogenitore|noun|fddab6ee","pick":null,"reason":"No candidate matches single parent.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"96cfb31c95781dcd","sense":"it:monolama|adj|4efd4f79","pick":null,"reason":"No candidate matches single-blade.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"6e108e6279ff422a","sense":"it:monolaterale|adj|2f60a424","pick":"wk_46b8e51700fd","reason":"Unilateral means done by one side only.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c70807fab795571b","sense":"it:monolucido|adj|f91ecb49","pick":null,"reason":"No candidate matches having a single glossy side.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d26bf1ccbd43895e","sense":"it:monomero|adj|1068fe90","pick":"wk_6e33e1943b83","reason":"Monomeric matches the meaning.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a81a3abffc556177","sense":"it:monometrico|adj|4c883a6b","pick":"wk_04fbe91dffab","reason":"Isometric matches monometric/isometric crystal system.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e3844aaf2613f4fd","sense":"it:monomorfia|noun|e3e7d39b","pick":"wk_0eb145d7dca7","reason":"Monomorphism matches the Italian term.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"00f91ba22e96a89d","sense":"it:monomotore|noun|520f26b2","pick":null,"reason":"No candidate matches single-engined vehicle.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"29128fcdf3d001c2","sense":"it:montare in cattedra|verb|adc65a09","pick":"wk_c7a84ddac95e","reason":"Pontificate matches speaking in a dogmatic way.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"85d3b799d105c950","sense":"it:montare in superbia|verb|e6795312","pick":null,"reason":"No candidate matches getting a big head.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a80e1eb84d5401d5","sense":"it:montare la mosca al naso|verb|52ddbeb7","pick":null,"reason":"No candidate matches getting angry suddenly.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e59e0d42488b4958","sense":"it:montarsi la testa|verb|8e5cd80a","pick":null,"reason":"No candidate matches getting a big head.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"9448806cf1f869bb","sense":"it:montarsi|verb|e6795312","pick":null,"reason":"No candidate matches getting a big head.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"1006ee3e42528928","sense":"it:montasio|noun|55afd46c","pick":null,"reason":"No candidate matches montasio cheese.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"dd31310e85a2d149","sense":"it:montatoio|noun|2d0a63f0","pick":null,"reason":"No candidate matches running board.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a69c69357e3008f4","sense":"it:montato|noun|ae4b9ca5","pick":"wk_e81a70435dc2","reason":"Bighead matches person with an inflated opinion.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"704f2c108d88fa77","sense":"it:montatrice|noun|75c33fbc","pick":null,"reason":"No candidate matches machine assembler.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a4468d68be54e7fa","sense":"it:montatrice|noun|eeb17292","pick":null,"reason":"No candidate matches female equivalent of montatore.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f4eacf088e68a7bf","sense":"it:monta|noun|0e2f88c4","pick":"wk_8a17a52d542f","reason":"Mount matches horse.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"7571efa1146930ce","sense":"it:montebellunese|noun|30e0789e","pick":null,"reason":"No candidate matches native of Montebelluna.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"51431938db183376","sense":"it:montefeltrino|noun|b63bfd5b","pick":null,"reason":"No matching candidate for Montefeltro inhabitant.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"9f3ba6bcaf463208","sense":"it:montefiorano|noun|9d68b92a","pick":null,"reason":"No matching candidate for Montefiore dell'Aso inhabitant.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f5cd24f2e5084509","sense":"it:montenegrino|noun|3c3371e0","pick":"wk_430d99b63d61","reason":"Montenegrin is a standard of Serbo-Croatian.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"303706b4d4f5cd40","sense":"it:montepremi|noun|5346c571","pick":null,"reason":"Montepremi means prize pool, not wage bill.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f0ab90e8d98e7ea4","sense":"it:montonata|noun|99a1e424","pick":null,"reason":"None of the candidates match horse bucking.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"35f0c81802862bcc","sense":"it:montonato|adj|68c1e5e3","pick":null,"reason":"Broken-down does not mean glaciated rock.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"fcf933d4e1ef3ce5","sense":"it:montura|noun|8146160c","pick":"wk_8df9bf1e1099","reason":"Montura means uniform.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8a2f3040e35d8191","sense":"it:monumentare|verb|34800ee0","pick":"wk_1d4ed1f68655","reason":"To commemorate honors someone's memory with an object.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f1c5f54fb953bbf8","sense":"it:monumentomania|noun|4020d507","pick":"wk_904f24d41279","reason":"Cenotaph is a monument honoring the dead.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"5ebe090756e0e0b0","sense":"it:monzese|noun|26103839","pick":null,"reason":"No matching candidate for native of Monza.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"810dadca606373a1","sense":"it:moplen|noun|82df175d","pick":null,"reason":"None of the candidates match polypropylene.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3f4adef326b97faf","sense":"it:moracea|noun|4201e12f","pick":"wn_12399132-n","reason":"Moracea refers to the mulberry family/tree.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"79844e03c9d858e4","sense":"it:moraglia|noun|083db1a4","pick":null,"reason":"None of the candidates match moraglia coin alloy.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f077408b4973e897","sense":"it:moraleggiamento|noun|66d556dc","pick":"wn_06742932-n","reason":"Moraleggiamento means moralizing.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"855a9dd1ee9dd256","sense":"it:moralizzazione|noun|5cad3091","pick":"wn_00265773-n","reason":"Moralizzazione means moralization.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e1e38c00764ba52c","sense":"it:moratorio|adj|3a97c870","pick":null,"reason":"None of the candidates match moratorio.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8fa3c6a39eb3ac11","sense":"it:morbico|adj|01ee89b5","pick":"wk_b43ca7f67dc0","reason":"Of or relating to disease.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"105ba1e7921cdfdb","sense":"it:morbidamente|adv|8672414c","pick":"wk_e0b18185e9a5","reason":"In a soft or gentle manner.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"53cb6d3a7ff6662a","sense":"it:morbigeno|adj|e5d84726","pick":"wk_b5b18a2d1cc4","reason":"Able to cause disease.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f8d3c73f65b3efa6","sense":"it:morbinoso|adj|89efef5e","pick":"wk_c112a9239220","reason":"Vivacious means lively and animated.","model":"gemini-flash-lite-latest","date":"2026-12-29"}

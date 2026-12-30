@@ -34175,3 +34175,203 @@
 {"key":"5c7138a0314167d5","sense":"en:dumpster fire|noun|385f42aa","pick":"wk_d753dbd5b066","reason":"A ridiculously chaotic situation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
 {"key":"92d25beb3f0075e0","sense":"en:dumpster fire|noun|c632aa5d","pick":null,"reason":"No suitable candidate describes burning garbage slang.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
 {"key":"f08dd08fca71ad00","sense":"en:dump|noun|0654dbd4","pick":null,"reason":"No candidate matches a melancholy musical tune.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"e0440c6e31071ab3","sense":"en:band|noun|fdc1aa08","pick":"wk_852212cbd9a5","reason":"That part of the electromagnetic spectrum within which radio waves are transmitted.","model":"gemini-flash-lite-latest","date":"2026-12-28","carried_from":"675768ebd4fffe36"}
+{"key":"e1b79ebded06a89b","sense":"en:deacon|noun|ec518c34","pick":"wk_af7649bff903","reason":"Matches the second definition of deacon.","model":"gemini-flash-lite-latest","date":"2026-12-29","carried_from":"7853e371c5c67bc1"}
+{"key":"8fbc2bfd8154b9d6","sense":"en:Donbas|name|61feb5bc","pick":null,"reason":"Donbas refers to the region, not the individual republics.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"4709b9f2ee84e386","sense":"en:bingo card|noun|9a0aae25","pick":"wk_2182f128393a","reason":"A bingo card is a type of playing card.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"fd345dbf53c3da36","sense":"en:bitch|noun|7e125d8f","pick":"wk_54be63d3c530","reason":"An enigma is a difficult problem.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e65d064255a67bb5","sense":"en:boom|noun|de7755bb","pick":"wk_7a7d627f544f","reason":"A dam is a structure placed across water.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"49a70c97b6a15ad9","sense":"en:boom|noun|de982c98","pick":"wk_584606b70f02","reason":"A rail can be a barrier used to block access.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f9b17d0c46892bcd","sense":"en:candleholder|noun|53039da1","pick":"wk_785226563216","reason":"An agent acts in place of another.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"262fc256f74373c7","sense":"en:clock cleaning|noun|5f30d962","pick":"wk_1aa33755c549","reason":"A beating is a heavy defeat.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"c19d91f7f1b89fdf","sense":"en:compound|verb|504be28f","pick":"wk_ca40def7fd53","reason":"Appreciate means to increase in value.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"83623fd13cd1bc6f","sense":"en:convexity|noun|7758f6da","pick":"wk_281f8868e4d1","reason":"A bump is a protuberance on a surface.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6c354bdbf7be6108","sense":"en:conveyancing|noun|0471c6a0","pick":"wn_01108753-n","reason":"Delivery is the transfer of title or possession.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"41a74419b588d759","sense":"en:conveyor|noun|52dfd317","pick":"wk_b063dbfc7e9b","reason":"A carpenter is responsible for ship woodwork.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"dc85a185b0723fb3","sense":"en:convict|noun|67a9905b","pick":"wk_39d6a3bc8fd1","reason":"The aardwolf has vertical black stripes.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8c47a3480cc11de5","sense":"en:cumshot|noun|1d811cc4","pick":"wk_b6ae41cc6f7a","reason":"Orgasm is the climax of sexual pleasure.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"dd41f83f2e1144cd","sense":"en:dash|noun|e4b029e2","pick":"wk_77a0cddc3b9b","reason":"A whack is a blow or strike.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"fe11fd1d76edeb2d","sense":"en:dash|noun|fcf80dd8","pick":"wk_ac835c0394fa","reason":"A dashboard is a graphical user interface.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"1e427952ec2e43cd","sense":"en:dash|verb|2bd95eca","pick":"wk_0c106c02fedf","reason":"Depart means to leave.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"fac9e22fa290ade5","sense":"en:dash|verb|2c071d14","pick":"wk_12ea94c4b024","reason":"Mix means to combine items.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"4659748283e839d2","sense":"en:dash|verb|2f748b97","pick":"wn_01242689-v","reason":"Slam means to throw violently.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5fd9b4fc4dc4ce3e","sense":"en:dash|verb|37a7b3b9","pick":"wk_e4cbd137edda","reason":"Scribble means to write in a hurry.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a205579295aed094","sense":"en:dash|verb|4b94b1dc","pick":"wk_a9894e33fde9","reason":"Dishearten means to remove enthusiasm or courage.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ba00393675c22cd9","sense":"en:dash|verb|8ed6030e","pick":"wk_430fc119d823","reason":"Both mean to curse.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f458897a5184bafb","sense":"en:dash|verb|9e161078","pick":"wk_b5ac42cc156f","reason":"Both mean to destroy or ruin.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"0cda2137abb43170","sense":"en:dash|verb|fa80afab","pick":"wk_1f2bf31caf2d","reason":"Both mean to sprinkle.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8ed92999d9a8ea85","sense":"en:dastardly|adj|92e2f13e","pick":"wk_c07c66bb4c7f","reason":"Both mean cowardly.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"413a072235b2906f","sense":"en:dastardly|adj|c243a45a","pick":"wk_e918d8282160","reason":"Both mean cruel and evil.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"fc88a00735cb87ff","sense":"en:data management|noun|00287a57","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"bdde3212dd5fb41c","sense":"en:data set|noun|160c7a1b","pick":"wn_06509210-n","reason":"Both refer to a computer file.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"21fbf8850737d0d4","sense":"en:data set|noun|49a68993","pick":"wk_1dab3393b0dc","reason":"Both refer to a modem.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"17318814079435df","sense":"en:data sharing|noun|53ee892f","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"bdebfddfb7cee36c","sense":"en:data size|noun|2a86c788","pick":"wk_9c011a3a771c","reason":"Both relate to units of digital data measurement.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"5fb92d7ad1d50e1c","sense":"en:databank|noun|5489ee8e","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d6e4f187daadd244","sense":"en:database|noun|a2c6d476","pick":"wk_3dfbf09ba768","reason":"Both refer to database software.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"46c1953101ab3cd1","sense":"en:database|noun|d60e69a6","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8f77696aac2af679","sense":"en:dawdler|noun|c17af85e","pick":"wk_5e5ed4e09c6f","reason":"Both mean an idler.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8d9666fa6774a983","sense":"en:dawdle|noun|8b7401fc","pick":null,"reason":"No candidate matches.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"bc8b3b2e55d64e7d","sense":"en:dawdle|verb|31a5c904","pick":"wk_51d3fc79dfde","reason":"Both mean to idle or waste time.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"59c896dd2bacaa45","sense":"en:dawdle|verb|919aee75","pick":"wk_e9694063166e","reason":"Both relate to walking.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d96a82145dfbd265","sense":"en:dawn of time|noun|6927ea12","pick":"wk_e6c04cb62640","reason":"Both mean time immemorial.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"029b210397a2235e","sense":"en:dawn of time|noun|ae438bee","pick":"wk_36129d76e639","reason":"Both refer to the beginning of the world.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a5316fc1525969d4","sense":"en:dawn|verb|43d04f1d","pick":"wk_b4b66ef0e5d7","reason":"Both mean to give promise.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"1288a3656d03bd49","sense":"en:day of reckoning|noun|428292b4","pick":"wk_3a4fb33770dc","reason":"Day of reckoning involves assigning responsibility for a blameworthy event.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"558ed86c13a3e156","sense":"en:daybed|noun|eb70495a","pick":"wk_240eb9936ca8","reason":"A daybed is a long chair for lounging.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"532040358457525a","sense":"en:daydreamer|noun|fe9fdad0","pick":"wn_09988703-n","reason":"A dallier is someone who wastes time.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7d2125c446004d2a","sense":"en:daylight|noun|e734bb60","pick":"wn_11444038-n","reason":"Daylight is light during the daytime.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"47dec4c0c2510d7a","sense":"en:days|noun|eeaf69b5","pick":null,"reason":"None of the candidates match the meaning of a vague period.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a4485547f3560ee6","sense":"en:day|noun|453b97f4","pick":"wk_d74c7150553c","reason":"Day is the period between sunrise and sunset.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"858d285436595318","sense":"en:day|noun|59fdb9e2","pick":null,"reason":"None of the candidates match the meaning of a period of contention.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"03eada67fac9dd74","sense":"en:day|noun|b8cf32fb","pick":null,"reason":"None of the candidates match the meaning of a 24-hour cycle.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a3fd8b67b3eac7f9","sense":"en:day|noun|de500164","pick":"wn_15137047-n","reason":"A rest day is a day set aside for rest.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"29ae8e2259bb22eb","sense":"en:day|verb|8421b82a","pick":"wk_28673f9a95ad","reason":"Winter is to spend the winter in a place.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d83f94bf30531fcd","sense":"en:dazzle|noun|035ad044","pick":"wk_128d15cdfa9a","reason":"Mesh is a structure made of connected strands.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9f6437e1cdb3ddc6","sense":"en:dazzling|noun|88574e60","pick":"wk_f95b272c922a","reason":"Wonder is something that causes amazement.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"455d2a9b0b2a320c","sense":"en:de-Christianize|verb|484ff35a","pick":"wk_1387cb7cb572","reason":"Defy is to renounce bonds of faith.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"593ec967230cc4e9","sense":"en:deal with|verb|baa2e875","pick":"wk_dd2089dabc08","reason":"Handle is to deal with a subject.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e08037293b660946","sense":"en:decadence|noun|0b6e02e1","pick":"wk_d782f3405237","reason":"Richness is a synonym for luxuriousness.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"c396da1bdfad9e90","sense":"en:decadence|noun|6414bcf7","pick":"wn_07361128-n","reason":"Collapse is a synonym for falling down.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ce824724ead5811b","sense":"en:decadence|noun|6cecfa3a","pick":"wk_6c60b9e607e2","reason":"Deterioration is a synonym for declining to a worse state.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ee844a026dd13600","sense":"en:decadence|noun|8bc74539","pick":"wk_6c60b9e607e2","reason":"Deterioration is a synonym for declining to a worse state.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"5d375fe44069a417","sense":"en:decade|noun|6332031c","pick":"wk_376ec162dffb","reason":"Set is a synonym for a group of something.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ae8c6a609ee3b696","sense":"en:decade|noun|68914568","pick":"wk_376ec162dffb","reason":"Set is a synonym for a group of something.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"be142dd849441149","sense":"en:deep|adj|87bbdf2a","pick":"wk_22caf8375ba3","reason":"Muddy is a synonym for deep when describing roads.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"75a1fd3a02fd7c34","sense":"en:deep|adj|9e4d4d94","pick":null,"reason":"None of the candidates match the meaning of saturated color.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d4b67f4ee90f6015","sense":"en:deep|adj|a29625e1","pick":"wk_ba182131c331","reason":"Matches the definition of extending far down.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d88154bf9c72f4d6","sense":"en:deep|adj|be9a6199","pick":null,"reason":"None of the candidates match the anatomical meaning of deep.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"301fc14bd02e30f0","sense":"en:deep|adj|c7456be1","pick":null,"reason":"None of the candidates match the meaning of penetrating forward.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"0b1e15a1d62395ed","sense":"en:deep|adj|c88d4618","pick":"wk_b5b1fda92d06","reason":"Interior matches the meaning of positioned far from boundaries.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e1d08ed4cb1edd72","sense":"en:deep|adj|ccae420a","pick":"wk_49ca75ba70ac","reason":"Complex matches the meaning of involved.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"0ee6dfc98cdc8071","sense":"en:deep|adj|e1ca2223","pick":"wk_6a651b557cae","reason":"Voluminous matches the meaning of deep in this context.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9a356e38bd1bd458","sense":"en:deep|adj|ebb9b43e","pick":"wk_2a812cbb75ba","reason":"Backward matches the meaning of positioned towards one's own goal.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"086c8b2c84562651","sense":"en:deerburger|noun|361203d0","pick":"wk_775dabfbd7e5","reason":"Venison is the meat of a deer.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2c5755ab9dbcf306","sense":"en:deerlike|adj|cad7615a","pick":"wn_02689889-a","reason":"Cervine means resembling a deer.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"79a06840f8dbce22","sense":"en:deerstalker|noun|c2b00aa6","pick":"wn_03170872-n","reason":"Deerstalker is the specific type of cap described.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"3d0968d5e6e31fb4","sense":"en:deer|noun|1ead77e3","pick":"wk_775dabfbd7e5","reason":"Venison is the meat of a deer.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"e75285782f10ae49","sense":"en:deer|noun|984369f4","pick":null,"reason":"None of the candidates match the general definition of deer.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7d27a400a052561e","sense":"en:deleting|noun|ba56963d","pick":null,"reason":"No candidate matches the act of deleting data.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8e3d98d7ac4bff5d","sense":"en:deletion|noun|85152040","pick":"wk_652a3ff9eda5","reason":"Murder is the act of killing a person.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9e0810961ca6c856","sense":"en:deletion|noun|877e6601","pick":null,"reason":"None of the candidates match the meaning of an item to be deleted.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9b713bf3bf9fdd9c","sense":"en:deliberate|adj|8048d7fa","pick":"wn_00068180-a","reason":"Considered is a synonym for deliberate.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"7d92f4bf59ef437d","sense":"en:deliberate|adj|890ad39c","pick":"wn_00980527-a","reason":"Slow is a synonym for deliberate in this context.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2363d39ce600a450","sense":"en:deliberate|adj|f240aa88","pick":"wn_00068180-a","reason":"Considered is a synonym for deliberate.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"cf66d03db350669b","sense":"en:deliberate|verb|9ff0cd6f","pick":"wk_c030e8a48c55","reason":"Both mean to think seriously or ponder.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"ef8d0573a6dd9dbc","sense":"en:delicacy|noun|1bc66486","pick":"wk_581f682591a8","reason":"Both refer to aesthetic discrimination or taste.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9f55e33dc41e4a55","sense":"en:delicacy|noun|bcb67d56","pick":null,"reason":"No candidate matches the meaning of frailty of health.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"609efadb4dd4a328","sense":"en:delicacy|noun|e354cc07","pick":"wk_26eabc5ddd2a","reason":"Both refer to refinement and grace in appearance.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f56de611694650fe","sense":"en:delicate|adj|58535afa","pick":"wk_88708a3b45dd","reason":"Both refer to being easily broken or fragile.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"73b52ab1f4c08722","sense":"en:deliciously|adv|9977825a","pick":null,"reason":"No candidate matches the meaning of causing satisfaction.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9b183fa90c56cc01","sense":"en:delicious|adj|1f67b7b6","pick":"wk_890f102b0e6b","reason":"Both refer to being pleasing to the sense of taste.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"31384eb1800f59ad","sense":"en:delicious|adj|2592a7cc","pick":"wk_ccc820c0a0cf","reason":"Both refer to having sexual appeal.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"397cc5c795cf38d1","sense":"en:delicious|adj|276107ba","pick":"wk_890f102b0e6b","reason":"Both refer to being pleasing to the sense of taste.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"70ff61f09f71214f","sense":"en:delightfulness|noun|f13d2aa8","pick":"wk_f852fd376d7d","reason":"Both refer to a state of joy or pleasure.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d0308165cc590fc7","sense":"en:delight|noun|178d8fb8","pick":"wk_f852fd376d7d","reason":"Both refer to something that gives joy or pleasure.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"28d618a63ab7244c","sense":"en:delight|verb|35bda9a3","pick":"wk_d3ebbeeaea0d","reason":"Both refer to the act of having enjoyment.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"9dc6920a1d7a4ec7","sense":"en:delineate|verb|603d8599","pick":"wk_be68f69bbfe6","reason":"Both refer to representing something in words.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"cc82da035bff1294","sense":"en:delineate|verb|91ac9230","pick":"wk_1ca07dbf9ed1","reason":"Both refer to rendering a representation of something.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"695943aa5b9ddc48","sense":"en:demonic|adj|ae73d10f","pick":"wk_4e86de19c0b8","reason":"Both refer to being extremely wicked or cruel.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"d49b91af4c2fa88f","sense":"en:demonizable|adj|2e6770e4","pick":null,"reason":"No candidate matches the meaning of being demonizable.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"575c2bff4da7ff65","sense":"en:demonstrate|verb|6fed5e02","pick":"wk_2b51e07c4069","reason":"Both refer to showing or making evident.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"2ed17fb2408a4512","sense":"en:demonstration|noun|3d91ee37","pick":"wk_fb75a3be5a02","reason":"Both refer to the act of expressing feelings.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"8268db88db604282","sense":"en:demonstration|noun|563e65a1","pick":"wk_b8c933cffc85","reason":"Both refer to a process to establish a fact.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"45bae0f440ea521d","sense":"en:demonstration|noun|60d1c42b","pick":null,"reason":"No candidate matches the act of explaining something.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6acde5e20c2d05db","sense":"en:decade|noun|87c345aa","pick":null,"reason":"No candidate matches this specific ratio interval meaning.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"001f032408721097","sense":"en:decade|noun|d38bfa5d","pick":"wn_07996689-n","reason":"Group of things belonging together.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"2cecef32b137ee0f","sense":"en:decade|noun|e42852a6","pick":"wn_07996689-n","reason":"A group or set of ten.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8a2140356f53202b","sense":"en:decalcify|verb|a072bcbd","pick":"wn_00499162-v","reason":"Direct definition match.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"48ab10fd76fd8be1","sense":"en:decalcomania|noun|ed150840","pick":"wk_2a1169f9eb25","reason":"A decal.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"edb5ab1b41f0d437","sense":"en:decal|noun|186e9abd","pick":null,"reason":"No matching texture overlay meaning.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"ad47d598ed1f7fdd","sense":"en:decametre|noun|0019f38f","pick":null,"reason":"No matching meter with ten feet.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"70b45f2dadea9aba","sense":"en:decametre|noun|997fda09","pick":null,"reason":"No ten metrical feet entry.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"248eae3b345da52e","sense":"en:decamp|verb|160da671","pick":null,"reason":"No direct decamp match.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"4a6a94fc88c7fd24","sense":"en:decant|verb|a065c8ca","pick":null,"reason":"Too broad fluid movement.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f11d4a3d5dd75f75","sense":"en:decapitate|verb|31a26206","pick":"wk_83e25822a69f","reason":"To remove the head.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a0fc702fd601bb8c","sense":"en:decapitation|noun|ca679fad","pick":null,"reason":"No matching politician unseating.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"b155c3376bbf5762","sense":"en:decapitation|noun|db7acc6f","pick":"wk_a8c3cde57037","reason":"Ousting or control of government.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"84b5a3bf3cd2e7e2","sense":"en:deep|adj|3578f843","pick":"wk_ba182131c331","reason":"Extending far downward.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"76bf6445ffff2812","sense":"en:deep|adj|43d91d39","pick":"wk_54a96744a28c","reason":"Distant in past.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d6c29063028d2133","sense":"en:deep|adj|5270389b","pick":"wk_49ca75ba70ac","reason":"Complex, involved.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"11c672b72aea4116","sense":"en:deep|adj|61288c9c","pick":"wk_ba182131c331","reason":"Extending far from reference.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c32b54fffb75d96b","sense":"en:deep|adj|678c21ff","pick":"wk_9441b797489d","reason":"Sound sleep.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"bc5b688d1492c8f8","sense":"en:deep|adj|80d1316e","pick":"wn_02161432-a","reason":"Significant or complex.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"ffd5c8bfceb622b5","sense":"en:demonstration|noun|64723003","pick":null,"reason":"None of the candidates match the meaning of demonstration.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a61c9f3eaadcb0c1","sense":"en:demonstrative|noun|0ab08b1c","pick":"wn_06603494-n","reason":"A demonstrative is a word that refers to an object.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"a1c38b168251e4e5","sense":"en:demonstrator|noun|09beed7e","pick":null,"reason":"None of the candidates match the academic position definition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"67753287fa05711c","sense":"en:demon|noun|12fade31","pick":"wk_8ec22581a7dc","reason":"Demon can refer to a neutral inner spirit or genius.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"16439bd3f3393e11","sense":"en:demon|noun|1de4ee27","pick":"wk_8ec22581a7dc","reason":"Demon can refer to a tutelary spirit or genius.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"b9a87415e38f850b","sense":"en:demon|noun|40549077","pick":"wk_9231d80cdde4","reason":"Skipper is a common name for Hesperiidae butterflies.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"0e514a70e116e694","sense":"en:demon|noun|459ed89d","pick":"wd_Q2056928","reason":"Demon is a type of patience card game.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"1ec476e9f9d4aa3d","sense":"en:demon|noun|96f0dc58","pick":null,"reason":"None of the candidates match the meaning of fears or anxieties.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"3d63a11a50451d8b","sense":"en:demon|noun|df7d7725","pick":"wk_011c7aa9a05b","reason":"A thought experiment often uses a hypothetical entity called a demon.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"dbdbbe2acc226d05","sense":"en:demotic|adj|0eac9d61","pick":null,"reason":"None of the candidates match the vernacular Greek definition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"6079649f1dc03603","sense":"en:demotic|adj|ee8dc76f","pick":null,"reason":"None of the candidates match the ancient Egyptian script definition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"32ff7816c2be5b13","sense":"en:demountable|adj|34968b28","pick":"wk_17b7b1147311","reason":"Demountable means able to be removed from its mount.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"f8e68a032c995a9b","sense":"en:demo|noun|19c12a61","pick":"wk_a2a800b41357","reason":"Demo is a common abbreviation for demolition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"c78086da225559fc","sense":"en:dependency|noun|81dc0843","pick":"wd_Q133156","reason":"A dependency is a territory under external political control.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"bebc052fb8b07a9d","sense":"en:dependency|noun|e3a4f331","pick":"wk_8aa331bbd995","reason":"A dependency is a relied-upon external component.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"3f93acb72a95cdd3","sense":"en:dependent variable|noun|f673d73a","pick":"wk_7a1595f8a044","reason":"A dependent variable is measured to assess treatment effectiveness.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"eccabf7154577007","sense":"en:dependent|adj|10967969","pick":null,"reason":"None of the candidates match the medical definition of dependent.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"56a99845e9aee444","sense":"en:dependent|adj|5305cabf","pick":null,"reason":"None of the candidates match the probability definition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"1c66a04557bc15e7","sense":"en:dependent|adj|8357dbc5","pick":null,"reason":"None of the candidates match the grammatical definition.","model":"gemini-3.1-flash-lite","date":"2026-12-29"}
+{"key":"4d7e2950afbe24aa","sense":"en:depend|verb|56ab850b","pick":null,"reason":"No candidate corresponds to the verb depend.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"76f4340e4f927e79","sense":"en:dephosphorylate|verb|09473fec","pick":null,"reason":"None of the candidates mean dephosphorylate.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"4cd16dcf4088d162","sense":"en:dephosphorylation|noun|89c5e33d","pick":null,"reason":"No candidate matches dephosphorylation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3c13391198622c84","sense":"en:depigmentation|noun|a769f0a5","pick":null,"reason":"No candidate matches depigmentation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"46459fab5a26fe13","sense":"en:depigment|verb|1e495daa","pick":"wn_00282076-v","reason":"Discolor matches depigment.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"10962ab1028742af","sense":"en:deplatforming|noun|917965b1","pick":null,"reason":"No candidate matches deplatforming.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"7d7eb0deccd44212","sense":"en:depletion|noun|4fab0eff","pick":null,"reason":"No candidate matches resource depletion.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"565da53ea4a702a2","sense":"en:depletion|noun|7db3dddf","pick":null,"reason":"No exact match for resource depletion.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"871c6b7e46c79827","sense":"en:depletion|noun|880983bc","pick":null,"reason":"No candidate matches this specific medical depletion.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"63b005ee3472c223","sense":"en:deplorable|adj|a107d2c3","pick":"wk_3ad5886c4be5","reason":"Lamentable is a synonym for deplorable.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d579cca0a61cc207","sense":"en:deploy|verb|2e1cb4a7","pick":null,"reason":"No candidate directly matches deploy.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a2db36abd7a9347e","sense":"en:depolarize|verb|6df0905c","pick":"wk_33f427e7af94","reason":"Demagnetize means to depolarize.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"50dff1d07eb26888","sense":"en:depolymerization|noun|88e73943","pick":null,"reason":"No direct candidate for depolymerization.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3ec480987f0c33d7","sense":"en:depopulation|noun|f5372883","pick":null,"reason":"No candidate matches depopulation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c2801bcfb980b1d2","sense":"en:devaluation|noun|8745fd67","pick":"wk_08dbd9e909c7","reason":"Abatement matches devaluation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d73207f5827189ca","sense":"en:devastate|verb|a2aee87f","pick":"wk_f787a6f7703b","reason":"Dismay matches demoralize or devastate.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"a2faa1de1ce0b410","sense":"en:devastate|verb|aec5d502","pick":null,"reason":"No candidate matches this sense of devastate.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"713693b8e3fd2a2c","sense":"en:devastate|verb|b0cebaea","pick":"wk_599da53a5188","reason":"Destroy means to damage beyond use or repair.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"acf35ce3d0695c55","sense":"en:devastation|noun|a08c7f3d","pick":null,"reason":"No candidate matches devastation.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"827f72593cb18440","sense":"en:developer|noun|62c7bce4","pick":"wk_9e5f514f7f09","reason":"Reagent matches developer.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"32e67dd274e18e82","sense":"en:difficulty|noun|8f4bcde3","pick":null,"reason":"No candidate matches physical danger with risk of drowning.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"5f49db5fd5616cca","sense":"en:difficulty|noun|dc2cf6c8","pick":"wk_71b5069ce1fe","reason":"Objection matches the meaning of an objection.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"20672ee8fd2474f7","sense":"en:difficult|adj|d72ce393","pick":"wk_151047b16430","reason":"Troublesome matches hard to manage or troublesome.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d119a97650431930","sense":"en:difficult|adj|f2582c7a","pick":null,"reason":"No candidate matches unable or unwilling.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c6b32a298448b24e","sense":"en:diffraction|noun|b1a311f1","pick":null,"reason":"No candidate matches diffraction.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"7092acba940c2d08","sense":"en:diffuseness|noun|cc2e4a95","pick":null,"reason":"No candidate matches diffuseness in speech.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"019cbf3314a9f1a9","sense":"en:diffuse|adj|ddb3ffa6","pick":"wk_d386aa5e925a","reason":"Verbose matches wordy.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d2e3b2cacbda99a0","sense":"en:diffuse|verb|dec77947","pick":null,"reason":"No candidate matches spread throughout liquid or gas.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"5c0a24c1a518f1d0","sense":"en:diffusion|noun|2e8bb414","pick":null,"reason":"No candidate matches gradual spread of goods or services.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f44a8c802457c548","sense":"en:diffusion|noun|8a9825bd","pick":null,"reason":"No candidate matches diffusion of airborne media.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"4a4dbde2b9c0ebca","sense":"en:diffusion|noun|e10a6fb0","pick":"wk_8a7d450a2ef2","reason":"Brownian motion matches molecular diffusion in fluids.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"458d25a10505a0cd","sense":"en:dig up|verb|b00076eb","pick":"wn_02286550-v","reason":"Unearth matches to discover by digging.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"93ba93175a9a9a6e","sense":"en:digestif|noun|7db47cbb","pick":null,"reason":"No candidate matches digestif drink.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"1141586a77ac88d9","sense":"en:digestion|noun|1101e003","pick":null,"reason":"No candidate matches sample dissolution by acid.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"cbb3ccab74a4d0b3","sense":"en:digestion|noun|56265d55","pick":"wk_b8cfacf61861","reason":"Suppuration matches generation of pus.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"32611d8907ac1c4b","sense":"en:digestion|noun|e25cc472","pick":null,"reason":"No candidate matches the ability to use digestion.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"24cad79b5ea740bb","sense":"en:dig|noun|99cd441b","pick":"wk_5304a684918c","reason":"Pick matches tool used for digging.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"fd33e3d1cf21c67c","sense":"en:dig|noun|a4c03fa5","pick":"wn_00457228-n","reason":"Innings matches the cricket batting turn.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3d978148137c0c4f","sense":"en:dig|noun|c05d0b63","pick":"wk_9c09c9fe3db7","reason":"Disk matches vinyl record.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"19ade31375dd6427","sense":"en:dig|noun|e89ea62b","pick":null,"reason":"No candidate matches a hard blow in boxing.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"2b692af6b7a7243e","sense":"en:dig|noun|fcadb3a8","pick":null,"reason":"No exact match for volleyball or sports defense pass.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f48562e69d2f1cf6","sense":"en:dig|verb|584e4f2d","pick":"wk_a04769554e9a","reason":"To investigate or examine to discover something.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"530ad441fb6afde1","sense":"en:dig|verb|bbc9ad52","pick":"wk_2c9aee977ffe","reason":"To defend against an attack.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"8f29c9bebd6d8601","sense":"en:dig|verb|c4773f69","pick":"wk_16cf20439102","reason":"To apply oneself to study or work laboriously.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"d361f8411bf4c08b","sense":"en:dig|verb|fb7a9a62","pick":null,"reason":"None of the candidates mean taking ore from its bed.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f0ac31be91ad4e3f","sense":"en:dihomology|noun|72e1769e","pick":null,"reason":"None of the candidates match dihomology.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"7b021099ef385443","sense":"en:dilapidate|verb|4edae42e","pick":null,"reason":"None of the candidates match causing ruin to a building.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"df3e0e87e8cb7822","sense":"en:dilapidation|noun|51d1619c","pick":"wk_81abbfc5e50a","reason":"Destruction is the result of a destructive event.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"54bf40ce38c4840a","sense":"en:dilate|verb|8d060ec6","pick":null,"reason":"None of the candidates match speaking largely and copiously.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"f459f335640bd4f9","sense":"en:dilation|noun|1c763171","pick":"wk_9189531b8804","reason":"Hypervolemia is an increase in blood volume.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"14dfccf8031efdc1","sense":"en:dilation|noun|7f2c3a02","pick":"wk_040060681b23","reason":"Angioplasty is the widening of a blood vessel.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"5baf97254a105f39","sense":"en:dilatometer|noun|fe3412e0","pick":null,"reason":"None of the candidates match liquid expansion by heat.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"c4c35eb568c1c925","sense":"en:dilaton|noun|ea0fdad4","pick":null,"reason":"None of the candidates match dilaton.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"9eede7524239d38c","sense":"en:dilator|noun|9b128f29","pick":"wn_04364545-n","reason":"A surgical instrument used to expand an opening.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"3e085248f24fd986","sense":"en:dildo|noun|1fdf829c","pick":null,"reason":"None of the candidates match this sense of dildo.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"9d0fd95c809aa514","sense":"en:dildo|noun|603d404f","pick":"wk_47b5ecfd9b78","reason":"An artificial phallus used for sexual penetration.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"30612d8fff53f9a9","sense":"en:dildo|noun|9ff47a7b","pick":"wk_763d78fc9896","reason":"An idiot.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"774194b8050c9cb2","sense":"en:dildo|noun|b04d59d0","pick":null,"reason":"None of the candidates match the cactus Pilosocereus royenii.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"16c33671af8cc3c4","sense":"en:dilemma|noun|b6a7736e","pick":null,"reason":"None of the candidates match this specific syllogism.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
+{"key":"80308417f761d902","sense":"en:dilettante|adj|a303ab8e","pick":"wn_01870636-a","reason":"Amateurish means lacking professional skill or expertise.","model":"gemini-flash-lite-latest","date":"2026-12-29"}
