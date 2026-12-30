@@ -1,0 +1,14 @@
+// How the site is uploaded to Cloudflare Workers: the built files, and the small program that takes reports
+// (src/worker/index.ts). Upload from this folder, after `npm run build`:
+//   npx wrangler deploy --name <the site's name on Cloudflare>
+// Always with --name: without it the upload makes a new site, called after package.json.
+{
+	"main": "src/worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"assets": { "directory": "build" },
+	// No logs of who asks for what.
+	"observability": { "enabled": false },
+	// The private repository whose issues are the list of reports. The key to it is a secret kept on
+	// Cloudflare, REPORTS_KEY; it never goes in this file.
+	"vars": { "REPORTS_REPO": "algrafimohammed/the-v-reports" }
+}

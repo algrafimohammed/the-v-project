@@ -8,6 +8,9 @@
 	import Fmt from '#lib/components/Fmt.svelte';
 	import Gloss from '#lib/components/Gloss.svelte';
 	import Marker from '#lib/components/Marker.svelte';
+	import { ads } from '#lib/ads.svelte.ts';
+	import { OFFENSIVE_KEYS } from '#lib/settings.svelte.ts';
+	import { isHidden } from '#lib/tags.ts';
 
 	const base = siteBase();
 
@@ -23,6 +26,13 @@
 		[entry.lang, locale, ...LOCALES].filter((l, i, arr) => arr.indexOf(l) === i) as Lang[]
 	);
 	const asEntry = (o: { id: string; lang: Lang; lemma: string; vocalized?: string }) => o as unknown as Entry;
+
+	// Ads show only beside words with their meanings, and never beside one marked offensive (ads.ts).
+	const OFFENSIVE = new Set(OFFENSIVE_KEYS);
+	$effect(() => {
+		ads.words = !pd.meanings.length ? 'none' : pd.meanings.some((x) => isHidden(x.sense, OFFENSIVE)) ? 'offensive' : 'fine';
+		return () => void (ads.words = 'none');
+	});
 </script>
 
 <svelte:head>
