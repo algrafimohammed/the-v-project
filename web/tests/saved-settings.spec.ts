@@ -246,6 +246,8 @@ test('offensive meanings are covered in an open item for a person who hides them
 	expect(n).toBeGreaterThan(0);
 	expect(await all.count()).toBeGreaterThan(without);
 	await expect(covered.first()).toHaveText('Hidden');
+	// The canvas has come to rest: while it still moves into place, another meaning can come under the mouse.
+	await expect(page.locator('.plane .world.animate')).toHaveCount(0);
 	// No card says what it hides.
 	await covered.first().focus();
 	if (!isMobile) await covered.first().hover();
