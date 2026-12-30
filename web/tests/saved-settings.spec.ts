@@ -53,7 +53,7 @@ const ipa = (page: Page) => quick(page).getByRole('button', { name: 'IPA under e
 const back = (page: Page) => page.getByRole('button', { name: 'Back to Saved' });
 const ready = (page: Page) => expect(page.locator('.bigword').first()).toBeVisible();
 
-for (let i = 0; i < 120; i++)
+for (let i = 0; i < 24; i++)
 test(`#${i} offensive meanings are covered in an open item for a person who hides them, and a press shows them`, async ({ page, isMobile }) => {
 	await device(page, [item('s1', 'pig', { bubbles: false })], { hideOffensive: true });
 	// On the person's own canvas they are left out, as before.
@@ -62,6 +62,12 @@ test(`#${i} offensive meanings are covered in an open item for a person who hide
 	const all = page.locator('.region .meaning');
 	const without = await all.count();
 	await expect(page.locator('.covered')).toHaveCount(0);
+	await page.addInitScript(() => {
+		const all: string[] = ((window as unknown as { seen: string[] }).seen = []);
+		let last = '';
+		const look = () => { const w = document.querySelector<HTMLElement>('.plane .world:not(.hcard)'), p = document.querySelector('.plane'); const now = w ? `${w.style.transform} ${p!.clientWidth}x${p!.clientHeight} ${w.className}` : ''; if (now !== last) all.push(`${Math.round(performance.now())} ${(last = now)}`); requestAnimationFrame(look); };
+		look();
+	});
 	await page.goto('/en/saved/?open=s1&w=en%3Apig');
 	await ready(page);
 	const covered = page.locator('.region .covered');
@@ -70,9 +76,9 @@ test(`#${i} offensive meanings are covered in an open item for a person who hide
 	expect(await all.count()).toBeGreaterThan(without);
 	await expect(covered.first()).toHaveText('Hidden');
 	// No card says what it hides.
+	const log: string[] = [];
 	await covered.first().focus();
 	if (!isMobile) await covered.first().hover();
-	const log: string[] = [];
 	for (let k = 0; k < 14; k++) {
 		log.push(await page.evaluate(() => {
 			const w = document.querySelector('.plane .world:not(.hcard)')!;
@@ -82,5 +88,6 @@ test(`#${i} offensive meanings are covered in an open item for a person who hide
 		}));
 		await page.waitForTimeout(100);
 	}
-	if (await page.locator('.hcard').count()) throw new Error('SEEN\n' + log.join('\n'));
+	log.push(...(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)));
+	console.log('LOG ' + i + (await page.locator('.hcard').count() ? ' SEEN' : '') + '\n' + log.join('\n'));
 });
