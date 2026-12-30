@@ -15489,3 +15489,4 @@
 {"key":"f901a47f84ce46c1","sense":"fa:یگانه|name|a26b64b6","pick":null,"reason":"No candidate matches the given name Yeganeh.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
 {"key":"a7ba3c87e5e5e5c6","sense":"fa:یگانه‌گرایی|noun|99bc7473","pick":"wk_cddec3ab5603","reason":"Monism is the direct translation.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
 {"key":"82be36918d6e9649","sense":"fa:۱ منطقه|name|337b11b6","pick":null,"reason":"No candidate matches the specific region of Iran.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"f809f93331029d78","sense":"fa:مزار شریف|name|1533a39b","pick":null,"reason":"None of the candidates are Mazar-i-Sharif.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}

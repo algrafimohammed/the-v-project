@@ -47,10 +47,10 @@
       "check:links": 96644,
       "check:waiting:gemini": 96644,
       "no-candidates": 17210,
-      "none": 15001,
+      "none": 21024,
       "queued": 103640,
-      "waiting:gemini": 52062,
-      "waiting:workers": 19367,
+      "waiting:gemini": 35302,
+      "waiting:workers": 30104,
       "with-candidates": 86430
     },
     "it": {
@@ -59,12 +59,12 @@
       "judged": 1610,
       "linked": 5343,
       "no-candidates": 57475,
-      "none": 13917,
+      "none": 16993,
       "queued": 120618,
       "spotcheck-waiting": 114,
       "vetoed": 180,
-      "waiting:gemini": 13601,
-      "waiting:workers": 30282,
+      "waiting:gemini": 109,
+      "waiting:workers": 40698,
       "with-candidates": 63143
     },
     "fa": {
