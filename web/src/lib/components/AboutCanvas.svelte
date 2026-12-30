@@ -3,7 +3,7 @@
 	import { boundsOf, firstView, HEAD, rows, type Disc, type Head, type Laid, type Link } from '#lib/circle-canvas.ts';
 	import { CONTACT_EMAIL } from '#lib/contact.ts';
 	import { LOCALE_DIR, num, t, type Locale } from '#lib/i18n.ts';
-	import { aboutSections } from '#lib/i18n-about.ts';
+	import { aboutSections, linkCount } from '#lib/i18n-about.ts';
 	import { CIRCLE_CANVAS } from '#lib/i18n-circle-canvas.ts';
 	import { CONTRIBUTE } from '#lib/i18n-contribute.ts';
 	import { LOOKS_TEXT } from '#lib/i18n-looks.ts';
@@ -25,6 +25,7 @@
 	const w = $derived(CIRCLE_CANVAS[locale]);
 	const rtl = $derived(LOCALE_DIR[locale] === 'rtl');
 	const counts = $derived(manifest?.counts);
+	const shownCounts = $derived<Record<string, number>>(counts ? { entries: counts.entries, concepts: counts.concepts, links: linkCount(counts) } : {});
 	const sections = $derived(aboutSections(locale, counts));
 	const section = $derived(Object.fromEntries(sections.map((s) => [s.id, s])));
 	let canvas: CircleCanvas | undefined = $state();
@@ -38,9 +39,9 @@
 	const items = $derived<Record<string, CanvasItem>>({
 		four: { name: section.what.title, c: 'var(--both)', act: 'note', note: 'what' },
 		goal: { name: m.aboutTitle, c: 'var(--both)', act: 'note' },
-		entries: { name: `${num(locale, counts?.entries ?? 0)} ${w.words}`, c: 'var(--l-ar)', act: 'note', note: 'what' },
-		concepts: { name: `${num(locale, counts?.concepts ?? 0)} ${w.meanings}`, c: 'var(--both)', act: 'note', note: 'what' },
-		links: { name: `${num(locale, counts?.links ?? 0)} ${w.links}`, c: 'var(--l-en)', act: 'note', note: 'what' },
+		entries: { name: `${num(locale, shownCounts.entries ?? 0)} ${w.words}`, c: 'var(--l-ar)', act: 'note', note: 'what' },
+		concepts: { name: `${num(locale, shownCounts.concepts ?? 0)} ${w.meanings}`, c: 'var(--both)', act: 'note', note: 'what' },
+		links: { name: `${num(locale, shownCounts.links ?? 0)} ${w.links}`, c: 'var(--l-en)', act: 'note', note: 'what' },
 		...Object.fromEntries(FLOW.map((k, i): [string, CanvasItem] => [k, { name: x.flow[i][0], c: ['var(--ety-root)', 'var(--both)', 'var(--accent)'][i], act: 'note' }])),
 		contribute: { name: x.contribute, c: 'var(--a)', act: 'link', href: href('contribute') },
 		words: { name: x.allWords, c: 'var(--a)', act: 'link', href: href('words') },
@@ -145,8 +146,8 @@
 
 {#snippet circle(key: string, D: number, _open: boolean)}
 	{#if key === 'four'}<span class="four">{@html fourWords(x.shared)}</span>
-	{:else if key in (counts ?? {})}
-		{@const n = num(locale, counts![key as 'entries'])}
+	{:else if key in shownCounts}
+		{@const n = num(locale, shownCounts[key])}
 		<b style="font-size: {Math.min(D * 0.23, (D * 1.35) / [...n].length)}px">{n}</b><span style="font-size: {Math.max(11, D * 0.105)}px; width: {D * 0.78}px">{w[({ entries: 'words', concepts: 'meanings', links: 'links' } as const)[key as 'entries']]}</span>
 	{:else}
 		{@const name = items[key].name}

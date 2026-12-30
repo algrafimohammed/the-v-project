@@ -219,6 +219,18 @@ test('About and its pages are canvases of circles and notes; none of their circl
 	await expect(add).toHaveCount(1);
 });
 
+test('About counts as links only what links a word to a shared meaning, in every language', async ({ page, request }) => {
+	const { counts } = await (await request.get('/data/manifest.json')).json();
+	const real = counts.links_by_status.proposed + counts.links_by_status.approved;
+	for (const locale of ['en', 'ar', 'it', 'fa']) {
+		await page.goto(`/${locale}/about/?nobar=1`);
+		const circle = page.locator('.disc[data-key="links"]');
+		// The digits of the page's own language, whatever separates them.
+		const shown = async () => Number([...((await circle.innerText()).match(/\p{Nd}/gu) ?? [])].map((d) => (d > '9' ? (d.codePointAt(0)! & 15) : d)).join(''));
+		await expect.poll(shown, locale).toBe(real);
+	}
+});
+
 test('contributing: a circle picks what to add, and what is written shows in the circle beside it', async ({ page }) => {
 	await page.goto('/en/contribute/?nobar=1');
 	await page.waitForLoadState('networkidle');
