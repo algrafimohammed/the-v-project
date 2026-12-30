@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const root = join(web, '..');
 const manifest = join(web, 'static', 'data', 'manifest.json');
-const sources = [join(root, 'data'), join(root, 'pipeline', 'wordpipe')];
+// (The word files are written with the code that reads them.)
+const sources = [join(root, 'data'), join(root, 'pipeline', 'wordpipe'), join(web, 'src', 'lib', 'db', 'store.js')];
 
 // The names of the files the data was made from: a missing one shows only by its name.
 const kept = join(root, 'build', 'word-data-sources.txt');
@@ -35,7 +36,7 @@ function keepNames() {
 
 // `--force` (npm run data): rebuild whatever the dates say, and fail loudly if it can't.
 const force = process.argv.includes('--force');
-if (!sources.every(existsSync)) process.exit(force ? 1 : 0);
+if (!sources.slice(0, 2).every(existsSync)) process.exit(force ? 1 : 0);
 const built = existsSync(manifest) ? statSync(manifest).mtimeMs : 0;
 sources.forEach(look);
 /** The list, or null where there is none or it can't be read. */
@@ -66,7 +67,7 @@ for (const [cmd, pre] of tries) {
 	// runs but isn't Python, and then the next name is tried.
 	const v = spawnSync(cmd, [...pre, '--version'], { encoding: 'utf8' });
 	if (v.error || v.status !== 0 || !/Python 3/.test(`${v.stdout}${v.stderr}`)) continue;
-	const r = spawnSync(cmd, [...pre, '-m', 'wordpipe', 'build'], { cwd: join(root, 'pipeline'), encoding: 'utf8', stdio: force ? 'inherit' : 'pipe' });
+	const r = spawnSync(cmd, [...pre, '-m', 'wordpipe', 'build'], { cwd: join(root, 'pipeline'), encoding: 'utf8', stdio: force ? 'inherit' : 'pipe', env: { ...process.env, NODE: process.execPath } });
 	if (r.error) continue;
 	if (r.status === 0) {
 		keepNames();

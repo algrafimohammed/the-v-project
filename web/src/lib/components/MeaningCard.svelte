@@ -30,6 +30,7 @@
 		pinned,
 		x,
 		y,
+		z = 1,
 		card = $bindable(null),
 		item,
 		onpin,
@@ -55,11 +56,12 @@
 		pinned: boolean;
 		x: number;
 		y: number;
+		z?: number;
 		card?: HTMLElement | null;
 		/** What the card is about, so that another meaning's card starts from its own place. */
 		item: string;
 		onpin?: () => void;
-		ondrop?: (at: { x: number; y: number }) => void;
+		ondrop?: (at: { x: number; y: number }, z: number, sized?: boolean) => void;
 		/** Set for a card that is a thing on the canvas. */
 		host?: CardHost;
 		quick?: boolean;
@@ -116,6 +118,7 @@
 	{pinned}
 	{x}
 	{y}
+	{z}
 	{item}
 	addable={!!onadd}
 	{onclose}
@@ -145,7 +148,7 @@
 
 	{#if tr.original}
 		<p class="hc-part mark-line">
-			{#if showingOriginal}{fill(m.originalIn, { l: m.langName[tr.original.lang] })}{:else}<Marker kind="mt" {locale} />
+			{#if showingOriginal}{fill(m.originalIn, { l: m.langName[tr.original.lang] })}{:else}<Marker kind="mt" {locale} always />
 				{m.markers.mt.card}{/if}
 			·
 			<button type="button" class="flip" tabindex={tab} aria-pressed={showingOriginal} onclick={() => (chosen = { concept, original: !showingOriginal })}

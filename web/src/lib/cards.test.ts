@@ -44,14 +44,14 @@ describe('the size given to each kind of card', () => {
 				kept.set(k, v);
 			}
 		});
-		cardSize.set('word', 300, 200);
+		cardSize.set('word', 1.5);
 		cardSize.keep();
-		cardSize.set('meaning', 400, 250);
+		cardSize.set('meaning', 0.8);
 		cardSize.keep();
-		expect(cardSize.of).toEqual({ word: { w: 300, h: 200 }, meaning: { w: 400, h: 250 } });
+		expect(cardSize.of).toEqual({ word: 1.5, meaning: 0.8 });
 		// Once there is room again, everything given so far is kept.
 		full = false;
 		cardSize.keep();
-		expect(JSON.parse(kept.get('card-size')!)).toEqual({ word: { w: 300, h: 200 }, meaning: { w: 400, h: 250 } });
+		expect(JSON.parse(kept.get('card-size')!)).toEqual({ word: 1.5, meaning: 0.8 });
 	});
 });
