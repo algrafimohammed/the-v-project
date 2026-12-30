@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const quiet = (page: Page) =>
 	page.addInitScript(() => ['help-seen', 'help-across-seen', 'help-canvas-seen', 'ety-hint-seen', 'search-hint-seen', 'to-help-seen', 'to-board-seen'].forEach((k) => localStorage.setItem(k, '1')));
-const world = (page: Page) => page.locator('.plane .world').evaluate((e) => ((m) => [m.a, m.e, m.f])(new DOMMatrix(getComputedStyle(e).transform)));
+const world = (page: Page) => page.locator('.plane .world:not(.hcard)').evaluate((e) => ((m) => [m.a, m.e, m.f])(new DOMMatrix(getComputedStyle(e).transform)));
 /** Waits until the canvas has come to rest. */
 async function still(page: Page) {
 	let last = '';
