@@ -33,5 +33,5 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test -c try.config.ts
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: pictures, path: web/pictures }
+        working-directory: web/pictures
+        run: for f in *.jpg; do echo "PIC $f $(base64 -w0 "$f")"; done
