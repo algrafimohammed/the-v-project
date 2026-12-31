@@ -37,15 +37,15 @@ async function swipe(page: Page, from: { x: number; y: number }, by: number) {
 	await send('touchStart', from.y);
 	for (let i = 1; i <= 8; i++) await send('touchMove', from.y + (by * i) / 8);
 	await send('touchEnd');
-	await touch.detach();
+	// No one lifts a finger and taps in the same instant: the browser takes that for the end of the swipe.
+	await page.waitForTimeout(300);
 }
 /** Points at a translation, or taps it on a phone, where the board may have to come up first. */
 async function point(page: Page, isMobile: boolean, at: Locator) {
 	if (isMobile) {
 		for (let n = 0; n < 8 && (await box(at)).y > page.viewportSize()!.height - 160; n++) await swipe(page, { x: 200, y: 600 }, -300);
 		await at.tap();
-	}
-	else await at.hover();
+	} else await at.hover();
 }
 
 test('a sentence is placed with its translations to the left, to the right and below; on a phone they stand under it', async ({ page, isMobile }) => {
