@@ -10,7 +10,7 @@ export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS];
 const KEPT = 'logo-icon-trial';
 
 class LogoTrial {
-	icon = $state<AnyIcon>('E');
+	icon = $state<AnyIcon>('H');
 
 	load() {
 		let kept: string | null = null;

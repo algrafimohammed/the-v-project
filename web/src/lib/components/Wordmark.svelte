@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CIRCLE_ORDER, LOGO_STANDARD } from '#lib/logo-colors.ts';
+	import { CIRCLE_ORDER, LOGO_STANDARD, STANDARD_ORDER } from '#lib/logo-colors.ts';
 	import { WORDMARK, type Drawing, type Script } from '#lib/wordmarks.ts';
 
 	/**
@@ -10,7 +10,7 @@
 	type Props = { script?: Script; size?: string; small?: boolean; look?: 'visit' | 'standard' | 'mono'; other?: Drawing };
 	let { script = 'la', size = '1em', small = false, look = 'visit', other }: Props = $props();
 	const drawing = $derived(other ?? WORDMARK[small ? 'small' : 'large'][script]);
-	const order = $derived(CIRCLE_ORDER[script]);
+	const order = $derived((look === 'visit' ? CIRCLE_ORDER : STANDARD_ORDER)[script]);
 	function fill(circle: number) {
 		const place = order[circle % order.length];
 		const standard = `var(--l-${LOGO_STANDARD[place]})`;

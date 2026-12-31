@@ -53,6 +53,7 @@
 			<b>The standard logo: these colors never change</b>
 			<div class="names">
 				<span class="dark"><Wordmark script="ar" size="2.1rem" small look="standard" /><Wordmark script="la" size="2.1rem" small look="standard" /></span>
+				<span class="light"><Wordmark script="ar" size="2.1rem" small look="standard" /><Wordmark script="la" size="2.1rem" small look="standard" /></span>
 				<span class="light"><Wordmark script="ar" size="2.1rem" small look="mono" /><Wordmark script="la" size="2.1rem" small look="mono" /></span>
 			</div>
 			<b>Small icon</b>

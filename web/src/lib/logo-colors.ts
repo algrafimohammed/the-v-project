@@ -1,7 +1,7 @@
 /**
  * The colours of the logo, in one place. Its circles have the languages' colours (--l-… in app.css).
  *
- * The standard logo has four fixed ones and never changes: the small icon, the phone's icon, the picture of a shared
+ * The standard logo has fixed ones and never changes: the small icon, the phone's icon, the picture of a shared
  * link and every file of the logo. The name in the app's menu takes four new ones each time the app is opened, from
  * the whole list, the languages still to come included.
  */
@@ -12,9 +12,14 @@ export type LanguageColor = 'ar' | 'en' | 'it' | 'fa' | 'tr' | 'ur' | 'es' | 'fr
  */
 export const LANGUAGE_COLORS: LanguageColor[] = ['ar', 'en', 'it', 'fa', 'tr', 'ur', 'es', 'fr', 'de', 'ru', 'el', 'hi'];
 
-/** The standard logo's circles, in the order of the Latin name: o, a, d, a. */
-export const LOGO_STANDARD = ['en', 'it', 'ar', 'fa'] as const satisfies LanguageColor[];
-/** Which of the four each circle has, in reading order. In Arabic: م, the two dots of ت, the dot of ظ, ظ. */
+/**
+ * The standard logo's circles, in the order of the Latin name: o, a, d, a. They are the app's four languages. The
+ * fifth is only in the Arabic name, which has five circles: of the colours to come, the one furthest from the four.
+ */
+export const LOGO_STANDARD = ['en', 'it', 'ar', 'fa', 'ur'] as const satisfies LanguageColor[];
+/** Which of them each circle has, in reading order. In Arabic: م, the two dots of ت, the dot of ظ, ظ. */
+export const STANDARD_ORDER = { ar: [0, 1, 3, 4, 2], la: [0, 1, 2, 3] } as const;
+/** The same for the four of a visit. */
 export const CIRCLE_ORDER = { ar: [0, 1, 3, 2, 2], la: [0, 1, 2, 3] } as const;
 
 /**
@@ -50,6 +55,6 @@ export const LOGO_SCRIPT = `
 
 /** In a file on its own (the tab's icon, the phone's) there is no app to ask: the same colours as app.css has. */
 export const IN_FILE: Record<'light' | 'dark', Record<(typeof LOGO_STANDARD)[number] | 'text', string>> = {
-	light: { ar: '#1f63c4', en: '#b4530b', it: '#1b7a43', fa: '#b02f68', text: '#1c1b1f' },
-	dark: { ar: '#79aefc', en: '#f2a865', it: '#74cf98', fa: '#f290b3', text: '#ececf0' }
+	light: { ar: '#1f63c4', en: '#b4530b', it: '#1b7a43', fa: '#b02f68', ur: '#4f5700', text: '#1c1b1f' },
+	dark: { ar: '#79aefc', en: '#f2a865', it: '#74cf98', fa: '#f290b3', ur: '#cad201', text: '#ececf0' }
 };

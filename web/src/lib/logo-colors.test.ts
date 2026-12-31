@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { IN_FILE, LANGUAGE_COLORS, LOGO_SCRIPT, LOGO_STANDARD, TOO_ALIKE } from './logo-colors.ts';
+import { IN_FILE, LANGUAGE_COLORS, LOGO_SCRIPT, LOGO_STANDARD, STANDARD_ORDER, TOO_ALIKE } from './logo-colors.ts';
 import { LOCALES } from './i18n.ts';
+import { WORDMARK, type Script } from './wordmarks.ts';
 
 type RGB = number[];
 const css = readFileSync(new URL('../app.css', import.meta.url), 'utf8');
@@ -62,6 +63,15 @@ describe('the logo’s colours', () => {
 	it('are the same in its files as in the app', () => {
 		for (const l of LOGO_STANDARD) expect([IN_FILE.dark[l], IN_FILE.light[l]]).toEqual([DARK[`l-${l}`], LIGHT[`l-${l}`]]);
 		expect([IN_FILE.dark.text, IN_FILE.light.text]).toEqual([DARK.text, LIGHT.text]);
+	});
+	it('never repeat in the standard logo, and the fifth is far from the four', () => {
+		for (const [script, order] of Object.entries(STANDARD_ORDER)) {
+			expect(order).toHaveLength(WORDMARK.large[script as Script].circles.length);
+			expect(new Set(order).size).toBe(order.length);
+		}
+		expect(new Set(LOGO_STANDARD).size).toBe(LOGO_STANDARD.length);
+		const [fifth, ...four] = [...LOGO_STANDARD].reverse();
+		for (const l of four) for (const pair of [`${l}-${fifth}`, `${fifth}-${l}`]) expect(TOO_ALIKE.split(' ')).not.toContain(pair);
 	});
 	it('change from visit to visit, every language gets its turn, and no two in a name are alike', () => {
 		// The script as it stands in the page's head, run as if the page were opened again and again.
