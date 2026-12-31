@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 	}, HINTS);
 });
 async function settings(page: Page): Promise<Locator> {
-	await page.goto('/en/canvas/?nobar=1');
+	await page.goto('/en/canvas/');
 	await page.waitForLoadState('networkidle');
 	const menu = page.getByRole('button', { name: 'Expand menu' });
 	if (await menu.isVisible()) await menu.click();
@@ -202,7 +202,7 @@ test('Account and Licensing show their words in a note, and About opens notes th
 
 test('About and its pages are canvases of circles and notes; none of their circles overlap, and what is hidden comes back', async ({ page }) => {
 	for (const path of ['about', 'credits', 'etymology', 'contribute', 'words']) {
-		await page.goto(`/en/${path}/?nobar=1`);
+		await page.goto(`/en/${path}/`);
 		await page.waitForLoadState('networkidle');
 		await expect(page.locator('.plane .disc').first()).toBeVisible();
 		await page.waitForTimeout(600);
@@ -223,7 +223,7 @@ test('About counts only real links, and as shared only the meanings of two langu
 	const { counts } = await (await request.get('/data/manifest.json')).json();
 	const real = counts.links_by_status.proposed + counts.links_by_status.approved;
 	for (const locale of ['en', 'ar', 'it', 'fa']) {
-		await page.goto(`/${locale}/about/?nobar=1`);
+		await page.goto(`/${locale}/about/`);
 		// The digits of the page's own language, whatever separates them.
 		const shown = async (key: string) => Number([...((await page.locator(`.disc[data-key="${key}"]`).innerText()).match(/\p{Nd}/gu) ?? [])].map((d) => (d > '9' ? (d.codePointAt(0)! & 15) : d)).join(''));
 		await expect.poll(() => shown('links'), locale).toBe(real);
@@ -232,7 +232,7 @@ test('About counts only real links, and as shared only the meanings of two langu
 });
 
 test('contributing: a circle picks what to add, and what is written shows in the circle beside it', async ({ page }) => {
-	await page.goto('/en/contribute/?nobar=1');
+	await page.goto('/en/contribute/');
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'An etymology', exact: true }).click();
 	await expect(page.getByRole('button', { name: 'An etymology', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -249,7 +249,7 @@ test('contributing: a circle picks what to add, and what is written shows in the
 });
 
 test('all words: a language’s circle looks in that one only, and each word found is a circle that opens it', async ({ page }) => {
-	await page.goto('/en/words/?nobar=1');
+	await page.goto('/en/words/');
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('searchbox', { name: 'Search words' }).fill('casa');
 	const found = page.locator('.disc a.whole');
@@ -263,7 +263,7 @@ test('all words: a language’s circle looks in that one only, and each word fou
 test('resting on a quick setting explains it beside the row: neither over its x nor over the canvas above', async ({ page, isMobile }) => {
 	test.skip(!!isMobile, 'A finger does not rest on a button');
 	await page.addInitScript(() => localStorage.setItem('advanced-settings', JSON.stringify({ quick: ['bubbles', 'ownPathOnly', 'hideOld'], v: 2 })));
-	await page.goto('/en/canvas/?nobar=1');
+	await page.goto('/en/canvas/');
 	await page.waitForLoadState('networkidle');
 	const item = page.locator('.quick [data-opt=ownPathOnly]');
 	await item.locator('.q-btn').hover();
@@ -284,7 +284,7 @@ test('resting on a quick setting explains it beside the row: neither over its x 
 });
 
 test('help: comparing words is done, not shown: add one, add another, pull them apart', async ({ page, isMobile }) => {
-	await page.goto('/en/help/?nobar=1');
+	await page.goto('/en/help/');
 	await page.waitForLoadState('networkidle');
 	const demo = page.locator('.player');
 	const line = demo.locator('.line');
@@ -308,7 +308,7 @@ test('help: comparing words is done, not shown: add one, add another, pull them 
 });
 
 test('help: on the study board, things that are linked move together', async ({ page }) => {
-	await page.goto('/en/help/?nobar=1');
+	await page.goto('/en/help/');
 	await page.waitForLoadState('networkidle');
 	const demo = page.locator('.player');
 	await demo.getByRole('button', { name: 'Study board', exact: true }).first().click();
@@ -333,7 +333,7 @@ test('help: on the study board, things that are linked move together', async ({ 
 });
 
 test('help: a number lights its part, and folds the tree when its part is folded steps', async ({ page }) => {
-	await page.goto('/en/help/?nobar=1');
+	await page.goto('/en/help/');
 	await page.waitForLoadState('networkidle');
 	const board = page.locator('.figure').first();
 	await board.getByRole('button', { name: 'Show part 3: The shared part' }).last().click();
@@ -346,4 +346,24 @@ test('help: a number lights its part, and folds the tree when its part is folded
 	await expect(tree.getByRole('button', { name: /^\*kap-/ })).toBeVisible();
 	await tree.getByRole('button', { name: 'inherited' }).click();
 	await expect(tree.getByRole('status')).toContainText('Passed down');
+});
+
+test('text a machine translated carries a letter of the app’s language with a spark, and screen readers hear what it says', async ({ page }) => {
+	const drawn: Record<string, string | null> = {};
+	for (const [locale, says] of [
+		['ar', 'مترجم آليًا'],
+		['fa', 'ترجمهٔ ماشینی'],
+		['it', 'tradotto automaticamente']
+	] as const) {
+		await page.goto(`/${locale}/?w=en%3Ahead`);
+		const mark = page.locator('.marker[data-mark="mt"]').first();
+		await expect(mark).toBeAttached({ timeout: 15_000 });
+		await expect(mark.locator('.sr-only')).toHaveText(`(${says})`);
+		await expect(mark.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+		// The letter, and the spark.
+		await expect(mark.locator('svg path')).toHaveCount(2);
+		drawn[locale] = await mark.locator('svg path').first().getAttribute('d');
+	}
+	expect(drawn.fa).toBe(drawn.ar);
+	expect(drawn.it).not.toBe(drawn.ar);
 });
