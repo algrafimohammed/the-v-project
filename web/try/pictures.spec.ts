@@ -18,14 +18,12 @@ async function open(page: Page, locale: string) {
 let mobile = false;
 const shot = async (page: Page, name: string) => { await page.waitForTimeout(700); await page.screenshot({ path: `pictures/${mobile ? 'phone' : 'computer'}-${name}.jpg`, type: 'jpeg', quality: 62 }); };
 const point = async (page: Page, sel: string) => { const l = page.locator(sel).first(); try { if (mobile) await l.tap(); else await l.hover(); } catch (e) { console.log('COULD NOT POINT', sel, String(e).slice(0, 900)); } };
-test('pictures', async ({ page, isMobile }) => {
-	test.setTimeout(200_000);
-	page.setDefaultTimeout(8000);
-	mobile = isMobile;
-	page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
-	for (const [n, locale, text, l, theme, all] of [[1, 'en', 'The book is on the table.', 'it', 'dark', false], [2, 'en', 'mio zio', 'ar', 'dark', false], [3, 'ar', 'أبي', 'it', 'light', true], [4, 'en', 'قهوه', 'ar', 'light', true], [5, 'fa', 'I don’t like', 'fa', 'dark', true], [6, 'it', 'mio zio', 'fa', 'light', true]] as const) {
-		await page.goto('/en/about/');
-		await page.evaluate(([theme, all]) => { sessionStorage.clear(); for (const k of Object.keys(localStorage)) if (!/seen|tip/.test(k)) localStorage.removeItem(k); localStorage.setItem('theme', theme as string); localStorage.setItem('advanced-settings', JSON.stringify({ allOrders: all, v: 2 })); }, [theme, all] as const);
+for (const [n, locale, text, l, theme, all] of [[1, 'en', 'The book is on the table.', 'it', 'dark', false], [2, 'en', 'mio zio', 'ar', 'dark', false], [3, 'ar', 'أبي', 'it', 'light', true], [4, 'en', 'قهوه', 'ar', 'light', true], [5, 'fa', 'I don’t like', 'fa', 'dark', true], [6, 'it', 'mio zio', 'fa', 'light', true]] as const)
+	test(`pictures ${n}`, async ({ page, isMobile }) => {
+		page.setDefaultTimeout(8000);
+		mobile = isMobile;
+		page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+		await page.addInitScript(([theme, all]) => { localStorage.setItem('theme', theme as string); localStorage.setItem('advanced-settings', JSON.stringify({ allOrders: all, v: 2 })); }, [theme, all] as const);
 		try {
 		await open(page, locale);
 		if (n === 1) await shot(page, `${n}a-pick`);
@@ -45,7 +43,9 @@ test('pictures', async ({ page, isMobile }) => {
 			await shot(page, `${n}f-below`);
 		}
 		} catch (e) { console.log('STOPPED', n, String(e).slice(0, 1200)); await shot(page, `${n}-stopped`); }
-	}
+	});
+test('pictures 7', async ({ page, isMobile }) => {
+	mobile = isMobile;
 	const menu = page.getByRole('button', { name: 'Expand menu' });
 	await page.goto('/en/canvas/');
 	await page.waitForLoadState('networkidle');
