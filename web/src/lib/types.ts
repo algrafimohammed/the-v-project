@@ -115,7 +115,8 @@ export interface Manifest {
 	concepts: { version: string; cb: { count: number }; shared: Record<string, { parts: PartInfo[]; bytes: number }> };
 	/** Etymology trees by word, and the words that share each earlier form. */
 	etymology?: import('./etymology').EtyManifest;
-	counts: { concepts: number; entries: number; links: number; links_by_status: Record<string, number> };
+	/** `shared_concepts`: meanings with words in two languages or more. */
+	counts: { concepts: number; shared_concepts: number; entries: number; links: number; links_by_status: Record<string, number> };
 }
 
 /** The words read so far, with their meanings and the words that share each meaning. */

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
+	import PathSymbol from './PathSymbol.svelte';
+	import { settingPic } from '#lib/pics.ts';
 	import { fill, LOCALE_DIR, num, t, type Locale } from '#lib/i18n.ts';
 	import { look } from '#lib/look.svelte.ts';
 	import { ms, pop } from '#lib/motion.ts';
@@ -83,6 +85,25 @@
 		const next = settings.onScreen[Math.min(i, settings.onScreen.length - 1)];
 		requestAnimationFrame(() => (next ? row?.querySelector<HTMLElement>(`[data-opt="${next}"] .ctl`) : document.querySelector<HTMLElement>('.plane'))?.focus({ preventScroll: true }));
 	}
+	/* ---- Resting on an option shows what it does; passing over the row, or going to its x, shows nothing ---- */
+	const REST = 900;
+	let hint = $state<QuickOption | null>(null);
+	let resting: ReturnType<typeof setTimeout> | undefined;
+	function rest(o: QuickOption, ev?: PointerEvent) {
+		clearTimeout(resting);
+		if (ev && ev.pointerType !== 'mouse') return;
+		// Already reading one: the next shows at once.
+		if (hint) hint = o;
+		else resting = setTimeout(() => !held && settings.onScreen.includes(o) && (hint = o), REST);
+	}
+	function leave() {
+		clearTimeout(resting);
+		resting = setTimeout(() => (hint = null), 120);
+	}
+	$effect(() => () => clearTimeout(resting));
+	$effect(() => {
+		if (held || (hint && !settings.onScreen.includes(hint))) hint = null;
+	});
 	// The hint goes at the first click anywhere, the option itself included: no need to press Got it.
 	function dismiss() {
 		if (settings.justAdded) settings.justAdded = null;
@@ -96,6 +117,19 @@
 
 {#if settings.onScreen.length}
 	<div class="quick-wrap" class:raised data-no-pan>
+		{#if hint}
+			{@const o = hint}
+			<!-- Rested on: what it does, in a picture of before and after. It stands beside the row, level with it, so it covers
+			     neither the x above the option nor the canvas over it. The button's own name says it to screen readers. -->
+			<div class="q-hint" aria-hidden="true" {dir} lang={locale} transition:pop={{ from: 'bottom' }}>
+				<span class="q-text"><b>{label[o]}</b><span class="q-help">{m[`${o}Help`]}</span></span>
+				<span class="q-pics" dir="ltr">
+					<span class:now={!settings[o]}>{@html settingPic(o, false, locale)}</span>
+					<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					<span class:now={settings[o]}>{@html settingPic(o, true, locale)}</span>
+				</span>
+			</div>
+		{/if}
 		{#if settings.justAdded && settings.quick.includes(settings.justAdded)}
 			<p class="quick-hint" role="status" {dir} transition:pop={{ from: 'bottom' }}>
 				<span>{fill(m.addedHint, { a: label[settings.justAdded] })}</span>
@@ -110,7 +144,7 @@
 		{/if}
 		<div class="cluster quick" role="group" aria-label={m.quickGroup} dir="ltr" bind:this={row}>
 			{#each settings.onScreen as o (o)}
-				<span class="q-item" class:held={held === o} data-opt={o} animate:flip={{ duration: ms(180) }} transition:pop={{ from: 'center' }}>
+				<span class="q-item" class:held={held === o} data-opt={o} role="presentation" onpointerenter={(ev) => rest(o, ev)} onpointerleave={leave} onfocusin={(ev) => (ev.target as Element).matches(':focus-visible') && rest(o)} onfocusout={leave} animate:flip={{ duration: ms(180) }} transition:pop={{ from: 'center' }}>
 				<button
 					type="button"
 					class="q-x"
@@ -128,7 +162,6 @@
 					aria-pressed={settings[o]}
 					aria-label={label[o]}
 					aria-describedby={settings.differs(o) ? 'quick-differs quick-keys' : 'quick-keys'}
-					title={settings.differs(o) ? `${label[o]} (${m.itemDiffers})` : label[o]}
 					onpointerdown={(ev) => down(o, ev)}
 					onkeydown={(ev) => keys(o, ev)}
 					oncontextmenu={(ev) => wasHeld && ev.preventDefault()}
@@ -173,11 +206,7 @@
 							<path d="M13 9l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
 					{:else if o === 'ownPathOnly'}
-						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-							<circle cx="4.5" cy="12" r="2.3" fill="currentColor" /><circle cx="12" cy="12" r="2.3" fill="currentColor" /><circle cx="19.5" cy="12" r="2.3" fill="currentColor" />
-							<path d="M6.5 12h11" stroke="currentColor" stroke-width="1.8" />
-							<path d="M12 9.5L16 5M12 14.5l4 4.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 2" />
-						</svg>
+						<PathSymbol />
 					{:else if o === 'allStepMeanings'}
 						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 							<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -208,6 +237,7 @@
 
 <style>
 	.quick-wrap {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
@@ -301,7 +331,7 @@
 		position: absolute;
 		inset: -4px -6px -9px;
 	}
-	/* Only once the pointer rests on the option: passing over the row, or pressing an option, shows none. */
+	/* Its x comes first, a moment after the pointer stops on it. */
 	.q-item:hover .q-x,
 	.q-item:has(:focus-visible) .q-x,
 	.q-item.held .q-x {
@@ -312,6 +342,64 @@
 	}
 	.q-item.held .q-x {
 		transition-delay: 0s;
+	}
+	.q-hint {
+		position: absolute;
+		right: calc(100% + 0.6rem);
+		bottom: 0;
+		z-index: 4;
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		width: max-content;
+		max-width: min(31rem, calc(100vw - 34rem));
+		padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+		border: 1px solid var(--hairline);
+		border-radius: 1.4rem;
+		background: var(--surface);
+		box-shadow: 0 6px 20px var(--shadow);
+		font-size: 0.86rem;
+		line-height: 1.35;
+		pointer-events: none;
+	}
+	:global(.quick-center) .q-hint {
+		max-width: calc(50vw - 20rem);
+	}
+	.q-hint:dir(rtl) {
+		padding: 0.4rem 0.9rem 0.4rem 0.5rem;
+	}
+	.q-text > * {
+		display: block;
+	}
+	/* No room for it beside the row: the settings say the same. */
+	@media (max-width: 1000px) {
+		.q-hint {
+			display: none;
+		}
+	}
+	.q-help {
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+	.q-pics {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+	.q-pics > span {
+		display: block;
+		width: 4.6rem;
+		padding: 0.1rem;
+		border: 1.5px solid var(--hairline);
+		border-radius: 0.45rem;
+		background: var(--plane-bg);
+	}
+	.q-pics > .now {
+		border-color: var(--accent);
+	}
+	.q-pics :global(svg) {
+		display: block;
 	}
 	.q-x:hover {
 		border-color: var(--danger, #e5484d);

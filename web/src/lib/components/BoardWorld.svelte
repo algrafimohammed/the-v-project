@@ -83,7 +83,7 @@
 		/** Markers on the text (machine translated, …). */
 		marks?: MarkerKind[];
 	}
-	/** A dotted circle grouping a word's meanings under one heading. */
+	/** A circle grouping a word's meanings under one heading. */
 	export interface WBubble {
 		key: string;
 		x: number;
@@ -130,6 +130,7 @@
 </script>
 
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import { fill, LOCALE_DIR, t, type Lang as L, type Locale } from '#lib/i18n.ts';
 	import { tick } from 'svelte';
 	import { readFor } from '#lib/data.ts';
@@ -487,14 +488,14 @@
 		{#each g.bubbles ?? [] as b (b.key)}
 			{@const v = lod.bubbles[b.key]}
 			{@const btext = headCovered(g, b) ? '' : b.text}
-			<li class="bubble" class:closed={!v?.open} class:out={v?.out} style="transform: translate({b.x - b.r - g.ox}px, {b.y - b.r - g.oy}px); width: {b.r * 2}px; height: {b.r * 2}px">
+			<li class="bubble" class:closed={!v?.open} class:out={v?.out} style="transform: translate({b.x - b.r - g.ox}px, {b.y - b.r - g.oy}px); width: {b.r * 2}px; height: {b.r * 2}px{b.sized.cap ? `; --cap: ${(b.sized.cap * 100).toFixed(2)}%` : ''}">
 				{#if v && !v.open}
 					<button type="button" class="b-open" data-pan onpointerdown={(ev) => (pressedAt = { x: ev.clientX, y: ev.clientY })} style="font-size: {v.size}px" tabindex={v.out ? -1 : undefined} aria-label="{btext ? `${btext}, ` : ''}{m.meanings(b.count)}" title={m.openBubble} onclick={(ev) => pressBubble(ev, b.key)}>
 						{#if v.heading && btext}<span class="b-text" dir="auto"><Gloss text={btext} {locale} /></span>{/if}
 						{#if v.count || !btext}<span class="b-count" {dir}>{m.meanings(b.count)}</span>{/if}
 					</button>
 				{:else if b.text && !b.asMeaning}
-					<span class="b-head" dir="auto" style="font-size: {15.2 * b.fs}px; transform: scale({v?.e ?? 1}); left: {b.label.x - (b.x - b.r) - b.label.w / 2}px; top: {b.label.y - (b.y - b.r) - b.label.h / 2}px; width: {b.label.w}px"><Gloss text={b.text} {locale} /></span>
+					<span class="b-head" dir="auto" style="font-size: {16.5 * b.fs}px; transform: scale({v?.e ?? 1}); left: {b.label.x - (b.x - b.r) - b.label.w / 2}px; top: {b.label.y - (b.y - b.r) - b.label.h / 2}px; width: {b.label.w}px; height: {b.label.h}px"><span><Gloss text={b.text} {locale} /></span></span>
 				{/if}
 			</li>
 		{/each}
@@ -691,7 +692,7 @@
 		</button>
 		<span class="h-lang" {dir}>{c.headText}</span>
 		{#if c.marked && look.aiMarks === 'some'}<Marker kind="mt" {locale} title={m.markSome} />{/if}
-		{#if c.link === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: c.name })} aria-label={fill(m.unlinkOne, { a: c.name })} onclick={() => onunlink?.(c.uid)}><svg class="c-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
+		{#if c.link === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: c.name })} aria-label={fill(m.unlinkOne, { a: c.name })} onclick={() => onunlink?.(c.uid)}><LinkSymbol size={14} /><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
 		{#if c.target}
 			<select
 				class="h-target"
@@ -1217,9 +1218,9 @@
 	.region > li.bubble {
 		position: absolute;
 		box-sizing: border-box;
-		border: 2.5px dotted var(--bubble);
+		border: 2px solid var(--bubble);
 		border-radius: 50%;
-		background: color-mix(in srgb, var(--bubble) 6%, transparent);
+		background: color-mix(in srgb, var(--bubble) 8%, transparent);
 		pointer-events: none;
 	}
 	.region > li.bubble.closed:not(.out) {
@@ -1242,11 +1243,17 @@
 		text-align: center;
 		cursor: zoom-in;
 	}
+	/* Open, a line under the title sets it apart from what the bubble holds. */
+	.region > li.bubble:not(.closed) {
+		background:
+			linear-gradient(transparent var(--cap, 0%), var(--bubble) var(--cap, 0%) calc(var(--cap, 0%) + 2px), transparent calc(var(--cap, 0%) + 2px)) border-box,
+			color-mix(in srgb, var(--bubble) 8%, transparent);
+	}
 	.b-text,
 	.b-head {
 		font-weight: 700;
 		line-height: 1.25;
-		color: var(--bubble-text);
+		color: var(--text);
 	}
 	.b-count {
 		font-size: 0.86em;
@@ -1254,15 +1261,15 @@
 	}
 	.b-head {
 		position: absolute;
+		display: grid;
+		place-content: center;
 		text-align: center;
-		text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg);
 	}
 	.region > li.heading :global(.meaning) {
 		background: none;
 		border-color: transparent;
 		box-shadow: none;
+		font-size: calc(16.5px * var(--fs, 1));
 		font-weight: 700;
-		color: var(--bubble-text);
-		text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg);
 	}
 </style>

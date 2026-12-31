@@ -38,6 +38,8 @@
 	--ety-unsure: #f0d050;
 	--bubble: #c9a8ff;
 	--bubble-text: #e4d6ff;
+	/* Text on the bubble's own colour. */
+	--bubble-ink: #21133f;
 	--dot-strong: rgb(255 255 255 / 0.2);
 	--dot-soft: rgb(255 255 255 / 0.09);
 	--shadow: rgb(0 0 0 / 0.45);
@@ -88,6 +90,7 @@
 	--ety-unsure: #8a6d00;
 	--bubble: #7a4fd0;
 	--bubble-text: #4a2a99;
+	--bubble-ink: #ffffff;
 	--dot-strong: rgb(0 0 0 / 0.2);
 	--dot-soft: rgb(0 0 0 / 0.09);
 	--shadow: rgb(0 0 0 / 0.14);
@@ -394,7 +397,7 @@ main:focus {
 .menu-link[aria-current],
 .site-langs .menu-link:is(:hover, :focus-visible) {
 	background: var(--chip-bg);
-	box-shadow: inset 4px 0 0 var(--accent);
+	box-shadow: inset 0 0 0 2px var(--accent);
 	color: var(--accent);
 }
 .site-langs .menu-link:not([aria-current]):focus-visible {

@@ -1,5 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { boundsOf, firstView, HEAD, type Disc, type Head, type Laid, type Link, type Sheet } from '#lib/circle-canvas.ts';
+	import { CIRCLE_CANVAS } from '#lib/i18n-circle-canvas.ts';
+	import CanvasTitle from '#lib/components/CanvasTitle.svelte';
+	import CircleCanvas, { type CanvasItem } from '#lib/components/CircleCanvas.svelte';
 	import { siteBase } from '#lib/base.ts';
 	import { fill, LOCALES, LOCALE_DIR, num, t, type Lang, type Locale } from '#lib/i18n.ts';
 	import { CONTRIBUTE, type ContributeKind, type FormName } from '#lib/i18n-contribute.ts';
@@ -9,7 +13,8 @@
 	const base = siteBase();
 
 	/**
-	 * A preview of the contributions page, to try the forms before anything stands behind them: what is
+	 * A preview of the contributions page, on a canvas: a circle for each kind of thing to add, three notes to fill in
+	 * one after the other, and circles for how it will look and what happens then. It is there to try before anything stands behind it: what is
 	 * written lives only on the page while it is open. Nothing is kept on the device and nothing is sent.
 	 */
 	let { data: pd } = $props();
@@ -42,7 +47,7 @@
 	let trLang = $state<Lang>('en');
 	let source = $state<'book' | 'web' | 'own'>('book');
 	let sourceText = $state('');
-	let note = $state('');
+	let remark = $state('');
 	let sent = $state('');
 
 	const tag = (cat: string, id: string) => dictionary.tags[cat]?.values[id]?.[locale] ?? id;
@@ -63,6 +68,106 @@
 		// Said again on every press, also to a screen reader.
 		setTimeout(() => (sent = c.submitted), 50);
 	}
+
+	/* ---- The canvas ---- */
+	const w = $derived(CIRCLE_CANVAS[locale]);
+	const rtl = $derived(LOCALE_DIR[locale] === 'rtl');
+	/** An etymology is drawn as it is on a tree: the word, and each older form after it. */
+	const chain = $derived(kind === 'etymology' && shown ? filled : []);
+	const items = $derived<Record<string, CanvasItem>>({
+		...Object.fromEntries(KINDS.map((k): [string, CanvasItem] => [k, { name: c.kinds[k].name, c: 'var(--a)', act: 'pick', on: kind === k }])),
+		preview: { name: c.title, c: 'var(--both)', act: 'note' },
+		step1: { name: w.step1, c: 'var(--a)', act: 'note' },
+		step2: { name: c.kinds[kind].name, c: 'var(--a)', act: 'note' },
+		step3: { name: w.step3, c: 'var(--a)', act: 'note' },
+		look: { name: shown ? `${c.look}: ${word}` : c.look, c: `var(--l-${lang})`, act: 'note', on: shown, dashed: !shown },
+		...Object.fromEntries(chain.map((s, i): [string, CanvasItem] => [`old${i}`, { name: s.form, c: i === chain.length - 1 ? 'var(--ety-root)' : `var(--l-${lang})`, act: 'note', note: 'look' }])),
+		...Object.fromEntries(c.afterSteps.map((s, i): [string, CanvasItem] => [`after${i}`, { name: s, c: 'var(--both)', act: 'note' }])),
+		...Object.fromEntries(c.sample.map((s, i): [string, CanvasItem] => [`mine${i}`, { name: `${s.what}, ${s.state}`, c: 'var(--l-it)', act: 'note', note: 'mine', on: false, dashed: true }]))
+	});
+	function layout(W: number, H: number, hs: Record<string, number>): Laid {
+		const o = rtl ? -1 : 1;
+		const discs: Disc[] = [];
+		const heads: Head[] = [];
+		const sheets: Sheet[] = [];
+		const links: Link[] = [{ from: 'step1', to: 'step2', kind: 'arrow' }, { from: 'step2', to: 'step3', kind: 'arrow' }];
+		const wide = W > 940;
+		const h = (k: string, est: number) => hs[k] ?? est;
+		const head = (key: string, text: string, x: number, y: number) => heads.push({ key: `h:${key}`, text, x, y: y + HEAD / 2, w: Math.min(W, [...text].length * 10 + 16), h: HEAD });
+		/** A row of circles after a point, or around one. */
+		const row = (keys: string[], r: number, gap: number, cx: number, y: number) => keys.forEach((key, i) => discs.push({ key, x: cx + o * (i - (keys.length - 1) / 2) * (2 * r + gap), y: y + r, r }));
+		const after = c.afterSteps.map((_, i) => `after${i}`);
+		const mine = c.sample.map((_, i) => `mine${i}`);
+		for (let i = 1; i < after.length; i++) links.push({ from: after[i - 1], to: after[i], kind: 'arrow' });
+		const old = chain.map((_, i) => `old${i}`);
+		old.forEach((key, i) => links.push({ from: i ? old[i - 1] : 'look', to: key, kind: 'arrow', label: m.kinds[chain[i].how as keyof typeof m.kinds].label, unsure: chain[i].unsure, c: 'var(--muted)' }));
+		let y = 0;
+		if (wide) {
+			const full = Math.min(W, 1180);
+			const x0 = -full / 2;
+			const ph = h('preview', 120);
+			const r = 56;
+			const pw = Math.min(380, full - 4 * (2 * r + 16) - 30);
+			sheets.push({ key: 'preview', x: o * (x0 + pw / 2), y: Math.max(ph, HEAD + 6 + 2 * r) / 2, w: pw, h: ph });
+			const kx = o * (x0 + pw + 30 + (full - pw - 30) / 2);
+			head('kinds', w.chooseKind, kx, 0);
+			row(KINDS, r, 16, kx, HEAD + 6);
+			y = Math.max(ph, HEAD + 6 + 2 * r) + 26;
+			const gap = 46;
+			const side = (full - 2 * gap) * 0.29;
+			const mid = full - 2 * gap - 2 * side;
+			const [h1, h2, h3] = [h('step1', 210), h('step2', 420), h('step3', 330)];
+			sheets.push({ key: 'step1', x: o * (x0 + side / 2), y: y + h1 / 2, w: side, h: h1 }, { key: 'step2', x: 0, y: y + h2 / 2, w: mid, h: h2 }, { key: 'step3', x: -o * (x0 + side / 2), y: y + h3 / 2, w: side, h: h3 });
+			// How it looks stands under the word, where the first note leaves room.
+			const lr = Math.min(88, side / 2);
+			const ly = y + h1 + 26;
+			head('look', c.look, o * (x0 + side / 2), ly);
+			discs.push({ key: 'look', x: o * (x0 + side / 2), y: ly + HEAD + 6 + lr, r: lr });
+			y = Math.max(y + Math.max(h2, h3), ly + HEAD + 6 + 2 * lr) + 26;
+			if (old.length) {
+				old.forEach((key, i) => discs.push({ key, x: o * (x0 + side / 2 + (i + 1) * 250), y: y + 50, r: 50 }));
+				y += 126;
+			}
+			const ar = Math.min(78, (full - 60 - 2 * 34 - 3 * 100) / 6 - 8);
+			const aw = 6 * ar + 68;
+			head('after', c.after, o * (x0 + aw / 2), y);
+			row(after, ar, 34, o * (x0 + aw / 2), y + HEAD + 6);
+			const mx = o * (x0 + aw + 40 + (full - aw - 40) / 2);
+			head('mine', c.mine, mx, y);
+			row(mine, Math.min(62, (full - aw - 40 - 28) / 6), 14, mx, y + HEAD + 6 + ar - 62);
+		} else {
+			const put = (key: string, est: number) => {
+				const at = h(key, est);
+				sheets.push({ key, x: 0, y: y + at / 2, w: Math.min(W, 520), h: at });
+				y += at + 34;
+			};
+			put('preview', 130);
+			head('kinds', w.chooseKind, 0, y);
+			const r = Math.min(62, (W - 16) / 4);
+			row(KINDS.slice(0, 2), r, 16, 0, y + HEAD + 6);
+			row(KINDS.slice(2), r, 16, 0, y + HEAD + 6 + 2 * r + 14);
+			y += HEAD + 6 + 4 * r + 14 + 24;
+			put('step1', 210);
+			put('step2', 480);
+			put('step3', 330);
+			head('look', c.look, 0, y);
+			discs.push({ key: 'look', x: 0, y: y + HEAD + 6 + 92, r: 92 });
+			y += HEAD + 6 + 184 + (old.length ? 60 : 24);
+			for (const key of old) {
+				discs.push({ key, x: 0, y: y + 48, r: 48 });
+				y += 96 + 60;
+			}
+			head('after', c.after, 0, y);
+			y += HEAD + 6;
+			for (const key of after) {
+				discs.push({ key, x: 0, y: y + 80, r: 80 });
+				y += 160 + 34;
+			}
+			head('mine', c.mine, 0, y);
+			row(mine, Math.min(56, (W - 28) / 6), 14, 0, y + HEAD + 6);
+		}
+		return { discs, heads, sheets, links, bounds: firstView(boundsOf([...discs, ...heads, ...sheets]), W, H) };
+	}
 </script>
 
 <svelte:head>
@@ -70,23 +175,33 @@
 	<meta name="description" content={c.intro} />
 </svelte:head>
 
-<h1>{c.title}</h1>
-<p class="preview" role="note">{c.preview}</p>
-<p>{c.intro}</p>
+{#snippet circle(key: string, D: number, _open: boolean)}
+	{#if (KINDS as string[]).includes(key)}
+		<b style="font-size: {Math.max(11.5, D * 0.125)}px; width: {D * 0.8}px">{c.kinds[key as ContributeKind].name}</b>
+		{#if D >= 108}<span class="muted" style="font-size: {Math.max(10.5, D * 0.095)}px; width: {D * 0.82}px">{c.kinds[key as ContributeKind].about}</span>{/if}
+	{:else if key === 'look'}
+		{#if shown}
+			<b class="big"><bdi {lang} dir="auto">{word}</bdi></b><span class="muted">{m.langName[lang]}</span>
+			{#if kind === 'meaning'}<span class="says" dir="auto" style="width: {D * 0.8}px">{meaning}</span>
+			{:else if kind === 'form'}<span class="says"><bdi {lang}>{form}</bdi></span><span class="muted">{c.forms[formKind]}</span>
+			{:else if kind === 'example'}<span class="says" {lang} dir="auto" style="width: {D * 0.82}px">{sentence}</span>{/if}
+		{:else}<span class="muted" style="width: {D * 0.74}px">{c.lookEmpty}</span>{/if}
+	{:else if key.startsWith('old')}
+		{@const s = chain[+key.slice(3)]}
+		<b dir="auto">{s.form}</b>{#if s.lang}<span class="muted">{s.lang}</span>{/if}{#if +key.slice(3) === chain.length - 1}<span class="muted">{c.oldest}</span>{/if}
+	{:else if key.startsWith('after')}
+		<b class="no">{num(locale, +key.slice(5) + 1)}</b>{#if D >= 120}<span class="says" style="font-size: {Math.max(11, D * 0.077)}px; width: {D * 0.8}px">{c.afterSteps[+key.slice(5)]}</span>{/if}
+	{:else}
+		{@const s = c.sample[+key.slice(4)]}
+		<bdi class="says" dir={LOCALE_DIR[locale]} style="width: {D * 0.82}px; font-size: {Math.max(11, D * 0.105)}px">{s.what}</bdi><span class="muted" style="font-size: {Math.max(10.5, D * 0.095)}px; width: {D * 0.8}px">{s.state}</span>
+	{/if}
+{/snippet}
 
-<div class="cols">
-	<form onsubmit={send} novalidate>
-		<fieldset class="kinds">
-			<legend>{c.kindLabel}</legend>
-			{#each KINDS as k (k)}
-				<label class="kind">
-					<input type="radio" name="kind" value={k} bind:group={kind} />
-					<span class="k-name">{c.kinds[k].name}</span>
-					<span class="k-about">{c.kinds[k].about}</span>
-				</label>
-			{/each}
-		</fieldset>
-
+{#snippet sheet(key: string)}
+	{#if key === 'preview'}
+		<p>{c.intro}</p>
+		<p><b>{c.preview}</b></p>
+	{:else if key === 'step1'}
 		<div class="pair">
 			<div class="row">
 				<label class="field-label" for="c-lang">{c.lang}</label>
@@ -98,6 +213,7 @@
 			</div>
 		</div>
 
+	{:else if key === 'step2'}
 		{#if kind === 'meaning'}
 			<div class="row">
 				<label class="field-label" for="c-meaning">{c.meaning}</label>
@@ -196,6 +312,7 @@
 			</div>
 		{/if}
 
+	{:else}
 		<fieldset class="chips">
 			<legend>{c.source}</legend>
 			{#if kind === 'etymology'}<p class="hint">{c.sourceHelp}</p>{/if}
@@ -210,17 +327,20 @@
 		</fieldset>
 		<div class="row">
 			<label class="field-label" for="c-note">{c.note}</label>
-			<textarea id="c-note" rows="2" bind:value={note} dir="auto"></textarea>
+			<textarea id="c-note" rows="2" bind:value={remark} dir="auto"></textarea>
 		</div>
 		<p><button type="submit" class="btn btn-primary">{c.submit}</button></p>
 		<p class="sent" role="status">{sent}</p>
-	</form>
+	{/if}
+{/snippet}
 
-	<div class="side">
-		<section class="card" aria-labelledby="c-look">
-			<h2 id="c-look">{c.look}</h2>
-			{#if shown}
-				<p class="big"><bdi {lang} dir="auto">{word}</bdi> <span class="muted">{m.langName[lang]}</span></p>
+{#snippet note(key: string)}
+	{#if key.startsWith('after')}<p>{c.afterSteps[+key.slice(5)]}</p>
+	{:else if key === 'mine'}
+		<p class="muted">{c.mineNote}</p>
+		<ul class="mine">{#each c.sample as s (s.what)}<li><bdi dir={LOCALE_DIR[locale]}>{s.what}</bdi> <span class="tag">{s.state}</span></li>{/each}</ul>
+	{:else if shown}
+		<p class="big"><bdi {lang} dir="auto">{word}</bdi> <span class="muted">{m.langName[lang]}</span></p>
 				{#if kind === 'meaning'}
 					<p dir="auto">{meaning}</p>
 					<p class="tags">
@@ -246,45 +366,30 @@
 					<p {lang} dir="auto">{sentence}</p>
 					{#if translation}<p lang={trLang} dir="auto" class="muted">{translation}</p>{/if}
 				{/if}
-			{:else}
-				<p class="muted">{c.lookEmpty}</p>
-			{/if}
-		</section>
-		<section class="card" aria-labelledby="c-after">
-			<h2 id="c-after">{c.after}</h2>
-			<ol>{#each c.afterSteps as s, i (i)}<li>{s}</li>{/each}</ol>
-		</section>
-		<section class="card" aria-labelledby="c-mine">
-			<h2 id="c-mine">{c.mine}</h2>
-			<p class="muted small">{c.mineNote}</p>
-			<ul class="mine">{#each c.sample as s (s.what)}<li><bdi dir={LOCALE_DIR[locale]}>{s.what}</bdi> <span class="tag">{s.state}</span></li>{/each}</ul>
-		</section>
-	</div>
-</div>
-<p><a href="{base}/{locale}/about/">{c.back}</a></p>
+	{:else}<p class="muted">{c.lookEmpty}</p>{/if}
+{/snippet}
+
+{#snippet plain()}
+	<p>{c.intro}</p>
+	<p>{c.preview}</p>
+	<h2>{w.chooseKind}</h2>
+	<ul>{#each KINDS as k (k)}<li><b>{c.kinds[k].name}</b>: {c.kinds[k].about}</li>{/each}</ul>
+	<h2>{c.after}</h2>
+	<ol>{#each c.afterSteps as s, i (i)}<li>{s}</li>{/each}</ol>
+{/snippet}
+
+<!-- The notes are parts of one form: Enter in any of them sends it. -->
+<form id="contribute" onsubmit={send} novalidate>
+	{#key locale}
+		<CircleCanvas {locale} label={c.title} fitKey={kind} {layout} {items} {circle} {sheet} {note} {plain} onpick={(k) => (kind = k as ContributeKind)}>
+			{#snippet chrome()}<CanvasTitle {locale} title={c.title} back={w.backAbout} href="{base}/{locale}/about/" />{/snippet}
+		</CircleCanvas>
+	{/key}
+</form>
 
 <style>
-	.preview {
-		padding: 0.7rem 0.9rem;
-		border-inline-start: 4px solid var(--note-border);
-		border-radius: var(--radius);
-		background: var(--note-bg);
-		font-weight: 600;
-	}
-	.cols {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-		gap: 1.5rem;
-		align-items: start;
-		max-width: 68rem;
-	}
-	.cols > form {
-		grid-column: span 1;
-	}
-	@media (min-width: 1100px) {
-		.cols {
-			grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-		}
+	#contribute {
+		height: 100%;
 	}
 	fieldset {
 		margin: 0 0 1.1rem;
@@ -297,38 +402,6 @@
 		margin-block-end: 0.35rem;
 		font-weight: 650;
 	}
-	.kinds {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-		gap: 0.5rem;
-	}
-	.kind {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.1rem 0.6rem;
-		align-items: center;
-		padding: 0.6rem 0.8rem;
-		border: 2px solid var(--border);
-		border-radius: var(--radius);
-		cursor: pointer;
-	}
-	.kind:has(input:checked) {
-		border-color: var(--accent);
-		background: var(--surface);
-	}
-	.kind:has(input:focus-visible) {
-		outline: 3px solid var(--focus);
-		outline-offset: 2px;
-	}
-	.k-name {
-		font-weight: 650;
-	}
-	.k-about {
-		grid-column: 2;
-		color: var(--muted);
-		font-size: 0.88rem;
-	}
-	.kind input,
 	.chip input,
 	.check input {
 		width: 1.1rem;
@@ -361,7 +434,7 @@
 	.row select,
 	.row textarea {
 		width: 100%;
-		min-height: 46px;
+		min-height: 42px;
 		padding: 0.5rem 0.75rem;
 		border: 2px solid var(--border);
 		border-radius: var(--radius);
@@ -433,29 +506,17 @@
 		min-height: 1.6em;
 		font-weight: 650;
 	}
-	.side {
-		display: grid;
-		gap: 1rem;
+	.no {
+		color: var(--both);
+		font-size: 1.2rem;
 	}
-	.card {
-		padding: 0.9rem 1.1rem;
-		border: 1px solid var(--border);
-		border-radius: calc(var(--radius) * 1.5);
-		background: var(--surface);
+	.says {
+		font-size: 0.9rem;
+		line-height: 1.3;
 	}
-	.card h2 {
-		margin: 0 0 0.5rem;
-		font-size: 1.05rem;
-	}
-	.card p {
-		margin: 0.25rem 0;
-	}
-	.card ol:not(.chain) {
-		margin: 0;
-		padding-inline-start: 1.2rem;
-	}
-	.card li + li {
-		margin-block-start: 0.3rem;
+	.muted {
+		color: var(--muted);
+		font-size: 0.85rem;
 	}
 	.big {
 		font-size: 1.35rem;
@@ -464,9 +525,6 @@
 	.big .muted {
 		font-size: 0.9rem;
 		font-weight: 400;
-	}
-	.small {
-		font-size: 0.88rem;
 	}
 	.tags {
 		display: flex;

@@ -67,7 +67,7 @@
 <fieldset class="langs">
 	<legend class="sr-only">{m.languagesTitle}</legend>
 	{#each LOCALES as l (l)}
-		<label class="lang" class:on={prefs.saved.includes(l)}>
+		<label class="lang" class:on={prefs.saved.includes(l)} style="--c: var(--l-{l})">
 			<input type="checkbox" checked={prefs.saved.includes(l)} onchange={() => toggle(l)} />
 			<span class="name">{m.langName[l]}</span>
 			{#if AUTONYM[l] !== m.langName[l]}<span class="auto muted" lang={l}>{AUTONYM[l]}</span>{/if}
@@ -90,7 +90,7 @@
 		{#each LOCALES as l (l)}
 			{@const st = dictionary.langs[l]}
 			{@const f = files(l)}
-			<li class="dl" aria-labelledby="dl-{l}">
+			<li class="dl" style="--c: var(--l-{l})" aria-labelledby="dl-{l}">
 				<h3 id="dl-{l}">{m.langName[l]}</h3>
 				<p class="muted">
 					{#if st.db === 'full'}{m.dlFull(num(locale, f?.entries ?? 0))}{:else if st.db === 'core'}{m.dlCore(num(locale, f?.core_entries ?? 0))}{:else}{m.dlNone}{/if}
@@ -136,18 +136,19 @@
 <style>
 	.downloads {
 		margin-block-start: 2rem;
-		max-width: 44rem;
+		max-width: 56rem;
 	}
 	.dl-list {
 		list-style: none;
 		margin: 1rem 0;
 		padding: 0;
 		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 		gap: 0.75rem;
 	}
 	.dl {
 		padding: 0.75rem 1rem;
-		border: 1px solid var(--border);
+		border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
 		border-radius: var(--radius);
 	}
 	.dl h3 {
@@ -209,7 +210,7 @@
 		margin: 1rem 0;
 		padding: 0;
 		border: 0;
-		max-width: 44rem;
+		max-width: 56rem;
 	}
 	.lang {
 		display: flex;
@@ -223,12 +224,13 @@
 		font-weight: 600;
 	}
 	.lang.on {
-		border-color: var(--accent);
+		border-color: var(--c);
+		background: color-mix(in srgb, var(--c) 12%, transparent);
 	}
 	.lang input {
 		width: 1.15rem;
 		height: 1.15rem;
-		accent-color: var(--accent);
+		accent-color: var(--c);
 	}
 	.auto {
 		margin-inline-start: auto;

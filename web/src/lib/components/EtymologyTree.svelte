@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import { untrack } from 'svelte';
 	import { ringsAround, zoomStep } from '#lib/rings.ts';
 	import { siteBase } from '#lib/base.ts';
@@ -808,7 +809,7 @@
 		</button>
 		<h2 class="title" class:sr-only={!onlink}><bdi lang={lang} dir="auto">{title}</bdi></h2>
 		{#if !onlink}
-			{#if linkState === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: title })} aria-label={fill(m.unlinkOne, { a: title })} onclick={() => onunlink?.(uid)}><svg class="c-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
+			{#if linkState === 'linked'}<button type="button" class="chain chain-btn" title={fill(m.unlinkOne, { a: title })} aria-label={fill(m.unlinkOne, { a: title })} onclick={() => onunlink?.(uid)}><LinkSymbol size={14} /><svg class="c-x" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></button>{/if}
 			{#if trees.length > 1}
 				{@const at = ety.n ?? 0}
 				<div class="turn" role="group" aria-label={fill(m.etyWhich, { n: num(locale, at + 1), m: num(locale, trees.length) })}>

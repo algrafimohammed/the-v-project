@@ -495,7 +495,7 @@ export function solveHere(r: Region, items: RingItem[], max: number, none = fals
  */
 export function ringsAround(items: RingItem[], middle: Shape | null, fixedAt: (r: number) => Shape[] = () => [], pad = 14, from = 60): { r: number; placed: Placed[] } {
 	const f = fixedAt(from);
-	const key = JSON.stringify([items.map((i) => [i.key, Math.round(i.w), Math.round(i.h), i.lines, i.round]), middle && [middle.w, middle.h], f.map((b) => [b.w, b.h]), pad, Math.round(from)]);
+	const key = JSON.stringify([items.map((i) => [i.key, Math.round(i.w), Math.round(i.h), i.lines, i.round]), middle && [middle.w, middle.h], f.map((b) => [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)]), pad, Math.round(from)]);
 	let got = around.get(key);
 	if (!got) {
 		const start = startOf(items, middle, pad, from);

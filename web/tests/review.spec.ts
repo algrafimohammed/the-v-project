@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSetting } from './settings';
 
 /** The fixes from the Dec 20 review: undo and redo, the save button, show-only filters, linking, moving a meaning, pocket words. */
 
@@ -148,8 +149,11 @@ test('the quick-setting hint closes on the first click', async ({ page, isMobile
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
+	await openSetting(dialog, 'ipaUnder');
 	await dialog.getByRole('switch', { name: 'IPA under each word' }).check();
-	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
+	await dialog.getByRole('checkbox', { name: 'Add to the screen: IPA under each word' }).check();
+	// The first Escape closes the circle, the next the settings.
+	await page.keyboard.press('Escape');
 	await page.keyboard.press('Escape');
 	if (isMobile) await page.keyboard.press('Escape');
 	const hint = page.getByText('is now on the canvas', { exact: false });

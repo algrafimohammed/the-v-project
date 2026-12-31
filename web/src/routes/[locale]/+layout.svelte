@@ -14,6 +14,7 @@
 	import PageZoom from '#lib/components/PageZoom.svelte';
 	import ReportBox from '#lib/components/ReportBox.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
+	import ChoiceBar from '#lib/components/ChoiceBar.svelte';
 	import { REPORT_TEXT } from '#lib/i18n-report.ts';
 	import AdStrip from '#lib/components/AdStrip.svelte';
 	import { adsOn, placeFor } from '#lib/ads.ts';
@@ -45,8 +46,10 @@
 	const search = $derived(browser ? page.url.search : '');
 	// The three functions are canvas pages: no page padding, the plane fills the main area.
 	// A saved item open on its own screen is a canvas page too.
+	/** About and its pages are canvases of notes and circles. */
+	const ABOUT = ['about/', 'credits/', 'etymology/', 'contribute/', 'words/'];
 	const isCanvas = $derived(
-		[`/${locale}/`, `/${locale}/across/`, `/${locale}/meaning/`, `/${locale}/canvas/`].includes(here) ||
+		['', 'across/', 'meaning/', 'canvas/', ...ABOUT].some((p) => here === `/${locale}/${p}`) ||
 			(here === `/${locale}/saved/` && browser && (saved.held?.id ?? '') === page.url.searchParams.get('open')) ||
 			(here === `/${locale}/saved/` && browser && saved.items.some((x) => x.id === page.url.searchParams.get('open')))
 	);
@@ -417,6 +420,7 @@
 	<ReportBox bind:this={reportBox} {locale} dataVersion={data.dataVersion} onclosed={() => focusBack(() => (settingsOpen || !collapsed ? reportBtn : gearBtn))} />
 	<RootCard {locale} />
 	<PageZoom {locale} canvas={isCanvas} />
+	<ChoiceBar />
 
 	<div class="view">
 		<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>

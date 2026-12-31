@@ -48,9 +48,17 @@ test('the built site has no link to the repository and no mention of the code li
 for (const l of ['ar', 'en', 'it', 'fa']) {
 	test(`the credits page (${l}) shows the sources, the license texts and the copyright notice`, async ({ page }) => {
 		await page.goto(`/${l}/credits/`);
-		await expect(page.getByRole('row', { name: /Camel Morph/ })).toHaveCount(1);
-		await page.locator('summary', { hasText: 'SIL Open Font License' }).click();
-		await expect(page.locator('details[open] pre')).toContainText('PERMISSION & CONDITIONS');
-		await expect(page.locator('main')).toContainText(`© 2026 ${l === 'ar' || l === 'fa' ? NAME_AR : NAME_LATIN}`);
+		await page.locator('.disc .whole[aria-label^="Camel Morph"]').press('Enter');
+		const note = page.locator('.note.out');
+		await expect(note).toContainText('New York University Abu Dhabi');
+		await page.keyboard.press('Escape');
+		// A license's whole text, in a big note that scrolls.
+		await page.locator('.disc .whole[aria-label^="SIL Open Font License"]').press('Enter');
+		await expect(note).toContainText('PERMISSION & CONDITIONS');
+		await expect(note).toContainText('OTHER DEALINGS IN THE FONT SOFTWARE');
+		await expect.poll(() => note.evaluate((e) => e.scrollHeight > e.clientHeight && e.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
+		await page.keyboard.press('Escape');
+		await page.locator('.disc .whole[aria-label="CC BY-SA 4.0"]').press('Enter');
+		await expect(note).toContainText(`© 2026 ${l === 'ar' || l === 'fa' ? NAME_AR : NAME_LATIN}`);
 	});
 }

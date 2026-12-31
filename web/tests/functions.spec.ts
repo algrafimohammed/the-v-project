@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { openSetting } from './settings';
 
 /** The screens beside Compare: one word in another language, words for a meaning, languages, words list. */
 
@@ -461,8 +462,11 @@ test('a machine-translated meaning is marked, with a key, and its card shows the
 test('a label opens the page that explains it; a word card opens its etymology', async ({ page }) => {
 	await page.goto('/en/etymology/#bor');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('How words pass between steps');
-	await expect(page.locator('#bor')).toContainText('Taken from another language');
-	await expect(page.locator('#uncertain')).toContainText('yellow arrow');
+	await expect(page.getByRole('group', { name: 'borrowed' })).toContainText('Taken from another language');
+	await expect(page.getByRole('group', { name: 'borrowed' })).toBeInViewport({ ratio: 0.99 });
+	await page.keyboard.press('Escape');
+	await page.getByRole('button', { name: 'uncertain', exact: true }).last().press('Enter');
+	await expect(page.getByRole('group', { name: 'uncertain' })).toContainText('yellow arrow');
 	await open(page, '/en/?w=en%3Aeye', 'Add +');
 	await page.locator('.bigword').first().focus();
 	await page.keyboard.press('Enter');
@@ -522,12 +526,12 @@ test('Advanced settings: IPA under each word, on the screen as a quick setting',
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
-	await expect(dialog.getByRole('tab')).toHaveText(['Customization', 'Languages', 'Accessibility', 'Account', 'About', 'Licensing']);
-	await expect(dialog.getByRole('tab', { name: 'Customization' })).toHaveAttribute('aria-selected', 'true');
+	await expect(dialog.getByRole('tab')).toHaveText(['Customization', 'Languages', 'Accessibility', 'Account', 'Licensing', 'About']);
+	await openSetting(dialog, 'ipaUnder');
 	await dialog.getByRole('switch', { name: 'IPA under each word' }).check();
-	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
-	await dialog.getByRole('tab', { name: 'Account' }).click();
-	await expect(dialog).toContainText('sync code');
+	await dialog.getByRole('checkbox', { name: 'Add to the screen: IPA under each word' }).check();
+	// The first Escape closes the circle, the next the settings.
+	await page.keyboard.press('Escape');
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeHidden();
 	if (isMobile) await page.keyboard.press('Escape');
@@ -540,15 +544,15 @@ test('Advanced settings: IPA under each word, on the screen as a quick setting',
 	await expect(page.locator('.bigword .c-ipa')).toHaveCount(0);
 });
 
-test('a word card links to Wiktionary beside Forvo, and the words page skips to adding a word', async ({ page }) => {
+test('a word card links to Wiktionary beside Forvo, and the words page has a circle for adding a word', async ({ page }) => {
 	await open(page, '/en/?w=ar%3A%D8%B9%D9%8A%D9%86', 'Add +');
 	await page.locator('.bigword').focus();
 	await page.keyboard.press('Enter');
 	const link = page.locator('.hcard.world').getByRole('link', { name: 'Wiktionary (opens in a new tab)' });
 	await expect(link).toHaveAttribute('href', 'https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D9%86#Arabic');
 	await page.goto('/en/words/');
-	await page.getByRole('link', { name: 'Skip to adding a word' }).click();
-	await expect(page.getByRole('heading', { name: /suggest/i })).toBeFocused();
+	await page.getByRole('button', { name: 'Add a word', exact: true }).press('Enter');
+	await expect(page.getByRole('group', { name: 'Add a word', exact: true })).toBeFocused();
 });
 
 test('saved languages come first in lists and are the only ones offered for the site', async ({ page, isMobile }) => {
@@ -579,8 +583,9 @@ test('saved languages come first in lists and are the only ones offered for the 
 test('the words list lives behind About and takes suggestions', async ({ page }) => {
 	await page.goto('/en/about/');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('link', { name: 'Every word in the data' }).click();
+	await page.getByRole('link', { name: /^Every word/ }).press('Enter');
 	await expect(page).toHaveURL(/\/en\/words\/$/);
+	await page.getByRole('button', { name: 'Add a word', exact: true }).press('Enter');
 	const form = page.locator('form');
 	const submit = form.getByRole('button', { name: 'Add to my suggestions' });
 	await submit.click();
@@ -722,6 +727,7 @@ test('a font that cannot be kept leaves the font in use as it was', async ({ pag
 	const size = await page.evaluate(() => document.fonts.size);
 	if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
+	await page.locator('dialog[open]').getByRole('button', { name: 'Font', exact: true }).click();
 	await page.locator('input[type=file]').first().setInputFiles('node_modules/@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-latin-wght-normal.woff2');
 	await expect(page.getByText('This file could not be read as a font.')).toBeAttached();
 	expect(await page.evaluate(() => [...document.fonts].filter((f) => /Own Font/.test(f.family)).length)).toBe(0);
@@ -1220,6 +1226,7 @@ test('a font deleted, or replaced by another choice, while it is being read is n
 	const settings = async () => {
 		if (isMobile) await page.getByRole('button', { name: 'Expand menu' }).click();
 		await page.getByRole('button', { name: 'Advanced settings' }).click();
+		await page.locator('dialog[open]').getByRole('button', { name: 'Font', exact: true }).click();
 	};
 	await open(page, '/en/', 'Add +');
 	await settings();
@@ -1236,6 +1243,7 @@ test('a font deleted, or replaced by another choice, while it is being read is n
 	expect(await drawn()).toBe(0);
 	// Chosen again, and deleted before it was read.
 	await pick.selectOption(own);
+	await page.locator('dialog[open]').getByRole('button', { name: 'Your fonts' }).click();
 	await page.locator('dialog[open]').getByRole('button', { name: /noto-naskh|noto naskh/i }).first().click();
 	await page.waitForTimeout(3000);
 	expect(await drawn()).toBe(0);
@@ -1717,7 +1725,10 @@ test('a quick setting is dropped where it is let go while the hint about a new o
 	if (small) await menu.click();
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Advanced settings' });
-	await dialog.locator('.opt', { hasText: 'IPA under each word' }).getByRole('checkbox', { name: 'Add to the screen' }).check();
+	await openSetting(dialog, 'ipaUnder');
+	await dialog.getByRole('checkbox', { name: 'Add to the screen: IPA under each word' }).check();
+	// The first Escape closes the circle, the next the settings.
+	await page.keyboard.press('Escape');
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeHidden();
 	if (small) await page.keyboard.press('Escape');

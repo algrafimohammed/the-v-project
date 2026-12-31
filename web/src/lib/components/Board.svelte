@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LinkSymbol from './LinkSymbol.svelte';
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -838,8 +839,6 @@
 	const stepK = $derived(zoomStep(settledK));
 
 	const WORD_MIN = 17;
-	/** How far the heading of a bubble stands out over its rim: kept free all around it. */
-	const HEAD_OUT = 18;
 	/** Size of a meaning's text at scale 1: the scripts written from the right are drawn a little larger. */
 	const textBase = $derived(rtl ? 16.5 : TEXT);
 
@@ -1009,7 +1008,7 @@
 				sortIn(b);
 				const sz = sizeBubble(b, 0, (k) => sizes.get(k) ?? { w: 120, h: 50 }, headText);
 				bubbleSized.set(b.id, sz);
-				items.push({ key: `b:${b.id}`, uids: [c.uid], w: (sz.r + HEAD_OUT) * 2, h: (sz.r + HEAD_OUT) * 2, lines: 1, first: true, round: true });
+				items.push({ key: `b:${b.id}`, uids: [c.uid], w: sz.r * 2, h: sz.r * 2, lines: 1, first: true, round: true });
 				info.set(`b:${b.id}`, { card: '', concept: '', text: '', sides: [], rank: rankIn(b), drop: 0 });
 			}
 		}
@@ -1050,7 +1049,7 @@
 					placed.push({ ...p, fs: s });
 					continue;
 				}
-				const sz = scaleSized(bubbleSized.get(p.key.slice(2))!, p.w / 2 / (bubbleSized.get(p.key.slice(2))!.r + HEAD_OUT));
+				const sz = scaleSized(bubbleSized.get(p.key.slice(2))!, p.w / 2 / bubbleSized.get(p.key.slice(2))!.r);
 				const uid = part.uids[0];
 				const e = shapes.get(uid)!.entry!;
 				const flat = flattenSized(sz, p.x, p.y);
@@ -1061,7 +1060,7 @@
 					const asMeaning = !!b.headKey && !headless.has(b.id);
 					list.push({ key: b.id, x: b.x, y: b.y, r: b.r, fs: b.fs ?? 1, count: b.count, text: own, asMeaning, parent: b.parent, sized: b, label: { x: b.x + b.label.x, y: b.y + b.label.y, w: b.label.w, h: b.label.h } });
 					// A bubble whose heading is one of the word's meanings: open, the heading is that meaning's button.
-					if (asMeaning) placed.push({ key: b.headKey!, uids: [uid], x: b.x + b.label.x, y: b.y + b.label.y, w: b.label.w, h: b.label.h, lines: 2, fs: b.fs ?? 1, b: b.id, heading: true });
+					if (asMeaning) placed.push({ key: b.headKey!, uids: [uid], x: b.x + b.label.x, y: b.y + b.label.y, w: b.label.w, h: b.label.h, lines: b.cap ? 3 : 2, fs: b.fs ?? 1, b: b.id, heading: true });
 				}
 				for (const it of flat.items) placed.push({ key: it.key, uids: [uid], x: it.x, y: it.y, w: it.w, h: it.h, lines: it.lines, fs: sz.fs ?? 1, b: it.bubble });
 				bubblesOf.set(uid, list);
@@ -1147,6 +1146,10 @@
 	/** Size of a circle's head against its usual one: it shrinks and grows with the zoom less than the circle does, and never outgrows it. */
 	const headZoom = (k: number, r: number, kind: Kind) => Math.min(Math.min(1.12, Math.max(0.72, k)) / k, (r * 1.9) / (kind === 'a' ? 290 : 160));
 
+	/** A title inside its bubble has only so much room to grow in. */
+	const TITLE_MOST = 1.15;
+	const titleGrow = (b: WBubble, k: number) => Math.min(TITLE_MOST, enlarge(15.2 * b.fs, k));
+
 	/**
 	 * What shows at this zoom. Everything keeps its place; text too small to read is drawn larger where it
 	 * is. While a circle or a diagram isn't wholly on the screen, all its meanings stay; farther out, what
@@ -1195,13 +1198,13 @@
 				const hidden = !!up && (!up.open || up.out);
 				const open = !hidden && opensAt(b.sized, k);
 				const text = closedText(b.text, b.r, k);
-				out.bubbles[b.key] = { open, out: hidden, ...text, e: enlarge(15.2 * b.fs, k) };
+				out.bubbles[b.key] = { open, out: hidden, ...text, e: titleGrow(b, k) };
 				if (hidden) continue;
 				if (!open) here.push({ x: b.x, y: b.y, w: b.r * 2, h: b.r * 2, round: true });
-				else if (b.text && !b.asMeaning) here.push({ ...b.label, w: b.label.w * enlarge(15.2 * b.fs, k), h: b.label.h * enlarge(15.2 * b.fs, k) });
+				else if (b.text && !b.asMeaning) here.push({ ...b.label, w: b.label.w * titleGrow(b, k), h: b.label.h * titleGrow(b, k) });
 			}
 			const homes = new Map((gr.bubbles ?? []).map((b) => [b.key, b]));
-			const list = gr.labels.map((l) => ({ key: l.key, x: l.x, y: l.y, w: l.w, h: l.h, b: l.b, heading: l.heading, drop: l.drop, e: enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k), least: Math.max(1, LEAST_TEXT / ((l.entry ? 19 : textBase) * (l.fs ?? 1) * k)) }));
+			const list = gr.labels.map((l) => ({ key: l.key, x: l.x, y: l.y, w: l.w, h: l.h, b: l.b, heading: l.heading, drop: l.drop, e: l.heading ? Math.min(TITLE_MOST, enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k)) : enlarge((l.entry ? 19 : textBase) * (l.fs ?? 1), k), least: Math.max(1, LEAST_TEXT / ((l.entry ? 19 : textBase) * (l.fs ?? 1) * k)) }));
 			const whole = gr.key.split('+').every((u) => k < (leaveAt.get(u) ?? 0));
 			const shut = (l: (typeof list)[number]) => !!l.b && !out.bubbles[l.b].open;
 			// The headings of open bubbles first: they name what is under them.
@@ -3438,9 +3441,7 @@
 		{#if linkable || linkPick}
 			<div class="cluster history" transition:pop={{ from: 'top' }}>
 				<button type="button" class="ctl icon only" aria-pressed={linkPick !== null} onclick={() => (linkPick ? (linkPick = null) : startLinking(linkFrom))} aria-label={m.linkStart}>
-					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-						<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
+					<LinkSymbol size={18} />
 					<span class="lbl">{m.linkStart}</span>
 				</button>
 			</div>

@@ -46,8 +46,8 @@ export default defineConfig({
 				}
 			},
 			prerender: {
-				// The pages of the menu lead to the rest, but for these: About opens from the settings.
-				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/', '/ar/about/', '/en/about/', '/it/about/', '/fa/about/'],
+				// The pages of the menu lead to the rest, but for these: About and the languages open from the settings.
+				entries: ['/', '/ar/', '/en/', '/it/', '/fa/', '/ar/meaning/', '/en/meaning/', '/it/meaning/', '/fa/meaning/', '/ar/about/', '/en/about/', '/it/about/', '/fa/about/', '/ar/languages/', '/en/languages/', '/it/languages/', '/fa/languages/'],
 				handleHttpError: 'fail',
 				handleMissingId: 'fail'
 			}

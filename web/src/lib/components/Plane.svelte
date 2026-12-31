@@ -52,7 +52,8 @@
 
 	function size() {
 		const r = viewport?.getBoundingClientRect();
-		return { w: r?.width ?? 800, h: r?.height ?? 600, left: r?.left ?? 0, top: r?.top ?? 0 };
+		// Its own size, not that on the screen: a window it is in may still be growing into its place.
+		return { w: viewport?.clientWidth ?? 800, h: viewport?.clientHeight ?? 600, left: r?.left ?? 0, top: r?.top ?? 0 };
 	}
 
 	function setView(v: View, smooth = false) {
