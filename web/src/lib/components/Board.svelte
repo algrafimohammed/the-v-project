@@ -667,7 +667,9 @@
 		}
 		// Opening a canvas (on this screen or carried from another) with every circle where it was left:
 		// show it as it was left, instead of fitting it to the screen again.
-		if (first && stored?.view && (out.length || extras.length) && out.every((c) => stored.circles.some((x) => x.uid === c.uid)))
+		// With one of them alone, that view would leave it to the side, or cut off.
+		const same = (list: { kind?: Kind; id: string }[], c: { kind?: Kind; id: string }) => list.some((x) => (x.kind ?? 'w') === (c.kind ?? 'w') && x.id === c.id);
+		if (first && stored?.view && (out.length || extras.length) && out.every((c) => stored.circles.some((x) => x.uid === c.uid)) && stored.circles.every((c) => same(urlRefs, c)))
 			held = { key: 'some|0', view: stored.view };
 		if (first) radii = { ...(stored?.r0 ?? {}) };
 		circles = out;
