@@ -101,7 +101,7 @@ test('a meaning moves after a hold, inside its own part of the diagram; on a pho
 			const within = (x: number, y: number) => rings.map((c) => Math.hypot(x - c.x, y - c.y) < c.r - 12).join();
 			const without = (x: number, y: number) => rings.map((c) => Math.hypot(x - c.x, y - c.y) < c.r + 12).join();
 			const part = within(cx, cy);
-			for (let d = 15; d <= 90; d += 5)
+			for (let d = 15; d <= 240; d += 5)
 				for (let a = 0; a < 24; a++) {
 					const [dx, dy] = [d * Math.cos((a * Math.PI) / 12), d * Math.sin((a * Math.PI) / 12)];
 					const corners = [r.left, r.right].flatMap((x) => [r.top, r.bottom].map((y) => [x + dx, y + dy] as const));

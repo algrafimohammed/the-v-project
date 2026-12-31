@@ -64,10 +64,10 @@ test('a sentence is placed with its translations to the left, to the right and b
 test('pointing at a translation joins each part to where it went and explains the difference, with its source', async ({ page, isMobile }) => {
 	await place(page, 'The book is on the table.');
 	const it_ = card(page, 'it');
-	await point(page, isMobile, it_.locator('h3'));
+	await point(page, isMobile, it_.locator('h2'));
 	// the, book, is, on + the (one word: sul), table.
 	await expect(board(page).locator('.lines path')).toHaveCount(6);
-	await expect(it_.getByRole('button', { name: 'on the: sul' })).toBeVisible();
+	await expect(it_.getByRole('button', { name: 'sul: on the' })).toBeVisible();
 	const why = page.getByLabel('Explanation: Italian');
 	await expect(why).toBeVisible();
 	await expect(why.getByRole('link').first()).toHaveAttribute('href', /^https:/);
@@ -83,7 +83,7 @@ test('pointing at a translation joins each part to where it went and explains th
 	});
 	expect(ends).toBe(true);
 	// Another translation takes over: Arabic has no word for "is", which stands apart and is explained.
-	await point(page, isMobile, card(page, 'ar').locator('h3'));
+	await point(page, isMobile, card(page, 'ar').locator('h2'));
 	await expect(board(page).locator('.orig .chip.lone')).toHaveText('is');
 	await expect(page.getByLabel('Explanation: Arabic')).toContainText('Not said in Arabic');
 	await expect(page.getByLabel('Explanation: Italian')).toHaveCount(0);
@@ -100,6 +100,7 @@ test('a card turns to other translations, and a word order put first takes the l
 	await expect(ar.locator('.n')).toHaveText('1/2');
 	const first = await shown(ar);
 	expect(first.length).toBeGreaterThan(2);
+	// The first tap on a card that isn't open yet turns it too, though the card moves up.
 	await ar.getByRole('button', { name: 'Next translation' }).click();
 	await expect(ar.locator('.n')).toHaveText('2/2');
 	expect(await shown(ar)).not.toEqual(first);
@@ -195,7 +196,7 @@ test('the parts of a word in Arabic letters keep the shapes they have in one wor
 for (const locale of ['en', 'ar'])
 	test(`a sentence has no accessibility faults and names what it is (${locale})`, async ({ page, isMobile }) => {
 		await place(page, 'The book is on the table.', locale);
-		await point(page, isMobile, card(page, 'fa').locator('h3'));
+		await point(page, isMobile, card(page, 'fa').locator('h2'));
 		await expect(board(page).locator('.why')).toBeVisible();
 		const r = await new AxeBuilder({ page }).include('.sent').analyze();
 		expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);

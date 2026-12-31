@@ -142,7 +142,7 @@ test('a tab that is left, or settings that are closed, come back in their origin
 	const before = await places(d);
 	await openSetting(d, 'font');
 	await d.getByRole('button', { name: 'Hide Font' }).click();
-	await expect(d.locator('.disc')).toHaveCount(17);
+	await expect(d.locator('.disc')).toHaveCount(18);
 	await tabOf(d, 'Languages').click();
 	await expect(again(d)).toHaveCount(0);
 	await tabOf(d, 'Customization').click();

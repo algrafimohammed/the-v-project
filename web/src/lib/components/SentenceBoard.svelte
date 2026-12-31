@@ -108,6 +108,8 @@
 		resting = setTimeout(run, wait);
 	}
 	$effect(() => () => clearTimeout(resting));
+	/** Reached with the keyboard. A finger's press gives the focus first: were the card to move up then, the press would miss its button. */
+	const byKeys = (ev: FocusEvent) => (ev.target as Element).matches(':focus-visible');
 	function show(l: Lang) {
 		on = l;
 	}
@@ -178,7 +180,8 @@
 		ev.stopPropagation();
 		(ev.currentTarget as Element).setPointerCapture?.(ev.pointerId);
 		held = { l: x.l, o, pid: ev.pointerId, moved: false };
-		look(x, o);
+		// In one column the card would move up from under the finger: it does once the order is let go.
+		if (!narrow || on === x.l) look(x, o);
 	}
 	function drag(ev: PointerEvent) {
 		if (!held || ev.pointerId !== held.pid) return;
@@ -196,6 +199,8 @@
 	function drop(ev: PointerEvent) {
 		if (!held || ev.pointerId !== held.pid) return;
 		if (held.moved) oncommit();
+		const x = sides.find((y) => y.l === held!.l);
+		if (x) look(x, held.o);
 		held = null;
 	}
 
@@ -333,7 +338,7 @@
 	{@const o = x.way.orders[order]}
 	{@const n = sentences.note(locale, o?.n)}
 	<section class="part">
-		<h4>{m.sentOrder}</h4>
+		<h3>{m.sentOrder}</h3>
 		<p class="order-said" lang={x.l} dir={LOCALE_DIR[x.l]}>{saidText(sayOrder(s, x, order))}</p>
 		{#if n?.change}
 			<p>{@render rich(n.change)}</p>
@@ -347,7 +352,7 @@
 	</section>
 	{#if grammarOf(x.way).length}
 		<section class="part">
-			<h4>{m.sentGrammar}</h4>
+			<h3>{m.sentGrammar}</h3>
 			{#each grammarOf(x.way) as id (id)}<p>{@render noteText(id)}</p>{/each}
 		</section>
 	{/if}
@@ -355,7 +360,7 @@
 		{@const list = alone.filter((y) => y.side === side)}
 		{#if list.length}
 			<section class="part">
-				<h4>{fill(side === 'to' ? m.sentOnly : m.sentNotIn, { a: m.langName[x.l] })}</h4>
+				<h3>{fill(side === 'to' ? m.sentOnly : m.sentNotIn, { a: m.langName[x.l] })}</h3>
 				{#each list as y, i (i)}
 					<p class:hot={hot?.side === side && y.at.includes(hot.i)}>
 						{#each names(y.at, side === 'to' ? x.way.words : s.words) as w, j (j)}<bdi class="ex lone-ex" lang={side === 'to' ? x.l : s.lang}>{w}</bdi>{' '}{/each}{@render noteText(y.note)}
@@ -442,11 +447,11 @@
 				in:pop={{ from: x.place === 'left' ? '100% -20%' : x.place === 'right' ? '0% -20%' : '50% -40%', duration: ms(260) }}
 				onpointerenter={(ev) => rest(ev, () => show(x.l), on ? 140 : 40)}
 				onpointerleave={() => clearTimeout(resting)}
-				onfocusin={() => show(x.l)}
+				onfocusin={(ev) => byKeys(ev) && show(x.l)}
 				onclick={() => show(x.l)}
 			>
 				<header>
-					<h3><span class="dot"></span>{m.langName[x.l]}</h3>
+					<h2><span class="dot"></span>{m.langName[x.l]}</h2>
 					{#if x.ways.length > 1}
 						<span class="turn" role="group" aria-label={fill(m.sentWay, { a: num(locale, x.at + 1), n: num(locale, x.ways.length) })} dir="ltr">
 							{#each [-1, 1] as by (by)}
@@ -472,7 +477,7 @@
 								data-row="{x.l}.{o}"
 								animate:flip={{ duration: ms(180) }}
 								onpointerenter={(ev) => !held && rest(ev, () => look(x, o), on === x.l ? 140 : 60)}
-								onfocusin={() => look(x, o)}
+								onfocusin={(ev) => byKeys(ev) && look(x, o)}
 								onclick={() => look(x, o)}
 							>
 								{#if x.rows.length > 1}
@@ -679,7 +684,7 @@
 		min-height: 32px;
 		margin-block-end: 0.3rem;
 	}
-	h3 {
+	h2 {
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
@@ -687,7 +692,7 @@
 		font-size: 0.98rem;
 	}
 	/* The lines run on under the name and the arrows, which keep a thin edge of the card's ground. */
-	h3,
+	h2,
 	.n {
 		text-shadow:
 			0 0 3px var(--surface),
@@ -875,7 +880,7 @@
 		padding-block-start: 0.45rem;
 		border-block-start: 1px solid var(--hairline);
 	}
-	h4 {
+	h3 {
 		margin: 0 0 0.2rem;
 		color: var(--muted);
 		font-size: 0.8rem;

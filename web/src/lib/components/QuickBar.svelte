@@ -384,6 +384,7 @@
 	.q-help {
 		color: var(--muted);
 		font-size: 0.8rem;
+		line-height: 1.35;
 	}
 	.q-pics {
 		flex: none;

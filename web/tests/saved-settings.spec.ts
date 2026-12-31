@@ -111,7 +111,8 @@ test('a setting changed while the item is still loading is asked about too', asy
 	await page.getByRole('button', { name: 'Advanced settings' }).click();
 	const set = page.getByRole('dialog', { name: 'Advanced settings' }).getByRole('switch', { name: 'IPA under each word' });
 	await expect(set).toBeChecked();
-	await set.click();
+	// From the keyboard, which brings its circle into view: on a phone it may lie under the zoom buttons.
+	await set.press('Space');
 	await expect(set).not.toBeChecked();
 	await page.keyboard.press('Escape');
 	await expect(page.locator('.bigword')).toHaveCount(0);
