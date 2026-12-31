@@ -38,11 +38,26 @@ export const LOGOS = {
 			`<circle cx="27" cy="7.5" r="3" fill="${C2}"/>`
 	}
 } as const;
-export type LogoPick = keyof typeof LOGOS;
-export const PICKS = Object.keys(LOGOS) as LogoPick[];
+/** The name itself as the logo, in four styles (wordmarks.ts). They go on from the symbols' numbers. */
+export const TEXTS = {
+	'5': 'The roof',
+	'6': 'Sun and shade',
+	'7': 'The pen’s dot',
+	'8': 'The grid'
+} as const;
+export type SymbolPick = keyof typeof LOGOS;
+export type TextPick = keyof typeof TEXTS;
+export type LogoPick = SymbolPick | TextPick;
+export const SYMBOLS = Object.keys(LOGOS) as SymbolPick[];
+export const TEXT_PICKS = Object.keys(TEXTS) as TextPick[];
+const PICKS: LogoPick[] = [...SYMBOLS, ...TEXT_PICKS];
 
 class LogoTrial {
-	pick = $state<LogoPick>('1');
+	pick = $state<LogoPick>('5');
+	/** The style of the drawn name, when that is what shows. */
+	text = $derived(this.pick in TEXTS ? (this.pick as TextPick) : null);
+	/** The symbol: today's where the name doesn't fit (the closed menu, the browser's tab), until a small one is chosen. */
+	symbol = $derived(this.pick in LOGOS ? (this.pick as SymbolPick) : '0');
 
 	load() {
 		let kept: string | null = null;

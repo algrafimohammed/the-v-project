@@ -1,8 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { LOGOS, logoTrial, PICKS } from '#lib/logo-trial.svelte.ts';
+	import { LOGOS, logoTrial, SYMBOLS, TEXT_PICKS, TEXTS } from '#lib/logo-trial.svelte.ts';
 	import { siteBase } from '#lib/base.ts';
 	import Logo from './Logo.svelte';
+	import Wordmark from './Wordmark.svelte';
+	import { WORDMARKS, type Script } from '#lib/wordmarks.ts';
+
+	const OTHERS: Script[] = ['cy', 'el', 'hi'];
 
 	/**
 	 * TRIAL ONLY (see logo-trial.svelte.ts): the yellow tab that switches between the numbered logos in the running
@@ -17,7 +21,7 @@
 	});
 	$effect(() => {
 		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-		if (icon) icon.href = logoTrial.pick === '0' ? `${base}/favicon.svg` : `${base}/logos/${logoTrial.pick}.svg`;
+		if (icon) icon.href = logoTrial.symbol === '0' ? `${base}/favicon.svg` : `${base}/logos/${logoTrial.symbol}.svg`;
 	});
 </script>
 
@@ -25,19 +29,35 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logos to compare</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<div class="row">
-				{#each PICKS as v (v)}<button type="button" class:on={logoTrial.pick === v} aria-pressed={logoTrial.pick === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : v}</button>{/each}
-			</div>
-			<small>{LOGOS[logoTrial.pick].name}</small>
-			<div class="shows">
-				<span class="big dark"><Logo /></span>
-				<span class="big light"><Logo /></span>
-				<span class="big one-dark" data-one><Logo /></span>
-				<span class="big one-light" data-one><Logo /></span>
-				<span class="phone dark"><Logo /></span>
-				<span class="phone light"><Logo /></span>
-			</div>
-			<small>Large, in one color, and as a phone icon</small>
+			<small>The name as the logo</small>
+			<div class="row">{#each TEXT_PICKS as v (v)}<button type="button" class:on={logoTrial.pick === v} aria-pressed={logoTrial.pick === v} onclick={() => logoTrial.set(v)}>{v}</button>{/each}</div>
+			<small>Symbols, set aside</small>
+			<div class="row">{#each SYMBOLS as v (v)}<button type="button" class:on={logoTrial.pick === v} aria-pressed={logoTrial.pick === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : v}</button>{/each}</div>
+			{#if logoTrial.text}
+				{@const style = logoTrial.text}
+				<b>{TEXTS[style]}</b>
+				<div class="names">
+					{#each ['dark', 'light', 'one-dark', 'one-light'] as ground (ground)}
+						<span class={ground} data-one={ground.startsWith('one') ? '' : undefined}><Wordmark {style} script="ar" size="2.1rem" /><Wordmark {style} script="la" size="2.1rem" /></span>
+					{/each}
+				</div>
+				<small>The same style in other alphabets, in our own spelling</small>
+				<div class="names">
+					{#each OTHERS as script (script)}
+						{#if WORDMARKS[style][script]}<span class="dark"><Wordmark {style} {script} size="1.9rem" /></span>{/if}
+					{/each}
+				</div>
+			{:else}
+				<b>{LOGOS[logoTrial.symbol].name}</b>
+				<div class="shows">
+					<span class="big dark"><Logo /></span>
+					<span class="big light"><Logo /></span>
+					<span class="big one-dark" data-one><Logo /></span>
+					<span class="big one-light" data-one><Logo /></span>
+					<span class="phone dark"><Logo /></span>
+					<span class="phone light"><Logo /></span>
+				</div>
+			{/if}
 		</div>
 	{:else}
 		<button type="button" class="pillx" onclick={() => (open = true)}>Logo</button>
@@ -77,7 +97,7 @@
 	.list {
 		position: fixed;
 		inset: 1rem 0.5rem auto auto;
-		width: min(20rem, calc(100vw - 1rem));
+		width: min(26rem, calc(100vw - 1rem));
 		max-height: calc(100dvh - 2rem);
 		overflow-y: auto;
 		padding: 0.7rem 0.9rem;
@@ -110,6 +130,19 @@
 		gap: 0.4rem;
 		margin-block: 0.5rem 0.2rem;
 	}
+	.names {
+		display: grid;
+		gap: 0.4rem;
+		margin-block: 0.4rem;
+	}
+	.names span {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 0.6rem 1.2rem;
+		padding: 0.8rem 0.9rem 1.1rem;
+		border-radius: 0.6rem;
+	}
 	.big {
 		padding: 1.1rem;
 		border-radius: 0.6rem;
@@ -125,11 +158,13 @@
 	.dark {
 		--a: #79aefc;
 		--b: #f2a865;
+		color: #ececf0;
 		background: #1b1c20;
 	}
 	.light {
 		--a: #1f63c4;
 		--b: #b4530b;
+		color: #1c1b1f;
 		background: #fff;
 	}
 	.one-dark {

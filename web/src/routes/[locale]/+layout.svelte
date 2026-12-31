@@ -15,6 +15,8 @@
 	import ReportBox from '#lib/components/ReportBox.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import LogoBar from '#lib/components/LogoBar.svelte';
+	import Wordmark from '#lib/components/Wordmark.svelte';
+	import { logoTrial } from '#lib/logo-trial.svelte.ts';
 	import RootCard from '#lib/components/RootCard.svelte';
 	import { REPORT_TEXT } from '#lib/i18n-report.ts';
 	import AdStrip from '#lib/components/AdStrip.svelte';
@@ -230,9 +232,13 @@
 	<!-- Closed on a phone it is off the screen: nothing in it is to be reached. -->
 	<aside class="sidebar" aria-label={m.menu} inert={narrow && collapsed}>
 		<div class="brand-row">
-			<a class="brand" href="{base}/{locale}/" aria-label={collapsed ? m.siteName : undefined} onclick={closeOverlay}>
-				<span class="brand-mark"><Logo /></span>
-				<span class="label" {dir}>{m.siteName}</span>
+			<a class="brand" href="{base}/{locale}/" aria-label={collapsed || logoTrial.text ? m.siteName : undefined} onclick={closeOverlay}>
+				{#if logoTrial.text && (!collapsed || narrow)}
+					<Wordmark style={logoTrial.text} script={locale === 'ar' || locale === 'fa' ? 'ar' : 'la'} size="1.85rem" />
+				{:else}
+					<span class="brand-mark"><Logo /></span>
+					<span class="label" {dir}>{m.siteName}</span>
+				{/if}
 			</a>
 			<button
 				type="button"
