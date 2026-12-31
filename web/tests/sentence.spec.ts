@@ -37,8 +37,8 @@ async function swipe(page: Page, from: { x: number; y: number }, by: number) {
 	await send('touchStart', from.y);
 	for (let i = 1; i <= 8; i++) await send('touchMove', from.y + (by * i) / 8);
 	await send('touchEnd');
-	// No one lifts a finger and taps in the same instant: the browser takes that for the end of the swipe.
-	await page.waitForTimeout(300);
+	// A flick this fast has the browser itself drop a tap that follows at once (no click is sent, on the empty canvas too).
+	await page.waitForTimeout(1000);
 }
 /** Points at a translation, or taps it on a phone, where the board may have to come up first. */
 async function point(page: Page, isMobile: boolean, at: Locator) {
