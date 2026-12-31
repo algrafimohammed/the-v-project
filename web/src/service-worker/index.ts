@@ -18,7 +18,7 @@ const build = at(immutable);
 const SHELL = `shell-${version}`;
 const WORDS = 'words';
 /** Word, meaning and etymology files: their folder carries the data's version, so they never change. */
-const VERSIONED = /\/data\/(?:[a-z]{2}|concepts|ety)\/([0-9a-f]+)\//;
+const VERSIONED = /\/data\/(?:[a-z]{2}|concepts|ety|sentences)\/([0-9a-f]+)\//;
 // Some hosts say a file varies by who asks for it (vite preview: "Vary: Origin"). These files don't, and
 // going by it would leave the kept copy unfound offline, because the page asks for it differently.
 const ANY = { ignoreVary: true };
@@ -84,8 +84,8 @@ async function dropOldWords() {
 	if ((await sw.clients.matchAll({ type: 'window', includeUncontrolled: true })).length > 1) return;
 	const res = await fetch(resolve('/') + 'data/manifest.json', { cache: 'no-cache' });
 	if (!res.ok) return;
-	const m = (await res.json()) as { languages: Record<string, { version: string }>; concepts?: { version: string }; etymology?: { version: string } };
-	const now = new Set([...Object.values(m.languages), m.concepts, m.etymology].map((x) => x?.version));
+	const m = (await res.json()) as { languages: Record<string, { version: string }>; concepts?: { version: string }; etymology?: { version: string }; sentences?: { version: string } };
+	const now = new Set([...Object.values(m.languages), m.concepts, m.etymology, m.sentences].map((x) => x?.version));
 	const cache = await caches.open(WORDS);
 	for (const req of await cache.keys()) if (!now.has(VERSIONED.exec(new URL(req.url).pathname)?.[1])) await cache.delete(req);
 }

@@ -1,10 +1,11 @@
 <script lang="ts" module>
 	import type { EtyState } from '#lib/etymology.ts';
 	import type { CardItem } from '#lib/cards.svelte.ts';
-	/** A note, a shape, a tree or a card on the canvas, in world units. A line runs from (x, y) by (w, h). */
+	import type { SentState } from '#lib/sentences.ts';
+	/** A note, a shape, a tree, a sentence or a card on the canvas, in world units. A line runs from (x, y) by (w, h). */
 	export interface Extra {
 		uid: string;
-		kind: 'note' | 'square' | 'circle' | 'line' | 'ety' | 'card';
+		kind: 'note' | 'square' | 'circle' | 'line' | 'ety' | 'sent' | 'card';
 		x: number;
 		y: number;
 		w: number;
@@ -14,6 +15,8 @@
 		ety?: EtyState;
 		/** A word's or a meaning's card the person pressed open: it stays until they delete it. Its (x, y) is the top-left corner. */
 		card?: CardItem;
+		/** A sentence with its translations around it. Its (x, y) is the top-left corner. */
+		sent?: SentState;
 		/** Things linked together share a group id: they move and resize as one. */
 		g?: string;
 	}
@@ -23,10 +26,11 @@
 		circle: { w: 220, h: 220 },
 		line: { w: 260, h: 0 },
 		ety: { w: 320, h: 220 },
+		sent: { w: 980, h: 620 },
 		card: { w: 320, h: 220 }
 	};
 	/** Placed by its top-left corner and measured once drawn; everything else but a line is placed by its middle. */
-	export const byCorner = (e: Pick<Extra, 'kind'>) => e.kind === 'ety' || e.kind === 'card';
+	export const byCorner = (e: Pick<Extra, 'kind'>) => e.kind === 'ety' || e.kind === 'card' || e.kind === 'sent';
 	/** A box around an extra, for fitting the canvas to the screen. */
 	export function extraBox(e: Extra): { x: number; y: number; r: number } {
 		if (byCorner(e)) return { x: e.x + e.w / 2, y: e.y + e.h / 2, r: Math.hypot(e.w, e.h) / 2 + 40 };

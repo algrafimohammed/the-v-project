@@ -50,7 +50,7 @@
 
 	/* ---- What each tab holds ---- */
 	const QUICK: Record<string, QuickOption[]> = {
-		words: ['bubbles', 'ipaUnder', 'edgePointers'],
+		words: ['bubbles', 'ipaUnder', 'edgePointers', 'allOrders'],
 		ety: ['fullTrees', 'ownPathOnly', 'allStepMeanings', 'compactEty'],
 		prefs: ['hideOffensive', 'hideOld', 'showOriginal']
 	};

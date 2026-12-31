@@ -55,6 +55,7 @@ import { ETYMOLOGY_TEXT, type EtymologyText } from './i18n-etymology';
 import { REVIEW_TEXT, type ReviewText } from './i18n-review';
 import { NOTES_TEXT, type NotesText } from './i18n-notes';
 import { ROUND_TEXT, type RoundText } from './i18n-round';
+import { SENTENCE_TEXT, type SentenceText } from './i18n-sentence';
 import { NAME_AR, NAME_LATIN } from './name';
 
 type PosKey = 'noun' | 'verb' | 'adjective' | 'adverb' | 'preposition' | 'particle' | 'interjection' | 'phrase';
@@ -907,12 +908,12 @@ const fa: Messages = {
 	dataVersion: 'نسخهٔ داده‌ها'
 };
 
-export type AllMessages = Messages & Extra & DataText & Workspace & EtymologyText & ReviewText & NotesText & RoundText;
+export type AllMessages = Messages & Extra & DataText & Workspace & EtymologyText & ReviewText & NotesText & RoundText & SentenceText;
 export const MESSAGES: Record<Locale, AllMessages> = {
-	ar: { ...ar, ...EXTRA.ar, ...DATA_TEXT.ar, ...WORKSPACE.ar, ...ETYMOLOGY_TEXT.ar, ...REVIEW_TEXT.ar, ...NOTES_TEXT.ar, ...ROUND_TEXT.ar },
-	en: { ...en, ...EXTRA.en, ...DATA_TEXT.en, ...WORKSPACE.en, ...ETYMOLOGY_TEXT.en, ...REVIEW_TEXT.en, ...NOTES_TEXT.en, ...ROUND_TEXT.en },
-	it: { ...it, ...EXTRA.it, ...DATA_TEXT.it, ...WORKSPACE.it, ...ETYMOLOGY_TEXT.it, ...REVIEW_TEXT.it, ...NOTES_TEXT.it, ...ROUND_TEXT.it },
-	fa: { ...fa, ...EXTRA.fa, ...DATA_TEXT.fa, ...WORKSPACE.fa, ...ETYMOLOGY_TEXT.fa, ...REVIEW_TEXT.fa, ...NOTES_TEXT.fa, ...ROUND_TEXT.fa }
+	ar: { ...ar, ...EXTRA.ar, ...DATA_TEXT.ar, ...WORKSPACE.ar, ...ETYMOLOGY_TEXT.ar, ...REVIEW_TEXT.ar, ...NOTES_TEXT.ar, ...ROUND_TEXT.ar, ...SENTENCE_TEXT.ar },
+	en: { ...en, ...EXTRA.en, ...DATA_TEXT.en, ...WORKSPACE.en, ...ETYMOLOGY_TEXT.en, ...REVIEW_TEXT.en, ...NOTES_TEXT.en, ...ROUND_TEXT.en, ...SENTENCE_TEXT.en },
+	it: { ...it, ...EXTRA.it, ...DATA_TEXT.it, ...WORKSPACE.it, ...ETYMOLOGY_TEXT.it, ...REVIEW_TEXT.it, ...NOTES_TEXT.it, ...ROUND_TEXT.it, ...SENTENCE_TEXT.it },
+	fa: { ...fa, ...EXTRA.fa, ...DATA_TEXT.fa, ...WORKSPACE.fa, ...ETYMOLOGY_TEXT.fa, ...REVIEW_TEXT.fa, ...NOTES_TEXT.fa, ...ROUND_TEXT.fa, ...SENTENCE_TEXT.fa }
 };
 
 export function t(locale: Locale): AllMessages {

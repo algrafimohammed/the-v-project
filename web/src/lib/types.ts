@@ -115,6 +115,8 @@ export interface Manifest {
 	concepts: { version: string; cb: { count: number }; shared: Record<string, { parts: PartInfo[]; bytes: number }> };
 	/** Etymology trees by word, and the words that share each earlier form. */
 	etymology?: import('./etymology').EtyManifest;
+	/** Sentences laid out across the languages, for the study board. */
+	sentences?: { version: string; count: number };
 	/** `shared_concepts`: meanings with words in two languages or more. */
 	counts: { concepts: number; shared_concepts: number; entries: number; links: number; links_by_status: Record<string, number> };
 }

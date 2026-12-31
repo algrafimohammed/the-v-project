@@ -60,6 +60,9 @@
 	import QuickBar from './QuickBar.svelte';
 	import Extras, { byCorner, EXTRA_SIZE, extraBox, type Extra } from './Extras.svelte';
 	import CanvasCard from './CanvasCard.svelte';
+	import SentenceBoard from './SentenceBoard.svelte';
+	import { sentences } from '#lib/sentences.svelte.ts';
+	import { said, saidText, rowsOf, type SentState } from '#lib/sentences.ts';
 	import EtymologyTree from './EtymologyTree.svelte';
 	import { formKey, isRootId, stepOfId, type EtyState } from '#lib/etymology.ts';
 	import { adsOn } from '#lib/ads.ts';
@@ -67,7 +70,7 @@
 	import { OFFENSIVE_KEYS, OLD_KEYS, RARE_KEYS, settings, type ItemSettings } from '#lib/settings.svelte.ts';
 	import { saved, type SavedItem, type SavedPreview } from '#lib/saved.svelte.ts';
 	import Gloss from './Gloss.svelte';
-	import ListView, { type ListDiagram } from './ListView.svelte';
+	import ListView, { type ListDiagram, type ListSentence } from './ListView.svelte';
 	import Marker from './Marker.svelte';
 	import { markerOrder, type MarkerKind } from '#lib/markers.ts';
 
@@ -525,7 +528,7 @@
 				const it = circles.find((x) => x.uid === c.uid);
 				return { x: Math.round(c.x), y: Math.round(c.y), r: c.r, k: c.kind, t: it ? circleName(it) : '' };
 			}),
-			e: extras.map((e) => ({ k: e.kind, x: Math.round(e.x), y: Math.round(e.y), w: Math.round(e.w), h: Math.round(e.h), t: e.kind === 'note' ? (e.text ?? '').slice(0, 60) : e.card ? cardName(e.card) : e.ety?.title }))
+			e: extras.map((e) => ({ k: e.kind, x: Math.round(e.x), y: Math.round(e.y), w: Math.round(e.w), h: Math.round(e.h), t: e.kind === 'note' ? (e.text ?? '').slice(0, 60) : e.card ? cardName(e.card) : (e.ety?.title ?? e.sent?.t) }))
 		};
 	}
 
@@ -1348,6 +1351,16 @@
 			diagrams,
 			across: here.filter((c) => c.kind === 'a').map((c) => ({ uid: c.uid, entry: entry(c.uid), l: c.l!, pockets: visibleSenses(entry(c.uid)).map((s) => ({ concept: s.concept, sense: s, words: wordsFor(s.concept, c.l!) })) })),
 			meanings: here.filter((c) => c.kind === 'c').map((c) => ({ uid: c.uid, concept: c.id, covered: circleCovered(c), words: shapes.get(c.uid)!.words ?? [] })),
+			sentences: sentItems.flatMap((e): ListSentence[] => {
+				const s = sentences.find(e.sent.id);
+				if (!s) return e.sent.t ? [{ uid: e.uid, l: null, text: e.sent.t, to: [] }] : [];
+				return [{
+					uid: e.uid,
+					l: s.lang,
+					text: saidText(said(s.words, null, s.lang, s.end)),
+					to: prefs.shown(LOCALES).flatMap((l) => (l === s.lang ? [] : (s.to[l] ?? []).map((w, i) => ({ l, texts: rowsOf(w, settings.allOrders, e.sent.rows?.[`${l}.${i}`]).map((o) => saidText(said(w.words, w.orders[o].o, l, s.end))) }))))
+				}];
+			}),
 			etymologies: etyItems.map((e) => ({ uid: e.uid, ety: e.ety })),
 			notes: extras.filter((e) => e.kind === 'note' && e.text?.trim()).map((e) => ({ uid: e.uid, text: e.text! }))
 		};
@@ -1402,7 +1415,7 @@
 		if (c) return plane?.ensure({ x0: c.x - c.r, y0: c.y - c.r - 30, x1: c.x + c.r, y1: c.y + c.r });
 		const e = extras.find((x) => x.uid === uid);
 		if (!e) return;
-		if (byCorner(e)) plane?.ensure(cornerBox(e, e.card ? 0 : 40));
+		if (byCorner(e)) plane?.ensure(cornerBox(e, e.ety ? 40 : 0));
 		else if (e.kind !== 'line') plane?.ensure({ x0: e.x - e.w / 2, y0: e.y - e.h / 2 - 40, x1: e.x + e.w / 2, y1: e.y + e.h / 2 });
 	}
 
@@ -1416,12 +1429,13 @@
 	});
 
 	/** The name of each thing the Canvas screen can add, as its add list shows it. */
-	const ADD_KINDS: AddKind[] = ['w', 'a', 'c', 'ety', 'note', 'square', 'circle', 'line'];
+	const ADD_KINDS: AddKind[] = ['w', 'a', 'c', 'ety', 'sent', 'note', 'square', 'circle', 'line'];
 	const kindLabel = $derived<Record<AddKind, string>>({
 		w: m.addKindWord,
 		a: m.addKindAcross,
 		c: m.addKindMeaning,
 		ety: m.addKindEty,
+		sent: m.addKindSentence,
 		note: m.addKindNote,
 		square: m.addKindSquare,
 		circle: m.addKindCircle,
@@ -1604,7 +1618,29 @@
 		placeAt(ev.clientX - s.left, ev.clientY - s.top);
 	}
 
+	/** A sentence as large as reads well now, whole on the screen where it fits; it opens on its list of sentences. */
+	function addSentence(at: { x: number; y: number }) {
+		const k = view.k;
+		const wide = stageSize.w >= 860 || !stageSize.w;
+		const w = wide ? 980 : 350;
+		const s = (wide ? Math.min(1, Math.max(0.8, (stageSize.w - 32) / w)) : Math.min(1.1, (stageSize.w - 24) / w)) / k;
+		// The place pressed is the middle of the sentence itself, with its translations around and under it.
+		const e: Extra = { uid: newUid(), kind: 'sent', x: Math.round(at.x - (w * s) / 2), y: Math.round(at.y - 60 * s), w: Math.round(w * s), h: Math.round(300 * s), sent: { id: '', t: '', s } };
+		extras = [...extras, e];
+		pendingAt = null;
+		frontCard = e.uid;
+		lastPicked = `x:${e.uid}`;
+		save();
+		notice = fill(m.itemAdded, { a: kindLabel.sent });
+		sentences.load(locale).then(async () => {
+			await showNew(e.uid);
+			sentEls[e.uid]?.focus();
+		});
+	}
+	const sentItems = $derived(extras.filter((e): e is Extra & { sent: SentState } => e.kind === 'sent' && !!e.sent));
+	const sentEls: Record<string, SentenceBoard | undefined> = {};
 	function addExtra(kind: Exclude<Extra['kind'], 'card'>, at: { x: number; y: number }) {
+		if (kind === 'sent') return addSentence(at);
 		const size = EXTRA_SIZE[kind];
 		const e: Extra = { uid: newUid(), kind, x: Math.round(at.x), y: Math.round(at.y), ...size, ...(kind === 'note' ? { text: '' } : {}) };
 		if (kind === 'line') e.x = Math.round(at.x - size.w / 2);
@@ -1631,8 +1667,9 @@
 		lastExtra = { uid, sized: patch.w !== undefined || patch.h !== undefined };
 		// Linked things follow: the same growth, or the same move.
 		if (!cur?.g) return;
-		if (cur.card && patch.card && patch.card.s !== cur.card.s) {
-			scaleGroup(cur.g, new Set([uid]), patch.card.s / cur.card.s, cur);
+		const [was, now] = [cur.card?.s ?? cur.sent?.s, patch.card?.s ?? patch.sent?.s];
+		if (was && now && now !== was) {
+			scaleGroup(cur.g, new Set([uid]), now / was, cur);
 			// From right to left a card grows to the left: its corner moves, and they go with it.
 			if (patch.x !== undefined && patch.x !== cur.x) shiftGroup(cur.g, uid, patch.x - cur.x, 0);
 			return;
@@ -1682,7 +1719,7 @@
 		const c = circles.find((x) => x.uid === uid);
 		if (c) return circleName(c);
 		const e = extras.find((x) => x.uid === uid);
-		return e?.card ? fill(m.cardOf, { a: cardName(e.card) }) : e?.ety ? e.ety.title : e?.kind === 'note' ? m.note : e ? kindLabel[e.kind as AddKind] ?? '' : '';
+		return e?.card ? fill(m.cardOf, { a: cardName(e.card) }) : e?.ety ? e.ety.title : e?.sent?.t ? e.sent.t : e?.kind === 'note' ? m.note : e ? kindLabel[e.kind as AddKind] ?? '' : '';
 	}
 	/** While linking, a press on a thing's move handle picks it, or unpicks it. */
 	function onLink(uid: string) {
@@ -1764,6 +1801,7 @@
 		const p = { x: Math.round(at.x + (e.x - at.x) * f), y: Math.round(at.y + (e.y - at.y) * f) };
 		if (e.kind === 'ety' && e.ety) return { ...e, ...p, ety: { ...e.ety, s: Math.min(2.5, Math.max(0.4, Math.round((e.ety.s ?? 1) * f * 100) / 100)) } };
 		if (e.card) return { ...e, ...p, w: Math.round(e.w * f), h: Math.round(e.h * f), card: { ...e.card, s: e.card.s * f } };
+		if (e.sent) return { ...e, ...p, w: Math.round(e.w * f), h: Math.round(e.h * f), sent: { ...e.sent, s: e.sent.s * f } };
 		if (e.kind === 'line') return { ...e, ...p, w: Math.round(e.w * f), h: Math.round(e.h * f) };
 		return { ...e, ...p, w: Math.max(60, Math.round(e.w * f)), h: Math.max(40, Math.round(e.h * f)) };
 	};
@@ -1990,7 +2028,7 @@
 					const it = cs.find((x) => x.uid === c.uid);
 					return { x: Math.round(c.x), y: Math.round(c.y), r: c.r, k: c.kind, t: it ? circleName(it) : '' };
 				}),
-				e: ex.map((e) => ({ k: e.kind, x: Math.round(e.x), y: Math.round(e.y), w: Math.round(e.w), h: Math.round(e.h), t: e.kind === 'note' ? (e.text ?? '').slice(0, 60) : e.card ? cardName(e.card) : e.ety?.title }))
+				e: ex.map((e) => ({ k: e.kind, x: Math.round(e.x), y: Math.round(e.y), w: Math.round(e.w), h: Math.round(e.h), t: e.kind === 'note' ? (e.text ?? '').slice(0, 60) : e.card ? cardName(e.card) : (e.ety?.title ?? e.sent?.t) }))
 			}
 		});
 		say(m.savedIt);
@@ -3268,6 +3306,26 @@
 							{say}
 						/>
 					</div>
+				{/each}
+				{#each sentItems as e (e.uid)}
+					<SentenceBoard
+						bind:this={sentEls[e.uid]}
+						{e}
+						{locale}
+						k={view.k}
+						room={stageSize.w}
+						langs={prefs.shown(LOCALES)}
+						front={frontCard === e.uid}
+						linkState={linkStateOf(e.uid)}
+						onreach={(el) => plane?.reveal(el)}
+						onchange={changeExtra}
+						{holdBack}
+						onmeasure={measureCard}
+						oncommit={commitExtra}
+						onremove={removeExtra}
+						onlink={linkPick ? onLink : undefined}
+						onunlink={unlinkOne}
+					/>
 				{/each}
 				{#if data}
 					{#each cardItems as e (e.uid)}

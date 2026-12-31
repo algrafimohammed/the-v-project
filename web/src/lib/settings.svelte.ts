@@ -8,8 +8,8 @@ import { writeKept } from './tabstore';
  * A saved item carries the settings it was made with. While it is open they lie over the person's own,
  * in this tab only: what is changed then changes the item, and the person's own come back when it closes.
  */
-export type QuickOption = 'ipaUnder' | 'hideOld' | 'compactEty' | 'showOriginal' | 'fullTrees' | 'bubbles' | 'hideOffensive' | 'allStepMeanings' | 'ownPathOnly' | 'edgePointers';
-export const QUICK_OPTIONS: QuickOption[] = ['ipaUnder', 'hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers'];
+export type QuickOption = 'ipaUnder' | 'hideOld' | 'compactEty' | 'showOriginal' | 'fullTrees' | 'bubbles' | 'hideOffensive' | 'allStepMeanings' | 'ownPathOnly' | 'edgePointers' | 'allOrders';
+export const QUICK_OPTIONS: QuickOption[] = ['ipaUnder', 'hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers', 'allOrders'];
 /** Each option's value on a device that hasn't changed it. */
 const DEFAULTS: Record<QuickOption, boolean> = {
 	ipaUnder: false,
@@ -21,7 +21,8 @@ const DEFAULTS: Record<QuickOption, boolean> = {
 	hideOffensive: false,
 	allStepMeanings: true,
 	ownPathOnly: false,
-	edgePointers: true
+	edgePointers: true,
+	allOrders: false
 };
 
 /** What a saved item carries: every option but the one about offensive words, which is always the reader's own choice. */
@@ -88,6 +89,8 @@ class Settings {
 	ownPathOnly = $state(false);
 	/** Pointers on the canvas edge to things out of view. */
 	edgePointers = $state(true);
+	/** Sentences on the study board show every valid word order, not only those people commonly use. */
+	allOrders = $state(false);
 	/** A speaker button beside words and meanings reads them aloud. */
 	readAloud = $state(false);
 	/** A microphone button in word search boxes. */

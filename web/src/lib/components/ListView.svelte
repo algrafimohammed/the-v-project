@@ -9,6 +9,7 @@
 	export type ListDiagram = { key: string; words: Entry[]; circles: { uid: string; x: number; y: number; r: number; color: string; name: string }[]; cols: ListCol[] };
 	export type ListAcross = { uid: string; entry: Entry; l: Lang; pockets: { concept: string; sense: Sense; words: Entry[] }[] };
 	export type ListMeaning = { uid: string; concept: string; /** Every word for it is one the person hides: its name is covered too. */ covered?: boolean; words: Entry[] };
+	export type ListSentence = { uid: string; /** Its language; not known until its file is read. */ l: Lang | null; text: string; to: { l: Lang; texts: string[] }[] };
 	export type ListEty = { uid: string; ety: EtyState };
 </script>
 
@@ -34,6 +35,7 @@
 		diagrams,
 		across,
 		meanings,
+		sentences,
 		etymologies,
 		notes,
 		langs,
@@ -51,6 +53,7 @@
 		diagrams: ListDiagram[];
 		across: ListAcross[];
 		meanings: ListMeaning[];
+		sentences: ListSentence[];
 		etymologies: ListEty[];
 		notes: { uid: string; text: string }[];
 		/** The languages shown, in the person's order. */
@@ -195,6 +198,22 @@
 		</section>
 	{/each}
 
+	{#each sentences as s (s.uid)}
+		<section class="list-row" aria-labelledby="lw-{s.uid}">
+			<h2 id="lw-{s.uid}" class="list-head"><bdi lang={s.l}>{s.text}</bdi> <span class="muted">· {m.addKindSentence}</span></h2>
+			{#if s.to.length}
+				<table class="list-table">
+					<thead><tr><th scope="col">{m.language}</th><th scope="col">{m.addKindSentence}</th></tr></thead>
+					<tbody>
+						{#each s.to as x, i (i)}
+							<tr><th scope="row">{m.langName[x.l]}</th><td>{#each x.texts as text (text)}<p class="said" lang={x.l} dir={LOCALE_DIR[x.l]}>{text}</p>{/each}</td></tr>
+						{/each}
+					</tbody>
+				</table>
+			{/if}
+		</section>
+	{/each}
+
 	{#each etymologies as e (e.uid)}
 		<section class="list-row" aria-labelledby="lw-{e.uid}">
 			<h2 id="lw-{e.uid}" class="list-head">{fill(m.listEtymology, { a: e.ety.title })} <span class="muted">· {(m.langName as Record<string, string>)[e.ety.lang] ?? ''}</span></h2>
@@ -246,6 +265,9 @@
 		padding: 0.1rem 0.7rem;
 		border-style: dashed;
 		color: var(--muted);
+	}
+	.said {
+		margin: 0;
 	}
 	.note {
 		margin: 0 0 0.6rem;

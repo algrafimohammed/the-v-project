@@ -56,7 +56,7 @@ test('every settings tab is a canvas of its own, each setting a circle on it tha
 	const d = await settings(page);
 	const { width, height } = page.viewportSize()!;
 	await expect.poll(() => d.boundingBox()).toEqual({ x: 0, y: 0, width, height });
-	for (const [name, n] of [['Customization', 18], ['Languages', 5], ['Accessibility', 5], ['Account', 1], ['Licensing', 2], ['About', 14]] as const) {
+	for (const [name, n] of [['Customization', 19], ['Languages', 5], ['Accessibility', 5], ['Account', 1], ['Licensing', 2], ['About', 14]] as const) {
 		await tabOf(d, name).click();
 		await expect(d.getByRole('tabpanel', { name })).toBeVisible();
 		await expect(d.locator('.disc')).toHaveCount(n);
@@ -67,7 +67,7 @@ test('every settings tab is a canvas of its own, each setting a circle on it tha
 	// The arrow keys go from tab to tab.
 	await tabOf(d, 'About').press('ArrowRight');
 	await expect(tabOf(d, 'Customization')).toBeFocused();
-	await expect(d.locator('.disc')).toHaveCount(18);
+	await expect(d.locator('.disc')).toHaveCount(19);
 	await d.getByRole('button', { name: 'Back to the app' }).click();
 	await expect(d).toBeHidden();
 	await expect(page.getByRole('button', { name: 'Advanced settings' })).toBeFocused();

@@ -373,7 +373,7 @@ class Dictionary {
 	private async listAgain() {
 		const now = await this.loadManifest(fetch).catch(() => null);
 		if (!now) return;
-		const versions = (m: Manifest | null) => [m?.concepts?.version, m?.etymology?.version, ...LOCALES.map((l) => m?.languages[l]?.version)].join();
+		const versions = (m: Manifest | null) => [m?.concepts?.version, m?.etymology?.version, m?.sentences?.version, ...LOCALES.map((l) => m?.languages[l]?.version)].join();
 		const changed = versions(now) !== versions(this.manifest);
 		this.manifest = now;
 		for (const l of LOCALES) this.langs[l].stale = this.langs[l].db !== 'none' && !!now.languages[l] && this.langs[l].version !== now.languages[l].version;
@@ -606,6 +606,11 @@ class Dictionary {
 			this.buckets.set(url, p);
 		}
 		return p;
+	}
+
+	/** One of the files of the study board's sentences. */
+	sentenceFile(name: string): Promise<unknown> {
+		return this.file((m) => (m?.sentences ? `${this.base}/data/sentences/${m.sentences.version}/${name}` : undefined));
 	}
 
 	/** Where the list says a key of a language is. */

@@ -2,7 +2,7 @@ import { tick } from 'svelte';
 import { onServer } from './settings-store';
 import type { EtyForm } from './etymology';
 
-export type CardKind = 'word' | 'meaning' | 'root' | 'step';
+export type CardKind = 'word' | 'meaning' | 'root' | 'step' | 'sentence';
 /** How much larger than usual each kind of card is, 1 as built. */
 type Sizes = Partial<Record<CardKind, number>>;
 /** The size the person gave each kind of card, text and all, kept on this device; empty until they resize one. */
@@ -65,7 +65,7 @@ export interface StepInfo {
 
 /** What a card that stays on the canvas is about, and how it is drawn: kept with the canvas, so it is there without its circle. */
 export interface CardItem {
-	k: Exclude<CardKind, 'root'>;
+	k: Exclude<CardKind, 'root' | 'sentence'>;
 	/** The word's id, the meaning's, or a step's language and form. */
 	id: string;
 	/** For a step of an etymology: all it says. */

@@ -34,7 +34,7 @@
 		const ys: number[] = [];
 		for (const c of pic.c) xs.push(c.x - c.r, c.x + c.r), ys.push(c.y - c.r, c.y + c.r);
 		for (const e of pic.e) {
-			const [x0, y0] = e.k === 'ety' || e.k === 'card' || e.k === 'line' ? [e.x, e.y] : [e.x - e.w / 2, e.y - e.h / 2];
+			const [x0, y0] = e.k === 'ety' || e.k === 'card' || e.k === 'sent' || e.k === 'line' ? [e.x, e.y] : [e.x - e.w / 2, e.y - e.h / 2];
 			xs.push(x0, x0 + e.w), ys.push(y0, y0 + e.h);
 		}
 		if (!xs.length) return '0 0 100 70';
@@ -76,8 +76,8 @@
 					<line x1={e.x} y1={e.y} x2={e.x + e.w} y2={e.y + e.h} stroke="var(--text)" stroke-width={3 * scale} />
 				{:else if e.k === 'circle'}
 					<ellipse cx={e.x} cy={e.y} rx={e.w / 2} ry={e.h / 2} fill="none" stroke="var(--muted)" stroke-width={3 * scale} />
-				{:else if e.k === 'ety' || e.k === 'card'}
-					<rect x={e.x} y={e.y} width={e.w} height={e.h} rx={12 * scale} fill="var(--surface-2)" stroke={e.k === 'card' ? 'var(--border)' : 'var(--ety-root, var(--border))'} stroke-width={3 * scale} />
+				{:else if e.k === 'ety' || e.k === 'card' || e.k === 'sent'}
+					<rect x={e.x} y={e.y} width={e.w} height={e.h} rx={12 * scale} fill="var(--surface-2)" stroke={e.k !== 'ety' ? 'var(--border)' : 'var(--ety-root, var(--border))'} stroke-width={3 * scale} />
 					{#if e.t}<text x={e.x + e.w / 2} y={e.y + e.h / 2} font-size={20 * scale} text-anchor="middle" dominant-baseline="middle" fill="var(--text)">{short(e.t)}</text>{/if}
 				{:else}
 					<rect

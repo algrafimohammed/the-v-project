@@ -206,6 +206,7 @@ test('the Canvas screen adds a word, a note and shapes where you click, and keep
 		'Translate a word',
 		'Words for a meaning',
 		'Etymology',
+		'Sentence',
 		'Note',
 		'Square',
 		'Circle',
@@ -692,7 +693,7 @@ test('things linked to a shape follow it when one of its edges is dragged', asyn
 
 test('quick settings on two lines go where they are dropped, on either line', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
-	const quick = ['ipaUnder', 'hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers'];
+	const quick = ['ipaUnder', 'hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers', 'allOrders'];
 	await page.addInitScript((q) => !localStorage.getItem('advanced-settings') && localStorage.setItem('advanced-settings', JSON.stringify({ quick: q, v: 2 })), quick);
 	await open(page, '/en/', 'Add +');
 	const items = page.locator('.quick [data-opt]');
@@ -1717,7 +1718,7 @@ test('example sentences that don’t load say so, and can be asked for again', a
 
 test('a quick setting is dropped where it is let go while the hint about a new one shows', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
-	const quick = ['hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers'];
+	const quick = ['hideOld', 'compactEty', 'showOriginal', 'fullTrees', 'bubbles', 'hideOffensive', 'allStepMeanings', 'ownPathOnly', 'edgePointers', 'allOrders'];
 	await page.addInitScript((q) => !localStorage.getItem('advanced-settings') && localStorage.setItem('advanced-settings', JSON.stringify({ quick: q, v: 2 })), quick);
 	await open(page, '/en/', 'Add +');
 	const menu = page.getByRole('button', { name: 'Expand menu' });
@@ -1735,14 +1736,14 @@ test('a quick setting is dropped where it is let go while the hint about a new o
 	await expect(page.locator('.quick-hint')).toBeVisible();
 	await page.waitForTimeout(400);
 	const items = page.locator('.quick [data-opt]');
-	await expect(items).toHaveCount(10);
+	await expect(items).toHaveCount(11);
 	const at = await items.evaluateAll((els) => els.map((e) => ({ o: (e as HTMLElement).dataset.opt!, top: (e as HTMLElement).offsetTop, r: e.getBoundingClientRect().toJSON() })));
-	expect(at[9].top).toBeGreaterThan(at[0].top);
+	expect(at[10].top).toBeGreaterThan(at[0].top);
 	// The first one, to the end of the last line.
 	await page.mouse.move(at[0].r.x + at[0].r.width / 2, at[0].r.y + at[0].r.height / 2);
 	await page.mouse.down();
 	await page.waitForTimeout(450);
-	await page.mouse.move(at[9].r.x + at[9].r.width - 4, at[9].r.y + at[9].r.height / 2, { steps: 5 });
+	await page.mouse.move(at[10].r.x + at[10].r.width - 4, at[10].r.y + at[10].r.height / 2, { steps: 5 });
 	await page.mouse.up();
 	expect(await items.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.opt))).toEqual([...at.slice(1).map((x) => x.o), at[0].o]);
 });
