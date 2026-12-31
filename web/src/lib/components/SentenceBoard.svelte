@@ -319,6 +319,7 @@
 			class:hot={isHot(side, p.i)}
 			style={at >= 0 ? `--h: ${hue(at)}` : undefined}
 			data-chip="{side}.{p.i}"
+			data-pan={narrow ? '' : undefined}
 			tabindex={p.i === stop ? 0 : -1}
 			aria-label={partName(side, p.i)}
 			onpointerenter={(ev) => ev.pointerType === 'mouse' && (hot = { side, i: p.i })}
@@ -437,7 +438,7 @@
 		{#if !active}<p class="hint" dir={LOCALE_DIR[locale]}>{m.sentHint}</p>{/if}
 		{#each sides as x (`${s.id}.${x.l}`)}
 			{@const isOn = on === x.l}
-			<!-- A press on it is for touch: the keyboard shows the same by reaching what is in it. -->
+			<!-- A press on it is for touch: the keyboard shows the same by reaching what is in it. In one column the cards fill the screen, so a finger that moves on one moves the board. -->
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 			<article
 				class="to {x.place}"
@@ -445,7 +446,8 @@
 				style="--c: var(--l-{x.l})"
 				dir={LOCALE_DIR[locale]}
 				aria-label={m.langName[x.l]}
-				data-no-pan
+				data-no-pan={narrow ? undefined : ''}
+				data-pan={narrow ? '' : undefined}
 				data-to={x.l}
 				in:pop={{ from: x.place === 'left' ? '100% -20%' : x.place === 'right' ? '0% -20%' : '50% -40%', duration: ms(260) }}
 				onpointerenter={(ev) => rest(ev, () => show(x.l), on ? 140 : 40)}

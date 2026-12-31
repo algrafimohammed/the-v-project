@@ -216,3 +216,19 @@ test('the list has the sentence and its translations as text; its cross takes it
 	await board(page).locator('.orig .hc-x').last().click();
 	await expect(board(page)).toHaveCount(0);
 });
+
+test('on a phone a finger that moves on a card moves the board, and opens nothing', async ({ page, isMobile }) => {
+	test.skip(!isMobile, 'one column');
+	await place(page, 'The book is on the table.');
+	const at = await box(card(page, 'it').locator('h2'));
+	const from = { x: at.x + 20, y: at.y + 10 };
+	const touch = await page.context().newCDPSession(page);
+	const send = (type: string, y?: number) => touch.send('Input.dispatchTouchEvent', { type: type as 'touchStart', touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
+	await send('touchStart', from.y);
+	for (let i = 1; i <= 6; i++) await send('touchMove', from.y - i * 20);
+	await send('touchEnd');
+	expect((await box(card(page, 'it').locator('h2'))).y).toBeCloseTo(at.y - 120, -1);
+	await expect(board(page).locator('.lines')).toHaveCount(0);
+	await card(page, 'it').locator('h2').tap();
+	await expect(board(page).locator('.lines')).toHaveCount(1);
+});
