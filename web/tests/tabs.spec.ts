@@ -273,6 +273,7 @@ test.describe('one pool of saved items', () => {
 	test('two tabs saving at the same moment lose nothing', async ({ context }) => {
 		await seed(context, Array.from({ length: 24 }, (_, i) => item(`s${i}`, `Note ${i}.`)));
 		const tabs = [await openSaved(context), await openSaved(context)];
+		for (const page of tabs) await expect(page.locator('#saved-panel .tile')).toHaveCount(24);
 		// Each deletes twelve of its own as fast as it can, at the same time as the other.
 		await Promise.all(
 			tabs.map((page, t) =>
