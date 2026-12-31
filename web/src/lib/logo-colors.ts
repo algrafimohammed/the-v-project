@@ -22,9 +22,9 @@ export const CIRCLE_ORDER = { ar: [0, 1, 3, 4, 2], la: [0, 1, 2, 3] } as const;
 
 /**
  * Colours too close to stand in one name, for people who see every colour or for colour-blind people, in either
- * theme. logo-colors.test.ts works them out from app.css.
+ * theme: also two of one hue, such as two blues, which in small dots look like one colour used twice. logo-colors.test.ts works them out from app.css.
  */
-export const TOO_ALIKE = 'ar-it en-fa en-es it-fa it-es it-ru fa-ru tr-ur ur-de';
+export const TOO_ALIKE = 'ar-it ar-el en-fa en-tr en-es en-de it-fa it-es it-ru fa-ru fa-hi tr-ur ur-es ur-de';
 
 /**
  * The script in the page's head that gives the name its colours before the first paint, so no others flash: five

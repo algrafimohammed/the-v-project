@@ -57,7 +57,7 @@
 				<span class="light"><Wordmark script="ar" size="2.1rem" small look="mono" /><Wordmark script="la" size="2.1rem" small look="mono" /></span>
 			</div>
 			<b>Small icon</b>
-			<div class="row">{#each ALL_ICONS as v (v)}<button type="button" class:on={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : v}</button>{/each}</div>
+			<div class="row">{#each ALL_ICONS as v (v)}<button type="button" class:on={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : `Icon ${v}`}</button>{/each}</div>
 			<small>{logoTrial.icon === '0' ? 'Two overlapping circles' : ICONS[logoTrial.icon].name}</small>
 			<div class="places">
 				{#each ['dark', 'light'] as ground (ground)}

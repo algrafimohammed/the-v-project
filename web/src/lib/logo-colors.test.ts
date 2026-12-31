@@ -40,6 +40,13 @@ const apart = (a: string, b: string, eyes: string) => {
 	return 100 * Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 };
 
+/** Two of one hue, such as two blues: up to 12 apart and 20 degrees of the colour circle. */
+const sameHue = (a: string, b: string) => {
+	const [p, q] = [a, b].map((c) => oklab(linear(c))).map((c) => (Math.atan2(c[2], c[1]) * 180) / Math.PI);
+	const turn = Math.abs(p - q);
+	return Math.min(turn, 360 - turn) < 20 && apart(a, b, 'all') < 12;
+};
+
 describe('the languages’ colours', () => {
 	it('has one for every language of the app, and for those to come', () => {
 		for (const l of LOCALES) expect(LANGUAGE_COLORS).toContain(l);
@@ -52,7 +59,7 @@ describe('the languages’ colours', () => {
 		// How far apart is far enough: 9 for eyes that see every colour, 5 for the others.
 		const alike = LANGUAGE_COLORS.flatMap((a, i) =>
 			LANGUAGE_COLORS.slice(i + 1)
-				.filter((b) => [DARK, LIGHT].some((c) => Object.keys(EYES).some((e) => apart(c[`l-${a}`], c[`l-${b}`], e) < (e === 'all' ? 9 : 5))))
+				.filter((b) => [DARK, LIGHT].some((c) => sameHue(c[`l-${a}`], c[`l-${b}`]) || Object.keys(EYES).some((e) => apart(c[`l-${a}`], c[`l-${b}`], e) < (e === 'all' ? 9 : 5))))
 				.map((b) => `${a}-${b}`)
 		);
 		expect(TOO_ALIKE).toBe(alike.join(' '));
