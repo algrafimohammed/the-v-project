@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { CIRCLE_ORDER, LOGO_STANDARD, STANDARD_ORDER } from '#lib/logo-colors.ts';
+	import { CIRCLE_ORDER, LOGO_STANDARD } from '#lib/logo-colors.ts';
 	import { WORDMARK, type Drawing, type Script } from '#lib/wordmarks.ts';
 
 	/**
-	 * The app's name as its logo (wordmarks.ts). Its circles have the four colours of this visit; `look` makes it the
+	 * The app's name as its logo (wordmarks.ts). Its circles have the colours of this visit; `look` makes it the
 	 * standard logo, with the fixed ones, or one colour throughout. `size` is the font size it stands for, in CSS
 	 * units; every alphabet comes out equally large. `small` is the more open drawing, for a menu.
 	 */
 	type Props = { script?: Script; size?: string; small?: boolean; look?: 'visit' | 'standard' | 'mono'; other?: Drawing };
 	let { script = 'la', size = '1em', small = false, look = 'visit', other }: Props = $props();
 	const drawing = $derived(other ?? WORDMARK[small ? 'small' : 'large'][script]);
-	const order = $derived((look === 'visit' ? CIRCLE_ORDER : STANDARD_ORDER)[script]);
+	const order = $derived(CIRCLE_ORDER[script]);
 	function fill(circle: number) {
 		const place = order[circle % order.length];
 		const standard = `var(--l-${LOGO_STANDARD[place]})`;

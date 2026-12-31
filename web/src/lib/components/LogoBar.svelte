@@ -26,9 +26,9 @@
 		const pick = logoTrial.icon;
 		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
 	});
-	/** The page's four colours again, for the grounds below: each shows a theme of its own. */
-	let four = $state('');
-	const read = () => (four = [0, 1, 2, 3].map((i) => `--logo-${i}:${document.documentElement.style.getPropertyValue(`--logo-${i}`)}`).join(';'));
+	/** The page's five colours again, for the grounds below: each shows a theme of its own. */
+	let five = $state('');
+	const read = () => (five = [0, 1, 2, 3, 4].map((i) => `--logo-${i}:${document.documentElement.style.getPropertyValue(`--logo-${i}`)}`).join(';'));
 	function next() {
 		(window as Window & { logoColors?: () => void }).logoColors?.();
 		read();
@@ -39,11 +39,11 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>In the menu: four new colors each time the app opens</b>
+			<b>In the menu: new colors each time the app opens</b>
 			<div class="row"><button type="button" onclick={next}>Next colors</button></div>
 			<div class="names">
 				{#each ['dark', 'light'] as ground (ground)}
-					<span class={ground} style={four}><Wordmark script="ar" size="2.1rem" small /><Wordmark script="la" size="2.1rem" small /></span>
+					<span class={ground} style={five}><Wordmark script="ar" size="2.1rem" small /><Wordmark script="la" size="2.1rem" small /></span>
 				{/each}
 			</div>
 			<small>They come from these 12 languages. The last 8 aren’t in the app yet, and are only a proposal.</small>

@@ -2,7 +2,7 @@
  * The colours of the logo, in one place. Its circles have the languages' colours (--l-… in app.css).
  *
  * The standard logo has fixed ones and never changes: the small icon, the phone's icon, the picture of a shared
- * link and every file of the logo. The name in the app's menu takes four new ones each time the app is opened, from
+ * link and every file of the logo. The name in the app's menu takes new ones each time the app is opened, from
  * the whole list, the languages still to come included.
  */
 export type LanguageColor = 'ar' | 'en' | 'it' | 'fa' | 'tr' | 'ur' | 'es' | 'fr' | 'de' | 'ru' | 'el' | 'hi';
@@ -17,10 +17,8 @@ export const LANGUAGE_COLORS: LanguageColor[] = ['ar', 'en', 'it', 'fa', 'tr', '
  * fifth is only in the Arabic name, which has five circles: of the colours to come, the one furthest from the four.
  */
 export const LOGO_STANDARD = ['en', 'it', 'ar', 'fa', 'ur'] as const satisfies LanguageColor[];
-/** Which of them each circle has, in reading order. In Arabic: م, the two dots of ت, the dot of ظ, ظ. */
-export const STANDARD_ORDER = { ar: [0, 1, 3, 4, 2], la: [0, 1, 2, 3] } as const;
-/** The same for the four of a visit. */
-export const CIRCLE_ORDER = { ar: [0, 1, 3, 2, 2], la: [0, 1, 2, 3] } as const;
+/** Which of the five each circle has, in reading order. In Arabic: م, the two dots of ت, the dot of ظ, ظ. */
+export const CIRCLE_ORDER = { ar: [0, 1, 3, 4, 2], la: [0, 1, 2, 3] } as const;
 
 /**
  * Colours too close to stand in one name, for people who see every colour or for colour-blind people, in either
@@ -29,27 +27,28 @@ export const CIRCLE_ORDER = { ar: [0, 1, 3, 2, 2], la: [0, 1, 2, 3] } as const;
 export const TOO_ALIKE = 'ar-it en-fa en-es it-fa it-es it-ru fa-ru tr-ur ur-de';
 
 /**
- * The script in the page's head that gives the name its four colours before the first paint, so no others flash:
- * four languages by chance, of which no two are too alike. With the settings' colours for colour blindness, which are
- * made for the app's own four languages, the name keeps the standard four. It is text, because hooks.server.ts writes it into every
- * page and vite.config.ts allows exactly this text to run. `logoColors()` gives the next four.
+ * The script in the page's head that gives the name its colours before the first paint, so no others flash: five
+ * languages by chance (the Latin name shows the first four), of which no two are too alike. With the settings'
+ * colours for colour blindness, which are made for the app's own four languages, the name keeps the standard ones.
+ * It is text, because hooks.server.ts writes it into every page and vite.config.ts allows exactly this text to run.
+ * `logoColors()` gives the next five.
  */
 export const LOGO_SCRIPT = `
-			// Four of the languages' colours for the name in the menu, new ones each time the page is opened (src/lib/logo-colors.ts).
+			// Five of the languages' colours for the name in the menu, new ones each time the page is opened (src/lib/logo-colors.ts).
 			(window.logoColors = function () {
 				var page = document.documentElement;
 				if (page.dataset.palette && page.dataset.palette !== 'standard') return;
 				var all = '${LANGUAGE_COLORS.join(' ')}'.split(' ');
 				var alike = '${TOO_ALIKE}';
-				var four = [];
-				while (four.length < 4) {
+				var five = [];
+				while (five.length < 5) {
 					var rest = all.slice();
-					for (four = []; rest.length && four.length < 4; ) {
+					for (five = []; rest.length && five.length < 5; ) {
 						var next = rest.splice(Math.floor(Math.random() * rest.length), 1)[0];
-						if (four.every(function (l) { return alike.indexOf(l + '-' + next) < 0 && alike.indexOf(next + '-' + l) < 0; })) four.push(next);
+						if (five.every(function (l) { return alike.indexOf(l + '-' + next) < 0 && alike.indexOf(next + '-' + l) < 0; })) five.push(next);
 					}
 				}
-				for (var i = 0; i < 4; i++) page.style.setProperty('--logo-' + i, 'var(--l-' + four[i] + ')');
+				for (var i = 0; i < 5; i++) page.style.setProperty('--logo-' + i, 'var(--l-' + five[i] + ')');
 			})();
 		`;
 
