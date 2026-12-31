@@ -3,8 +3,9 @@
 	import { siteBase } from '#lib/base.ts';
 	import { LANGUAGE_COLORS } from '#lib/logo-colors.ts';
 	import { iconFile } from '#lib/logo-icons.ts';
-	import { STRAIGHT, VORTEX, solidTab } from '#lib/logo-solids.ts';
+	import { SOLIDS, solidName, solidTab } from '#lib/logo-solids.ts';
 	import { isSolid, logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
+	import { look } from '#lib/look.svelte.ts';
 	import { OTHER_ALPHABETS } from '#lib/wordmarks.ts';
 	import Logo from './Logo.svelte';
 	import Wordmark from './Wordmark.svelte';
@@ -19,9 +20,10 @@
 		[3, 'big one on top, every overlap marked'],
 		[4, 'big one on top, only the middle marked, lines']
 	] as const;
-	const SOLIDS = [
-		['Straight', STRAIGHT, ['seen from low', 'seen from higher up', 'two circles in front', 'warmer colors']],
-		['Vortex', VORTEX, ['a gentle twist', 'a strong twist', 'wavy sides', 'many folds', 'waves all over', 'the other way, from higher up']]
+	const TIPS = [
+		['auto', 'White on dark, black on light'],
+		['white', 'Always white'],
+		['black', 'Always black']
 	] as const;
 	let open = $state(false);
 	let hidden = $state(false);
@@ -35,7 +37,7 @@
 	$effect(() => {
 		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
 		const pick = logoTrial.icon;
-		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : isSolid(pick) ? solidTab(pick) : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
+		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : isSolid(pick) ? solidTab(pick, look.dark ? 'dark' : 'light', logoTrial.tip) : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
 	});
 	/** The page's five colours again, for the grounds below: each shows a theme of its own. */
 	let five = $state('');
@@ -50,22 +52,26 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			{#each SOLIDS as [set, picks, about] (set)}
-				<b>{set}</b>
-				<div class="grid solids" style:grid-template-columns="repeat({picks.length === 4 ? 4 : 3}, 1fr)">
-					{#each picks as v, i (v)}
-						<span><button type="button" class="dark" class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="{set} {i + 1}" onclick={() => logoTrial.set(v)}><Logo pick={v} /></button><b>{i + 1}</b> {about[i]}</span>
+			<b>Small icon: the six circles in the new colors</b>
+			<small>Press a square to see it in the app.</small>
+			{#each ['dark', 'light'] as const as ground (ground)}
+				<div class="grid solids">
+					{#each SOLIDS as v (v)}
+						<span><button type="button" class={ground} class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="{solidName(v)} on {ground}" onclick={() => logoTrial.set(v)}><Logo pick={v} {ground} /></button>{solidName(v)}</span>
 					{/each}
 				</div>
 			{/each}
-			<small>Press a square to see it in the app.</small>
-			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : logoTrial.icon.replace('S', 'Straight ').replace('V', 'Vortex ')}</small>
+			<b>The tip</b>
+			<div class="row">
+				{#each TIPS as [tip, about] (tip)}<button type="button" class:chosen={logoTrial.tip === tip} aria-pressed={logoTrial.tip === tip} onclick={() => (logoTrial.tip = tip)}>{about}</button>{/each}
+			</div>
+			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : isSolid(logoTrial.icon) ? solidName(logoTrial.icon) : logoTrial.icon}</small>
 			<div class="places">
-				{#each ['dark', 'light'] as ground (ground)}
-					<span class="tab {ground}"><i><Logo tab /></i>eye, occhio</span>
+				{#each ['dark', 'light'] as const as ground (ground)}
+					<span class="tab {ground}"><i><Logo tab {ground} /></i>eye, occhio</span>
 				{/each}
-				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span>{#if !isSolid(logoTrial.icon)}<span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span>{/if}</div>
-				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
+				<div class="phones"><span class="phone round dark"><Logo ground="dark" /></span><span class="phone light"><Logo ground="light" /></span>{#if !isSolid(logoTrial.icon)}<span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span>{/if}</div>
+				<span class="link dark"><i><Logo ground="dark" /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
 			</div>
 			<small>The browser’s tab, phone icons and the picture of a shared link</small>
 			<b>Icon 2 as a grid</b>
@@ -266,7 +272,7 @@
 		text-align: center;
 	}
 	.solids {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 		align-items: start;
 	}
 	.solids button {

@@ -1,16 +1,17 @@
 <script lang="ts">
 	import { LOGO_STANDARD } from '#lib/logo-colors.ts';
 	import { ICONS } from '#lib/logo-icons.ts';
-	import { solidFile, solidTab } from '#lib/logo-solids.ts';
+	import { solidFile, solidTab, type Ground } from '#lib/logo-solids.ts';
 	import { isSolid, logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
+	import { look } from '#lib/look.svelte.ts';
 
 	/** The small icon, as large as what it stands in: in the standard logo's fixed colours, or in one colour. `tab`: as the browser's tab shows it. */
-	let { mono = false, tab = false, pick }: { mono?: boolean; tab?: boolean; pick?: AnyIcon } = $props();
+	let { mono = false, tab = false, pick, ground = look.dark ? 'dark' : 'light' }: { mono?: boolean; tab?: boolean; pick?: AnyIcon; ground?: Ground } = $props();
 	const icon = $derived(pick ?? logoTrial.icon);
 </script>
 
 {#if isSolid(icon)}
-	<img class="logo" src={tab ? solidTab(icon) : solidFile(icon)} alt="" draggable="false" />
+	<img class="logo" src={(tab ? solidTab : solidFile)(icon, ground, logoTrial.tip)} alt="" draggable="false" />
 {:else}
 <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
 	{#if icon === '0'}
