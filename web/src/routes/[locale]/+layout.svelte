@@ -13,6 +13,8 @@
 	import NewHints from '#lib/components/NewHints.svelte';
 	import PageZoom from '#lib/components/PageZoom.svelte';
 	import ReportBox from '#lib/components/ReportBox.svelte';
+	import Logo from '#lib/components/Logo.svelte';
+	import LogoBar from '#lib/components/LogoBar.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
 	import { REPORT_TEXT } from '#lib/i18n-report.ts';
 	import AdStrip from '#lib/components/AdStrip.svelte';
@@ -229,10 +231,7 @@
 	<aside class="sidebar" aria-label={m.menu} inert={narrow && collapsed}>
 		<div class="brand-row">
 			<a class="brand" href="{base}/{locale}/" aria-label={collapsed ? m.siteName : undefined} onclick={closeOverlay}>
-				<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-					<circle cx="12" cy="16" r="9" />
-					<circle cx="20" cy="16" r="9" />
-				</svg>
+				<span class="brand-mark"><Logo /></span>
 				<span class="label" {dir}>{m.siteName}</span>
 			</a>
 			<button
@@ -433,6 +432,7 @@
 	</div>
 </div>
 <NewHints {locale} {here} />
+<LogoBar />
 
 <style>
 	/* Opening and closing: the frame slides, the names of the pages fade in beside their icons, which stay where they are. */
@@ -560,14 +560,6 @@
 		width: 2rem;
 		height: 2rem;
 		flex: none;
-	}
-	.brand-mark circle:first-child {
-		fill: var(--a);
-		opacity: 0.85;
-	}
-	.brand-mark circle:last-child {
-		fill: var(--b);
-		opacity: 0.85;
 	}
 
 	.rail-btn {
