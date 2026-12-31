@@ -260,6 +260,61 @@ def validate_rows(paths, validator, label: str) -> tuple[list[str], int]:
     return errors, n_rows
 
 
+def validate_sentences(folder: Path) -> tuple[list[str], int]:
+    """The sentences for the study board and their notes: shapes, and that every order says every part once,
+    every note named is there, and a part on one side only has a note or is listed among the gaps."""
+    rows, notes = sorted(folder.glob("sentences-*.jsonl")), [folder / "notes.jsonl"]
+    errors, n = validate_rows(rows, Draft202012Validator(schema.SENTENCE), "sentences")
+    more, _ = validate_rows([p for p in notes if p.exists()], Draft202012Validator(schema.SENTENCE_NOTE), "sentences")
+    errors += more
+    if errors:
+        return errors, n
+    kinds: dict[str, str] = {}
+    for raw in _lines(notes):
+        if raw["id"] in kinds:
+            errors.append(f"sentences/notes.jsonl: note {raw['id']!r} is there twice")
+        kinds[raw["id"]] = raw["kind"]
+    used, ids = set(), set()
+    for s in _lines(rows):
+        if s["id"] in ids:
+            errors.append(f"sentences: {s['id']!r} is there twice")
+        ids.add(s["id"])
+        if s["lang"] in s["to"]:
+            errors.append(f"sentences: {s['id']!r} is translated into its own language")
+        mine = {e for w in s["words"] for e in w["e"]}
+        for lang, ways in s["to"].items():
+            for i, way in enumerate(ways):
+                at = f"sentences: {s['id']} {lang}[{i}]"
+                theirs = {e for w in way["words"] for e in w["e"]}
+                notes_of, gaps = way.get("notes", {}), set(way.get("gaps", []))
+                for e in sorted(mine ^ theirs):
+                    if (e in notes_of) == (e in gaps):
+                        errors.append(f"{at}: {e!r} is on one side only; give it a note or list it in gaps, not both")
+                for e in sorted((notes_of.keys() | gaps) - (mine | theirs)):
+                    errors.append(f"{at}: {e!r} is not in the sentence")
+                if way["by"] == "tatoeba" and "tatoeba" not in way:
+                    errors.append(f"{at}: a Tatoeba translation needs its number")
+                if not any(o.get("usual") for o in way["orders"]):
+                    errors.append(f"{at}: no order is marked usual")
+                for o in way["orders"]:
+                    if sorted(x if isinstance(x, int) else x[0] for x in o["o"]) != list(range(len(way["words"]))):
+                        errors.append(f"{at}: order {o['o']} does not say every part once")
+                for note, kind in [*((x, "grammar") for x in [*way.get("grammar", []), *notes_of.values()]), *((o["n"], "order") for o in way["orders"] if "n" in o)]:
+                    used.add(note)
+                    if kinds.get(note) != kind:
+                        errors.append(f"{at}: no {kind} note {note!r}")
+    errors += [f"sentences/notes.jsonl: note {x!r} is used by no sentence" for x in sorted(kinds.keys() - used)]
+    return errors[:MAX_ERRORS], n
+
+
+def _lines(paths):
+    """The rows of JSONL files that have passed the shape checks."""
+    for p in paths:
+        if p.exists():
+            with p.open(encoding="utf-8") as f:
+                yield from (json.loads(raw) for raw in f if raw.strip())
+
+
 def _concepts_in(path: Path, key: str):
     """(line number, meaning's id) of each row that has one. The rows that don't are named by the shape checks."""
     with path.open(encoding="utf-8") as f:
@@ -332,6 +387,10 @@ def run(data_dir: Path = DATA) -> int:
     if (data_dir / "examples").is_dir():
         more, example_rows = validate_rows(sorted((data_dir / "examples").glob("*/examples-*.jsonl")), Draft202012Validator(schema.EXAMPLE_ROW), "examples")
         errors += more
+    sentences = 0
+    if (data_dir / "sentences").is_dir():
+        more, sentences = validate_sentences(data_dir / "sentences")
+        errors += more
     ai_rows = 0
     if (data_dir / "ai").is_dir():
         more, ai_rows = validate_ai(data_dir / "ai", data_dir / "linked")
@@ -352,6 +411,8 @@ def run(data_dir: Path = DATA) -> int:
         print(f"Extra dictionaries are valid: {extra_rows:,} entries.")
     if example_rows:
         print(f"Examples are valid: {example_rows:,} words with example sentences.")
+    if sentences:
+        print(f"Sentences are valid: {sentences:,}, with every part linked, explained or listed as unexplained.")
     if ai_rows:
         print(f"AI review files are valid: {ai_rows:,} rows.")
     return 0

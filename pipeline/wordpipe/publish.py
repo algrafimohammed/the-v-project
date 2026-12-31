@@ -1596,6 +1596,23 @@ def prepare(data_dir: Path = DATA, langs: tuple[str, ...] = LANGS, read=read_lan
     return ds, concepts, L, len(alias)
 
 
+def write_sentences(data_dir: Path, web_dir: Path) -> dict | None:
+    """The study board's sentences, all in one small file, and their notes in one file for each language of the app."""
+    folder = data_dir / "sentences"
+    rows = list(_jsonl(folder, "sentences-*.jsonl"))
+    if not rows:
+        return None
+    out = web_dir / "sentences" / "new"
+    out.mkdir(parents=True)
+    (out / "list.json").write_text(_dumps(rows), encoding="utf-8")
+    notes = list(_jsonl(folder, "notes.jsonl"))
+    for lang in LANGS:
+        said = {n["id"]: {**{k: n[k][lang] for k in ("text", "change", "where", "uses") if k in n},
+                          "source": {k: n["source"][k] for k in ("name", "url", "license")}} for n in notes}
+        (out / f"notes-{lang}.json").write_text(_dumps(said), encoding="utf-8")
+    return {"version": _named_by_content(out), "count": len(rows)}
+
+
 def build_all(data_dir: Path = DATA, web_dir: Path = WEB_DATA, site_dir: Path = SITE, quiet: bool = False,
               langs: tuple[str, ...] = LANGS, read=read_language, tmp_dir: Path | None = None) -> dict:
     # Millions of small objects are made and kept to the end: looking through them for garbage again and
@@ -1732,6 +1749,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
                 featured[w.id] = _record(w, concepts, eq)
 
     ety = write_etymology(L, web_dir, data_dir, old, concepts)
+    sentences = write_sentences(data_dir, web_dir)
 
     data_version = data_version_of(manifest_langs, concepts_version)
     statuses: dict[str, int] = defaultdict(int)
@@ -1746,6 +1764,7 @@ def _build_all(data_dir: Path, web_dir: Path, site_dir: Path, quiet: bool, langs
         "bridged_concepts": bridged,
         "concepts": {"version": concepts_version, "cb": cb, "shared": shared},
         **({"etymology": ety} if ety else {}),
+        **({"sentences": sentences} if sentences else {}),
         "counts": {
             "concepts": len(used_cs),
             "shared_concepts": shared_cs,

@@ -413,3 +413,48 @@ EXAMPLE_ROW = {
                                   "properties": {l: _EX_SENTENCE for l in ("ar", "en", "it", "fa")}}}}},
     },
 }
+
+
+# --- Sentences laid out across the languages, in data/sentences/ -------------------------------
+
+_LANG = {"enum": ["ar", "en", "it", "fa"]}
+_ELEMENT = {"type": "string", "pattern": r"^[a-z]+[0-9]*$"}
+_NOTE_ID = {"type": "string", "pattern": r"^[a-z][a-z0-9-]*$"}
+_SENTENCE_WORDS = {"type": "array", "minItems": 1, "maxItems": 24, "items": {
+    "type": "object", "additionalProperties": False, "required": ["t", "e"],
+    "properties": {"t": TEXT, "e": {"type": "array", "minItems": 1, "items": _ELEMENT}, "j": {"const": 1}},
+}}
+_ORDER = {"type": "object", "additionalProperties": False, "required": ["o"], "properties": {
+    "o": {"type": "array", "minItems": 1, "items": {"anyOf": [
+        {"type": "integer", "minimum": 0},
+        {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"type": "integer", "minimum": 0}, TEXT]},
+    ]}},
+    "n": _NOTE_ID, "usual": {"const": 1},
+}}
+_WAY = {"type": "object", "additionalProperties": False, "required": ["by", "words", "orders"], "properties": {
+    "by": {"enum": ["tatoeba", "ai"]}, "tatoeba": {"type": "integer"}, "edited": {"const": 1},
+    "words": _SENTENCE_WORDS, "orders": {"type": "array", "minItems": 1, "items": _ORDER},
+    "grammar": {"type": "array", "items": _NOTE_ID},
+    "notes": {"type": "object", "propertyNames": _ELEMENT, "additionalProperties": _NOTE_ID},
+    "gaps": {"type": "array", "minItems": 1, "items": _ELEMENT},
+}}
+SENTENCE = {
+    "type": "object", "additionalProperties": False, "required": ["id", "lang", "end", "tatoeba", "words", "to"],
+    "properties": {
+        "id": _NOTE_ID, "lang": _LANG, "end": {"enum": [".", "?", "؟", "!"]}, "tatoeba": {"type": "integer"}, "words": _SENTENCE_WORDS,
+        "to": {"type": "object", "minProperties": 1, "propertyNames": _LANG, "additionalProperties": {"type": "array", "minItems": 1, "items": _WAY}},
+    },
+}
+_FOUR = {"type": "object", "additionalProperties": False, "required": ["ar", "en", "it", "fa"], "properties": {l: TEXT for l in ("ar", "en", "it", "fa")}}
+SENTENCE_NOTE = {
+    "type": "object", "additionalProperties": False, "required": ["id", "kind", "source"],
+    "properties": {
+        "id": _NOTE_ID, "kind": {"enum": ["grammar", "order"]},
+        "text": _FOUR, "change": _FOUR, "where": _FOUR, "uses": _FOUR,
+        # Where it comes from: no note without one, and only sources whose license lets the app use them.
+        "source": {"type": "object", "additionalProperties": False, "required": ["name", "url", "license", "says"], "properties": {
+            "name": TEXT, "url": {"type": "string", "pattern": r"^https://\S+$"}, "license": {"enum": ["CC BY 4.0", "CC BY-SA 4.0"]}, "says": TEXT,
+        }},
+    },
+    "if": {"properties": {"kind": {"const": "grammar"}}}, "then": {"required": ["text"]}, "else": {"required": ["change"]},
+}
