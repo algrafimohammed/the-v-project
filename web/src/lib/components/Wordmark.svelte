@@ -1,9 +1,15 @@
 <script lang="ts">
-	import { WORDMARKS, type Script } from '#lib/wordmarks.ts';
+	import { inApp } from '#lib/logo-colors.ts';
+	import { logoTrial } from '#lib/logo-trial.svelte.ts';
+	import { WORDMARK, type Drawing, type Script } from '#lib/wordmarks.ts';
 
-	/** The app's name as a drawn logo (wordmarks.ts). `size` is the font size it stands for, in CSS units; every alphabet comes out equally large. */
-	let { style, script, size = '1em' }: { style: keyof typeof WORDMARKS; script: Script; size?: string } = $props();
-	const drawing = $derived(WORDMARKS[style][script]);
+	/**
+	 * The app's name as its logo (wordmarks.ts), in the colours of logo-colors.ts. `size` is the font size it stands
+	 * for, in CSS units; every alphabet comes out equally large. `small` is the more open drawing, for a menu.
+	 */
+	let { script = 'la', size = '1em', small = false, other }: { script?: Script; size?: string; small?: boolean; other?: Drawing } = $props();
+	const drawing = $derived(other ?? WORDMARK[small ? 'small' : 'large'][script]);
+	const order = $derived(logoTrial.colors[script]);
 </script>
 
 <svg
@@ -14,7 +20,8 @@
 	aria-hidden="true"
 	focusable="false"
 >
-	{#each drawing.parts as [paint, d], i (i)}<path class="p{paint}" {d} />{/each}
+	<path d={drawing.ink} />
+	{#each drawing.circles as [cx, cy, r], i (i)}<circle {cx} {cy} {r} style:fill={inApp(order[i % order.length])} />{/each}
 </svg>
 
 <style>
@@ -24,36 +31,6 @@
 		flex: none;
 		vertical-align: baseline;
 		overflow: visible;
-	}
-	.pt {
-		fill: currentColor;
-	}
-	/* The languages' colours, as on the canvas, so they follow the theme and the colours chosen in the settings. */
-	.p1,
-	.p1s {
-		fill: var(--l-ar);
-	}
-	.p2,
-	.p2s {
-		fill: var(--l-en);
-	}
-	.p3,
-	.p3s {
-		fill: var(--l-it);
-	}
-	.p4,
-	.p4s {
-		fill: var(--l-fa);
-	}
-	/* The inside of a circle: seen through, so two that overlap show their shared part. */
-	.p1s,
-	.p2s,
-	.p3s,
-	.p4s {
-		fill-opacity: 0.3;
-	}
-	/* One colour: whatever stands around it sets data-one. */
-	:global([data-one]) path {
 		fill: currentColor;
 	}
 </style>

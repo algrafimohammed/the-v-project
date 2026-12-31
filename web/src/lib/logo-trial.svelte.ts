@@ -1,41 +1,48 @@
 /**
- * TRIAL ONLY, on the branch where the new logos are compared: which of the numbered logos shows. LogoBar.svelte
- * switches them. Once one is picked, its drawing stays in wordmarks.ts, and this file and the bar go before anything
- * is merged. 1 to 8 were earlier tries and are gone; the numbers go on from them.
+ * TRIAL ONLY, on the branch where the logo is made: which colours its circles have and which small icon goes with
+ * it. LogoBar.svelte switches them. Once both are picked, this file and the bar go before anything is merged.
  */
-export const TEXTS = {
-	'9': 'Thin lines, circles in one color',
-	'10': 'A circle for each language',
-	'11': 'The app’s own circles',
-	'12': 'Solid shapes'
-} as const;
-export type TextPick = keyof typeof TEXTS;
-/** '0' is today's: the two circles beside the typed name. */
-export type LogoPick = '0' | TextPick;
-export const TEXT_PICKS: TextPick[] = ['9', '10', '11', '12'];
+import { COLOR_PICKS, LOGO_COLORS, type ColorPick } from './logo-colors.ts';
+import { ICON_PICKS, type IconPick } from './logo-icons.ts';
+
+/** '0' is today's icon: the two overlapping circles. */
+export type AnyIcon = '0' | IconPick;
+export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS];
+
+function kept(name: string, allowed: string[]) {
+	const asked = new URLSearchParams(location.search).get(name);
+	if (asked && allowed.includes(asked)) return asked;
+	try {
+		const v = localStorage.getItem(`${name}-trial`);
+		return v && allowed.includes(v) ? v : null;
+	} catch {
+		return null; /* private mode */
+	}
+}
+function keep(name: string, v: string) {
+	try {
+		localStorage.setItem(`${name}-trial`, v);
+	} catch {
+		/* private mode */
+	}
+}
 
 class LogoTrial {
-	pick = $state<LogoPick>('10');
-	/** The style of the drawn name, when that is what shows. */
-	text = $derived(this.pick === '0' ? null : this.pick);
+	colorPick = $state<ColorPick>('two');
+	icon = $state<AnyIcon>('A');
+	colors = $derived(LOGO_COLORS[this.colorPick]);
 
 	load() {
-		let kept: string | null = null;
-		try {
-			kept = localStorage.getItem('logo-trial');
-		} catch {
-			/* private mode */
-		}
-		const asked = new URLSearchParams(location.search).get('logo');
-		for (const v of [kept, asked]) if (v && ['0', ...TEXT_PICKS].includes(v)) this.pick = v as LogoPick;
+		this.colorPick = (kept('logo-colors', COLOR_PICKS) as ColorPick | null) ?? this.colorPick;
+		this.icon = (kept('logo-icon', ALL_ICONS) as AnyIcon | null) ?? this.icon;
 	}
-	set(v: LogoPick) {
-		this.pick = v;
-		try {
-			localStorage.setItem('logo-trial', v);
-		} catch {
-			/* private mode */
-		}
+	setColors(v: ColorPick) {
+		this.colorPick = v;
+		keep('logo-colors', v);
+	}
+	setIcon(v: AnyIcon) {
+		this.icon = v;
+		keep('logo-icon', v);
 	}
 }
 export const logoTrial = new LogoTrial();
