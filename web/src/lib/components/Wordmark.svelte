@@ -1,15 +1,21 @@
 <script lang="ts">
-	import { inApp } from '#lib/logo-colors.ts';
-	import { logoTrial } from '#lib/logo-trial.svelte.ts';
+	import { CIRCLE_ORDER, LOGO_STANDARD } from '#lib/logo-colors.ts';
 	import { WORDMARK, type Drawing, type Script } from '#lib/wordmarks.ts';
 
 	/**
-	 * The app's name as its logo (wordmarks.ts), in the colours of logo-colors.ts. `size` is the font size it stands
-	 * for, in CSS units; every alphabet comes out equally large. `small` is the more open drawing, for a menu.
+	 * The app's name as its logo (wordmarks.ts). Its circles have the four colours of this visit; `look` makes it the
+	 * standard logo, with the fixed ones, or one colour throughout. `size` is the font size it stands for, in CSS
+	 * units; every alphabet comes out equally large. `small` is the more open drawing, for a menu.
 	 */
-	let { script = 'la', size = '1em', small = false, other }: { script?: Script; size?: string; small?: boolean; other?: Drawing } = $props();
+	type Props = { script?: Script; size?: string; small?: boolean; look?: 'visit' | 'standard' | 'mono'; other?: Drawing };
+	let { script = 'la', size = '1em', small = false, look = 'visit', other }: Props = $props();
 	const drawing = $derived(other ?? WORDMARK[small ? 'small' : 'large'][script]);
-	const order = $derived(logoTrial.colors[script]);
+	const order = $derived(CIRCLE_ORDER[script]);
+	function fill(circle: number) {
+		const place = order[circle % order.length];
+		const standard = `var(--l-${LOGO_STANDARD[place]})`;
+		return look === 'mono' ? 'currentColor' : look === 'standard' ? standard : `var(--logo-${place}, ${standard})`;
+	}
 </script>
 
 <svg
@@ -21,7 +27,7 @@
 	focusable="false"
 >
 	<path d={drawing.ink} />
-	{#each drawing.circles as [cx, cy, r], i (i)}<circle {cx} {cy} {r} style:fill={inApp(order[i % order.length])} />{/each}
+	{#each drawing.circles as [cx, cy, r], i (i)}<circle {cx} {cy} {r} style:fill={fill(i)} />{/each}
 </svg>
 
 <style>

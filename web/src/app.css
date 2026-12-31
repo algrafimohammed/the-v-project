@@ -21,6 +21,15 @@
 	--l-en: #f2a865;
 	--l-it: #74cf98;
 	--l-fa: #f290b3;
+	/* Languages the app doesn't have yet, a proposal (logo-colors.ts): Turkish, Urdu, Spanish, French, German, Russian, Greek, Hindi. */
+	--l-tr: #fd7245;
+	--l-ur: #cad201;
+	--l-es: #fbe387;
+	--l-fr: #f166d6;
+	--l-de: #bc9378;
+	--l-ru: #45ada0;
+	--l-el: #a9d2f5;
+	--l-hi: #fbbec2;
 	--a-bg: rgb(121 174 252 / 0.1);
 	--b-bg: rgb(242 168 101 / 0.1);
 	--chip-bg: #2a2c33;
@@ -72,6 +81,14 @@
 	--l-en: #b4530b;
 	--l-it: #1b7a43;
 	--l-fa: #b02f68;
+	--l-tr: #ac0001;
+	--l-ur: #4f5700;
+	--l-es: #7e6d15;
+	--l-fr: #871d82;
+	--l-de: #764b3c;
+	--l-ru: #42656c;
+	--l-el: #2938a6;
+	--l-hi: #85023d;
 	--a-bg: rgb(31 99 196 / 0.09);
 	--b-bg: rgb(217 115 26 / 0.11);
 	--chip-bg: #eceef3;

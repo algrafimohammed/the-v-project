@@ -1,48 +1,34 @@
 /**
- * TRIAL ONLY, on the branch where the logo is made: which colours its circles have and which small icon goes with
- * it. LogoBar.svelte switches them. Once both are picked, this file and the bar go before anything is merged.
+ * TRIAL ONLY, on the branch where the logo is made: which small icon goes with it. LogoBar.svelte switches them.
+ * Once one is picked, this file and the bar go before anything is merged.
  */
-import { COLOR_PICKS, LOGO_COLORS, type ColorPick } from './logo-colors.ts';
 import { ICON_PICKS, type IconPick } from './logo-icons.ts';
 
 /** '0' is today's icon: the two overlapping circles. */
 export type AnyIcon = '0' | IconPick;
 export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS];
-
-function kept(name: string, allowed: string[]) {
-	const asked = new URLSearchParams(location.search).get(name);
-	if (asked && allowed.includes(asked)) return asked;
-	try {
-		const v = localStorage.getItem(`${name}-trial`);
-		return v && allowed.includes(v) ? v : null;
-	} catch {
-		return null; /* private mode */
-	}
-}
-function keep(name: string, v: string) {
-	try {
-		localStorage.setItem(`${name}-trial`, v);
-	} catch {
-		/* private mode */
-	}
-}
+const KEPT = 'logo-icon-trial';
 
 class LogoTrial {
-	colorPick = $state<ColorPick>('two');
-	icon = $state<AnyIcon>('A');
-	colors = $derived(LOGO_COLORS[this.colorPick]);
+	icon = $state<AnyIcon>('E');
 
 	load() {
-		this.colorPick = (kept('logo-colors', COLOR_PICKS) as ColorPick | null) ?? this.colorPick;
-		this.icon = (kept('logo-icon', ALL_ICONS) as AnyIcon | null) ?? this.icon;
+		let kept: string | null = null;
+		try {
+			kept = localStorage.getItem(KEPT);
+		} catch {
+			/* private mode */
+		}
+		const asked = new URLSearchParams(location.search).get('logo-icon');
+		for (const v of [kept, asked]) if (v && (ALL_ICONS as string[]).includes(v)) this.icon = v as AnyIcon;
 	}
-	setColors(v: ColorPick) {
-		this.colorPick = v;
-		keep('logo-colors', v);
-	}
-	setIcon(v: AnyIcon) {
+	set(v: AnyIcon) {
 		this.icon = v;
-		keep('logo-icon', v);
+		try {
+			localStorage.setItem(KEPT, v);
+		} catch {
+			/* private mode */
+		}
 	}
 }
 export const logoTrial = new LogoTrial();

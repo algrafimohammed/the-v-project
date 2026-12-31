@@ -4,14 +4,15 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
+import { LOGO_SCRIPT } from './src/lib/logo-colors.ts';
 
 /**
  * The hashes of the inline scripts in src/app.html (the theme and the front page's way on, before the first paint),
  * so the content security policy allows exactly those and no other inline code. Read from the
- * file itself, so editing one can never leave a page without it.
+ * file itself, so editing one can never leave a page without it. The logo's colours are filled in by hooks.server.ts.
  */
 function appHtmlScriptHashes() {
-	const html = readFileSync(new URL('./src/app.html', import.meta.url), 'utf8');
+	const html = readFileSync(new URL('./src/app.html', import.meta.url), 'utf8').replace('%logo-script%', () => LOGO_SCRIPT);
 	const scripts = html.split('<script>').slice(1).map((rest) => rest.slice(0, rest.indexOf('</script>')));
 	return scripts.map((text) => `sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}` as const);
 }

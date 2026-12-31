@@ -1,63 +1,65 @@
 /**
  * TRIAL ONLY until one is picked: the small icon, where the name doesn't fit (the browser's tab, the closed menu, the
- * phone's screen, shared links). The same solid shapes as the name (wordmarks.ts), on a 32 by 32 grid.
+ * phone's screen, shared links). Each is a Venn diagram of the name's own solid shapes (wordmarks.ts), on a 32 by 32
+ * grid. It is part of the standard logo, so its colours are the fixed ones of logo-colors.ts and never change.
  *
- * A part is in the text's colour ('ink'), or in one of the two circle colours of logo-colors.ts: 'disc' for the main
- * circle, 'dot' for what stands out beside it, 'shared' for a part two shapes share. So an icon follows any colours.
+ * A part is in the text's colour ('ink') or in one of the four standard colours, by its place in LOGO_STANDARD.
+ * `mono` is the same icon in one colour, with a thin line of the ground between its parts.
  */
-import { IN_FILE, type LogoColor, type LogoColors } from './logo-colors.ts';
+import { IN_FILE, LOGO_STANDARD } from './logo-colors.ts';
 
-export type IconPart = [paint: 'ink' | 'disc' | 'dot' | 'shared', d: string];
-export type IconPick = 'A' | 'B' | 'C' | 'D';
-export const ICONS: Record<IconPick, { name: string; parts: IconPart[] }> = {
-	A: {
-		name: 'Two shapes, one shared part',
+export type IconPart = [paint: 'ink' | 0 | 1 | 2 | 3, d: string];
+export type IconPick = 'E' | 'F' | 'G' | 'H';
+export const ICONS: Record<IconPick, { name: string; parts: IconPart[]; mono: string }> = {
+	E: {
+		name: 'Four circles, one shared middle',
 		parts: [
-			['ink', 'M13 1 16.85 10.19C12.56 11.78 9.5 15.91 9.5 20.75C9.5 26.96 14.54 32 20.75 32C22.47 32 24.09 31.62 25.55 30.93L26 32H0Z'],
-			['disc', 'M16.85 10.19C18.07 9.74 19.38 9.5 20.75 9.5C26.96 9.5 32 14.54 32 20.75C32 25.25 29.36 29.13 25.55 30.93L16.85 10.19Z'],
-			['shared', 'M9.5 20.75C9.5 15.91 12.56 11.78 16.85 10.19L25.55 30.93C24.09 31.62 22.47 32 20.75 32C14.54 32 9.5 26.96 9.5 20.75Z']
-		]
+			[0, 'M0 11.3C0 5.06 5.06 0 11.3 0C12.98 0 14.57 0.37 16 1.02C16.11 0.97 16.23 0.92 16.34 0.87Q16.4 0.99 16.32 1.17Q16.26 1.28 16.15 1.34Q9.75 4.27 9.75 11.3Q9.75 13.69 10.74 15.85Q12.44 19.56 16.15 21.26Q16.46 21.41 16.32 21.72Q16.26 21.84 16.15 21.9Q13.85 22.95 11.3 22.95Q6.47 22.95 3.06 19.54Q1.65 18.12 0.82 16.47C0.88 16.31 0.95 16.15 1.02 16C0.37 14.57 0 12.98 0 11.3Z'],
+			[1, 'M9.4 11.3C9.4 5.06 14.46 0 20.7 0C26.94 0 32 5.06 32 11.3C32 12.98 31.63 14.57 30.98 16C31.03 16.11 31.08 16.23 31.13 16.34Q31.12 16.34 31.11 16.35Q30.99 16.39 30.83 16.32Q30.72 16.26 30.66 16.15Q27.73 9.75 20.7 9.75Q18.31 9.75 16.15 10.74Q12.44 12.44 10.74 16.15Q10.68 16.28 10.58 16.33C10.53 16.22 10.47 16.11 10.42 16C9.77 14.57 9.4 12.98 9.4 11.3Z'],
+			[2, 'M15.85 30.66Q22.25 27.73 22.25 20.7Q22.25 18.31 21.26 16.15Q19.75 12.84 16.55 11.09Q16.21 10.9 15.85 10.74Q15.72 10.68 15.67 10.58C15.78 10.53 15.89 10.47 16 10.42C17.43 9.77 19.02 9.4 20.7 9.4C26.94 9.4 32 14.46 32 20.7C32 26.94 26.94 32 20.7 32C19.02 32 17.43 31.63 16 30.98C15.89 31.03 15.77 31.08 15.66 31.13Q15.66 31.12 15.65 31.11Q15.61 30.99 15.68 30.83Q15.74 30.72 15.85 30.66Z'],
+			[3, 'M0 20.7C0 19.02 0.37 17.43 1.02 16C2.8 19.89 6.74 22.6 11.3 22.6C12.98 22.6 14.57 22.23 16 21.58C15.86 21.52 15.72 21.45 15.59 21.38Q15.72 21.32 15.85 21.26Q19.56 19.56 21.26 15.85Q21.32 15.72 21.42 15.67C21.47 15.78 21.53 15.89 21.58 16C22.23 17.43 22.6 19.02 22.6 20.7C22.6 26.94 17.54 32 11.3 32C5.06 32 0 26.94 0 20.7Z'],
+			['ink', 'M21.58 16C20.45 18.46 18.46 20.45 16 21.58C13.54 20.45 11.55 18.46 10.42 16C11.55 13.54 13.54 11.55 16 10.42C18.46 11.55 20.45 13.54 21.58 16Z']
+		],
+		mono: 'M0 11.3C0 5.06 5.06 0 11.3 0C12.68 0 14 0.25 15.22 0.7Q13.64 1.53 12.29 2.89Q8.8 6.37 8.8 11.3Q8.8 13.9 9.88 16.25L9.88 16.25Q11.43 19.65 14.55 21.5Q12.99 22 11.3 22Q4.43 22 1.57 15.75Q1.47 15.55 1.27 15.45Q1 15.33 0.8 15.4Q0.79 15.41 0.77 15.41C0.27 14.14 0 12.75 0 11.3ZM9.4 11.3C9.4 5.06 14.46 0 20.7 0C26.94 0 32 5.06 32 11.3C32 12.68 31.75 14 31.3 15.22Q30.47 13.64 29.11 12.29Q25.63 8.8 20.7 8.8Q18.1 8.8 15.75 9.88L15.75 9.88Q11.97 11.61 10.11 15.26C9.65 14.03 9.4 12.69 9.4 11.3ZM22.12 15.75Q20.39 11.97 16.74 10.11C17.97 9.65 19.31 9.4 20.7 9.4C26.94 9.4 32 14.46 32 20.7C32 26.94 26.94 32 20.7 32C19.32 32 18 31.75 16.78 31.3Q18.36 30.47 19.71 29.11Q23.2 25.63 23.2 20.7Q23.2 18.1 22.12 15.75L22.12 15.75ZM0 20.7C0 19.02 0.37 17.43 1.02 16C2.8 19.89 6.74 22.6 11.3 22.6C12.69 22.6 14.03 22.35 15.26 21.89Q15.5 22.01 15.75 22.12Q16 22.24 16.25 22.12Q20.03 20.39 21.89 16.74C22.35 17.97 22.6 19.31 22.6 20.7C22.6 26.94 17.54 32 11.3 32C5.06 32 0 26.94 0 20.7ZM21.58 16C20.45 18.46 18.46 20.45 16 21.58C13.54 20.45 11.55 18.46 10.42 16C11.55 13.54 13.54 11.55 16 10.42C18.46 11.55 20.45 13.54 21.58 16Z'
 	},
-	B: {
-		name: 'A circle in the shade',
+	F: {
+		name: 'A half circle over a circle',
 		parts: [
-			['ink', 'M0 16A16 15 0 0 1 32 16Z'],
-			['disc', 'M9 24.75a7 7 0 1 1 14 0a7 7 0 1 1 -14 0z']
-		]
+			[2, 'M0 16C0 7.16 7.16 0 16 0C24.84 0 32 7.16 32 16H26.04C26.09 16.12 26.14 16.23 26.19 16.35H26.04Q25.81 16.35 25.72 16.14Q22.9 9.85 16 9.85Q9.1 9.85 6.28 16.14Q6.19 16.35 5.96 16.35H5.81C5.86 16.23 5.91 16.12 5.96 16Z'],
+			[0, 'M5 20.5C5 18.9 5.34 17.37 5.96 16C6.01 15.88 6.07 15.77 6.12 15.65H25.88C25.93 15.77 25.99 15.88 26.04 16C26.66 17.37 27 18.9 27 20.5C27 26.58 22.08 31.5 16 31.5C9.92 31.5 5 26.58 5 20.5Z'],
+			['ink', 'M26.04 16H5.96C7.68 12.17 11.53 9.5 16 9.5C20.47 9.5 24.32 12.17 26.04 16Z']
+		],
+		mono: 'M0 16C0 7.16 7.16 0 16 0C24.84 0 32 7.16 32 16H26.69Q26.64 15.88 26.59 15.75Q23.51 8.9 16 8.9Q8.49 8.9 5.41 15.75Q5.36 15.88 5.31 16ZM5 20.5C5 19.12 5.26 17.79 5.72 16.57Q5.83 16.6 5.96 16.6H26.04Q26.16 16.6 26.27 16.55C26.74 17.78 27 19.11 27 20.5C27 26.58 22.08 31.5 16 31.5C9.92 31.5 5 26.58 5 20.5ZM26.04 16H5.96C7.68 12.17 11.53 9.5 16 9.5C20.47 9.5 24.32 12.17 26.04 16Z'
 	},
-	C: {
-		name: 'The Arabic letter ظ',
+	G: {
+		name: 'The shared part, lifted out',
 		parts: [
-			['ink', 'M2 0h8v32H2z'],
-			['disc', 'M8 20.5a11.5 11.5 0 1 1 23 0a11.5 11.5 0 1 1 -23 0z'],
-			['dot', 'M17 4a4 4 0 1 1 8 0a4 4 0 1 1 -8 0z']
-		]
+			[2, 'M0 21.5C0 15.7 4.7 11 10.5 11C12.52 11 14.4 11.57 16 12.55C13 14.4 11 17.72 11 21.5C11 25.28 13 28.6 16 30.45C14.4 31.43 12.52 32 10.5 32C4.7 32 0 27.3 0 21.5Z'],
+			[0, 'M16 30.45C19 28.6 21 25.28 21 21.5C21 17.72 19 14.4 16 12.55C17.6 11.57 19.48 11 21.5 11C27.3 11 32 15.7 32 21.5C32 27.3 27.3 32 21.5 32C19.48 32 17.6 31.43 16 30.45Z'],
+			['ink', 'M11 9.1C11 5.32 13 2 16 0.15C19 2 21 5.32 21 9.1C21 12.88 19 16.2 16 18.05C13 16.2 11 12.88 11 9.1Z']
+		],
+		mono: 'M0 21.5C0 15.7 4.7 11 10.5 11C10.51 11 10.52 11 10.53 11Q10.95 13.8 12.62 15.9C11.59 17.52 11 19.44 11 21.5C11 25.07 12.78 28.22 15.5 30.12Q15.49 30.12 15.49 30.13Q15.27 30.49 15.46 30.76C13.98 31.55 12.29 32 10.5 32C4.7 32 0 27.3 0 21.5ZM16 30.45C19 28.6 21 25.28 21 21.5C21 19.44 20.41 17.52 19.38 15.9Q21.05 13.8 21.47 11L21.5 11C27.3 11 32 15.7 32 21.5C32 27.3 27.3 32 21.5 32C19.48 32 17.6 31.43 16 30.45ZM11 9.1C11 5.32 13 2 16 0.15C19 2 21 5.32 21 9.1C21 12.88 19 16.2 16 18.05C13 16.2 11 12.88 11 9.1Z'
 	},
-	D: {
-		name: 'The Latin letter M',
+	H: {
+		name: 'Two corners of a Venn diagram',
 		parts: [
-			['ink', 'M0 32V4L16 23 32 4V32z'],
-			['disc', 'M8.5 8a7.5 7.5 0 1 1 15 0a7.5 7.5 0 1 1 -15 0z']
-		]
+			[2, 'M1 1H26.5C26.5 2.71 26.33 4.37 26.01 5.99C26.14 5.96 26.26 5.94 26.38 5.92Q26.37 5.99 26.36 6.06Q26.31 6.29 26.08 6.33Q18.62 7.81 13.22 13.22Q7.81 18.62 6.33 26.08Q6.29 26.31 6.06 26.36Q5.99 26.37 5.92 26.38C5.94 26.26 5.96 26.14 5.99 26.01C4.37 26.33 2.71 26.5 1 26.5Z'],
+			[0, 'M5.5 31C5.5 29.29 5.67 27.63 5.99 26.01C6.01 25.89 6.04 25.76 6.06 25.64Q13.43 24.14 18.78 18.78Q24.14 13.43 25.64 6.06C25.76 6.04 25.89 6.01 26.01 5.99C27.63 5.67 29.29 5.5 31 5.5V31Z'],
+			['ink', 'M26.01 5.99C24.01 16.07 16.07 24.01 5.99 26.01C7.99 15.93 15.93 7.99 26.01 5.99Z']
+		],
+		mono: 'M1 1H26.5C26.5 2.48 26.37 3.94 26.13 5.35Q26.01 5.38 25.9 5.4L25.9 5.4Q18.16 6.93 12.54 12.54Q6.93 18.15 5.4 25.89L5.4 25.9Q5.38 26.01 5.35 26.13C3.94 26.37 2.48 26.5 1 26.5ZM5.5 31C5.5 29.51 5.63 28.04 5.87 26.62Q5.98 26.63 6.1 26.6Q13.84 25.07 19.46 19.46Q25.07 13.84 26.6 6.1Q26.62 5.99 26.6 5.88C28.03 5.63 29.5 5.5 31 5.5V31ZM26.01 5.99C24.01 16.07 16.07 24.01 5.99 26.01C7.99 15.93 15.93 7.99 26.01 5.99Z'
 	}
 };
 export const ICON_PICKS = Object.keys(ICONS) as IconPick[];
 
-/** What a part is painted with. A shared part takes the second colour, or half of the first where there is only one. */
-export function paintOf(paint: IconPart[0], colors: LogoColors): { color: LogoColor; opacity: number } {
-	if (paint === 'ink') return { color: 'text', opacity: 1 };
-	if (paint === 'shared' && colors.dot === colors.disc) return { color: colors.disc, opacity: 0.5 };
-	return { color: paint === 'disc' ? colors.disc : colors.dot, opacity: 1 };
-}
-
 /** The icon as a file of its own, for the browser's tab: it turns light on a dark tab by itself. */
-export function iconFile(pick: IconPick, colors: LogoColors): string {
-	const parts = ICONS[pick].parts.map(([paint, d]) => ({ ...paintOf(paint, colors), d }));
-	const used = [...new Set(parts.map((p) => p.color))];
-	const rules = (theme: 'light' | 'dark') => used.map((c) => `.${c}{fill:${IN_FILE[theme][c]}}`).join('');
+export function iconFile(pick: IconPick): string {
+	const colour = (paint: IconPart[0], theme: 'light' | 'dark') => IN_FILE[theme][paint === 'ink' ? 'text' : LOGO_STANDARD[paint]];
+	const paints = [...new Set(ICONS[pick].parts.map(([paint]) => paint))];
+	const rules = (theme: 'light' | 'dark') => paints.map((p) => `.p${p}{fill:${colour(p, theme)}}`).join('');
 	return (
 		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>${rules('light')}@media (prefers-color-scheme:dark){${rules('dark')}}</style>` +
-		parts.map(({ color, opacity, d }) => `<path class="${color}"${opacity < 1 ? ` opacity="${opacity}"` : ''} d="${d}"/>`).join('') +
+		ICONS[pick].parts.map(([paint, d]) => `<path class="p${paint}" d="${d}"/>`).join('') +
 		'</svg>'
 	);
 }

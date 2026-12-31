@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { siteBase } from '#lib/base.ts';
-	import { COLOR_PICKS, LOGO_COLORS } from '#lib/logo-colors.ts';
+	import { LANGUAGE_COLORS } from '#lib/logo-colors.ts';
 	import { iconFile, ICONS } from '#lib/logo-icons.ts';
 	import { ALL_ICONS, logoTrial } from '#lib/logo-trial.svelte.ts';
 	import { OTHER_ALPHABETS } from '#lib/wordmarks.ts';
@@ -9,49 +9,66 @@
 	import Wordmark from './Wordmark.svelte';
 
 	/**
-	 * TRIAL ONLY (see logo-trial.svelte.ts): the yellow tab that switches the colours of the logo's circles and the
-	 * small icon in the running app, the one in the browser's tab included, and shows each where it will be used.
+	 * TRIAL ONLY (see logo-trial.svelte.ts): the yellow tab that gives the name its next colours and switches the small
+	 * icon in the running app, the one in the browser's tab included, and shows each where it will be used.
 	 */
 	let open = $state(false);
 	let hidden = $state(false);
 	const base = siteBase();
+	const names = new Intl.DisplayNames(['en'], { type: 'language' });
 	onMount(() => {
 		logoTrial.load();
+		read();
 		hidden = new URLSearchParams(location.search).has('nobar');
 	});
 	$effect(() => {
 		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
 		const pick = logoTrial.icon;
-		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : `data:image/svg+xml,${encodeURIComponent(iconFile(pick, logoTrial.colors))}`;
+		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
 	});
+	/** The page's four colours again, for the grounds below: each shows a theme of its own. */
+	let four = $state('');
+	const read = () => (four = [0, 1, 2, 3].map((i) => `--logo-${i}:${document.documentElement.style.getPropertyValue(`--logo-${i}`)}`).join(';'));
+	function next() {
+		(window as Window & { logoColors?: () => void }).logoColors?.();
+		read();
+	}
 </script>
 
 <div class="trial" class:hidden dir="ltr" lang="en">
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>Circle colors</b>
-			<div class="row">{#each COLOR_PICKS as v (v)}<button type="button" class:on={logoTrial.colorPick === v} aria-pressed={logoTrial.colorPick === v} onclick={() => logoTrial.setColors(v)}>{LOGO_COLORS[v].name}</button>{/each}</div>
+			<b>In the menu: four new colors each time the app opens</b>
+			<div class="row"><button type="button" onclick={next}>Next colors</button></div>
 			<div class="names">
 				{#each ['dark', 'light'] as ground (ground)}
-					<span class={ground}><Wordmark script="ar" size="2.1rem" small /><Wordmark script="la" size="2.1rem" small /></span>
+					<span class={ground} style={four}><Wordmark script="ar" size="2.1rem" small /><Wordmark script="la" size="2.1rem" small /></span>
 				{/each}
 			</div>
+			<small>They come from these 12 languages. The last 8 aren’t in the app yet, and are only a proposal.</small>
+			{#each ['dark', 'light'] as ground (ground)}
+				<div class="langs {ground}">{#each LANGUAGE_COLORS as l (l)}<span><i style:background="var(--l-{l})"></i>{names.of(l)}</span>{/each}</div>
+			{/each}
+			<b>The standard logo: these colors never change</b>
+			<div class="names">
+				<span class="dark"><Wordmark script="ar" size="2.1rem" small look="standard" /><Wordmark script="la" size="2.1rem" small look="standard" /></span>
+				<span class="light"><Wordmark script="ar" size="2.1rem" small look="mono" /><Wordmark script="la" size="2.1rem" small look="mono" /></span>
+			</div>
 			<b>Small icon</b>
-			<div class="row">{#each ALL_ICONS as v (v)}<button type="button" class:on={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} onclick={() => logoTrial.setIcon(v)}>{v === '0' ? 'Today' : v}</button>{/each}</div>
+			<div class="row">{#each ALL_ICONS as v (v)}<button type="button" class:on={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : v}</button>{/each}</div>
 			<small>{logoTrial.icon === '0' ? 'Two overlapping circles' : ICONS[logoTrial.icon].name}</small>
 			<div class="places">
 				{#each ['dark', 'light'] as ground (ground)}
 					<span class="tab {ground}"><i><Logo /></i>eye, occhio</span>
 				{/each}
-				<span class="phone round dark"><Logo /></span>
-				<span class="phone light"><Logo /></span>
-				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small /><Wordmark script="la" size="1.7rem" small /></em></span>
+				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span><span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span></div>
+				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
 			</div>
-			<small>The browser’s tab, a round and a square phone icon, and the picture of a shared link</small>
+			<small>The browser’s tab, phone icons, one color, and the picture of a shared link</small>
 			<b>In other alphabets</b>
 			<div class="names">
-				{#each OTHER_ALPHABETS as other, i (i)}<span class="dark"><Wordmark {other} size="1.7rem" /></span>{/each}
+				{#each OTHER_ALPHABETS as other, i (i)}<span class="dark"><Wordmark {other} size="1.7rem" look="standard" /></span>{/each}
 			</div>
 		</div>
 	{:else}
@@ -158,8 +175,31 @@
 		width: 16px;
 		height: 16px;
 	}
+	.phones {
+		grid-column: 1 / -1;
+		display: flex;
+		justify-content: space-evenly;
+	}
+	.langs {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 0.35rem 0.5rem;
+		margin-top: 0.4rem;
+		padding: 0.6rem 0.8rem;
+		border-radius: 0.6rem;
+		font-size: 12px;
+	}
+	.langs span {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.langs i {
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+	}
 	.phone {
-		justify-self: center;
 		width: 60px;
 		height: 60px;
 		padding: 14px;
@@ -195,6 +235,14 @@
 		--l-en: #f2a865;
 		--l-it: #74cf98;
 		--l-fa: #f290b3;
+		--l-tr: #fd7245;
+		--l-es: #fbe387;
+		--l-ur: #cad201;
+		--l-ru: #45ada0;
+		--l-el: #a9d2f5;
+		--l-de: #bc9378;
+		--l-fr: #f166d6;
+		--l-hi: #fbbec2;
 		color: #ececf0;
 		background: #1b1c20;
 	}
@@ -205,6 +253,14 @@
 		--l-en: #b4530b;
 		--l-it: #1b7a43;
 		--l-fa: #b02f68;
+		--l-tr: #ac0001;
+		--l-es: #7e6d15;
+		--l-ur: #4f5700;
+		--l-ru: #42656c;
+		--l-el: #2938a6;
+		--l-de: #764b3c;
+		--l-fr: #871d82;
+		--l-hi: #85023d;
 		color: #1c1b1f;
 		background: #fff;
 	}
