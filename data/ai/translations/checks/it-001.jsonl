@@ -71541,3 +71541,811 @@
 {"key":"a4816ac8da5a3e56","lang":"it","gloss":"Arare e piantare con un lister.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-30","version":"2","sig":"578221d1"}
 {"key":"54936ead7642d3bb","lang":"it","gloss":"privo di varietà da; indistinguibile","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-30","version":"2","sig":"578221d1"}
 {"key":"a9ba1d3a375393a1","lang":"it","gloss":"materiale, come gusci di ostriche, sparso sul fondo del mare affinché lo spat di ostrica vi aderisca.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-30","version":"2","sig":"578221d1"}
+{"key":"014e66bab333fbce","lang":"it","gloss":"gettare un incantesimo su","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"18832c668a62c8e6","lang":"it","gloss":"catturare","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"02787d7c4ad74e4a","lang":"it","gloss":"che parla, o pronunciato, liberamente, apertamente o con audacia; vocale","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1f06330fdaf537a9","lang":"it","gloss":"dare fuoco a","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2753c61818b47656","lang":"it","gloss":"pezzo di carattere usato per separare parole","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3920069b9ce0403c","lang":"it","gloss":"La capacità di percezione mediante la vista: vista (facoltà visiva; visione).","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ceb7ccd49ea39ca4","lang":"it","gloss":"riguardante","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"6e7d29385f9d997f","lang":"it","gloss":"non interessante","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"dcc2b5dfc6ac2445","lang":"it","gloss":"portare via","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"02d83ccbb0e542d8","lang":"it","gloss":"esigere","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"bd9b2f9e786ad47a","lang":"it","gloss":"piattino","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"adcf7fb512fc9fa4","lang":"it","gloss":"da","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"aa445f83c109cd2f","lang":"it","gloss":"diventare migliore","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"720c185f8983bbeb","lang":"it","gloss":"Forma locuzioni avverbiali di modo: by, -ly","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5a3e41b17679b1f0","lang":"it","gloss":"il rifiuto di riconoscere qualcuno che si conosce","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"991da5cb0beca868","lang":"it","gloss":"un atto crudele; una crudeltà","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b026e5829a3c4602","lang":"it","gloss":"forza attiva del corpo o della mente; capacità di sforzo, fisico, intellettuale o morale; forza; energia","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5e13eca4b1d07a2b","lang":"it","gloss":"bene","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e7a40edcb3e81905","lang":"it","gloss":"superlativo dell'aggettivo good","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"added","reason":"foreign word included","better":"superlativo dell'aggettivo buono"}
+{"key":"5cdac8ccaaf6b5ef","lang":"it","gloss":"afferrare","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"9162c3d6710d7955","lang":"it","gloss":"a","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"b7dfcd3be9cdab17","lang":"it","gloss":"in cima","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e2ff2e883de8c30c","lang":"it","gloss":"sbrigati!","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"657363810200012f","lang":"it","gloss":"Che porta poco.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"76832f6ad15f811b","lang":"it","gloss":"esercitare pressione da due o più lati contemporaneamente","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"ad298f22aca291a9","lang":"it","gloss":"intossicato a causa di droghe o alcol","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"93675a6d1a0d0464","lang":"it","gloss":"strumento","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"34f28839e18a15fe","lang":"it","gloss":"di governo","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"meaning not exact","better":"governante"}
+{"key":"419a1d48d96260f6","lang":"it","gloss":"usato con l'articolo determinativo nelle costruzioni partitive; alcuni","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e775afc3716cda88","lang":"it","gloss":"taglio spesso di carne","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"79e5ab0928d5a808","lang":"it","gloss":"aggiunta finale, modifica finale o abbellimento finale","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e2773553ae643c49","lang":"it","gloss":"difetto","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b6a02e9710188a15","lang":"it","gloss":"turchizzare","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d03fe142bfd641b9","lang":"it","gloss":"(intransitivo) fallire","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"dfb4fe74b8943e7c","lang":"it","gloss":"Fare uno schienale per; dotare di uno schienale.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"8da166fefc5d51ad","lang":"it","gloss":"quiete","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"90ad5bc5dad05cd8","lang":"it","gloss":"conclusione","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"22c2627c78c21a11","lang":"it","gloss":"Una mappa o carta.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"e359b3fb15dffcf1","lang":"it","gloss":"confine esterno, parti o superficie","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c8215c5cd743dab8","lang":"it","gloss":"l'atto del premere o spremere fuori","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3a165550419ae7b1","lang":"it","gloss":"l'impedire che un evento o una condizione che altrimenti si verificherebbe si verifichi","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"42ef323651d6ffc6","lang":"it","gloss":"palla o cuscinetto di materiale morbido usato per applicare la polvere","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8900ec595e27e68e","lang":"it","gloss":"Lamentare.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e4c9bd6577e36be9","lang":"it","gloss":"dal gusto acido","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"other","reason":"Wrong meaning: sharp taste is not sour","better":"dal gusto pungente"}
+{"key":"842566d48df102fe","lang":"it","gloss":"partire","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"873dc648a9872741","lang":"it","gloss":"non confezionato","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f1f639e61c204f90","lang":"it","gloss":"specificare","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"0d2d1bd4f851e640","lang":"it","gloss":"essere radioso","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1400e0b8891f7c59","lang":"it","gloss":"raggiare","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4abf1cd29d0ab488","lang":"it","gloss":"venire al mattino","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d78563fbc6bf3122","lang":"it","gloss":"secernere materiale","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"a2a29b734b2911b3","lang":"it","gloss":"aspettative","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2a16464efedf64eb","lang":"it","gloss":"qualsiasi cosa sgradevole che debba essere mandata giù","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"69a8ace4cb306149","lang":"it","gloss":"rallegrarsi","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8837910668be69e3","lang":"it","gloss":"essere rallegrato","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"46e6a934c0182edd","lang":"it","gloss":"diventare ampio e riempirsi d'acqua (di un uadi, cioè un fiume in secca o un burrone)","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"misspelled wadi","better":"diventare ampio e riempirsi d'acqua (di un wadi, cioè un fiume in secca o un burrone)"}
+{"key":"1e68b4c119bdd12d","lang":"it","gloss":"chi guida qualcosa","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"4e969ba63c04313b","lang":"it","gloss":"qualcosa che guida qualcos'altro","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"94e735be3c0cd14f","lang":"it","gloss":"qualcosa che guida qualcosa","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2e9ba244e34fe11b","lang":"it","gloss":"forte; con tendini robusti","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1cfdab92cfc29d34","lang":"it","gloss":"riempire (un contenitore) fino al bordo (noun etymology 1, noun sense 1.1), alla cima o al margine superiore","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1fa3f36cf5c086d7","lang":"it","gloss":"Il redfish o red drum, Sciaenops ocellatus, un pesce con pinne e scaglie rossastre","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"669c8bd0a4f181c5","lang":"it","gloss":"La riscrittura di un'espressione in una forma più semplice","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"14c1b5005176c24d","lang":"it","gloss":"un suono di avvertimento acustico costituito da un campanello che si ripete continuamente, progettato per essere difficile da ignorare per i piloti.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1e070d5c008d870a","lang":"it","gloss":"atto dello scovare","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"scovare ≠ scout","better":"atto di esplorazione"}
+{"key":"8ecdcdb588abc588","lang":"it","gloss":"Un'unità grafica a livello di token, la forma fondamentale astratta di un carattere o di una lettera distinta dal suo ductus (realizzazione in un particolare carattere o scrittura a livello di istanza) e distinta da un grafema a livello di tipo in quanto non distingue fondamentalmente il significato.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"26077132a1d2deec","lang":"it","gloss":"miserabile","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"de40723d5202a05a","lang":"it","gloss":"distacco","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8dc580593b8794e7","lang":"it","gloss":"Lievito da panificazione (Saccharomyces cerevisiae)","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"392af254d276a8a5","lang":"it","gloss":"Attuare salvaguardia.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f28b240e6a72c15a","lang":"it","gloss":"spingere rapidamente (un catenaccio); quindi, aprire (una serratura); sbloccare","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e0d0bf0399b298e8","lang":"it","gloss":"Una calzabraghe","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"other","reason":"Wrong meaning (leggings instead of bluestocking)","better":"Una bluestocking"}
+{"key":"1feb3b0b14d56570","lang":"it","gloss":"subbuglio","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"093a915622bdd8a9","lang":"it","gloss":"contenente panna","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5747faf3b98fdce5","lang":"it","gloss":"(di qualsiasi liquido) avente la consistenza della panna","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"bb4b896ed047774f","lang":"it","gloss":"(di cibo o bevanda) avente il sapore o la consistenza della panna","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f9119b08584299b1","lang":"it","gloss":"svolto a noleggio, a differenza di quanto fatto solo per se stessi","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b8a7417e66420724","lang":"it","gloss":"intendere; progettare, tramare, complottare; tentare","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4251be588d49eb51","lang":"it","gloss":"Il sentimento di solidarietà con e sostegno per il proprio politico","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"added/meaning mismatch","better":"Il sentimento di solidarietà con e sostegno per il proprio politico"}
+{"key":"4644f1a7ec64f378","lang":"it","gloss":"la superficie ruvida di alcuni tipi di cel o altri film che consente una migliore adesione dell'opera d'arte.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"cd7c96d3844a412f","lang":"it","gloss":"una relazione di stretta comunicazione o stretta comprensione","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"efd0e3473eed5493","lang":"it","gloss":"ingannare un avversario e sfruttare le sue reazioni con una certa tecnica o manovra","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"2e4082331253df87","lang":"it","gloss":"rendere sobrio, libero dall'intossicazione.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"16f13b48dacea394","lang":"it","gloss":"grasso di balena o di altri mammiferi marini.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4cb68c4ec30a092c","lang":"it","gloss":"scommettere, speculare.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"7cf74f26b238bf4c","lang":"it","gloss":"Un piccolo pesce eteostomoide, Etheostoma stigmaeum, comune negli Stati Uniti orientali.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"9748a5af530a1298","lang":"it","gloss":"appropriarsi senza permesso","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"c1511e8f19751ea9","lang":"it","gloss":"annettere un territorio","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"36f6ae8a6b2a3941","lang":"it","gloss":"passi o brani belli di poesia","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"7f13b19e87040ea9","lang":"it","gloss":"trattamento di bellezza; cosmetica","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d1e18df736e071d0","lang":"it","gloss":"lo stile o il gusto prevalente; la moda; moda","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d5619757ce010429","lang":"it","gloss":"causare il ritorno indietro; rotolare o respingere o ricacciare indietro; mettere in fuga","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d8116e2c89d01bf9","lang":"it","gloss":"sinonimo di comporre (disporre i caratteri in un compositoio per la stampa; comporre)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d97e2ab596428cb1","lang":"it","gloss":"fornire il denaro o altro supporto di cui qualcuno ha bisogno per un compito o attività importante","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e7bb49e2c1ab051c","lang":"it","gloss":"alzarsi in una parte di un corpo d'acqua, specialmente uno poco profondo, a causa di un'onda di tempesta causata da vento persistente","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"bc2282bb58abc2dd","lang":"it","gloss":"un club sociale per studenti universitari maschi del primo ciclo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"cdd279cdbc6b6708","lang":"it","gloss":"stabilire o stabilirsi in una posizione stabile:; diventare stazionario o fisso; fermarsi.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"27230a39538866d1","lang":"it","gloss":"MST","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"wrong meaning","better":"malattia trasmessa sessualmente"}
+{"key":"b81597e0545c5570","lang":"it","gloss":"risveglio","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"37ed3f681600f6c6","lang":"it","gloss":"dove","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"76f0aaaefcd607a6","lang":"it","gloss":"un breve periodo di sonno; specialmente forty winks.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"1061482b68397add","lang":"it","gloss":"Un monouso giornaliero","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"50b351aa7de852d3","lang":"it","gloss":"un compagno che è un uomo nero","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"7d97f2c0c2b24f48","lang":"it","gloss":"uccello di Pyrrhocorax","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3f855922d68b7da7","lang":"it","gloss":"prodotto per capelli costituito da un olio profumato o un unguento profumato","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d51681855cc7f761","lang":"it","gloss":"dare la risposta corretta o la soluzione corretta a","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6d0a1447bcfb7e43","lang":"it","gloss":"calcio nel calcio","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"added","reason":"added unnecessary phrase","better":"calcio"}
+{"key":"cf9490ebd7deb463","lang":"it","gloss":"realtà","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b2ef5bd1653c8f19","lang":"it","gloss":"una delle doghe di una botte smontata o di un barile smontato","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"2e2d28b44e229558","lang":"it","gloss":"estrarre denaro, lavoro, ecc. da, mediante esazione o oppressione","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"7a987c1c8cdb93d6","lang":"it","gloss":"migliorare l'incasso di una membrana usando una scopa o una spatola di gomma per spianarla e assicurare il contatto con l'adesivo sottostante","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"a890c2dd220a9c66","lang":"it","gloss":"vert, nel blasonare mediante pietre preziose.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"16acf7b938de0b68","lang":"it","gloss":"(relativo) cui, chi, ciò che","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"615913aaafec424b","lang":"it","gloss":"scaldacqua con accumulo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"652d78a4ca4f91aa","lang":"it","gloss":"minuscolo pezzo di pane","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"fa3ff7b312532a99","lang":"it","gloss":"loquace, chiacchierino","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1d858a9d56b619e7","lang":"it","gloss":"Sinonimo di saddle oxford o saddle shoe (\"una scarpa, simile a una oxford, che ha una sella (senso 11.1)\").","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5de52c86440c28f9","lang":"it","gloss":"rapida e frenetica e intensa raffica di un gran numero di proiettili o altri oggetti","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"added","reason":"Added word 'frenetica' not in gloss","better":"rapida e intensa raffica di un gran numero di proiettili o altri oggetti"}
+{"key":"d4d35f7097e9744c","lang":"it","gloss":"tirare ripetutamente la mou per ottenere la consistenza elastica desiderata","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing noun, wrong word","better":"tirare ripetutamente il taffy per ottenere la consistenza elastica desiderata"}
+{"key":"0932073e7859f07c","lang":"it","gloss":"prendere alla leggera (qualcuno)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"888d5de8005ab89d","lang":"it","gloss":"Prima di (l'ora); alle (l'ora).","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c34a277d38aa3171","lang":"it","gloss":"avente il colore profondo leggermente giallastro dell'oro","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"7d9d9a0af6b09765","lang":"it","gloss":"qualsiasi cosa su cui si cavalca","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"833f69f103dba7e7","lang":"it","gloss":"supposizione","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"412b33e6cac355e9","lang":"it","gloss":"la gittata di un proiettile o altro oggetto lanciato; quindi, l'angolo di inclinazione di un'arma per ottenere la massima gittata","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6c2199c8aed42632","lang":"it","gloss":"compensare (per qualcosa di buono) dopo che (qualcosa di brutto) è successo.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"added wrong verb, meaning changed","better":"fare (qualcosa di buono) dopo che (qualcosa di brutto) è successo."}
+{"key":"58a96b0cb3935795","lang":"it","gloss":"progettare, conferire una nuova forma ecc.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9428d93dac62fb11","lang":"it","gloss":"singolare, unico, senza eguali, ineguagliato, impareggiabile, senza pari, incomparabile, senza confronto","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"4a7f5a1a431be905","lang":"it","gloss":"attività che distrae, diverte o stimola","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"49777c9967da3cd8","lang":"it","gloss":"Un arco che collega un arco rampante alla struttura che sostiene.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"74ab6359ed4d74e1","lang":"it","gloss":"correre con la palla, nel calcio","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5be88b9f896c7b2a","lang":"it","gloss":"usato principalmente come indicazione o descrizione in musica per indicare che il pezzo o segmento citato deve essere suonato ad alto volume","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"67b847cf7fd08365","lang":"it","gloss":"di grande intensità","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b06268351a1404fc","lang":"it","gloss":"non sottile o riservato, sfacciato","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f5a9a325dbb5212a","lang":"it","gloss":"sgargiante, vistoso, appariscente, pacchiano","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"410e92ca598c9263","lang":"it","gloss":"abbassare","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"45c2f8499870cbe2","lang":"it","gloss":"ridurre (qualcosa) in valore, quantità, ecc.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"47a8a528e0749cc8","lang":"it","gloss":"umiliarsi; fare qualcosa che si considera al di sotto della propria dignità","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"529b8e1d5f3cee9c","lang":"it","gloss":"ridurre le operazioni a singole istruzioni macchina, come parte della compilazione di un programma","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5fa36d84939637fb","lang":"it","gloss":"diminuire in valore, quantità, ecc.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"61c334e6860e6613","lang":"it","gloss":"situato su un terreno più basso, più vicino a una costa, o più a sud","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1c5d83fe7b822f1d","lang":"it","gloss":"Sviluppare o far valere un diritto; avanzare una pretesa (per prescrizione).","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"3d3945120b749252","lang":"it","gloss":"Diventare invalido o inapplicabile per prescrizione, decadere.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1822b734b4a48465","lang":"it","gloss":"Predicare (come un testimone di Geova).","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4de8be6c92b76bad","lang":"it","gloss":"Diffondere (un messaggio) pubblicamente tramite un newsgroup, forum, blog, ecc.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"caded4d348657ff9","lang":"it","gloss":"luogo presso un capolinea dove treni o tram possono girare e tornare indietro senza dover fare retromarcia; anello di ritorno, anello di inversione","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing list of alternative names","better":"luogo presso un capolinea dove treni o tram possono girare e tornare indietro senza dover fare retromarcia; anello a palloncino, anello di svolta, o anello di inversione"}
+{"key":"d8a7cf67ca84d4c0","lang":"it","gloss":"circuito completo per una corrente elettrica","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"de38c2a2a084a7a5","lang":"it","gloss":"regione flessibile nella struttura secondaria di una proteina","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"ebf119e6e1b0bc4f","lang":"it","gloss":"traiettoria curva della palla lanciata da un lanciatore a effetto","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"f3daf785c21cfeda","lang":"it","gloss":"striscia senza fine di nastro o pellicola che permette una ripetizione continua","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"132a5f235018d3af","lang":"it","gloss":"suddividere","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing object and grouping detail","better":"suddividere gli elementi in gruppi o lotti"}
+{"key":"2f2222f722017889","lang":"it","gloss":"assegnazione; lotteria","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"59b9f0102f477b2e","lang":"it","gloss":"la parte, o il destino, che tocca a qualcuno, come per caso, o senza pianificazione","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"6adf35f6ea3f6906","lang":"it","gloss":"una porzione separata e appropriata; un insieme quantizzato e suddiviso che costituisce un tutto","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"85a81e73273d4709","lang":"it","gloss":"antica unità di peso usata in molti paesi europei dal Medioevo, spesso definita come 1/30 o 1/32 di una libbra (locale)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"8975e06afe149bcc","lang":"it","gloss":"uno o più articoli messi all'asta o venduti come unità, separati da altri articoli","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"b15cc48fe50c2a31","lang":"it","gloss":"un premio in una lotteria","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"bc8f70b03ba00446","lang":"it","gloss":"qualsiasi cosa (come un dado, un sassolino, una pallina o un pezzetto di carta) usata per determinare una questione per caso, o senza scelta o volontà umana","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e721370ba7294d5c","lang":"it","gloss":"tutti i membri di un insieme; tutto","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"107613c8dff018ca","lang":"it","gloss":"rumoroso","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"90dca51afc369e10","lang":"it","gloss":"Una copia identica.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"982ade8dd88846b6","lang":"it","gloss":"Il gioco dello Scrabble duplicato.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"meaning shift","better":"Il gioco di Scrabble duplicate."}
+{"key":"bd18d4f7246604c3","lang":"it","gloss":"Identico.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c3c87ec46c4fccbe","lang":"it","gloss":"Un campione biologico che è stato raccolto insieme a un altro campione e rappresenta la stessa specie.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"dad9ba9a1a8a28c3","lang":"it","gloss":"In cui le mani di carte, tessere, ecc. vengono conservate tra i round per essere giocate di nuovo da altri giocatori.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0ba44de5a1eb0254","lang":"it","gloss":"Dare ulteriori dettagli o spiegazioni.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1e6fd0c0a9dfa091","lang":"it","gloss":"Appariscente o elaborato.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"wrong nuance","better":"Sfarzoso o elegante."}
+{"key":"e2354ca8af55250c","lang":"it","gloss":"Espandere/approfondire nei dettagli.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0769b6d9ba97f631","lang":"it","gloss":"detective","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect meaning","better":"il gomito"}
+{"key":"0969fb5c8acdcdb3","lang":"it","gloss":"due incroci vicini di una corda","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0e242235e918829c","lang":"it","gloss":"parte di un campo da basket situata all'intersezione tra la linea del tiro libero e l'area del tiro libero","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"108cbe519a6ee756","lang":"it","gloss":"spingere con il gomito","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7935901cf2230373","lang":"it","gloss":"colpire con il gomito","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9006a04459e9ba2b","lang":"it","gloss":"un colpo con il gomito","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9b4233d3dabf0b53","lang":"it","gloss":"dare una gomitata, spintonare o spingere","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"b5576888624ab6e8","lang":"it","gloss":"fase intermedia dello sviluppo sociale","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d2070d908b080397","lang":"it","gloss":"una qualsiasi delle varie teorie economiche e politiche che sostengono la proprietà collettiva o governativa e l'amministrazione dei mezzi di produzione e distribuzione dei beni","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1806078b2bd31cd9","lang":"it","gloss":"pronunciare una parola o un'espressione per riferirsi all'espressione stessa, al contrario del suo solito referente","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"dac39b11796a2a9b","lang":"it","gloss":"un feed di social media, un elenco di risposte o post che menzionano una persona","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"05c143d0f93d9ab6","lang":"it","gloss":"cadavere imbalsamato","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"110ab45209f9da90","lang":"it","gloss":"un tipo di cera usata nell'innesto","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1d2d710efae21ef5","lang":"it","gloss":"un pigmento marrone originariamente preparato dai resti macinati di mummie egiziane animali o umane mescolati con bitume, ecc.","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"incorrect adjective","better":"un pigmento marrone originariamente preparato dai resti macinati di mummie egiziane animali o umani mescolati con bitume, ecc."}
+{"key":"229f561cc16b09e5","lang":"it","gloss":"termine infantile per madre","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5abbdb224c3520be","lang":"it","gloss":"una sostanza usata in medicina, preparata da carne mummificata","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"65de94d1cc871cf1","lang":"it","gloss":"qualsiasi corpo umano o animale non umano conservato naturalmente","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"9349dc2a9c29ad81","lang":"it","gloss":"una polpa","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"cf4b632b29b69682","lang":"it","gloss":"un cadavere umano imbalsamato rianimato, come personaggio tipico nei film horror","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"33b9b58e3d2e12af","lang":"it","gloss":"di un sistema informatico: andare in crash","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"3bb625f84b24b670","lang":"it","gloss":"provare panico","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"60b2939a932ef7f2","lang":"it","gloss":"un artista, un'esibizione o uno spettacolo molto divertente; una cosa esilarante","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"c8ef6d09545f5ad6","lang":"it","gloss":"bastare","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d3b5367945bbd9a8","lang":"it","gloss":"rendere (una frase) vera quando la frase è interpretata nel proprio universo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"fb5ec62297f4c735","lang":"it","gloss":"pagare nella misura di quanto richiesto o dovuto","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c9c15cbf7c13f045","lang":"it","gloss":"degli uccelli, emettere vocalizzazioni che somigliano al rimprovero umano","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f5aba725fb54276a","lang":"it","gloss":"nativo o abitante della Bretagna","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"4e84c617f21a204d","lang":"it","gloss":"Un cognome di origine spagnola.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"a2cd0e8b77d40de8","lang":"it","gloss":"di o relativo alla Catalogna","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d2c2ed51c1b436eb","lang":"it","gloss":"lingua della Catalogna","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f87e300af7587375","lang":"it","gloss":"persona della Catalogna","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"17bb70356b308846","lang":"it","gloss":"Della chiesa cristiana occidentale, come differenziata ad esempio dalla chiesa ortodossa.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"629705ed8c7bee3c","lang":"it","gloss":"membro della chiesa cattolica","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7601e5f34a9071e3","lang":"it","gloss":"della chiesa cattolica romana","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7f54f9f90fcb92b4","lang":"it","gloss":"cognome","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"cae147d3f560830b","lang":"it","gloss":"Il termine \"cattolico\"","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ccf10fbb76815cfd","lang":"it","gloss":"della chiesa cristiana occidentale, come differenziata dalla chiesa ortodossa","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"eb2cc8eb3e883642","lang":"it","gloss":"Un membro di una chiesa cattolica (cristiana occidentale).","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f3943a42c1bc2cb9","lang":"it","gloss":"membro di una chiesa cattolica","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"missing","reason":"missing western Christian","better":"membro di una chiesa cattolica (cristiana occidentale)"}
+{"key":"0f64e7785d5caee2","lang":"it","gloss":"di o relativo alla Croazia","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"7ef70d012102f954","lang":"it","gloss":"persona della Croazia","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b24c5edcc9394460","lang":"it","gloss":"una particolare estensione dell'idea di incollaggio.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"df1367bd5340b90f","lang":"it","gloss":"un passaggio in pendenza o un pendio.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"ee78776892bc175a","lang":"it","gloss":"istanza di discesa","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"37643bb513d3803b","lang":"it","gloss":"qualsiasi porzione più piccola di un corpo principale impiegata separatamente.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"804f2785fb67bd80","lang":"it","gloss":"un'unità permanente organizzata per compiti speciali.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b2331c09864aefcd","lang":"it","gloss":"l'unità così inviata.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f68bb44c5c440a6f","lang":"it","gloss":"lo stato di essere distaccato o disconnesso; isolamento.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"0c1e3e7802f92b5e","lang":"it","gloss":"ruolo in una relazione BDSM","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"104325457d531dd5","lang":"it","gloss":"dominante, governante","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"392d007c509fd1b3","lang":"it","gloss":"che designa il follicolo che sopravviverà all'atresia e permetterà l'ovulazione.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"52c9814a9b31ee5d","lang":"it","gloss":"Pubblicare un mezzo (es. pubblicazione).","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"7aacfd30fa906b96","lang":"it","gloss":"Pubblicare l'opera di (un autore).","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"a7165c20e98cc4c4","lang":"it","gloss":"Essere reso disponibile in una pubblicazione stampata o altro mezzo.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"930afc875805d2bd","lang":"it","gloss":"una collisione a bassa velocità a mezz'aria tra gli involucri di due mongolfiere, che generalmente non causa danni o lesioni","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"a7867da75ffb9fea","lang":"it","gloss":"trattare con affetto","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"d52290be2b5f5835","lang":"it","gloss":"un tipo di caramella al cioccolato ripiena, modellata come se qualcuno avesse baciato la parte superiore. Vedi Hershey's Kisses","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"267f0e7265894f41","lang":"it","gloss":"scivolamento di una massa di terra lungo una scogliera o un pendio","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"987b4a2a92cf9708","lang":"it","gloss":"disastro naturale","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"e61be035ec45752d","lang":"it","gloss":"una vittoria elettorale schiacciante","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"1787e32366242db0","lang":"it","gloss":"apparire molto grande o occupare una posizione dominante","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"28a37a0d4c4fe516","lang":"it","gloss":"un utensile; uno strumento; un'arma; (di solito in un composto) un articolo in generale.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"a795b2fe4a02a102","lang":"it","gloss":"elevarsi ed essere eminente; essere elevato o nobilitato, in senso morale.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"cc8bfc371c384ae4","lang":"it","gloss":"apparire in modo indistinto, spesso in modo minaccioso","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"edda438b86b16051","lang":"it","gloss":"la parte di un remo che si trova tra l'impugnatura e la pala; il fusto.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"5778a73e6a3778e8","lang":"it","gloss":"di una parte del corpo, preferita e usata con maggiore destrezza dell'altra, come la mano destra di una persona destrorsa o la mano sinistra di una mancina.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9391322d3aabb68a","lang":"it","gloss":"essere il dominante","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0257567d8fc77a0d","lang":"it","gloss":"punto di incertezza, interrogativo, dubbio","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"04e467b8db1f8704","lang":"it","gloss":"riempire di paura; spaventare.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"47c4f416b4e13d74","lang":"it","gloss":"difficile o impossibile da rompere","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d165c35713c311b8","lang":"it","gloss":"cedere","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing","reason":"missing context","better":"cedere a un altro, come quando si è sconfitti"}
+{"key":"d8ab027e4c8d5725","lang":"it","gloss":"abbassare","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"daf2be5dea65aae4","lang":"it","gloss":"sottoporre","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"68a4151f4dad7023","lang":"it","gloss":"sottotitolo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6c3e6a45a501499c","lang":"it","gloss":"sottotitolo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"bb1f821505537c69","lang":"it","gloss":"sottotitolare","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"87d09a4405cca0eb","lang":"it","gloss":"sufficienza","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"27c402c815231ad6","lang":"it","gloss":"zolfo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"351725be268f678d","lang":"it","gloss":"sulfureo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"365b7d19a14e68a4","lang":"it","gloss":"solforare","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"ddb2816e64820db1","lang":"it","gloss":"zolfo","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"missing","reason":"missing symbolic context","better":"zolfo, l'elemento simbolicamente associato al fuoco infernale o alla dannazione, o in alchimia, il principio ardente presente in tutte le cose."}
+{"key":"7c5075c89b1439bc","lang":"it","gloss":"sostituire temporaneamente","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"9dbc3f18ddebd9cb","lang":"it","gloss":"superare","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"e57f0533cd5ba3a5","lang":"it","gloss":"Fragranza; esalazione; odore; profumo.","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"misspelled Fragranza","better":"Fragranza; esalazione; odore; profumo."}
+{"key":"ac0f7da0f99ca80d","lang":"it","gloss":"L'ambiente e il contesto in cui viene trovato un manufatto e che possono fornire indizi importanti sulla funzione e/o sul significato culturale del manufatto.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"de5b264c39f2171f","lang":"it","gloss":"I dati (contenuti dei registri, valore del contatore di programma, ecc.) necessari per passare a un altro thread di esecuzione.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f84ccbc3c77a6877","lang":"it","gloss":"La trama o polpa di un fungo.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"fbc952c663fa6c7c","lang":"it","gloss":"Per una formula: un insieme finito di variabili, che contiene tutte le variabili libere nella formula data.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"13aeac71149d02b1","lang":"it","gloss":"Rubare, sottrarre segretamente.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"3b8cb93c029eaf05","lang":"it","gloss":"Trasferire diritti legali.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d49a58fee9c5190c","lang":"it","gloss":"inviare (qualcosa) tramite email","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"da3cf34859a67ccb","lang":"it","gloss":"inviare un'email o delle email","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"188a9a7f592dfa63","lang":"it","gloss":"forma ordinale del numero 5 — vedi anche 5th","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"35d59cfcc19c6bed","lang":"it","gloss":"la quinta marcia di una trasmissione","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5603f85c7a1875ce","lang":"it","gloss":"una delle cinque parti uguali di un intero","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5729aa37638b6dfa","lang":"it","gloss":"una quantità di liquore pari a un quinto di un gallone americano, o, più comunemente, 750 millilitri (cioè, tre quarti di litro)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"a063fb95080d5815","lang":"it","gloss":"la persona o la cosa nella quinta posizione","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e05df48236b2478b","lang":"it","gloss":"la quinta voce in una melodia polifonica","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e774a5ff798cf40d","lang":"it","gloss":"persona o cosa nella quinta posizione","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6716cc8702139354","lang":"it","gloss":"accoppiata","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect meaning","better":"esatta"}
+{"key":"a3d6235eda9b6d7b","lang":"it","gloss":"previsione del decorso futuro o dell'esito di una malattia o disturbo basata sulle attuali conoscenze mediche","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c48e03eac48fad33","lang":"it","gloss":"stima della condizione futura","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"734fe1b5d1c436e9","lang":"it","gloss":"provare panico, o paura o spavento travolgente; andare fuori di testa, perdere la testa","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c3214872967c165b","lang":"it","gloss":"divertire, intrattenere o impressionare molto (un pubblico che guarda un'esibizione o uno spettacolo)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"b95ad7317cbc9b68","lang":"it","gloss":"movimento in avanti. (Contrasta con il movimento all'indietro)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1cea39d924ab7aea","lang":"it","gloss":"rinunciare a qualcosa o cedere","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e15db61594b91f55","lang":"it","gloss":"uno qualsiasi dei giocatori difensivi che sono posizionati più lontano dalla linea di scrimmage e la cui responsabilità è difendere contro i passaggi oltre ad essere i difensori di ultima istanza","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"21e3a7d64a45c1ed","lang":"it","gloss":"un grande attizzatoio","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"88f42877b0954d02","lang":"it","gloss":"piccolo grill","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"91d5f4064cb88bf4","lang":"it","gloss":"materiale solidificato nel focolare di un forno","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c31c238cdb7b429f","lang":"it","gloss":"stufa portatile usata per riscaldare o asciugare edifici in costruzione","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e0b1ea8b225edfa6","lang":"it","gloss":"geomide (Geomys pinetis ecc.)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e5b7de08902eb118","lang":"it","gloss":"utensile di metallo","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f8dca5b87c39b371","lang":"it","gloss":"mangiafuoco (artista che finge di ingoiare il fuoco)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0390759ed7728fee","lang":"it","gloss":"soddisfare","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1aa7970e18d514d0","lang":"it","gloss":"rispondere o saldare (una pretesa, un debito, una richiesta legale, ecc.); dare un risarcimento per","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7fbc5f90beef5ee5","lang":"it","gloss":"convincere accertando; liberare dal dubbio","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9e4f8509aae5323f","lang":"it","gloss":"Avere rapporti sessuali.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"a7964591344bdcb0","lang":"it","gloss":"Seguito principalmente da 'at': mostrare un leggero interesse per qualcosa, come un'opportunità commerciale o una proposta.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"c5bd40ee59df0cd2","lang":"it","gloss":"ostacolare il calcio di un pallone","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"e29afaf9041fd799","lang":"it","gloss":"bruciare molto lentamente per mancanza d'aria; covare sotto la cenere","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"e438520b016fd6b7","lang":"it","gloss":"ostacolare il calcio di un pallone, impedendogli di andare lontano. Quando un giocatore calcia la palla, un avversario abbastanza vicino allunga le mani e le braccia sopra di essa, in modo che la palla colpisca le sue mani dopo aver lasciato lo scarpino del calciatore, rotolando via","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"edfa16e9d8e293a8","lang":"it","gloss":"imbrattare o spalmare","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"1cff94d68a0ba1f7","lang":"it","gloss":"il prolungamento anteriore della testa di un gasteropode; un rostro","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"e429034a5525e3e8","lang":"it","gloss":"tabacco; sigarette","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"eb596804103ea15f","lang":"it","gloss":"il termine di un ghiacciaio","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"ede15b8a3030c10c","lang":"it","gloss":"un informatore della polizia","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"fa428ff374f4a8ab","lang":"it","gloss":"la parte anteriore della prua di una nave o barca","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"fb1f507ec00fd459","lang":"it","gloss":"l'ugello di un tubo, manichetta, ecc.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"7488ea01e4dec1b2","lang":"it","gloss":"gruppo di filosofie politiche socialiste","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"7d65b0ce20a3a636","lang":"it","gloss":"sistema di governo in cui i mezzi di produzione sono socialmente posseduti","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"ac6828abe8b4902f","lang":"it","gloss":"qualsiasi ideologia di sinistra, regolamento governativo o politica che promuova lo stato sociale, la nazionalizzazione, ecc.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"44752b4a990e40dd","lang":"it","gloss":"Trasportare o portare (qualcuno) da un luogo a un altro.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"fa3d0a593f8844fe","lang":"it","gloss":"Gestire con riservatezza; eseguire.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"4af816ba76edc729","lang":"it","gloss":"Fuori controllo.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"821d5af6dcac562d","lang":"it","gloss":"Molto inaspettato; sorprendentemente folle.","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74","problem":"other","reason":"Added extra words 'folle' not in gloss.","better":"Molto inaspettato; sorprendentemente"}
+{"key":"b5f1040e3db8fb0a","lang":"it","gloss":"Malaticcio, fragile; malato.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"d537cb1a57db3e9d","lang":"it","gloss":"Molto eccitato.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"e3285296231a8e93","lang":"it","gloss":"Difettoso o danneggiato; non solido, soggetto a rompersi; fatiscente.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"950ca2ee9153073f","lang":"it","gloss":"Una tavola o un tavolo usato per esporre apertamente argenteria e altre stoviglie; una credenza; un buffet.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"b465bca848002960","lang":"it","gloss":"Oggetti esposti su una credenza; stoviglie, in particolare argenteria di valore.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"d17980584c589895","lang":"it","gloss":"Oggetti conservati in una credenza; in particolare cibo.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"ed0b628d9a67d388","lang":"it","gloss":"Un armadio per riporre i cappotti.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"75ba3082f924eeb6","lang":"it","gloss":"Qualsiasi uomo, tizio.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"073a7a4fbd8d7739","lang":"it","gloss":"inviare un'email a","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74","problem":"other","reason":"Missing 'or' and plural 'emails', translation incomplete.","better":"inviare un'email o email a"}
+{"key":"07a36b48250caefd","lang":"it","gloss":"inviare un'email","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74","problem":"other","reason":"Missing 'to' preposition.","better":"inviare un'email a"}
+{"key":"ca045a2a949dd3c8","lang":"it","gloss":"la quantità di messaggi inviati tramite un sistema di posta elettronica","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"f9713dcba9a7c01c","lang":"it","gloss":"(cavallo) fermarsi, rifiutarsi di procedere","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"4c040c0ead2983f8","lang":"it","gloss":"Guarire; rimediare; curare; riparare.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"4e6c0e9ce81cfba2","lang":"it","gloss":"salvare","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"b967f59847001716","lang":"it","gloss":"Un piedistallo rotondo su cui i mercanti un tempo svolgevano i loro affari, come i quattro chiodi fuori dalla Borsa di Bristol.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"011489e2edd42d06","lang":"it","gloss":"Rubare (qualcosa); sgraffignare.","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74","problem":"other","reason":"missing pilfer, added unrelated word","better":"Rubare (qualcosa); rubare"}
+{"key":"0d1906879cb74ca7","lang":"it","gloss":"Fare (un buco in qualcosa) attraverso piccoli morsi.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"24507921766df480","lang":"it","gloss":"Agitare o giocare con (qualcosa), specialmente con le dita o le mani.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"2f6197b130f5078e","lang":"it","gloss":"Una quantità di cibo che viene o può essere presa in bocca attraverso un piccolo morso; un piccolo boccone.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"3b1e0e1ff547a098","lang":"it","gloss":"Mordicchiare leggermente, specialmente in modo affettuoso o giocoso.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"3e56dc40f2fbcdf7","lang":"it","gloss":"Unità di memoria uguale a mezzo byte, o principalmente quattro bit.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"4e3a2bfb1a67b929","lang":"it","gloss":"Seguito principalmente da 'at': fare lamentele insignificanti; brontolare, cavillare, trovare difetti.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"6161b277acb3abc3","lang":"it","gloss":"Agitare o giocare, specialmente con le dita o le mani.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"6bcd3336bd977ada","lang":"it","gloss":"Sinonimo di 'tramline' (di un veicolo: tendere a seguire i contorni del terreno con le sue ruote).","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"98c7f43fb8bd35d6","lang":"it","gloss":"Una leggera dimostrazione di interesse per qualcosa, come un'opportunità commerciale o una proposta.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"9a1fb96c29010964","lang":"it","gloss":"Seguito da 'at': di un battitore: fare un tentativo indeciso di colpire una palla lanciata fuori dal wicket.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"0b4b1eba436c2bb3","lang":"it","gloss":"lo stato di essere arrabbiato.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"152e80ac9c829c82","lang":"it","gloss":"che si muove o che si muovono","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"82472cebe8b8a01e","lang":"it","gloss":"spostamento verso un altro luogo","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"308c0551f597007a","lang":"it","gloss":"Un multidigrafo, specialmente nel contesto della teoria della rappresentazione.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"3cbae3793b522ed4","lang":"it","gloss":"Il nome collettivo per i cobra.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"720b0a0217d82138","lang":"it","gloss":"contenitore di frecce","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"7dcd69a8a334c4ec","lang":"it","gloss":"Una vulva.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"a3493f4a02e81741","lang":"it","gloss":"Un luogo di stoccaggio pronto per strumenti o armi figurate.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"19139d2a90edc662","lang":"it","gloss":"Trattenere (qualcosa) da (qualcuno); non darglielo o impedirgli di averlo.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"2af8499fa3b3a9d5","lang":"it","gloss":"Disconoscere.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"77a0a2c507f3a7f6","lang":"it","gloss":"Rifiutare (una richiesta o una domanda).","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"8f6f30d898e227f4","lang":"it","gloss":"Arretrare, o far arretrare (come il centro, un'ala o un fianco), fuori dal regolare allineamento quando le truppe stanno per ingaggiare il nemico.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"0e60b3c025d4b948","lang":"it","gloss":"Essere sgradevole a.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"79eaf5190545d463","lang":"it","gloss":"tentare di contrastare azioni o effetti di","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"96e0ded41fb1d9d2","lang":"it","gloss":"strato di patterning nella fabbricazione di semiconduttori","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"d7c7f5ab"}
+{"key":"c96de6db3e6758ce","lang":"it","gloss":"targa (scudo ovale o rettangolare usato in epoca medievale)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e7a40edcb3e81905","lang":"it","gloss":"superlativo dell'aggettivo buono","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"31650f506ad3e3b2","lang":"it","gloss":"chi recita","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f3943a42c1bc2cb9","lang":"it","gloss":"membro di una chiesa cattolica","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ddb2816e64820db1","lang":"it","gloss":"zolfo","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing","reason":"incomplete gloss","better":"zolfo, l'elemento associato simbolicamente all'inferno o alla dannazione, o in alchimia al principio di fuoco presente in tutte le cose"}
+{"key":"d165c35713c311b8","lang":"it","gloss":"cedere a un altro, come quando si è sconfitti","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"caded4d348657ff9","lang":"it","gloss":"luogo presso un capolinea dove treni o tram possono girare e tornare indietro senza dover fare retromarcia; anello a palloncino, anello di svolta, o anello di inversione","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"132a5f235018d3af","lang":"it","gloss":"suddividere gli elementi in gruppi o lotti","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6d0a1447bcfb7e43","lang":"it","gloss":"calcio","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing specific type of kick (cross).","better":"cross"}
+{"key":"ddb2816e64820db1","lang":"it","gloss":"zolfo, l'elemento associato simbolicamente all'inferno o alla dannazione, o in alchimia al principio di fuoco presente in tutte le cose","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing 'fire' in 'hellfire'","better":"zolfo, l'elemento associato simbolicamente all'incendio infernale o alla dannazione, o in alchimia al principio di fuoco presente in tutte le cose"}
+{"key":"ddb2816e64820db1","lang":"it","gloss":"zolfo, l'elemento associato simbolicamente all'incendio infernale o alla dannazione, o in alchimia al principio di fuoco presente in tutte le cose","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"2fc7291eb898cded","lang":"it","gloss":"voto vinto con una maggioranza ampia o schiacciante","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"809d07d33c3a4089","lang":"it","gloss":"atto o processo di acquisizione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"9307617558a07189","lang":"it","gloss":"L'essere una di dieci parti uguali di un tutto.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"26ccd59647756b88","lang":"it","gloss":"esistente al di fuori del mondo naturale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ada629ce9801e543","lang":"it","gloss":"un rivestimento protettivo aggiuntivo (come di pittura o vernice)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"edfc24150797f53d","lang":"it","gloss":"nome verbale di اِكْتَسَبَ (iktasaba) (forma VIII)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c4b6519b69027545","lang":"it","gloss":"L'intervallo tra un qualsiasi tono e il tono rappresentato sul decimo grado del pentagramma sopra di esso, come tra il primo grado della scala e il terzo dell'ottava sopra; l'ottava della terza.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"762404df987d5e7d","lang":"it","gloss":"di o relativo a un comportamento che devia dalle norme","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"03e50b195e777437","lang":"it","gloss":"pensione che offre la prima colazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e4b13ec88d0affd2","lang":"it","gloss":"Shambhala, una terra occultata dove si crede che i drusi particolarmente pii dimorino nella loro vita nell'oltretomba","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c68977997ed07d11","lang":"it","gloss":"forma ordinale di dieci — vedi anche 10th","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b12d057f3371d239","lang":"it","gloss":"persona che devia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ac1add21aaf34b16","lang":"it","gloss":"imbarco","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"46d1b1cd2f206d58","lang":"it","gloss":"nome verbale di اِنْقَلَبَ (inqalaba) (forma VII)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"87f9e2c17e58a695","lang":"it","gloss":"Sinonimo di copywork.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"267e8b1d4f352ebd","lang":"it","gloss":"specialmente in informatica: piccola immagine","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5183c7aa71df96a1","lang":"it","gloss":"pezzo di metallo punzonato usato come moneta","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"65fb5274accc0dfd","lang":"it","gloss":"pulsioni o desideri sessuali","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e3718406373c288c","lang":"it","gloss":"Capelli umani o artificiali indossati per modificare il proprio aspetto, sia per integrare che per coprire i capelli naturali.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c4cca581f8d40ba2","lang":"it","gloss":"foga; intensità di desiderio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"8ee6ff0710b9acfa","lang":"it","gloss":"simile a un abisso in profondità; così profondo da essere immisurabile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7650baf13a853f71","lang":"it","gloss":"termine arcaico per rapporto sessuale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f6991ac921dd5e26","lang":"it","gloss":"filare un bozzolo o una ragnatela","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"951d7623a6fc4d2d","lang":"it","gloss":"linea che segna la fine di una gara","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0b4ea9ff69aa4c6c","lang":"it","gloss":"parte di un missile, proiettile, siluro, razzo o altra munizione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ca95953e4054108a","lang":"it","gloss":"avere l'attenzione risvegliata verso, riflettere, capire, registrare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4d4f9fa37d585a0e","lang":"it","gloss":"fornitura governativa di assistenza economica a persone bisognose","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"72656e82727b8c50","lang":"it","gloss":"(diritto) interesse futuro quanto a possesso o godimento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7173783c9baffd67","lang":"it","gloss":"desideroso di acquisire conoscenza","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"807cb9124dbfbb9b","lang":"it","gloss":"un nome proprio di persona femminile, Bushra, Bouchra e Bochra","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"054d6504551948f2","lang":"it","gloss":"aprire la bocca e fare un respiro profondo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6ce6e65f68a57956","lang":"it","gloss":"tenere entro limiti e controllare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"70601fb7ccf9c2a0","lang":"it","gloss":"Hibiscus cannabinus","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"74376d5badd59b51","lang":"it","gloss":"fiasca di cuoio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2def9f0362adcd25","lang":"it","gloss":"Dire sbadigliando.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f57c8ee3fa416945","lang":"it","gloss":"rendere asservito, assoggettare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f9da132afd707a4f","lang":"it","gloss":"finimento per la testa di un animale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"793d96b91f5e6885","lang":"it","gloss":"nome verbale di بَلَّ (balla) (forma I)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"337966a737afb019","lang":"it","gloss":"Essere bramoso; desiderare di inghiottire qualsiasi cosa; esprimere desiderio sbadigliando.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f0a280132982a938","lang":"it","gloss":"una tessera o faccia avente un solo punto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f4b11466011de699","lang":"it","gloss":"lo svantaggio o le conseguenze dolorose di un'azione o condizione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"bc4eab2c6f6d150e","lang":"it","gloss":"la condizione di contenere o essere coperti da un liquido (specialmente acqua)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7cbf14006feb462e","lang":"it","gloss":"Un evento particolarmente noioso.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"1e78457a6c75935f","lang":"it","gloss":"assonnato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"65de6e5e3d501521","lang":"it","gloss":"che causa calore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d4f5f947fe4c2b51","lang":"it","gloss":"formazione di pus","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e5d8a0148c7fa0ec","lang":"it","gloss":"Un barangay di Imelda, Zamboanga Sibugay, Filippine.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"49a9f0ae2dab932d","lang":"it","gloss":"gergo: una giovane donna attraente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a91ab5432759c37e","lang":"it","gloss":"capo","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"capo means head, not big","better":"grande"}
+{"key":"fb5df2805aaad329","lang":"it","gloss":"nome verbale di تَقَيَّحَ (taqayyaḥa) (forma V)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f1390d88fdabe191","lang":"it","gloss":"biblico: nome dato a Giacobbe","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"1bcd4c120d1e0c2f","lang":"it","gloss":"colui che riceve","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d1d135354af456cb","lang":"it","gloss":"custode","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"custode means guardian","better":"pastore"}
+{"key":"d8fb7aeb5e55cd78","lang":"it","gloss":"nome verbale di مَرَّنَ (marrana, \"esercitare\") (forma II)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"360a630dec442ba3","lang":"it","gloss":"lingua coreana","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"82c4008e2101b399","lang":"it","gloss":"titolare attuale di una carica o di un titolo; titolare di un beneficio ecclesiastico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"00bf8babcff9b86e","lang":"it","gloss":"composto da un denso grappolo di unità separate come carpelli, floretti o drupeole","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0d868475984e4d69","lang":"it","gloss":"nome verbale di هَدَّدَ (haddada) (forma II)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5137381c2a0ca4be","lang":"it","gloss":"Della o relativo alla lingua coreana.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4742f5e74709fa92","lang":"it","gloss":"Diversi luoghi negli Stati Uniti:; diverse città nel Wisconsin:; una città nella contea di Burnett, Wisconsin.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d5181d63457d3e2e","lang":"it","gloss":"antilope simile a una capra","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fddcf8a7e0ed5072","lang":"it","gloss":"Bahman (l'undicesimo mese solare del calendario persiano)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"99fe333cb7f33ae9","lang":"it","gloss":"attrito","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"498e616432e91f9f","lang":"it","gloss":"Diversi luoghi negli Stati Uniti:; diverse città nel Wisconsin:; una città nella contea di Bayfield, Wisconsin.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"43a9e1e3a704a4af","lang":"it","gloss":"una mappa con una rappresentazione visiva delle strade usate per i viaggi in automobile e la navigazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7c3c9848913fe4f0","lang":"it","gloss":"giovane asino e mucca","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"df6f5512dcdec6c0","lang":"it","gloss":"nome verbale di حَكَّ (ḥakka, “sfregare”) (forma I)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4c4bbd9dd8e026d9","lang":"it","gloss":"capitale del Nebraska","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"725d37dac5309bf2","lang":"it","gloss":"diminutivo di carta","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"88a80cea420598f0","lang":"it","gloss":"un gonfiore infiammatorio o piaga","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e98157c9d9555443","lang":"it","gloss":"nome verbale di دَلَّ (dalla) (forma I)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5005f27465298c9a","lang":"it","gloss":"Diversi luoghi negli Stati Uniti:; diverse città nel Wisconsin:; una città nella contea di Monroe, Wisconsin.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d3e5f617f942b29b","lang":"it","gloss":"carta per rullare le sigarette","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"8e79d880f563eefc","lang":"it","gloss":"così (in un modo particolare)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"3612984222646019","lang":"it","gloss":"un gruppo che attraversa una regione a intervalli regolari a scopo di sicurezza","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"58d5e18798d72dca","lang":"it","gloss":"Diversi luoghi negli Stati Uniti:; diverse township, elencate sotto Lincoln Township.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b60f3955e20388d0","lang":"it","gloss":"va bene","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"57e7eb2eeb9dd560","lang":"it","gloss":"materiale morbido per imbottitura","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"59c2949c5a79669a","lang":"it","gloss":"Una banconota da cinque dollari.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5b0c71291b209df0","lang":"it","gloss":"persona che compie pratiche ingannevoli","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e89a945f60b1d274","lang":"it","gloss":"quindi (con il risultato che)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"453faa3dcf65ad55","lang":"it","gloss":"dare un carattere rurale a","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"59c472919adbfa8b","lang":"it","gloss":"Un bombardiere ad alta quota e a lungo raggio basato sull'Avro Lancaster.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c650f36a26d461be","lang":"it","gloss":"chi sostiene falsamente di possedere competenze mediche o di altro tipo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"edeab095082f7cc7","lang":"it","gloss":"così (allo stesso modo)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0eda3c571cdcce77","lang":"it","gloss":"alterazione del colore della pelle","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5a93c2b279ef12e8","lang":"it","gloss":"Diversi luoghi negli Stati Uniti:; una comunità non incorporata nella contea di Kanawha, Virginia Occidentale.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a05ded3750099904","lang":"it","gloss":"il proprietario o il gestore di un'attività al dettaglio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"bc156fb4d4e17e10","lang":"it","gloss":"esprimere un'opinione denigratoria su — vedi anche disparage, vilify","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"dffdf81f8868de69","lang":"it","gloss":"tonbak (un tipo di tamburo)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d2dbf340b9330f44","lang":"it","gloss":"alterigia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f52ab73b9ca39a47","lang":"it","gloss":"Alcune località degli Stati Uniti:; Una città nella contea di Washington, Arkansas.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f23e270756eae2f3","lang":"it","gloss":"stampare dichiarazioni diffamatorie contro","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"167b0eca9552759c","lang":"it","gloss":"paralizzato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"dca97d38cf3925b3","lang":"it","gloss":"studio scientifico degli uccelli","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fd46833e8b43577a","lang":"it","gloss":"Alcune località del Canada:; Una città sul lago Ontario nella municipalità regionale di Niagara, Ontario.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"64aa979839482370","lang":"it","gloss":"piovere a dirotto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"1c33aed20703e230","lang":"it","gloss":"una condizione caratterizzata da tremore incontrollabile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"36636a1789047f99","lang":"it","gloss":"arte o scienza del volo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ff3b89a80f027ac6","lang":"it","gloss":"Alcune località degli Stati Uniti:; Diverse città del Wisconsin:; Una città e comunità non incorporata al suo interno, nella contea di Kewaunee, Wisconsin;","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c5b8595d8f18ff9b","lang":"it","gloss":"piovere molto abbondantemente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"37154142cb5a7799","lang":"it","gloss":"perdita di controllo muscolare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0a2aa62fc7ae2563","lang":"it","gloss":"risultato di azioni, specialmente spiacevole","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b9d1b61fc2d81b65","lang":"it","gloss":"essere appropriato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"cdaca337aa8c71cb","lang":"it","gloss":"Immaginare sequenze di mosse e risposte potenziali senza muovere effettivamente i pezzi.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d0abc03cf25de7ef","lang":"it","gloss":"collettivamente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"91b22523cb44ea28","lang":"it","gloss":"l'atto di modificare o cambiare la forza di qualche idea","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c542ca8119adb014","lang":"it","gloss":"meritare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6682afba2ea51676","lang":"it","gloss":"Disporre; ideare; progettare; pianificare.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"dcb1d5b386b9ba02","lang":"it","gloss":"sinonimo di anteriore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"851e78bb91b7ff0e","lang":"it","gloss":"(linguistica) che designa una persona o cosa identificata o immediatamente identificabile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c6340e91e18ba4de","lang":"it","gloss":"germogliare, germinare (di una pianta)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"78df0b9b9abcf588","lang":"it","gloss":"Eseguire una serie di curve senza ruotare, in modo che la punta e la coda dello snowboard seguano lo stesso percorso.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e7a0fd5f2b016453","lang":"it","gloss":"molto vecchio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d8a7d881fecd1b2d","lang":"it","gloss":"merce","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e0834590442ede13","lang":"it","gloss":"rendere (qualcuno) degno","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ce242c46f01ec6bf","lang":"it","gloss":"Prendere o fare, ad esempio tagliando; fornire.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c6278a5e2e26bebf","lang":"it","gloss":"stato patologico di fatica","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"58d80424a80dcca6","lang":"it","gloss":"l'atto di costringere qualcuno al servizio governativo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e2ea1bc97cdf8d80","lang":"it","gloss":"nascondersi dietro un muro","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"03ae4d9b50d511be","lang":"it","gloss":"Un mammifero della famiglia dei Felidi.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f19bb7881ac9a5da","lang":"it","gloss":"apatia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e5a929d7cc800b6f","lang":"it","gloss":"ciò che si usa per dorare o spalmare, un unguento da applicare al corpo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f907813929c6c325","lang":"it","gloss":"coprirsi di vaiolo (di una parte del corpo)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"064b47ba07742ee8","lang":"it","gloss":"Spettegolare in modo maligno.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"37b5b63bc6e3a09a","lang":"it","gloss":"aspettare o ritardare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"55aee159f97ef852","lang":"it","gloss":"un'ampia gamma di oggetti, valori, qualità, idee o attività correlate","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fb2548c1242bbe58","lang":"it","gloss":"recintare, circondare con un muro","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"076292ab1c03a900","lang":"it","gloss":"Ora solo in catboat: una robusta nave mercantile a vela.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c35db449f29c853b","lang":"it","gloss":"uccisione illegittima di un essere umano con premeditazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5d7a59dead9e208d","lang":"it","gloss":"sottigliezza o dettaglio fine","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a5d2ed2618a7a26d","lang":"it","gloss":"annaffiare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2fae89dcf2a9d923","lang":"it","gloss":"Sinonimo di itinerant worker.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f1557ba216c22b79","lang":"it","gloss":"la qualità di essere attuale o fattuale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d43df823fbc987d5","lang":"it","gloss":"far viaggiare attraverso, far passare, eseguire","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"32143898d26b98f6","lang":"it","gloss":"Un doppio treppiede per sostenere un piatto, ecc., con sei piedi, tre dei quali poggiano a terra in qualsiasi posizione sia collocato.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"654c0321df61934a","lang":"it","gloss":"fiducia nel proprio valore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"992012b66d6a5716","lang":"it","gloss":"interesse","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d74ee01e0408452c","lang":"it","gloss":"far valere le proprie opinioni","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"43271f9cf27352f3","lang":"it","gloss":"Una persona ordinaria, specialmente un uomo; un tizio, un ragazzo.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"76e9d6a9158c4528","lang":"it","gloss":"conoscenza del proprio valore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a98af3f5ce2c9711","lang":"it","gloss":"relazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e6d5947d1a1ef91d","lang":"it","gloss":"dare in matrimonio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"45b06838d2e04aa5","lang":"it","gloss":"Il gioco del trap ball; anche (contabile), la trappola in quel gioco.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"987da59998f2900d","lang":"it","gloss":"sentimento di soddisfazione di sé","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a6cd33ac32b85cbc","lang":"it","gloss":"completamente; usato come intensificatore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"08342a08e3f53eae","lang":"it","gloss":"anatema","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a8488ca07ed7cc66","lang":"it","gloss":"Avere parole componenti unite senza spazi o trattini; per esempio, timeslot al contrario di time slot o time-slot.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"45e6fb3bf4753123","lang":"it","gloss":"che dura o perdura per sempre — vedi anche infinito, eterno","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f4dfd7ed6fe603d7","lang":"it","gloss":"un sentiero battuto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b071eafdd54d70d8","lang":"it","gloss":"costante","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ad9c49469c0b94ad","lang":"it","gloss":"non aperto o che non consente il passaggio o l'accesso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d9106549fd8c9de1","lang":"it","gloss":"principalmente di una divinità o altro essere soprannaturale: esistito da sempre e che continuerà a esistere per sempre — vedi anche eterno","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"664bbd4903bd28b6","lang":"it","gloss":"pioniere","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c0e7577ed76f1336","lang":"it","gloss":"duraturo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c2d534e3b3f3c061","lang":"it","gloss":"Avere un'estremità unita all'altra, formando un cappio completo.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"89af326897512626","lang":"it","gloss":"condizione di insolvenza dichiarata o riconosciuta legalmente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"839424d164ad7d96","lang":"it","gloss":"luogo dove mettere il piede","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c9e04bfa80482a73","lang":"it","gloss":"eterno","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d8929bca2737d62b","lang":"it","gloss":"Avere il suono troncato nettamente da una consonante seguente, come la /ɪ/ in pin.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d2b74052b83eb9fb","lang":"it","gloss":"riparare con nastro adesivo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"8c08811ea0923450","lang":"it","gloss":"prima visione o rappresentazione di un film, opera teatrale o altra forma di intrattenimento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"23db1da5baecbe04","lang":"it","gloss":"qualcuno che imbatte in qualcosa dopo aver cercato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"90e8230dc13617e7","lang":"it","gloss":"desolato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7fe367748a81f78b","lang":"it","gloss":"scoprire; mostrare.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2eece7dd071715c0","lang":"it","gloss":"sperperare o sprecare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a687ea9e1aff8477","lang":"it","gloss":"insensibile a suppliche, persuasione, richieste, ragione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"cd9f03b97e8f5cbd","lang":"it","gloss":"relativo al Sahara Occidentale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"81cc8ff33265482f","lang":"it","gloss":"produrre ciò che è previsto o richiesto.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"29012ba913a0ca3e","lang":"it","gloss":"riluttante a spendere denaro","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"bb539017a62accea","lang":"it","gloss":"che ha un tono o un'altezza invariabile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a2f6e8251430fde7","lang":"it","gloss":"liberare o sgravare da qualcosa.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6da561fd6523077b","lang":"it","gloss":"spregevole, di una persona","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c34dfc35b0468dbb","lang":"it","gloss":"tediosamente ripetitivo o privo di varietà","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e0ecf803a37b8340","lang":"it","gloss":"interamente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"708ae673890ec652","lang":"it","gloss":"nutrire e fornire miele","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"68c5718fbdd07ea6","lang":"it","gloss":"femmina di scoiattolo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7c57dd23dc689491","lang":"it","gloss":"sprofondare (nel caos, nel vizio, ecc.)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5d98ebd77c143e27","lang":"it","gloss":"scagliare a terra","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"75562723ae896cf5","lang":"it","gloss":"fangoso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6a1c4c6d50291850","lang":"it","gloss":"femmina di coniglio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"583a068273c7ae61","lang":"it","gloss":"ballerino di danza classica","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"missing","reason":"missing male","better":"ballerino maschio di danza classica"}
+{"key":"800ae5206b5db320","lang":"it","gloss":"gettare via","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7aee6f3e45812965","lang":"it","gloss":"ripercuotersi","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d6dc75000d34cd6e","lang":"it","gloss":"femmina di lepre","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"72fc62a239ba22fb","lang":"it","gloss":"danzante","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e7226f20b7ccf8e9","lang":"it","gloss":"abolire","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7dfab881bd8540d8","lang":"it","gloss":"sedimento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e071e2629dda73db","lang":"it","gloss":"Una femmina di canguro.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7abda0906fcd7657","lang":"it","gloss":"instabile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"32564eb53b6f3a6c","lang":"it","gloss":"essere impotente (di un uomo)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f708b34a6e43c064","lang":"it","gloss":"coprire di pelliccia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"266f33c26a1fe0cf","lang":"it","gloss":"domestico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6592c5389ef0cdd0","lang":"it","gloss":"terroso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2aaa77eab9e400b8","lang":"it","gloss":"vomere","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f79cf60a2f9fe6f1","lang":"it","gloss":"Uno dei vari motivi o pattern usati come smalti, come l'ermellino e il vaio.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"312daf21563e0668","lang":"it","gloss":"uomo di umili origini","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e7d86491bdd2deff","lang":"it","gloss":"terroso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"554521d36a685c92","lang":"it","gloss":"conio per monete","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"28ea6a44d553fd41","lang":"it","gloss":"Una vacanza, un deficit, un'assenza o una mancanza.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"3cc79b190c14c51f","lang":"it","gloss":"parlante","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e596645fffb1e736","lang":"it","gloss":"fiorente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5c06f02ff3f59f9e","lang":"it","gloss":"conio per monete","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4537d65bae577379","lang":"it","gloss":"Le zone tra i giocatori di esterno.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"3d8e470e2d0b76ba","lang":"it","gloss":"uomo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7940f4b90bf476f3","lang":"it","gloss":"(Nuovo Testamento) discepolo di Gesù; tradizionalmente considerato l'autore del primo Vangelo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"837f32636ae09ea6","lang":"it","gloss":"fatturare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fee0c5464fd2619a","lang":"it","gloss":"grande tenda","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a5120e85333b0852","lang":"it","gloss":"pegno","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2d3972a8b56f6776","lang":"it","gloss":"nome verbale di تَضَخَّمَ (taḍaḵḵama) (forma V)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f254c37f29232b65","lang":"it","gloss":"Un tipo di ricevuta che funge da documento fiscale e talvolta anche da biglietto della lotteria.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"19741a27c0c631eb","lang":"it","gloss":"stima","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6b3b8eb15575b5cb","lang":"it","gloss":"freddo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"00bb420c18fd3827","lang":"it","gloss":"l'atto di popolare (far vivere in un luogo)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f63bd5feba7485cb","lang":"it","gloss":"Fare una fattura per (beni o servizi).","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b60f996c313ef388","lang":"it","gloss":"sembrare (di un'opinione)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"02cbda15ed218961","lang":"it","gloss":"yakhchal","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2863d43254e4beb0","lang":"it","gloss":"nome verbale di عَمَّرَ (ʕammara) (forma II)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"08dcc3b293943d82","lang":"it","gloss":"Il liquido usato per immergere una sostanza conservata in un contenitore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"45f2f18b4620a1ee","lang":"it","gloss":"giocattolo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b52281d3917355f9","lang":"it","gloss":"essere nobile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5583759e2642eb9a","lang":"it","gloss":"un insieme di cose che si assomigliano o che stanno bene insieme; una serie","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"series not exactly set","better":"un insieme di cose che si assomigliano o che stanno bene insieme; un insieme"}
+{"key":"20280d609ef2ea25","lang":"it","gloss":"i dettagli o i fatti","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"83450ca62e1d9970","lang":"it","gloss":"filosofo greco antico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"65f7180abe0db8fc","lang":"it","gloss":"di o relativo all'agricoltura","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"61d1e2bff06cd010","lang":"it","gloss":"unire due parti insieme","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"9583fe265388fb8c","lang":"it","gloss":"i dettagli o i particolari","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"particolari not exactly fine points","better":"i dettagli o i punti minuti"}
+{"key":"89f741d7bf436f01","lang":"it","gloss":"nome proprio di persona maschile, Arastoo e Arastou, di origine greca antica","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f3680924e54d86c6","lang":"it","gloss":"scienziato specializzato in agronomia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"62f698718f1d33f0","lang":"it","gloss":"L'esclusione dal voto di un membro di un partito parlamentare, se un membro dell'altro partito è assente per importanti ragioni personali.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"989434fc3d408784","lang":"it","gloss":"registro scritto con voci distinte ordinate per data","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"733b280d79b4c166","lang":"it","gloss":"cavallo (negli scacchi)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f526c70ae6f932a6","lang":"it","gloss":"relativo alla coltivazione della terra","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6688c06643c4f441","lang":"it","gloss":"Due membri di partiti o opinioni opposte, come in un organo parlamentare, che concordano reciprocamente di non votare su una determinata questione o su questioni di natura partitica durante un periodo specificato.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7558a005dde6a21f","lang":"it","gloss":"fissare o legare con resina","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5f107816aa826877","lang":"it","gloss":"Un brindisi.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"49f5046303ce1f0f","lang":"it","gloss":"di solito; di norma","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fe05c047ec09f1b3","lang":"it","gloss":"l'organo sessuale maschile delle piante sporigene; produce anterozoidi; equivalente all'antera nei fiori","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"567e5c3da788ec97","lang":"it","gloss":"apritore (chi apre)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"70cc3b8e48d8d7bb","lang":"it","gloss":"Una promessa di astenersi dal bere alcolici.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ddd9038d56d1fb29","lang":"it","gloss":"popolarmente o ampiamente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"589ec13a30b5bfa3","lang":"it","gloss":"buona notizia, ricompensa per una buona notizia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5e981c81863c4d6c","lang":"it","gloss":"vincitore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eaadeffd69f40528","lang":"it","gloss":"Dare assicurazione di amicizia con l'atto del bere; bere alla salute di qualcuno.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bb14763d15e0c7a3","lang":"it","gloss":"fruttivendolo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ac8cc74513127b4e","lang":"it","gloss":"conquistatore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ec26913697d37ddc","lang":"it","gloss":"Una solenne promessa di fare qualcosa.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"52c582996026e243","lang":"it","gloss":"(di animali) tendente a formare un gruppo con altri della stessa specie","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b60ebb5ed64802c2","lang":"it","gloss":"suscitare desiderio in","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"657e8e3396194202","lang":"it","gloss":"Permettere (un'usanza, una tradizione, ecc.); dare credito o accettazione a.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d1ef4167d5e6b9cb","lang":"it","gloss":"chi presta servizio all'interno di una forza armata organizzata","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"15430c1811020bf2","lang":"it","gloss":"sposa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d48867d89c8b1055","lang":"it","gloss":"andare contro","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9f8629395ddf356f","lang":"it","gloss":"Ricevere qualcosa (essere dato, inviato o pagato qualcosa).","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d3cfb5fb306c24a5","lang":"it","gloss":"trapano","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"c4e9562ea92ef754","lang":"it","gloss":"sposa del proprio figlio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e164fab5da50dcc0","lang":"it","gloss":"sfidare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b5104c2b55c6ed75","lang":"it","gloss":"Essere in posizione per afferrare un passaggio in avanti.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"942e5385c4b13bef","lang":"it","gloss":"sopravvivere a","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3c90bb52504b4378","lang":"it","gloss":"persona che produce o vende profumi","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f54145820c9fadd0","lang":"it","gloss":"contendere con","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d7ccb28b05812b19","lang":"it","gloss":"Accettare nella mente; comprendere.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0cc7758e496870c6","lang":"it","gloss":"Londra (una città dell'Ontario, Canada)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9dd80af8ca16f3dd","lang":"it","gloss":"riparare specialmente vestiti, mantenerli in uno stato utilizzabile, curare un nido detto specialmente di un uccello","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3d588d4494a133dd","lang":"it","gloss":"colore rosso sangue","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b1b49a2e44134119","lang":"it","gloss":"riflessivo di ubriacare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"18a99fc5287ed568","lang":"it","gloss":"simbolo in matematica che indica a quale potenza deve essere elevato il numero A (la base del logaritmo) per ottenere un determinato numero","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a2722949ae6ee94c","lang":"it","gloss":"cercare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6525d1d68ba26a4f","lang":"it","gloss":"Pieno di sangue; sanguinoso.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"27afe4e595b0cf8e","lang":"it","gloss":"che viene subito dopo il diciannovesimo in posizione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2250a5def28bd0cf","lang":"it","gloss":"unità di misura dell'acqua pari a un chilogrammo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"545ada41f819c3af","lang":"it","gloss":"la forma di un verbo usata quando il soggetto di una frase non è l'interlocutore né chi parla","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8a0cacbce0c337d2","lang":"it","gloss":"matita sanguigna","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f277010afe1049c5","lang":"it","gloss":"comunicato sotto forma di parole","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"806aa0a09af0312e","lang":"it","gloss":"unità di misura dei liquidi","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"63ef67f7737e038f","lang":"it","gloss":"nascosto, celato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b1fb392bc82873bf","lang":"it","gloss":"Eliotropio.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0daf8bf44848718d","lang":"it","gloss":"scrollarsi di dosso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ef28724ab28ddcec","lang":"it","gloss":"scurimento della pelle comune durante la gravidanza","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"cf2d7538bd04d0d6","lang":"it","gloss":"Una canaletta o beccuccio per trasportare il grano dalla tramoggia al foro della macina.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"149a8dfffc6ea6c2","lang":"it","gloss":"rimuovere da un ruolo, una posizione lavorativa, ecc.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3ec5d61ec68a0183","lang":"it","gloss":"placare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fbf150b3ae8a3124","lang":"it","gloss":"attratto amorosamente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ebd67c7f1a4c4c8e","lang":"it","gloss":"Una calotta di ferro per proteggere la punta di un palo di legno.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0e65a7e6f9ac9a7b","lang":"it","gloss":"appezzamento di terreno recintato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"502f758e99a00f70","lang":"it","gloss":"descrizione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3d554b57950f5475","lang":"it","gloss":"giaco di maglia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"11b40839d8c51d5b","lang":"it","gloss":"piccola forza di combattimento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bff96384f4c34426","lang":"it","gloss":"magistrato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"42f3f56e870584d4","lang":"it","gloss":"argomento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5d9c88c64a09bf77","lang":"it","gloss":"parte inferiore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3695e31f7a9536f3","lang":"it","gloss":"l'amato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0f58789767898981","lang":"it","gloss":"sacchetto usato per portare a casa il cibo non consumato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f56142b82747dfa9","lang":"it","gloss":"frangetta","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6b453b04b562311d","lang":"it","gloss":"uno che fa parte della stessa squadra","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"70012f5bf5b493dd","lang":"it","gloss":"riconciliare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0ab2a4d2a0a823a4","lang":"it","gloss":"(di solito seguito da 'to') determinato da un tragico destino","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0a09f37023863edb","lang":"it","gloss":"danneggiato dall'esposizione alle intemperie","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7dcd36becb7e9a16","lang":"it","gloss":"gradiente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ee5ebfe304d7b4ee","lang":"it","gloss":"stomaco","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0f8c01c17a2b9ec3","lang":"it","gloss":"non realistico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0bceed5dbafeee84","lang":"it","gloss":"(di merci o fondi) non tassato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1304118071435c03","lang":"it","gloss":"perseguimento di un vantaggio mostrando la volontà di portare una questione al limite piuttosto che cedere su un punto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0f89012530f832a1","lang":"it","gloss":"che soffre di gas eccessivi nel tubo digerente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"139c94321c6c6860","lang":"it","gloss":"borsa di ghiaccio tritato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"23929c8ddf81adaa","lang":"it","gloss":"compressione stretta o angusta","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d7d6fbc23cbb4df7","lang":"it","gloss":"non essere abbondante, rifiutare un dono","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b82cc0d6a65a9b7a","lang":"it","gloss":"galvanizzare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3467b59c81a0b587","lang":"it","gloss":"botanica: che dura oltre la maturazione senza cadere","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"714aa0204ed8c9d6","lang":"it","gloss":"un rapido aumento di numero (specialmente un rapido aumento del numero di armi letali","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e423de462ec70476","lang":"it","gloss":"governatore di un paese","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bcf3ab75994bd24b","lang":"it","gloss":"essere o diventare troppo caldo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"529b630116a65f87","lang":"it","gloss":"insistentemente ripetitivo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"358e509c4082b824","lang":"it","gloss":"seta indiana broccata con fiori in argento o oro.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"43f02f6d1f3d733b","lang":"it","gloss":"nome verbale di رَطِبَ (raṭiba), رَطُبَ (raṭuba) e رَطَبَ (raṭaba) (forma I","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d052cee702bf7b20","lang":"it","gloss":"(transitivo) far cuocere o sottoporre lentamente a riscaldamento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e4de03332c4c14c4","lang":"it","gloss":"informatica: esistente dopo l'esecuzione del programma","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f5245a5a69dfe616","lang":"it","gloss":"del cibo: squisito, delizioso — vedi anche delectable, delicious","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"467a84c996db2690","lang":"it","gloss":"lo stato di essere umido — vedi anche moistness","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"da0ec3d3141150bb","lang":"it","gloss":"fornire calore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3cc77e649a519d4b","lang":"it","gloss":"(di armi) non carico di munizioni","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"47309dccde682f9e","lang":"it","gloss":"La storia che porta a un determinato evento, condizione, ecc.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5bc9ed1005b15275","lang":"it","gloss":"uno qualsiasi dei diversi pini a crescita bassa dell'America settentrionale occidentale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"13706e419d6ec40f","lang":"it","gloss":"صَامَدَ qualcuno: combattere e scambiarsi colpi con lui","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8bd0b979938cd5d0","lang":"it","gloss":"scarico (con la molla svolta) (di un orologio da parete o da polso)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"591dd8dc41d2eff7","lang":"it","gloss":"l'atto di cercare cibo e provviste","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2be20d1ac76895c3","lang":"it","gloss":"صَامَدَ qualcuno: competere con lui in fermezza e costanza","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a96b387e12a5faad","lang":"it","gloss":"discarica di rifiuti o immondezzaio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ac6afc7504c02264","lang":"it","gloss":"il tempo precedente ai documenti storici","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"95d02069d7857d8d","lang":"it","gloss":"forze militari considerate sacrificabili","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2fdd378a0bb974de","lang":"it","gloss":"stare sul bordo dello zoccolo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"dc8edbe057205d98","lang":"it","gloss":"sversamento o scaricamento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d3c5d5a6833382fe","lang":"it","gloss":"l'epoca precedente ai documenti scritti","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"80c2ffd32145037c","lang":"it","gloss":"una padella in ghisa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6f745b597ce4fe4f","lang":"it","gloss":"essere rumoroso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"03e78468c6fbf336","lang":"it","gloss":"esplicito","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"efc1c97f179b3e31","lang":"it","gloss":"studio degli eventi e delle condizioni prima dei documenti scritti","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b115a313272d1b8b","lang":"it","gloss":"artropode","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"86d8a537a6be978f","lang":"it","gloss":"provocare un tumulto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2f453964f5f6b05a","lang":"it","gloss":"preordinato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"08a3cedddacb5425","lang":"it","gloss":"Un diritto superiore all'uso in virtù del fatto di essere stato validamente pubblicato in una data precedente.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"c72f17dc68e2243b","lang":"it","gloss":"un fotografo che utilizza una cinepresa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a2c38ce494ca85c4","lang":"it","gloss":"levare grida e clamore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4302dfa0f9615a0e","lang":"it","gloss":"predeterminato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"092da5d36566a5bd","lang":"it","gloss":"Diritto di precedenza; il diritto di attraversare (un incrocio) prima degli altri utenti della strada.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6d1f41261a0b0015","lang":"it","gloss":"relativo all'ovest","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3b2748dda92c3809","lang":"it","gloss":"nome verbale di ضَحِكَ (ḍaḥika) (forma I)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"61c354d6ad244497","lang":"it","gloss":"testo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0b214ecab9bdfc31","lang":"it","gloss":"la qualità di essere anteriore o di venire prima rispetto a un'altra cosa; lo stato di essere precedente.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"89220fef81af3f39","lang":"it","gloss":"privo di peli","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ac8f88aba7cbf0e3","lang":"it","gloss":"un farmaco che induce il vomito","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f4f7832d27bb3811","lang":"it","gloss":"nome proprio maschile, Morad e Murad, dall'arabo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b45d8de9791189a2","lang":"it","gloss":"grado elativo di خَالّ (ḵāll, “che ha interstizi, aperture, fessure; indigente, povero”)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"97821ad9ee1c7e81","lang":"it","gloss":"tecnica","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d1813b462578825f","lang":"it","gloss":"vomito","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"25530b893d388973","lang":"it","gloss":"tisi","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"600385ef478d3ad7","lang":"it","gloss":"essere in un luogo vuoto o andarvi","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4dfbe1b1cc7f51b5","lang":"it","gloss":"bure dell'aratro","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"other","reason":"incorrect word for beam","better":"timone dell'aratro"}
+{"key":"d6a412c20a68f04d","lang":"it","gloss":"una persona del Missouri","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"31c80e2d9baa72a9","lang":"it","gloss":"persona che distrugge o danneggia proprietà","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f9678d3e616fb686","lang":"it","gloss":"che ha un buon senso dell'olfatto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d7e51678b5cdff37","lang":"it","gloss":"stanga (di un carro)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"26c67e42414699dc","lang":"it","gloss":"ponderare su; riflettere ripetutamente su; considerare tutti gli aspetti di","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"985c4f532af2ddb5","lang":"it","gloss":"incontro o appuntamento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fa50480df9c42ab8","lang":"it","gloss":"far annusare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ebb4528205ba27b2","lang":"it","gloss":"barra (o, in una grande nave, la ruota) usata per controllare il timone di un'imbarcazione marina; intero apparato di governo di un'imbarcazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"379176de3b2e5cc5","lang":"it","gloss":"ruotare su un asse","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"69eda9e397ea509c","lang":"it","gloss":"tendente a diffondersi rapidamente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bff5af9ab68e2ed7","lang":"it","gloss":"generare, avere un figlio o come figlio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2f712c156b065d43","lang":"it","gloss":"che mostra tradimento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7eb1745905b9525e","lang":"it","gloss":"leggere interamente, studiare (un libro, un autore ecc.)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ddd573f7a85b4783","lang":"it","gloss":"genere di narrativa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4c3b254303573852","lang":"it","gloss":"allettare o indurre qualcuno a intraprendere una relazione sessuale","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4cc9000b67b5cad0","lang":"it","gloss":"spazio direttamente sotto il tetto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b2900aac226783c5","lang":"it","gloss":"riportare in un determinato luogo o condizione; ripristinare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"00b626fecc0a8adf","lang":"it","gloss":"come se","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8ec1b9c533caa660","lang":"it","gloss":"scavare una tomba","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"999360b64f1a3a7b","lang":"it","gloss":"dell'Attica o relativo ad essa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"dbe7102cc1909987","lang":"it","gloss":"Un certo numero di luoghi negli Stati Uniti: una comunità non incorporata nella township di Jackson, contea di Cass, Indiana.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6891b0bab86143f1","lang":"it","gloss":"pasta","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"44ddbb4f8a1753f6","lang":"it","gloss":"inondazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9c40594a01f29de8","lang":"it","gloss":"(transitivo) separare i fili di (qualcosa lavorato a maglia o tessuto)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e1553fcf14214f38","lang":"it","gloss":"Un certo numero di luoghi negli Stati Uniti: una comunità non incorporata nella contea di Lincoln, Washington.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"885694c0fe7984cd","lang":"it","gloss":"anice","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"537be923b964ffd6","lang":"it","gloss":"recipiente per bere di uomo o cavallo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f66853a359c7e59c","lang":"it","gloss":"(transitivo) fare in modo che (qualcosa) non sia più aggrovigliato o intricato; (intransitivo) cessare di essere aggrovigliato o intricato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"558cc807ab93810f","lang":"it","gloss":"Ex contea amministrativa dell'Inghilterra, creata nel 1889 da parti del Kent, del Middlesex e del Surrey, e fusa nella Grande Londra nel 1965.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9b637ec8e0a1ba8f","lang":"it","gloss":"religioso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"800d755083acdb69","lang":"it","gloss":"nome verbale di غَمَرَ (ḡamara) (forma I)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9f379a90b0097a25","lang":"it","gloss":"rendere pubblico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6845261a9166f355","lang":"it","gloss":"capitale dell'Inghilterra e del Regno Unito","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ecc7bdfc2dd5c9ae","lang":"it","gloss":"persona che crede","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a733bf0ef5090b80","lang":"it","gloss":"allagamento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d392967c52bb18e5","lang":"it","gloss":"telefono di casa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f553135827c73af9","lang":"it","gloss":"di, proveniente da o relativo a un palestinese o ai palestinesi","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f3f2acfbcf983ee8","lang":"it","gloss":"(di una moschea) congregazionale o pubblica","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4de7c90e45af648e","lang":"it","gloss":"l'atto di conformare atteggiamenti, convinzioni e comportamenti alle norme del gruppo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fac18bd8b8a6a589","lang":"it","gloss":"in modo fisso","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"00f624a44810f0ae","lang":"it","gloss":"la moglie di Abramo","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2394d1cc79e61374","lang":"it","gloss":"(chimica) l'assorbimento di un liquido da parte di un solido o di un gel","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"412e980f9cabe873","lang":"it","gloss":"nome verbale di نَجَحَ (najaḥa) (forma I)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"61bd266898c5288f","lang":"it","gloss":"massa di persone comuni; il popolo o le masse","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"556f8fc1729d152d","lang":"it","gloss":"Toponimo: comunità non incorporata nella Virginia Occidentale, Stati Uniti.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7375875a1bb6b412","lang":"it","gloss":"rapimento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9105206bbb484edd","lang":"it","gloss":"relativo o attinente alla grammatica","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"af8262a310b6d30f","lang":"it","gloss":"principi da cui si possono derivare altre verità","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8086f5634cf93f24","lang":"it","gloss":"nome proprio dall'ebraico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ecae002868afd15c","lang":"it","gloss":"emozione intensa e accesa; passione, ardore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d14c3f93bb399efe","lang":"it","gloss":"esclamazione intesa a radunare i soldati in battaglia","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d1f5ea5d59a88fa4","lang":"it","gloss":"battello a vapore o nave a vapore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bb2e9c055b1e9b03","lang":"it","gloss":"protesi posizionata permanentemente nei tessuti","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eca088d4cba7c78b","lang":"it","gloss":"bloccarsi nello sviluppo normale, così da rimanere rudimentale o ridursi e scomparire del tutto; cessare la crescita organica prima della maturazione; diventare sterile.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6fb2461dc5385286","lang":"it","gloss":"disordinato; non ordinato, elegante o accurato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"900991e2cea245ab","lang":"it","gloss":"membro di una società o classe che si sposta con le proprie mandrie","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f6edb2dc5d7c767c","lang":"it","gloss":"informatica: terminare un processo prima del completamento","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"35a3e4605ea19bb9","lang":"it","gloss":"metafora per la figura aggraziata dell'amato.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e14a0895c86ce23b","lang":"it","gloss":"abitante del deserto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"244ee9627f351017","lang":"it","gloss":"magnifico e impressionante per l'aspetto, le dimensioni, la maestosità o la dignità","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f97577dc3ee60cd6","lang":"it","gloss":"abbandonare una missione in qualsiasi momento dopo il suo inizio e prima del suo completamento.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"41e6166539b498b9","lang":"it","gloss":"albero del genere Buxus — vedi anche box","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eed6559ae76a9725","lang":"it","gloss":"proprio o relativo ai pastori itineranti","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4b5576d986772dbe","lang":"it","gloss":"svuotare, rendere insensibile, intorpidire (ad es. l'anima)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5084e241247bb19a","lang":"it","gloss":"persona che cerca lavoro per un'altra persona e fa da mediatore in un accordo tra chi viene assunto e chi assume.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"c802951c10915e58","lang":"it","gloss":"Buxus sempervirens","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"184240803bc5241b","lang":"it","gloss":"recipiente per il tè","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1cbdd8809d642c1a","lang":"it","gloss":"inno di lode o di lealtà","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"763a991e6a46b72d","lang":"it","gloss":"appellativo rispettoso per un agente, specialmente delle forze dell'ordine.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e4c38ca086f9bba5","lang":"it","gloss":"qualsiasi albero del genere Buxus","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fffbd5552854a02e","lang":"it","gloss":"ridurre la velocità di qualcosa","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"827ef800fed5c8f1","lang":"it","gloss":"tipo di canto scritto specificamente a scopo di adorazione o preghiera","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7b4390aa7ca23cfe","lang":"it","gloss":"imbroglione aiutato da personale disonesto del casinò.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1cf3290f6ce4dbc6","lang":"it","gloss":"buon auspicio, di buon augurio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0a402b04e9a779f8","lang":"it","gloss":"sovrapposizione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2753ce685c6fce20","lang":"it","gloss":"brattea appariscente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"90d319a53bb00e17","lang":"it","gloss":"agente delle forze dell'ordine incaricato di far rispettare uno specifico settore della legge.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7bb774f7a7da8a9a","lang":"it","gloss":"credenze e idee dei mistici","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bc9d53cae7c17bcc","lang":"it","gloss":"autogenerato; che avviene senza alcuna causa esterna apparente","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f16fd18d50329bd8","lang":"it","gloss":"giocare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eb1dcf5f0d8d5d68","lang":"it","gloss":"vigile o sveglio","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8a408b04ce3ea593","lang":"it","gloss":"l'atto di decidere","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d6555505f7de31ee","lang":"it","gloss":"un'area rurale in cui si pratica l'agricoltura","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"415248afb86b6d90","lang":"it","gloss":"attenersi a, persistere, insistere, continuare uniformemente, applicarsi costantemente, impegnarsi, sottomettere","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7c0f0d6530b42796","lang":"it","gloss":"pagamento differito, o serie di pagamenti, dovuto in futuro","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"115ad982f598f846","lang":"it","gloss":"liberare da costrizioni o pericoli","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3fefee49b268802e","lang":"it","gloss":"fisica: unità di densità di flusso magnetico","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4fc2244c18ccefb8","lang":"it","gloss":"una cosa stupefacente o ammirevole","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"84d0d49ee5cb5aed","lang":"it","gloss":"dovuto","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"15f000daf5767231","lang":"it","gloss":"esprimere a parole o vocalizzazioni, dichiarare, pronunciare o vocalizzare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"33f2b0585b57fd79","lang":"it","gloss":"cannone","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"747cf5a4091b1807","lang":"it","gloss":"volpe","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3dafa09fd0c407a8","lang":"it","gloss":"qualcosa di derivato","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"53e7999f66540196","lang":"it","gloss":"essere redattore di una pubblicazione","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}

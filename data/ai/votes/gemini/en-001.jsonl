@@ -51137,3 +51137,293 @@
 {"key":"828c4867b7baf468","sense":"en:machinist|noun|534d1fd7","pick":null,"reason":"Machinist makes/repairs machines generally, not instruments.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
 {"key":"dcb4acc6d68af0bd","sense":"en:machinist|noun|9e883879","pick":"wk_fdb4a15e2ed5","reason":"A machinist in the US Navy is a warrant officer.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
 {"key":"5017b2288dc2aa6c","sense":"en:machinist|noun|bc0cead5","pick":"wk_e0a166ffdd5f","reason":"A machinist operates machine tools as a skilled artisan.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"70ea9ca71fdf5bfb","sense":"en:drive|noun|be850923","pick":null,"reason":"None of the candidates match the meaning of a charity drive.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"34cd0f957946a7b2","sense":"en:eliminate|verb|356627ce","pick":"wk_0a550f5dbcdc","reason":"Decommission matches the sense of rendering a facility unusable.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"50f942c08fe28eff","sense":"en:exhibitionist|noun|f760b302","pick":null,"reason":"Exhibitionist does not mean a student awarded an exhibition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3be345261bb2f93b","sense":"en:finish|noun|4260807c","pick":null,"reason":"None of the candidates match the textile finishing process.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"08dbb2324d4195ca","sense":"en:folding|noun|bd31ffaa","pick":null,"reason":"Folding in cooking is not the same as dough.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"30a6630b4e7f097b","sense":"en:forthright|adj|ddd6474a","pick":"wk_7e24311f0352","reason":"Fixed matches the sense of being settled or decided.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"260d904af4819088","sense":"en:geratology|noun|8b3cff8d","pick":null,"reason":"Geratology is the study of aging, not listed here.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0f0bb7c9fa60afe3","sense":"en:go|verb|c614ea10","pick":null,"reason":"Go does not mean to result in this context.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4cb9e59aad50fda5","sense":"en:grunt|noun|bbb8d402","pick":"wk_59e6670a4b96","reason":"Pudding is a general category that includes grunt.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1d968e1f9381fdbd","sense":"en:guess what|phrase|46e6c589","pick":"wk_4de13c942817","reason":"The candidate matches the phrase definition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a94c01f8153bfdc9","sense":"en:hopscotch|verb|1553ba24","pick":"wk_87f893c72fb8","reason":"Flit matches the sense of moving quickly between locations.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"47fd6d90cf10e38e","sense":"en:housecoat|noun|b1a7027b","pick":"wk_e237da6ecb7d","reason":"Dress is the closest category for a housecoat.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2ad10814389745fa","sense":"en:illegitimate|adj|23cc7c1f","pick":"wk_15dc30f12d89","reason":"Irregular matches the sense of not conforming to rules.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1372a197dc07f120","sense":"en:impact crater|noun|4343ab8b","pick":"wk_139eaafc1167","reason":"The candidate is a direct match for the definition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"969a4c64f985af6b","sense":"en:impact crater|noun|936547d9","pick":"wk_139eaafc1167","reason":"The candidate is a direct match for the definition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8576d3dbb7dc7c12","sense":"en:impaction|noun|5619221e","pick":null,"reason":"Impaction is not the same as data compression.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f47e32575e67388c","sense":"en:impact|verb|ceea9b48","pick":"wk_9d13e54a73fb","reason":"Impress matches the meaning of impact.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6e6545173c9662ff","sense":"en:impaired|adj|f0f80e4c","pick":"wk_364a05fefbf4","reason":"Drunk is a synonym for impaired in this context.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a0a5288b52f21e4d","sense":"en:impairment|noun|0d4905a2","pick":"wk_f1dad9dc29f2","reason":"Invalid is a synonym for a person with a disability.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a9865fbca29d2128","sense":"en:impairment|noun|5faa9e62","pick":"wk_5f8acbe69119","reason":"Decline matches the sense of deterioration or weakening.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6c6beab2ba2a5928","sense":"en:indigo|noun|c1d427e0","pick":null,"reason":"None of the candidates represent the indigo plant.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1eedd58b68ffbbc1","sense":"en:indirect object|noun|2d6d891a","pick":null,"reason":"None of the candidates define the grammatical indirect object.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f5d46746341e4ec1","sense":"en:indirect|adj|af626aa7","pick":null,"reason":"None of the candidates match the definition of indirect.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"541bd1da19a4260e","sense":"en:indirect|adj|bd8d3ea4","pick":null,"reason":"None of the candidates match the definition of indirect.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"44d462cf21c250d5","sense":"en:indirect|adj|c76309e2","pick":"wk_54c2fae2730a","reason":"Oblique is a synonym for indirect in this context.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"13e78f20ee437630","sense":"en:indirect|adj|fc5ba3ac","pick":"wk_7e55f1969659","reason":"Corrupt is a synonym for indirect in a figurative sense.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"97d8d58d899fc7af","sense":"en:indiscrete topology|phrase|10f9153e","pick":null,"reason":"None of the candidates match the mathematical term.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2c92de5bb03a5009","sense":"en:indiscrete|adj|232d16c9","pick":null,"reason":"None of the candidates match the definition of indiscrete.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"079a64279a97b739","sense":"en:indiscriminate|adj|a76c08b8","pick":null,"reason":"None of the candidates match the definition of indiscriminate.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"384d740ee53e7690","sense":"en:indispensable|adj|20ed2163","pick":null,"reason":"None of the candidates match the definition of indispensable.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0cc822f60cd467b6","sense":"en:indispensable|adj|837276ed","pick":null,"reason":"None of the candidates match the definition of indispensable.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6eea49897e3fb8fc","sense":"en:indisposed|adj|63ba7156","pick":"wk_5ca1545dcb9a","reason":"Unwilling is the direct translation of indisposed.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4ea433a960fb54c8","sense":"en:indisposition|noun|1e1ab1fe","pick":"wk_4851bbff139e","reason":"Ill humor is a synonym for indisposition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e05d1c6358df2a73","sense":"en:interface|noun|8204b06c","pick":"wk_c34c606f2ac5","reason":"Interface is the direct translation of the computing term.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"09d90deca481fca5","sense":"en:interface|noun|c7501945","pick":null,"reason":"None of the candidates match the definition of interface.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e8369d9aaa10e488","sense":"en:interface|verb|1d3b8bb1","pick":"wk_7f3f189832d3","reason":"Meet is the direct translation of interface.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7d16fa9be57ff5e0","sense":"en:interface|verb|c9733ac3","pick":"wk_d77623c35bff","reason":"Interface is the direct translation of the verb.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4d014bba5a2b7390","sense":"en:interference|noun|64ac67b9","pick":"wd_Q1347355","reason":"Distortion is a synonym for interference.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7a86fdfdc6283db5","sense":"en:interference|noun|bbf28bb2","pick":null,"reason":"None of the candidates match the legal definition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7dae913bbdfc8d79","sense":"en:interference|noun|e646949a","pick":"wk_6b58160c01c7","reason":"Interposition is the direct translation of the chess term.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"081359d007ab2504","sense":"en:impairment|noun|b8f2621e","pick":"wk_777792b1302d","reason":"Matches the financial write-down meaning of impairment.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"7ad4d5e8b8d74d2b","sense":"en:impairment|noun|e51df96b","pick":null,"reason":"No candidate corresponds directly to baseline functional loss.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2c6208680afd53e4","sense":"en:impalement|noun|41e6eeab","pick":"wk_0644e93254fe","reason":"Refers to the calyx of a flower.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"ba544ce9a0796839","sense":"en:impalement|noun|66d2e6c1","pick":"wk_62102501075f","reason":"Refers to coat of arms display on a shield.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"1a3cd86d5fbf060d","sense":"en:impalement|noun|71933f58","pick":"wk_6e1583c9acd7","reason":"Matches the enclosed space or barrier definition.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"1b627248b6facc09","sense":"en:impale|verb|1cc5c39b","pick":"wk_b24a8ee9d1d8","reason":"Matches enclosing or fencing with stakes/walls.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"abe62414f3393758","sense":"en:impale|verb|3ca2308f","pick":"wk_4b5fd722c7cc","reason":"Matches piercing with a pointed object.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"fcc498bb207a32c9","sense":"en:impale|verb|e2509bff","pick":null,"reason":"No candidate matches placing two coats of arms together.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"8c1ecbcf86f6dd1e","sense":"en:impalpable|adj|708b5ea5","pick":"wk_e3f5e53c4396","reason":"Matches lacking substance or being insubstantial.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"93fa90b8ce51cbee","sense":"en:impalpable|adj|d398e761","pick":"wk_8ced23131c61","reason":"Matches incapable of being perceived or intangible.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"8deecfdf2c7490cf","sense":"en:impalpable|adj|e6d1660f","pick":"wk_68657c088fcd","reason":"Matches difficult to grasp mentally.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"03d369f368d87ceb","sense":"en:impartially|adv|3ec3d544","pick":"wn_00364359-r","reason":"Exact adverbial match.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"a5fb59f3c64a9359","sense":"en:impart|verb|7417d2f5","pick":"wk_2b51e07c4069","reason":"Matches indicating or showing by speech/writing.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"9f6cbce50e6679be","sense":"en:indifferent|adj|b941f874","pick":"wk_cdc34ed90347","reason":"Matches mediocre in quality.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"6c4ea7647f0827af","sense":"en:indigeneity|noun|a617c2d9","pick":null,"reason":"No matching noun phrase for the state of being Indigenous.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"cbb67daed48bb3eb","sense":"en:indigenous|adj|3c73062b","pick":null,"reason":"No matching definition for geographical originality.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"71b2d1ba3e095a1b","sense":"en:indigenous|adj|7c985ba7","pick":"wk_e95707b4ad95","reason":"Matches native to a land before colonization.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"ecc49f788739815b","sense":"en:indignation|noun|a1faba8b","pick":"wk_60cf9b7da9d5","reason":"Matches emotion.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2363baf0bf480f9a","sense":"en:indigo|noun|65a6e7e9","pick":"wk_defaa913926a","reason":"Matches the dye or greenish dark blue color.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"43aae4faa22a5e63","sense":"en:indigo|noun|9100b9a1","pick":"wk_1e1c85445d04","reason":"Matches purplish-blue color.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"d2cdc23d5d0a6e9b","sense":"en:interfere|verb|437d11ea","pick":"wn_02569495-v","reason":"The definitions are synonymous.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a29625c90a0b40ea","sense":"en:interfere|verb|61eca4bc","pick":null,"reason":"None of the candidates describe the horse's movement described.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"242645495839d020","sense":"en:interfix|noun|136a0931","pick":"wk_35f426857f77","reason":"The definitions are synonymous.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8ba136a3d2c27648","sense":"en:interfix|noun|e069c3f4","pick":null,"reason":"The candidate does not match the meaning of an association link.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4fdcb16e5beb16c5","sense":"en:interfusion|noun|c16cb197","pick":"wn_00380696-n","reason":"The definition matches the process of blending together.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b296789ede9daeb0","sense":"en:intergalactic|adj|b169a3fc","pick":"wk_2be72dddfb61","reason":"The definition matches the meaning of occurring between galaxies.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"63656737b004f4ce","sense":"en:interior|adj|e2308f9e","pick":"wn_00463784-a","reason":"The definitions are synonymous.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"34786c3c6c939165","sense":"en:interior|noun|38af7c1e","pick":null,"reason":"None of the candidates match the mathematical definition of an interior.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6ce5bf3e4dbcb5c5","sense":"en:interlace|verb|a6165591","pick":"wk_a93bfc958ef6","reason":"The definition matches the meaning of weaving together.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"64c80c5d7ca6af07","sense":"en:interlard|verb|b8517d71","pick":"wn_01376620-v","reason":"The definition matches the meaning of intersperse.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e70c3a54b39aa524","sense":"en:interleave|verb|2a6ad6d6","pick":"wn_01376620-v","reason":"The definition matches the meaning of intersperse.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2a49be3e3113b7e9","sense":"en:interleave|verb|c2a2d7e4","pick":"wk_b0a852b457b2","reason":"The definition matches the meaning of allocate.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"37db063e30bdadfb","sense":"en:interleukin|noun|47e5b8c3","pick":"wk_4cd2916d2c34","reason":"The definition matches the meaning of small regulatory proteins.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"fe91b9d8d752ed8c","sense":"en:ironbound|adj|e3ebf54f","pick":null,"reason":"The candidates do not match the meaning of rugged.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ed8159c3552808b7","sense":"en:ironclad|noun|bccff775","pick":null,"reason":"None of the candidates match the meaning of a wooden warehouse.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2bd4b2235f9e8888","sense":"en:ironer|noun|1d8aa98f","pick":"wk_b485e62efb27","reason":"The definition matches the meaning of a device for wringing laundry.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7d624ccc6614c9ab","sense":"en:ironically|adv|d4773246","pick":null,"reason":"The candidate does not match the meaning of ironically.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8da2e3051bbe276d","sense":"en:ironic|adj|31e47fd6","pick":null,"reason":"None of the candidates match the meaning of ironic.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4af69dbd3d3433e4","sense":"en:ironic|adj|43e91c15","pick":null,"reason":"The candidate does not match the meaning of ironic.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e7cc411cc2a44016","sense":"en:ironic|adj|9a61f37f","pick":"wk_fbdcddb41bd5","reason":"The definitions are synonymous.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"125404559c034ad8","sense":"en:ironing board|noun|ae981af7","pick":null,"reason":"No candidate matches the slang definition.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"401d371690931682","sense":"en:ironmonger|noun|8ee7d143","pick":"wk_a9b11f24181d","reason":"Direct match for ironmonger.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"b1d1fe80ad4bd744","sense":"en:ironmonger|noun|b68a719f","pick":"wk_a9b11f24181d","reason":"Direct match for ironmonger.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"caaac8227a110aae","sense":"en:ironwood|noun|0244cea7","pick":"wk_8ce203932268","reason":"Direct match for ironwood tree.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"69b77063213f785a","sense":"en:ironwood|noun|174b1aa5","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"1a96fc4e5b2edb21","sense":"en:ironwood|noun|1c2ee6dc","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"de8211bd4dc682e0","sense":"en:ironwood|noun|345f0c42","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"81176644fc792b6e","sense":"en:ironwood|noun|35874d76","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"798793fba86afa59","sense":"en:ironwood|noun|3ca418e4","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"5a2d71ad5f12b8cd","sense":"en:ironwood|noun|3d6d00f6","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"e20ba2b285028a04","sense":"en:ironwood|noun|5393b5ff","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"9be814287aaa8a6e","sense":"en:ironwood|noun|54be2b04","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"a3f9d95068efcaa0","sense":"en:ironwood|noun|5635b393","pick":"wk_8ce203932268","reason":"Direct match for ironwood.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"ce7b3f9a7db55bb1","sense":"en:isopterology|noun|7da4bac2","pick":null,"reason":"No candidate deals with termites (Isoptera).","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"8d0f4fb83f2c48c8","sense":"en:isopter|noun|1f4607c9","pick":null,"reason":"Isopter means visual acuity line, not listed.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"199b39682742a4b9","sense":"en:isospondyl|noun|97fee0bf","pick":null,"reason":"Isospondyl is a fish of Isospondyli, not listed.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"7258308d49f54cf9","sense":"en:isotonic|adj|3003a17d","pick":null,"reason":"Isotonic exercise definition not among candidates.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"4e6a9481c2d3c5a4","sense":"en:isotonic|adj|3965e6db","pick":null,"reason":"Isotonic solute concentration definition not listed.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2ef4721463544f85","sense":"en:isotropic|adj|f3e29ee3","pick":null,"reason":"Isotropic definition not matched by candidates.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"d6a13ec53c9b3698","sense":"en:issuer|noun|898f5a81","pick":null,"reason":"No candidate means issuer of a certificate.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"c3c43b7dfdeb4428","sense":"en:issue|noun|06e1a79b","pick":null,"reason":"None of the candidates match the definition of distribution or production.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a39897c75b219196","sense":"en:issue|noun|076a9bf3","pick":null,"reason":"None of the candidates match the definition of an outlet or flow.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"94fd78153626de8b","sense":"en:issue|noun|1351f667","pick":"wk_529fe38b26e3","reason":"Drainage is the removal of fluid, matching the definition provided.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"26ec44fd10adb5c2","sense":"en:issue|noun|331eb319","pick":"wk_e3eb64541d72","reason":"An issue is a point in dispute or question to be resolved.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ec972bb27f046987","sense":"en:issue|noun|369c214e","pick":"wk_369e214fe5a3","reason":"An issue is the end result or outcome of an event.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"adaef5d73f295a10","sense":"en:issue|noun|37964cf1","pick":"wk_5b24e546237d","reason":"Issue refers to progeny or descendants.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ebf60e5215683449","sense":"en:issue|noun|514c6b2a","pick":"wk_1352b8d8e20a","reason":"The mouth of a river is where it flows out.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"bbffc9499660a7b7","sense":"en:issue|noun|6fda746c","pick":null,"reason":"None of the candidates match the meaning of an entire set.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"318d4a442afc5689","sense":"en:issue|noun|703c838a","pick":"wk_6657a90ba1bb","reason":"An issue is a problem or concern to be resolved.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a6b84cb4085f29cc","sense":"en:issue|noun|7447181c","pick":"wk_110af35b7426","reason":"A sally is a sortie of troops.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9fe4c9154cbcdbe7","sense":"en:issue|noun|746a7f67","pick":"wk_39712b89af88","reason":"A sewer is a channel for drainage.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"04808693b089afdc","sense":"en:issue|noun|7ae7cf1e","pick":null,"reason":"None of the candidates match the meaning of leaving a state.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5dd32f45efc91e01","sense":"en:issue|noun|7c1b86ab","pick":null,"reason":"None of the candidates match the meaning of luck or divine favor.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f4b4da0f6b3de200","sense":"en:keep|noun|05cb5d88","pick":"wk_0596cfe38da6","reason":"A keep is a mistress in an extramarital relationship.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"65db0f114bad98a9","sense":"en:keep|noun|66b15aed","pick":"wk_212a37ae2fe3","reason":"Custody is the act of keeping or guarding.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"43d45ff923d08431","sense":"en:keep|noun|ae0a5a6f","pick":"wk_1ec61e516222","reason":"A case is a specific matter or piece of work.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a2a18176f355352e","sense":"en:keep|noun|c13c573f","pick":null,"reason":"None of the candidates match the specific mechanical meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d330b2982e891530","sense":"en:keep|noun|f65b7fd7","pick":"wk_5b67f365deef","reason":"A charge is a load or burden kept in one's care.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6457f051bafa210d","sense":"en:keep|verb|15c320a6","pick":"wk_cbec1b7fb6ef","reason":"To put away is to place something in its storage place.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2bdb9c91c8413497","sense":"en:keep|verb|195da0cc","pick":null,"reason":"None of the candidates match the meaning of recording in a book.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"28224a74c0654b1b","sense":"en:keep|verb|1b7b4be5","pick":"wk_29850c5dc564","reason":"To raise is to bring up or care for.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3d0d6a6ba07b1bcb","sense":"en:keep|verb|3ea9d04f","pick":null,"reason":"None of the candidates match the meaning of having rooms at college.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6009cd6b73b9d5bf","sense":"en:keep|verb|48fce075","pick":null,"reason":"None of the candidates match the meaning of recording transactions.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3bb0711a507171dc","sense":"en:keep|verb|573252d4","pick":"wk_05fc65991652","reason":"To keep is to continue in a state.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0c7ea7be1bbfa422","sense":"en:keep|verb|61054c0d","pick":"wn_02323286-v","reason":"To stock is to have in store for sale.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"fd692c5f12d668fa","sense":"en:keep|verb|761f7869","pick":"wk_4443cc611a3d","reason":"To frequent is to visit a place often.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"42668060c65d6d55","sense":"en:keep|verb|8025cafa","pick":"wk_10b7d4024332","reason":"To dwell is to live or reside.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"304fecf82c398ac9","sense":"en:keep|verb|896c92b8","pick":"wk_2b521017dc0e","reason":"To manage is to conduct or be in charge of.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"91cd836c82b97486","sense":"en:keep|verb|99bdac57","pick":"wk_5a8e730c9ec2","reason":"To fulfill is to comply with or adhere to.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"48b2987ae70350f3","sense":"en:keep|verb|bed0045c","pick":"wk_494dd8c55bee","reason":"To abide by is to remain faithful to a promise.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b477ba03b02b26ea","sense":"en:leather|noun|6baf0015","pick":"wk_23b6410c76e2","reason":"Leather is animal skin used for clothing and upholstery.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"c00760d4b5a56817","sense":"en:leather|noun|841b77da","pick":"wn_03131967-n","reason":"Leather is a common term for a cricket ball.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f1edb4990b80e9da","sense":"en:leather|noun|aabf60e6","pick":null,"reason":"None of the candidates match the meaning of a defensive play.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"208c0ffbb3fc578c","sense":"en:leather|noun|b72f1157","pick":"wk_8c63bcce0732","reason":"Leather is slang for a punch or a strike.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0deb435615b012cc","sense":"en:leather|noun|e332621a","pick":"wk_cd800a13e18b","reason":"Leather is the material used for clothing like motorcycle jackets.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3fe9e36694633829","sense":"en:leave off|verb|20774fdd","pick":"wk_d467b36f7754","reason":"To leave off can mean to omit or leave out.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b549d2434332d9e6","sense":"en:leave off|verb|db998458","pick":"wk_d826d3bb799d","reason":"To leave off can mean to remove or take away.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0f94e93dfefb0416","sense":"en:leave someone holding the bag|verb|7a112b65","pick":"wk_7379d6898173","reason":"The idiom means to leave someone with the responsibility or blame.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3215e8ee34079361","sense":"en:leaven|noun|ee160532","pick":"wk_a810810689c5","reason":"Leaven can refer to an influence that causes change.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3477f21d42b08213","sense":"en:leaven|verb|17d5dee3","pick":"wk_7755ee554f1d","reason":"Leaven can mean to expand or rise, like dough.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"35cc129be20a603a","sense":"en:leaven|verb|224e469c","pick":"wk_95dabf966d1b","reason":"Leaven can mean to contaminate or corrupt with an agent.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"855be8b88ead240e","sense":"en:leaven|verb|f1f35687","pick":null,"reason":"None of the candidates match the meaning of tempering an action.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5cab315058d68c4e","sense":"en:leave|noun|5bfa6f13","pick":"wk_02b1643b36d3","reason":"Leave as a noun means permission.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"422b5a15ff4cb867","sense":"en:leave|verb|3a85c5c9","pick":"wk_f0203b9530d3","reason":"To leave can mean to deposit or deliver something.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f7f4a2bd102c6031","sense":"en:leave|verb|4efe0891","pick":"wk_8947d675ef97","reason":"To leave can mean to stay or remain behind.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a711a45f8c0d26af","sense":"en:leave|verb|8fcdbc63","pick":"wk_4cdab0da371f","reason":"To leave can mean to depart or end a connection.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d87db89bfd72e184","sense":"en:leave|verb|dfcfe4a2","pick":"wk_4cdab0da371f","reason":"To leave can mean to terminate affiliation with a group.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1afc00e971780b00","sense":"en:leave|verb|f71badbf","pick":null,"reason":"None of the candidates match the meaning of dying.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"44edd4d83d56b987","sense":"en:leaving off|noun|8a1d94b1","pick":null,"reason":"None of the candidates match the meaning of stopping an action.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ab9a43a524427e56","sense":"en:leaving|noun|472d090a","pick":null,"reason":"None of the candidates match the meaning of leaving an association.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6ce2025a1ffa18b9","sense":"en:leaving|noun|5120219a","pick":"wk_4bc95ffce189","reason":"Leaving can refer to the remainder after removal.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"c9bddbf1391616f3","sense":"en:leaving|noun|5c0d6b8d","pick":null,"reason":"None of the candidates match the meaning of deferring action.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"fc64b0d7e6b2ff89","sense":"en:leaving|noun|bac11f4d","pick":"wk_12b5e1168302","reason":"Leaving can refer to the act of postponing or procrastinating.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"448f57925b87addd","sense":"en:leaving|noun|fb42f592","pick":null,"reason":"None of the candidates match the meaning of allowing to remain.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e84503eb86f77bb6","sense":"en:leban|noun|328d7c65","pick":null,"reason":"None of the candidates match the meaning of yoghurt.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"78174da4bf7da8c3","sense":"en:leban|noun|4535e790","pick":"wk_e62ef9c58566","reason":"Leban is a fermented milk drink.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"62ee839cc71f337a","sense":"en:lightweight|noun|3fe247ff","pick":null,"reason":"None of the candidates match the MMA weight class.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ada7f20f90f159b3","sense":"en:light|adj|0eef4028","pick":"wk_85ac8a1c6634","reason":"Light can mean trivial or of little significance.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"334fb11c00250751","sense":"en:light|adj|23905b55","pick":null,"reason":"None of the candidates match the meaning of being unburdened.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"461751ba7e86ee04","sense":"en:light|adj|250d81f7","pick":"wk_5cd559899782","reason":"Light can mean slight or small in intensity.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6ed934798aa5dfa7","sense":"en:light|adj|320ddf4d","pick":"wk_e777cda1e9d7","reason":"Light can mean dizzy or giddy.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a6793147f7b8d9d5","sense":"en:light|adj|37771765","pick":"wk_5afcaf5c7329","reason":"Light can mean thin or of low viscosity.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"14dad5e303898953","sense":"en:light|adj|60980d86","pick":"wk_e4ff0d32326c","reason":"Light can mean nimble or quick in movement.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e9ac15188aa96591","sense":"en:light|adj|61cbc09e","pick":"wk_2107bafef00f","reason":"Light can mean volatile or fickle.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f1ebcbc47be766c7","sense":"en:light|adj|7746710d","pick":null,"reason":"None of the candidates match the meaning of lightly built.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e344af91a330af95","sense":"en:light|adj|77f708e3","pick":"wk_8a4c86228d40","reason":"Light can mean spongy or well-raised.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"bdfbeb99ca8bad04","sense":"en:light|adj|83ece9d5","pick":"wk_296b6bb1bd12","reason":"Light can mean unattached or independent.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"67c335b8c3b10177","sense":"en:light|adj|890b144f","pick":"wk_603371838ffd","reason":"Light can mean cheerful or happy.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"39075025b628e357","sense":"en:light|adj|91f1dc49","pick":"wk_195e2dfc3966","reason":"Light can mean short of the standard weight.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"60ded9c301abe27c","sense":"en:light|adj|9d900e0c","pick":"wn_00361837-a","reason":"Light can mean unchaste or sexually easy.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9e831d5a9cb4c6b8","sense":"en:light|adj|aaf275ea","pick":"wk_e4ff0d32326c","reason":"Matches the definition of quick and light in movement.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3660cb7458dade8f","sense":"en:light|adj|b59baf8f","pick":null,"reason":"None of the candidates match the meaning of lacking cargo.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d347eb3ffbdbba95","sense":"en:light|adj|d7db8472","pick":"nel_552","reason":"Matches the meaning of gentle or having little force.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"19f4cbbdc24f1ce7","sense":"en:light|adj|da5ee2bf","pick":"wn_02120458-a","reason":"Matches the meaning of not serious in attitude or behavior.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"056805163a4427ea","sense":"en:light|adj|e4ac1604","pick":"wk_dc779c0a583a","reason":"Matches the meaning of lacking weapons.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0a37d18b9854cf68","sense":"en:light|adj|f4a6fae2","pick":"wn_01186733-a","reason":"Matches the meaning of having little actual weight.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3ab89a8649b39edc","sense":"en:light|noun|0608f09b","pick":null,"reason":"None of the candidates match the crossword clue meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5b6abd9e47e93e24","sense":"en:light|noun|1aebc7b3","pick":"wk_f53fc27c12c2","reason":"Matches the definition of a flame or source of fire.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f7f17d3408825530","sense":"en:light|noun|25518803","pick":"wk_23e3bb5df60e","reason":"Matches the meaning of ideas or concepts.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e7920648fe10a3d1","sense":"en:light|noun|2d870688","pick":null,"reason":"None of the candidates match the meaning of a notable person.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2371a474789e7858","sense":"en:light|noun|731f5103","pick":"wn_04720536-n","reason":"Matches the meaning of being open to public view.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"329418efceb0437c","sense":"en:light|noun|73945c50","pick":null,"reason":"None of the candidates match the crossword clue meaning.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"149e12e33d32c40c","sense":"en:light|noun|7f8067a1","pick":null,"reason":"None of the candidates match the meaning of lungs.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"10605752932d0a04","sense":"en:light|noun|8ff3d83c","pick":"wn_04268969-n","reason":"Matches the definition of a firework that burns brilliantly.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"87dca731c4fa015b","sense":"en:light|noun|9b2779cc","pick":"wk_bf86325c226f","reason":"Matches the definition of visible electromagnetic radiation.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"dd09c4c7405f6be8","sense":"en:light|noun|9f022814","pick":null,"reason":"None of the candidates match the meaning of a poorly thrown stone.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b22f7ffcda0cd501","sense":"en:light|noun|a339ffe2","pick":"wn_03665366-n","reason":"Matches the definition of a device serving as illumination.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"cf5c26f1977d6c8b","sense":"en:light|noun|d2add003","pick":"wk_7cc2947fe2ed","reason":"Matches the definition of a window opening.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d24df4194bb8388d","sense":"en:light|noun|f2e90d96","pick":"wk_279489733685","reason":"Matches the definition of the entire range of electromagnetic radiation.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"12a3214cf7dd8eec","sense":"en:light|noun|fb4f6511","pick":"wk_c02e1fb3065d","reason":"Matches the definition of the faculty of sight.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1b9a960677357805","sense":"en:light|noun|fbf0beff","pick":"wk_279489733685","reason":"Matches the definition of visible light and nearby ranges.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ebb2acaa9125c74d","sense":"en:light|noun|fcd913ca","pick":"wk_a8f9f4176322","reason":"Matches the definition of a member of light cavalry.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"95c10df25b5378e1","sense":"en:light|verb|80b9e610","pick":"wk_40c349b5e3a7","reason":"Matches the definition of finding by chance.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a3936592ccd8a9f6","sense":"en:light|verb|885018ad","pick":"wk_f5d259b7c1ad","reason":"Matches the definition of showing the way.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"c4b07fe6d14b844f","sense":"en:light|verb|a2ebbed4","pick":"wn_02118476-v","reason":"Matches the definition of noticing or perceiving.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"620545b35d73acc8","sense":"en:light|verb|c2ccb04d","pick":"wk_ba23e218a7f0","reason":"Matches the definition of becoming ignited.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"cbc54c4bae123a4a","sense":"en:line|noun|c3325931","pick":"wk_060b5da809c4","reason":"Matches the definition of a clothesline.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9f86d6e667719ec5","sense":"en:liverwurst|noun|db2707ff","pick":"wk_dd4a51d28c63","reason":"Matches the definition of liver sausage.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"36f689549b8e19cc","sense":"en:liveryman|noun|cf8b40ec","pick":null,"reason":"None of the candidates match the meaning of a liveryman.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7c71135455e8bb3b","sense":"en:livery|noun|1bb892ad","pick":null,"reason":"None of the candidates match the meaning of horse rental.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8abcae30c57f40f2","sense":"en:livery|noun|2a53a9c7","pick":"wk_ffa17a210abc","reason":"Matches the definition of a ration or allowance.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5516642cf767c0ec","sense":"en:livery|noun|3012a016","pick":"wk_30597021982e","reason":"Matches the definition of deliverance or setting free.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"56a6a21b82428bad","sense":"en:livery|noun|460a3339","pick":"wk_f325a9ba93db","reason":"Matches the definition of outward appearance.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"df827a8caa573528","sense":"en:livery|noun|5ce50fdd","pick":"wn_01108971-n","reason":"Matches the definition of delivery of property in trust.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e5aaf7b64b161c18","sense":"en:livery|noun|79eb0966","pick":null,"reason":"None of the candidates match the meaning of low-grade wool.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a8902c5a776022ae","sense":"en:livery|noun|83a5893a","pick":null,"reason":"None of the candidates match the meaning of a body of liverymen.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7a44e8f41706ce7f","sense":"en:livery|noun|a378e94a","pick":"wn_06553472-n","reason":"Matches the definition of a writ for recovery of property.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2bbeda54210b8c00","sense":"en:livery|noun|ab3e992e","pick":"wk_5636af031071","reason":"Matches the definition of a building for horses.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ec5734065ca975a1","sense":"en:liver|noun|8727445a","pick":"wn_14692844-n","reason":"Matches the definition of metallic-looking sulfides.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"efc162d732dbb900","sense":"en:livestreamer|noun|0e9f0bd6","pick":"wk_c1f7c5d9bc6a","reason":"Matches the definition of a person who streams online.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"59841583ce8f34e0","sense":"en:live|adj|2d2d1421","pick":"wk_a35dfb14fb98","reason":"The gloss matches the definition of standing out from others.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5fd94e1e4c16ebff","sense":"en:live|adj|34f11ef1","pick":"wk_6cb083ec0c80","reason":"Active matches the definition of having the power of acting.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"55a3479efa116451","sense":"en:live|adj|5b00e694","pick":"wk_77bd74d63f8b","reason":"Vivid matches the definition of clear, detailed, or powerful.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0afb083de4ee4542","sense":"en:live|adj|5e2b71b5","pick":"wk_469c35394af1","reason":"Active as brisk or lively matches the definition of energetic.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e0f3f830d47c0c43","sense":"en:live|adj|61bb2f9b","pick":null,"reason":"None of the candidates match the meaning of non-animated.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9f1f5c17590f723c","sense":"en:live|adj|7c51e58f","pick":null,"reason":"None of the candidates match the linguistic definition provided.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2593866a95841e29","sense":"en:live|adj|96161b60","pick":null,"reason":"None of the candidates match the acoustic definition provided.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a0a0f1936be5d55b","sense":"en:live|adj|9a0535ad","pick":"wn_02124253-a","reason":"Functional matches the definition of being ready for use.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e9d6ef1cfff02430","sense":"en:live|adj|b7c6a579","pick":"wk_64b03ae2cf8e","reason":"Explosive matches the definition of being able to explode.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3179710e0fe705d2","sense":"en:live|adj|ca0b8fd4","pick":"wk_a94f00f28885","reason":"Actual matches the definition of existing in reality.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"91d38a53e649498e","sense":"en:live|adj|dddc21b6","pick":"wn_02124253-a","reason":"Functional matches the definition of being ready for use.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"14b02fcbded2e6f6","sense":"en:live|adj|f668a173","pick":null,"reason":"None of the candidates match the definition of taken from a living animal.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"af6350248067ae46","sense":"en:live|adj|ff9ee239","pick":"wk_055ae2e6d1aa","reason":"Burning matches the definition of being in a state of ignition.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"eb45f1b05a85ade4","sense":"en:live|verb|21cf63d6","pick":"wk_fd7d0c370469","reason":"Cope matches the definition of dealing effectively with something.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d38ab9ac0c699d82","sense":"en:live|verb|27661990","pick":null,"reason":"None of the candidates match the definition of passing life.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9d4cda6de6d9b105","sense":"en:live|verb|470d72a2","pick":"wk_07258b38a423","reason":"Spend matches the definition of consuming or using up time.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b29bc105e4a97d1a","sense":"en:live|verb|51217dc9","pick":null,"reason":"None of the candidates match the definition of enduring in memory.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"2bf7ca1860936e68","sense":"en:live|verb|acf133ea","pick":"wk_2724fa24994d","reason":"Live matches the definition of having permanent residence.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7e86233f99a49738","sense":"en:live|verb|b42e87ac","pick":"wk_8947d675ef97","reason":"Stay matches the definition of remaining in a particular place.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"24cca37aabc86637","sense":"en:live|verb|b45f9216","pick":"wk_2724fa24994d","reason":"Live matches the definition of having permanent residence.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7f263e8bf8f54a93","sense":"en:live|verb|d4524f55","pick":"wn_02568672-v","reason":"Practice matches the definition of acting habitually in conformity with.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"07052722abc6506e","sense":"en:live|verb|d753b5a6","pick":"wk_52f705788305","reason":"Float matches the definition of being capable of floating.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"79214f22a788810c","sense":"en:livid|adj|bebb9836","pick":"wk_7210554bfcbf","reason":"Pallid matches the definition of appearing pale or wan.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"823ea623dc48a825","sense":"en:living fossil|noun|7544bd4d","pick":"wk_9da4c32c27e3","reason":"Living fossil matches the definition of a species found living.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"aea5f45c78379e0a","sense":"en:living out|phrase|090e192c","pick":null,"reason":"None of the candidates match the definition of living to the end.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e3f85d6efe6b7c23","sense":"en:living room|noun|9b77f6b9","pick":null,"reason":"None of the candidates match the definition of land for settlers.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b2d957af078b6f13","sense":"en:livingly|adv|f92005c5","pick":"wk_b682f88ec94c","reason":"Vividly matches the definition of in a vivid manner.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"345830ee87e33c3c","sense":"en:loaf|noun|3677475b","pick":null,"reason":"None of the candidates match the definition of a configuration of cells.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"eaeb6b3b84ba4596","sense":"en:loam|noun|95987471","pick":"wk_fe2b7beb5f43","reason":"Loam matches the definition of a type of soil.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b7db9a349be98e1c","sense":"en:loan|noun|52d04b97","pick":null,"reason":"None of the candidates match the definition of an act of lending.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"11f7828731835534","sense":"en:loan|noun|d8b4bdad","pick":null,"reason":"None of the candidates match the definition of permission to borrow.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"c4071a4215fe85c0","sense":"en:loathing|noun|f7ac4578","pick":null,"reason":"None of the candidates match the definition of strong hating.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"fe40ee48b969897d","sense":"en:loath|adj|d0aa7da7","pick":"wk_159b64258e47","reason":"Loathsome matches the definition of highly offensive.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5922d0f145697442","sense":"en:loath|adj|e45e40e2","pick":"wk_969c7d1661d5","reason":"Hostile matches the definition of not friendly or appropriate to enemy.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1930d39ec2d4e84b","sense":"en:lobby|noun|2160c600","pick":null,"reason":"None of the candidates match the definition of a virtual chat area.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"7af683522030ee80","sense":"en:lobby|noun|71796287","pick":null,"reason":"None of the candidates match the definition of a margin in kabaddi.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d5442813e2651e9f","sense":"en:lobby|noun|7838135d","pick":"wk_a3a32253542b","reason":"Lobby matches the definition of an entryway or waiting area.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"982625d6833eab62","sense":"en:lobby|noun|b2611746","pick":null,"reason":"None of the candidates match the definition of a legislative hall area.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"345485d89b798454","sense":"en:lobby|noun|ca34415e","pick":null,"reason":"None of the candidates match the definition of a ship cabin area.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"782f8e1eb1badd6e","sense":"en:lobby|noun|ef6725c0","pick":null,"reason":"None of the candidates match the definition of a virtual waiting area.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"07656f73b68f765b","sense":"en:lobby|noun|f1ba96b7","pick":"wk_59bff92c5088","reason":"A confined place for cattle formed by hedges or trees.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"735b3a604bfc09ad","sense":"en:lobe|noun|67f39025","pick":"wk_63d10a903eff","reason":"Patterns left on ice or surfaces.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"6c28707f12b8b96e","sense":"en:loblolly|noun|04c90d69","pick":null,"reason":"No specific candidate matches Pinus taeda.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"ad992e93a97e4431","sense":"en:loblolly|noun|74a81b7c","pick":"wk_04cbcf291bc6","reason":"A lout or bumpkin.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"65463c27b87c7595","sense":"en:loblolly|noun|766fd070","pick":"wk_ce35cbceedcc","reason":"Deep mud or mire.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"592dc28f6b4bb4f0","sense":"en:lobotomy|noun|755c5283","pick":null,"reason":"No candidate matches the figurative meaning.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"9e4c5e206b5453a1","sense":"en:lobotomy|noun|a70e0ce6","pick":"wk_5da78b793d69","reason":"Surgical operation involving cutting into a brain lobe.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"fd77c7a3ca7a8a6a","sense":"en:lobster pot|noun|d4c7fb87","pick":"wk_eb780dce05a3","reason":"A trap used to catch lobsters.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"3c62896d1564ea86","sense":"en:lobster pot|noun|e84ca76e","pick":null,"reason":"Refers to a helmet type.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"a3f8d0b86521d8fa","sense":"en:lobster|noun|30e754ee","pick":"wn_10029985-n","reason":"A British soldier wearing a red coat.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2c410e15d31bb69b","sense":"en:lobster|noun|41ac2c86","pick":"wk_6db4c5ca1f96","reason":"A slipper lobster belonging to Palinuridae.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"58b0aa41bc791984","sense":"en:lobster|noun|9e58e1f8","pick":null,"reason":"Australian twenty-dollar note.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"a2377eed945843d5","sense":"en:lobster|noun|c165c856","pick":null,"reason":"Refers to a squat lobster.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"119857ea03c34475","sense":"en:lobulation|noun|95c9d3ec","pick":null,"reason":"Forming into lobules.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"1500c2247b3957d0","sense":"en:lobule|noun|6f9613fe","pick":"wk_c39dccdb26b8","reason":"The epiblast or tongue-like structure in grasses.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"049be45605434bff","sense":"en:lobule|noun|c1ba97de","pick":null,"reason":"Liverwort bilobed leaf smaller lobe.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"f851482d98935aa7","sense":"en:lob|verb|3a13dbe0","pick":"wk_50f082fdadbd","reason":"To reach or arrive at a place.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"4f72d746dad21976","sense":"en:lob|verb|6fc7838b","pick":"wk_1a24861a36e9","reason":"To throw.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2a0924ef98ce9e80","sense":"en:lob|verb|c26620c3","pick":null,"reason":"To hit, kick, or throw over another player.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"431ecf9be71ccba0","sense":"en:lob|verb|d685a999","pick":"wk_8fe042c61c1a","reason":"To let fall heavily or lazily.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"4eb462ed9cede322","sense":"en:lob|verb|e70ed1f7","pick":"wk_3fd50b7e78ae","reason":"To put or place.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"b693f76248c4da76","sense":"en:locale|noun|98d9bfb8","pick":"wk_1f586363769e","reason":"Event location.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"a6f1bade0fd15c5b","sense":"en:localism|noun|1b5e5e4f","pick":"wk_4777a2c28304","reason":"Attachment to or preference for a particular local place.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"4b348ff6eb682837","sense":"en:localism|noun|2da1ae9f","pick":null,"reason":"Medical belief about fever origins.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"7a8915a90826fd04","sense":"en:localism|noun|4a95065d","pick":null,"reason":"Approach to linguistic expressions.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"ad551a8149aed88b","sense":"en:localism|noun|94816e7e","pick":null,"reason":"Belief that language functions are localized in the brain.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"87d924dfdbe034bb","sense":"en:localism|noun|a53f3e49","pick":null,"reason":"A thing characteristic of a particular local place.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"94954f48dcfc3575","sense":"en:logorrhea|noun|8676928a","pick":"wn_07090108-n","reason":"Excessive use of words; prolixity.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"babc732d72a07ed8","sense":"en:logosphere|noun|6f2e3e56","pick":"wk_33c91cc1844f","reason":"Network of information connecting people.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"fff4588618668cfe","sense":"en:logosphere|noun|d90fbcc6","pick":null,"reason":"The age of writing.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"141974a6b6c395aa","sense":"en:logo|noun|7485d8d7","pick":null,"reason":"A single graphic containing separate elements.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"531f5a7158a89188","sense":"en:logo|noun|b46e8a27","pick":"wk_5f2859864607","reason":"An audio recording or jingle.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"371625d8eabe6363","sense":"en:logo|noun|e396094d","pick":null,"reason":"An ensign or badge of office.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"28a7f2563a168187","sense":"en:logrolling|noun|6a960f67","pick":"wn_01110063-n","reason":"Trading of favors among legislators.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"325e91e6b4c76e11","sense":"en:log|noun|08eae71d","pick":"wk_5bdd5a93bfee","reason":"The trunk of a dead tree.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"80e114d6276a683c","sense":"en:log|noun|26a3bfed","pick":"wk_9aefab792b32","reason":"A solid and long piece of feces.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"624b785d64d13f2d","sense":"en:log|noun|33d17539","pick":"wk_15868545cf61","reason":"A weight or block to prevent rope passing through.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"207176821acd0224","sense":"en:log|noun|53a3fc30","pick":"wk_e9423608d540","reason":"A rolled cake with filling.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"d9ee2e46b702de64","sense":"en:log|noun|5bc2d07a","pick":"wk_d0050134ba83","reason":"A blockhead or very stupid person.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"72c51af1c8209e8d","sense":"en:log|noun|5d16fd27","pick":"wk_2da67e2a6618","reason":"A unit of length equal to 16 feet.","model":"gemini-flash-lite-latest","date":"2026-12-30"}

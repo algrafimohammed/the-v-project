@@ -75691,3 +75691,822 @@
 {"key":"a998e2ed8aaf3ba0","lang":"ar","gloss":"تزيين بالمسامير أو تزيين بارز بالمسامير، أو كما لو كان بالمسامير.","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-30","version":"2","sig":"578221d1"}
 {"key":"cb3b75d95b30c547","lang":"ar","gloss":"(متعدٍ) القضم بخفة (شخص أو حيوان، أو جزء من جسدهم)، خاصة بطريقة محبة أو مرحة؛ (لازم) القضم بخفة، خاصة","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-30","version":"2","sig":"578221d1"}
 {"key":"54936ead7642d3bb","lang":"ar","gloss":"يفتقر إلى التنوع منه؛ لا يمكن تمييزه","ok":true,"model":"openrouter/nvidia/nemotron-3.5-super-vl:free","date":"2026-12-30","version":"2","sig":"578221d1"}
+{"key":"014e66bab333fbce","lang":"ar","gloss":"ألقى تعويذة على","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"02787d7c4ad74e4a","lang":"ar","gloss":"يتحدث، أو يُتحدث به، بحرية أو صراحة أو جرأة؛ ناطق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"29eeef492d53a348","lang":"ar","gloss":"مبتهج.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c9798a97baeccd19","lang":"ar","gloss":"استولى","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"347b2610dc5986f5","lang":"ar","gloss":"المنطقة بعد غلاف الكواكب الجوي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5bbea32046c5cbed","lang":"ar","gloss":"استلمَ","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3920069b9ce0403c","lang":"ar","gloss":"قدرة الإدراك بالرؤية: البصر (النظر; الرؤية).","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ceb7ccd49ea39ca4","lang":"ar","gloss":"بشأن","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"6e7d29385f9d997f","lang":"ar","gloss":"غير مثير للاهتمام","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"dcc2b5dfc6ac2445","lang":"ar","gloss":"أخذ بعيدًا","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"02d83ccbb0e542d8","lang":"ar","gloss":"فرض","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"different nuance","better":"فرض"}
+{"key":"85abfd31909caa0c","lang":"ar","gloss":"متعامل مع الموضوع","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"46e16e8c591211c1","lang":"ar","gloss":"جاء في بداية أو مقدمة؛ بدأ","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"sentence instead of verb","better":"رأس"}
+{"key":"ac2c0256459dff64","lang":"ar","gloss":"في التاريخ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"87c20655b6072bd6","lang":"ar","gloss":"حسّن","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5d4d7f20b81df010","lang":"ar","gloss":"شَكَّل رأسًا (على أو لـ)؛ ركّب أو زوّد (شيئًا) برأس","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"sentence instead of verb","better":"شَكَّل رأسًا"}
+{"key":"adcf7fb512fc9fa4","lang":"ar","gloss":"بـ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"814eef5f5702a52c","lang":"ar","gloss":"دَبّوس","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"8b5e49f3b25be6e3","lang":"ar","gloss":"جعل أكثر حلاوة، أو أكثر متعة، أو أكثر قبولًا","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"sentence instead of verb","better":"جعل أكثر حلاوة"}
+{"key":"aa445f83c109cd2f","lang":"ar","gloss":"صار أفضل","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"720c185f8983bbeb","lang":"ar","gloss":"يُشَكِّلُ عِبَارَاتٍ ظَرْفِيَّةً لِلْحَالِ: by, -ly","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"c7f9df80d99d70e0","lang":"ar","gloss":"فعل البقاء في حالة ترقب","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"bc2b3bd3ae247efe","lang":"ar","gloss":"عن كلمة: عنى","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"wrong verb form","better":"عن كلمة: يعني"}
+{"key":"910efff2b32acf32","lang":"ar","gloss":"طوّل بالسحب","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b0bf263a471c94d5","lang":"ar","gloss":"قدر","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"6a84519105943c4f","lang":"ar","gloss":"أتمّ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"11a8590b1fc360df","lang":"ar","gloss":"وافق على","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b7d93049022a33d5","lang":"ar","gloss":"شيء تحتي","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"cdf369bbdd8eb6b6","lang":"ar","gloss":"التمسك باليد: توقف عن أخذ المزيد من البطاقات وأنهى يده.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"888612175082027d","lang":"ar","gloss":"لحظياً","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d7b97a0c1206e8a2","lang":"ar","gloss":"شخص نحيف أو ممشوق؛ وخاصة امرأة مسطحة الصدر.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"064ad575aee87721","lang":"ar","gloss":"صبر على","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing","reason":"missing verb","better":"يصبر بصبر"}
+{"key":"99232bc39ba4b0e4","lang":"ar","gloss":"حالة أو صفة كون جيدًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2b7d00e59910cc2d","lang":"ar","gloss":"الورقة المأخوذة بقطع مجموعة الورق.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5e13eca4b1d07a2b","lang":"ar","gloss":"بلطف","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2469dfac1b633d3b","lang":"ar","gloss":"\"ابتعد\"","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"a4cb6c127ae0708a","lang":"ar","gloss":"يظهر الرشاقة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e7a40edcb3e81905","lang":"ar","gloss":"صيغة التفضيل من الصفة good","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"added","reason":"foreign word included","better":"صيغة التفضيل من الصفة جيد"}
+{"key":"75d6fb608d643bc0","lang":"ar","gloss":"8. خاصية في الفعل","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c4ce6cf2f1633d6a","lang":"ar","gloss":"مساحة ملء على نموذج أو قالب","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"5cdac8ccaaf6b5ef","lang":"ar","gloss":"تماسكَ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"57da80e6b7ff1e99","lang":"ar","gloss":"كلمة أفقية في الأكروستيك المزدوج أو الثلاثي.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"c0ee33a435f44a1a","lang":"ar","gloss":"تأثير يجعل جسمًا يغيِّر حركة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"5d7851edc263ddad","lang":"ar","gloss":"اصطحبَ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"b7dfcd3be9cdab17","lang":"ar","gloss":"في الأعلى","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"71fb25d5fd77ac40","lang":"ar","gloss":"قبضَ على","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"72f223fefc0ba4c4","lang":"ar","gloss":"وضع حدًا لـ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"af0c672f38f820ea","lang":"ar","gloss":"فعل النطق","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"76832f6ad15f811b","lang":"ar","gloss":"ضغط من جانبين أو أكثر في وقت واحد","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"ad298f22aca291a9","lang":"ar","gloss":"منتسٍ نتيجة المخدرات أو الكحول","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"misspelled word","better":"مُنتَسٍ نتيجة المخدرات أو الكحول"}
+{"key":"93675a6d1a0d0464","lang":"ar","gloss":"أداة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"e6ec69b2abca5868","lang":"ar","gloss":"جعل نهائيًا أو ثابتًا؛ أنهى أو أتمّ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"693dd141bfb7f282","lang":"ar","gloss":"اسْتُخْرِجَ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b7a6a09b62f980f2","lang":"ar","gloss":"ضربة ضارب تُلعب بحركة متأرجحة للمضرب، لضرب الكرة إلى الخلف من نقطة البوينت","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"0fec5f163c4f8762","lang":"ar","gloss":"يشير إلى مبدع عمل ما","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"dc976da2fd7b79e7","lang":"ar","gloss":"الوصول بالحساب","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"c73ef869831ba318","lang":"ar","gloss":"فَصَلَ أو حَذَفَ، في حالة كان مرتبطًا فيها سابقًا","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"34f28839e18a15fe","lang":"ar","gloss":"حاكم","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e775afc3716cda88","lang":"ar","gloss":"قطعة لحم سميكة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6b26485afb549d32","lang":"ar","gloss":"إضافة ملكية: عائد لـ","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8eb963f86f3ab420","lang":"ar","gloss":"المحتوى التجريدي لتصريح، دون الإشارة إلى صيغته","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0255fe3b64afbf37","lang":"ar","gloss":"قصد التعبير، ضمن، ألمح إلى، غمز إلى","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"added","reason":"added word","better":"قصد التعبير، ألمح إلى، غمز إلى"}
+{"key":"3366af6a4aa7ab13","lang":"ar","gloss":"إعلان ذو سلطة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5aee5e3cec384bae","lang":"ar","gloss":"قاع","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"ec5798b8eef48035","lang":"ar","gloss":"طريقة يُنجز بها شيء ما","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"c9102cc4a207742a","lang":"ar","gloss":"مجازًا: مكان المنشأ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"e2773553ae643c49","lang":"ar","gloss":"عيب","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4ac96bb22b7cd94d","lang":"ar","gloss":"أعطى كحصة أو نصيب","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"45fb0d3d58419c62","lang":"ar","gloss":"قدر","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"3076182dcfe53281","lang":"ar","gloss":"ميثاق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"30fb860e61b1c33b","lang":"ar","gloss":"اتفاقية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"db5260f6dc37be60","lang":"ar","gloss":"تقسيم","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"4a3f0fd64d5e8e5b","lang":"ar","gloss":"تقاطع","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"b6a02e9710188a15","lang":"ar","gloss":"تَرَّكَ","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect meaning","better":"تركي"}
+{"key":"89456e68d7c24287","lang":"ar","gloss":"بيع وشراء","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c338dd2a8f976c1b","lang":"ar","gloss":"استدعى","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d03fe142bfd641b9","lang":"ar","gloss":"(لازم) فشل","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9ea6a49e57c317e4","lang":"ar","gloss":"شرفة صغيرة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d9464b886f4ea60b","lang":"ar","gloss":"تَرْك","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5e337df8ff50e199","lang":"ar","gloss":"وقف ساكنًا خلف كلب آخر أشار.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing and added","reason":"verb mismatch","better":"يقف ساكنًا خلف كلب آخر أشار."}
+{"key":"bb440b4dc12a0020","lang":"ar","gloss":"انتفاخ","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"deb76d1eca461cc2","lang":"ar","gloss":"أصبح أقصر","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"8da166fefc5d51ad","lang":"ar","gloss":"هدوء","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"90ad5bc5dad05cd8","lang":"ar","gloss":"خاتمة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"573ebf45d174d23d","lang":"ar","gloss":"طرف الورقة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5d47bba5a342c67f","lang":"ar","gloss":"مصدر دَرَجَ (daraja, «اللف») (الوزن الأول)","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"43c1c20ce09aa4e6","lang":"ar","gloss":"تمشيط ببطاقة؛ التنظيف أو الفك بالندف.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"35682a72b63a2a3e","lang":"ar","gloss":"دمج (حرف جر) مع أداة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"5b32fecb15694cfb","lang":"ar","gloss":"استخدم جهاز الندف","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"a500abc62ee60060","lang":"ar","gloss":"رَكِبَ القارب","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"393b0ba2e095272b","lang":"ar","gloss":"عمود الزهرة","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect term","better":"ژنستميوم"}
+{"key":"e359b3fb15dffcf1","lang":"ar","gloss":"حدود خارجية، أو أجزاء أو سطح","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c8215c5cd743dab8","lang":"ar","gloss":"فعل العصر أو الضغط لإخراج","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c326cf0724651efc","lang":"ar","gloss":"مفارش","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"50978ab28a64a316","lang":"ar","gloss":"أطلق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7c81a40fe779d644","lang":"ar","gloss":"قليل القيمة أو الأهمية؛ لا يستحق سوى القليل من الاهتمام أو لا يستحقه إطلاقًا؛ حقير؛ دنيء.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"a285a080a87ae480","lang":"ar","gloss":"مُقَدِّمٌ لنعت","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"8900ec595e27e68e","lang":"ar","gloss":"ندب.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"982a7dee7bef3214","lang":"ar","gloss":"نزعة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"a73ac63cc3171f16","lang":"ar","gloss":"عدد من الأشياء التي تتبع واحدًا تلو الآخر","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"00480551c357303f","lang":"ar","gloss":"شَبَّكَ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"842566d48df102fe","lang":"ar","gloss":"انطلق","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"873dc648a9872741","lang":"ar","gloss":"غير مغلف","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"88f9a84ddb6133ab","lang":"ar","gloss":"ارتفع","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4d94181f4b29df1e","lang":"ar","gloss":"طائر الفناء.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f1f639e61c204f90","lang":"ar","gloss":"حدد","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"0d2d1bd4f851e640","lang":"ar","gloss":"أشرق","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"09597068bede6ae9","lang":"ar","gloss":"جعل مقياسًا تناظريًا يصل إلى دبوس التوقف عند الحد الأقصى للمدى.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1400e0b8891f7c59","lang":"ar","gloss":"أشرق","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"6db0e2c668233715","lang":"ar","gloss":"(غالباً جمع) الأعمال المجمعة لمؤلف","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4abf1cd29d0ab488","lang":"ar","gloss":"جاء صباحًا","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d050fa18d5ea1af5","lang":"ar","gloss":"مرادف black letter.","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"added","reason":"added English phrase","better":"مرادف الخط الأسود"}
+{"key":"69945b78cf5b9b44","lang":"ar","gloss":"قال صباح الخير","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f489870339be72c4","lang":"ar","gloss":"بالإضافة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"a2a29b734b2911b3","lang":"ar","gloss":"توقعات","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2a16464efedf64eb","lang":"ar","gloss":"أي شيء غير سار يجب تجرعه","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"69a8ace4cb306149","lang":"ar","gloss":"ابتهج","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"b9de1bb09c9fa6de","lang":"ar","gloss":"أضاف مادة إلى أو أعطى مادة لـ","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5e0ff21f647f6a7d","lang":"ar","gloss":"مواد غذائية تُستخدم لحشو أخرى","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"b7558d6adaeca322","lang":"ar","gloss":"سماد يُوضع في حديقة المرء","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"10e884586037255a","lang":"ar","gloss":"(عن القمر) ضَؤُلَ","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect verb form","better":"(عن القمر) يضاؤل"}
+{"key":"1e68b4c119bdd12d","lang":"ar","gloss":"شخص يسوق شيئًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"85ca75b673a6e198","lang":"ar","gloss":"تقني","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"4e969ba63c04313b","lang":"ar","gloss":"شيء يسوق شيئًا آخر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"be8b091d10c433bf","lang":"ar","gloss":"متخصص","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"94e735be3c0cd14f","lang":"ar","gloss":"شيء يسوق شيئًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"bf1a2eff18d7dbb9","lang":"ar","gloss":"سلوك حكيم أو نافع أو حصيف؛ حكمة، وسابقًا مع إيحاءات بالمكر.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"e6bf8094c1d4ecb8","lang":"ar","gloss":"تحديدًا، دهاء سياسي أو (سابقًا) مكر؛ (تدبير إدارة الدولة).","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"61b562651f156942","lang":"ar","gloss":"شبق؛ رغبة جنسية (خاصة لدى أنثى الحيوان)","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"905e73f08376c2d4","lang":"ar","gloss":"أعدّ (كوكتيلًا) بسكب السائل بين كؤوس الخفق من ارتفاع.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d0e20e4187664bb3","lang":"ar","gloss":"عن النار: احترق.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"f246ea4432874e35","lang":"ar","gloss":"سنبلة («نوع من النورات الزهرية») مكونة من سنبلات.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1cfdab92cfc29d34","lang":"ar","gloss":"ملأ (وعاءً) حتى الحافة (noun etymology 1, noun sense 1.1) أو القمة أو الطرف العلوي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ba7ab7c54b980a33","lang":"ar","gloss":"جزء من خطبة أو فقرة أو جملة أو بيت شعر؛ شبه جملة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"17013110fede09dc","lang":"ar","gloss":"كلام خافت أو شكوى","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"754baca40177ce04","lang":"ar","gloss":"إحدى الكرات الحمراء الـ 15 المستخدمة في السنوكر، متميزة عن الكرات الملونة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"a6f6c19d27aa8ec2","lang":"ar","gloss":"الطيطوى","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing","reason":"missing definition","better":"طيّ أحمر"}
+{"key":"d1129d196cf8e623","lang":"ar","gloss":"ذو درجة حمراء أكثر من المعتاد بسبب الإحراج أو الغضب أو حرق الشمس وما إلى ذلك؛ محمرّ.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"28f15d77428f0357","lang":"ar","gloss":"منطقة فرعية من إقليم كيبك؛ التقسيم من المستوى الأول؛ محافظة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0ad161e15db20ebe","lang":"ar","gloss":"عملية أو نتيجة الانكماش أو الانقباظ","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f0dbb2e7f7019fb3","lang":"ar","gloss":"مُحَقِّقٌ للنصر؛ منتصر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9566e66202e04f37","lang":"ar","gloss":"في حالة من العمل","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"26077132a1d2deec","lang":"ar","gloss":"بائس","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c45e62dce7e39d7a","lang":"ar","gloss":"معدم تمامًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9f435f09953dbfd0","lang":"ar","gloss":"شريط خشبي ممتد على الأرض تُدحرج عليه كرة البولينغ.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"de40723d5202a05a","lang":"ar","gloss":"عزلة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ecff54ee2469ee82","lang":"ar","gloss":"شديد النضج الخفيف جدًا؛ يُترك نيئًا وباردًا جدًا","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"missing","reason":"missing part","better":"شديد النضج الخفيف جدًا؛ يُترك نيئًا وباردًا جدًا"}
+{"key":"a5647f900a6b9e52","lang":"ar","gloss":"وعاء صبغة شعر، ومن ثم مع لون شعر المرء الناتج عن الصباغة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"856de7ed4ebbf5f4","lang":"ar","gloss":"فعل الشفط","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b6b4e4345c3797f5","lang":"ar","gloss":"جزيرة أمان.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"392af254d276a8a5","lang":"ar","gloss":"طبّق الحماية.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"2da8c6e01a3f50dc","lang":"ar","gloss":"مجموعة من الثدييات المائية، خاصة قضاعات، و خاصة عندما تكون ظاهرة على سطح الماء.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1745d80ee1b8f733","lang":"ar","gloss":"امتهن كعمل.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"0709de3d981ba702","lang":"ar","gloss":"صار مسطحًا","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d79fdf3660793a5c","lang":"ar","gloss":"مشكّل لذنب","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"83a9cfe6e6932c7e","lang":"ar","gloss":"أقام عيدًا","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"f8bb501c5ce98c9b","lang":"ar","gloss":"مهرجان","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"4ddac528f2e63ec5","lang":"ar","gloss":"أتلوم","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"1116d7ef4cd631d2","lang":"ar","gloss":"كون المشكلة محلولة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"6ce6205cfadedb83","lang":"ar","gloss":"معروف","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e0d0bf0399b298e8","lang":"ar","gloss":"بلوستوكينغ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"1feb3b0b14d56570","lang":"ar","gloss":"اضطراب","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"meaning mismatch","better":"اضطراب"}
+{"key":"1a088a8713682c80","lang":"ar","gloss":"مدير حوار","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"added","reason":"added word","better":"مدير"}
+{"key":"db73f982f17ef6cd","lang":"ar","gloss":"اتجاه في مجالات مختلفة أو فئات اجتماعية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"070da9f68ccaf8df","lang":"ar","gloss":"دفع بقوة كما لو بلكمة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"310357eee87b66c0","lang":"ar","gloss":"راغب","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3db7f55630ad9b8c","lang":"ar","gloss":"مارسَ قدرة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"13f29d6488691135","lang":"ar","gloss":"جعل معيبًا أو ناقصًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5b6e610ee6ad4a68","lang":"ar","gloss":"إطار مستدير يمثل الكلام في الرسوم المتحركة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"26e863d650fccdda","lang":"ar","gloss":"جعل يشعر بأنه أقل قربًا أو ودًا؛ نفّر أو أبعد","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"645a87c84ce6f454","lang":"ar","gloss":"تقتير قهري أو مبالغ فيه","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f42375358fbe78a6","lang":"ar","gloss":"الصين في الصين الواحدة، مؤكدًا على وجود دولة صينية واحدة فقط بحكم القانون","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"de485c46cca49a36","lang":"ar","gloss":"لقّن","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"03d2faac9d7250b8","lang":"ar","gloss":"الزبائن المعتادون (أي العملاء) لعمل تجاري؛ الدعم التجاري","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d861d786ba5a29b2","lang":"ar","gloss":"قطعة أرض صغيرة تُركت غير مدمجة بسبب عمليات مسح متضاربة أو خطأ في المسح.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"994fbdf65103b858","lang":"ar","gloss":"شخص ذو مظهر أو لباس غريب الأطوار؛ \"مفزعة\"","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"wrong sense: adjective instead of noun","better":"شخص ذو مظهر أو لباس غريب الأطوار؛ \"مفزع\""}
+{"key":"e475ee1aeed87482","lang":"ar","gloss":"غير تافه، ولا يقبل أي خارج قسمة صحيح غير تافه؛ غير متشاكل مع الكائن النهائي، بحيث تكون كائنات القسمة الوحيدة له (حتى التشاكل) هي الكائن النهائي ونفسه","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"413714ee0ab6cc3f","lang":"ar","gloss":"منطقة في الجمجمة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6fcc93fc540942b4","lang":"ar","gloss":"لامس (بلا إرادة)، تلاقى أو تقاطع","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8a5222bc8f540f69","lang":"ar","gloss":"لعبة الأطفال المسماة المطاردة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"abe9cbbd91016954","lang":"ar","gloss":"بدأ في استهلاك أو استخدام","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c5a17016af350b87","lang":"ar","gloss":"طريقة العمل الخاصة أو المميزة، أو مقاومة مفاتيح الآلة للأصابع","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"cd7c96d3844a412f","lang":"ar","gloss":"علاقة تواصل وثيق أو تفاهم وثيق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"675f2a6cb8314596","lang":"ar","gloss":"يحتوي على أكثر من نسبة ضئيلة من الكحول في محتواه","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"efd0e3473eed5493","lang":"ar","gloss":"أن يخدع خصماً ويستغل ردود فعله بتقنية أو مناورة معينة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"2e4082331253df87","lang":"ar","gloss":"يجعل صاحياً، خالياً من السكر.","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"adds 'from sugar'","better":"يجعل صاحياً، خالياً من السكر"}
+{"key":"748ae336f61b3c7c","lang":"ar","gloss":"غير مختلّ بسبب المخدّرات الترفيهية.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"16f13b48dacea394","lang":"ar","gloss":"شحم الحيتان أو غيرهما من الثدييات البحرية.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"7cf74f26b238bf4c","lang":"ar","gloss":"سمكة إيثيوستومية صغيرة، إيثيوستوما ستيجمايوم، شائعة في شرق الولايات المتحدة.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"9748a5af530a1298","lang":"ar","gloss":"استولى على بغير إذن","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"c1511e8f19751ea9","lang":"ar","gloss":"ضمّ إقليماً","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"110ea2782d64f461","lang":"ar","gloss":"تتابع من الرؤوس المُرماة في لعبة تو-أب.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"e463fad320ea723a","lang":"ar","gloss":"أي رجل، فتى، شاب.","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"adds unrelated words","better":"طفل صغير"}
+{"key":"6892dd2392545348","lang":"ar","gloss":"حافة مرتفعة على طول طرف شيء ما، مثل بئر أو عين قبة، كالتقوية.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"75ba3082f924eeb6","lang":"ar","gloss":"أي رجل، فتى، شاب.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"073a7a4fbd8d7739","lang":"ar","gloss":"أرسل بريداً إلكترونياً (المعنى 3 للاسم) أو رسائل بريد إلكتروني إلى","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"imperative instead of infinitive","better":"يُرسل بريدًا إلكترونيًا (المعنى 3 للاسم) أو رسائل بريد إلكتروني إلى"}
+{"key":"af374b00c8bf4e61","lang":"ar","gloss":"وضع في سلة كبيرة","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"adds wrong object","better":"وضع في سلة ملابس"}
+{"key":"36f6ae8a6b2a3941","lang":"ar","gloss":"فقرات أو مقتطفات جميلة من الشعر","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d1e18df736e071d0","lang":"ar","gloss":"النمط أو الذوق السائد؛ الهياج؛ موضة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"f42801b0047ba1e6","lang":"ar","gloss":"صعد بالخطوات؛ مر عبر خطوة بخطوة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d5619757ce010429","lang":"ar","gloss":"أن يتسبب في التراجع؛ أن يتدحرج أو يدفع للوراء؛ أن يطرد","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"2059b99ff3a253a5","lang":"ar","gloss":"صوت حاد أو صريف أو ثاقب","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"bc2e48b00fb28312","lang":"ar","gloss":"صرخة قاسية وحادة، مثل صرخة شخص في ألم شديد أو خوف؛ صراخ؛ صرخة حادة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"3a55c630dbb3ff08","lang":"ar","gloss":"أن يجعل جاهزاً للاستخدام","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d97e2ab596428cb1","lang":"ar","gloss":"توفير المال أو الدعم الآخر الذي يحتاجه شخص لمهمة أو نشاط مهم","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"61e77154ba5974cb","lang":"ar","gloss":"صندوق متين","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"93bc22b426b92e9b","lang":"ar","gloss":"جعل شخصًا أو شيئًا يتحرك عن طريق السوق","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing and added","reason":"wrong phrase for driving","better":"جعل شخصًا أو شيئًا يتحرك عن طريق القيادة"}
+{"key":"f6f034f19d1efea4","lang":"ar","gloss":"صراع بين أفكار متعارضة أو مواقف متعارضة أو أهداف متعارضة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"b4ec2efe0eaf046a","lang":"ar","gloss":"مخطَّط","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f7f513add5556eb0","lang":"ar","gloss":"(علم البيئة) مجموعة من الكائنات المعتمدة على بعضها البعض","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2072983f69797727","lang":"ar","gloss":"واجب طقسي أو خدمة؛ القداس، (ولا سيما) ترنيمة الدخول المُرتَّلة في بدايته.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9f55dfbd29a75415","lang":"ar","gloss":"اختبار فكرة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"c2396ce0ca374010","lang":"ar","gloss":"حالة من منع (مزيد من) الضرر أو الصعوبة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e3134f13b000bef3","lang":"ar","gloss":"حالة كون مخادعًا أو مضلِّلًا.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"ab4d62698129a593","lang":"ar","gloss":"بطاقة Lenormand التاسعة، وتُسمى أحياناً الزهور بدلاً.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"d0d85bc805500564","lang":"ar","gloss":"فعل المراكمة، حالة التّراكم","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"wrong word used","better":"فعل التراكم، حالة التراكم"}
+{"key":"f3f42347c5555033","lang":"ar","gloss":"فعل التّنسيق، جعل أشخاص أو أشياء مختلفة تعمل معًا لهدف أو أثر","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1c028f3dea29afa8","lang":"ar","gloss":"انكسار المياه، كما فوق سفينة أو دفاع ساحلي؛ المياه نفسها.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"27230a39538866d1","lang":"ar","gloss":"إس تي دي","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"wrong meaning","better":"مرض ينتقل جنسيًا"}
+{"key":"b81597e0545c5570","lang":"ar","gloss":"إيقاظ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"1bd216a0cd1b7113","lang":"ar","gloss":"أي من عدة سحالي آسيوية استوائية صغيرة قادرة على الانزلاق عبر بسط أغشية شبيهة بالأجنحة على كل جانب من الجسم","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"aa11e4f7a2a95af7","lang":"ar","gloss":"القانون العام، في مقابل الإنصاف.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e59ef3e85c6a5dd1","lang":"ar","gloss":"المقابل المؤنث ل grammatico («نحوي»)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"7ed55497d0f91368","lang":"ar","gloss":"الانعكاسي من guastare","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"76f0aaaefcd607a6","lang":"ar","gloss":"فترة نوم قصيرة؛ وبخاصة «forty winks».","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"1061482b68397add","lang":"ar","gloss":"يومي أحادي الاستخدام","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"0f4bb5196546af80","lang":"ar","gloss":"أمسك","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"31af4ea5a672e9b0","lang":"ar","gloss":"جعل يتعلّم أو يفهم","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7dc7d6b9b1467530","lang":"ar","gloss":"تولّى التزام أو وظيفة؛ كان أو عمل بوصفه.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f3b221378ea2686d","lang":"ar","gloss":"حالة يشترك فيها عدة أطراف في رأي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7d97f2c0c2b24f48","lang":"ar","gloss":"طائر من Pyrrhocorax","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"5362e90143e75309","lang":"ar","gloss":"غيّر مظهر أو شكله تغييرًا كبيرًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1d419f02b8aba754","lang":"ar","gloss":"عالم طبيعي أو نظام بيئي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3f855922d68b7da7","lang":"ar","gloss":"مستحضر لتصفيف الشعر يتكون من زيت معطر أو مرهم معطر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"32f204a0117677d4","lang":"ar","gloss":"متعلق بفصيلة عسكرية رومانية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ce21c6f5afaa91e5","lang":"ar","gloss":"عمل وضغطه ليصبح كتلة","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"6df147b5ca2a0661","lang":"ar","gloss":"لوحة للبحر (تمييزًا لها عن لوحة المناظر الطبيعية)","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"b2ef5bd1653c8f19","lang":"ar","gloss":"أحد الألواح الخشبية لدنّ مفكّك أو برميل مفكّك","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"54eb6669049bc1a1","lang":"ar","gloss":"مكوّن من النول يحمل النِّيَر ويُرفع بالدواسات لإنشاء فجوة السدى.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"024a57b8daffe49f","lang":"ar","gloss":"جرّ نفسه بكسلٍ أو على مضض.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"7187bd6abfa0788c","lang":"ar","gloss":"«تسكّع»، أمضى وقتًا مع شخص آخر أو مجموعة.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"2e2d28b44e229558","lang":"ar","gloss":"انتزع المال أو العمل وما إلى ذلك من، بالمطالبة القسرية أو الاضطهاد","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"30e709c60ea56300","lang":"ar","gloss":"عنوان مثلث الشكل تقريبًا يتكوّن من عدة أسطر نصية مُوسَّطة المحاذاة ومتزايدة الطول","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"72756897bdc81feb","lang":"ar","gloss":"أي من عدة شجيرات صفراء الأزهار من فصيلة Fabaceae، ذات أغصان طويلة وصلبة ورفيعة وأوراق صغيرة أو قليلة، تُستخدم للأداة المنزلية","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1ac54e4b8ccb4646","lang":"ar","gloss":"درس","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"a890c2dd220a9c66","lang":"ar","gloss":"vert، عند وصف شعارات النبالة بالأحجار الكريمة.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"eef93aabece93117","lang":"ar","gloss":"المرور","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"a4337a68e34ec115","lang":"ar","gloss":"جهاز (البينبول)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6e9e94680fb7a4d3","lang":"ar","gloss":"عجلة أو سرعة، مثل عجلة أو سرعة المرسل أو ساعي البريد","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f9cf009225a77323","lang":"ar","gloss":"يتعلق بالاعتقاد بأن الأفعال البشرية تحركها رغبات دنيئة أو أنانية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"da918ee720a81e4b","lang":"ar","gloss":"وتد طويل أو لوح بارز من الأرض","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"652d78a4ca4f91aa","lang":"ar","gloss":"قطعة خبز صغيرة جدا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0fef9c3c3b120be5","lang":"ar","gloss":"الطرف الأكبر أو الأسمك لشيء ما؛ الطرف الأستر، على عكس الطرف الحاد أو الضيق؛ الأرتاك أو الشرج (يستخدم كيمين مخفف في التعابير الاصطلاحية؛ أقل إهانة من arse/ass)","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect words, misspellings","better":"الطرف الأكبر أو الأسمك لشيء ما؛ الطرف الأستَر، على عكس الطرف الحاد أو الضيق؛ الأرداك أو الشرج (يُستَخدم كيمين مخفف في التعابير الاصطلاحية؛ أقل إهانة من arse/ass)"}
+{"key":"731b745f4caed8a3","lang":"ar","gloss":"يبحث في (مسطح مائي) عن شيء غير الأسماك.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"c6929f9989efd27d","lang":"ar","gloss":"يكون في التعشيق، يدخل في التعشيق.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"c2142cc9b9aad1ed","lang":"ar","gloss":"لتطبيع من أجل حساب التضخم؛ صحح للتضخم بالربط بمؤشر أسعار للحفاظ على المستويات الحقيقية.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d4d35f7097e9744c","lang":"ar","gloss":"مط (التَافي) بشكل مكرر لتحقيق قوام مطاطي مطلوب","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing verb, wrong word","better":"يمدد (التافي) بشكل مكرر لتحقيق قوام مطاطي مطلوب"}
+{"key":"27272da8124f39db","lang":"ar","gloss":"راهن أكبر من اللاعب السابق","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing betting verb","better":"راهن أكثر من اللاعب السابق"}
+{"key":"0e39213062e9c7a8","lang":"ar","gloss":"اسم تفضيل من صَغِير:؛ أصغر؛ الأصغر","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing and added","reason":"wrong degree, added superlative","better":"اسم تفضيل من صَغِير: أصغر؛ أصغر من غيره"}
+{"key":"e355b6989c0b70de","lang":"ar","gloss":"أسند ثقله","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"0932073e7859f07c","lang":"ar","gloss":"استخف بـ (شخصًا)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2b117041b9175575","lang":"ar","gloss":"استخرج (فاعلاً أو حجة فعلية أخرى) من جملة داخلية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"9aaf1d23d9f235d5","lang":"ar","gloss":"إغراء","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"4c4fd892e43fba6e","lang":"ar","gloss":"أحيا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"4d7eb7a6ba0d37e3","lang":"ar","gloss":"أي شيء يُقدم أو يُعرض أو يُطرح أو يُقدم كعطاء أملاً في الحصول على رد أو إجابة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"71f9c51064cfb496","lang":"ar","gloss":"المدة التي وجد فيها شيء","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"wrong verb meaning","better":"المدة التي كان فيها شيء موجوداً"}
+{"key":"6ca51a4d0d71901f","lang":"ar","gloss":"مخطط، حد أو إطار","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"f3f584664fd25f37","lang":"ar","gloss":"وكيل يعمل وسيطا بين الأطراف لتسهيل الاتفاق أو التعاون - انظر أيضا وسيط، واسط، سمسار","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"81e0cbdc963b2b6e","lang":"ar","gloss":"غير-، لا-، in-, dis- (متبوعاً بالمضاف إليه)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e427c5045e56fc2a","lang":"ar","gloss":"التذكير به","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"7cd84e994e2c6002","lang":"ar","gloss":"رخوي - انظر أيضا محار، رخوي، بلح البحر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"888d5de8005ab89d","lang":"ar","gloss":"قبل (الساعة)؛ إلا (الساعة).","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"added","reason":"wrong preposition","better":"قبل (الساعة)؛ إلى (الساعة)"}
+{"key":"703fdcb0520c81b4","lang":"ar","gloss":"غرفة دردشة أو IRC على شبكة الإنترنت.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"59dc2ab4ea24bba4","lang":"ar","gloss":"وضع، عادة على عجل.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"2943c305cc6d665a","lang":"ar","gloss":"التسبب في الشك والتردد؛ جعله يتردد؛ جعله أقل ثباتاً أو ثقة؛ صدمته.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"916bb150564c4503","lang":"ar","gloss":"أزعج، ضايق.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"c34a277d38aa3171","lang":"ar","gloss":"ذو لون عميق مائل للصفرة قليلاً مثل الذهب","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"a4f44ec4d7e90b9f","lang":"ar","gloss":"الفرضية الصغرى أو الثانية في القياس القطعي","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"26aa1133326887a9","lang":"ar","gloss":"تنفيذ أو طريقة التنفيذ أو أسلوبه أو من الأفعال أو المناورات أو العروض","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"ab30656b2efa40cb","lang":"ar","gloss":"وضع المال في العملة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"833f69f103dba7e7","lang":"ar","gloss":"ظن","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"2f14a00861f5a6e4","lang":"ar","gloss":"اتجاه عرق مائل معدني","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing and added","reason":"added metallic, missing rake nuance","better":"اتجاه عرق مائل"}
+{"key":"df421b8de070dba4","lang":"ar","gloss":"نافذة (فينستر): نافذة جيولوجية أو تكتونية.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8bd58cf852a576b3","lang":"ar","gloss":"قرع كالاباش (Lagenaria siceraria، مرادف: Cucurbita verrucosa)، قرع طويل العنق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"97534b5a69f279bd","lang":"ar","gloss":"قرع كوشاو (Cucurbita argyrosperma، مرادف: Cucurbita mixta)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6c2199c8aed42632","lang":"ar","gloss":"أن تعوّض (عن شيء سيء) بعد حدوثه.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing good part, wrong meaning","better":"أن تفعل (شيئًا جيدًا) بعد (شيء سيء) يحدث."}
+{"key":"0e1c6d8f19310c6d","lang":"ar","gloss":"تغيّر في كائن حي","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"means change in organism, not to organism","better":"تحول إلى كائن حي"}
+{"key":"f6cab027191547fe","lang":"ar","gloss":"أتى بكلام غير صحيح أو سخيف","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing proper verb, added wrong verb","better":"يقول كلام غير صحيح أو سخيف"}
+{"key":"387d92b728caa7d6","lang":"ar","gloss":"مُنتج من أو ب (مادة أو مادة خام)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"731b745f4caed8a3","lang":"ar","gloss":"فتّش (مسطحًا مائيًا) عن شيء آخر غير السمك.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"missing","reason":"missing part","better":"فتّش (جسم مائي) عن شيء آخر غير السمك."}
+{"key":"c6929f9989efd27d","lang":"ar","gloss":"كان في وضع التعشيق، أو دخل في وضع التعشيق.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"6c2199c8aed42632","lang":"ar","gloss":"فعل (شيئًا حسنًا) بعد حدوث (شيء سيئ)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"ca4537c3275551e6","lang":"ar","gloss":"أسقط بثقل.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"dc02b5ab6fea8fdd","lang":"ar","gloss":"عكّر.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"d5619757ce010429","lang":"ar","gloss":"ردّ إلى الخلف؛ دحرج أو دفع إلى الوراء؛ أجبر على الفرار.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"3a55c630dbb3ff08","lang":"ar","gloss":"جهّز للاستخدام.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"efd0e3473eed5493","lang":"ar","gloss":"خدع خصمًا واستغلّ ردود فعله بتقنية أو مناورة معيّنة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"2e4082331253df87","lang":"ar","gloss":"جعله صاحيًا، خاليًا من السُّكر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1c5d83fe7b822f1d","lang":"ar","gloss":"تطوير أو تأكيد حقّ؛ تقديم مطالبة (بالتّقادم).","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"3d3945120b749252","lang":"ar","gloss":"أن يصبح غير صالح أو غير قابل للتّنفيذ بالتّقادم، أن ينقضي.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"1822b734b4a48465","lang":"ar","gloss":"أن يعظ (كما يفعل شهود يهوه).","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"36c431b376d8d8d2","lang":"ar","gloss":"إصدار (عمل الشّخص) للنّشر.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"4de8be6c92b76bad","lang":"ar","gloss":"نشر (رسالة) علنًا عبر مجموعة أخبار، منتدى، مدوّنة، إلخ.","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"caded4d348657ff9","lang":"ar","gloss":"مكان في محطة نهائية حيث يمكن للقطارات أو الترام الدوران والعودة من حيث أتت دون الحاجة إلى الرجوع للخلف؛ حلقة بالون، حلقة دوران، أو حلقة عكس","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d8a7cf67ca84d4c0","lang":"ar","gloss":"دائرة كاملة لتيار كهربائي","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"de38c2a2a084a7a5","lang":"ar","gloss":"منطقة مرنة في البنية الثانوية للبروتين","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"ebf119e6e1b0bc4f","lang":"ar","gloss":"المسار المنحني للكرة التي يرميها رامٍ دوار","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"f3daf785c21cfeda","lang":"ar","gloss":"شريط لا نهائي من شريط تسجيل أو فيلم يسمح بالتكرار المستمر","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"132a5f235018d3af","lang":"ar","gloss":"قسم","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing object and grouping detail","better":"تقسيم العناصر إلى مجموعات أو دفعات"}
+{"key":"2f2222f722017889","lang":"ar","gloss":"تخصيص؛ يانصيب","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"59b9f0102f477b2e","lang":"ar","gloss":"النصيب، أو القدر، الذي يقع للمرء، كما لو كان بالصدفة، أو دون تخطيط منه","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"6adf35f6ea3f6906","lang":"ar","gloss":"جزء منفصل مخصص؛ مجموعة مقسمة كمياً تشكل كلاً","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"85a81e73273d4709","lang":"ar","gloss":"وحدة وزن قديمة كانت تستخدم في العديد من الدول الأوروبية منذ العصور الوسطى، وغالباً ما كانت تُعرف بأنها 1/30 أو 1/32 من الرطل (المحلي)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"1e6fd0c0a9dfa091","lang":"ar","gloss":"مبهرج أو فاخر.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"e2354ca8af55250c","lang":"ar","gloss":"أن يتوسع/يستفيض في التفاصيل.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"108cbe519a6ee756","lang":"ar","gloss":"دفع بالمرفق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"110ab45209f9da90","lang":"ar","gloss":"نوع من الشمع يستخدم في التطعيم","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"other","reason":"wrong term for grafting","better":"نوع من الشمع يُستخدم في الانجراف"}
+{"key":"52c9814a9b31ee5d","lang":"ar","gloss":"إصدار وسيط (مثل منشور).","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"7aacfd30fa906b96","lang":"ar","gloss":"إصدار عمل (مؤلّف).","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"a7165c20e98cc4c4","lang":"ar","gloss":"أن يصبح متاحًا في منشور مطبوع أو وسيط آخر.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"e8e7e2511c673041","lang":"ar","gloss":"الدرجة الخامسة من السلم الموسيقي، بين الدرجة الرابعة والدرجة السادسة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"47c4f416b4e13d74","lang":"ar","gloss":"صعب أو مستحيل الكسر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"365b7d19a14e68a4","lang":"ar","gloss":"عالج بالكبريت","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d"}
+{"key":"8b182f8427509ae3","lang":"ar","gloss":"فراشة الكبريت","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2026-12-30","version":"2","sig":"5dbc4b6d","problem":"missing","reason":"missing key details","better":"أي من الفراشات البيريدية المختلفة من الفصيلة Coliadinae، وخاصة الأنواع ذات اللون الكبريت."}
+{"key":"9e4f8509aae5323f","lang":"ar","gloss":"ممارسة الجماع.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"a7964591344bdcb0","lang":"ar","gloss":"يتبعها بشكل رئيسي 'at': إظهار اهتمام طفيف بشيء ما، مثل فرصة تجارية أو اقتراح.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"b967f59847001716","lang":"ar","gloss":"قاعدة مستديرة كان التجار يمارسون أعمالهم عليها في السابق، مثل المسامير الأربعة خارج بورصة بريستول.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"011489e2edd42d06","lang":"ar","gloss":"سرقة (شيء ما)؛ اختلاس.","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74","problem":"other","reason":"missing verb 'to' and pilfer, added theft and embezzlement","better":"سرق (شيء ما) ؛ سرق"}
+{"key":"0d1906879cb74ca7","lang":"ar","gloss":"عمل (ثقب في شيء ما) من خلال قضمات صغيرة.","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74","problem":"other","reason":"missing verb 'to make', added noun","better":"أن-making (ثقب في شيء ما) من خلال قضمات صغيرة."}
+{"key":"24507921766df480","lang":"ar","gloss":"العبث أو اللعب بـ (شيء ما)، خاصة بالأصابع أو اليدين.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"2f6197b130f5078e","lang":"ar","gloss":"كمية من الطعام يمكن أخذها في الفم من خلال قضمة صغيرة؛ لقمة صغيرة.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"3b1e0e1ff547a098","lang":"ar","gloss":"القضم بخفة، خاصة بطريقة محبة أو مرحة.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"3e56dc40f2fbcdf7","lang":"ar","gloss":"وحدة ذاكرة تساوي نصف بايت، أو أربع بتات بشكل رئيسي.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"4e3a2bfb1a67b929","lang":"ar","gloss":"يتبعها بشكل رئيسي 'at': تقديم شكاوى تافهة؛ التذمر، الاعتراض، إيجاد العيوب.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"6161b277acb3abc3","lang":"ar","gloss":"العبث أو اللعب، خاصة بالأصابع أو اليدين.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"6bcd3336bd977ada","lang":"ar","gloss":"مرادف لـ 'tramline' (بالنسبة للمركبة: الميل إلى اتباع تضاريس الأرض بعجلاتها).","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"98c7f43fb8bd35d6","lang":"ar","gloss":"إظهار طفيف للاهتمام بشيء ما، مثل فرصة تجارية أو اقتراح.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"9a1fb96c29010964","lang":"ar","gloss":"يتبعها 'at': بالنسبة للضارب: القيام بمحاولة غير حاسمة لضرب كرة تم رميها خارج الويكيت.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-30","version":"2","sig":"7715fa74"}
+{"key":"1542f4e360169c6d","lang":"ar","gloss":"نقل","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing specific objects and direction of transfer","better":"نقل الملكية أو الحق القانوني من شخص إلى آخر"}
+{"key":"3145791c311324eb","lang":"ar","gloss":"الفعل أو حالة التدفق أو الخروج، تدفق خارج؛ خروج سائل جسدي، خاصة (الآن نادر) بكميات غير طبيعية.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"f1f56994e50ee32b","lang":"ar","gloss":"طبقة أو طبقة","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"Missing 'bed' (سرير) in the alternative","better":"سرير أو طبقة"}
+{"key":"2025ae2a53d3b3a2","lang":"ar","gloss":"ممر محفور عبر طبقة فحم","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e7a40edcb3e81905","lang":"ar","gloss":"صيغة التفضيل من الصفة جيد","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"other","reason":"superlative mistranslated as comparative","better":"صيغة المبالغة من الصفة جيد"}
+{"key":"0255fe3b64afbf37","lang":"ar","gloss":"قصد التعبير، ألمح إلى، غمز إلى","ok":false,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea","problem":"missing","reason":"missing synonyms imply and hint","better":"قصد التعبير، إيحاء، تلميح، ألمح إلى، غمز إلى"}
+{"key":"064ad575aee87721","lang":"ar","gloss":"يصبر بصبر","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"5e337df8ff50e199","lang":"ar","gloss":"يقف ساكنًا خلف كلب آخر أشار.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"a6f6c19d27aa8ec2","lang":"ar","gloss":"طيّ أحمر","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"e00a60f257e0f92e","lang":"ar","gloss":"واقٍ","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"incorrect meaning","better":"واقي ذكري"}
+{"key":"31650f506ad3e3b2","lang":"ar","gloss":"مَن يتلو","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"00d3836cce61f7bb","lang":"ar","gloss":"حقيقة التساوي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"8b182f8427509ae3","lang":"ar","gloss":"فراشة الكبريت","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing subfamily info, too narrow","better":"أي من فراشات عائلة البيرييد من الفصيلة كوليدينا، خصوصاً الأنواع الصفراء اللون"}
+{"key":"93bc22b426b92e9b","lang":"ar","gloss":"جعل شخصًا أو شيئًا يتحرك عن طريق القيادة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"d050fa18d5ea1af5","lang":"ar","gloss":"مرادف black letter.","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing Arabic term, English left","better":"مرادف الحروف السوداء."}
+{"key":"ecff54ee2469ee82","lang":"ar","gloss":"شديد النضج الخفيف جدًا؛ يُترك نيئًا وباردًا جدًا","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13","problem":"other","reason":"missing/added/meaning errors","better":"نادر جدًا؛ يُترك نيئًا وباردًا جدًا"}
+{"key":"132a5f235018d3af","lang":"ar","gloss":"تقسيم العناصر إلى مجموعات أو دفعات","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-30","version":"2","sig":"a6f80a13"}
+{"key":"1a088a8713682c80","lang":"ar","gloss":"مدير","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"0e39213062e9c7a8","lang":"ar","gloss":"اسم تفضيل من صَغِير: أصغر؛ أصغر من غيره","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"731b745f4caed8a3","lang":"ar","gloss":"فتّش (جسم مائي) عن شيء آخر غير السمك.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"f50fa821b0529cc9","lang":"ar","gloss":"موضوع رئيسي أو مقرر رئيسي","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"888d5de8005ab89d","lang":"ar","gloss":"قبل (الساعة)؛ إلى (الساعة)","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-30","version":"2","sig":"4ad615ea"}
+{"key":"809d07d33c3a4089","lang":"ar","gloss":"فعل أو عملية الاكتساب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"9307617558a07189","lang":"ar","gloss":"كونه جزءًا من عشرة أجزاء متساوية من الكل.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"26ccd59647756b88","lang":"ar","gloss":"موجود خارج العالم الطبيعي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ada629ce9801e543","lang":"ar","gloss":"طبقة حماية إضافية (كالطلاء أو الورنيش)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"edfc24150797f53d","lang":"ar","gloss":"مصدر اِكْتَسَبَ (الوزن الثامن)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c4b6519b69027545","lang":"ar","gloss":"المسافة بين أي نغمة والنغمة الممثلة على الدرجة العاشرة من المدرج الموسيقي فوقها، كما بين الدرجة الأولى من السلم والدرجة الثالثة من الثامنة الأعلى؛ أوكتاف الدرجة الثالثة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"762404df987d5e7d","lang":"ar","gloss":"متعلق بسلوك ينحرف عن المعايير","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"03e50b195e777437","lang":"ar","gloss":"دار ضيافة تقدم وجبة الإفطار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e4b13ec88d0affd2","lang":"ar","gloss":"شامبالا، أرض خفية يُعتقد أن الدروز الأتقياء يعيشون فيها في حياتهم الآخرة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c68977997ed07d11","lang":"ar","gloss":"الصيغة الترتيبية للعدد عشرة — انظر أيضًا 10th","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b12d057f3371d239","lang":"ar","gloss":"شخص ينحرف","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ac1add21aaf34b16","lang":"ar","gloss":"ركوب","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"not the same meaning","better":"الصعود على السفينة"}
+{"key":"46d1b1cd2f206d58","lang":"ar","gloss":"مصدر اِنْقَلَبَ (الوزن السابع)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"87f9e2c17e58a695","lang":"ar","gloss":"مرادف لـ copywork.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"267e8b1d4f352ebd","lang":"ar","gloss":"غالباً في المعلوماتية: صورة صغيرة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a90157fb6ad0ea28","lang":"ar","gloss":"جندي ينتمي إلى وحدة اقتحام خاصة، كانت تُسند إليها أكثر المهام خطورة خلال الحرب العالمية الأولى","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5183c7aa71df96a1","lang":"ar","gloss":"قطعة معدنية منقوشة تُستخدم كعملة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"65fb5274accc0dfd","lang":"ar","gloss":"دوافع أو رغبات جنسية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e3718406373c288c","lang":"ar","gloss":"شعر بشري أو صناعي يُرتدى لتغيير مظهر الشخص، إما لتكميل الشعر الطبيعي أو لتغطيته.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c4cca581f8d40ba2","lang":"ar","gloss":"حماس؛ شدة الرغبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"8ee6ff0710b9acfa","lang":"ar","gloss":"يشبه الهاوية في العمق؛ عميق جداً بحيث لا يُقاس","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7650baf13a853f71","lang":"ar","gloss":"مصطلح قديم للجماع الجنسي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f6991ac921dd5e26","lang":"ar","gloss":"غزل شرنقة أو شبكة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"951d7623a6fc4d2d","lang":"ar","gloss":"خط يحدد نهاية السباق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0b4ea9ff69aa4c6c","lang":"ar","gloss":"جزء من صاروخ أو قذيفة أو طوربيد أو صاروخ موجه أو أي ذخيرة أخرى","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ca95953e4054108a","lang":"ar","gloss":"انتبه إلى؛ تفكّر؛ فهم؛ سجّل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4d4f9fa37d585a0e","lang":"ar","gloss":"تقديم الحكومة للمساعدة الاقتصادية للأشخاص المحتاجين","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"72656e82727b8c50","lang":"ar","gloss":"(قانون) مصلحة مستقبلية في الحيازة أو الاستمتاع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7173783c9baffd67","lang":"ar","gloss":"متلهف لاكتساب المعرفة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"807cb9124dbfbb9b","lang":"ar","gloss":"اسم علم مؤنث، بشرى","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"missing","reason":"missing name variants","better":"اسم علم مؤنث، بشرى، بوشرة، بوچرة"}
+{"key":"054d6504551948f2","lang":"ar","gloss":"فتح الفم وأخذ نفساً عميقاً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6ce6e65f68a57956","lang":"ar","gloss":"أبقى ضمن حدود وسيْطر على","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"74376d5badd59b51","lang":"ar","gloss":"قارورة جلدية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2def9f0362adcd25","lang":"ar","gloss":"قال وهو يتثاءب.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f57c8ee3fa416945","lang":"ar","gloss":"أخضع أو جعله تابعاً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f9da132afd707a4f","lang":"ar","gloss":"غطاء رأس الحيوان","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"793d96b91f5e6885","lang":"ar","gloss":"مصدر بَلَّ (الوزن الأول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"337966a737afb019","lang":"ar","gloss":"كان متلهفاً؛ رغب في ابتلاع أي شيء؛ عبّر عن الرغبة بالتثاؤب.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f0a280132982a938","lang":"ar","gloss":"قطعة أو وجه ذو نقطة واحدة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f4b11466011de699","lang":"ar","gloss":"الضرر أو العواقب المؤلمة لفعل أو حالة ما","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"bc4eab2c6f6d150e","lang":"ar","gloss":"حالة الاحتواء على سائل أو التغطية به (خاصة الماء)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7cbf14006feb462e","lang":"ar","gloss":"حدث ممل للغاية.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"1e78457a6c75935f","lang":"ar","gloss":"نعسان","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"65de6e5e3d501521","lang":"ar","gloss":"مسبب للحرارة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d4f5f947fe4c2b51","lang":"ar","gloss":"تشكُّل القيح","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e5d8a0148c7fa0ec","lang":"ar","gloss":"بارانغاي في إيميلدا، زامبوانجا سيبوجاي، الفلبين.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"49a9f0ae2dab932d","lang":"ar","gloss":"عامية: امرأة شابة جذابة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a91ab5432759c37e","lang":"ar","gloss":"كبير","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fb5df2805aaad329","lang":"ar","gloss":"مصدر تَقَيَّحَ (الوزن الخامس)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f1390d88fdabe191","lang":"ar","gloss":"في الكتاب المقدس: اسم أُعطي ليعقوب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"1bcd4c120d1e0c2f","lang":"ar","gloss":"من يستلم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d1d135354af456cb","lang":"ar","gloss":"راع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d8fb7aeb5e55cd78","lang":"ar","gloss":"مصدر مَرَّنَ (الوزن الثاني)","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"missing","reason":"missing verb meaning","better":"مصدر مَرَّنَ (للممارسة، التمرين) (الوزن الثاني)"}
+{"key":"360a630dec442ba3","lang":"ar","gloss":"اللغة الكورية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"82c4008e2101b399","lang":"ar","gloss":"الحامل الحالي لمنصب أو لقب؛ الحائز على ميزة كنسية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"00bf8babcff9b86e","lang":"ar","gloss":"كائن من عنقود كثيف من وحدات منفصلة مثل المخابئ أو الزهيرات أو الحسلات الصغيرة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0d868475984e4d69","lang":"ar","gloss":"مصدر هَدَّدَ (الوزن الثاني)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5137381c2a0ca4be","lang":"ar","gloss":"متعُلق باللغة الكورية أو خاص بها.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e763a76e3a9d13a9","lang":"ar","gloss":"له ميزة كنسية أو ناتج عنها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4742f5e74709fa92","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ عدة بلدات في ويسكونسن:؛ بلدة في مقاطعة بيرنيت، ويسكونسن.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d5181d63457d3e2e","lang":"ar","gloss":"ظبي يشبه الماعز","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fddcf8a7e0ed5072","lang":"ar","gloss":"بهمن (الشهر الشمسي الحادي عشر في التقويم الفارسي)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"99fe333cb7f33ae9","lang":"ar","gloss":"احتكاك","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"498e616432e91f9f","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ عدة بلدات في ويسكونسن:؛ بلدة في مقاطعة بيفيلد، ويسكونسن.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"43a9e1e3a704a4af","lang":"ar","gloss":"خريطة تحتوي على تمثيل بصري للطرق المستخدمة للسفر بالسيارات والملاحة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7c3c9848913fe4f0","lang":"ar","gloss":"حمار وبقرة فتيان","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"df6f5512dcdec6c0","lang":"ar","gloss":"مصدر حَكَّ (الوزن الأول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4c4bbd9dd8e026d9","lang":"ar","gloss":"عاصمة نبراسكا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"725d37dac5309bf2","lang":"ar","gloss":"تصغير carta","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"88a80cea420598f0","lang":"ar","gloss":"تورم التهابي أو قرحة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e98157c9d9555443","lang":"ar","gloss":"مصدر دَلَّ (الوزن الأول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5005f27465298c9a","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ عدة بلدات في ويسكونسن:؛ بلدة في مقاطعة مونرو، ويسكونسن.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d3e5f617f942b29b","lang":"ar","gloss":"ورق لف السجائر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"8e79d880f563eefc","lang":"ar","gloss":"هكذا (بأسلوب معين)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"3612984222646019","lang":"ar","gloss":"مجموعة تمر عبر منطقة على فترات منتظمة لغرض الأمن","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"58d5e18798d72dca","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ عدة بلدات، مدرجة تحت بلدة لينكون.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0b40dbcdcc0ec0cc","lang":"ar","gloss":"عضو في الكنيسة الكاثوليكية الرومانية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b60f3955e20388d0","lang":"ar","gloss":"حسناً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"57e7eb2eeb9dd560","lang":"ar","gloss":"مادة حشو لينة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"59c2949c5a79669a","lang":"ar","gloss":"ورقة نقدية بقيمة خمسة دولارات.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5b0c71291b209df0","lang":"ar","gloss":"شخص يمارس ممارسات مضللة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e89a945f60b1d274","lang":"ar","gloss":"لذلك (بحيث تكون النتيجة)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"453faa3dcf65ad55","lang":"ar","gloss":"أضفى طابعًا ريفيًا على","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"59c472919adbfa8b","lang":"ar","gloss":"قاذفة قنابل بعيدة المدى وعلى ارتفاعات عالية تعتمد على طائرة آبرو لانكستر.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c650f36a26d461be","lang":"ar","gloss":"شخص يدعي زورا امتلاك مهارات طبية أو غيرها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"edeab095082f7cc7","lang":"ar","gloss":"هكذا (بالمثل)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0eda3c571cdcce77","lang":"ar","gloss":"تغير لون الجلد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5a93c2b279ef12e8","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مجتمع غير دمج في مقاطعة كاناوا، فرجينيا الغربية.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a05ded3750099904","lang":"ar","gloss":"مالك أو مشغل شركة تجارة بالتجزئة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"bc156fb4d4e17e10","lang":"ar","gloss":"عَبَّرَ عن رأي مهين بشأن — انظر أيضاً disparage، vilify","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"dffdf81f8868de69","lang":"ar","gloss":"طنبك (نوع من الطبول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d2dbf340b9330f44","lang":"ar","gloss":"تكبر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f52ab73b9ca39a47","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مدينة في مقاطعة واشنطن، أركنساس.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f23e270756eae2f3","lang":"ar","gloss":"نَشَرَ تصريحات تشهيرية ضد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"167b0eca9552759c","lang":"ar","gloss":"مشلول","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"dca97d38cf3925b3","lang":"ar","gloss":"الدراسة العلمية للطيور","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fd46833e8b43577a","lang":"ar","gloss":"عدة أماكن في كندا:؛ بلدة على بحيرة أونتاريو في بلدية نياجرا الإقليمية، أونتاريو.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"64aa979839482370","lang":"ar","gloss":"أمطر بغزارة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"1c33aed20703e230","lang":"ar","gloss":"حالة تتميز برعاش لا يمكن التحكم فيه","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"36636a1789047f99","lang":"ar","gloss":"فن أو علم الطيران","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ff3b89a80f027ac6","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ عدة بلدات في ويسكونسن:؛ بلدة ومجتمع غير مدمج فيها، في مقاطعة كيواني، ويسكونسن؛","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c5b8595d8f18ff9b","lang":"ar","gloss":"أمطر بغزارة شديدة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"37154142cb5a7799","lang":"ar","gloss":"فقدان التحكم في العضلات","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"0a2aa62fc7ae2563","lang":"ar","gloss":"نتيجة أفعال، وخاصة غير سارة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b9d1b61fc2d81b65","lang":"ar","gloss":"كان جديرًا ومناسبًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"cdaca337aa8c71cb","lang":"ar","gloss":"تخيل تسلسلات من النقلات والردود المحتملة دون تحريك القطع فعليًا.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d0abc03cf25de7ef","lang":"ar","gloss":"جماعيًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"91b22523cb44ea28","lang":"ar","gloss":"فعل تعديل أو تغيير قوة فكرة ما","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c542ca8119adb014","lang":"ar","gloss":"استحقَّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6682afba2ea51676","lang":"ar","gloss":"رتب؛ دبّر؛ صمّم؛ خطّط.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"dcb1d5b386b9ba02","lang":"ar","gloss":"مرادف anteriore","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"851e78bb91b7ff0e","lang":"ar","gloss":"(لسانيات) دال على شخص أو شيء محدد أو يمكن التعرف عليه فورًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c6340e91e18ba4de","lang":"ar","gloss":"نبت، أنبت (لنبات)","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"missing germinate","better":"نبت، أنبت، ينبت (لنبات)"}
+{"key":"78df0b9b9abcf588","lang":"ar","gloss":"أجرى سلسلة من المنعطفات دون الدوران حول المحور، بحيث تتبع مقدمة ومؤخرة لوح التزلج المسار نفسه.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e7a0fd5f2b016453","lang":"ar","gloss":"قديم جدًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d8a7d881fecd1b2d","lang":"ar","gloss":"سلعة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e0834590442ede13","lang":"ar","gloss":"جعل (شخصًا) جديرًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ce242c46f01ec6bf","lang":"ar","gloss":"أخذ أو صنع، بالقطع مثلًا؛ وفّر.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c6278a5e2e26bebf","lang":"ar","gloss":"حالة مرضية من التعب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"58d80424a80dcca6","lang":"ar","gloss":"فعل إجبار شخص على الخدمة الحكومية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e2ea1bc97cdf8d80","lang":"ar","gloss":"اختبأ خلف جدار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"03ae4d9b50d511be","lang":"ar","gloss":"ثديي من فصيلة السنوريات (Felidae).","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f19bb7881ac9a5da","lang":"ar","gloss":"لاأبالية، فتور","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e5a929d7cc800b6f","lang":"ar","gloss":"ما يطلى به، دواء يدهن به الجسم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f907813929c6c325","lang":"ar","gloss":"تجدَّرَ، تغطى ببثور الجدري (لجزء من الجسم)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"064b47ba07742ee8","lang":"ar","gloss":"اغتاب بخبث.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"37b5b63bc6e3a09a","lang":"ar","gloss":"انتظر أو تأخر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"55aee159f97ef852","lang":"ar","gloss":"نطاق واسع من الأشياء أو القيم أو الصفات أو الأفكار أو الأنشطة المترابطة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fb2548c1242bbe58","lang":"ar","gloss":"أحاط، أحاط بجدار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"076292ab1c03a900","lang":"ar","gloss":"الآن فقط في كلمة catboat: سفينة شراعية تجارية متينة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c35db449f29c853b","lang":"ar","gloss":"القتل غير القانوني لإنسان مع سبق الإصرار والترصد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5d7a59dead9e208d","lang":"ar","gloss":"دقة أو تفصيل دقيق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a5d2ed2618a7a26d","lang":"ar","gloss":"سقى","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2fae89dcf2a9d923","lang":"ar","gloss":"مرادف itinerant worker.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f1557ba216c22b79","lang":"ar","gloss":"صفة ما هو فعلي أو واقعي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f12aab068a699260","lang":"ar","gloss":"خاصية الشيء الخفيف الذي لا وزن له والغير مادي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d43df823fbc987d5","lang":"ar","gloss":"جعله يعبر، مرّر، نفّذ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"32143898d26b98f6","lang":"ar","gloss":"حامل ثلاثي الأرجل مزدوج لحمل طبق وما إلى ذلك، له ستة أقدام، وتستند ثلاثة منها على الأرض في أي وضع يُوضع فيه.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"654c0321df61934a","lang":"ar","gloss":"الثقة بقيمة المرء الذاتية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"992012b66d6a5716","lang":"ar","gloss":"اهتمام","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d74ee01e0408452c","lang":"ar","gloss":"نفّذ آراءه","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"43271f9cf27352f3","lang":"ar","gloss":"شخص عادي، وخاصة رجل؛ زميل، رجل.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"76e9d6a9158c4528","lang":"ar","gloss":"معرفة المرء بقيمته الذاتية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a98af3f5ce2c9711","lang":"ar","gloss":"علاقة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e6d5947d1a1ef91d","lang":"ar","gloss":"زوّج","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"45b06838d2e04aa5","lang":"ar","gloss":"لعبة كرة المصيدة؛ وأيضًا (معدود)، المصيدة في تلك اللعبة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"987da59998f2900d","lang":"ar","gloss":"شعور بالرضا عن النفس","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a6cd33ac32b85cbc","lang":"ar","gloss":"كليًا؛ يُستخدم للتوكيد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"08342a08e3f53eae","lang":"ar","gloss":"ملعون","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a8488ca07ed7cc66","lang":"ar","gloss":"يتكون من كلمات مدمجة معًا دون مسافات أو وصلات؛ على سبيل المثال، timeslot بدلاً من time slot أو time-slot.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"45e6fb3bf4753123","lang":"ar","gloss":"يدوم أو يستمر إلى الأبد — انظر أيضًا: بلا نهاية، أَبَدِيّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f4dfd7ed6fe603d7","lang":"ar","gloss":"طريق مطروق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b071eafdd54d70d8","lang":"ar","gloss":"مستمر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"ad9c49469c0b94ad","lang":"ar","gloss":"غير مفتوح أو لا يتيح الممر أو الوصول","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d9106549fd8c9de1","lang":"ar","gloss":"خاصة عن إله أو كائن خارق للطبيعة آخر: وجد دائمًا وسيستمر في الوجود إلى الأبد — انظر أيضًا: أَبَدِيّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"664bbd4903bd28b6","lang":"ar","gloss":"رائد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c0e7577ed76f1336","lang":"ar","gloss":"دائم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c2d534e3b3f3c061","lang":"ar","gloss":"متصل أحد طرفيه بالآخر، مكونًا حلقة مكتملة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"89af326897512626","lang":"ar","gloss":"حالة إعسار معلنة أو معترف بها قانونًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"839424d164ad7d96","lang":"ar","gloss":"موطئ قدم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c9e04bfa80482a73","lang":"ar","gloss":"أبديّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d8929bca2737d62b","lang":"ar","gloss":"ينقطع صوته فجأة بسبب حرف ساكن تالٍ، مثل /ɪ/ في pin.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d2b74052b83eb9fb","lang":"ar","gloss":"أصلح بشريط لاصق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"8c08811ea0923450","lang":"ar","gloss":"العرض الأول لفيلم أو مسرحية أو شكل آخر من أشكال الترفيه","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a83960fa31631bc5","lang":"ar","gloss":"الأعلى تفوقاً أو إنجازاً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"23db1da5baecbe04","lang":"ar","gloss":"شخص يعثر على شيء بعد البحث","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"90e8230dc13617e7","lang":"ar","gloss":"قاحل","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"meaning differs","better":"مهجور"}
+{"key":"7fe367748a81f78b","lang":"ar","gloss":"كشف؛ أظهر.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2eece7dd071715c0","lang":"ar","gloss":"بدّد أو أهدر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a687ea9e1aff8477","lang":"ar","gloss":"غير مستجيب للتوسلات أو الإقناع أو الطلبات أو العقل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"cd9f03b97e8f5cbd","lang":"ar","gloss":"متعلق بالصحراء الغربية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"81cc8ff33265482f","lang":"ar","gloss":"أَنْتَجَ ما هو متوقع أو مطلوب.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"29012ba913a0ca3e","lang":"ar","gloss":"متردد في إنفاق المال","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"bb539017a62accea","lang":"ar","gloss":"ذو نبرة أو درجة صوت لا تتغير","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d631c1a378cf9a89","lang":"ar","gloss":"أكبر صحراء في العالم (3,500,000 ميل مربع) في شمال أفريقيا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a2f6e8251430fde7","lang":"ar","gloss":"حرّر من شيء أو خفّف من عبئه.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6da561fd6523077b","lang":"ar","gloss":"حقير، لشخص","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"c34dfc35b0468dbb","lang":"ar","gloss":"مكرر بملل، أو يفتقر إلى التنوع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e0ecf803a37b8340","lang":"ar","gloss":"بالكامل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"708ae673890ec652","lang":"ar","gloss":"أطعم وزوّد بالعسل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"68c5718fbdd07ea6","lang":"ar","gloss":"أنثى السنجاب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7c57dd23dc689491","lang":"ar","gloss":"غَرِقَ (في الفوضى، والرذيلة، إلخ)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5d98ebd77c143e27","lang":"ar","gloss":"طرح أرضًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"75562723ae896cf5","lang":"ar","gloss":"عكر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6a1c4c6d50291850","lang":"ar","gloss":"أنثى الأرنب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"583a068273c7ae61","lang":"ar","gloss":"راقص باليه","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"missing","reason":"missing male","better":"راقص رجلي باليه"}
+{"key":"800ae5206b5db320","lang":"ar","gloss":"رمى","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"missing","reason":"missing away","better":"رمى بعيداً"}
+{"key":"7aee6f3e45812965","lang":"ar","gloss":"ارتد عكسيًّا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"d6dc75000d34cd6e","lang":"ar","gloss":"أنثى الأرنب البري","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"added","reason":"added wild","better":"أنثى الأرنب"}
+{"key":"72fc62a239ba22fb","lang":"ar","gloss":"راقص","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"noun instead of adjective","better":"رقص"}
+{"key":"e7226f20b7ccf8e9","lang":"ar","gloss":"ألغى","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"past tense instead of infinitive","better":"إلغاء"}
+{"key":"7dfab881bd8540d8","lang":"ar","gloss":"ترسبات","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e071e2629dda73db","lang":"ar","gloss":"أنثى كنغر.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7abda0906fcd7657","lang":"ar","gloss":"غير مستقر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"32564eb53b6f3a6c","lang":"ar","gloss":"عنن، كان عنينًا (للرجل)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f708b34a6e43c064","lang":"ar","gloss":"كسا بالفراء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"266f33c26a1fe0cf","lang":"ar","gloss":"خادم منزلي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6592c5389ef0cdd0","lang":"ar","gloss":"ترابي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2aaa77eab9e400b8","lang":"ar","gloss":"سكة المحراث","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f79cf60a2f9fe6f1","lang":"ar","gloss":"أحد النقوش أو الأنماط العديدة المستخدمة كألوان في علم الأعلام، مثل القاقم والفاير.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"312daf21563e0668","lang":"ar","gloss":"رجل بسيط","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e7d86491bdd2deff","lang":"ar","gloss":"ترابي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"554521d36a685c92","lang":"ar","gloss":"ختم السكة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"28ea6a44d553fd41","lang":"ar","gloss":"شاغر، أو عجز، أو غياب، أو نقص.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"3cc79b190c14c51f","lang":"ar","gloss":"متكلم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e596645fffb1e736","lang":"ar","gloss":"مزهر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5c06f02ff3f59f9e","lang":"ar","gloss":"قالب ضرب النقود","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"4537d65bae577379","lang":"ar","gloss":"المناطق الواقعة بين لاعبي الميدان الخارجي.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"3d8e470e2d0b76ba","lang":"ar","gloss":"رجل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"7940f4b90bf476f3","lang":"ar","gloss":"(العهد الجديد) تلميذ يسوع؛ يُعتبر تقليديًا مؤلف الإنجيل الأول","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"837f32636ae09ea6","lang":"ar","gloss":"أرسل فاتورة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"fee0c5464fd2619a","lang":"ar","gloss":"خيمة كبيرة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a5120e85333b0852","lang":"ar","gloss":"رهينة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2d3972a8b56f6776","lang":"ar","gloss":"مصدر تَضَخَّمَ (الوزن الخامس)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f254c37f29232b65","lang":"ar","gloss":"نوع من الإيصالات يخدم كوثيقة ضريبية وتكون أحيانًا بمثابة تذكرة يانصيب.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"19741a27c0c631eb","lang":"ar","gloss":"تقدير","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6b3b8eb15575b5cb","lang":"ar","gloss":"بارد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"00bb420c18fd3827","lang":"ar","gloss":"فعل التعمير (جعل المكان مأهولًا)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f63bd5feba7485cb","lang":"ar","gloss":"أصدر فاتورة لـ (بضائع أو خدمات).","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b60f996c313ef388","lang":"ar","gloss":"بدا (عن رأي)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"02cbda15ed218961","lang":"ar","gloss":"ياخجال (حفرة جليدية تقليدية)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"2863d43254e4beb0","lang":"ar","gloss":"مصدر عَمَّرَ (الوزن الثاني)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"08dcc3b293943d82","lang":"ar","gloss":"السائل الذي يُستخدم لغمر مادة محفوظة في وعاء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"45f2f18b4620a1ee","lang":"ar","gloss":"لعبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"b52281d3917355f9","lang":"ar","gloss":"نبل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"5583759e2642eb9a","lang":"ar","gloss":"عدد من الأشياء المتشابهة أو المنتمية إلى بعضها؛ طقم أو مجموعة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"20280d609ef2ea25","lang":"ar","gloss":"التفاصيل أو الحقائق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"83450ca62e1d9970","lang":"ar","gloss":"فيلسوف يوناني قديم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"65f7180abe0db8fc","lang":"ar","gloss":"متعلق بالزراعة أو يخصها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"61d1e2bff06cd010","lang":"ar","gloss":"قرَنَ جزأين معًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"9583fe265388fb8c","lang":"ar","gloss":"التفاصيل أو النقاط الدقيقة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"89f741d7bf436f01","lang":"ar","gloss":"اسم علم مذكر، أراستو وأراستو، من اليونانية القديمة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"f3680924e54d86c6","lang":"ar","gloss":"عالم متخصص في علم الزراعة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"62f698718f1d33f0","lang":"ar","gloss":"استبعاد عضو من حزب برلماني من التصويت، إذا كان عضو من الحزب الآخر غائبًا لأسباب شخصية مهمة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"989434fc3d408784","lang":"ar","gloss":"سجل مكتوب مدخلاته منفصلة ومترتبة حسب التاريخ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"733b280d79b4c166","lang":"ar","gloss":"حصان (في الشطرنج)","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"horse not knight","better":"فارس (في الشطرنج)"}
+{"key":"f526c70ae6f932a6","lang":"ar","gloss":"متعلق بفلاحة الأرض أو زراعتها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"6688c06643c4f441","lang":"ar","gloss":"عضوان من حزبين أو رأيين متقابلين، كما في هيئة برلمانية، يتفقان متبادلاً على عدم التصويت على مسألة معينة، أو على قضايا ذات طبيعة حزبية خلال فترة محددة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"aa158ae17245a1f8","lang":"ar","gloss":"مذكرات شخصية (كشيء مادي)","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"memoirs not exactly journal","better":"يوميات شخصية (كشيء مادي)"}
+{"key":"7558a005dde6a21f","lang":"ar","gloss":"ثبّت أو ربط بالرّاتينج","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5f107816aa826877","lang":"ar","gloss":"نخب يُشرب.","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"missing","reason":"missing 'drinking' part","better":"نخب شرب؛"}
+{"key":"49f5046303ce1f0f","lang":"ar","gloss":"عادةً؛ كقاعدة عامة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fe05c047ec09f1b3","lang":"ar","gloss":"العضو الجنسي الذكري للنباتات المنتجة للأبواغ؛ ينتج النطاف النباتية؛ يكافئ المئبر في الأزهار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"567e5c3da788ec97","lang":"ar","gloss":"فاتح (من يفتح)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"70cc3b8e48d8d7bb","lang":"ar","gloss":"وعد بالامتناع عن شرب الكحول.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ddd9038d56d1fb29","lang":"ar","gloss":"شعبياً أو على نطاق واسع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"589ec13a30b5bfa3","lang":"ar","gloss":"بشارة، مكافأة البشارة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5e981c81863c4d6c","lang":"ar","gloss":"منتصر","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"other","reason":"more specific than victor","better":"فاتح"}
+{"key":"eaadeffd69f40528","lang":"ar","gloss":"أكّد الصداقة بفعل الشرب؛ شرب بنخب صحة شخص ما.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0294f1d94a54d915","lang":"ar","gloss":"خالٍ من التكلف؛ مخلص وحقيقي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bb14763d15e0c7a3","lang":"ar","gloss":"بقال (بائع الخضار والفاكهة)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ac8cc74513127b4e","lang":"ar","gloss":"فاتح","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ec26913697d37ddc","lang":"ar","gloss":"عهد رسمي بفعل شيء ما.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"52c582996026e243","lang":"ar","gloss":"(عن الحيوانات) يميل إلى تشكيل مجموعة مع أفراد آخرين من النوع نفسه","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b60ebb5ed64802c2","lang":"ar","gloss":"أثار الشوق في","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"657e8e3396194202","lang":"ar","gloss":"سمح بـ (عادة أو تقليد وما إلى ذلك)؛ منح تصديقًا أو قبولًا لـ.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d1ef4167d5e6b9cb","lang":"ar","gloss":"من يخدم كجزء من قوة مسلحة منظمة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"15430c1811020bf2","lang":"ar","gloss":"عروس","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d48867d89c8b1055","lang":"ar","gloss":"خالف","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9f8629395ddf356f","lang":"ar","gloss":"أُعطي أو بُعث أو دُفع له شيء.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d3cfb5fb306c24a5","lang":"ar","gloss":"مثقاب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"c4e9562ea92ef754","lang":"ar","gloss":"زوجة ولد الشخص","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e164fab5da50dcc0","lang":"ar","gloss":"تحدى","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b5104c2b55c6ed75","lang":"ar","gloss":"أن يكون في موقع لتمسك تمريرة إلى الأمام.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"942e5385c4b13bef","lang":"ar","gloss":"عاش أطول من","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3c90bb52504b4378","lang":"ar","gloss":"شخص يصنع العطور أو يبيعها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f54145820c9fadd0","lang":"ar","gloss":"صارع، نازع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d7ccb28b05812b19","lang":"ar","gloss":"تقبل في الذهن؛ فهم.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"45a6f358fd5b1c29","lang":"ar","gloss":"إقامة قصيرة خلال رحلة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0cc7758e496870c6","lang":"ar","gloss":"لندن (مدينة في أونتاريو، كندا)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9dd80af8ca16f3dd","lang":"ar","gloss":"أصلح وخاصة الملابس، حافظ عليها في حالة صالحة للاستعمال، رمم عشه وخاصة للطائر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3d588d4494a133dd","lang":"ar","gloss":"لون أحمر قاني","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b1b49a2e44134119","lang":"ar","gloss":"صيغة الانعكاس لـ ubriacare","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"18a99fc5287ed568","lang":"ar","gloss":"رمز في الرياضيات يبين إلى أي أس يجب رفع العدد A (أساس اللوغاريتم) للحصول على عدد معين","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a2722949ae6ee94c","lang":"ar","gloss":"طلب، سعى إلى","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6525d1d68ba26a4f","lang":"ar","gloss":"ممتلئ بالدم؛ دامي.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"27afe4e595b0cf8e","lang":"ar","gloss":"القادم مباشرة بعد التاسع عشر في الترتيب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2250a5def28bd0cf","lang":"ar","gloss":"وحدة لقياس الماء تساوي كيلوغراماً واحداً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"545ada41f819c3af","lang":"ar","gloss":"صيغة الفعل المستخدمة عندما لا يكون فاعل الجملة هو المخاطَب ولا المتكلم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8a0cacbce0c337d2","lang":"ar","gloss":"قلم تلوين أحمر (سانغوين)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f277010afe1049c5","lang":"ar","gloss":"منقول على شكل كلمات، لفظي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"806aa0a09af0312e","lang":"ar","gloss":"وحدة قياس السوائل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"63ef67f7737e038f","lang":"ar","gloss":"مخفي، خفي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b1fb392bc82873bf","lang":"ar","gloss":"حجر الدم.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5b1937fbd62ffbc9","lang":"ar","gloss":"إعلان عن الأحداث التي ستحدث كجزء من حدث مسرحي أو رياضي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0daf8bf44848718d","lang":"ar","gloss":"نفض","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ef28724ab28ddcec","lang":"ar","gloss":"تغير داكن في لون الجلد شائع أثناء الحمل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"cf2d7538bd04d0d6","lang":"ar","gloss":"حوض أو ميزاب لنقل الحبوب من القمع إلى عين حجر الطاحونة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"149a8dfffc6ea6c2","lang":"ar","gloss":"أقال من دور أو منصب وظيفي إلخ.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3ec5d61ec68a0183","lang":"ar","gloss":"قمع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fbf150b3ae8a3124","lang":"ar","gloss":"متيم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ebd67c7f1a4c4c8e","lang":"ar","gloss":"مقبس حديدي لحماية رأس الوتد الخشبي.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0e65a7e6f9ac9a7b","lang":"ar","gloss":"قطعة أرض محاطة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"502f758e99a00f70","lang":"ar","gloss":"وصف","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3d554b57950f5475","lang":"ar","gloss":"درع زردية","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"other","reason":"wrong meaning","better":"درع من الدروع"}
+{"key":"11b40839d8c51d5b","lang":"ar","gloss":"قوة قتالية صغيرة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bff96384f4c34426","lang":"ar","gloss":"قاضٍ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"42f3f56e870584d4","lang":"ar","gloss":"موضوع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5d9c88c64a09bf77","lang":"ar","gloss":"الجزء السفلي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3695e31f7a9536f3","lang":"ar","gloss":"المحبوب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"055bb5affb505f97","lang":"ar","gloss":"غير مدفوع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0f58789767898981","lang":"ar","gloss":"كيس يُستخدم لأخذ الطعام المتبقي إلى المنزل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f56142b82747dfa9","lang":"ar","gloss":"غُرَّة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6b453b04b562311d","lang":"ar","gloss":"شخص في الفريق نفسه","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0ab2a4d2a0a823a4","lang":"ar","gloss":"(عادة ما يتبعه 'to') محدد بمصير مأساوي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0a09f37023863edb","lang":"ar","gloss":"متضرر بسبب التعرض للطقس","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7dcd36becb7e9a16","lang":"ar","gloss":"انحدار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ee5ebfe304d7b4ee","lang":"ar","gloss":"معدة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0f8c01c17a2b9ec3","lang":"ar","gloss":"غير واقعي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0bceed5dbafeee84","lang":"ar","gloss":"(عن البضائع أو الأموال) غير خاضع للضريبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1304118071435c03","lang":"ar","gloss":"السعي لتحقيق ميزة عبر التظاهر بالاستعداد لإيصال الأمر إلى الشفير بدلاً من التنازل عن نقطة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0f89012530f832a1","lang":"ar","gloss":"يعاني من غازات مفرطة في القناة الهضمية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"139c94321c6c6860","lang":"ar","gloss":"كيس ثلج مجروش","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"23929c8ddf81adaa","lang":"ar","gloss":"انضغاط محكم أو ضيّق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d7d6fbc23cbb4df7","lang":"ar","gloss":"قَلَّ، رفض هدية","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"missing","reason":"missing negation","better":"لَا يَكْثُر، رفض هدية"}
+{"key":"b82cc0d6a65a9b7a","lang":"ar","gloss":"استنهض","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"other","reason":"meaning not exact","better":"تحفيز"}
+{"key":"3467b59c81a0b587","lang":"ar","gloss":"علم النبات: باقٍ بعد النضج دون أن يسقط","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"714aa0204ed8c9d6","lang":"ar","gloss":"زيادة سريعة في العدد (وخاصة زيادة سريعة في عدد الأسلحة الفتاكة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e423de462ec70476","lang":"ar","gloss":"حاكم بلد","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"missing","reason":"not specific enough","better":"والي بلد"}
+{"key":"bcf3ab75994bd24b","lang":"ar","gloss":"سَخُنَ أو صار حارًّا أكثر من اللازم","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"other","reason":"wrong tense","better":"يَصِير حَارًّا أكثر مِنَ اللازم"}
+{"key":"529b630116a65f87","lang":"ar","gloss":"متكرر بإلحاح","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"358e509c4082b824","lang":"ar","gloss":"حرير هندي مُقَصَّب بزهور من الفضة أو الذهب.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"43f02f6d1f3d733b","lang":"ar","gloss":"مصدر رَطِبَ، ورَطُبَ، ورَطَبَ (الوزن الأول","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d052cee702bf7b20","lang":"ar","gloss":"(متعدٍ) جَعَلَ الشيء يُطهى أو يتعرض للتسخين ببطء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e4de03332c4c14c4","lang":"ar","gloss":"حوسبة: موجود بعد تنفيذ البرنامج","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"467a84c996db2690","lang":"ar","gloss":"كون الشيء رطبًا — انظر أيضًا moistness","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"da0ec3d3141150bb","lang":"ar","gloss":"زوّد بالحرارة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3cc77e649a519d4b","lang":"ar","gloss":"(عن الأسلحة) غير محشو بالذخيرة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"47309dccde682f9e","lang":"ar","gloss":"التاريخ المؤدي إلى حدث أو حالة ما، إلخ.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5bc9ed1005b15275","lang":"ar","gloss":"أي من عدة أنواع من الصنوبر قصير النمو في غرب أمريكا الشمالية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8bd0b979938cd5d0","lang":"ar","gloss":"نافد التعبئة (بنابض غير مشدود) (عن ساعة حائط أو يد)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"63969833f7c1024d","lang":"ar","gloss":"الفترة الزمنية خلال تطور الثقافة الإنسانية قبل ظهور الكلمة المكتوبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"591dd8dc41d2eff7","lang":"ar","gloss":"فعل البحث عن الطعام والمؤن","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a96b387e12a5faad","lang":"ar","gloss":"مكب نفايات أو قمامة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ac6afc7504c02264","lang":"ar","gloss":"الزمن الذي يسبق السجلات التاريخية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"95d02069d7857d8d","lang":"ar","gloss":"قوات عسكرية يُنظر إليها على أنها قابلة للتضحية بها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2fdd378a0bb974de","lang":"ar","gloss":"وَقَفَ على حافة الحافر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"dc8edbe057205d98","lang":"ar","gloss":"تفريغ أو إلقاء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d3c5d5a6833382fe","lang":"ar","gloss":"الحقبة التي تسبق السجلات المكتوبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"80c2ffd32145037c","lang":"ar","gloss":"مقلاة مصنوعة من الحديد الزهر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6f745b597ce4fe4f","lang":"ar","gloss":"كان صاخباً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"03e78468c6fbf336","lang":"ar","gloss":"صريح","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"efc1c97f179b3e31","lang":"ar","gloss":"دراسة الأحداث والظروف قبل السجلات المكتوبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b115a313272d1b8b","lang":"ar","gloss":"مفصلي الأرجل","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99","problem":"other","reason":"incorrect term","better":"مفصليات الأرجل"}
+{"key":"86d8a537a6be978f","lang":"ar","gloss":"أثار جلبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2f453964f5f6b05a","lang":"ar","gloss":"مقدَّر سلفًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"08a3cedddacb5425","lang":"ar","gloss":"أحقية أعلى في الاستخدام بحكم النشر الصحيح في تاريخ أسبق.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"c72f17dc68e2243b","lang":"ar","gloss":"مصوّر يشغّل كاميرا سينمائية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a2c38ce494ca85c4","lang":"ar","gloss":"أثار صراخاً وضجيجاً","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4302dfa0f9615a0e","lang":"ar","gloss":"محدَّد مسبقًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"092da5d36566a5bd","lang":"ar","gloss":"حق المرور؛ الحق في عبور (تقاطع) قبل مستخدمي الطريق الآخرين.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6d1f41261a0b0015","lang":"ar","gloss":"متعلق بالغرب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3b2748dda92c3809","lang":"ar","gloss":"مصدر ضَحِكَ (الوزن الأول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"61c354d6ad244497","lang":"ar","gloss":"نص","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0b214ecab9bdfc31","lang":"ar","gloss":"صفة التقدم زمنياً أو المجيء أولاً مقارنةً بشيء آخر؛ حالة الأسبقية.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"89220fef81af3f39","lang":"ar","gloss":"خالٍ من الشعر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"be32ea74969e06d8","lang":"ar","gloss":"قطعة أثاث مرتّب عليها أدوات المائدة لتناول وجبة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ac8f88aba7cbf0e3","lang":"ar","gloss":"دواء يسبب القيء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f4f7832d27bb3811","lang":"ar","gloss":"اسم علم مذكر، Morad وMurad، من أصل عربي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b45d8de9791189a2","lang":"ar","gloss":"اسم التفضيل من خَالّ (ḵāll، بمعنى «ذو فجوات أو فواصل أو شقوق؛ فقير، معدم»)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"97821ad9ee1c7e81","lang":"ar","gloss":"تقنية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d1813b462578825f","lang":"ar","gloss":"قيء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"25530b893d388973","lang":"ar","gloss":"سلّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"600385ef478d3ad7","lang":"ar","gloss":"كان في مكان خالٍ أو ذهب إليه","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4dfbe1b1cc7f51b5","lang":"ar","gloss":"عارضة المحراث","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d6a412c20a68f04d","lang":"ar","gloss":"شخص من ميزوري","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"31c80e2d9baa72a9","lang":"ar","gloss":"شخص يدمّر الممتلكات أو يلحق بها الضرر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f9678d3e616fb686","lang":"ar","gloss":"ذو حاسة شم جيدة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d7e51678b5cdff37","lang":"ar","gloss":"عمود (عربة)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"26c67e42414699dc","lang":"ar","gloss":"تأمّل في؛ فكّر مرارًا في؛ درس جميع جوانب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"985c4f532af2ddb5","lang":"ar","gloss":"لقاء أو موعد","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fa50480df9c42ab8","lang":"ar","gloss":"أشمّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ebb4528205ba27b2","lang":"ar","gloss":"يد الدفة (أو العجلة في السفينة الكبيرة) التي تُستخدم للتحكم في دفة السفينة البحرية؛ جهاز التوجيه الكامل للسفينة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"379176de3b2e5cc5","lang":"ar","gloss":"دار حول محور","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"69eda9e397ea509c","lang":"ar","gloss":"ميّال إلى الانتشار بسرعة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bff5af9ab68e2ed7","lang":"ar","gloss":"أنجب، رُزق بابن أو اتخذ ابنًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2f712c156b065d43","lang":"ar","gloss":"مُظهر للخيانة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7eb1745905b9525e","lang":"ar","gloss":"قرأ كاملًا، درس (كتابًا أو مؤلفًا، إلخ)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ddd573f7a85b4783","lang":"ar","gloss":"نوع من الأدب القصصي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4c3b254303573852","lang":"ar","gloss":"أغرى شخصًا أو حمله على الدخول في علاقة جنسية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4cc9000b67b5cad0","lang":"ar","gloss":"مساحة تقع مباشرة تحت السقف","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"b2900aac226783c5","lang":"ar","gloss":"أعاد إلى مكان أو حالة معيّنة؛ أعاد إلى حالته الأصلية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"00b626fecc0a8adf","lang":"ar","gloss":"كأنّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8ec1b9c533caa660","lang":"ar","gloss":"حفر قبرًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"999360b64f1a3a7b","lang":"ar","gloss":"خاص بأتيكا أو متعلق بها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"dbe7102cc1909987","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: تجمع سكني غير مدمج في بلدة جاكسون، مقاطعة كاس، إنديانا.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6891b0bab86143f1","lang":"ar","gloss":"معجون","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"44ddbb4f8a1753f6","lang":"ar","gloss":"فيضان","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9c40594a01f29de8","lang":"ar","gloss":"(متعدٍ) فصَلَ خيوط (شيء محبوك أو منسوج)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e1553fcf14214f38","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: تجمع سكني غير مدمج في مقاطعة لينكون، واشنطن.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"885694c0fe7984cd","lang":"ar","gloss":"يانسون","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"537be923b964ffd6","lang":"ar","gloss":"إناء شرب للإنسان أو الخيل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f66853a359c7e59c","lang":"ar","gloss":"(متعدٍ) جعَلَ (شيئًا) لا يعود متشابكًا أو متداخلًا؛ (لازم) أصبَحَ غير متشابك أو متداخل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"558cc807ab93810f","lang":"ar","gloss":"مقاطعة إدارية سابقة في إنجلترا، أُنشئت عام 1889 من أجزاء من كنت وميدلسكس وسري، ودُمجت في لندن الكبرى عام 1965.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9b637ec8e0a1ba8f","lang":"ar","gloss":"متديّن","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"800d755083acdb69","lang":"ar","gloss":"مصدر غَمَرَ (الوزن الأول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9f379a90b0097a25","lang":"ar","gloss":"أعلَنَ للعموم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6845261a9166f355","lang":"ar","gloss":"عاصمة إنجلترا والمملكة المتحدة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ecc7bdfc2dd5c9ae","lang":"ar","gloss":"شخص يؤمن","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"a733bf0ef5090b80","lang":"ar","gloss":"غَمْر بالماء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d392967c52bb18e5","lang":"ar","gloss":"هاتف منزلي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f553135827c73af9","lang":"ar","gloss":"منسوب إلى فلسطيني أو فلسطينيين، أو قادم منهم، أو متعلق بهم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f3f2acfbcf983ee8","lang":"ar","gloss":"(للمسجد) جامع أو عام","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4de7c90e45af648e","lang":"ar","gloss":"فعل مطابقة المواقف والمعتقدات والسلوكيات مع معايير الجماعة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fac18bd8b8a6a589","lang":"ar","gloss":"بطريقة ثابتة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"00f624a44810f0ae","lang":"ar","gloss":"زوجة إبراهيم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2394d1cc79e61374","lang":"ar","gloss":"(كيمياء) امتصاص سائل من قِبل مادة صلبة أو هلام","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"412e980f9cabe873","lang":"ar","gloss":"مصدر نَجَحَ (الوزن الأول)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"61bd266898c5288f","lang":"ar","gloss":"حشد من عامة الناس؛ العامة أو الجماهير","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"556f8fc1729d152d","lang":"ar","gloss":"اسم مكان: مجتمع غير مدمج في فرجينيا الغربية، الولايات المتحدة.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7375875a1bb6b412","lang":"ar","gloss":"افتتان","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"9105206bbb484edd","lang":"ar","gloss":"خاص أو متعلق بالنحو","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"af8262a310b6d30f","lang":"ar","gloss":"مبادئ يمكن استنباط حقائق أخرى منها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8086f5634cf93f24","lang":"ar","gloss":"اسم شخصي من العبرية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"ecae002868afd15c","lang":"ar","gloss":"عاطفة شديدة ومتأججة؛ شغف، حماسة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d14c3f93bb399efe","lang":"ar","gloss":"هتاف يُقصد به حشد الجنود في المعركة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d1f5ea5d59a88fa4","lang":"ar","gloss":"قارب بخاري أو سفينة بخارية","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bb2e9c055b1e9b03","lang":"ar","gloss":"جهاز تعويضي يُوضع بشكل دائم في النسيج","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eca088d4cba7c78b","lang":"ar","gloss":"توقّف في نموّه الطبيعي بحيث يبقى بدائيًا أو يتقلّص ويتلاشى تمامًا؛ توقّف عن النمو العضوي قبل النضج؛ صار عقيمًا.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"6fb2461dc5385286","lang":"ar","gloss":"فوضوي؛ غير مرتّب أو أنيق أو دقيق","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"900991e2cea245ab","lang":"ar","gloss":"فرد من مجتمع أو طبقة يتنقّلون بقطعانهم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"047695d3c7ed62b2","lang":"ar","gloss":"كبير أو واسع إلى حد مفرط يوحي بعملاق أو ماموث","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f6edb2dc5d7c767c","lang":"ar","gloss":"حوسبة: أنهى عملية قبل اكتمالها","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"35a3e4605ea19bb9","lang":"ar","gloss":"استعارة لقوام المحبوب الرشيق.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e14a0895c86ce23b","lang":"ar","gloss":"ساكن الصحراء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"244ee9627f351017","lang":"ar","gloss":"رائع ومثير للإعجاب بسبب المظهر أو الحجم أو الجلال أو الوقار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f97577dc3ee60cd6","lang":"ar","gloss":"تخلّى عن مهمة في أي نقطة بعد بدء المهمة وقبل اكتمالها.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"41e6166539b498b9","lang":"ar","gloss":"شجرة من جنس Buxus — انظر أيضًا box","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eed6559ae76a9725","lang":"ar","gloss":"خاص بالرعاة المتنقّلين أو متعلّق بهم","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4b5576d986772dbe","lang":"ar","gloss":"أفرغ، جعل عديم الإحساس، خدّر (مثل الروح)","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"5084e241247bb19a","lang":"ar","gloss":"شخص يبحث عن عمل لشخص آخر ويتوسّط في صفقة بين الأجير والمستأجِر.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"184240803bc5241b","lang":"ar","gloss":"وعاء للشاي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1cbdd8809d642c1a","lang":"ar","gloss":"نشيد مدح أو ولاء","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"763a991e6a46b72d","lang":"ar","gloss":"صيغة مخاطبة محترمة لعميل، وخاصة عميل إنفاذ القانون.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"e4c38ca086f9bba5","lang":"ar","gloss":"أي شجرة من جنس Buxus","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"fffbd5552854a02e","lang":"ar","gloss":"خفّض سرعة شيء ما","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"827ef800fed5c8f1","lang":"ar","gloss":"نوع من الأغاني يُكتب خصيصًا لغرض العبادة أو الصلاة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7b4390aa7ca23cfe","lang":"ar","gloss":"غشّاش يساعده موظفو كازينو غير نزهاء.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1cf3290f6ce4dbc6","lang":"ar","gloss":"فأل حسن، ميمون","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"0a402b04e9a779f8","lang":"ar","gloss":"تراكب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2753ce685c6fce20","lang":"ar","gloss":"قنابة بارزة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"90d319a53bb00e17","lang":"ar","gloss":"ضابط إنفاذ قانون مكلّف بإنفاذ مجال معيّن من القانون.","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7bb774f7a7da8a9a","lang":"ar","gloss":"معتقدات وأفكار الصوفيين","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"bc9d53cae7c17bcc","lang":"ar","gloss":"متولّد ذاتيًا؛ يحدث دون أي سبب خارجي ظاهر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f16fd18d50329bd8","lang":"ar","gloss":"لعب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"eb1dcf5f0d8d5d68","lang":"ar","gloss":"يقظ أو مستيقظ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"8a408b04ce3ea593","lang":"ar","gloss":"فعل اتخاذ القرار","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"d6555505f7de31ee","lang":"ar","gloss":"منطقة ريفية تُمارس فيها الزراعة","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"415248afb86b6d90","lang":"ar","gloss":"التزم بـ، ثابر، أصرّ، استمرّ على وتيرة واحدة، عكف باستمرار، انخرط، أخضع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"7c0f0d6530b42796","lang":"ar","gloss":"دفعة مؤجّلة، أو سلسلة دفعات، مستحقّة في المستقبل","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"115ad982f598f846","lang":"ar","gloss":"حرّر من القيد أو الخطر","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3fefee49b268802e","lang":"ar","gloss":"فيزياء: وحدة كثافة الفيض المغناطيسي","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"4fc2244c18ccefb8","lang":"ar","gloss":"أمر مدهش أو جدير بالإعجاب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"84d0d49ee5cb5aed","lang":"ar","gloss":"مستحقّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"15f000daf5767231","lang":"ar","gloss":"عبّر بالكلمات أو الأصوات، أعلن، نطق، أو أصدر صوتًا","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"33f2b0585b57fd79","lang":"ar","gloss":"مدفع","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"747cf5a4091b1807","lang":"ar","gloss":"ثعلب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"3dafa09fd0c407a8","lang":"ar","gloss":"شيء مشتقّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"53e7999f66540196","lang":"ar","gloss":"كان محرّرًا لمنشور","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}

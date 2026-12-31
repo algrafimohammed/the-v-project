@@ -220,3 +220,15 @@
 {"id":"fd852271","stage":"translate","service":"gemini","model":"gemini-4-hydrogen","instructions":"2-strong","run":"52722887852","date":"2026-12-30","items":40}
 {"id":"578221d1","stage":"check","service":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","instructions":"2","run":"52722887852","date":"2026-12-30","asked":"openrouter/nvidia/nemotron-3.5-super-vl:free","items":15}
 {"id":"a192296d","stage":"repair","service":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","instructions":"2","run":"52722887852","date":"2026-12-30","asked":"openrouter/nvidia/nemotron-3.5-super-vl:free","items":15}
+{"id":"a6f80a13","stage":"check","service":"groq","model":"openai/gpt-oss-120b","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"groq/openai/gpt-oss-120b","items":15}
+{"id":"5dbc4b6d","stage":"check","service":"groq","model":"openai/gpt-oss-20b","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"groq/openai/gpt-oss-20b","items":15}
+{"id":"8af4b324","stage":"repair","service":"groq","model":"openai/gpt-oss-120b","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"groq/openai/gpt-oss-120b","items":15}
+{"id":"4ad615ea","stage":"check","service":"groq","model":"qwen/qwen3.8-27b","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"groq/qwen/qwen3.8-27b","items":15}
+{"id":"8c4afc71","stage":"translate","service":"gemini","model":"gemini-helium","instructions":"2-strong","run":"52837358271","date":"2026-12-30","items":40}
+{"id":"edaee950","stage":"translate","service":"gemini","model":"gemini-4-hydrogen","instructions":"2-strong","run":"52837358271","date":"2026-12-30","items":40}
+{"id":"00ba60b5","stage":"translate","service":"gemini","model":"gemini-3.8-flash","instructions":"2-strong","run":"52837358271","date":"2026-12-30","items":40}
+{"id":"7715fa74","stage":"check","service":"openrouter","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","items":15}
+{"id":"24a67feb","stage":"repair","service":"groq","model":"qwen/qwen3.8-27b","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"groq/qwen/qwen3.8-27b","items":15}
+{"id":"d7c7f5ab","stage":"check","service":"openrouter","model":"nvidia/nemotron-3-ultra-550b-a55b:free","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","items":15}
+{"id":"f0cf40cf","stage":"check","service":"zai","model":"glm-4.5-flash","instructions":"2","run":"52837358271","date":"2026-12-30","asked":"zai/glm-4.5-flash","items":15}
+{"id":"65ba8f99","stage":"check","service":"zai","model":"glm-4.5-flash","instructions":"2","run":"52837358271","date":"2026-12-31","asked":"zai/glm-4.5-flash","items":15}

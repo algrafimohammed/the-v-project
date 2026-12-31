@@ -508,3 +508,16 @@
 {"key":"dea3aab8bc7f9c07","lang":"en","gloss":"said of someone who is afraid of nothing at all","ok":false,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"3fd2a471","problem":"other","reason":"meaning opposite","better":"said of someone who is afraid of trifles"}
 {"key":"833f69f103dba7e7","lang":"en","gloss":"supposition, illusion","ok":false,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"3fd2a471","problem":"other","reason":"Adds 'illusion', misses 'belief'","better":"supposition, belief"}
 {"key":"ef996c30946525b8","lang":"en","gloss":"unfinished draft","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-30","version":"2","sig":"3fd2a471"}
+{"key":"a90157fb6ad0ea28","lang":"en","gloss":"soldier belonging to a special assault unit, entrusted with the most dangerous undertakings during World War I","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"a91ab5432759c37e","lang":"en","gloss":"chief","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"chief means leader, not big","better":"big"}
+{"key":"d1d135354af456cb","lang":"en","gloss":"guardian","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf","problem":"other","reason":"guardian means protector","better":"shepherd"}
+{"key":"7c3c9848913fe4f0","lang":"en","gloss":"young donkey and cow","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"e5a929d7cc800b6f","lang":"en","gloss":"that which is used for coating or gilding, a liniment applied to the body","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"664bbd4903bd28b6","lang":"en","gloss":"pioneer","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"839424d164ad7d96","lang":"en","gloss":"stepping place","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"f0cf40cf"}
+{"key":"589ec13a30b5bfa3","lang":"en","gloss":"good news, reward for good news","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"18a99fc5287ed568","lang":"en","gloss":"a symbol in mathematics that shows to what power the number A (the base of the logarithm) must be raised to obtain a given number","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2250a5def28bd0cf","lang":"en","gloss":"a unit for measuring water equal to one kilogram","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"13706e419d6ec40f","lang":"en","gloss":"صَامَدَ someone: to fight and exchange blows with him","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"2be20d1ac76895c3","lang":"en","gloss":"صَامَدَ someone: to vie with him in steadfastness and firmness","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1cf3290f6ce4dbc6","lang":"en","gloss":"good omen, auspicious","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}

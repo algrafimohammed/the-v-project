@@ -573,3 +573,6 @@
 {"key":"fa1a15eb0fb1f4cc","from":"ar","text":"فَاخَرَه: عارضه بالفخر وباراه فيه","lang":"en","gloss":"to boast against someone and compete with them in pride","model":"gemini-3.6-flash","date":"2026-12-30","sig":"906f4142"}
 {"key":"fa1a15eb0fb1f4cc","from":"ar","text":"فَاخَرَه: عارضه بالفخر وباراه فيه","lang":"it","gloss":"vantarsi contro qualcuno e gareggiare con lui in orgoglio","model":"gemini-3.6-flash","date":"2026-12-30","sig":"906f4142"}
 {"key":"fa1a15eb0fb1f4cc","from":"ar","text":"فَاخَرَه: عارضه بالفخر وباراه فيه","lang":"fa","gloss":"با کسی تفاخر کردن و با او در فخر و غرور رقابت کردن","model":"gemini-3.6-flash","date":"2026-12-30","sig":"906f4142"}
+{"key":"dd3c24718a3184b7","from":"ar","text":"مَوْطَنَ القومَ في مكانٍ: أسكنهم فيه","lang":"en","gloss":"to settle the people in a place: to lodge them in it","model":"gemini-4-hydrogen","date":"2026-12-30","sig":"edaee950"}
+{"key":"dd3c24718a3184b7","from":"ar","text":"مَوْطَنَ القومَ في مكانٍ: أسكنهم فيه","lang":"it","gloss":"stabilire un popolo in un luogo: alloggiarlo lì","model":"gemini-4-hydrogen","date":"2026-12-30","sig":"edaee950"}
+{"key":"dd3c24718a3184b7","from":"ar","text":"مَوْطَنَ القومَ في مكانٍ: أسكنهم فيه","lang":"fa","gloss":"ساکن کردن گروهی در مکانی: آنان را در آن سکونت دادن","model":"gemini-4-hydrogen","date":"2026-12-30","sig":"edaee950"}

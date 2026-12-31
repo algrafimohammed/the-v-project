@@ -64233,3 +64233,113 @@
 {"key":"4b3aad7efb03c383","sense":"it:òvest|noun|d63eba28","pick":"wk_c3b08f5b6435","reason":"West is the direct translation of òvest.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
 {"key":"bba7ba4b406d7973","sense":"it:ùltimo|adj|213ed3ea","pick":"nel_582","reason":"Last is the direct translation of ùltimo.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
 {"key":"3aeffcd7a2b94daa","sense":"it:ùmido|adj|f5e2e360","pick":"wk_761f3c815e10","reason":"Ùmido means moist or slightly wet.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"5065e315a9f7b97e","sense":"it:raffreddatore|noun|7ec579b1","pick":"wk_9f3a78fc0a6d","reason":"Raffreddatore is a general device for cooling.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8ab4347c5f0a2aa2","sense":"it:risedere|verb|3d506444","pick":null,"reason":"Risedere means to reside or sit, not sit down.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8995557fdcfc29ba","sense":"it:sfornito|adj|361881e3","pick":"wk_5cfe572eb31b","reason":"Inadequate matches the sense of being poorly stocked or short.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"f97be55430838fab","sense":"it:sindacalistico|adj|ce71abe3","pick":"wn_02474191-a","reason":"Sindacalistico relates to trade unions.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"fd893e8a7d845a54","sense":"it:smorfioso|adj|c428d770","pick":"wn_01948092-a","reason":"Mincing is a direct synonym for smorfioso.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6159205eed346bc1","sense":"it:sorbata|noun|98bf8784","pick":null,"reason":"Sorbata is a specific type of blow not covered by candidates.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d1961329e0659dae","sense":"it:stenogramma|noun|a13ecbfd","pick":null,"reason":"Stenogramma is a shorthand record, not a character.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8b9cb15dc63c1426","sense":"it:toscano|noun|6fc54804","pick":"wk_2ee5ddae5e69","reason":"Toscano refers to the Tuscan dialect.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"494181d133aaa5ee","sense":"it:trinare|verb|64aeec9c","pick":"wk_8d5c2acdfb15","reason":"Triple means to make three times as large.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"657ed35e85ba13fb","sense":"it:trinare|verb|a8dc3d22","pick":"wk_33687d0a8da9","reason":"Compound means to put together.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3555c809b3d8f36b","sense":"it:trinariciuto|noun|0b504866","pick":null,"reason":"None of the candidates match the specific political term.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"20baac3220d66a47","sense":"it:trinato|adj|5a99906e","pick":"wk_1490761969af","reason":"Triple matches the meaning of trinato.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"c32e2f51d5a79676","sense":"it:trinazione|noun|deffedeb","pick":null,"reason":"None of the candidates match the act of doing something thrice.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ca64b3ebeeda1451","sense":"it:trincatore|noun|6760acd9","pick":"wk_ed5eb1fcc123","reason":"Boozer is a direct synonym for a heavy drinker.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6b412336738d13fd","sense":"it:trincerarsi|verb|349d7943","pick":"wk_4ae75c74facf","reason":"Entrench matches the meaning of trincerarsi.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"3be558be0c0b5282","sense":"it:trincerista|noun|5b724709","pick":null,"reason":"None of the candidates match a soldier in a trench.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"35885b3df9403b6d","sense":"it:trincettata|noun|3753576e","pick":null,"reason":"None of the candidates match the specific cut.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0a5e6317f44beb85","sense":"it:trinciafoglia|noun|e157d32e","pick":null,"reason":"None of the candidates match a leaf cutter machine.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"547af2da52ee74d8","sense":"it:trinciare|verb|c5f9f33d","pick":"wk_fff59a6cbcca","reason":"Shear matches the sense of cutting sheet metal.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"707be045383f4dea","sense":"it:trinciatoio|noun|44892c1c","pick":"wk_64df661f09ff","reason":"Shredder matches the meaning of trinciatoio.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6d179cfcf0b4713c","sense":"it:urodelo|noun|f3265fec","pick":"wk_008304067fd8","reason":"Urodela is the order of salamanders.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9117d6c33f2c5679","sense":"it:urogenitale|adj|26ffd496","pick":"wk_1c78811c8220","reason":"Urogenitale is the Italian term for genitourinary.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5f956c74051cbcdd","sense":"it:urolofo|noun|dba870d2","pick":null,"reason":"Urolophus is a genus, not a general taxonomic rank.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5799af44d50a927c","sense":"it:urtacchiare|verb|c49f7995","pick":"wk_b4f4bdc7d994","reason":"Urtacchiare means to bump or knock repeatedly.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"cd82aaf98c93d959","sense":"it:urtamento|noun|0de60f26","pick":"wk_79080fc9d753","reason":"Urtamento as annoyance refers to the psychological state.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"30d6a221651d6ed7","sense":"it:urtamento|noun|7c9fbc75","pick":"wk_e90a5d80be62","reason":"Knock is a synonym for the act of bumping.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"ce1f0e45cad2144f","sense":"it:urtante|adj|f8994742","pick":"wk_0319df3d6bb3","reason":"Annoying is the direct translation of urtante.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d59f8f5c04f6fe63","sense":"it:urtarsi|verb|f437eacd","pick":"wk_b441c7f7aa47","reason":"Collide is the direct translation of urtarsi.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5e2d60dd693583a6","sense":"it:verdeoro|noun|1bde8714","pick":null,"reason":"None of the candidates refer to a Brazilian player.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"33e824e2e4d91730","sense":"it:vespertilio|noun|53a33c68","pick":"wk_c8da08ab1154","reason":"Bat is the direct translation of vespertilio.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"85819404265c0dd8","sense":"it:vespeto|noun|9f771ba9","pick":"wn_09475044-n","reason":"Wasp's nest is the direct translation of vespeto.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"de2eed589fbf65ac","sense":"it:vespista|noun|3571b724","pick":"wk_71a438e0972e","reason":"Motor scooter is the direct translation of vespista.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"d154d8ca8e7d0e24","sense":"it:vespone|noun|9ed49882","pick":"wk_71a438e0972e","reason":"Motor scooter is the direct translation of vespone.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6e57617c74240e2f","sense":"it:vessatore|adj|0914b1f4","pick":"wn_00788474-a","reason":"Oppressive is the direct translation of vessatore.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8462c158dda63394","sense":"it:vessatorio|adj|4cc952bd","pick":"wn_00788474-a","reason":"Oppressive is the direct translation of vessatorio.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"858e142e143576a4","sense":"it:vessillario|noun|88a8fdff","pick":"wn_09938272-n","reason":"Color bearer is a synonym for standard-bearer.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6003fc2c73810bfc","sense":"it:vessillifero|noun|2b50411e","pick":null,"reason":"None of the candidates match the definition of vexillary.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"df681024e696ab4b","sense":"it:vestiarista|noun|fe306274","pick":"wn_09968259-n","reason":"Costumier is the direct translation of vestiarista.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"bc5718210c0a6e43","sense":"it:vestimento|noun|73a98bde","pick":"wk_7d1cd9cf6798","reason":"Clothing is the direct translation of vestimento.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"534a23f15628ecab","sense":"it:vestina|noun|46303c6c","pick":null,"reason":"None of the candidates match the definition of baby dress.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"8e876c5841ae4d31","sense":"it:trinciatore|noun|4ad5d980","pick":null,"reason":"Candidates describe a machine, not a person.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"0922b5a6dab93722","sense":"it:trinciato|adj|125caf0e","pick":null,"reason":"No candidate matches heraldic per bend division.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"e42a9b37517f4466","sense":"it:trinciatrice|noun|1520c97d","pick":"wk_64df661f09ff","reason":"Matches the shredder machine meaning.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"8f08f00d870b3009","sense":"it:trinciatuberi|noun|13c04700","pick":null,"reason":"No candidate specifies tuber-cutting for animal feed.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"4a701d6155959b58","sense":"it:trinciatura|noun|5323e7fe","pick":"wn_00386915-n","reason":"Refers to the act of cutting into parts.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2a829394d5ad8e69","sense":"it:trinciatura|noun|ae9515ae","pick":"wk_5a1826cf5758","reason":"Matches the craft of carving.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"5f25969c014fe592","sense":"it:trincone|noun|6760acd9","pick":"wk_ed5eb1fcc123","reason":"Matches heavy drinker or boozer.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"6c8d59f22eb6ddbe","sense":"it:trinomio|noun|afc227ca","pick":null,"reason":"No candidate matches the exact group of three meaning.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"652863f5ef7937df","sense":"it:uranide|noun|e78a05b0","pick":null,"reason":"Uraniidae refers to swallowtail moths, not butterflies.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"645f914bb0338d72","sense":"it:uranidi|noun|502f9028","pick":null,"reason":"No matching taxonomic family candidate provided.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"c52cb803e85406d4","sense":"it:urbanizzare|verb|3267131f","pick":"wn_00411312-v","reason":"Matches to civilize or make urbane.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"b24aebdf4e21f8de","sense":"it:urbinate|noun|9c5c6cce","pick":null,"reason":"Urbino native is not listed among the cities.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"921c1c6cf4d6fc1d","sense":"it:urbisagliese|noun|d77787bf","pick":null,"reason":"Urbisaglia native is not listed among the cities.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"9a6c90ecca978164","sense":"it:urgenzare|verb|a03ef6ef","pick":"nel_914","reason":"Matches the verb urge.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"0c9d6a12cac28f7e","sense":"it:urgere|verb|6077b012","pick":"wk_0d39fb2a0ab5","reason":"Matches stimulating or rousing.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"b951d4d4b0a1709d","sense":"it:urgere|verb|eadee1ac","pick":"nel_914","reason":"Matches the verb urge.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"c4745202e93431da","sense":"it:uricosurico|noun|783f6116","pick":null,"reason":"Specific drug class uricosuric is not listed.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"c6f8da9b69816d90","sense":"it:urlamento|noun|2cbd0c10","pick":"wk_f6e9d75fa61f","reason":"Matches shrill noise or prolonged scream.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"395d8aebfa1d4c25","sense":"it:urlante|adj|2a5d510a","pick":"wk_75ff3b5fe140","reason":"Matches vociferous or screaming.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"1e748af3adf6e987","sense":"it:urna|noun|6cf57cb0","pick":"wk_cd0c3b877b97","reason":"Matches ballot box.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"1674e5ad0757b4d8","sense":"it:vestitino|noun|61aeb71f","pick":null,"reason":"None of the candidates match the meaning of a short dress.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4860e3d58364b028","sense":"it:vestitino|noun|9cb45e9d","pick":"wk_e237da6ecb7d","reason":"The definition matches the meaning of a dress for children.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"54f9d207fbced938","sense":"it:vestiti|noun|00b1e4f5","pick":"nel_371","reason":"The glosses are identical.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"63745a2cb168c8d7","sense":"it:vestitura|noun|2c411d0f","pick":"wk_0ae3030904be","reason":"The definition matches the meaning of a coating of material.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5fe5a251fe11e882","sense":"it:vestitura|noun|7b0b8c73","pick":"wk_4e51e9c9f879","reason":"The definition matches the act of getting dressed.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0a8b4801701182b2","sense":"it:vestizione|noun|708f2694","pick":"wk_4e51e9c9f879","reason":"The definition matches the act of dressing.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"bf65992ed84dec88","sense":"it:veterocomunismo|noun|5193c892","pick":null,"reason":"None of the candidates match the specific definition provided.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5db2c73dfcaafde7","sense":"it:veterofemminismo|noun|783cf4b6","pick":null,"reason":"The candidate is unrelated to feminism.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1ffad81962096702","sense":"it:veterofemminismo|noun|fbb76a41","pick":null,"reason":"None of the candidates match the meaning of old-fashioned feminism.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"dbf3f4d7ea22450d","sense":"it:vi|adv|0154c0da","pick":"wn_00108479-r","reason":"The definition matches the meaning of here.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"de4992906767b9a3","sense":"it:vi|pron|0b84e451","pick":null,"reason":"The candidates do not match the meaning of the Italian pronoun vi.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b69cbee609be0a6d","sense":"it:vladika|noun|be351bf8","pick":null,"reason":"None of the candidates match the meaning of an Eastern Orthodox bishop.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"c2c63c24141f921c","sense":"it:vocabolarietto|noun|0e42a6ee","pick":"wn_06419912-n","reason":"The definitions are synonymous.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"b92f9a8a783570f5","sense":"it:vocalizzazione|noun|1361a8e0","pick":"wk_6ae08429fa3a","reason":"The definition matches the meaning of vowel diacritics.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0472ab0f995186c4","sense":"it:vocare|verb|48f036c2","pick":"wk_b4d299030503","reason":"The definition matches the meaning of to name or call.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"92c5eeb2d30467ae","sense":"it:vocazionale|adj|4ebbccb1","pick":"wn_02840478-a","reason":"The definitions are synonymous.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"9183b660eea0e10a","sense":"it:vocazionalità|noun|6051122d","pick":"wn_04715487-n","reason":"The definition matches the meaning of suitability.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"096479da08a0e80b","sense":"it:voce bianca|noun|50986683","pick":"wk_f1c1bd8c2be6","reason":"The definition matches the meaning of a castrato.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"6948082e9126301c","sense":"it:voce bianca|noun|8c1e7c27","pick":null,"reason":"None of the candidates match the meaning of a boy's voice.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"1e0b40a666f77600","sense":"it:voce in capitolo|noun|0115c910","pick":null,"reason":"None of the candidates match the meaning of right to vote in a chapter.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"5ea5abcd102cd69f","sense":"it:vocianesimo|noun|7134ac5c","pick":null,"reason":"No candidate matches vocianesimo.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"8ebc71eab20dc00f","sense":"it:vociare|noun|30061e80","pick":"wk_6b2cee94c664","reason":"Vociare means uproar or loud noise from many voices.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"e0d1316d89215456","sense":"it:vociferatore|noun|a329fbe7","pick":"wk_8430f1c9be3e","reason":"Vociferatore means gossip or idle talk.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"e46eedf72cb4d352","sense":"it:vociferazione|noun|3bdb985b","pick":"wk_c1252ac4fbd3","reason":"Vociferazione means vociferation or violent outcry.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"196dcc25afce55f0","sense":"it:vociferazione|noun|b3ec4024","pick":"wd_Q878352","reason":"Vociferazione can mean rumour.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"eeaf224672517f47","sense":"it:vocione|noun|19d912bb","pick":"wk_471a1a140d8f","reason":"Vocione refers to a loud voice.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"7cf2a0bbe716cc66","sense":"it:vodese|noun|23bac77a","pick":null,"reason":"No candidate corresponds to a native of Vaud.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"b215515512a26878","sense":"it:vogalonga|noun|ac22ea82","pick":"wn_07468456-n","reason":"Vogalonga is a rowing regatta.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"62eda0dcfdcefc7c","sense":"it:vogare|verb|74fbfa39","pick":null,"reason":"No candidate matches vogare meaning for birds.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"728755321e3fb4ab","sense":"it:vulnus|noun|123027ea","pick":"wk_9fb8b637cabe","reason":"Vulnus means infringement of a right.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"e8005c4ee863d593","sense":"it:vulva|noun|22bf5d4a","pick":"wn_05521111-n","reason":"Vulva equates to vagina in certain contexts.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"74256bfcadba038f","sense":"it:vuotacessi|noun|eff0c65a","pick":null,"reason":"No candidate matches toilet cleaner.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"0d3299d035613537","sense":"it:vuotaggine|noun|00109c42","pick":"wk_3f5a72a8c5e1","reason":"Vuotaggine means vacuity or emptiness.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"3449dced1ee84ddf","sense":"it:vuotaggine|noun|646427b1","pick":"wn_14455206-n","reason":"Vuotaggine means emptiness.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"a6bd4bcb54325a3c","sense":"it:vuotapozzi|noun|428b3ae4","pick":null,"reason":"No candidate means cesspit emptier.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"d7d302aaa7a960d4","sense":"it:vuotatura|noun|c8df44f0","pick":"wk_1d0d6f970c71","reason":"Vuotatura means emptying.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"4149fddb53096236","sense":"it:vuotazucchine|noun|05f024d0","pick":"wk_f288da05092c","reason":"Vuotazucchine is a kitchen knife.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"2ed0ccb0ef7e7451","sense":"it:vuoto a rendere|noun|8c35ff3a","pick":null,"reason":"Vuoto a rendere means returnable container.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"03e7856e46f6bde4","sense":"it:vu|noun|6aea0073","pick":"wk_19bb1e07afe6","reason":"Vu is the name of the letter V.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"827711440002dea4","sense":"it:vìncere|verb|c76ac2e9","pick":"nel_932","reason":"Vincere means to win.","model":"gemini-flash-lite-latest","date":"2026-12-30"}
+{"key":"c1d5524eb364ad76","sense":"it:vìvere|verb|98aadb37","pick":"wk_fc9beb1ddee6","reason":"The Italian verb vivere means to be alive.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"72dce3dce1f00cdf","sense":"it:wad|noun|29bf3f4e","pick":"wk_08fb51886e99","reason":"Wad is a common name for the mineral pyrolusite.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"4e0bca523787a6f4","sense":"it:wahhabismo|noun|11a20729","pick":"wk_949dd3945317","reason":"Wahhabismo is the Italian term for Wahhabism.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"11a19ed149354420","sense":"it:wahlenbergia|noun|5bcf573d","pick":"wd_Q34740","reason":"Wahlenbergia is a genus, and genus is the taxonomic rank.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"85c4521d54894711","sense":"it:walkman|noun|6b2dd8ca","pick":"wk_afcba6f9d0bc","reason":"A Walkman is a portable cassette player.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0b8c3a119e8cc5f4","sense":"it:wappare|verb|f0409031","pick":null,"reason":"None of the candidates match the specific meaning of WAP connection.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"545cf5e23cd212fc","sense":"it:waterloo|noun|5f7703dc","pick":null,"reason":"Waterloo is a metaphor for defeat, not a village name.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"a5a6a0e986385477","sense":"it:waterproof|adj|20acfa84","pick":"wk_6c554f14cbd9","reason":"Waterproof means impervious to water.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"0efca5d67581b37a","sense":"it:wattorametro|noun|0e8c70ac","pick":"wk_fd79be15f1bb","reason":"A watt-hour meter is an electricity meter.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
+{"key":"e01b978eed0bb6d7","sense":"it:zupano|noun|4b146cf9","pick":null,"reason":"None of the candidates match the definition of a medieval official.","model":"gemini-3.1-flash-lite","date":"2026-12-30"}
