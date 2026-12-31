@@ -95,7 +95,7 @@ test('pointing at a translation joins each part to where it went and explains th
 });
 
 test('a card turns to other translations, and a word order put first takes the links', async ({ page, isMobile }) => {
-	await place(page, 'Mio zio');
+	await place(page, 'mio zio');
 	const ar = card(page, 'ar');
 	await expect(ar.locator('.n')).toHaveText('1/2');
 	const first = await shown(ar);
@@ -129,7 +129,7 @@ test('a card turns to other translations, and a word order put first takes the l
 });
 
 test('pointing at a word order says what it changes', async ({ page, isMobile }) => {
-	await place(page, 'Mio zio');
+	await place(page, 'mio zio');
 	const en = card(page, 'en');
 	const text = await shown(en);
 	await point(page, isMobile, en.locator('.row').nth(1).locator('.says'));
@@ -156,7 +156,7 @@ test('the setting shows every valid word order, and starts on the ones people us
 
 test('all of it works from the keyboard', async ({ page, isMobile }) => {
 	test.skip(isMobile, 'a keyboard');
-	await place(page, 'Mio zio');
+	await place(page, 'mio zio');
 	const ar = card(page, 'ar');
 	await ar.getByRole('button', { name: 'Next translation' }).focus();
 	await expect(page.getByLabel('Explanation: Arabic')).toBeVisible();

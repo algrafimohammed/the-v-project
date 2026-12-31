@@ -6,6 +6,7 @@ export interface SentenceText {
 	sentPick: string;
 	sentPickNote: string;
 	sentChange: string;
+	sentChangeShort: string;
 	sentHint: string;
 	sentWay: string;
 	sentPrev: string;
@@ -42,7 +43,8 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		addKindSentence: 'Sentence',
 		sentPick: 'Pick a sentence',
 		sentPickNote: 'Ready sentences for now. Typing your own comes later.',
-		sentChange: 'Pick another sentence',
+		sentChange: 'Change the sentence',
+		sentChangeShort: 'Change',
 		sentHint: 'Point at a translation, or tap it, to see where each part went.',
 		sentWay: 'Translation {a} of {n}',
 		sentPrev: 'Previous translation',
@@ -77,7 +79,8 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		addKindSentence: 'جملة',
 		sentPick: 'اختر جملة',
 		sentPickNote: 'جمل جاهزة الآن، وكتابة جملتك تأتي لاحقًا.',
-		sentChange: 'اختر جملة أخرى',
+		sentChange: 'غيّرها إلى جملة أخرى',
+		sentChangeShort: 'غيّرها',
 		sentHint: 'أشر إلى ترجمة أو اضغطها لترى أين ذهب كل جزء.',
 		sentWay: 'الترجمة {a} من {n}',
 		sentPrev: 'الترجمة السابقة',
@@ -112,7 +115,8 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		addKindSentence: 'Frase',
 		sentPick: 'Scegli una frase',
 		sentPickNote: 'Per ora frasi già pronte. Scrivere la tua arriverà più avanti.',
-		sentChange: 'Scegli un’altra frase',
+		sentChange: 'Cambia frase',
+		sentChangeShort: 'Cambia',
 		sentHint: 'Punta una traduzione, o toccala, per vedere dove è andata ogni parte.',
 		sentWay: 'Traduzione {a} di {n}',
 		sentPrev: 'Traduzione precedente',
@@ -147,7 +151,8 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		addKindSentence: 'جمله',
 		sentPick: 'یک جمله انتخاب کنید',
 		sentPickNote: 'فعلاً جمله‌های آماده. نوشتن جملهٔ خودتان بعداً می‌آید.',
-		sentChange: 'جملهٔ دیگری انتخاب کنید',
+		sentChange: 'تغییر جمله',
+		sentChangeShort: 'تغییر',
 		sentHint: 'روی یک ترجمه بروید یا آن را لمس کنید تا ببینید هر بخش کجا رفته است.',
 		sentWay: 'ترجمهٔ {a} از {n}',
 		sentPrev: 'ترجمهٔ پیشین',

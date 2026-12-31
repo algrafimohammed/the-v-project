@@ -123,7 +123,7 @@
 	/** The part pointed at, on either side: its link stands out. */
 	let hot = $state<{ side: 'src' | 'to'; i: number } | null>(null);
 	const hotLink = $derived(hot && active ? linkOf(hot.side, hot.i) : -1);
-	const isHot = (side: 'src' | 'to', i: number) => (hotLink >= 0 ? linkOf(side, i) === hotLink : hot?.side === side && hot.i === i);
+	const isHot = (side: 'src' | 'to', i: number) => !!active && (hotLink >= 0 ? linkOf(side, i) === hotLink : hot?.side === side && hot.i === i);
 	// Far enough apart to tell one from the next, mixed with the text's own color in the styles so they read on any theme.
 	const HUES = [212, 28, 150, 330, 265, 190, 50, 0, 95];
 	const hue = (n: number) => HUES[n % HUES.length];
@@ -290,6 +290,8 @@
 		tick().then(() => root?.querySelector<HTMLElement>(`[data-chip="${group}.${next.i}"]`)?.focus());
 	}
 	const stopOf = (group: string, list: Said[]) => (list.some((p) => p.i === stops[group]) ? stops[group] : list[0].i);
+	/** The parts by the word they are written in, which no line breaks. */
+	const inWords = (list: Said[]) => list.reduce<Said[][]>((out, p) => (p.joined && out.length ? out.at(-1)!.push(p) : out.push([p]), out), []);
 	const J = '\u200d';
 	const shaped = (p: Said) => (p.zb ? J : '') + p.t + (p.za ? J : '');
 	const names = (at: number[], words: Way['words']) => [...at].sort((a, b) => a - b).reduce<number[][]>((out, i) => (words[i].j && out.at(-1)?.at(-1) === i - 1 ? out.at(-1)!.push(i) : out.push([i]), out), []).map((g) => partsText(words, g));
@@ -299,7 +301,7 @@
 
 {#snippet chips(side: 'src' | 'to', l: Lang, list: Said[])}
 	{@const stop = stopOf(side, list)}
-	{#each list as p, n (p.i)}{#if n && !p.joined}{' '}{/if}{@const at = active ? linkOf(side, p.i) : -1}<button
+	{#each inWords(list) as word, n (word[0].i)}{#if n}{' '}{/if}<span class="word">{#each word as p (p.i)}{@const at = active ? linkOf(side, p.i) : -1}<button
 			type="button"
 			class="chip"
 			class:joined={p.joined}
@@ -317,7 +319,7 @@
 			onblur={() => (hot = null)}
 			onclick={() => (hot = { side, i: p.i })}
 			onkeydown={(ev) => along(ev, side, l, list)}>{shaped(p)}</button
-		>{/each}
+		>{/each}</span>{/each}
 {/snippet}
 
 {#snippet rich(text: string)}{#each pieces(text) as p, i (i)}{#if p.lang}<bdi class="ex" lang={p.lang}>{p.t}</bdi>{:else}{p.t}{/if}{/each}{/snippet}
@@ -400,7 +402,8 @@
 			{#snippet title()}
 				<span class="head"
 					><b>{m.addKindSentence}</b>{#if sentence}<span class="muted">· {m.langName[sentence.lang]}</span>
-						<button type="button" class="hc-btn swap" onclick={() => ((picking = true), tick().then(focus))}>{m.sentChange}</button>{/if}</span
+						<a class="credit" href="https://tatoeba.org/sentences/show/{sentence.tatoeba}" target="_blank" rel="noopener noreferrer">{m.sentTatoeba}</a>
+						<button type="button" class="hc-btn swap" aria-label={m.sentChange} title={m.sentChange} onclick={() => ((picking = true), tick().then(focus))}>{m.sentChangeShort}</button>{/if}</span
 				>
 			{/snippet}
 			{#if sentence}
@@ -493,7 +496,7 @@
 									<!-- The same words in the same places as when they are linked, so nothing moves when they are. -->
 									<p class="says" lang={x.l} dir={LOCALE_DIR[x.l]}>
 										<span class="sr-only">{text}</span><span aria-hidden="true"
-											>{#each list as p, n (p.i)}{#if n && !p.joined}{' '}{/if}{@const b = isOn ? linkOf('to', p.i) : -1}<span class="chip" class:joined={p.joined} class:carries={p.carries} class:under={b >= 0} style={b >= 0 ? `--h: ${hue(b)}` : undefined}>{shaped(p)}</span>{/each}</span
+											>{#each inWords(list) as word, n (word[0].i)}{#if n}{' '}{/if}<span class="word">{#each word as p (p.i)}{@const b = isOn ? linkOf('to', p.i) : -1}<span class="chip" class:joined={p.joined} class:carries={p.carries} class:under={b >= 0} style={b >= 0 ? `--h: ${hue(b)}` : undefined}>{shaped(p)}</span>{/each}</span>{/each}</span
 										>
 									</p>
 								{/if}
@@ -515,7 +518,6 @@
 			<!-- In the free corner beside it, so that no translation moves when it opens. -->
 			<aside class="why by-{active.place}" dir={LOCALE_DIR[locale]} data-no-pan aria-label={fill(m.sentNotes, { a: m.langName[active.l] })}>{@render explain(s, active)}</aside>
 		{/if}
-		<p class="fine orig-credit" dir={LOCALE_DIR[locale]} data-no-pan>{@render credit('tatoeba', s.tatoeba, false)}</p>
 	{/if}
 	<p class="sr-only" role="status">{notice}</p>
 </div>
@@ -550,7 +552,7 @@
 		overflow: visible;
 	}
 	.lines g {
-		--p: color-mix(in oklab, hsl(var(--h) 75% 52%) 82%, var(--text));
+		--p: color-mix(in oklab, hsl(var(--h) 75% 52%) 74%, var(--text));
 	}
 	.lines path {
 		fill: none;
@@ -588,6 +590,11 @@
 		font-size: 0.8rem;
 		line-height: 1.4;
 	}
+	.credit {
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+	.credit,
 	.fine a,
 	.src a {
 		color: inherit;
@@ -631,11 +638,6 @@
 	.why.by-right {
 		grid-row: 4;
 		grid-column: 3;
-	}
-	.orig-credit {
-		position: absolute;
-		top: 6px;
-		inset-inline-end: 0;
 	}
 	.to,
 	aside.why {
@@ -682,9 +684,15 @@
 		align-items: center;
 		gap: 0.4rem;
 		margin: 0;
-		padding-inline-end: 0.4rem;
-		background: var(--surface);
 		font-size: 0.98rem;
+	}
+	/* The lines run on under the name and the arrows, which keep a thin edge of the card's ground. */
+	h3,
+	.n {
+		text-shadow:
+			0 0 3px var(--surface),
+			0 0 3px var(--surface),
+			0 0 4px var(--surface);
 	}
 	.dot {
 		width: 0.65rem;
@@ -695,7 +703,9 @@
 	.turn {
 		display: inline-flex;
 		align-items: center;
-		background: var(--surface);
+	}
+	.turn button svg {
+		filter: drop-shadow(0 0 2px var(--surface)) drop-shadow(0 0 2px var(--surface));
 	}
 	.turn button,
 	.grab,
@@ -792,7 +802,10 @@
 		font: inherit;
 		line-height: 1.5;
 		cursor: default;
-		--p: color-mix(in oklab, hsl(var(--h, 0) 75% 52%) 82%, var(--text));
+		--p: color-mix(in oklab, hsl(var(--h, 0) 75% 52%) 74%, var(--text));
+	}
+	.word {
+		white-space: nowrap;
 	}
 	/* Parts of one word stand against each other. */
 	.chip.joined {
@@ -885,9 +898,9 @@
 		font-style: italic;
 	}
 	.picks {
+		margin: 0.7rem 0 0;
 		display: grid;
 		gap: 0.35rem;
-		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -947,10 +960,6 @@
 	.narrow > .to.on {
 		order: 2;
 		margin-top: 18px;
-	}
-	.narrow > .orig-credit {
-		position: static;
-		order: 4;
 	}
 	.narrow .turn button,
 	.narrow .grab,

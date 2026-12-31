@@ -1639,10 +1639,13 @@
 		});
 	}
 	const sentItems = $derived(extras.filter((e): e is Extra & { sent: SentState } => e.kind === 'sent' && !!e.sent));
-	/** Brings a sentence and its translations into view; where they are taller than the screen, from the sentence down. */
+	/** Brings a sentence and its translations into view, with room under them for what explains them; where that is taller than the screen, from the sentence down. */
 	function showSentence(uid: string) {
 		const e = extras.find((x) => x.uid === uid);
-		if (e) plane?.ensure({ x0: e.x, y0: e.y, x1: e.x + e.w, y1: e.y + Math.min(e.h, (stageSize.h - 200) / view.k) });
+		if (!e?.sent) return;
+		// On a phone the buttons stand in two rows, over the top of the canvas.
+		const top = stageSize.w <= 640 ? 56 / view.k : 0;
+		plane?.ensure({ x0: e.x, y0: e.y - top, x1: e.x + e.w, y1: e.y - top + Math.min(e.h + top + (e.sent.id ? 300 * e.sent.s : 0), (stageSize.h - 200) / view.k) });
 	}
 	const sentEls: Record<string, SentenceBoard | undefined> = {};
 	function addExtra(kind: Exclude<Extra['kind'], 'card'>, at: { x: number; y: number }) {
