@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte';
 	import { siteBase } from '#lib/base.ts';
 	import { LANGUAGE_COLORS } from '#lib/logo-colors.ts';
-	import { iconFile, ICONS } from '#lib/logo-icons.ts';
-	import { ALL_ICONS, logoTrial } from '#lib/logo-trial.svelte.ts';
+	import { iconFile } from '#lib/logo-icons.ts';
+	import { logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
 	import { OTHER_ALPHABETS } from '#lib/wordmarks.ts';
 	import Logo from './Logo.svelte';
 	import Wordmark from './Wordmark.svelte';
@@ -12,6 +12,12 @@
 	 * TRIAL ONLY (see logo-trial.svelte.ts): the yellow tab that gives the name its next colours and switches the small
 	 * icon in the running app, the one in the browser's tab included, and shows each where it will be used.
 	 */
+	const ROWS = [
+		[1, 'big one left, every overlap marked'],
+		[2, 'big one left, only the middle marked, lines'],
+		[3, 'big one on top, every overlap marked'],
+		[4, 'big one on top, only the middle marked, lines']
+	] as const;
 	let open = $state(false);
 	let hidden = $state(false);
 	const base = siteBase();
@@ -39,6 +45,28 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
+			<b>Small icon</b>
+			<small>Press a square to see it in the app. A1 is Icon 2 as it was.</small>
+			<div class="grid">
+				<i></i><b class="two">Small circles as they were</b><b class="two">Small circles bigger</b>
+				<i></i>{#each ['small overlap', 'big overlap', 'small overlap', 'big overlap'] as over, i (i)}<span>{'ABCD'[i]}<br />{over}</span>{/each}
+				{#each ROWS as [row, about] (row)}
+					<span class="about"><b>{row}</b> {about}</span>
+					{#each ['A', 'B', 'C', 'D'] as column (column)}
+						{@const v = `${column}${row}` as AnyIcon}
+						<button type="button" class="dark" class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label={v} onclick={() => logoTrial.set(v)}><Logo pick={v} /></button>
+					{/each}
+				{/each}
+			</div>
+			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : logoTrial.icon}</small>
+			<div class="places">
+				{#each ['dark', 'light'] as ground (ground)}
+					<span class="tab {ground}"><i><Logo /></i>eye, occhio</span>
+				{/each}
+				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span><span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span></div>
+				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
+			</div>
+			<small>The browser’s tab, phone icons, one color, and the picture of a shared link</small>
 			<b>In the menu: new colors each time the app opens</b>
 			<div class="row"><button type="button" onclick={next}>Next colors</button></div>
 			<div class="names">
@@ -56,17 +84,6 @@
 				<span class="light"><Wordmark script="ar" size="2.1rem" small look="standard" /><Wordmark script="la" size="2.1rem" small look="standard" /></span>
 				<span class="light"><Wordmark script="ar" size="2.1rem" small look="mono" /><Wordmark script="la" size="2.1rem" small look="mono" /></span>
 			</div>
-			<b>Small icon</b>
-			<div class="row">{#each ALL_ICONS as v (v)}<button type="button" class:on={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : `Icon ${v}`}</button>{/each}</div>
-			<small>{logoTrial.icon === '0' ? 'Two overlapping circles' : ICONS[logoTrial.icon].name}</small>
-			<div class="places">
-				{#each ['dark', 'light'] as ground (ground)}
-					<span class="tab {ground}"><i><Logo /></i>eye, occhio</span>
-				{/each}
-				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span><span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span></div>
-				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
-			</div>
-			<small>The browser’s tab, phone icons, one color, and the picture of a shared link</small>
 			<b>In other alphabets</b>
 			<div class="names">
 				{#each OTHER_ALPHABETS as other, i (i)}<span class="dark"><Wordmark {other} size="1.7rem" look="standard" /></span>{/each}
@@ -129,10 +146,6 @@
 		flex-wrap: wrap;
 		gap: 0.3rem;
 		margin-block: 0.3rem;
-	}
-	.on {
-		background: #111;
-		color: #fff;
 	}
 	small,
 	.list > b {
@@ -228,6 +241,31 @@
 		justify-items: start;
 		gap: 1.5rem;
 	}
+	.grid {
+		display: grid;
+		grid-template-columns: 6.2rem repeat(4, 1fr);
+		align-items: center;
+		gap: 0.35rem;
+		margin-block: 0.4rem;
+		font-size: 11px;
+		line-height: 1.2;
+		text-align: center;
+	}
+	.two {
+		grid-column: span 2;
+	}
+	.about {
+		text-align: start;
+	}
+	.grid button {
+		width: 100%;
+		padding: 0.5rem;
+		aspect-ratio: 1;
+		border-radius: 0.6rem;
+	}
+	.chosen {
+		outline: 4px solid #c2185b;
+	}
 	/* The app's own colours of each theme (app.css), so both show whichever theme is on. */
 	.dark {
 		--a: #79aefc;
@@ -244,6 +282,7 @@
 		--l-de: #bc9378;
 		--l-fr: #f166d6;
 		--l-hi: #fbbec2;
+		--icon-white: #ececf0;
 		color: #ececf0;
 		background: #1b1c20;
 	}
@@ -262,6 +301,7 @@
 		--l-de: #764b3c;
 		--l-fr: #871d82;
 		--l-hi: #85023d;
+		--icon-white: #ffffff;
 		color: #1c1b1f;
 		background: #fff;
 	}
