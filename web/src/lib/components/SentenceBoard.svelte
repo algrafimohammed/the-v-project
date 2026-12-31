@@ -102,10 +102,10 @@
 
 	/* Passing over one on the way to another shows nothing: the pointer has to rest on it. */
 	let resting: ReturnType<typeof setTimeout> | undefined;
-	/** Where an order was pressed to go first: the one that slides under the pointer then is not pointed at. */
+	/** Where an order was pressed to go first: the one that slides under the pointer then is not pointed at. (A press counts whole pixels, a move parts of them.) */
 	let still: { x: number; y: number } | null = null;
 	function rest(ev: PointerEvent, run: () => void, wait: number) {
-		if (ev.pointerType !== 'mouse' || (still?.x === ev.clientX && still.y === ev.clientY)) return;
+		if (ev.pointerType !== 'mouse' || (still && Math.hypot(still.x - ev.clientX, still.y - ev.clientY) < 2)) return;
 		still = null;
 		clearTimeout(resting);
 		resting = setTimeout(run, wait);

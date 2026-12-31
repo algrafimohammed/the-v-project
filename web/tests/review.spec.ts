@@ -101,12 +101,12 @@ test('a meaning moves after a hold, inside its own part of the diagram; on a pho
 			const within = (x: number, y: number) => rings.map((c) => Math.hypot(x - c.x, y - c.y) < c.r - 12).join();
 			const without = (x: number, y: number) => rings.map((c) => Math.hypot(x - c.x, y - c.y) < c.r + 12).join();
 			const part = within(cx, cy);
-			for (let d = 15; d <= 240; d += 5)
-				for (let a = 0; a < 24; a++) {
-					const [dx, dy] = [d * Math.cos((a * Math.PI) / 12), d * Math.sin((a * Math.PI) / 12)];
+			for (let d = 10; d <= 240; d += 3)
+				for (let a = 0; a < 48; a++) {
+					const [dx, dy] = [d * Math.cos((a * Math.PI) / 24), d * Math.sin((a * Math.PI) / 24)];
 					const corners = [r.left, r.right].flatMap((x) => [r.top, r.bottom].map((y) => [x + dx, y + dy] as const));
 					if (!corners.every(([x, y]) => within(x, y) === part && without(x, y) === part)) continue;
-					if (others.some((o) => o.left < r.right + dx + 10 && o.right > r.left + dx - 10 && o.top < r.bottom + dy + 10 && o.bottom > r.top + dy - 10)) continue;
+					if (others.some((o) => o.left < r.right + dx + 4 && o.right > r.left + dx - 4 && o.top < r.bottom + dy + 4 && o.bottom > r.top + dy - 4)) continue;
 					return { i, dx, dy };
 				}
 		}

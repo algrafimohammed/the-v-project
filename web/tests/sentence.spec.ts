@@ -30,9 +30,21 @@ async function place(page: Page, text: string, locale = 'en') {
 	await expect(board(page).locator('.to')).toHaveCount(3);
 	await page.waitForTimeout(400);
 }
-/** Points at a translation, or taps it on a phone. */
+/** A finger that goes up or down the screen. */
+async function swipe(page: Page, from: { x: number; y: number }, by: number) {
+	const touch = await page.context().newCDPSession(page);
+	const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', y?: number) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
+	await send('touchStart', from.y);
+	for (let i = 1; i <= 8; i++) await send('touchMove', from.y + (by * i) / 8);
+	await send('touchEnd');
+	await touch.detach();
+}
+/** Points at a translation, or taps it on a phone, where the board may have to come up first. */
 async function point(page: Page, isMobile: boolean, at: Locator) {
-	if (isMobile) await at.tap();
+	if (isMobile) {
+		for (let n = 0; n < 8 && (await box(at)).y > page.viewportSize()!.height - 160; n++) await swipe(page, { x: 200, y: 600 }, -300);
+		await at.tap();
+	}
 	else await at.hover();
 }
 
@@ -162,6 +174,8 @@ test('all of it works from the keyboard', async ({ page, isMobile }) => {
 	test.skip(isMobile, 'a keyboard');
 	await place(page, 'mio zio');
 	const ar = card(page, 'ar');
+	// The keyboard is in use from the first Tab on.
+	await page.keyboard.press('Tab');
 	await ar.getByRole('button', { name: 'Next translation' }).focus();
 	await expect(page.getByLabel('Explanation: Arabic')).toBeVisible();
 	const order = await shown(ar);
@@ -220,15 +234,11 @@ test('the list has the sentence and its translations as text; its cross takes it
 test('on a phone a finger that moves on a card moves the board, and opens nothing', async ({ page, isMobile }) => {
 	test.skip(!isMobile, 'one column');
 	await place(page, 'The book is on the table.');
-	const at = await box(card(page, 'it').locator('h2'));
-	const from = { x: at.x + 20, y: at.y + 10 };
-	const touch = await page.context().newCDPSession(page);
-	const send = (type: string, y?: number) => touch.send('Input.dispatchTouchEvent', { type: type as 'touchStart', touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
-	await send('touchStart', from.y);
-	for (let i = 1; i <= 6; i++) await send('touchMove', from.y - i * 20);
-	await send('touchEnd');
-	expect((await box(card(page, 'it').locator('h2'))).y).toBeCloseTo(at.y - 120, -1);
+	const title = card(page, 'it').locator('h2');
+	const at = await box(title);
+	await swipe(page, { x: at.x + 20, y: at.y + 10 }, -120);
+	expect((await box(title)).y).toBeCloseTo(at.y - 120, -1);
 	await expect(board(page).locator('.lines')).toHaveCount(0);
-	await card(page, 'it').locator('h2').tap();
+	await title.tap();
 	await expect(board(page).locator('.lines')).toHaveCount(1);
 });

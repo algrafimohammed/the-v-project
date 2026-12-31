@@ -356,7 +356,7 @@
 		align-items: center;
 		gap: 0.9rem;
 		width: max-content;
-		max-width: min(31rem, calc(100vw - 34rem));
+		max-width: min(36rem, calc(100vw - 34rem));
 		padding: 0.4rem 0.5rem 0.4rem 0.9rem;
 		border: 1px solid var(--hairline);
 		border-radius: 1.4rem;
@@ -384,7 +384,6 @@
 	.q-help {
 		color: var(--muted);
 		font-size: 0.8rem;
-		line-height: 1.35;
 	}
 	.q-pics {
 		flex: none;
