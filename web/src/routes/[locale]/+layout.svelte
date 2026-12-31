@@ -14,7 +14,6 @@
 	import PageZoom from '#lib/components/PageZoom.svelte';
 	import ReportBox from '#lib/components/ReportBox.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
-	import ChoiceBar from '#lib/components/ChoiceBar.svelte';
 	import { REPORT_TEXT } from '#lib/i18n-report.ts';
 	import AdStrip from '#lib/components/AdStrip.svelte';
 	import { adsOn, placeFor } from '#lib/ads.ts';
@@ -420,7 +419,6 @@
 	<ReportBox bind:this={reportBox} {locale} dataVersion={data.dataVersion} onclosed={() => focusBack(() => (settingsOpen || !collapsed ? reportBtn : gearBtn))} />
 	<RootCard {locale} />
 	<PageZoom {locale} canvas={isCanvas} />
-	<ChoiceBar />
 
 	<div class="view">
 		<main id="main" tabindex="-1" class:canvas={isCanvas} {dir}>
