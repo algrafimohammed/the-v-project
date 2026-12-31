@@ -3,14 +3,15 @@
  * Once one is picked, this file and the bar go before anything is merged.
  */
 import { ICON_PICKS, type IconPick } from './logo-icons.ts';
+import { PEAK_PICKS, type PeakPick } from './logo-peaks.ts';
 
 /** '0' is today's icon: the two overlapping circles. */
-export type AnyIcon = '0' | IconPick;
-export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS];
+export type AnyIcon = '0' | IconPick | PeakPick;
+export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS, ...PEAK_PICKS];
 const KEPT = 'logo-icon-trial';
 
 class LogoTrial {
-	icon = $state<AnyIcon>('B2');
+	icon = $state<AnyIcon>('P3');
 
 	load() {
 		let kept: string | null = null;
@@ -31,4 +32,6 @@ class LogoTrial {
 		}
 	}
 }
+/** The peaks (logo-peaks.ts) have their colours with them; the icons of circles take the app's. */
+export const isPeak = (icon: AnyIcon): icon is PeakPick => icon[0] === 'P';
 export const logoTrial = new LogoTrial();

@@ -3,7 +3,8 @@
 	import { siteBase } from '#lib/base.ts';
 	import { LANGUAGE_COLORS } from '#lib/logo-colors.ts';
 	import { iconFile } from '#lib/logo-icons.ts';
-	import { logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
+	import { PEAK_PICKS, peakFile } from '#lib/logo-peaks.ts';
+	import { isPeak, logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
 	import { OTHER_ALPHABETS } from '#lib/wordmarks.ts';
 	import Logo from './Logo.svelte';
 	import Wordmark from './Wordmark.svelte';
@@ -18,6 +19,7 @@
 		[3, 'big one on top, every overlap marked'],
 		[4, 'big one on top, only the middle marked, lines']
 	] as const;
+	const PEAK_ABOUT = ['4 circles, from low', '6 circles, from low', '6 circles, from higher up', '6 circles, big overlap', '8 circles, from low', '6 circles, from high up', '6 circles, a gentle rise', '8 circles, from high up'];
 	let open = $state(false);
 	let hidden = $state(false);
 	const base = siteBase();
@@ -30,7 +32,7 @@
 	$effect(() => {
 		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
 		const pick = logoTrial.icon;
-		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
+		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : `data:image/svg+xml,${encodeURIComponent(isPeak(pick) ? peakFile(pick) : iconFile(pick))}`;
 	});
 	/** The page's five colours again, for the grounds below: each shows a theme of its own. */
 	let five = $state('');
@@ -45,8 +47,24 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>Small icon</b>
-			<small>Press a square to see it in the app. A1 is Icon 2 as it was.</small>
+			<b>From the ground to the sky</b>
+			<small>Press a square to see it in the app.</small>
+			<div class="grid peaks">
+				{#each PEAK_PICKS as v, i (v)}
+					<span><button type="button" class="dark" class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="Peak {i + 1}" onclick={() => logoTrial.set(v)}><Logo pick={v} /></button><b>{i + 1}</b> {PEAK_ABOUT[i]}</span>
+				{/each}
+			</div>
+			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : logoTrial.icon.replace('P', 'Peak ')}</small>
+			<div class="places">
+				{#each ['dark', 'light'] as ground (ground)}
+					<span class="tab {ground}"><i><Logo tab /></i>eye, occhio</span>
+				{/each}
+				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span><span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span></div>
+				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
+			</div>
+			<small>The browser’s tab, phone icons, one color, and the picture of a shared link</small>
+			<b>Icon 2 as a grid</b>
+			<small>A1 is Icon 2 as it was.</small>
 			<div class="grid">
 				<i></i><b class="two">Small circles as they were</b><b class="two">Small circles bigger</b>
 				<i></i>{#each ['small overlap', 'big overlap', 'small overlap', 'big overlap'] as over, i (i)}<span>{'ABCD'[i]}<br />{over}</span>{/each}
@@ -58,15 +76,6 @@
 					{/each}
 				{/each}
 			</div>
-			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : logoTrial.icon}</small>
-			<div class="places">
-				{#each ['dark', 'light'] as ground (ground)}
-					<span class="tab {ground}"><i><Logo /></i>eye, occhio</span>
-				{/each}
-				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span><span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span></div>
-				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
-			</div>
-			<small>The browser’s tab, phone icons, one color, and the picture of a shared link</small>
 			<b>In the menu: new colors each time the app opens</b>
 			<div class="row"><button type="button" onclick={next}>Next colors</button></div>
 			<div class="names">
@@ -250,6 +259,13 @@
 		font-size: 11px;
 		line-height: 1.2;
 		text-align: center;
+	}
+	.peaks {
+		grid-template-columns: repeat(4, 1fr);
+		align-items: start;
+	}
+	.peaks button {
+		margin-bottom: 0.2rem;
 	}
 	.two {
 		grid-column: span 2;
