@@ -76510,3 +76510,234 @@
 {"key":"747cf5a4091b1807","lang":"ar","gloss":"ثعلب","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
 {"key":"3dafa09fd0c407a8","lang":"ar","gloss":"شيء مشتقّ","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
 {"key":"53e7999f66540196","lang":"ar","gloss":"كان محرّرًا لمنشور","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"f12c3c9afef81fcb","lang":"ar","gloss":"حق سك العملة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"174d1d3fe1af9cc0","lang":"ar","gloss":"تطهير طقسي للسكان الرومان كل خمس سنوات بعد التعداد السكاني","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"c66c7d5783120545","lang":"ar","gloss":"بطريقة علنية وعامة — انظر أيضًا علنًا","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"3aa92bef98519498","lang":"ar","gloss":"شخص من ميانمار أو من أصل بورمي","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"f3b106c1bcacec87","lang":"ar","gloss":"شهّر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"542dc50993315c1e","lang":"ar","gloss":"شعر الشفة العليا","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"49a58b5f5adc868d","lang":"ar","gloss":"خاص بـ أو متعلق بـ بورما","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"d8172714db554a8c","lang":"ar","gloss":"قريب، مستقبلي","ok":false,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849","problem":"other","reason":"added extra meanings","better":"قريبًا"}
+{"key":"46ba8667d7a778d7","lang":"ar","gloss":"كبير الطّهاة في مؤسّسة كالمطعم","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"9dfef4700090dd7f","lang":"ar","gloss":"الخط الذي تُكتب به اللغة البورمية.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"0ceba1b0ef62a3d7","lang":"ar","gloss":"شارَكَ في قتال وهمي على ظهر الخيل","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"ce4c74e31cca4473","lang":"ar","gloss":"قط أليف متوسط الحجم وقصير الشعر من سلالة نشأت في تايلاند.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"490769c7f23fc182","lang":"ar","gloss":"أدار أو تعامل مع مهام متعددة في وقت واحد","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"e1734788c699baba","lang":"ar","gloss":"اللغة الرسمية الصينية التبتية لدولة بورما. وتُعرف أيضاً باسم ميانمار (وهو الاسم الذي تفضله الحكومة الحالية للبلاد).","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"bd9e6388c9794899","lang":"ar","gloss":"فترة تستمر خمس سنوات","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"97d17b4ee33889ee","lang":"ar","gloss":"ملابس حريرية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"d6b602e127104754","lang":"ar","gloss":"صفة السطوع وإصدار أشعة الضوء","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"149af33860123ab7","lang":"ar","gloss":"قيثارة استخدمها الإغريق القدماء للمرافقة الموسيقية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"79d4b21ec585bd5b","lang":"ar","gloss":"عملة لبنان وسوريا والأردن، والعملة السابقة لإيطاليا، إلخ.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"a50e1f54f1594c00","lang":"ar","gloss":"طائر أسترالي يشبه الدراج؛ يستعرض الذكر عند المغازلة ريش ذيله الطويل على شكل قيثارة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"b096f9c4f751f467","lang":"ar","gloss":"الوحدة الأساسية للعملة في تركيا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"62b59d665d0f57c0","lang":"ar","gloss":"تحية","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"03d104d210c94e2c","lang":"ar","gloss":"مصدر ضوء غير كهربائي (مثل شمعة أو مصباح زيت)","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"d02818d7f4bf23f7","lang":"ar","gloss":"اسم التفضيل من سَيِّئ: أقلّ لياقةً، أبشع منظراً، أقبح؛ الأقلّ لياقةً، الأبشع منظراً، الأقبح","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"503f8d2104cc77ec","lang":"ar","gloss":"مسير طويل سيرًا على الأقدام","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"9d36526928b47c81","lang":"ar","gloss":"قواعد","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"0994fc850d11feb0","lang":"ar","gloss":"الطريقة التي يسقط بها الضوء على صورة؛ ذلك الجزء من الصورة الذي يمثل الأجسام التي يُفترض أن يسقط عليها الضوء","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"dd247166fdd9130b","lang":"ar","gloss":"اسم التفضيل من سَيِّئ: أقذر؛ الأقذر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"118335fc7a712040","lang":"ar","gloss":"شخص بارز في مجال أو تخصص معين","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"a137e7bc45e5dd42","lang":"ar","gloss":"رسميات","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b790fc52e07c4872","lang":"ar","gloss":"قطع صداقة (عن الأصدقاء)","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"a3d8bb35afddc2f6","lang":"ar","gloss":"مشروب غير غازي","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"470b4fc4e2192e53","lang":"ar","gloss":"مكانة رفيعة تتحقق من خلال النجاح أو النفوذ أو الثروة وما إلى ذلك.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"df67f3a57f315200","lang":"ar","gloss":"شراب الليمون الأخضر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"71409ff74736455b","lang":"ar","gloss":"فترة خمس سنوات","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"970770893b2c1309","lang":"ar","gloss":"يخنة من الخضراوات و(أحيانًا) اللحم","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"1c82f2fe4137c834","lang":"ar","gloss":"تحيات","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"796f844c8de92ac6","lang":"ar","gloss":"سهل مكشوف","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"272ac75d615f6f13","lang":"ar","gloss":"الثقافة القائمة على أساس عقلاني","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"2f92a6eebb814a97","lang":"ar","gloss":"اسم التفضيل من سَيِّئ: أشدّ شناعةً؛ الأشدّ شناعةً","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"9d3ef9439f10b668","lang":"ar","gloss":"تهنئة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"47e5e22d93b58df9","lang":"ar","gloss":"معلومات مفيدة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"3ef39d3b616a9ece","lang":"ar","gloss":"غير سارّ للعين","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"c8d9bdb6ce12c74d","lang":"ar","gloss":"صالح للعيش فيه","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"8505b438ca143de7","lang":"ar","gloss":"حجم عيون شبكة الصيد","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"8be0f7436a643edf","lang":"ar","gloss":"اسم التفضيل من سَيِّئ: أسوأ، أشدّ شرًا؛ الأسوأ، الأشدّ شرًا","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"fe71d3cc023f1082","lang":"ar","gloss":"ملائم","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"ba8e07a4d05fbf7b","lang":"ar","gloss":"ضوء، وتحديدًا:؛ ضوء (اصطناعي)، (غير كهربائي)","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"48b29121f6f992be","lang":"ar","gloss":"جرح لا يتمزق فيه الجلد","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"ca89fd2dc5e13e8c","lang":"ar","gloss":"ضوء، وتحديدًا:؛ ضوء (طبيعي)","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b7b4b388ab3c68b0","lang":"ar","gloss":"خصيّ","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"c168db4d78ba35fd","lang":"ar","gloss":"أخت كبرى","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"d54001bd0ada2a7b","lang":"ar","gloss":"تجويف داخل عضو","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"3c43f2203ea98e06","lang":"ar","gloss":"ضرر؛ سوء حظ.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"0962d50454b4ba13","lang":"ar","gloss":"ألم أو وخز.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"9b8a4e64696ba2cb","lang":"ar","gloss":"أن يسبب مثل هذا الشعور بالعداء.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"57f02fc3b85ae2b2","lang":"ar","gloss":"خزان أو مستودع تحت الأرض أو مغطى للمياه أو النفايات؛ صهريج؛ بئر صرف.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"5d0ac671b70c9799","lang":"ar","gloss":"المساحة المغطاة بسقف مقوس، لا سيما الغرف تحت الأرض وسراديب الكنائس (مسيحية، مهجورة).","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"6ac88468beb51833","lang":"ar","gloss":"عضية خالية من الغشاء توجد في معظم الخلايا حقيقية النواة، تم تحديدها لأول مرة في عام 1986.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"7526752eea887d61","lang":"ar","gloss":"أي أرشيف للمحتوى السابق.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"7e4f309899b3659c","lang":"ar","gloss":"مرادف لـ volte: حركة دائرية يقوم بها الحصان.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"802775c5c73dc4c1","lang":"ar","gloss":"قناة تحت الأرض أو مغطاة للمياه أو النفايات؛ مصرف؛ مجرور.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"835bc296825b2dfb","lang":"ar","gloss":"حدث أو عرض يتضمن حصان القفز.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"8fe6c1a0b9723208","lang":"ar","gloss":"أي قبو أو مخزن تحت الأرض.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"af492e75d1aba675","lang":"ar","gloss":"غرفة حصينة أو مقصورة (غالباً مصنوعة من الفولاذ) لحفظ الأشياء الثمينة.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b932c3c44f064467","lang":"ar","gloss":"أي شيء يشبه هذا الهيكل المقعر المواجه للأسفل، لا سيما الكهوف والسماء أو القبة السماوية.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"cdd3ada2578d8e82","lang":"ar","gloss":"حركة جمبازية يتم أداؤها على هذا الجهاز.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"d11d3f41a81efe45","lang":"ar","gloss":"أي غرفة دفن، لا سيما تلك الموجودة تحت الأرض.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"d3ffa4c15033b39e","lang":"ar","gloss":"أرشيف رقمي مشفر.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"dbb5a383eaddbb6e","lang":"ar","gloss":"فعل القفز.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"378d6cf259f4eb69","lang":"ar","gloss":"أذى عاطفي أو مجازي.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"fc43d685d8021c46","lang":"ar","gloss":"زخرفة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"8071a0c642448fb9","lang":"ar","gloss":"تجاوز","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"6fba1f43714cf178","lang":"ar","gloss":"وجه","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"18732c4e5e16501c","lang":"ar","gloss":"مدينة في أفغانستان","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"843531a11ad766d7","lang":"ar","gloss":"جعل أكثر بهجة باستخدام اللون","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"86dd75fce1437282","lang":"ar","gloss":"متعدد الألوان","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"871463108ed123f6","lang":"ar","gloss":"شخص يتنبأ بمستقبلك الشخصي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"1df530de51954b70","lang":"ar","gloss":"بلدة في بلدية منطقة سارة بارتمان، كيب الشرقية، جنوب أفريقيا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"98ba59153f7a2dff","lang":"ar","gloss":"حصر في مساحة صغيرة، كما في حالة العمل المكثَّف","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"b1b009d7359b4985","lang":"ar","gloss":"زخرفة موسيقية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"cf7416ffb7af9dbc","lang":"ar","gloss":"شخص أو شيء يلفت النظر","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"2448275fc82c0f92","lang":"ar","gloss":"ضاحية من ضواحي سيدني في منطقة مجلس سيدني، نيوساوث ويلز، أستراليا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"df49840cadf1af29","lang":"ar","gloss":"محتوٍ على عصارة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"39a396801fac5ddb","lang":"ar","gloss":"شخص لا يؤمن، ولا سيما فيما يتعلق بالدين","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"7fc51bbaf1d351ad","lang":"ar","gloss":"مال يُدفع إلى الموظف تعويضًا","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"252aad891bdcd972","lang":"ar","gloss":"مدن سابقة أخرى متنوعة في غرب آسيا أسسها الإسكندر الأكبر، بما في ذلك: الاسم السابق لإسكندرون: مدينة في جنوب شرق تركيا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"e35fb4e14a3e8f8f","lang":"ar","gloss":"مصطلح في قواعد المعرفة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"1f23a933621eb2c2","lang":"ar","gloss":"قانون عام التطبيق","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"0d253f88b56045fe","lang":"ar","gloss":"شركة مكرَّسة أساسًا للطباعة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"78015891ee95fed5","lang":"ar","gloss":"أجرى تجربة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"064ad575aee87721","lang":"ar","gloss":"تحمَّل بصبر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"03b744a057f42f52","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: مدينة في بلدة مونرو، مقاطعة ماديسون، إنديانا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"763698cc1dcc8cbc","lang":"ar","gloss":"عكس اتجاه (تيار كهربائي متردد) في كل نصف دورة لإنتاج تيار أحادي الاتجاه","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"0d58df7c14231086","lang":"ar","gloss":"متسامح مع التغيير؛ غير مقيد بالسلطوية أو العقيدة الراسخة أو التقاليد","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"0fc600f5d99364e7","lang":"ar","gloss":"عيب صغير يفسد مظهر شيء ما","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"04f4b083b0a8941b","lang":"ar","gloss":"مدينة في مصر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"4970addb2b42777f","lang":"ar","gloss":"هرب، ولا سيما بالقوة أو بتحدٍّ","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"570ddae5d0ca58a9","lang":"ar","gloss":"معبد حجري مكعَّب في مكة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"a8ee91c1e6f9be40","lang":"ar","gloss":"مشارك في رياضة المبارزة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"1825ae2e80b6c42d","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: بلدة في مقاطعة غرافتون، نيو هامبشير.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"7326ceca335c405b","lang":"ar","gloss":"(متعدٍّ) روَّج (عملة مزيفة ونحوها) على أنها عملة قانونية؛ استخدم (شيكًا مزورًا) كأنه حقيقي","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"255d8718463b170e","lang":"ar","gloss":"إجابة غير صحيحة لكنها واثقة يقدمها الذكاء الاصطناعي","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b05099f7364d93c0","lang":"ar","gloss":"امرأة مجنونة","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"64eb5cb4e0983924","lang":"ar","gloss":"قاتلَ، ولا سيما كتدريب على الفنون القتالية أو القتال اليدوي","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"2ce8fc8e52b7a04a","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: قرية في مقاطعة ثاير، نبراسكا.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"27739c854a7ed0f6","lang":"ar","gloss":"ارتكب فظاعة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"b52a6ca751c8017a","lang":"ar","gloss":"عنصر زينة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"8d38b602c7dd70c7","lang":"ar","gloss":"ذو لمعان أو بريق عالٍ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"3208e43ae42dc731","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: بلدة في مقاطعة هانتردون، نيوجيرسي.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"8ecff9e8c0681f4c","lang":"ar","gloss":"مبلغ لا قيمة له","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"f5c95e334daa7347","lang":"ar","gloss":"مؤسسة، شعيرة، مراسم، عرف، مرسوم، ناموس، ممارسة متَّبعة، حكم مقرر","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"3d823158e1935c49","lang":"ar","gloss":"استبدَّ","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"bdc844246b3d1629","lang":"ar","gloss":"محافظة مصرية حول المدينة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"c7e87e816a6f575a","lang":"ar","gloss":"أشبع، ألقح","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"c43f2e94fd82cae8","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مدينة صغيرة، ومقر مقاطعة هانسون، داكوتا الجنوبية.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"10d8fd872fc4054c","lang":"ar","gloss":"تكرار واحد لشيء ما؛ مرّة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"c69df5b19246162b","lang":"ar","gloss":"عدة مدن سابقة أخرى في غرب آسيا أسسها الإسكندر الأكبر، بما في ذلك؛ الاسم السابق لباغرام: مدينة في شرق أفغانستان.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"2173464b80f04124","lang":"ar","gloss":"طب: الثني القسري لمفصل","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"e1f8452a0ae93c7a","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مدينة، ومقر مقاطعة دوغلاس، مينيسوتا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"aa7946a42acbfec8","lang":"ar","gloss":"مصدر ثَنَى (الوزن الأول)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"e3385a55ec9aa5ea","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مجتمع غير مدمج في مقاطعة سيوتو، أوهايو.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"1a7c410519613f20","lang":"ar","gloss":"اتهم دون أساس","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"edcbb829fb8d9389","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مدينة في مقاطعة كلارك، ميزوري.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"6e90da04c00eedad","lang":"ar","gloss":"تركيز الفضة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"ef7c302d5cd6ee53","lang":"ar","gloss":"مدينة أشباح في كولومبيا البريطانية، كندا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"7a0f769ef8216744","lang":"ar","gloss":"انخفاض أو حفرة صغيرة في سطح ما","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"f94117ee7214ecd9","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مدينة، ومقر أبرشية رابيدز، لويزيانا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"a12d333a21f2fbef","lang":"ar","gloss":"عدة مدن سابقة أخرى في غرب آسيا أسسها الإسكندر الأكبر، بما في ذلك؛ الاسم السابق لمرو: مدينة في تركمانستان.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"3cdb7f36e9b0799f","lang":"ar","gloss":"نقع، غمر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"438646062adee9f4","lang":"ar","gloss":"خصى بالكامل، قطع قضيب الرجل","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"a650dd41acf3857c","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ مدينة مستقلة في فرجينيا، بجوار مقاطعة أرلينغتون ومقاطعة فيرفاكس وواشنطن العاصمة.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"50b958908898f2ca","lang":"ar","gloss":"نقع","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"60ec8af569e11435","lang":"ar","gloss":"صهريج","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"ab15c4a3a298e3c1","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ بلدة في مقاطعة هانتينغدون، بنسيلفانيا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"85f56ce6f4fd8ec4","lang":"ar","gloss":"درّس بأيديولوجية منحازة أو أحادية الجانب","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"6b785f08ca749027","lang":"ar","gloss":"حفرة في طريق","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b378561b1445d1e8","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ قرية في مقاطعة ليكينغ، أوهايو.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"a66a70a4db650c12","lang":"ar","gloss":"لطّخ، ضمخ","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"80036bca6e30e024","lang":"ar","gloss":"غلب، قهر","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"ba68239db7922d8d","lang":"ar","gloss":"عدة أماكن في الولايات المتحدة:؛ بلدة في مقاطعة جيفيرسون، نيويورك.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b2e3bc31f12aac21","lang":"ar","gloss":"(كيمياء) جعل مادة ما خاملة من خلال الاتحاد الكيميائي مع كل ما يمكنها استيعابه","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"ac9d0786d8ccbf76","lang":"ar","gloss":"خبط الأوراق لإسقاطها","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"9a02fe2bac1dac66","lang":"ar","gloss":"إزعاج، مشقة","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"289e8394fa11ef5d","lang":"ar","gloss":"لقب إنجليزي نشأ كاسم منسوب للأب.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"ad62bb1de6e87b34","lang":"ar","gloss":"فضة عالية الجودة","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"5f4d773bce60949d","lang":"ar","gloss":"حالة الخطيئة في كل إنسان","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"f27166d729a38846","lang":"ar","gloss":"نزاع، شقاق","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"703957c703e77406","lang":"ar","gloss":"لقب إسكتلندي نشأ كاسم منسوب للأب.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"c93a8ac7ea4fe1ba","lang":"ar","gloss":"حالة أو صفة الاتساخ","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"8480cb97e0488e0c","lang":"ar","gloss":"نعت يطلق على طراز كلاسيكي جديد للأثاث والعمارة على أسلوب روبرت وجيمس آدم.","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62","problem":"other","reason":"Arabic translation has misspelled 'جيمس' and 'آدم'","better":"نعت يطلق على طراز كلاسيكي جديد للأثاث والعمارة على أسلوب روبرت وجيمز آدم."}
+{"key":"f3335bd837ede40e","lang":"ar","gloss":"وسخ","ok":false,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62","problem":"other","reason":"Arabic translation lacks verb 'to be'","better":"يكون وسخ"}
+{"key":"c7da040013d22f56","lang":"ar","gloss":"يسوع المسيح، الذي تتيح تضحيته، في اللاهوت المسيحي، غفران خطيئة آدم الأصلية.","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"6d5a3d62"}
+{"key":"9c3099d88d2e8ac1","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مدينة في مقاطعة مالهور، أوريغون.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"a1fe564877608d40","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ بلدة في مقاطعة لامور، داكوتا الشمالية.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"a887e282941ca3c5","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ بلدة ميثاق في مقاطعة ليناوي، ميشيغان.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"b6784d48f5ab9df6","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ بلدة في مقاطعة مونرو، ويسكونسن.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"be4b0cd88098c5e9","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مدينة في مقاطعة أولدهام، تكساس.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"e9a774368ae9ed84","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مجتمع غير مدمج في بلدة إيست فرانكلين، مقاطعة أرمسترونغ، بنسلفانيا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"10666fb2f77e84f7","lang":"ar","gloss":"اسم مكان:؛ مجتمع غير مدمج في مقاطعة بون، فيرجينيا الغربية، الولايات المتحدة.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"1fccc38c4a0e834f","lang":"ar","gloss":"لقب يعني \"ابن جورج\"","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"239e6598a5d047cd","lang":"ar","gloss":"اسم مكان","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"a24518e321f4e321","lang":"ar","gloss":"الرسول","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"c16a283b611ed2ae","lang":"ar","gloss":"البحرية البريطانية","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"b9d9108cc47ee808","lang":"ar","gloss":"أن يملأ بالضغينة؛ أن يسيء؛ أن يزعج.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"d79d10ebcfeb654a","lang":"ar","gloss":"أن يعامل بخبث","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"e0e4eea9cc219bd4","lang":"ar","gloss":"ضغينة، نكد، إهانة","ok":false,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b","problem":"other","reason":"mortification mis‑translated","better":"ضغينة، خيبة أمل، إذلال"}
+{"key":"e2e81b76410b6a00","lang":"ar","gloss":"أن يغضب من؛ أن يكره.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"df327c0b47b51032","lang":"ar","gloss":"لقب ألماني نشأ كاسم أبوي.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"d999c5bf16a4d2a2","lang":"ar","gloss":"هالوبيروم موكروناتوم","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"02c796e02a6aecfa","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مجتمع غير مدمج في بلدة بيغ سبرينغ، مقاطعة سينيكا، أوهايو.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"18eb742fae2a3421","lang":"ar","gloss":"بوما كونكولور","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"174d75db58d78118","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ قرية صغيرة في مقاطعة ستوبين، نيويورك.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"1b432fc303ae7aca","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ بلدة في مقاطعة واتونوان، مينيسوتا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"1f5fcd08b3c54052","lang":"ar","gloss":"قرية في ليفادا، مقاطعة ساتو ماري، رومانيا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"24e38f2448956dd7","lang":"ar","gloss":"قرية في غورغيو، مقاطعة موريش، رومانيا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"2886490e17416a36","lang":"ar","gloss":"حي في سانت جون، جزر العذراء الأمريكية.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"2b5ff5113cd692db","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مدينة في مقاطعة نوبلز، مينيسوتا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"36ad1c893d477987","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مجتمع غير مدمج في بلدة روك كريك، مقاطعة هانكوك، إلينوي.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"393cefedd8b67084","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مجتمع غير مدمج في مقاطعة أبشور، فيرجينيا الغربية.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"6c03bcb99e9d254e","lang":"ar","gloss":"اسم علم مؤنث من أصل لاتيني (قارن أدريانا، أدريانا، أدريان).","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"801d8286f0f33b47","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مدينة في مقاطعة بيتس، ميسوري.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"87f74a262b43e26b","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة:؛ مدينة، مقر مقاطعة ليناوي، ميشيغان.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"3b430dd142294a28","lang":"ar","gloss":"شخص يمارس الجنس بحرية مع شركاء متعددين","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"5693bf962bd0b0ab","lang":"ar","gloss":"بالنسبة للأشياء، ضال، متطفل وغير مرغوب فيه.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"5958e17f62625f6e","lang":"ar","gloss":"أن يمشي، يطأ، أو يخطو خاصة بثقل","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"6675aaeb20d53f5b","lang":"ar","gloss":"لوحة معدنية يرتديها الحفارون تحت قوس القدم لحماية الحذاء.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"af5329311e2c5576","lang":"ar","gloss":"أي سفينة ليس لديها جدول زمني ثابت أو موانئ توقف معلنة.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"b31e97eb9fd2e3db","lang":"ar","gloss":"اهتزاز أو ارتجاج محور قيادة المركبة أثناء التسارع أو الكبح الشديد، ناتج عن عدم كبح التعليق له بالكامل، مما يؤدي إلى انخفاض في تماسك الإطارات.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"fb33e19c56c515ce","lang":"ar","gloss":"فعل المشي بخطوات ثقيلة.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"1aff767c99160dd7","lang":"ar","gloss":"قطعة من الأجهزة تستخدم لأداء القفزات.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"3a36112b02b713b2","lang":"ar","gloss":"غرفة تستخدم حفرة امتصاص أو مجاري الصرف الصحي: مرحاض خارجي؛ مرحاض.","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"a6a0f20b"}
+{"key":"da6647980f4cbf8a","lang":"ar","gloss":"عجن بالكفّين الأماميتين","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"5584b9186a7378f2","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: مكان مخصّص للتعداد السكاني في مقاطعة كالهون، ألاباما.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"1613caf344e55e17","lang":"ar","gloss":"أباداني (شخص من أبادان)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"d2f3a585d5e39ffe","lang":"ar","gloss":"نوع من النازحين","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"477003e7c5275650","lang":"ar","gloss":"نوع من تغليف الذخيرة يضمّ رصاصة أو خردقًا، ومادة دافعة، وكبسولة إشعال داخل غلاف معدني أو ورقي أو بلاستيكي","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"5917193b9360750c","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: بلدة في مقاطعة ديكالب، تينيسي.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"265e3e91f9dc6d5b","lang":"ar","gloss":"أباداني (لهجة من الفارسية)","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"d3258f8b7270387f","lang":"ar","gloss":"اضطهد","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"175d97380590c306","lang":"ar","gloss":"أنقصَ، كما بالاحتكاك","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"6ae6ba8a4e4d74e5","lang":"ar","gloss":"بلدة سابقة في المقاطعات المتحدة لستورمونت ودونداس وغلينغاري، أونتاريو، كندا؛ وهي الآن جزء من بلدة نورث غلينغاري.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"2bc330e63c7bb225","lang":"ar","gloss":"حضارة","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"d4a16b5008d6db5d","lang":"ar","gloss":"شخص يرشد ويدعم","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"861714ba8bad100e","lang":"ar","gloss":"أبلى","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"7206e40c1eac0fe2","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: بلدة في مقاطعة دوغلاس، مينيسوتا.","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"5e3439dcb22970b1","lang":"ar","gloss":"متعلّق بأبادان أو من أبادان","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"abcfee7b"}
+{"key":"39e85dbe0ab49d5a","lang":"ar","gloss":"بلدة في بلدية مقاطعة إهلانزيني، مبومالانغا، جنوب إفريقيا.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"555e2427ac16d853","lang":"ar","gloss":"طلاء أولي","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"5c1b43925d55f4bd","lang":"ar","gloss":"جاور آخر أو شاركه الحدود","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"5657b4eb642b210e","lang":"ar","gloss":"(عن القطط) ضغط على سطح للاسترخاء — انظر أيضًا make biscuits","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"435b9932fe55596c","lang":"ar","gloss":"عدد من الأماكن في الولايات المتحدة: مدينة في كنتاكي، وإحدى مقرَّي مقاطعة كامبل.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"5fa8898b9cdc4b17","lang":"ar","gloss":"بياضات السرير","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"73691f4acf31ba9b","lang":"ar","gloss":"ألحق أو أضاف","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b5b8095a0ea43a2b","lang":"ar","gloss":"خلط (الإسمنت، إلخ)","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"47c8ae18f26fb34b","lang":"ar","gloss":"بلدة في منطقة مجلس غرب دونبارتونشاير، إسكتلندا (مرجع شبكة المساحة الوطنية NS3980).","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"5ca78077598c6a67","lang":"ar","gloss":"المستخلص السائل لثمرة الليمون","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b5320d1c4cd000cf","lang":"ar","gloss":"كان في جوار، سكن بجوار","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"b8ed2f4162b1978f","lang":"ar","gloss":"لطّخ بالغراء","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"48ac5b9d1edf53ae","lang":"ar","gloss":"اسم علم مؤنث من اليونانية القديمة.","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"945ff36505c2d284","lang":"ar","gloss":"عادةً عصير الليمون الأخضر المعصور طازجًا","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"c062642bf400e0e5","lang":"ar","gloss":"كان في الجوار، كان قريبًا من","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"ac8c0849"}
+{"key":"cb373acd30c9f382","lang":"ar","gloss":"أداة زراعية","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"78f2efdcd0b9ac77","lang":"ar","gloss":"مدينة وولاية في جنوب أفغانستان","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"e4c8c6de4a403124","lang":"ar","gloss":"كثرة السكان","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"aa3bb320b01f4fa2","lang":"ar","gloss":"ما يفتن؛ سِحر؛ تعويذة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"90deb361585dc43f","lang":"ar","gloss":"مدينة في مقاطعة تيليورمان، رومانيا.","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"4d1c003c3fcf6b3d","lang":"ar","gloss":"وجد الراحة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"0bb847246d3260be","lang":"ar","gloss":"فعل البدء","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"37a99c0169c58c6e","lang":"ar","gloss":"أخصب النخلة المثمرة","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}
+{"key":"87caaad006b0324d","lang":"ar","gloss":"عزف متّصل","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"86c8024c"}

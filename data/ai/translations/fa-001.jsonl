@@ -1079,3 +1079,57 @@
 {"key":"1a1fe840ababac2c","from":"fa","text":"هژده، ده بعلاوهٔ هشت، عدد بین هفده و نوزده","lang":"ar","gloss":"ثمانية عشر، عشرة زائد ثمانية، العدد بين سبعة عشر وتسعة عشر","model":"gemini-4-hydrogen","date":"2026-12-30","sig":"edaee950"}
 {"key":"1a1fe840ababac2c","from":"fa","text":"هژده، ده بعلاوهٔ هشت، عدد بین هفده و نوزده","lang":"en","gloss":"eighteen, ten plus eight, the number between seventeen and nineteen","model":"gemini-4-hydrogen","date":"2026-12-30","sig":"edaee950"}
 {"key":"1a1fe840ababac2c","from":"fa","text":"هژده، ده بعلاوهٔ هشت، عدد بین هفده و نوزده","lang":"it","gloss":"diciotto, dieci più otto, il numero tra diciassette e diciannove","model":"gemini-4-hydrogen","date":"2026-12-30","sig":"edaee950"}
+{"key":"92b239e9bf42534a","from":"fa","text":"عدد اصلی بین ده و دوازده،","lang":"ar","gloss":"عدد أصلي بين عشرة واثني عشر","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"92b239e9bf42534a","from":"fa","text":"عدد اصلی بین ده و دوازده،","lang":"en","gloss":"cardinal number between ten and twelve","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"92b239e9bf42534a","from":"fa","text":"عدد اصلی بین ده و دوازده،","lang":"it","gloss":"numero cardinale tra dieci e dodici","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"0bc02773de266327","from":"fa","text":"مجموعه‌ای از تمرین‌های بدنی برای تأمین تن درستی و به دست آوردن قدرت روحی","lang":"ar","gloss":"مجموعة من التمارين البدنية لتحقيق الصحة البدنية واكتساب القوة الروحية","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"0bc02773de266327","from":"fa","text":"مجموعه‌ای از تمرین‌های بدنی برای تأمین تن درستی و به دست آوردن قدرت روحی","lang":"en","gloss":"set of physical exercises for ensuring health and obtaining spiritual strength","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"0bc02773de266327","from":"fa","text":"مجموعه‌ای از تمرین‌های بدنی برای تأمین تن درستی و به دست آوردن قدرت روحی","lang":"it","gloss":"serie di esercizi fisici per garantire la salute e acquisire forza spirituale","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"5d1d58beb09589d8","from":"fa","text":"نهادن","lang":"ar","gloss":"وضع","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"5d1d58beb09589d8","from":"fa","text":"نهادن","lang":"en","gloss":"to place","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"5d1d58beb09589d8","from":"fa","text":"نهادن","lang":"it","gloss":"porre","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"4b9335d8154999d5","from":"fa","text":"گوش کردن","lang":"ar","gloss":"استمع","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"4b9335d8154999d5","from":"fa","text":"گوش کردن","lang":"en","gloss":"to listen","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"4b9335d8154999d5","from":"fa","text":"گوش کردن","lang":"it","gloss":"ascoltare","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"3f3d19f2c74c8ef7","from":"fa","text":"لقب، بَرنام","lang":"ar","gloss":"لقب، اسم شهرة","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"3f3d19f2c74c8ef7","from":"fa","text":"لقب، بَرنام","lang":"en","gloss":"epithet, nickname","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"3f3d19f2c74c8ef7","from":"fa","text":"لقب، بَرنام","lang":"it","gloss":"epiteto, soprannome","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"58d7c319be0ea746","from":"fa","text":"زرنگ","lang":"ar","gloss":"ذكي","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"58d7c319be0ea746","from":"fa","text":"زرنگ","lang":"en","gloss":"clever","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"58d7c319be0ea746","from":"fa","text":"زرنگ","lang":"it","gloss":"furbo","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"5f9b940cd8a7354a","from":"fa","text":"آزمایش","lang":"ar","gloss":"اختبار","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"5f9b940cd8a7354a","from":"fa","text":"آزمایش","lang":"en","gloss":"test","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"5f9b940cd8a7354a","from":"fa","text":"آزمایش","lang":"it","gloss":"prova","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"fd235481feddb12e","from":"fa","text":"آزار","lang":"ar","gloss":"أذى","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"fd235481feddb12e","from":"fa","text":"آزار","lang":"en","gloss":"torment","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"fd235481feddb12e","from":"fa","text":"آزار","lang":"it","gloss":"tormento","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"0cd3c3786fe8440c","from":"fa","text":"تورم و التهاب و قرمزی و جمع شدن چرک در زیر پوست","lang":"ar","gloss":"تورم والتهاب واحمرار، وتجمع للصديد تحت الجلد","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"0cd3c3786fe8440c","from":"fa","text":"تورم و التهاب و قرمزی و جمع شدن چرک در زیر پوست","lang":"en","gloss":"swelling, inflammation, redness, and accumulation of pus under the skin","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"0cd3c3786fe8440c","from":"fa","text":"تورم و التهاب و قرمزی و جمع شدن چرک در زیر پوست","lang":"it","gloss":"gonfiore, infiammazione e arrossamento con accumulo di pus sotto la pelle","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"86bbfee04501bf8a","from":"fa","text":"فرمان، اجازه","lang":"ar","gloss":"أمر، إذن","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"86bbfee04501bf8a","from":"fa","text":"فرمان، اجازه","lang":"en","gloss":"command, permission","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"86bbfee04501bf8a","from":"fa","text":"فرمان، اجازه","lang":"it","gloss":"comando, permesso","model":"gemini-3.6-flash","date":"2026-12-31","sig":"b0124c8f"}
+{"key":"217f6f521539817d","from":"fa","text":"افزونی، برکت","lang":"ar","gloss":"نماء، بركة","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"217f6f521539817d","from":"fa","text":"افزونی، برکت","lang":"en","gloss":"abundance, blessing","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"217f6f521539817d","from":"fa","text":"افزونی، برکت","lang":"it","gloss":"abbondanza, benedizione","model":"gemini-3.8-flash","date":"2026-12-31","sig":"a660a93c"}
+{"key":"e19cf7847935fdf4","from":"fa","text":"جنس ماده","lang":"ar","gloss":"الجنس المؤنث","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"e19cf7847935fdf4","from":"fa","text":"جنس ماده","lang":"en","gloss":"female sex","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"e19cf7847935fdf4","from":"fa","text":"جنس ماده","lang":"it","gloss":"sesso femminile","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"cb537485a37910cd","from":"fa","text":"مرغ خانگی","lang":"ar","gloss":"دجاج منزلي","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"cb537485a37910cd","from":"fa","text":"مرغ خانگی","lang":"en","gloss":"domestic chicken","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"cb537485a37910cd","from":"fa","text":"مرغ خانگی","lang":"it","gloss":"pollo domestico","model":"gemini-helium","date":"2026-12-31","sig":"c3005692"}
+{"key":"7fa9f0b1158f4064","from":"fa","text":"اثر هنری‌ای که به شیوهٔ آرمان‌گرایی خلق شده باشد","lang":"ar","gloss":"عمل فني أُبدع على نهج المثالية","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"7fa9f0b1158f4064","from":"fa","text":"اثر هنری‌ای که به شیوهٔ آرمان‌گرایی خلق شده باشد","lang":"en","gloss":"a work of art created in the style of idealism","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"7fa9f0b1158f4064","from":"fa","text":"اثر هنری‌ای که به شیوهٔ آرمان‌گرایی خلق شده باشد","lang":"it","gloss":"opera d'arte creata nello stile dell'idealismo","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"694e5f3a824e1caa","from":"fa","text":"عددی معادل یک میلیارد میلیارد","lang":"ar","gloss":"عدد يعادل مليار مليار","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"694e5f3a824e1caa","from":"fa","text":"عددی معادل یک میلیارد میلیارد","lang":"en","gloss":"a number equivalent to one billion billion","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"694e5f3a824e1caa","from":"fa","text":"عددی معادل یک میلیارد میلیارد","lang":"it","gloss":"un numero equivalente a un miliardo di miliardi","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"d7049073152a474d","from":"fa","text":"نام حرف ششم الفبای فارسی","lang":"ar","gloss":"اسم الحرف السادس في الأبجدية الفارسية","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"d7049073152a474d","from":"fa","text":"نام حرف ششم الفبای فارسی","lang":"en","gloss":"name of the sixth letter of the Persian alphabet","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"d7049073152a474d","from":"fa","text":"نام حرف ششم الفبای فارسی","lang":"it","gloss":"nome della sesta lettera dell'alfabeto persiano","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"fcd3b87e06586432","from":"fa","text":"جاسوس","lang":"ar","gloss":"جاسوس","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"fcd3b87e06586432","from":"fa","text":"جاسوس","lang":"en","gloss":"spy","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"fcd3b87e06586432","from":"fa","text":"جاسوس","lang":"it","gloss":"spia","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"0f927880922ea0a0","from":"fa","text":"خرافه‌پسند","lang":"ar","gloss":"ميّال إلى الخرافات","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"0f927880922ea0a0","from":"fa","text":"خرافه‌پسند","lang":"en","gloss":"fond of superstitions","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"0f927880922ea0a0","from":"fa","text":"خرافه‌پسند","lang":"it","gloss":"incline alle superstizioni","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}

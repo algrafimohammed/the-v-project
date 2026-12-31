@@ -1,0 +1,20 @@
+{
+  "rule": "Roots for Arabic words no source or shape gives one. Kept only when two models name the same root and other words have it, or the judge settles it.",
+  "version": "1",
+  "words": 5654,
+  "asked": 1159,
+  "states": {
+    "agreed": 0,
+    "differ": 0,
+    "unknown": 242,
+    "waiting": 917,
+    "judged": 0
+  },
+  "roots": 0,
+  "no_root": 0,
+  "waiting_for_judge": 0,
+  "models": [
+    "gemini-flash-lite-latest"
+  ],
+  "second_models": []
+}
