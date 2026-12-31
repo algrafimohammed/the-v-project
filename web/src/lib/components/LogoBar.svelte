@@ -1,27 +1,20 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { LOGOS, logoTrial, SYMBOLS, TEXT_PICKS, TEXTS } from '#lib/logo-trial.svelte.ts';
-	import { siteBase } from '#lib/base.ts';
-	import Logo from './Logo.svelte';
+	import { logoTrial, TEXT_PICKS, TEXTS, type LogoPick } from '#lib/logo-trial.svelte.ts';
 	import Wordmark from './Wordmark.svelte';
-	import { WORDMARKS, type Script } from '#lib/wordmarks.ts';
+	import type { Script } from '#lib/wordmarks.ts';
 
-	const OTHERS: Script[] = ['cy', 'el', 'hi'];
+	const OTHERS: Script[] = ['cy', 'el', 'ko'];
 
 	/**
 	 * TRIAL ONLY (see logo-trial.svelte.ts): the yellow tab that switches between the numbered logos in the running
-	 * app, the icon in the browser's tab included, and shows the chosen one large, on a phone and in one colour.
+	 * app, and shows the chosen one large, in both themes, in one colour and in other alphabets.
 	 */
 	let open = $state(false);
 	let hidden = $state(false);
-	const base = siteBase();
 	onMount(() => {
 		logoTrial.load();
 		hidden = new URLSearchParams(location.search).has('nobar');
-	});
-	$effect(() => {
-		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-		if (icon) icon.href = logoTrial.symbol === '0' ? `${base}/favicon.svg` : `${base}/logos/${logoTrial.symbol}.svg`;
 	});
 </script>
 
@@ -29,10 +22,7 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logos to compare</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<small>The name as the logo</small>
-			<div class="row">{#each TEXT_PICKS as v (v)}<button type="button" class:on={logoTrial.pick === v} aria-pressed={logoTrial.pick === v} onclick={() => logoTrial.set(v)}>{v}</button>{/each}</div>
-			<small>Symbols, set aside</small>
-			<div class="row">{#each SYMBOLS as v (v)}<button type="button" class:on={logoTrial.pick === v} aria-pressed={logoTrial.pick === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : v}</button>{/each}</div>
+			<div class="row">{#each ['0', ...TEXT_PICKS] as LogoPick[] as v (v)}<button type="button" class:on={logoTrial.pick === v} aria-pressed={logoTrial.pick === v} onclick={() => logoTrial.set(v)}>{v === '0' ? 'Today' : v}</button>{/each}</div>
 			{#if logoTrial.text}
 				{@const style = logoTrial.text}
 				<b>{TEXTS[style]}</b>
@@ -41,21 +31,11 @@
 						<span class={ground} data-one={ground.startsWith('one') ? '' : undefined}><Wordmark {style} script="ar" size="2.1rem" /><Wordmark {style} script="la" size="2.1rem" /></span>
 					{/each}
 				</div>
-				<small>The same style in other alphabets, in our own spelling</small>
+				<small>The same style in other alphabets, some in our own spelling</small>
 				<div class="names">
 					{#each OTHERS as script (script)}
-						{#if WORDMARKS[style][script]}<span class="dark"><Wordmark {style} {script} size="1.9rem" /></span>{/if}
+						<span class="dark"><Wordmark {style} {script} size="1.9rem" /></span>
 					{/each}
-				</div>
-			{:else}
-				<b>{LOGOS[logoTrial.symbol].name}</b>
-				<div class="shows">
-					<span class="big dark"><Logo /></span>
-					<span class="big light"><Logo /></span>
-					<span class="big one-dark" data-one><Logo /></span>
-					<span class="big one-light" data-one><Logo /></span>
-					<span class="phone dark"><Logo /></span>
-					<span class="phone light"><Logo /></span>
 				</div>
 			{/if}
 		</div>
@@ -124,12 +104,6 @@
 	small {
 		font-weight: 400;
 	}
-	.shows {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0.4rem;
-		margin-block: 0.5rem 0.2rem;
-	}
 	.names {
 		display: grid;
 		gap: 0.4rem;
@@ -143,27 +117,20 @@
 		padding: 0.8rem 0.9rem 1.1rem;
 		border-radius: 0.6rem;
 	}
-	.big {
-		padding: 1.1rem;
-		border-radius: 0.6rem;
-	}
-	.phone {
-		justify-self: center;
-		width: 60px;
-		height: 60px;
-		padding: 11px;
-		border-radius: 14px;
-	}
 	/* The app's own colours of each theme (app.css), so both show whichever theme is on. */
 	.dark {
-		--a: #79aefc;
-		--b: #f2a865;
+		--l-ar: #79aefc;
+		--l-en: #f2a865;
+		--l-it: #74cf98;
+		--l-fa: #f290b3;
 		color: #ececf0;
 		background: #1b1c20;
 	}
 	.light {
-		--a: #1f63c4;
-		--b: #b4530b;
+		--l-ar: #1f63c4;
+		--l-en: #b4530b;
+		--l-it: #1b7a43;
+		--l-fa: #b02f68;
 		color: #1c1b1f;
 		background: #fff;
 	}
