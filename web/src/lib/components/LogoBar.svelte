@@ -3,8 +3,8 @@
 	import { siteBase } from '#lib/base.ts';
 	import { LANGUAGE_COLORS } from '#lib/logo-colors.ts';
 	import { iconFile } from '#lib/logo-icons.ts';
-	import { PEAK_PICKS, peakFile } from '#lib/logo-peaks.ts';
-	import { isPeak, logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
+	import { STRAIGHT, VORTEX, solidTab } from '#lib/logo-solids.ts';
+	import { isSolid, logoTrial, type AnyIcon } from '#lib/logo-trial.svelte.ts';
 	import { OTHER_ALPHABETS } from '#lib/wordmarks.ts';
 	import Logo from './Logo.svelte';
 	import Wordmark from './Wordmark.svelte';
@@ -19,7 +19,10 @@
 		[3, 'big one on top, every overlap marked'],
 		[4, 'big one on top, only the middle marked, lines']
 	] as const;
-	const PEAK_ABOUT = ['4 circles, from low', '6 circles, from low', '6 circles, from higher up', '6 circles, big overlap', '8 circles, from low', '6 circles, from high up', '6 circles, a gentle rise', '8 circles, from high up'];
+	const SOLIDS = [
+		['Straight', STRAIGHT, ['seen from low', 'seen from higher up', 'two circles in front', 'warmer colors']],
+		['Vortex', VORTEX, ['a gentle twist', 'a strong twist', 'wavy sides', 'many folds', 'waves all over', 'the other way, from higher up']]
+	] as const;
 	let open = $state(false);
 	let hidden = $state(false);
 	const base = siteBase();
@@ -32,7 +35,7 @@
 	$effect(() => {
 		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
 		const pick = logoTrial.icon;
-		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : `data:image/svg+xml,${encodeURIComponent(isPeak(pick) ? peakFile(pick) : iconFile(pick))}`;
+		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : isSolid(pick) ? solidTab(pick) : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
 	});
 	/** The page's five colours again, for the grounds below: each shows a theme of its own. */
 	let five = $state('');
@@ -47,22 +50,24 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>From the ground to the sky</b>
+			{#each SOLIDS as [set, picks, about] (set)}
+				<b>{set}</b>
+				<div class="grid solids" style:grid-template-columns="repeat({picks.length === 4 ? 4 : 3}, 1fr)">
+					{#each picks as v, i (v)}
+						<span><button type="button" class="dark" class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="{set} {i + 1}" onclick={() => logoTrial.set(v)}><Logo pick={v} /></button><b>{i + 1}</b> {about[i]}</span>
+					{/each}
+				</div>
+			{/each}
 			<small>Press a square to see it in the app.</small>
-			<div class="grid peaks">
-				{#each PEAK_PICKS as v, i (v)}
-					<span><button type="button" class="dark" class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="Peak {i + 1}" onclick={() => logoTrial.set(v)}><Logo pick={v} /></button><b>{i + 1}</b> {PEAK_ABOUT[i]}</span>
-				{/each}
-			</div>
-			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : logoTrial.icon.replace('P', 'Peak ')}</small>
+			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : logoTrial.icon.replace('S', 'Straight ').replace('V', 'Vortex ')}</small>
 			<div class="places">
 				{#each ['dark', 'light'] as ground (ground)}
 					<span class="tab {ground}"><i><Logo tab /></i>eye, occhio</span>
 				{/each}
-				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span><span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span></div>
+				<div class="phones"><span class="phone round dark"><Logo /></span><span class="phone light"><Logo /></span>{#if !isSolid(logoTrial.icon)}<span class="phone dark"><Logo mono /></span><span class="phone light"><Logo mono /></span>{/if}</div>
 				<span class="link dark"><i><Logo /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
 			</div>
-			<small>The browser’s tab, phone icons, one color, and the picture of a shared link</small>
+			<small>The browser’s tab, phone icons and the picture of a shared link</small>
 			<b>Icon 2 as a grid</b>
 			<small>A1 is Icon 2 as it was.</small>
 			<div class="grid">
@@ -260,11 +265,12 @@
 		line-height: 1.2;
 		text-align: center;
 	}
-	.peaks {
-		grid-template-columns: repeat(4, 1fr);
+	.solids {
+		grid-template-columns: repeat(3, 1fr);
 		align-items: start;
 	}
-	.peaks button {
+	.solids button {
+		padding: 0.3rem;
 		margin-bottom: 0.2rem;
 	}
 	.two {
