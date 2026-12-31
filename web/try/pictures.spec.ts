@@ -23,7 +23,7 @@ test('pictures', async ({ page, isMobile }) => {
 	page.setDefaultTimeout(8000);
 	mobile = isMobile;
 	page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
-	for (const [n, locale, text, l, theme, all] of [[1, 'en', 'The book is on the table.', 'it', 'dark', false], [2, 'en', 'Mio zio', 'ar', 'dark', false], [3, 'ar', 'أبي', 'it', 'light', true], [4, 'en', 'قهوه', 'ar', 'light', true], [5, 'fa', 'I don’t like', 'fa', 'dark', true], [6, 'it', 'Mio zio', 'fa', 'light', true]] as const) {
+	for (const [n, locale, text, l, theme, all] of [[1, 'en', 'The book is on the table.', 'it', 'dark', false], [2, 'en', 'mio zio', 'ar', 'dark', false], [3, 'ar', 'أبي', 'it', 'light', true], [4, 'en', 'قهوه', 'ar', 'light', true], [5, 'fa', 'I don’t like', 'fa', 'dark', true], [6, 'it', 'mio zio', 'fa', 'light', true]] as const) {
 		await page.goto('/en/about/');
 		await page.evaluate(([theme, all]) => { sessionStorage.clear(); for (const k of Object.keys(localStorage)) if (k.includes('canvas') || k.includes('board')) localStorage.removeItem(k); localStorage.setItem('theme', theme as string); localStorage.setItem('advanced-settings', JSON.stringify({ allOrders: all, v: 2 })); }, [theme, all] as const);
 		try {
