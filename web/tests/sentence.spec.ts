@@ -110,6 +110,9 @@ test('a card turns to other translations, and a word order put first takes the l
 	await ar.getByRole('button', { name: `Put first: ${first.at(-1)}` }).click();
 	await expect.poll(async () => (await shown(ar))[0]).toBe(first.at(-1));
 	await expect(ar.locator('.row').first().locator('button.chip').first()).toBeVisible();
+	// What is explained is that order, not the one that slid under the pointer.
+	await page.waitForTimeout(400);
+	await expect(page.getByLabel('Explanation: Arabic').locator('.order-said')).toHaveText(first.at(-1)!);
 	await expect(board(page).locator('.lines path').first()).toBeAttached();
 	// It is a step to undo, and it is there after a reload.
 	await page.reload();

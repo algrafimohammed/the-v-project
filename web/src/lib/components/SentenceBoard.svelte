@@ -102,8 +102,11 @@
 
 	/* Passing over one on the way to another shows nothing: the pointer has to rest on it. */
 	let resting: ReturnType<typeof setTimeout> | undefined;
+	/** Where an order was pressed to go first: the one that slides under the pointer then is not pointed at. */
+	let still: { x: number; y: number } | null = null;
 	function rest(ev: PointerEvent, run: () => void, wait: number) {
-		if (ev.pointerType !== 'mouse') return;
+		if (ev.pointerType !== 'mouse' || (still?.x === ev.clientX && still.y === ev.clientY)) return;
+		still = null;
 		clearTimeout(resting);
 		resting = setTimeout(run, wait);
 	}
@@ -507,7 +510,7 @@
 								{/if}
 								{#if !x.way.orders[o].usual}<span class="rare" title={m.sentRareHelp}>{m.sentRare}</span>{/if}
 								{#if at > 0}
-									<button type="button" class="up" aria-label={fill(m.sentFirst, { a: text })} title={fill(m.sentFirst, { a: text })} onclick={(ev) => (ev.stopPropagation(), put(x, o, 0, '.grab'))}
+									<button type="button" class="up" aria-label={fill(m.sentFirst, { a: text })} title={fill(m.sentFirst, { a: text })} onclick={(ev) => (ev.stopPropagation(), (still = ev.detail ? { x: ev.clientX, y: ev.clientY } : null), put(x, o, 0, '.grab'))}
 										><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 20V8M6.500 13L12 7.500 17.500 13M5 4h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></button
 									>
 								{/if}
