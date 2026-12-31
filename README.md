@@ -29,6 +29,8 @@ data/                  Master data (JSONL), the single source of truth. CC BY-SA
   wikimatrix/          Sentence pairs from Wikipedia showing words next to their translations
   clics/               Colexifications: meaning pairs languages often put in one word (CLICS⁴)
   examples/            Tatoeba example sentences per word (downloaded on demand by the app)
+  sentences/           Sentences of the study board: translations linked part by part, word orders,
+                       and notes on the grammar, each with its source
   linked/              Meanings linked across languages from Wiktionary's translations
                        and the wordnets (made by `link-wiktionary`)
   ai/                  Two-model AI review of the meanings the dictionaries left unlinked
@@ -175,6 +177,7 @@ concepts/<version>/<lang>.bin the meanings several languages share, each in one 
                               meanings and the words that share them
 <lang>/<version>/xb/          example sentences (Tatoeba) per word, read only when asked for
 concepts/<version>/cb/        meanings by id, for a meaning opened before its languages are here
+sentences/<version>/          the study board's sentences, and their notes in each language of the app
 ```
 
 A `<version>` is worked out from the files in the folder, so an address always holds the same file.

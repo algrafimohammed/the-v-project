@@ -1633,11 +1633,17 @@
 		save();
 		notice = fill(m.itemAdded, { a: kindLabel.sent });
 		sentences.load(locale).then(async () => {
-			await showNew(e.uid);
+			await tick();
+			showSentence(e.uid);
 			sentEls[e.uid]?.focus();
 		});
 	}
 	const sentItems = $derived(extras.filter((e): e is Extra & { sent: SentState } => e.kind === 'sent' && !!e.sent));
+	/** Brings a sentence and its translations into view; where they are taller than the screen, from the sentence down. */
+	function showSentence(uid: string) {
+		const e = extras.find((x) => x.uid === uid);
+		if (e) plane?.ensure({ x0: e.x, y0: e.y, x1: e.x + e.w, y1: e.y + Math.min(e.h, (stageSize.h - 200) / view.k) });
+	}
 	const sentEls: Record<string, SentenceBoard | undefined> = {};
 	function addExtra(kind: Exclude<Extra['kind'], 'card'>, at: { x: number; y: number }) {
 		if (kind === 'sent') return addSentence(at);
@@ -3318,6 +3324,7 @@
 						front={frontCard === e.uid}
 						linkState={linkStateOf(e.uid)}
 						onreach={(el) => plane?.reveal(el)}
+						onpicked={showSentence}
 						onchange={changeExtra}
 						{holdBack}
 						onmeasure={measureCard}

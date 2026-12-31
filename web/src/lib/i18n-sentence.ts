@@ -23,6 +23,7 @@ export interface SentenceText {
 	sentNotIn: string;
 	sentNoSource: string;
 	sentNoOrder: string;
+	sentNoUse: string;
 	sentSource: string;
 	sentNotes: string;
 	sentShort: string;
@@ -59,6 +60,7 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		sentNotIn: 'Not said in {a}',
 		sentNoSource: 'No free source explains this yet.',
 		sentNoOrder: 'No free source describes this order yet.',
+		sentNoUse: 'No free source says when people use it yet.',
 		sentSource: 'Source',
 		sentNotes: 'Explanation: {a}',
 		sentShort: 'Shortened from the sources by an AI model, not checked by a person yet.',
@@ -93,6 +95,7 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		sentNotIn: 'لا يُقال في {a}',
 		sentNoSource: 'لا يشرح هذا أي مصدر مفتوح بعد.',
 		sentNoOrder: 'لا يصف هذا الترتيب أي مصدر مفتوح بعد.',
+		sentNoUse: 'لا يذكر أي مصدر مفتوح بعد متى يُستعمل.',
 		sentSource: 'المصدر',
 		sentNotes: 'الشرح: {a}',
 		sentShort: 'اختصره نموذج ذكاء اصطناعي من المصادر، ولم يراجعه إنسان بعد.',
@@ -127,6 +130,7 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		sentNotIn: 'Non si dice in {a}',
 		sentNoSource: 'Nessuna fonte aperta lo spiega ancora.',
 		sentNoOrder: 'Nessuna fonte aperta descrive ancora questo ordine.',
+		sentNoUse: 'Nessuna fonte aperta dice ancora quando si usa.',
 		sentSource: 'Fonte',
 		sentNotes: 'Spiegazione: {a}',
 		sentShort: 'Riassunto dalle fonti da un modello di IA, non ancora controllato da una persona.',
@@ -161,6 +165,7 @@ export const SENTENCE_TEXT: Record<Locale, SentenceText> = {
 		sentNotIn: 'در {a} گفته نمی‌شود',
 		sentNoSource: 'هنوز هیچ منبع آزادی این را توضیح نمی‌دهد.',
 		sentNoOrder: 'هنوز هیچ منبع آزادی این ترتیب را توصیف نمی‌کند.',
+		sentNoUse: 'هنوز هیچ منبع آزادی نمی‌گوید کی به کار می‌رود.',
 		sentSource: 'منبع',
 		sentNotes: 'توضیح: {a}',
 		sentShort: 'یک مدل هوش مصنوعی آن را از منابع خلاصه کرده و هنوز کسی بررسی نکرده است.',

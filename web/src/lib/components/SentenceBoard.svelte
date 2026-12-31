@@ -26,6 +26,7 @@
 		front = false,
 		linkState,
 		onreach,
+		onpicked,
 		onchange,
 		holdBack = (_, f) => f,
 		onmeasure,
@@ -45,6 +46,8 @@
 		front?: boolean;
 		linkState: 'none' | 'linked' | 'picked';
 		onreach: (el: Element) => void;
+		/** Its translations are there now, around it. */
+		onpicked: (uid: string) => void;
 		onchange: (uid: string, patch: Partial<Extra>) => void;
 		holdBack?: (uid: string, f: number) => number;
 		onmeasure: (uid: string, w: number, h: number) => void;
@@ -145,7 +148,11 @@
 		picking = false;
 		on = looked = hot = null;
 		change({ id: s.id, t: saidText(said(s.words, null, s.lang, s.end)), ways: {}, rows: {} });
-		tick().then(() => shell?.focus());
+		tick().then(() => {
+			shell?.focus();
+			// Once its translations have their size.
+			requestAnimationFrame(() => requestAnimationFrame(() => onpicked(e.uid)));
+		});
 	}
 	function turn(x: Side, by: number) {
 		change({ ways: { ...st.ways, [x.l]: (x.at + by + x.ways.length) % x.ways.length } });
@@ -180,7 +187,7 @@
 		if (!x || !list) return;
 		const rows = [...list.children] as HTMLElement[];
 		// Where the pointer is in the list, in the list's own lengths: rows on their way to a new place don't count.
-		const y = (ev.clientY - list.getBoundingClientRect().top) / (k * st.s) + list.offsetTop;
+		const y = (ev.clientY - list.getBoundingClientRect().top) / (k * st.s);
 		const at = rows.filter((r) => r.dataset.row !== `${held!.l}.${held!.o}` && r.offsetTop + r.offsetHeight / 2 < y).length;
 		if (at === x.rows.indexOf(held.o)) return;
 		held.moved = true;
@@ -330,6 +337,7 @@
 			<p>{@render rich(n.change)}</p>
 			{#if n.where}<p><b>{m.sentWhere}:</b> {@render rich(n.where)}</p>{/if}
 			{#if n.uses}<p><b>{m.sentUses}:</b> {@render rich(n.uses)}</p>{/if}
+			{#if !n.where && !n.uses}<p class="none">{m.sentNoUse}</p>{/if}
 			<p>{@render from_(n)}</p>
 		{:else}
 			<p class="none">{m.sentNoOrder}</p>
@@ -430,6 +438,7 @@
 				data-to={x.l}
 				in:pop={{ from: x.place === 'left' ? '100% -20%' : x.place === 'right' ? '0% -20%' : '50% -40%', duration: ms(260) }}
 				onpointerenter={(ev) => rest(ev, () => show(x.l), on ? 140 : 40)}
+				onpointerleave={() => clearTimeout(resting)}
 				onfocusin={() => show(x.l)}
 				onclick={() => show(x.l)}
 			>
