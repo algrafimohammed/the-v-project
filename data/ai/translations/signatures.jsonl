@@ -280,3 +280,4 @@
 {"id":"98565b67","stage":"translate","service":"gemini","model":"gemini-3.6-flash","instructions":"2-strong","run":"53122385483","date":"2027-01-01","items":40}
 {"id":"9ff5ef32","stage":"repair","service":"openrouter","model":"nvidia/nemotron-3-ultra-550b-a55b:free","instructions":"2","run":"53122385483","date":"2027-01-01","asked":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","items":15}
 {"id":"cb6746e1","stage":"check","service":"zai","model":"glm-4.5-flash","instructions":"2","run":"53122385483","date":"2027-01-01","asked":"zai/glm-4.5-flash","items":15}
+{"id":"5b4d7e6a","stage":"judge","service":"claude","model":"claude","instructions":"1","run":"local","date":"2027-01-01"}
