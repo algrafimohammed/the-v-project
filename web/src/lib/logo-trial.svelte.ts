@@ -3,15 +3,16 @@
  * Once one is picked, this file and the bar go before anything is merged.
  */
 import { ICON_PICKS, type IconPick } from './logo-icons.ts';
+import { IDEA_PICKS, type IdeaPick } from './logo-ideas.ts';
 import { SOLIDS, type SolidPick, type Tip } from './logo-solids.ts';
 
 /** '0' is today's icon: the two overlapping circles. */
-export type AnyIcon = '0' | IconPick | SolidPick;
-export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS, ...SOLIDS];
+export type AnyIcon = '0' | IconPick | SolidPick | IdeaPick;
+export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS, ...SOLIDS, ...IDEA_PICKS];
 const KEPT = 'logo-icon-trial';
 
 class LogoTrial {
-	icon = $state<AnyIcon>('V6');
+	icon = $state<AnyIcon>('N2');
 	tip = $state<Tip>('auto');
 
 	load() {
@@ -35,4 +36,5 @@ class LogoTrial {
 }
 /** The ones with depth (logo-solids.ts) are pictures; the icons of circles are shapes. */
 export const isSolid = (icon: AnyIcon): icon is SolidPick => icon[0] === 'S' || icon[0] === 'V';
+export const isIdea = (icon: AnyIcon): icon is IdeaPick => icon[0] === 'N';
 export const logoTrial = new LogoTrial();
