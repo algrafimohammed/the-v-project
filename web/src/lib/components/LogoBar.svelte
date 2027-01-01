@@ -28,8 +28,10 @@
 	] as const;
 	const nameOf = (v: IdeaPick) => `${v[0] === 'K' ? 'Sack ' : ''}${v.slice(1)} ${IDEAS[v].name}`;
 	const SACKS = IDEA_PICKS.filter((v) => v[0] === 'K');
-	const DRAWN = IDEA_PICKS.filter((v) => v[0] === 'N' && Number(v.slice(1)) > 9);
-	const SHAPES = IDEA_PICKS.filter((v) => v[0] === 'N' && Number(v.slice(1)) < 10);
+	const number = (v: IdeaPick) => (v[0] === 'N' ? Number(v.slice(1)) : 0);
+	const LETTERS = IDEA_PICKS.filter((v) => number(v) > 17);
+	const DRAWN = IDEA_PICKS.filter((v) => number(v) > 9 && number(v) < 18);
+	const SHAPES = IDEA_PICKS.filter((v) => number(v) > 0 && number(v) < 10);
 	let open = $state(false);
 	let hidden = $state(false);
 	const base = siteBase();
@@ -67,8 +69,10 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>Small icon: sacks</b>
+			<b>Small icon: letters from many alphabets</b>
 			<small>Press a square to see it in the app.</small>
+			{@render squares(LETTERS)}
+			<b>Small icon: sacks</b>
 			{@render squares(SACKS)}
 			<b>Small icon: drawn by hand</b>
 			{@render squares(DRAWN)}

@@ -12,7 +12,7 @@ export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS, ...SOLIDS, ...IDEA_PICK
 const KEPT = 'logo-icon-trial';
 
 class LogoTrial {
-	icon = $state<AnyIcon>('K3');
+	icon = $state<AnyIcon>('N18');
 	tip = $state<Tip>('auto');
 
 	load() {
