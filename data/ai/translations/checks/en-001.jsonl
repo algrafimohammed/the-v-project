@@ -566,3 +566,21 @@
 {"key":"d6edf0aa46b3dc50","lang":"en","gloss":"troublemaker, seditious","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
 {"key":"b124e43e2b86df7e","lang":"en","gloss":"to administer the sacrament of baptism to someone","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
 {"key":"dc93b5e1366c8b26","lang":"en","gloss":"sick person, patient","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"9c781a22e0ba79f4","lang":"en","gloss":"قَزِمَ الرجلُ: (of a man) to be base, ignoble, and small of body, so that he is of no use","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"49f4601b103bf2e5","lang":"en","gloss":"قَزَمَه: to find fault with him and insult him","ok":false,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-01","version":"2","sig":"ec59b52c","problem":"other","reason":"Arabic headword left untranslated","better":"to find fault with him and insult him"}
+{"key":"c084566086aeb459","lang":"en","gloss":"honor, high rank, nobility","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2027-01-01","version":"2","sig":"c9e8fb2f"}
+{"key":"17f8395d386f93e1","lang":"en","gloss":"to grow up and be raised in prosperity","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"f8809daa"}
+{"key":"dc0b258996e6c563","lang":"en","gloss":"to grow up among a people and be raised among them","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"f8809daa"}
+{"key":"e5bda1161fae5e0f","lang":"en","gloss":"to reach understanding very quickly","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"f8809daa"}
+{"key":"017795e87f7e0130","lang":"en","gloss":"abbreviation for silent cinema","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"36999886dd3b8c88","lang":"en","gloss":"person who is unable to express themselves with their voice","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"3b38523311b74e8f","lang":"en","gloss":"to spiral something (such as a climbing plant): to make it follow a spiral path","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2027-01-01","version":"2","sig":"14a36504"}
+{"key":"37ed861ddf7c2271","lang":"en","gloss":"شَاكَرَ (someone): to show them that one is grateful to them","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"4bc8d3b281067495","lang":"en","gloss":"شَاكَرَ (someone, a conversation): to broach it with them","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"2d22901cbeade4aa","lang":"en","gloss":"cucumber","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"32302e8c03da660b","lang":"en","gloss":"choice","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"955f7bb9b67b00ac","lang":"en","gloss":"authority","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"e4fa80c69ccd1cc5","lang":"en","gloss":"chosen","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"d0559c26a50c86e7","lang":"en","gloss":"sin, guilt.","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"c4ed400c120f12ca","lang":"en","gloss":"title of Roman emperors","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"234a9e02b0a7a919","lang":"en","gloss":"to cling to something: to hold it, take it, attach to it, and stick to it","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}

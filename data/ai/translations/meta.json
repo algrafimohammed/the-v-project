@@ -2,24 +2,24 @@
   "rule": "Glosses of the top words of each language, translated into the languages they lack, marked machine translated; a dictionary's own gloss always wins.",
   "version": "2",
   "top_words": 3000,
-  "glosses": 66831,
-  "glosses_done": 66308,
+  "glosses": 66901,
+  "glosses_done": 66882,
   "translations": {
     "ar": {
-      "done": 66150,
-      "asked": 66667
+      "done": 66726,
+      "asked": 66736
     },
     "en": {
-      "done": 457,
-      "asked": 464
+      "done": 465,
+      "asked": 465
     },
     "it": {
-      "done": 64521,
-      "asked": 65030
+      "done": 65083,
+      "asked": 65097
     },
     "fa": {
-      "done": 66132,
-      "asked": 66655
+      "done": 66717,
+      "asked": 66725
     }
   },
   "models": [
@@ -37,20 +37,20 @@
   ],
   "checked": {
     "ar": {
-      "acceptable": 65076,
-      "not_acceptable": 5655
+      "acceptable": 66122,
+      "not_acceptable": 5713
     },
     "en": {
-      "acceptable": 492,
-      "not_acceptable": 38
+      "acceptable": 509,
+      "not_acceptable": 39
     },
     "it": {
-      "acceptable": 66178,
-      "not_acceptable": 2714
+      "acceptable": 67208,
+      "not_acceptable": 2767
     },
     "fa": {
-      "acceptable": 62797,
-      "not_acceptable": 7861
+      "acceptable": 63832,
+      "not_acceptable": 7937
     }
   },
   "check_models": [
@@ -69,9 +69,9 @@
     "checker": 254,
     "veto": 158
   },
-  "waiting_for_judge": 15587,
+  "waiting_for_judge": 15775,
   "other_words": {
-    "glosses": 264893,
-    "glosses_done": 9311
+    "glosses": 263168,
+    "glosses_done": 35488
   }
 }
