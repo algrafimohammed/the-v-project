@@ -573,3 +573,7 @@
 {"key":"f3190543a66a0cb0","from":"it","text":"diminutivo di bianco","lang":"ar","gloss":"تصغير كلمة bianco","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
 {"key":"f3190543a66a0cb0","from":"it","text":"diminutivo di bianco","lang":"en","gloss":"diminutive of bianco","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
 {"key":"f3190543a66a0cb0","from":"it","text":"diminutivo di bianco","lang":"fa","gloss":"مصغر bianco","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"67400afa610803b4","from":"it","text":"ragionamento","lang":"ar","gloss":"تعليل، تفكير منطقي","model":"gemini-3.6-flash","date":"2026-12-31","sig":"28de1339"}
+{"key":"67400afa610803b4","from":"it","text":"ragionamento","lang":"en","gloss":"reasoning","model":"gemini-3.6-flash","date":"2026-12-31","sig":"28de1339"}
+{"key":"67400afa610803b4","from":"it","text":"ragionamento","lang":"fa","gloss":"استدلال، استنتاج","model":"gemini-3.6-flash","date":"2026-12-31","sig":"28de1339"}
+{"key":"67400afa610803b4","from":"it","text":"ragionamento","lang":"ar","gloss":"تفكير منطقي","before":"تعليل، تفكير منطقي","hands":["gemini-3.6-flash","groq/openai/gpt-oss-120b"],"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","sig":"c425ed1c"}

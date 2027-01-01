@@ -86338,3 +86338,4 @@
 {"key":"7183a95fed2ca4d5","sense":"en:Şırnak|name|7843ab16","pick":"wk_a1eb4d7e7d25","reason":"Candidate refers to the specific Turkish city.","model":"gemini-flash-lite-latest","date":"2026-12-31"}
 {"key":"3b2658fd1910d18e","sense":"en:Şırnak|name|c4d4a1fc","pick":null,"reason":"No candidate represents the province itself.","model":"gemini-flash-lite-latest","date":"2026-12-31"}
 {"key":"5b47e2399957451c","sense":"en:Żywiec|name|b941b389","pick":null,"reason":"None of the candidates refer to the beer brand.","model":"gemini-flash-lite-latest","date":"2026-12-31"}
+{"key":"c8bce3406cc5c224","sense":"en:thromboembolism|noun|06f768bb","pick":"wk_ab0666f4d76c","reason":"Thromboembolism is an embolism caused by a thrombus.","model":"gemini-flash-lite-latest","date":"2026-12-31","carried_from":"6b04001274fd0364"}

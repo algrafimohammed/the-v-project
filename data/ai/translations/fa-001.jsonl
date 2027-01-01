@@ -1133,3 +1133,18 @@
 {"key":"0f927880922ea0a0","from":"fa","text":"خرافه‌پسند","lang":"ar","gloss":"ميّال إلى الخرافات","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
 {"key":"0f927880922ea0a0","from":"fa","text":"خرافه‌پسند","lang":"en","gloss":"fond of superstitions","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
 {"key":"0f927880922ea0a0","from":"fa","text":"خرافه‌پسند","lang":"it","gloss":"incline alle superstizioni","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"eea257f3"}
+{"key":"c846eab3bba287ff","from":"fa","text":"انگشتری","lang":"ar","gloss":"خاتم","model":"gemini-flash-lite-latest","date":"2026-12-31","sig":"ea12e168"}
+{"key":"c846eab3bba287ff","from":"fa","text":"انگشتری","lang":"en","gloss":"ring-shaped","model":"gemini-flash-lite-latest","date":"2026-12-31","sig":"ea12e168"}
+{"key":"c846eab3bba287ff","from":"fa","text":"انگشتری","lang":"it","gloss":"con anello","model":"gemini-flash-lite-latest","date":"2026-12-31","sig":"ea12e168"}
+{"key":"ed6d25b77c1335e5","from":"fa","text":"مهر","lang":"ar","gloss":"مهر","model":"gemini-flash-lite-latest","date":"2026-12-31","sig":"ea12e168"}
+{"key":"ed6d25b77c1335e5","from":"fa","text":"مهر","lang":"en","gloss":"seal","model":"gemini-flash-lite-latest","date":"2026-12-31","sig":"ea12e168"}
+{"key":"ed6d25b77c1335e5","from":"fa","text":"مهر","lang":"it","gloss":"sigillo","model":"gemini-flash-lite-latest","date":"2026-12-31","sig":"ea12e168"}
+{"key":"0e0fd09f92d860a7","from":"fa","text":"آخرین","lang":"ar","gloss":"الأخير","model":"gemini-3.1-flash-lite","date":"2026-12-31","sig":"c59adcae"}
+{"key":"0e0fd09f92d860a7","from":"fa","text":"آخرین","lang":"en","gloss":"the last","model":"gemini-3.1-flash-lite","date":"2026-12-31","sig":"c59adcae"}
+{"key":"0e0fd09f92d860a7","from":"fa","text":"آخرین","lang":"it","gloss":"l'ultimo","model":"gemini-3.1-flash-lite","date":"2026-12-31","sig":"c59adcae"}
+{"key":"98d41cb51a3b96c6","from":"fa","text":"خاتم‌کاری","lang":"ar","gloss":"ترصيع","model":"gemini-3.1-flash-lite","date":"2026-12-31","sig":"c59adcae"}
+{"key":"98d41cb51a3b96c6","from":"fa","text":"خاتم‌کاری","lang":"en","gloss":"inlay","model":"gemini-3.1-flash-lite","date":"2026-12-31","sig":"c59adcae"}
+{"key":"98d41cb51a3b96c6","from":"fa","text":"خاتم‌کاری","lang":"it","gloss":"intarsio","model":"gemini-3.1-flash-lite","date":"2026-12-31","sig":"c59adcae"}
+{"key":"dc25e22f8771b930","from":"fa","text":"سنگی برای وزن کردن اشیاء","lang":"ar","gloss":"حجر لوزن الأشياء","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"699ce11d"}
+{"key":"dc25e22f8771b930","from":"fa","text":"سنگی برای وزن کردن اشیاء","lang":"en","gloss":"a stone for weighing objects","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"699ce11d"}
+{"key":"dc25e22f8771b930","from":"fa","text":"سنگی برای وزن کردن اشیاء","lang":"it","gloss":"una pietra per pesare gli oggetti","model":"gemini-4-hydrogen","date":"2026-12-31","sig":"699ce11d"}
