@@ -6423,3 +6423,4 @@
 {"key":"12988bbd76ade388","sense":"en:chapter|noun|61fdafd8","pick":"wk_17fd5cfcc1c8","side":"gemini","reason":"Matches the meaning of an administrative division.","model":"claude","date":"2027-01-01"}
 {"key":"3ffa264013d004ed","sense":"en:chap|noun|31aeed51","pick":"wk_cacac68e1e94","side":"gemini","reason":"Matches the meaning of a customer or buyer.","model":"claude","date":"2027-01-01"}
 {"key":"f374bebd3ff9677e","sense":"en:challenge|noun|41b34d34","pick":"wk_805978f77cf8","side":"own","reason":"a tackle for the ball","model":"claude","date":"2027-01-01"}
+{"key":"928ba20e2f0d3428","sense":"en:Franklin|name|ac129c96","pick":null,"side":"workers","reason":"an elite is not a medieval English landowner rank","model":"claude","date":"2027-01-01"}
