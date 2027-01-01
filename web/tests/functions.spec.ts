@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { CONTACT_EMAIL } from '../src/lib/contact';
 
 /** The screens beside Compare: one word in another language, words for a meaning, languages, words list. */
 
@@ -574,6 +575,16 @@ test('saved languages come first in lists and are the only ones offered for the 
 	const site = page.getByRole('list', { name: 'Site language' });
 	await expect(site.getByRole('link')).toHaveCount(2);
 	await expect(site.getByRole('link', { name: 'فارسی' })).toHaveCount(0);
+});
+
+test('the privacy page is linked from About and names the contact address', async ({ page }) => {
+	await page.goto('/en/about/');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('link', { name: 'Privacy', exact: true }).click();
+	await expect(page).toHaveURL(/\/en\/privacy\/$/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Reports and comments' })).toBeVisible();
+	await expect(page.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
 });
 
 test('the words list lives behind About and takes suggestions', async ({ page }) => {

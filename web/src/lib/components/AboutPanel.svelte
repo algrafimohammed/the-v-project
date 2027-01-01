@@ -2,6 +2,7 @@
 	import { siteBase } from '#lib/base.ts';
 	import { num, t, type Locale } from '#lib/i18n.ts';
 	import { CONTRIBUTE } from '#lib/i18n-contribute.ts';
+	import { PRIVACY } from '#lib/i18n-privacy.ts';
 	import { NAME_AR, NAME_LATIN } from '#lib/name.ts';
 	import { CONTACT_EMAIL } from '#lib/contact.ts';
 	import type { Manifest } from '#lib/types.ts';
@@ -97,7 +98,8 @@
 		{ href: 'contribute/', name: CONTRIBUTE[locale].link, text: CONTRIBUTE[locale].linkText },
 		{ href: 'words/', name: m.wordsListLink, text: m.wordsListText },
 		{ href: 'etymology/', name: m.explainTitle, text: '' },
-		{ href: 'credits/', name: m.creditsLink, text: '' }
+		{ href: 'credits/', name: m.creditsLink, text: '' },
+		{ href: 'privacy/', name: PRIVACY[locale].link, text: '' }
 	]);
 </script>
 

@@ -16,6 +16,7 @@ const pages = (l: string) => [
 	{ name: 'word', path: `/${l}/word/ar/${encodeURIComponent('عين')}/` },
 	{ name: 'about', path: `/${l}/about/` },
 	{ name: 'credits', path: `/${l}/credits/` },
+	{ name: 'privacy', path: `/${l}/privacy/` },
 	{ name: 'etymology labels', path: `/${l}/etymology/` },
 	{ name: 'canvas with an etymology', path: `/${l}/canvas/?ety=en%3Asugar` }
 ];
