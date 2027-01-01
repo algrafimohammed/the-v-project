@@ -1,0 +1,68 @@
+# Deletes each report one year after it arrives, as the privacy page promises. Reports are the issues
+# that the site's small program (web/src/worker/index.ts) opens in the private list of reports.
+#
+# It needs a secret in this repository, REPORTS_CLEANUP_KEY: a fine-grained token for that private list
+# only, with Issues and Administration set to "Read and write" (GitHub lets only an admin delete an
+# issue). Until the secret is there, the job does nothing.
+#
+# It reads only each issue's number, its date and whether its text starts the way a report does, so a
+# stranger's words can't steer it. The count list of discarded complaints is not a report and stays.
+name: Delete reports after a year
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list what would be deleted
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: reports-cleanup
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Delete reports older than 365 days
+        env:
+          GH_TOKEN: ${{ secrets.REPORTS_CLEANUP_KEY }}
+          REPO: algrafimohammed/the-v-reports
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "No REPORTS_CLEANUP_KEY yet, so nothing is deleted."
+            exit 0
+          fi
+          cutoff="$(date -u -d '365 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          echo "Deleting reports that arrived before ${cutoff}."
+          page=1
+          : > old.tsv
+          while :; do
+            got="$(gh api "repos/${REPO}/issues?state=all&sort=created&direction=asc&per_page=100&page=${page}")"
+            echo "${got}" | jq -r --arg cutoff "${cutoff}" '.[]
+              | select(.pull_request == null)
+              | select(.created_at < $cutoff)
+              | select((.body // "") | startswith("A visitor wrote this in the app"))
+              | [.number, .node_id, .created_at] | @tsv' >> old.tsv
+            [ "$(echo "${got}" | jq 'length')" -lt 100 ] && break
+            page=$((page + 1))
+          done
+          count=0
+          while IFS=$'\t' read -r number id created; do
+            if [ "${DRY_RUN}" = "true" ]; then
+              echo "Would delete #${number}, which arrived ${created}."
+            else
+              gh api graphql -f query='mutation($id: ID!) { deleteIssue(input: { issueId: $id }) { clientMutationId } }' -f id="${id}" > /dev/null
+              echo "Deleted #${number}, which arrived ${created}."
+            fi
+            count=$((count + 1))
+          done < old.tsv
+          echo "${count} report(s) past one year."

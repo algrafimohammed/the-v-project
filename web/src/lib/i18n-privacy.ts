@@ -57,8 +57,8 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'device',
 				title: 'What stays on your device',
 				body: [
-					'The app keeps these in your browser’s own storage on this device: your settings (theme, look, interface language and menu), the diagrams, canvases and notes you save, the dictionaries you download, word files kept so the app works offline, and any fonts you add from your own files.',
-					'None of this is sent to us or to anyone else. To delete it, clear this site’s data in your browser’s settings. That also deletes what you saved, so keep a copy of anything you need first.'
+					'The app keeps these in your browser’s own storage on this device: your settings (such as theme, look, interface language, menu, card size and the language of voice search), the canvases you save with their circles, notes, shapes and etymology trees, pronunciations you write for words, words you suggest on the words page, a report you have started but not sent, how long you have used the app (so that help hints come at the right time), the dictionaries you download, word files kept so the app works offline, and any fonts you add from your own files.',
+					'None of this is sent to us or to anyone else, except a report once you press Send. To delete it, clear this site’s data in your browser’s settings. That also deletes what you saved, so keep a copy of anything you need first.'
 				]
 			},
 			{
@@ -75,14 +75,14 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				title: 'Microphone and reading aloud',
 				body: [
 					'Search by voice and reading aloud use your browser’s own speech features. The microphone is used only after you press the microphone button, and your browser asks your permission first.',
-					'Depending on your browser, the sound or the text may go to the company that makes it to be turned into text or speech: for example Google in Chrome, Microsoft in Edge or Apple in Safari. In Brave, speech recognition runs on your device, once you turn it on. In Firefox, speaking doesn’t work in the app yet. The app itself never receives, keeps or sends any recording.'
+					'Depending on your browser, the sound or the text may go to the company that makes it to be turned into text or speech: for example Google in Chrome, Microsoft in Edge or Apple in Safari. On a computer, Brave listens on your device, in English only, once you turn this on in its settings. In Firefox, voice search doesn’t work in the app yet. The app itself never receives, keeps or sends any recording.'
 				]
 			},
 			{
 				id: 'links',
 				title: 'Links to other sites',
 				body: [
-					'Some cards link to other sites, such as Wiktionary, Forvo and the dictionaries the data comes from. They open only when you choose them, and those sites have their own privacy policies. The app does not tell them which page you came from.'
+					'Some cards link to other sites, such as Wiktionary, Wikidata, Forvo, Tatoeba (for example sentences) and the dictionaries the data comes from. They open in a new tab, only when you choose them, and those sites have their own privacy policies. The app does not tell them which page you came from.'
 				]
 			},
 			{
@@ -97,9 +97,9 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'reports',
 				title: 'Reports and comments',
 				body: [
-					'The settings have a box for reporting a problem or sending a comment. It sends something only when you press Send: what you wrote, and the details the box shows under it, which are the page you were on, the words on the screen, your browser and the app’s version. It sends no name, email address or IP address.',
-					'Reports go through this site’s own small program on Cloudflare, which keeps and logs nothing, to a private list on GitHub, a Microsoft company with servers in the United States. The app’s maker reads them there with the help of an AI assistant, Claude, made by Anthropic in the United States. Please don’t write personal details in a report.',
-					'To have a report deleted, write to us at the address below and quote its words, because a report carries nothing that says who sent it.'
+					'The settings have a box for reporting a problem or sending a comment. It sends something only when you press Send: what you wrote, and the details the box shows under it, which are the page you were on, the words on the screen, your browser and kind of device (such as “Chrome 143, Windows”) and the app’s version. It sends no name, email address or IP address.',
+					'Reports go through this site’s own small program on Cloudflare, which keeps and logs nothing, to a private list on GitHub, a Microsoft company with servers in the United States. The app’s maker reads them there with the help of an AI assistant, Claude, made by Anthropic in the United States. Please don’t write personal details in a report. Each report is deleted one year after it arrives.',
+					'To have a report deleted sooner, write to us at the address below and quote its words, because a report carries nothing that says who sent it.'
 				]
 			},
 			{
@@ -147,8 +147,8 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'device',
 				title: 'ما يبقى على جهازك',
 				body: [
-					'يحفظ التطبيق في مساحة التخزين الخاصة بمتصفحك على هذا الجهاز: إعداداتك (السمة والمظهر ولغة الواجهة والقائمة)، والمخططات واللوحات والملاحظات التي تحفظها، والمعاجم التي تنزّلها، وملفات الكلمات المحفوظة ليعمل التطبيق دون اتصال، وأي خطوط تضيفها من ملفاتك.',
-					'لا يُرسل شيء من ذلك إلينا ولا إلى غيرنا. ولحذفه امسح بيانات هذا الموقع من إعدادات متصفحك. سيحذف ذلك ما حفظته أيضًا، فاحتفظ بنسخة مما تحتاجه قبل ذلك.'
+					'يحفظ التطبيق في مساحة التخزين الخاصة بمتصفحك على هذا الجهاز: إعداداتك (مثل السمة والمظهر ولغة الواجهة والقائمة وحجم البطاقات ولغة البحث بالصوت)، واللوحات التي تحفظها بما فيها من دوائر وملاحظات وأشكال وأشجار تأصيل، والنطق الذي تكتبه للكلمات، والكلمات التي تقترحها في صفحة الكلمات، والبلاغ الذي بدأت كتابته ولم ترسله، والمدة التي استعملت فيها التطبيق (لتظهر تلميحات المساعدة في وقتها)، والمعاجم التي تنزّلها، وملفات الكلمات المحفوظة ليعمل التطبيق دون اتصال، وأي خطوط تضيفها من ملفاتك.',
+					'لا يُرسل شيء من ذلك إلينا ولا إلى غيرنا، إلا البلاغ حين تضغط «إرسال». ولحذفه امسح بيانات هذا الموقع من إعدادات متصفحك. سيحذف ذلك ما حفظته أيضًا، فاحتفظ بنسخة مما تحتاجه قبل ذلك.'
 				]
 			},
 			{
@@ -165,14 +165,14 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				title: 'الميكروفون والقراءة بصوت مسموع',
 				body: [
 					'يستخدم البحث بالصوت والقراءة بصوت مسموع ميزات الكلام في متصفحك نفسه. ولا يُستخدم الميكروفون إلا بعد أن تضغط زر الميكروفون، ويطلب متصفحك إذنك أولًا.',
-					'بحسب متصفحك، قد يُرسل الصوت أو النص إلى الشركة المطوِّرة للمتصفح لتحويله إلى نص أو كلام: مثل Google في Chrome، وMicrosoft في Edge، وApple في Safari. أما في Brave فيعمل التعرّف على الكلام على جهازك بعد أن تفعّله، وفي Firefox لا يعمل الكلام في التطبيق بعد. والتطبيق نفسه لا يتلقى أي تسجيل ولا يحفظه ولا يرسله.'
+					'بحسب متصفحك، قد يُرسل الصوت أو النص إلى الشركة المطوِّرة للمتصفح لتحويله إلى نص أو كلام: مثل Google في Chrome، وMicrosoft في Edge، وApple في Safari. أما Brave على الحاسوب فيتعرّف على الكلام على جهازك، وبالإنجليزية وحدها، بعد أن تفعّل ذلك في إعداداته. وفي Firefox لا يعمل البحث بالصوت في التطبيق بعد. والتطبيق نفسه لا يتلقى أي تسجيل ولا يحفظه ولا يرسله.'
 				]
 			},
 			{
 				id: 'links',
 				title: 'الروابط إلى مواقع أخرى',
 				body: [
-					'تحتوي بعض البطاقات على روابط إلى مواقع أخرى، مثل ويكاموس (Wiktionary) وForvo والمعاجم التي أُخذت منها البيانات. لا تُفتح إلا حين تختارها، ولتلك المواقع سياسات خصوصية خاصة بها. ولا يخبرها التطبيق بالصفحة التي جئت منها.'
+					'تحتوي بعض البطاقات على روابط إلى مواقع أخرى، مثل ويكاموس (Wiktionary) وويكي بيانات (Wikidata) وForvo وTatoeba (لأمثلة الجمل) والمعاجم التي أُخذت منها البيانات. تُفتح في علامة تبويب جديدة، ولا تُفتح إلا حين تختارها، ولتلك المواقع سياسات خصوصية خاصة بها. ولا يخبرها التطبيق بالصفحة التي جئت منها.'
 				]
 			},
 			{
@@ -187,9 +187,9 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'reports',
 				title: 'البلاغات والتعليقات',
 				body: [
-					'في الإعدادات مربع للإبلاغ عن مشكلة أو إرسال تعليق. لا يرسل شيئًا إلا حين تضغط «إرسال»، فيرسل ما كتبته مع التفاصيل التي يعرضها تحته: الصفحة التي كنت فيها، والكلمات الظاهرة على الشاشة، ومتصفحك، وإصدار التطبيق. ولا يرسل اسمًا ولا بريدًا إلكترونيًا ولا عنوان IP.',
-					'تمرّ البلاغات عبر برنامج صغير خاص بهذا الموقع على Cloudflare، لا يحفظ شيئًا ولا يسجّله، إلى قائمة خاصة على GitHub، وهي شركة تابعة لـ Microsoft وخوادمها في الولايات المتحدة. يقرؤها هناك صاحب التطبيق بمساعدة مساعد ذكاء اصطناعي هو Claude من شركة Anthropic في الولايات المتحدة. فنرجو ألا تكتب في البلاغ بيانات شخصية.',
-					'لحذف بلاغ أرسلته، راسلنا على العنوان أدناه واذكر نصه، لأن البلاغ لا يحمل ما يدل على مرسله.'
+					'في الإعدادات مربع للإبلاغ عن مشكلة أو إرسال تعليق. لا يرسل شيئًا إلا حين تضغط «إرسال»، فيرسل ما كتبته مع التفاصيل التي يعرضها تحته: الصفحة التي كنت فيها، والكلمات الظاهرة على الشاشة، ومتصفحك ونوع جهازك (مثل «Chrome 143, Windows»)، وإصدار التطبيق. ولا يرسل اسمًا ولا بريدًا إلكترونيًا ولا عنوان IP.',
+					'تمرّ البلاغات عبر برنامج صغير خاص بهذا الموقع على Cloudflare، لا يحفظ شيئًا ولا يسجّله، إلى قائمة خاصة على GitHub، وهي شركة تابعة لـ Microsoft وخوادمها في الولايات المتحدة. يقرؤها هناك صاحب التطبيق بمساعدة مساعد ذكاء اصطناعي هو Claude من شركة Anthropic في الولايات المتحدة. فنرجو ألا تكتب في البلاغ بيانات شخصية. ويُحذف كل بلاغ بعد سنة من وصوله.',
+					'لحذف بلاغ أرسلته قبل ذلك، راسلنا على العنوان أدناه واذكر نصه، لأن البلاغ لا يحمل ما يدل على مرسله.'
 				]
 			},
 			{
@@ -237,8 +237,8 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'device',
 				title: 'آنچه روی دستگاه شما می‌ماند',
 				body: [
-					'برنامه این‌ها را در فضای ذخیره‌سازی خود مرورگرتان روی همین دستگاه نگه می‌دارد: تنظیمات شما (پوسته، ظاهر، زبان رابط و منو)، نمودارها، بوم‌ها و یادداشت‌هایی که ذخیره می‌کنید، واژه‌نامه‌هایی که دانلود می‌کنید، فایل‌های واژه‌ای که برای کار بدون اینترنت نگه داشته می‌شوند، و هر قلمی که از فایل‌های خودتان اضافه کنید.',
-					'هیچ‌کدام از این‌ها برای ما یا هیچ کس دیگری فرستاده نمی‌شود. برای پاک کردنشان، داده‌های این سایت را از تنظیمات مرورگرتان پاک کنید. این کار آنچه را ذخیره کرده‌اید هم پاک می‌کند، پس پیش از آن از هر چه لازم دارید نسخه‌ای نگه دارید.'
+					'برنامه این‌ها را در فضای ذخیره‌سازی خود مرورگرتان روی همین دستگاه نگه می‌دارد: تنظیمات شما (مانند پوسته، ظاهر، زبان رابط، منو، اندازهٔ کارت‌ها و زبان جست‌وجوی صوتی)، بوم‌هایی که ذخیره می‌کنید با دایره‌ها، یادداشت‌ها، شکل‌ها و درخت‌های ریشه‌شناسی‌شان، تلفظ‌هایی که برای واژه‌ها می‌نویسید، واژه‌هایی که در صفحهٔ واژه‌ها پیشنهاد می‌کنید، گزارشی که شروع کرده‌اید و هنوز نفرستاده‌اید، مدتی که از برنامه استفاده کرده‌اید (تا راهنماها به‌موقع بیایند)، واژه‌نامه‌هایی که دانلود می‌کنید، فایل‌های واژه‌ای که برای کار بدون اینترنت نگه داشته می‌شوند، و هر قلمی که از فایل‌های خودتان اضافه کنید.',
+					'هیچ‌کدام از این‌ها برای ما یا هیچ کس دیگری فرستاده نمی‌شود، جز گزارشی که پس از زدن دکمهٔ «ارسال» فرستاده می‌شود. برای پاک کردنشان، داده‌های این سایت را از تنظیمات مرورگرتان پاک کنید. این کار آنچه را ذخیره کرده‌اید هم پاک می‌کند، پس پیش از آن از هر چه لازم دارید نسخه‌ای نگه دارید.'
 				]
 			},
 			{
@@ -255,14 +255,14 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				title: 'میکروفون و خواندن با صدای بلند',
 				body: [
 					'جست‌وجوی صوتی و خواندن با صدای بلند از امکانات گفتار خود مرورگر شما استفاده می‌کنند. میکروفون فقط پس از آنکه دکمهٔ میکروفون را بزنید به کار می‌رود و مرورگرتان پیش از آن از شما اجازه می‌گیرد.',
-					'بسته به مرورگرتان، صدا یا متن ممکن است برای تبدیل به نوشته یا گفتار به شرکت سازندهٔ مرورگر فرستاده شود: برای نمونه Google در Chrome، Microsoft در Edge یا Apple در Safari. در Brave تشخیص گفتار پس از روشن کردنش روی دستگاه خودتان اجرا می‌شود. در Firefox گفتار هنوز در برنامه کار نمی‌کند. خود برنامه هیچ صدای ضبط‌شده‌ای را دریافت، نگهداری یا ارسال نمی‌کند.'
+					'بسته به مرورگرتان، صدا یا متن ممکن است برای تبدیل به نوشته یا گفتار به شرکت سازندهٔ مرورگر فرستاده شود: برای نمونه Google در Chrome، Microsoft در Edge یا Apple در Safari. Brave روی رایانه، پس از آنکه این کار را در تنظیماتش روشن کنید، گفتار را روی دستگاه خودتان و فقط به انگلیسی تشخیص می‌دهد. در Firefox جست‌وجوی صوتی هنوز در برنامه کار نمی‌کند. خود برنامه هیچ صدای ضبط‌شده‌ای را دریافت، نگهداری یا ارسال نمی‌کند.'
 				]
 			},
 			{
 				id: 'links',
 				title: 'پیوند به سایت‌های دیگر',
 				body: [
-					'برخی کارت‌ها به سایت‌های دیگری پیوند دارند، مانند ویکی‌واژه (Wiktionary)، Forvo و واژه‌نامه‌هایی که داده‌ها از آن‌ها آمده است. این پیوندها فقط وقتی باز می‌شوند که خودتان انتخابشان کنید و آن سایت‌ها سیاست حریم خصوصی خودشان را دارند. برنامه به آن‌ها نمی‌گوید از کدام صفحه آمده‌اید.'
+					'برخی کارت‌ها به سایت‌های دیگری پیوند دارند، مانند ویکی‌واژه (Wiktionary)، ویکی‌داده (Wikidata)، Forvo، Tatoeba (برای جمله‌های نمونه) و واژه‌نامه‌هایی که داده‌ها از آن‌ها آمده است. این پیوندها در زبانهٔ تازه و فقط وقتی باز می‌شوند که خودتان انتخابشان کنید و آن سایت‌ها سیاست حریم خصوصی خودشان را دارند. برنامه به آن‌ها نمی‌گوید از کدام صفحه آمده‌اید.'
 				]
 			},
 			{
@@ -277,9 +277,9 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'reports',
 				title: 'گزارش‌ها و نظرها',
 				body: [
-					'در تنظیمات کادری برای گزارش یک مشکل یا فرستادن نظر هست. این کادر فقط وقتی دکمهٔ «ارسال» را بزنید چیزی می‌فرستد: آنچه نوشته‌اید و جزئیاتی که زیر آن نشان می‌دهد، یعنی صفحه‌ای که در آن بودید، واژه‌های روی صفحه، مرورگرتان و نسخهٔ برنامه. هیچ نام، نشانی ایمیل یا نشانی IP فرستاده نمی‌شود.',
-					'گزارش‌ها از راه برنامهٔ کوچک خود این سایت روی Cloudflare، که چیزی نگه نمی‌دارد و ثبت نمی‌کند، به فهرستی خصوصی در GitHub می‌رسند؛ GitHub شرکتی از Microsoft با سرورهایی در ایالات متحده است. سازندهٔ برنامه آن‌ها را آنجا با کمک یک دستیار هوش مصنوعی به نام Claude، ساخت شرکت Anthropic در ایالات متحده، می‌خواند. لطفاً در گزارش اطلاعات شخصی ننویسید.',
-					'برای پاک شدن گزارشی که فرستاده‌اید، به نشانی زیر نامه بنویسید و متن آن را بیاورید، چون گزارش چیزی دربارهٔ فرستنده‌اش ندارد.'
+					'در تنظیمات کادری برای گزارش یک مشکل یا فرستادن نظر هست. این کادر فقط وقتی دکمهٔ «ارسال» را بزنید چیزی می‌فرستد: آنچه نوشته‌اید و جزئیاتی که زیر آن نشان می‌دهد، یعنی صفحه‌ای که در آن بودید، واژه‌های روی صفحه، مرورگر و نوع دستگاهتان (مانند «Chrome 143, Windows») و نسخهٔ برنامه. هیچ نام، نشانی ایمیل یا نشانی IP فرستاده نمی‌شود.',
+					'گزارش‌ها از راه برنامهٔ کوچک خود این سایت روی Cloudflare، که چیزی نگه نمی‌دارد و ثبت نمی‌کند، به فهرستی خصوصی در GitHub می‌رسند؛ GitHub شرکتی از Microsoft با سرورهایی در ایالات متحده است. سازندهٔ برنامه آن‌ها را آنجا با کمک یک دستیار هوش مصنوعی به نام Claude، ساخت شرکت Anthropic در ایالات متحده، می‌خواند. لطفاً در گزارش اطلاعات شخصی ننویسید. هر گزارش یک سال پس از رسیدنش پاک می‌شود.',
+					'برای پاک شدن زودتر گزارشی که فرستاده‌اید، به نشانی زیر نامه بنویسید و متن آن را بیاورید، چون گزارش چیزی دربارهٔ فرستنده‌اش ندارد.'
 				]
 			},
 			{
@@ -327,8 +327,8 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'device',
 				title: 'Cosa resta sul tuo dispositivo',
 				body: [
-					'L’app conserva nella memoria del tuo browser, su questo dispositivo: le tue impostazioni (tema, aspetto, lingua dell’interfaccia e menu), i diagrammi, le lavagne e le note che salvi, i dizionari che scarichi, i file delle parole conservati perché l’app funzioni offline e i caratteri che aggiungi dai tuoi file.',
-					'Nulla di tutto ciò viene inviato a noi o ad altri. Per eliminarlo, cancella i dati di questo sito dalle impostazioni del browser. In questo modo elimini anche ciò che hai salvato, quindi prima conserva una copia di ciò che ti serve.'
+					'L’app conserva nella memoria del tuo browser, su questo dispositivo: le tue impostazioni (come tema, aspetto, lingua dell’interfaccia, menu, dimensione delle schede e lingua della ricerca vocale), le lavagne che salvi con i loro cerchi, note, forme e alberi etimologici, le pronunce che scrivi per le parole, le parole che suggerisci nella pagina delle parole, una segnalazione iniziata ma non inviata, per quanto tempo hai usato l’app (perché i suggerimenti di aiuto arrivino al momento giusto), i dizionari che scarichi, i file delle parole conservati perché l’app funzioni offline e i caratteri che aggiungi dai tuoi file.',
+					'Nulla di tutto ciò viene inviato a noi o ad altri, tranne una segnalazione quando premi Invia. Per eliminarlo, cancella i dati di questo sito dalle impostazioni del browser. In questo modo elimini anche ciò che hai salvato, quindi prima conserva una copia di ciò che ti serve.'
 				]
 			},
 			{
@@ -345,14 +345,14 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				title: 'Microfono e lettura ad alta voce',
 				body: [
 					'La ricerca vocale e la lettura ad alta voce usano le funzioni vocali del tuo browser. Il microfono si usa solo dopo che premi il pulsante del microfono, e il browser ti chiede prima il permesso.',
-					'A seconda del browser, l’audio o il testo possono essere inviati all’azienda che lo produce per trasformarli in testo o in voce: per esempio Google in Chrome, Microsoft in Edge o Apple in Safari. In Brave il riconoscimento vocale funziona sul tuo dispositivo, dopo che lo attivi. In Firefox la voce non funziona ancora nell’app. L’app stessa non riceve, non conserva e non invia alcuna registrazione.'
+					'A seconda del browser, l’audio o il testo possono essere inviati all’azienda che lo produce per trasformarli in testo o in voce: per esempio Google in Chrome, Microsoft in Edge o Apple in Safari. Sul computer, Brave riconosce la voce sul tuo dispositivo, solo in inglese, dopo che lo attivi nelle sue impostazioni. In Firefox la ricerca vocale non funziona ancora nell’app. L’app stessa non riceve, non conserva e non invia alcuna registrazione.'
 				]
 			},
 			{
 				id: 'links',
 				title: 'Link ad altri siti',
 				body: [
-					'Alcune schede rimandano ad altri siti, come Wiktionary, Forvo e i dizionari da cui provengono i dati. Si aprono solo quando li scegli, e quei siti hanno le proprie informative sulla privacy. L’app non comunica loro da quale pagina arrivi.'
+					'Alcune schede rimandano ad altri siti, come Wiktionary, Wikidata, Forvo, Tatoeba (per le frasi di esempio) e i dizionari da cui provengono i dati. Si aprono in una nuova scheda, solo quando li scegli, e quei siti hanno le proprie informative sulla privacy. L’app non comunica loro da quale pagina arrivi.'
 				]
 			},
 			{
@@ -367,9 +367,9 @@ export const PRIVACY: Record<Locale, Privacy> = {
 				id: 'reports',
 				title: 'Segnalazioni e commenti',
 				body: [
-					'Nelle impostazioni c’è un riquadro per segnalare un problema o inviare un commento. Invia qualcosa solo quando premi Invia: ciò che hai scritto e i dettagli che il riquadro mostra sotto, cioè la pagina in cui eri, le parole sullo schermo, il tuo browser e la versione dell’app. Non invia nomi, indirizzi email né indirizzi IP.',
-					'Le segnalazioni passano da un piccolo programma di questo sito su Cloudflare, che non conserva né registra nulla, e arrivano in un elenco privato su GitHub, un’azienda di Microsoft con server negli Stati Uniti. Lì le legge chi ha creato l’app, con l’aiuto di un assistente di IA, Claude, di Anthropic, negli Stati Uniti. Per favore non scrivere dati personali in una segnalazione.',
-					'Per far cancellare una segnalazione, scrivici all’indirizzo qui sotto citandone il testo, perché una segnalazione non contiene nulla che dica chi l’ha inviata.'
+					'Nelle impostazioni c’è un riquadro per segnalare un problema o inviare un commento. Invia qualcosa solo quando premi Invia: ciò che hai scritto e i dettagli che il riquadro mostra sotto, cioè la pagina in cui eri, le parole sullo schermo, il tuo browser e il tipo di dispositivo (per esempio «Chrome 143, Windows») e la versione dell’app. Non invia nomi, indirizzi email né indirizzi IP.',
+					'Le segnalazioni passano da un piccolo programma di questo sito su Cloudflare, che non conserva né registra nulla, e arrivano in un elenco privato su GitHub, un’azienda di Microsoft con server negli Stati Uniti. Lì le legge chi ha creato l’app, con l’aiuto di un assistente di IA, Claude, di Anthropic, negli Stati Uniti. Per favore non scrivere dati personali in una segnalazione. Ogni segnalazione viene cancellata un anno dopo il suo arrivo.',
+					'Per far cancellare prima una segnalazione, scrivici all’indirizzo qui sotto citandone il testo, perché una segnalazione non contiene nulla che dica chi l’ha inviata.'
 				]
 			},
 			{
