@@ -26,7 +26,10 @@
 		['white', 'Always white'],
 		['black', 'Always black']
 	] as const;
-	const nameOf = (v: IdeaPick) => `${v.slice(1)} ${IDEAS[v].name}`;
+	const nameOf = (v: IdeaPick) => `${v[0] === 'K' ? 'Sack ' : ''}${v.slice(1)} ${IDEAS[v].name}`;
+	const SACKS = IDEA_PICKS.filter((v) => v[0] === 'K');
+	const DRAWN = IDEA_PICKS.filter((v) => v[0] === 'N' && Number(v.slice(1)) > 9);
+	const SHAPES = IDEA_PICKS.filter((v) => v[0] === 'N' && Number(v.slice(1)) < 10);
 	let open = $state(false);
 	let hidden = $state(false);
 	const base = siteBase();
@@ -50,19 +53,25 @@
 	}
 </script>
 
+{#snippet squares(picks: IdeaPick[])}
+	{#each ['dark', 'light'] as const as ground (ground)}
+		<div class="grid ideas">
+			{#each picks as v (v)}
+				<span><button type="button" class={ground} class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="{nameOf(v)} on {ground}" onclick={() => logoTrial.set(v)}><Logo pick={v} {ground} /></button>{nameOf(v)}</span>
+			{/each}
+		</div>
+	{/each}
+{/snippet}
+
 <div class="trial" class:hidden dir="ltr" lang="en">
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>Small icon: nine new ideas</b>
+			<b>Small icon: sacks</b>
 			<small>Press a square to see it in the app.</small>
-			{#each ['dark', 'light'] as const as ground (ground)}
-				<div class="grid ideas">
-					{#each IDEA_PICKS as v (v)}
-						<span><button type="button" class={ground} class:chosen={logoTrial.icon === v} aria-pressed={logoTrial.icon === v} aria-label="{nameOf(v)} on {ground}" onclick={() => logoTrial.set(v)}><Logo pick={v} {ground} /></button>{nameOf(v)}</span>
-					{/each}
-				</div>
-			{/each}
+			{@render squares(SACKS)}
+			<b>Small icon: drawn by hand</b>
+			{@render squares(DRAWN)}
 			<small>Now: {logoTrial.icon === '0' ? 'today’s two circles' : isSolid(logoTrial.icon) ? solidName(logoTrial.icon) : isIdea(logoTrial.icon) ? nameOf(logoTrial.icon) : logoTrial.icon}</small>
 			<div class="places">
 				{#each ['dark', 'light'] as const as ground (ground)}
@@ -72,6 +81,8 @@
 				<span class="link dark"><i><Logo ground="dark" /></i><em><Wordmark script="ar" size="1.7rem" small look="standard" /><Wordmark script="la" size="1.7rem" small look="standard" /></em></span>
 			</div>
 			<small>The browser’s tab, phone icons and the picture of a shared link</small>
+			<b>Earlier: nine ideas in simple shapes</b>
+			{@render squares(SHAPES)}
 			<b>Earlier: the six circles in the deep colors</b>
 			{#each ['dark', 'light'] as const as ground (ground)}
 				<div class="grid solids">
@@ -287,7 +298,7 @@
 		align-items: start;
 	}
 	.ideas {
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 	}
 	.ideas button,
 	.solids button {
