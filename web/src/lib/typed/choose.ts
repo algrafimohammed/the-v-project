@@ -11,6 +11,7 @@ import { asOrders, ending, parts } from './sentence.ts';
 const SIGN = /^[^\p{L}\p{N}_]+$/u;
 /** The most orders one sentence shows, and the most that are read again. */
 const MOST = 12;
+const FEW = 2;
 const TRIES = 30;
 
 /** The sentence's own tree, for its words in another order. None when the words can't be told apart any more. */
@@ -91,6 +92,8 @@ export function choose(text: string, l: Lang, T: Read[], r: Reader, know: Knowle
 		out.push([s, s >= scorer.common || o.name === 'time first' ? { ...rest, usual: 1 } : rest]);
 	}
 	out.sort((a, b) => b[0] - a[0]);
-	const top = out.slice(0, MOST);
+	// Where the reader doubts a part or a word, one wrong reading would fill the list: only the two surest stay.
+	const doubt = p.pieces.some((x) => x.sure < 0.6) || T.some((w) => w.sure < 0.5 && w.pos !== 'PUNCT');
+	const top = out.slice(0, doubt ? FEW : MOST);
 	return { words, end, orders: [own, ...top.map((x) => x[1])], scores: [0, ...top.map((x) => x[0])] };
 }

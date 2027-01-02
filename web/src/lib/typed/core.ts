@@ -635,6 +635,9 @@ function allowed(q: number[], s: Seen): boolean {
 			if (i < h && x.k === 'P' && (s.inside || (/^(from|of|with|for|to)$/.test(w) && V >= 0 && words(P[q[V]], T)[0].toLowerCase() === 'there'))) return false;
 			if (i < h && x.about === 'other' && !((x.k === 'P' && (O >= 0 || (V >= 0 && words(P[q[V]], T)[0].toLowerCase() === 'there'))) || /^(because|due|despite|without|thanks|instead|according|like|unlike)$/.test(w) || (x.k === 'T' && /ly$/.test(w)))) return false;
 			if (i < h && x.about === 'place' && V >= 0 && O < 0 && words(P[q[V]], T)[0].toLowerCase() !== 'there' && NEEDS_PLACE.has(words(P[q[V]], T).at(-1)!.toLowerCase())) return false;
+			// "Has completely recovered", "didn't explicitly answer": how far or how, not about the whole sentence.
+			if (x.at.length === 1 && i < q[i] && i < h + 1 && DEGREE.test(w)) return false;
+			if (x.at.length === 1 && x.loose && i < h && V >= 0 && words(P[q[V]], T).some((y) => /^not$|n['’]t$/i.test(y))) return false;
 			// "He has never …", not "he studies never"; "always" can also close.
 			if (x.at.length === 1 && q[i - 1] !== q[i] - 1 && /^(always|never|ever|just|hardly|barely|scarcely|rarely|seldom|almost)$/.test(w) && !(i === h - 1 && N < 0) && !(w === 'always' && (i === q.length - 1 || (B >= 0 && i === B + 1)))) return false;
 			const other = (y?: Piece) => y?.k === 'P' && y.about === 'other';
@@ -651,12 +654,15 @@ function allowed(q: number[], s: Seen): boolean {
 		const h = K >= 0 ? K : V;
 		// "لدي حلم": what someone has follows, and "كان" stands right before it.
 		if (H >= 0 && HAS.test(main)) {
-			if (S >= 0 && S < H && !definite(T, sub!.at)) return false;
+			if (S >= 0 && S < H && (!definite(T, sub!.at) || /^(ما|من|شيء)$/.test(words(sub!, T)[0]))) return false;
 			if (K >= 0 && K !== H - 1) return false;
 		}
 		// "هناك القليل من …": what there is follows.
 		if (H >= 0 && S >= 0 && S < H && main === 'هناك') return false;
 		if (H >= 0 && S > H && /^(هو|هي|هم|هما|هن)$/.test(words(P[q[H]], T)[0])) return false;
+		// "لم يكن لدى سامي ملابس": whose it is stands beside the verb, and what it is follows.
+		const whose = q.findIndex((i) => 'PT'.includes(P[i].k) && /^(لدى|عند)$/.test(bare(words(P[i], T)[0])));
+		if (whose >= 0 && sub && !definite(T, sub.at) && (S < whose || (h >= 0 && whose !== h + 1 && whose !== h - 1))) return false;
 		// "إنه …", "إنها …": only a time goes before.
 		const eh = q.findIndex((i) => /^(و|ف)?إن(ه|ها|هم|هما|ني|نا|ك|كم|ي)$/.test(words(P[i], T)[0]));
 		if (eh > 0 && q.slice(0, eh).some((i, n) => i !== n && P[i].about !== 'time')) return false;
@@ -746,6 +752,7 @@ function allowed(q: number[], s: Seen): boolean {
 	}
 	return true;
 }
+const DEGREE = /^(completely|totally|fully|absolutely|entirely|utterly|thoroughly|partly|partially|largely|mostly|explicitly|deeply|badly|highly|extremely|strongly|greatly|severely|closely|directly|properly|correctly|well)$/;
 const LINKS = /^(look|seem|feel|sound|smell|taste|stay|become|get)(s|ed|es)?$|^(felt|stayed|became|got|getting|looking|feeling)$/i;
 const FIXED = /^(in (pratica|atto|moto|giro|scena|considerazione|discussione|dubbio|ordine|vendita|mente|piedi)|per (scontato|scontata|buono|buona|caso)|a (termine|posto|punto|fuoco|memoria)|al corrente|alla luce)\b/i;
 const STANDS = set('stands stood sits sat lies lay hangs hung lives lived comes came appears appeared');
