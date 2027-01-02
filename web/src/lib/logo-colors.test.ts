@@ -71,14 +71,12 @@ describe('the logo’s colours', () => {
 		for (const l of LOGO_STANDARD) expect([IN_FILE.dark[l], IN_FILE.light[l]]).toEqual([DARK[`l-${l}`], LIGHT[`l-${l}`]]);
 		expect([IN_FILE.dark.text, IN_FILE.light.text]).toEqual([DARK.text, LIGHT.text]);
 	});
-	it('never repeat in a name, and the standard logo’s fifth is far from the four', () => {
+	it('never repeat in a name', () => {
 		for (const [script, order] of Object.entries(CIRCLE_ORDER)) {
 			expect(order).toHaveLength(WORDMARK.large[script as Script].circles.length);
 			expect(new Set(order).size).toBe(order.length);
 		}
 		expect(new Set(LOGO_STANDARD).size).toBe(LOGO_STANDARD.length);
-		const [fifth, ...four] = [...LOGO_STANDARD].reverse();
-		for (const l of four) for (const pair of [`${l}-${fifth}`, `${fifth}-${l}`]) expect(TOO_ALIKE.split(' ')).not.toContain(pair);
 	});
 	it('change from visit to visit, every language gets its turn, and no two in a name are alike', () => {
 		// The script as it stands in the page's head, run as if the page were opened again and again.
@@ -93,12 +91,12 @@ describe('the logo’s colours', () => {
 		const names = new Set<string>();
 		const turns = new Set<string>();
 		for (let i = 0; i < 2000; i++) {
-			expect(Object.keys(set)).toEqual(['--logo-0', '--logo-1', '--logo-2', '--logo-3', '--logo-4']);
-			const five = Object.values(set).map((v) => v.replace(/^var\(--l-(\w+)\)$/, '$1'));
-			expect(new Set(five).size).toBe(5);
-			for (const a of five) for (const b of five) if (a !== b) expect(TOO_ALIKE).not.toContain(`${a}-${b}`);
-			names.add(five.join());
-			for (const l of five) turns.add(l);
+			expect(Object.keys(set)).toEqual(['--logo-0', '--logo-1', '--logo-2', '--logo-3']);
+			const four = Object.values(set).map((v) => v.replace(/^var\(--l-(\w+)\)$/, '$1'));
+			expect(new Set(four).size).toBe(4);
+			for (const a of four) for (const b of four) if (a !== b) expect(TOO_ALIKE).not.toContain(`${a}-${b}`);
+			names.add(four.join());
+			for (const l of four) turns.add(l);
 			window.logoColors?.();
 		}
 		expect(names.size).toBeGreaterThan(500);

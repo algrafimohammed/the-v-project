@@ -26,7 +26,8 @@
 		['white', 'Always white'],
 		['black', 'Always black']
 	] as const;
-	const nameOf = (v: IdeaPick) => `${v[0] === 'K' ? 'Sack ' : v[0] === 'P' ? 'Pomegranate ' : v[0] === 'H' ? 'Shadow ' : ''}${v.slice(1)} ${IDEAS[v].name}`;
+	const nameOf = (v: IdeaPick) => `${v[0] === 'K' ? 'Sack ' : v[0] === 'P' ? 'Pomegranate ' : v[0] === 'H' ? 'Shadow ' : v[0] === 'T' ? 'Shadow 11.' : ''}${v.slice(1)} ${IDEAS[v].name}`;
+	const STACKS = IDEA_PICKS.filter((v) => v[0] === 'T');
 	const SHADOWS = IDEA_PICKS.filter((v) => v[0] === 'H');
 	const POMEGRANATES = IDEA_PICKS.filter((v) => v[0] === 'P');
 	const SACKS = IDEA_PICKS.filter((v) => v[0] === 'K');
@@ -48,9 +49,9 @@
 		const pick = logoTrial.icon;
 		if (icon) icon.href = pick === '0' ? `${base}/favicon.svg` : isSolid(pick) ? solidTab(pick, look.dark ? 'dark' : 'light', logoTrial.tip) : isIdea(pick) ? `data:image/svg+xml,${encodeURIComponent(ideaFile(pick, look.dark ? 'dark' : 'light'))}` : `data:image/svg+xml,${encodeURIComponent(iconFile(pick))}`;
 	});
-	/** The page's five colours again, for the grounds below: each shows a theme of its own. */
-	let five = $state('');
-	const read = () => (five = [0, 1, 2, 3, 4].map((i) => `--logo-${i}:${document.documentElement.style.getPropertyValue(`--logo-${i}`)}`).join(';'));
+	/** The page's four colours again, for the grounds below: each shows a theme of its own. */
+	let four = $state('');
+	const read = () => (four = [0, 1, 2, 3].map((i) => `--logo-${i}:${document.documentElement.style.getPropertyValue(`--logo-${i}`)}`).join(';'));
 	function next() {
 		(window as Window & { logoColors?: () => void }).logoColors?.();
 		read();
@@ -71,8 +72,10 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>Small icon: playing with the shadow</b>
+			<b>Small icon: Shadow 11, ten more ways</b>
 			<small>Press a square to see it in the app.</small>
+			{@render squares(STACKS)}
+			<b>Small icon: playing with the shadow</b>
 			{@render squares(SHADOWS)}
 			<b>Small icon: the pomegranate, ten ways</b>
 			{@render squares(POMEGRANATES)}
@@ -122,7 +125,7 @@
 			<div class="row"><button type="button" onclick={next}>Next colors</button></div>
 			<div class="names">
 				{#each ['dark', 'light'] as ground (ground)}
-					<span class={ground} style={five}><Wordmark script="ar" size="2.1rem" small /><Wordmark script="la" size="2.1rem" small /></span>
+					<span class={ground} style={four}><Wordmark script="ar" size="2.1rem" small /><Wordmark script="la" size="2.1rem" small /></span>
 				{/each}
 			</div>
 			<small>They come from these 12 languages. The last 8 aren’t in the app yet, and are only a proposal.</small>

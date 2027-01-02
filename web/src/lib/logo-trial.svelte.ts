@@ -12,7 +12,7 @@ export const ALL_ICONS: AnyIcon[] = ['0', ...ICON_PICKS, ...SOLIDS, ...IDEA_PICK
 const KEPT = 'logo-icon-trial';
 
 class LogoTrial {
-	icon = $state<AnyIcon>('H1');
+	icon = $state<AnyIcon>('T1');
 	tip = $state<Tip>('auto');
 
 	load() {
@@ -36,5 +36,5 @@ class LogoTrial {
 }
 /** The ones with depth (logo-solids.ts) are pictures; the icons of circles are shapes. */
 export const isSolid = (icon: AnyIcon): icon is SolidPick => icon[0] === 'S' || icon[0] === 'V';
-export const isIdea = (icon: AnyIcon): icon is IdeaPick => 'NKPH'.includes(icon[0]);
+export const isIdea = (icon: AnyIcon): icon is IdeaPick => 'NKPHT'.includes(icon[0]);
 export const logoTrial = new LogoTrial();
