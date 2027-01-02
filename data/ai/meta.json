@@ -28,19 +28,21 @@
     ]
   },
   "spot_checks": {
-    "checked": 0,
-    "wrong": 0
+    "checked": 1,
+    "wrong": 1
   },
   "coverage": {
     "ar": {
       "check:links": 52180,
       "check:waiting:gemini": 52180,
       "disputed": 2,
+      "human:spotcheck": 1,
       "judged": 5022,
-      "linked": 17937,
+      "linked": 17936,
       "no-candidates": 22823,
       "none": 6390,
       "queued": 47152,
+      "spotcheck-rejected": 1,
       "spotcheck-waiting": 353,
       "vetoed": 362,
       "with-candidates": 24329
@@ -52,11 +54,11 @@
       "judged": 5767,
       "linked": 10629,
       "no-candidates": 17210,
-      "none": 38719,
+      "none": 38718,
       "queued": 103640,
       "spotcheck-waiting": 230,
       "vetoed": 658,
-      "waiting:workers": 34429,
+      "waiting:workers": 34430,
       "with-candidates": 86430
     },
     "it": {
@@ -91,8 +93,8 @@
     "links/ar": [
       {
         "name": "ar-001.jsonl",
-        "bytes": 12859983,
-        "rows": 17937
+        "bytes": 12859312,
+        "rows": 17936
       }
     ],
     "rejected/ar": [],
