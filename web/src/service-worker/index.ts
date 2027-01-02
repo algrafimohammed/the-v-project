@@ -17,6 +17,8 @@ const at = (list: { path: string }[]) => list.map((f) => resolve('/') + f.path);
 const build = at(immutable);
 const SHELL = `shell-${version}`;
 const WORDS = 'words';
+/** Where typed sentences keep the translator and their other files themselves (lib/typed/files.ts). */
+const TYPED = 'typed';
 /** Word, meaning and etymology files: their folder carries the data's version, so they never change. */
 const VERSIONED = /\/data\/(?:[a-z]{2}|concepts|ety|sentences)\/([0-9a-f]+)\//;
 // Some hosts say a file varies by who asks for it (vite preview: "Vary: Origin"). These files don't, and
@@ -31,7 +33,7 @@ const LATER = build.filter((f) => OPTIONAL.test(f));
 const ASSETS = [
 	...build.filter((f) => !OPTIONAL.test(f) && !NEVER.test(f) && !OLD.test(f)),
 	// _headers is read by the host, never served, so it can't be cached.
-	...at(assets).filter((f) => !f.startsWith('/data/') && f !== '/_headers'),
+	...at(assets).filter((f) => !f.startsWith('/data/') && !f.startsWith('/typed/') && f !== '/_headers'),
 	// The screens of every language; word pages are many and load from the network.
 	...at(prerendered).filter((p) => !p.includes('/word/'))
 ];
@@ -94,7 +96,7 @@ sw.addEventListener('activate', (event) => {
 	event.waitUntil(
 		handOver()
 			.then(() => caches.keys())
-			.then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== WORDS && !(k === ADS_CACHE && adsOn())).map((k) => caches.delete(k))))
+			.then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== WORDS && k !== TYPED && !(k === ADS_CACHE && adsOn())).map((k) => caches.delete(k))))
 			.then(() => sw.clients.claim())
 			.then(() => void Promise.all([keepFonts(), dropOldWords()]).catch(() => {}))
 	);
@@ -154,6 +156,11 @@ sw.addEventListener('fetch', (event) => {
 	if (url.origin !== sw.location.origin) return;
 	const path = url.pathname;
 	if (path.endsWith('.bin')) return;
+	// The engine's script, which the browser itself asks for: the page has put it there.
+	if (path.startsWith('/typed/') && path.endsWith('.js')) {
+		event.respondWith(caches.match(req, { ...ANY, cacheName: TYPED }).then((hit) => hit ?? fetch(req)));
+		return;
+	}
 	if (path.startsWith('/data/')) {
 		// Versioned folders never change; the manifest and tag labels do.
 		if (VERSIONED.test(path)) event.respondWith(cacheFirst(req, WORDS));

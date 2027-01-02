@@ -21,7 +21,8 @@ export interface Order {
 	usual?: 1;
 }
 export interface Way {
-	by: 'tatoeba' | 'ai';
+	/** `device`: of a typed sentence, translated on the person's own device (lib/typed). */
+	by: 'tatoeba' | 'ai' | 'device';
 	tatoeba?: number;
 	edited?: 1;
 	words: Part[];
@@ -36,7 +37,8 @@ export interface Sentence {
 	id: string;
 	lang: Lang;
 	end: string;
-	tatoeba: number;
+	/** Its number there; none for a typed one. */
+	tatoeba?: number;
 	words: Part[];
 	to: Partial<Record<Lang, Way[]>>;
 }
@@ -54,6 +56,8 @@ export interface SentState {
 	id: string;
 	/** Its text, so that it has a name before its file is read. */
 	t: string;
+	/** A sentence the person typed, whole: it is in no file. */
+	own?: Sentence;
 	/** World units for each of its own pixels. */
 	s: number;
 	/** Which translation shows, for each language. */
@@ -144,6 +148,8 @@ export function bonds(s: Pick<Sentence, 'words'>, way: Way): Bond[] {
 export function loners(s: Pick<Sentence, 'words'>, way: Way): Lone[] {
 	const has = (words: Part[], e: string) => words.some((w) => w.e.includes(e));
 	const out: Lone[] = [];
+	// A word of a typed sentence the app found no link for may still have one.
+	if (way.by === 'device') return out;
 	for (const [side, mine, other] of [['src', s.words, way.words], ['to', way.words, s.words]] as const) {
 		mine.forEach((w, i) => {
 			for (const e of w.e) {

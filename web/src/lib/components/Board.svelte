@@ -1354,7 +1354,7 @@
 			across: here.filter((c) => c.kind === 'a').map((c) => ({ uid: c.uid, entry: entry(c.uid), l: c.l!, pockets: visibleSenses(entry(c.uid)).map((s) => ({ concept: s.concept, sense: s, words: wordsFor(s.concept, c.l!) })) })),
 			meanings: here.filter((c) => c.kind === 'c').map((c) => ({ uid: c.uid, concept: c.id, covered: circleCovered(c), words: shapes.get(c.uid)!.words ?? [] })),
 			sentences: sentItems.flatMap((e): ListSentence[] => {
-				const s = sentences.find(e.sent.id);
+				const s = e.sent.own ?? sentences.find(e.sent.id);
 				if (!s) return e.sent.t ? [{ uid: e.uid, l: null, text: e.sent.t, to: [] }] : [];
 				return [{
 					uid: e.uid,

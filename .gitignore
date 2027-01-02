@@ -5,6 +5,8 @@ raw/
 *.sqlite-journal
 *.jsonl.gz
 web/static/data/
+# What typed sentences need: web/scripts/typed-files.mjs fetches and writes it
+web/static/typed/
 
 # Python
 __pycache__/

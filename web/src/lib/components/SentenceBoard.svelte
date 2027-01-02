@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { flip } from 'svelte/animate';
-	import { AUTONYM, fill, LOCALE_DIR, num, t, type Lang, type Locale } from '#lib/i18n.ts';
+	import { AUTONYM, fill, LOCALE_DIR, LOCALES, num, t, type Lang, type Locale } from '#lib/i18n.ts';
+	import { siteBase } from '#lib/base.ts';
 	import { ms, pop } from '#lib/motion.ts';
 	import { sentences } from '#lib/sentences.svelte.ts';
 	import { bonds, grammarOf, loners, moveRow, partsText, pieces, rowsOf, said, saidText, type Said, type Sentence, type SentenceNote, type SentState, type Way } from '#lib/sentences.ts';
 	import { settings } from '#lib/settings.svelte.ts';
+	import { languageOf, LONGEST, tidy } from '#lib/typed/sentence.ts';
+	import { Stopped, typed, type Step } from '#lib/typed/typed.svelte.ts';
 	import CardShell from './CardShell.svelte';
 	import type { Extra } from './Extras.svelte';
 	import MarkSymbol from './MarkSymbol.svelte';
@@ -62,7 +65,7 @@
 	$effect(() => void sentences.load(locale));
 	/** Another sentence is being picked: the one there stays until then. */
 	let picking = $state(false);
-	const sentence = $derived(picking ? undefined : sentences.find(st.id));
+	const sentence = $derived(picking ? undefined : (st.own ?? sentences.find(st.id)));
 	const NARROW = 860;
 	const narrow = $derived(room > 0 && room < NARROW);
 	const W = $derived(narrow ? 350 : 980);
@@ -143,6 +146,7 @@
 			const other = side === 'src' ? partsText(active.way.words, links[n].to) : partsText(s.words, links[n].src);
 			return fill(m.sentSame, { a: partsText(mine, side === 'src' ? links[n].src : links[n].to), b: other });
 		}
+		if (active.way.by === 'device') return mine[i].t;
 		return fill(m.sentSame, { a: mine[i].t, b: fill(side === 'src' ? m.sentNotIn : m.sentOnly, { a: m.langName[active.l] }) });
 	}
 
@@ -152,13 +156,95 @@
 	function pick(s: Sentence) {
 		picking = false;
 		on = looked = hot = null;
-		change({ id: s.id, t: saidText(said(s.words, null, s.lang, s.end)), ways: {}, rows: {} });
+		stop();
+		change({ id: s.id, t: saidText(said(s.words, null, s.lang, s.end)), own: undefined, ways: {}, rows: {} });
 		tick().then(() => {
 			shell?.focus();
 			// Once its translations have their size.
 			requestAnimationFrame(() => requestAnimationFrame(() => onpicked(e.uid)));
 		});
 	}
+
+	/* ---- A sentence the person types ---- */
+
+	const base = siteBase();
+	let draft = $state('');
+	/** The language they say it is in; until then, the one it looks like. */
+	let said_in = $state<Lang | null>(null);
+	const typedLang = $derived(said_in ?? languageOf(draft) ?? locale);
+	const intoOf = (from: Lang) => langs.filter((l) => l !== from).slice(0, 3);
+	/** Megabytes that the first sentence downloads; null until that is known, and where the site has no translator. */
+	let toGet = $state<number | null>(null);
+	let noTranslator = $state(false);
+	const MB = (bytes: number) => Math.max(1, Math.round(bytes / 1e6));
+	const asking = $derived(!sentence && !st.own);
+	$effect(() => {
+		if (!asking && !picking) return;
+		const [from, to] = [typedLang, intoOf(typedLang)];
+		let gone = false;
+		typed.missing(base, from, to).then(
+			(n) => gone || ((toGet = n), (noTranslator = false)),
+			() => gone || (noTranslator = true)
+		);
+		return () => (gone = true);
+	});
+	/** What the typed sentence waits for now. */
+	let busy = $state<{ step: Step; l: Lang | null } | null>(null);
+	let broke = $state(false);
+	/** Which try is the latest: an earlier one that ends late changes nothing. */
+	let tries = 0;
+	async function translate(text: string, from: Lang) {
+		if (!tidy(text)) return;
+		const mine = ++tries;
+		const into = intoOf(from);
+		broke = false;
+		busy = { step: 'load', l: null };
+		on = looked = hot = null;
+		let seen = false;
+		try {
+			await typed.go(base, text, from, into, (s, step, l) => {
+				if (mine !== tries) return;
+				picking = false;
+				busy = { step, l };
+				onchange(e.uid, { sent: { ...st, id: s.id, t: saidText(said(s.words, null, s.lang, s.end)), own: s, ways: {}, rows: {} } });
+				if (step === 'translate' && !Object.keys(s.to).length) tick().then(() => shell?.focus());
+				else if (!seen) {
+					seen = true;
+					tick().then(() => requestAnimationFrame(() => requestAnimationFrame(() => onpicked(e.uid))));
+				}
+			});
+			if (mine !== tries) return;
+			busy = null;
+			notice = m.sentDone;
+			oncommit();
+		} catch (err) {
+			if (mine !== tries) return;
+			busy = null;
+			if (err instanceof Stopped) return;
+			broke = true;
+			if (st.own) oncommit();
+		}
+	}
+	function stop() {
+		if (!busy) return;
+		tries++;
+		busy = null;
+		typed.stop();
+		if (st.own) oncommit();
+	}
+	$effect(() => () => void (busy && typed.stop()));
+	/** Languages shown now that the typed sentence isn't in. */
+	const lacks = $derived(st.own && !busy && !picking ? intoOf(st.own.lang).filter((l) => !st.own!.to[l]) : []);
+	function rewrite() {
+		stop();
+		broke = false;
+		draft = st.own ? st.t : '';
+		said_in = st.own?.lang ?? null;
+		picking = true;
+		tick().then(focus);
+	}
+	const doing = $derived(!busy ? '' : busy.step === 'order' ? m.sentOrdering : busy.l ? fill(m.sentDoing, { a: m.langName[busy.l] }) : m.sentLoading);
+
 	function turn(x: Side, by: number) {
 		change({ ways: { ...st.ways, [x.l]: (x.at + by + x.ways.length) % x.ways.length } });
 		looked = null;
@@ -212,7 +298,9 @@
 	let root: HTMLElement | undefined = $state();
 	let shell: { focus: () => void } | undefined = $state();
 	export function focus() {
-		const first = root?.querySelector<HTMLElement>('.picks button');
+		// Where a keyboard would come up over the board, the person taps the box themselves.
+		const box = matchMedia('(hover: hover)').matches ? '.write textarea' : '.picks button';
+		const first = root?.querySelector<HTMLElement>(box) ?? root?.querySelector<HTMLElement>('.picks button');
 		if (first) first.focus({ preventScroll: true });
 		else shell?.focus();
 	}
@@ -338,6 +426,53 @@
 	{#if n?.text}{@render rich(n.text)} {@render from_(n)}{:else}<span class="none">{m.sentNoSource}</span>{/if}
 {/snippet}
 
+{#snippet progress()}
+	{@const loading = typed.due > 0 && typed.got < typed.due}
+	<div class="busy">
+		<p class="muted" role="status">{doing}</p>
+		{#if loading}
+			{@const text = fill(m.sentGetting, { a: num(locale, Math.round(typed.got / 1e6)), n: num(locale, MB(typed.due)) })}
+			<p class="muted">{text}</p>
+			<progress max={typed.due} value={typed.got} aria-label={text}></progress>
+		{/if}
+		<button type="button" class="hc-btn" onclick={stop}>{m.sentStop}</button>
+	</div>
+{/snippet}
+
+{#snippet write()}
+	{#if !noTranslator}
+		<form class="write" onsubmit={(ev) => (ev.preventDefault(), translate(draft, typedLang))}>
+			<label for="write-{e.uid}">{m.sentType}</label>
+			<textarea
+				id="write-{e.uid}"
+				rows="2"
+				maxlength={LONGEST}
+				dir="auto"
+				lang={typedLang}
+				bind:value={draft}
+				disabled={!!busy}
+				onkeydown={(ev) => {
+					if (ev.key !== 'Enter' || ev.isComposing) return;
+					ev.preventDefault();
+					translate(draft, typedLang);
+				}}></textarea>
+			{#if busy}{@render progress()}
+			{:else}
+				<div class="line">
+					<label><span class="sr-only">{m.sentTypeIn}</span>
+						<select value={typedLang} onchange={(ev) => (said_in = ev.currentTarget.value as Lang)}>
+							{#each LOCALES as l (l)}<option value={l}>{m.langName[l]}</option>{/each}
+						</select></label
+					>
+					<button type="submit" class="go" disabled={!draft.trim()}>{m.sentGo}</button>
+				</div>
+				{#if broke}<p role="alert">{m.sentBroke}</p>{/if}
+				{#if toGet !== null}<p class="fine">{toGet ? fill(m.sentFirstTime, { n: num(locale, MB(toGet)) }) : m.sentOnDevice}</p>{/if}
+			{/if}
+		</form>
+	{/if}
+{/snippet}
+
 {#snippet explain(s: Sentence, x: Side)}
 	{@const o = x.way.orders[order]}
 	{@const n = sentences.note(locale, o?.n)}
@@ -350,8 +485,12 @@
 			{#if n.uses}<p><b>{m.sentUses}:</b> {@render rich(n.uses)}</p>{/if}
 			{#if !n.where && !n.uses}<p class="none">{m.sentNoUse}</p>{/if}
 			<p>{@render from_(n)}</p>
-		{:else}
+		{:else if x.way.by !== 'device' || order > 0}
 			<p class="none">{m.sentNoOrder}</p>
+		{/if}
+		{#if x.way.by === 'device' && !busy}
+			{#if x.way.orders.length === 1}<p class="none">{m.sentOneOrder}</p>
+			{:else if x.rows.length < x.way.orders.length}<p class="none">{fill(m.sentHidden, { n: num(locale, x.way.orders.length - x.rows.length), a: m.allOrders })}</p>{/if}
 		{/if}
 	</section>
 	{#if grammarOf(x.way).length}
@@ -373,12 +512,13 @@
 			</section>
 		{/if}
 	{/each}
-	<p class="fine"><MarkSymbol {locale} /> {m.sentShort}</p>
+	{#if x.way.by === 'device'}<p class="fine"><MarkSymbol {locale} /> {m.sentGuess}</p>{/if}
+	{#if x.way.by !== 'device' || n?.change}<p class="fine"><MarkSymbol {locale} /> {m.sentShort}</p>{/if}
 {/snippet}
 
-{#snippet credit(by: 'tatoeba' | 'ai', id: number | undefined, edited: boolean)}
+{#snippet credit(by: Way['by'], id: number | undefined, edited: boolean)}
 	{#if by === 'tatoeba'}<a href="https://tatoeba.org/sentences/show/{id}" target="_blank" rel="noopener noreferrer">{m.sentTatoeba}</a>{#if edited}<span>· {m.sentEdited}</span>{/if}
-	{:else}<span class="ai"><MarkSymbol {locale} /> {m.sentAi}</span>{/if}
+	{:else}<span class="ai"><MarkSymbol {locale} /> {by === 'device' ? m.sentByDevice : m.sentAi}</span>{/if}
 {/snippet}
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -411,15 +551,19 @@
 			{#snippet title()}
 				<span class="head"
 					><b>{m.addKindSentence}</b>{#if sentence}<span class="muted">· {m.langName[sentence.lang]}</span>
-						<a class="credit" href="https://tatoeba.org/sentences/show/{sentence.tatoeba}" target="_blank" rel="noopener noreferrer">{m.sentTatoeba}</a>
-						<button type="button" class="hc-btn swap" aria-label={m.sentChange} title={m.sentChange} onclick={() => ((picking = true), tick().then(focus))}>{m.sentChangeShort}</button>{/if}</span
+						{#if sentence.tatoeba}<a class="credit" href="https://tatoeba.org/sentences/show/{sentence.tatoeba}" target="_blank" rel="noopener noreferrer">{m.sentTatoeba}</a>{:else}<span class="muted">· {m.sentYours}</span>{/if}
+						<button type="button" class="hc-btn swap" aria-label={m.sentChange} title={m.sentChange} onclick={rewrite}>{m.sentChangeShort}</button>{/if}</span
 				>
 			{/snippet}
 			{#if sentence}
 				{@const list = said(sentence.words, null, sentence.lang, sentence.end)}
 				<p class="says big" role="group" aria-label={saidText(list)} lang={sentence.lang} dir={LOCALE_DIR[sentence.lang]}>{@render chips('src', sentence.lang, list)}</p>
+				{#if busy}{@render progress()}
+				{:else if broke}<p role="alert">{m.sentBroke} <button type="button" class="hc-btn" onclick={() => translate(st.t, sentence!.lang)}>{m.sentAgain}</button></p>
+				{:else if lacks.length}<p class="muted">{m.sentUnfinished} <button type="button" class="hc-btn" onclick={() => translate(st.t, sentence!.lang)}>{m.sentGo}</button></p>{/if}
 			{:else if sentences.list}
-				<p class="muted">{m.sentPickNote}</p>
+				{@render write()}
+				<p class="muted">{noTranslator ? m.sentTypeOff : m.sentPickNote}</p>
 				<ul class="picks" aria-label={m.sentPick}>
 					{#each sentences.list as s (s.id)}
 						<li><button type="button" aria-pressed={s.id === st.id} onclick={() => pick(s)}><span lang={s.lang} dir={LOCALE_DIR[s.lang]}>{saidText(said(s.words, null, s.lang, s.end))}</span> <span class="muted" lang={s.lang}>{AUTONYM[s.lang]}</span></button></li>
@@ -435,7 +579,7 @@
 
 	{#if sentence}
 		{@const s = sentence}
-		{#if !active}<p class="hint" dir={LOCALE_DIR[locale]}>{m.sentHint}</p>{/if}
+		{#if !active && sides.length}<p class="hint" dir={LOCALE_DIR[locale]}>{m.sentHint}</p>{/if}
 		{#each sides as x (`${s.id}.${x.l}`)}
 			{@const isOn = on === x.l}
 			<!-- A press on it is for touch: the keyboard shows the same by reaching what is in it. In one column the cards fill the screen, so a finger that moves on one moves the board. -->
@@ -906,6 +1050,72 @@
 	.none {
 		color: var(--muted);
 		font-style: italic;
+	}
+	.write {
+		display: grid;
+		gap: 0.45rem;
+		margin-block-end: 0.8rem;
+		padding-block-end: 0.8rem;
+		border-block-end: 1px solid var(--hairline);
+	}
+	.write > label {
+		font-weight: 600;
+	}
+	.write textarea,
+	.write select {
+		border: 1px solid var(--border);
+		border-radius: calc(var(--radius) * 0.8);
+		background: var(--surface);
+		color: var(--text);
+		font: inherit;
+	}
+	.write textarea {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.45rem 0.7rem;
+		resize: vertical;
+	}
+	.write select {
+		min-height: 40px;
+		padding: 0 0.5rem;
+	}
+	.write .line {
+		display: flex;
+		gap: 0.5rem;
+	}
+	.write .go {
+		flex: 1;
+		min-height: 40px;
+		border: 0;
+		border-radius: calc(var(--radius) * 0.8);
+		background: var(--accent);
+		color: var(--on-accent);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.write .go:disabled {
+		opacity: 0.55;
+		cursor: default;
+	}
+	.write textarea:focus-visible,
+	.write select:focus-visible {
+		outline: 3px solid var(--focus);
+		outline-offset: 1px;
+	}
+	.write p,
+	.busy p {
+		margin: 0;
+	}
+	.busy {
+		display: grid;
+		justify-items: center;
+		gap: 0.3rem;
+		margin-block-start: 0.5rem;
+	}
+	.busy progress {
+		width: 100%;
+		accent-color: var(--accent);
 	}
 	.picks {
 		margin: 0.7rem 0 0;

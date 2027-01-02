@@ -139,5 +139,22 @@
 				"notice": "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved."
 			}
 		]
+	},
+	{
+		"license": "Mozilla Public License 2.0",
+		"file": "mpl-2.0.txt",
+		"covers": [
+			{
+				"name": "Bergamot, the engine of Firefox's translator",
+				"notice": "Copyright the contributors of the Bergamot Translator project (https://github.com/browsermt/bergamot-translator). Used as published, with one line of its script changed so that it runs as a module.",
+				"packages": [
+					"@browsermt/bergamot-translator"
+				]
+			},
+			{
+				"name": "Translation models of Firefox",
+				"notice": "Copyright Mozilla and contributors (https://github.com/mozilla/translations). Used as published."
+			}
+		]
 	}
 ]

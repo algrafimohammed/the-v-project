@@ -30,7 +30,11 @@ Credits page is built from it, without the Files column.
 | [ipa-dict](https://github.com/open-dict-data/ipa-dict) (American English list, from [CMUdict](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) via cmudict-ipa) | Pronunciations of English words Wiktionary gives none for | MIT | `data/sources/ipadict/` |
 | [WikiMatrix](https://github.com/facebookresearch/LASER/tree/main/tasks/WikiMatrix) (Schwenk, Chaudhary, Sun, Gong and Guzmán 2019), from Wikipedia | Sentence pairs showing common words next to their translations | CC BY-SA | `data/wikimatrix/` |
 | [CLICS⁴](https://github.com/clics/clics4) (Tjuka, Forkel, Rzymski and List 2026) | Colexifications (one word for two meanings) across languages | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/clics/` |
-| [Camel Morph MSA](https://github.com/CAMeL-Lab/camel_morph) v1.0 © 2024 New York University Abu Dhabi (CAMeL Lab; Khairallah, Khalifa, Marzouk, Nassar and Habash 2024) | Roots and patterns (أوزان) of Arabic words, marked "analyzer" in the app. Only the word, its root, its pattern and its part of speech are kept, rewritten in this project's form; the database's glosses are not copied | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/morphology/` |
+| [Camel Morph MSA](https://github.com/CAMeL-Lab/camel_morph) v1.0 © 2024 New York University Abu Dhabi (CAMeL Lab; Khairallah, Khalifa, Marzouk, Nassar and Habash 2024) | Roots and patterns (أوزان) of Arabic words, marked "analyzer" in the app, and what Arabic word forms can be for the grammar reader of typed sentences. Only the word, its root, its pattern and its part of speech are kept, rewritten in this project's form; the database's glosses are not copied | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/morphology/` |
+| [Universal Dependencies](https://universaldependencies.org/) treebanks: English EWT and ESLSpok, Italian MarkIT, ParlaMint, Valico and TWITTIRO, Persian PerDT and Seraji, Arabic NYUAD and PUD | What the small grammar reader of typed sentences learned from; none of their text is in the app | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and [3.0](https://creativecommons.org/licenses/by-sa/3.0/) | `data/typed/` |
+| [fastText](https://fasttext.cc/docs/en/aligned-vectors.html) aligned word vectors (Joulin, Bojanowski, Mikolov, Jégou and Grave 2018) | What words the grammar reader treats alike, made much smaller | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | `data/typed/` |
+| [MADLAD-400 3B](https://huggingface.co/google/madlad400-3b-mt) (Google Research; Kudugunta et al. 2023) | Outside the app, it taught the grammar reader and judged the word orders that the scorer of typed sentences learned from; the model itself is not in the app | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | `data/typed/` |
+| [Wikipedia's content translations](https://dumps.wikimedia.org/other/contenttranslation/) | Which words say the same in two languages, and which Persian words stand together; only counts are kept | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `data/typed/` |
 | Ottorino Pianigiani, *Vocabolario etimologico della lingua italiana* (1907), read anew from the [Internet Archive](https://archive.org/)'s scans of [volume 1](https://archive.org/details/vocabolarioetim00piangoog) and [volume 2](https://archive.org/details/VocabolarioEtimologicoDellaLinguaItaliana2) | Etymologies of Italian words that Wiktionary gives none for; each is credited "Pianigiani, 1907" in the app | Public domain (the author died in 1926) | `data/etymology/pianigiani/` |
 
 Planned, not yet used:
@@ -56,7 +60,9 @@ All are bundled through the `@fontsource` and `@fontsource-variable` packages; t
 
 SvelteKit and Svelte (MIT), Vite (MIT), Vitest (MIT), Playwright (Apache 2.0),
 axe-core (MPL 2.0), jsonschema (MIT), pytest (MIT), SQLite (public domain) with its WebAssembly
-package (Apache 2.0) and Emscripten (MIT), clsx, devalue and esm-env (MIT).
+package (Apache 2.0) and Emscripten (MIT), clsx, devalue and esm-env (MIT). Typed sentences are translated on the
+reader's own device by Firefox's translator: the Bergamot engine and Mozilla's translation models (both MPL 2.0),
+which are fetched when the site is built.
 
 ## License texts
 

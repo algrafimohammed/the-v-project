@@ -1,0 +1,113 @@
+{
+	"from": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data",
+	"files": [
+		{
+			"name": "ar-en-model.bin",
+			"path": "models/ar-en/retrain_base-memory_X9fDxFreTOCslPKzb1CXTg/exported/model.aren.intgemm.alphas.bin.gz",
+			"size": 23224456,
+			"sha256": "31e032a402a8463a1e19c8e355529f73c0732926b22b1eadc8bade39ecc23a80"
+		},
+		{
+			"name": "ar-en-lex.bin",
+			"path": "models/ar-en/retrain_base-memory_X9fDxFreTOCslPKzb1CXTg/exported/lex.50.50.aren.s2t.bin.gz",
+			"size": 2259861,
+			"sha256": "59335a02934f19f5e9bf171de9db8b73b5e95a69dce03a7d2fe6e9e43e3f849e"
+		},
+		{
+			"name": "ar-en-vocab.bin",
+			"path": "models/ar-en/retrain_base-memory_X9fDxFreTOCslPKzb1CXTg/exported/vocab.aren.spm.gz",
+			"size": 416700,
+			"sha256": "c379c52857c2f0886ae52a255ac770e5992524782ee20bb0966deca079e9595f"
+		},
+		{
+			"name": "en-ar-model.bin",
+			"path": "models/en-ar/retrain_base-memory_G3CmhwG_TZext3cys-udHg/exported/model.enar.intgemm.alphas.bin.gz",
+			"size": 22857819,
+			"sha256": "88e85e33403cda6b1a529f32dc30c0977a4234285d6f8340e0d630da21b176e5"
+		},
+		{
+			"name": "en-ar-lex.bin",
+			"path": "models/en-ar/retrain_base-memory_G3CmhwG_TZext3cys-udHg/exported/lex.50.50.enar.s2t.bin.gz",
+			"size": 1639219,
+			"sha256": "b7466406d7f5e0c493bc65dc7de221aa3e6cd7f95c6fc7dd1e73759520c937ac"
+		},
+		{
+			"name": "en-ar-vocab.bin",
+			"path": "models/en-ar/retrain_base-memory_G3CmhwG_TZext3cys-udHg/exported/vocab.enar.spm.gz",
+			"size": 418930,
+			"sha256": "3a4b9e81c0f73ef8ed02c254b3ae99d64f8265afa54a6b838a0870bb4f9d0369"
+		},
+		{
+			"name": "en-it-model.bin",
+			"path": "models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/model.enit.intgemm.alphas.bin.gz",
+			"size": 23892889,
+			"sha256": "cfff470e9f29e27132723589a8bc985648f92773410e5f6fc43293d9e19f97f1"
+		},
+		{
+			"name": "en-it-lex.bin",
+			"path": "models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/lex.50.50.enit.s2t.bin.gz",
+			"size": 2209348,
+			"sha256": "cd7ef06c0b872c15286a9796f105eb62693f14665490546ac70ce1c6c8f16d47"
+		},
+		{
+			"name": "en-it-vocab.bin",
+			"path": "models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/vocab.enit.spm.gz",
+			"size": 407598,
+			"sha256": "8f99a6f493bf7e1a03fbba19928d7dc7bf9a1b7938238467f3e80a58c0d50485"
+		},
+		{
+			"name": "it-en-model.bin",
+			"path": "models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/model.iten.intgemm.alphas.bin.gz",
+			"size": 23301774,
+			"sha256": "0bc7221c2730723ac4477e8aa1d1d5bd0b9c3450cb8d006a6f86fe5da9129c27"
+		},
+		{
+			"name": "it-en-lex.bin",
+			"path": "models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/lex.50.50.iten.s2t.bin.gz",
+			"size": 2532929,
+			"sha256": "504877085b31edfa3d31a1918a9a42c20fcbf85ff018caf46c54641db5538e62"
+		},
+		{
+			"name": "it-en-vocab.bin",
+			"path": "models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/vocab.iten.spm.gz",
+			"size": 407598,
+			"sha256": "df05fae498f519a828eb388cd08ec1b7205a8bcaf2405a5feb9f5e30c49a0977"
+		},
+		{
+			"name": "en-fa-model.bin",
+			"path": "models/en-fa/h1-2025_c_TYU1BOTByxOnnkAunO7g/exported/model.enfa.intgemm.alphas.bin.gz",
+			"size": 13058508,
+			"sha256": "9200d122bb62c7935f9c31a2d84c5503d22c0905d4f9e965743099b7c3748c8b"
+		},
+		{
+			"name": "en-fa-lex.bin",
+			"path": "models/en-fa/h1-2025_c_TYU1BOTByxOnnkAunO7g/exported/lex.50.50.enfa.s2t.bin.gz",
+			"size": 1728367,
+			"sha256": "a5fc8b6d661f493767954c138c40b336e10aa8d2a1957ecb330face9e2fd36d2"
+		},
+		{
+			"name": "en-fa-vocab.bin",
+			"path": "models/en-fa/h1-2025_c_TYU1BOTByxOnnkAunO7g/exported/vocab.enfa.spm.gz",
+			"size": 416223,
+			"sha256": "9a9961f08f3c015e8b0963d6537d931e0d3829736b9ab9766fcfaabf4f32cab4"
+		},
+		{
+			"name": "fa-en-model.bin",
+			"path": "models/fa-en/h1-2025_dyvKzoMQToKWHx7bbP-TtQ/exported/model.faen.intgemm.alphas.bin.gz",
+			"size": 13071390,
+			"sha256": "b72e5c310d36cc5f92f143f44bd3d5ce645c1ba71668ec016f4a947e39880a2b"
+		},
+		{
+			"name": "fa-en-lex.bin",
+			"path": "models/fa-en/h1-2025_dyvKzoMQToKWHx7bbP-TtQ/exported/lex.50.50.faen.s2t.bin.gz",
+			"size": 1939291,
+			"sha256": "3ff28e45fbe6ef1742d65f525fda0c0be2255cb04cffdcfb0f9e1c21635dde90"
+		},
+		{
+			"name": "fa-en-vocab.bin",
+			"path": "models/fa-en/h1-2025_dyvKzoMQToKWHx7bbP-TtQ/exported/vocab.faen.spm.gz",
+			"size": 416123,
+			"sha256": "23252b82bf5299f6e26925b0e40f0f3bf35d51c954e5d4402cc4072c62db6c24"
+		}
+	]
+}

@@ -25,9 +25,14 @@ async function place(page: Page, text: string, locale = 'en') {
 	await page.keyboard.press('Enter');
 	const picks = board(page).locator('.picks button');
 	await expect(picks).toHaveCount(6);
-	await expect(picks.first()).toBeFocused();
-	await picks.filter({ hasText: text }).click();
+	// The box for one's own sentence has the focus, but not on a phone, where the keyboard would come up over the board.
+	const phone = await page.evaluate(() => !matchMedia('(hover: hover)').matches);
+	await expect(phone ? picks.first() : board(page).locator('.write textarea')).toBeFocused();
+	const pick = picks.filter({ hasText: text });
+	await (phone ? pick.tap() : pick.click());
 	await expect(board(page).locator('.to')).toHaveCount(3);
+	// Away from the cards that came up under the pointer.
+	if (!phone) await page.mouse.move(2, 2);
 	await page.waitForTimeout(400);
 }
 /** A finger that goes up or down the screen. */
@@ -45,6 +50,9 @@ async function point(page: Page, isMobile: boolean, at: Locator) {
 	if (isMobile) {
 		for (let n = 0; n < 8 && (await box(at)).y > page.viewportSize()!.height - 160; n++) await swipe(page, { x: 200, y: 600 }, -300);
 		await at.tap();
+		// The browser can still drop the first tap after a flick.
+		await page.waitForTimeout(400);
+		if (!(await at.evaluate((el) => !!el.closest('.to.on')))) await at.tap();
 	} else await at.hover();
 }
 
