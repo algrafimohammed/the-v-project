@@ -16,6 +16,13 @@ Firefox's translation models beside them (`translator.json`: where each is, its 
   people say. `typed/core.ts` makes every order its language allows; the scorer sorts them and drops the
   doubtful ones. It learned from 83,000 orders of free sentences that MADLAD-400 3B had judged: how likely the
   model finds the order as a translation of the English, beside the order the sentence has.
+- `judge-*.bin`: for each language, small networks that tell which orders show. Firefox's own translation model,
+  the one that made the translation, is asked how likely each order is as the translation of the same sentence
+  (`typed/judge.ts` runs it from its file; `src/lib/fast/judge.c` does the sums). The first network reads what the
+  model makes of each word; the second puts that together with the scorer, the rules and the reading, so a rule
+  advises and no longer forbids, and a third tells which orders are common. They learned from MADLAD-400 3B's
+  verdicts on the orders above, and then from about 2,100 orders marked one by one by the AI assistant that
+  built this. English out of Persian has none: there the scorer and the rules decide alone.
 - `pairs-fa.bin`: Persian words that real texts keep side by side.
 
 All are packed with gzip; `web/src/lib/typed/pack.ts` reads the blocks inside. Sources and licenses: `CREDITS.md`.
@@ -25,14 +32,16 @@ All are packed with gzip; `web/src/lib/typed/pack.ts` reads the blocks inside. S
 The reader, on treebank sentences it never saw: of 100 subjects and objects it finds 74 in Arabic, 85 in
 Italian, 80 in Persian and 91 in English; of 100 it names, 77, 82, 78 and 88 are right.
 
-The orders, on 100 sentences a language that nothing had seen before (everyday Tatoeba sentences as Firefox
-translates them), scored once. Their valid orders were written down before any tool ran on them; the lists were
-written, and the orders beyond them judged, by the AI assistant that built this, not by native speakers.
+The orders, on 60 sentences a language that nothing had seen before (everyday Tatoeba sentences as Firefox
+translates them), beside the version before this one (rules that forbid, no translation model as the judge).
+Their valid orders were written down before any tool ran on them; the lists were written, and the orders beyond
+them judged without knowing which version made them, by the AI assistant that built this, not by native speakers.
 
 | | Italian | Arabic | Persian | English |
 |---|---|---|---|---|
-| Found, of 100 possible orders | 76 | 63 | 66 | 58 |
-| Right, of 100 shown | 91 | 87 | 85 | 85 |
+| Found, of 100 possible orders | 77 | 77 | 75 | 44 |
+| The version before | 59 | 49 | 50 | 34 |
+| Right, of 100 shown | 94 | 84 | 87 | 96 |
+| The version before | 98 | 94 | 90 | 89 |
 
-A few wrong kinds that this test showed were taken out after it (on the same sentences 93, 91, 90 and 85 are right now).
-Where the reader doubts a part or a word, only the two surest orders show; that costs some right ones.
+English sentences were translated from Arabic there; out of Italian they were not scored.

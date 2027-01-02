@@ -2,6 +2,7 @@ import type { Lang } from '../i18n';
 import type { Sentence, Way } from '../sentences';
 import type { EngineAsk, EngineSays } from './engine.worker.ts';
 import { dropOthers, have, type Manifest, type Place } from './files.ts';
+import { judged } from './judge.ts';
 import { begun, ending, joined, printed, tidy } from './sentence.ts';
 import type { StudyAsk, StudySays } from './study.worker.ts';
 
@@ -19,6 +20,7 @@ function filesFor(from: Lang, to: Lang[]): string[] {
 			...new Set([from, 'en', ...to].map((l) => `lex-${l}.bin`)),
 			'reader.bin',
 			...to.map((l) => `orders-${l}.bin`),
+			...to.filter((l) => judged(from, l)).map((l) => `judge-${l}.bin`),
 			...new Set([from, 'en', ...to].map((l) => `words-${l}.bin`)),
 			...(to.includes('ar') || from === 'ar' ? ['forms-ar.bin'] : []),
 			...(to.includes('fa') ? ['pairs-fa.bin'] : [])
@@ -153,7 +155,7 @@ class Typed {
 		const own = on(await this.ask({ place: p, do: 'words', l: from, text: whole(said) }));
 		if ('words' in own && same(own.words.map((w) => w.t.toLowerCase()), s.words.map((w) => w.t.toLowerCase()))) s = { ...s, words: s.words.map((w, i) => ({ ...w, t: own.words[i].t })) };
 		for (const [l, out] of said_) {
-			const r = on(await this.ask({ place: p, do: 'orders', l, text: whole(out), en: whole(english) }));
+			const r = on(await this.ask({ place: p, do: 'orders', l, text: whole(out), en: whole(english), from: l === 'en' ? from : 'en', source: whole(l === 'en' ? said : english) }));
 			const way = s.to[l]?.[0];
 			if (!way || !('orders' in r) || r.words.length !== way.words.length) continue;
 			const now: Way = { ...way, words: way.words.map((w, i) => ({ ...w, t: r.words[i].t })), orders: r.orders };

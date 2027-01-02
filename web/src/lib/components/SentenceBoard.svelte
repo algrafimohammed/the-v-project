@@ -239,7 +239,8 @@
 		stop();
 		broke = false;
 		draft = st.own ? st.t : '';
-		said_in = st.own?.lang ?? null;
+		// Only what the person said against our guess is kept: the next sentence can be in another language.
+		said_in = st.own && languageOf(draft) !== st.own.lang ? st.own.lang : null;
 		picking = true;
 		tick().then(focus);
 	}

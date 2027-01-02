@@ -551,6 +551,8 @@ interface Seen {
 	lone?: Record<number, string>;
 	/** These are the parts of a clause. */
 	inside?: boolean;
+	/** Every order passes: something else judges them. */
+	free?: boolean;
 }
 const words = (x: Piece, T: Read[]) => x.at.map((p) => T[p - 1].t);
 const pron = (x: Piece, T: Read[]) => x.at.length === 1 && T[x.h - 1].pos === 'PRON';
@@ -558,8 +560,16 @@ const CLAUSE = 'CAX';
 const TAG = /^(vero|giusto|no|eh|ok|right|okay|huh|نه|درسته|أليس|صحيح)$/i;
 const TOO: Record<Lang, RegExp> = { it: /\b(troppo|troppa|troppi|troppe|abbastanza|così|talmente)\b/i, en: /\b(too|enough|so)\b/i, fa: /(آنقدر|آن\u200cقدر|خیلی|زیادی)/, ar: /(جدا لدرجة|كفاية)/ };
 
+/** An Arabic word with "and" written onto its front, which opens the sentence whatever else moves. */
+export function opensWithAnd(w: Read, F: ArabicForms | null): boolean {
+	const t = bare(w.t);
+	const verb = w.pos === 'VERB' && !!F;
+	return /^و(قد|لقد)$|^وس[يتنأ]./.test(t) || (/^و..../.test(t) && verb && F.has(t, 'V') < 0.3) || (/^و[يتنأ]../.test(t) && verb && F.has(t.slice(1), 'V') > 0.9) || (/^و../.test(t) && !!F && F.has(t, 'conj') > 0.5);
+}
+
 /** Whether the parts can stand in this order. `q` holds places in `p.pieces`. */
 function allowed(q: number[], s: Seen): boolean {
+	if (s.free) return true;
 	const { l, T, p } = s;
 	const P = p.pieces;
 	const at = (k: string) => q.findIndex((i) => k.includes(P[i].k));
@@ -614,7 +624,7 @@ function allowed(q: number[], s: Seen): boolean {
 		const first = bare(words(P[0], T)[0]);
 		if (first === 'يا' || (first === 'ها' && q[0] !== 0)) return false;
 		// "وأعطت": the "و" written on the first word keeps it first.
-		if (q[0] !== 0 && (/^و(قد|لقد)$|^وس[يتنأ]./.test(first) || (/^و..../.test(first) && T[P[0].at[0] - 1].pos === 'VERB' && s.F && s.F.has(first, 'V') < 0.3) || (/^و[يتنأ]../.test(first) && T[P[0].at[0] - 1].pos === 'VERB' && s.F && s.F.has(first.slice(1), 'V') > 0.9) || (/^و../.test(first) && s.F && s.F.has(first, 'conj') > 0.5))) return false;
+		if (q[0] !== 0 && opensWithAnd(T[P[0].at[0] - 1], s.F)) return false;
 		// "أنني أريد" never opens, and "يجب أن": what one must do isn't done by the noun in between.
 		if (q[0] !== 0 && /^(أنه|أنها|أنهم|أنني|أني|أنك|أننا|أن)$/.test(words(P[q[0]], T)[0])) return false;
 		if (S > 0 && S > V && V >= 0 && was('S') < was('V') && /^(يجب|ينبغي|يمكن)$/.test(bare(T[p.root - 1].t))) return false;
@@ -942,7 +952,7 @@ const MANY = 8;
 /** The orders a sentence can be said in besides its own, those most like it first; or why there are none. */
 /** An order with how likely it is among those allowed, as a logarithm beside the sentence's own. */
 export type Rated = NewOrder & { score: number; traits: string[] };
-export function allOrders(T0: Read[], l: Lang, know: Knowledge, en?: Side, weights: Record<string, number> = {}): { plan: (Plan & { T: Read[] }) | null; orders: Rated[] | string } {
+export function allOrders(T0: Read[], l: Lang, know: Knowledge, en?: Side, weights: Record<string, number> = {}, free = false): { plan: (Plan & { T: Read[] }) | null; orders: Rated[] | string } {
 	const rate = (q: number[], P: Piece[], T: Read[]) => traits(q, P, T, l).reduce((s, f) => s + (weights[f] ?? 0), 0);
 	const er = en ? en.read.findIndex((w) => !w.head) : -1;
 	// "Close the door": English says it without a subject.
@@ -953,7 +963,7 @@ export function allOrders(T0: Read[], l: Lang, know: Knowledge, en?: Side, weigh
 	if (P.length > MANY) return { plan: p, orders: 'too many parts' };
 	const F = know.forms ?? null;
 	const says = en && l !== 'en' ? said(en, p.T, l) : () => undefined;
-	const s: Seen = { l, T: p.T, p, F, know, en, says };
+	const s: Seen = { l, T: p.T, p, F, know, en, says, free };
 	if (l === 'ar' && F) {
 		s.lone = {};
 		for (const x of P) if ('KV'.includes(x.k)) { const w = single(p.T[x.h - 1].t, F); if (w) s.lone[x.h] = w; }

@@ -91,3 +91,13 @@ test.describe('a build without the translator', () => {
 		await expect(board(page).locator('.picks button')).toHaveCount(6);
 	});
 });
+
+test('a sentence in another language after it is taken for what it is, and its English gets orders too', async ({ page }) => {
+	await open(page);
+	await type(page, 'We will travel to Rome with our friends next week.');
+	await expect(board(page).locator('[data-to=ar] .row')).not.toHaveCount(1);
+	await board(page).getByRole('button', { name: 'Change the sentence' }).click();
+	await type(page, 'ذهب الأولاد إلى المدرسة صباح أمس.');
+	await expect(board(page).locator('[data-to=en]')).toContainText('school');
+	expect(await board(page).locator('[data-to=en] .row').count()).toBeGreaterThan(1);
+});

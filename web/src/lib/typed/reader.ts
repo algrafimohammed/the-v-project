@@ -140,7 +140,19 @@ export interface Fit {
 	states: Float32Array[];
 }
 
+/** Bytes for what goes in and comes out. */
+const ROOM = 1 << 20;
+/** What judge.c does for the reader, several times faster than here. */
+interface Fast {
+	memory: WebAssembly.Memory;
+	__heap_base: WebAssembly.Global;
+	add(w: number, rows: number, n: number, x: number, out: number): void;
+	pass(wi: number, wh: number, b: number, cells: number, n: number, xs: number, words: number, back: number, out: number): void;
+}
+
 export class Reader {
+	/** With its weights laid in memory, and room behind them for what goes in and comes out. */
+	private fast: { f: Fast; at: Record<string, number>; room: number } | null = null;
 	private w: Record<string, Float32Array> = {};
 	private meta: Meta;
 	private char: Map<string, number>;
@@ -163,6 +175,39 @@ export class Reader {
 			a += rows;
 			b += n;
 		}
+	}
+	/** From here on the long sums are done by src/lib/fast/judge.c. */
+	async quicken(wasm: BufferSource) {
+		const { instance } = (await WebAssembly.instantiate(wasm, {})) as unknown as WebAssembly.WebAssemblyInstantiatedSource;
+		const f = instance.exports as unknown as Fast;
+		const mine: Record<string, Float32Array> = { R: this.w.R };
+		// Turned on its side, so that it too is a table times a row.
+		const [A, turned] = [this.w.A, new Float32Array(this.w.A.length)];
+		for (let i = 0; i < 161; i++) for (let j = 0; j < 160; j++) turned[j * 161 + i] = A[i * 160 + j];
+		mine.A = turned;
+		for (const [name, x] of Object.entries(this.w)) {
+			if (/^(ad|ah|rd|rh)\.weight$/.test(name) || name.startsWith('rnn.weight')) mine[name] = x;
+			if (name.startsWith('rnn.bias_ih')) mine[name] = plus(x, this.w[name.replace('bias_ih', 'bias_hh')]);
+		}
+		let p = (Number(f.__heap_base.value) + 15) & ~15;
+		const at: Record<string, number> = {};
+		for (const [name, x] of Object.entries(mine)) {
+			at[name] = p;
+			p += (4 * x.length + 15) & ~15;
+		}
+		f.memory.grow(Math.ceil((p + ROOM - f.memory.buffer.byteLength) / 65_536));
+		for (const [name, x] of Object.entries(mine)) new Float32Array(f.memory.buffer, at[name], x.length).set(x);
+		this.fast = { f, at, room: p };
+	}
+	/** One of its tables times a row. */
+	private by(name: string, rows: number, x: Row): Row {
+		if (!this.fast) return times(this.w[name], rows, x);
+		const { f, at, room } = this.fast;
+		const out = room + ((4 * x.length + 15) & ~15);
+		new Float32Array(f.memory.buffer, room, x.length).set(x);
+		const y = new Float32Array(f.memory.buffer, out, rows).fill(0);
+		f.add(at[name], rows, x.length, room, out);
+		return y.slice();
 	}
 	has = (l: Lang) => !!this.vocab[l] && (l !== 'ar' || !!this.forms);
 	learn(l: Lang, file: Uint8Array) {
@@ -220,6 +265,15 @@ export class Reader {
 	private pass(xs: Row[], layer: number, back: boolean): Row[] {
 		const H = this.w['rnn.bias_ih_l0'].length / 4;
 		const n = `_l${layer}${back ? '_reverse' : ''}`;
+		const wide = xs[0].length;
+		if (this.fast && 4 * xs.length * (wide + H) < ROOM) {
+			const { f, at, room } = this.fast;
+			const v = new Float32Array(f.memory.buffer, room, xs.length * wide);
+			xs.forEach((x, i) => v.set(x, i * wide));
+			const out = room + 4 * v.length;
+			f.pass(at[`rnn.weight_ih${n}`], at[`rnn.weight_hh${n}`], at[`rnn.bias_ih${n}`], H, wide, room, xs.length, back ? 1 : 0, out);
+			return xs.map((_, i) => new Float32Array(f.memory.buffer, out + 4 * i * H, H).slice());
+		}
 		const [wi, wh, bi, bh] = ['weight_ih', 'weight_hh', 'bias_ih', 'bias_hh'].map((k) => this.w[`rnn.${k}${n}`]);
 		let h: Row = new Float32Array(H);
 		let c: Row = new Float32Array(H);
@@ -252,29 +306,29 @@ export class Reader {
 		xs = xs.map((x, i) => join(x, plus(times(W['upe.weight'], 24, classes[i]), W['upe.bias'])));
 		const heads = [W.root, ...xs];
 		const proj = (name: string, size: number, x: Row, one: boolean) => {
-			const y = leaky(plus(times(W[`${name}.weight`], size, x), W[`${name}.bias`]));
+			const y = leaky(plus(this.by(`${name}.weight`, size, x), W[`${name}.bias`]));
 			return one ? join(y, new Float32Array([1])) : y;
 		};
 		const H = heads.map((x) => proj('ah', 160, x, false));
 		const score = xs.map((x) => {
 			const d = proj('ad', 160, x, true);
-			const dA = new Float32Array(160);
-			for (let i = 0; i < 161; i++) for (let j = 0; j < 160; j++) dA[j] += d[i] * W.A[i * 160 + j];
+			let dA: Row;
+			if (this.fast) dA = this.by('A', 160, d);
+			else {
+				dA = new Float32Array(160);
+				for (let i = 0; i < 161; i++) for (let j = 0; j < 160; j++) dA[j] += d[i] * W.A[i * 160 + j];
+			}
 			const p = softmax(H.map((h) => h.reduce((s, v, j) => s + v * dA[j], 0)));
 			return Float64Array.from(p, (v) => Math.log(Math.max(v, 1e-30)));
 		});
 		const RH = heads.map((x) => proj('rh', 64, x, true));
 		const roles = (i: number, head: number) => {
 			const d = proj('rd', 64, xs[i], true);
-			const h = RH[head];
+			const q = this.by('R', meta.roles.length * 65, RH[head]);
 			return softmax(
 				meta.roles.map((_, r) => {
 					let s = 0;
-					for (let a = 0; a < 65; a++) {
-						let q = 0;
-						for (let b = 0, k = (r * 65 + a) * 65; b < 65; b++) q += W.R[k + b] * h[b];
-						s += d[a] * q;
-					}
+					for (let a = 0; a < 65; a++) s += d[a] * q[r * 65 + a];
 					return s;
 				})
 			);
