@@ -76,7 +76,8 @@ test('a sentence is placed with its translations to the left, to the right and b
 		for (const x of [a, b, c]) expect(x.y).toBeGreaterThan(s.y + s.height);
 	}
 	expect(await shown(card(page, 'it'))).toEqual(['Il libro è sul tavolo.']);
-	// Nothing is joined until a translation is pointed at.
+	// Nothing is joined until a translation is pointed at: the mouse may rest where a card came to stand.
+	if (!isMobile) await page.mouse.move(2, 2);
 	await expect(board(page).locator('.lines')).toHaveCount(0);
 	await expect(page.getByText('Point at a translation, or tap it')).toBeVisible();
 });
