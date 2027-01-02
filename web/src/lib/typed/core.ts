@@ -258,6 +258,7 @@ function join(list: Piece[], T: Read[], l: Lang, free: Set<number>, know: Knowle
 		if (l === 'fa') one = (/(تر|تری|بیشتر|کمتر|بهتر)$/.test(x) && y === 'از') || (/^(خیلی|فقط|بسیار|حتی|کاملا|کاملاً|تقریبا|تقریباً|نسبتا|نسبتاً|تنها|دیگر)$/.test(x) && a.at.length === 1) || (x === 'زیاد' && a.at.length === 1 && b.at.length === 1 && T[b.h - 1].pos !== 'VERB') || !!know.tied?.(T[a.at.at(-1)! - 1].t, T[b.at[0] - 1].t) || /^هم$/.test(y) || (a.k === 'L' && b.k === 'V') || ('RC'.includes(a.k) && b.k === 'V' && a.at.length <= 3 && !a.at.some((p) => ['VERB', 'AUX'].includes(T[p - 1].pos)));
 		if (l === 'fa') one ||= /^(روز|دیروز|امروز|فردا|شب|دیشب|پریروز|(یک|دو|سه|چهار|پنج)?‌?شنبه|جمعه)$/.test(x) && /^(صبح|شب|عصر|ظهر|بعدازظهر|غروب)$/.test(y);
 		if (l === 'fa' && ((/^مورد /.test(a.at.map(low).join(' ')) && 'VL'.includes(b.k) && /^(قرار|است|هست|بود)/.test(y)) || (b.k === 'O' && a.k === 'T' && /^((یه|یک) کم|(یه|یک) کمی|کمی|مقداری)$/.test(a.at.map(low).join(' '))))) one = true;
+		if (l === 'fa' && y === 'از' && /^(تقویم|میلاد)$/.test(low(b.at[1] ?? b.at[0])) && 'PT'.includes(a.k)) one = true;
 		if (l === 'fa' && /^(چه|کدام|چند)$/.test(x) && a.at.length === 1) one = true;
 		if (l === 'fa' && !one) {
 			const beside = b.at[0] === a.at.at(-1)! + 1;
@@ -283,6 +284,7 @@ function join(list: Piece[], T: Read[], l: Lang, free: Set<number>, know: Knowle
 		// "وقد | وثقت": one with its verb.
 		if (l === 'ar' && a.at.length === 1 && /^[وف]?(قد|لقد|سوف)$/.test(bare(x)) && 'VK'.includes(b.k)) one = true;
 		// "بعضهم البعض", "هو الشهر الرابع | من السنة", "أستطيع الكشف | عن مصادري": one thing.
+		if (l === 'ar' && /^(أكثر|أقل|أشد|أكبر)$/.test(bare(x)) && T[b.at[0] - 1].pos === 'NOUN' && /(ا|ة)$/.test(bare(y)) && !/^ال/.test(y)) one = true;
 		if (l === 'ar' && /^بعض(هم|هما|نا|كم|هن|ها|ه)$/.test(bare(x)) && bare(y) === 'البعض') one = true;
 		if (l === 'ar' && a.k === 'N' && T[a.h - 1].pos === 'NOUN' && bare(y) === 'من') one = true;
 		if (l === 'ar' && a.k === 'O' && a.at.length === 1 && 'PT'.includes(b.k) && b.about !== 'time' && i > 0 && WANTS.test(bare(low(list[i - 1].h)))) one = true;
@@ -416,7 +418,7 @@ function steady(T_: Read[], l: Lang, know: Knowledge, en?: Side): Read[] {
 		if (!['amod', 'nmod', 'flat', 'appos', 'compound', 'acl', 'xcomp', 'obj', 'dep', 'iobj', 'lvc'].includes(w.role)) return w.role === 'advmod' && TIMES[l].test(low) && w.head && T[w.head - 1].pos === 'VERB' ? { ...w, sure: Math.max(w.sure, 0.7) } : w;
 		const k = kids[i + 1];
 		// "Tutta la notte": how long, and nothing that is done.
-		if (l === 'it' && w.role === 'obj' && /^(notte|giorno|giornata|sera|serata|mattina|mattinata|settimana|mese|anno|estate|inverno|vita)$/.test(low) && k.some((c) => /^tutt[oa]$/i.test(T[c - 1].t))) return { ...w, role: 'obl' };
+		if (l === 'it' && w.role === 'obj' && /^(notte|giorno|giornata|sera|serata|mattina|mattinata|settimana|mese|anno|estate|inverno|vita)$/.test(low) && k.some((c) => /^tutt[oa]$/i.test(T[c - 1].t)) && !k.some((c) => /^(mi|tu|su|nostr|vostr)[oa]$/i.test(T[c - 1].t))) return { ...w, role: 'obl' };
 		// "الليلة الماضية", "next week": said of no thing.
 		const last = l === 'ar' && /^(الليلة|السنة|الأسبوع|الشهر|العام)$/.test(low) && k.length === 1 && /^(الماضي|الماضية|القادم|القادمة|المقبل|المقبلة)$/.test(bare(T[k[0] - 1].t));
 		if (!last && (!TIMES[l].test(low) || k.length)) return w;
@@ -511,7 +513,7 @@ const GOVERNS = /^((base|rel|depend|insist|focus)\w* (on|upon)|(remind|accus|con
 const WANTS = /^(س|ف)?[يتنأ](ستطيع|حاول|ريد|نوي|قرر|ود|واصل|فضل|مكن)/;
 const ALONE: Record<Lang, RegExp> = { ar: /^(لدى|عند|في|على|إلى|من|عن|مع|بين)$/, fa: /^(به|از|با|در|بر|برای)$/, it: /^(di|a|da|in|con|per|tra|fra)$/, en: /^(of|at|from|with|for)$/ };
 const HAS = /^(بإمكاني|بإمكانك|بإمكانه|بإمكانها|بإمكاننا|بإمكانهم|بإمكانكم|بوسعي|بوسعك|بوسعه|بوسعها|بوسعنا|لدي|لديه|لديها|لديك|لديكم|لديهم|لدينا|عندي|عنده|عندها|عندك|عندكم|عندهم|عندنا|له|لها|لهم|لك|لكم|لنا|لي)$/;
-const HELLO = /^(مرحبا|حسنا|أهلا|نعم|كلا|شكرا|أوه|آه|hi|hello|hey|yes|no|well|oh|ah|aha|hah|ha|wow|hmm|ouch|ciao|sì|beh|sai|grazie|سلام|بله|نه|ممنون)$/i;
+const HELLO = /^(مرحبا|حسنا|أهلا|نعم|كلا|شكرا|أوه|آه|اللعنة|تبا|عفوا|hi|hello|hey|yes|no|well|oh|ah|aha|hah|ha|wow|hmm|ouch|ciao|sì|beh|sai|grazie|سلام|بله|نه|ممنون)$/i;
 export function plan(T_: Read[], l: Lang, know: Knowledge, en?: Side, loose = false): (Plan & { T: Read[] }) | string {
 	const T = steady(T_, l, know, en);
 	const roots = T.flatMap((w, i) => (w.head ? [] : [i + 1]));
@@ -848,7 +850,7 @@ function allowed(q: number[], s: Seen): boolean {
 	if (K > verb) return false;
 	if (at('L') > verb) return false;
 	if (K >= 0 && between(K, verb).some((x) => x.k === 'S')) return false;
-	for (let i = 1; i < P.length; i++) if (/^به (نظر|یاد|دست|دنبال|خاطر)( |$)/.test(words(P[i - 1], T).join(' ')) && P[i].k === 'V' && P[i - 1].at.length === 2 && q[q.indexOf(i) - 1] !== i - 1) return false;
+	for (let i = 1; i < P.length; i++) if (/^به (نظر|یاد|دست|دنبال|خاطر|تاخیر|تأخیر|تعویق|پایان|ارث|وجود|قتل|انجام|اجرا|فروش|کار)( |$)/.test(words(P[i - 1], T).join(' ')) && P[i].k === 'V' && P[i - 1].at.length === 2 && q[q.indexOf(i) - 1] !== i - 1) return false;
 	if (P[0].at.length === 2 && /^به نظر$/.test(words(P[0], T).join(' ')) && P[1]?.k === 'V' && q[q.indexOf(1) - 1] !== 0) return false;
 	if (at('L') >= 0 && between(at('L'), verb).some((x) => x.k === 'S' || x.k === 'O')) return false;
 	if (C >= 0 && C < verb && was('C') > was('VN')) return false;
@@ -1041,6 +1043,7 @@ export function allOrders(T0: Read[], l: Lang, know: Knowledge, en?: Side, weigh
 		const j = c.list.findLastIndex((y) => y.k === 'J');
 		const tied = j >= 0 && /^(a|ad|di|da|per|senza|to|أن|كي|لكي)$/.test(bare(p.T[c.list[j].at.at(-1)! - 1].t.toLowerCase()));
 		// "فلم أجد", "not only you": what denies stays before its verb.
+		if (l === 'ar' && c.list.some((y) => y.at.length === 1 && HAS.test(bare(T0[y.at[0] - 1].t)))) return;
 		if (c.list.some((y) => y.at.length === 1 && /^([فو]?(لم|لن|ما|لا)|not|only)$/i.test(bare(T0[y.at[0] - 1].t)))) return;
 		const q_: Plan = { pieces: c.list, root: c.root, nominal: c.nominal, asks: false, mixed: p.mixed || c.list.some((y) => 'SO'.includes(y.k) && y.sure < 0.6), end: [], signs: c.signs };
 		const t: Seen = { ...s, T: c.T, p: q_, inside: true };

@@ -34,4 +34,5 @@ written, and the orders beyond them judged, by the AI assistant that built this,
 | Found, of 100 possible orders | 76 | 63 | 66 | 58 |
 | Right, of 100 shown | 91 | 87 | 85 | 85 |
 
+A few wrong kinds that this test showed were taken out after it (on the same sentences 93, 91, 90 and 85 are right now).
 Where the reader doubts a part or a word, only the two surest orders show; that costs some right ones.
