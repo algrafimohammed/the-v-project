@@ -19917,3 +19917,5 @@
 {"key":"2e980fea92590359","sense":"ar:مهاد|noun|31afac32","pick":"wk_6fc05c003b57","reason":"Both refer to a piece of furniture for sleeping or resting.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
 {"key":"ed0e95b9678a592a","sense":"ar:نكث|verb|2dadfeb0","pick":"wk_5b8c4a2e4fb0","reason":"Both mean to break a promise or commitment.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
 {"key":"c428ed19dce6e78a","sense":"ar:ٱنتظار|noun|12625ba3","pick":"wd_Q16944487","reason":"Both refer to the act of waiting or expecting.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"28836f21a07f4e31","sense":"ar:كفت|verb|9ad120c9","pick":"wk_5fdd21f2c815","reason":"c3 matches 'take up' meaning to resume or begin dealing","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","carried_from":"2dae057709e2e6df"}
+{"key":"51c9206c90a41bd5","sense":"ar:كفت|verb|9e1aa940","pick":"wk_326316a0747f","reason":"c1 'take up' means to accept or draw towards oneself","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","carried_from":"157c988bc9a90f67"}

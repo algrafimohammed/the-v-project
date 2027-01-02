@@ -280,6 +280,7 @@
 {"id":"98565b67","stage":"translate","service":"gemini","model":"gemini-3.6-flash","instructions":"2-strong","run":"53122385483","date":"2027-01-01","items":40}
 {"id":"9ff5ef32","stage":"repair","service":"openrouter","model":"nvidia/nemotron-3-ultra-550b-a55b:free","instructions":"2","run":"53122385483","date":"2027-01-01","asked":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","items":15}
 {"id":"cb6746e1","stage":"check","service":"zai","model":"glm-4.5-flash","instructions":"2","run":"53122385483","date":"2027-01-01","asked":"zai/glm-4.5-flash","items":15}
+{"id":"5b4d7e6a","stage":"judge","service":"claude","model":"claude","instructions":"1","run":"local","date":"2027-01-01"}
 {"id":"3ce3eaa2","stage":"check","service":"groq","model":"openai/gpt-oss-120b","instructions":"2","run":"53201843085","date":"2027-01-01","asked":"groq/openai/gpt-oss-120b","items":15}
 {"id":"a321c429","stage":"check","service":"groq","model":"openai/gpt-oss-20b","instructions":"2","run":"53201843085","date":"2027-01-01","asked":"groq/openai/gpt-oss-20b","items":15}
 {"id":"d5ed2892","stage":"translate","service":"gemini","model":"gemini-3.5-flash-lite","instructions":"2-verbs","run":"53201843085","date":"2027-01-01","asked":"gemini-flash-lite-latest","items":20}
@@ -311,3 +312,4 @@
 {"id":"1a420d27","stage":"translate","service":"gemini","model":"gemini-3.5-flash-lite","instructions":"2-verbs","run":"53278049273","date":"2027-01-02","asked":"gemini-flash-lite-latest","items":20}
 {"id":"615edb7f","stage":"repair","service":"openrouter","model":"nvidia/nemotron-3-ultra-550b-a55b:free","instructions":"2","run":"53278049273","date":"2027-01-02","asked":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","items":15}
 {"id":"81a26d8b","stage":"repair","service":"groq","model":"qwen/qwen3.8-27b","instructions":"2","run":"53278049273","date":"2027-01-02","asked":"groq/qwen/qwen3.8-27b","items":15}
+{"id":"dbba05b2","stage":"judge","service":"claude","model":"claude","instructions":"1","run":"local","date":"2027-01-02"}

@@ -86447,4 +86447,5 @@
 {"key":"74fa710a75664c99","sense":"en:waiting|noun|bdc31733","pick":"wn_00098625-n","reason":"Service matches the performance of duties by a waiter.","model":"gemini-3.1-flash-lite","date":"2027-01-01"}
 {"key":"af34e80abcc9dd43","sense":"en:wheel|noun|324cbbff","pick":"wk_903c61c6143a","reason":"Refrain is the correct term for a repeated rhythm in verse.","model":"gemini-3.1-flash-lite","date":"2027-01-01"}
 {"key":"2531ac50afa1ef01","sense":"en:yin-yang|noun|8cc7d087","pick":"wk_c8f8238e4401","reason":"Rectum is the anatomical term for the terminal part of intestine.","model":"gemini-3.1-flash-lite","date":"2027-01-01"}
+{"key":"6f4def1a3fed236c","sense":"en:nasal|noun|ba69e13f","pick":"wk_1c2a3f5e7159","reason":"A nasal consonant is a sound produced through the nose.","model":"gemini-3.1-flash-lite","date":"2026-12-31","carried_from":"c707838463fe6797"}
 {"key":"ac2e3d6169ed1c03","sense":"en:guard|noun|a31c25b8","pick":null,"reason":"None of the candidates match the American football position definition.","model":"gemini-3.1-flash-lite","date":"2027-01-02"}
