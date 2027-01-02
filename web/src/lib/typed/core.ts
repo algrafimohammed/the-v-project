@@ -193,7 +193,7 @@ function loosen(list: Piece[], T: Read[], root: number, nominal: boolean, l: Lan
 			const up = w.head === head || (l === 'fa' && main && x.at.includes(w.head) && !kids[head].includes(q) && w.pos === 'NOUN');
 			if (up && ['nmod', 'obl'].includes(w.role) && (opens || (l === 'ar' && /^ب../.test(w.t))) && !STICKS[l].test(l === 'ar' ? bare(T[(opens ?? q) - 1].t) : T[(opens ?? q) - 1].t.toLowerCase())) c = q;
 			// "Is now living", "واقعا بزرگ است".
-			if (!c && main && w.head === root && w.role === 'advmod' && !kids[q].length && ((l === 'en' && (/..ly$/.test(w.t) || /^(now|still|often|also|usually|always)$/.test(w.t.toLowerCase()))) || (l === 'fa' && nominal && /^(واقعا|واقعاً|همیشه|هنوز|هرگز|الان|اکنون|حالا|امروز|معمولا|معمولاً|شاید|حتما|حتماً)$/.test(w.t)))) c = q;
+			if (!c && main && w.head === root && w.role === 'advmod' && !kids[q].length && ((l === 'en' && !/^only$/i.test(w.t) && (/..ly$/.test(w.t) || /^(now|still|often|also|usually|always)$/.test(w.t.toLowerCase()))) || (l === 'fa' && nominal && /^(واقعا|واقعاً|همیشه|هنوز|هرگز|الان|اکنون|حالا|امروز|معمولا|معمولاً|شاید|حتما|حتماً)$/.test(w.t)))) c = q;
 		}
 		if (!c) continue;
 		const at = sorted(under(c).filter((p) => x.at.includes(p)));
@@ -202,6 +202,7 @@ function loosen(list: Piece[], T: Read[], root: number, nominal: boolean, l: Lan
 		if (l === 'fa' && /^(به (مراتب|اندازه|شدت|حد|قدر|طور)|در (حال|معرض|صدد|شرف))( |$)/.test(at.map((p) => T[p - 1].t).join(' '))) continue;
 		// Only the last phrase of a noun, or what stands inside what is said of someone.
 		if (!main && at.at(-1) !== x.at.at(-1)) continue;
+		if (l === 'en' && main && FULL_OF.test(T[root - 1].t) && T[c - 1].role !== 'advmod') continue;
 		if (l === 'ar' && x.k === 'O' && rest.length === 1 && WANTS.test(bare(T[root - 1].t))) continue;
 		const k: Kind = T[c - 1].role === 'advmod' ? 'T' : 'P';
 		const out: Piece = { k, at, h: c, sure: T[c - 1].sure, about: phrase({ kind: k, at } as Unit, T, l), loose: x.k };
@@ -275,6 +276,9 @@ function join(list: Piece[], T: Read[], l: Lang, free: Set<number>, know: Knowle
 					(b.at.length === 1 && b.k !== 'V' && /..(دن|تن)$/.test(y)) ||
 					(/^(در|بر|فرا|باز|وا)$/.test(y) && b.at.length > 1 && /...(دن|تن)$/.test(low(b.at[1]))));
 		}
+		// "سنة بعد سنة", "giorno dopo giorno": the same word on both sides.
+		const again = /^(بعد|تلو|dopo|per|after|by|به|بعد|پس)$/;
+		const twice = again.test(y) && b.at.length === 2 && low(b.at[1]) === x;
 		if (l === 'ar') one = (both && /^(بالقرب|بالرغم|رغما|بعيدا|بعيدًا|قريبا|بدلا|بدلًا|فضلا|خوفا|بحثا|بناء)$/.test(bare(x)) && /^(من|عن|على)$/.test(y)) || (/^(فقط|حتى|تقريبا|جدا|أيضا)$/.test(bare(y)) && b.at.length === 1);
 		// "بعضهم البعض", "هو الشهر الرابع | من السنة", "أستطيع الكشف | عن مصادري": one thing.
 		if (l === 'ar' && /^بعض(هم|هما|نا|كم|هن|ها|ه)$/.test(bare(x)) && bare(y) === 'البعض') one = true;
@@ -282,6 +286,13 @@ function join(list: Piece[], T: Read[], l: Lang, free: Set<number>, know: Knowle
 		if (l === 'ar' && a.k === 'O' && a.at.length === 1 && 'PT'.includes(b.k) && b.about !== 'time' && i > 0 && WANTS.test(bare(low(list[i - 1].h)))) one = true;
 		// "اليوم كله": said of the word before it.
 		if (l === 'ar' && /^(كل|جميع|بأكمل|بنفس)(ه|ها|هم|هن|نا)$/.test(bare(y)) && !'VK'.includes(a.k)) one = true;
+		if (twice) one = true;
+		// "جريمة ضد البشرية", "crime against …".
+		if (l === 'ar' && 'SON'.includes(a.k) && /^ضد$/.test(bare(y)) && nounish(a, T)) one = true;
+		if (l === 'en' && /^worth$/i.test(x) && 'OP'.includes(b.k)) one = true;
+		if (l === 'en' && a.k === 'N' && T[a.h - 1].pos === 'ADJ' && FULL_OF.test(x) && b.k === 'P' && b.about !== 'time') one = true;
+		if (l === 'fa' && /^بدون$/.test(y) && b.k === 'P' && 'SO'.includes(a.k)) one = true;
+		if (l === 'it' && a.k === 'V' && a.at.length > 1 && /^(più|meno)$/.test(x) && /^(di|del|della|dell['’]|che)$/.test(y)) one = true;
 		// A phrase that may belong to the noun before it stays beside it.
 		if (!one && (b.k === 'P' || b.k === 'T') && b.sure < 0.5 && b.about !== 'time' && 'SOPRNT'.includes(a.k) && nounish(a, T)) one = true;
 		// A noun whose place in the sentence nobody knows holds on to what it stands beside.
@@ -431,6 +442,9 @@ function settle(p: { T: Read[]; list: Piece[] }, l: Lang, en?: Side): string | n
 			const bare = b.at.length === 1 && /^(ن?می[\u200c ]?)?ن?(کرد|کن)/.test(T[b.at[0] - 1].t) && !/^(را|رو)$/.test(T[a.at.at(-1)! - 1].t) && 'PT'.includes(a.k);
 			if (born || bare) list.splice(i--, 2, { ...b, at: [...a.at, ...b.at] });
 		}
+	// "رفت و آمد", coming and going, is a noun.
+	if (l === 'fa' && /رفت و آمد/.test(list.flatMap((x) => x.at).sort((a, b) => a - b).map((a) => T[a - 1].t).join(' ')) && list.some((x) => x.k === 'V' && x.at.some((a) => T[a - 1].t === 'رفت'))) return 'words left over';
+	if (l === 'fa') for (let i = 0; i + 1 < list.length; i++) if (list[i + 1].k === 'V' && /^ن?می\u200cورز/.test(T[list[i + 1].at[0] - 1].t) && T[list[i].at.at(-1)! - 1].t === 'عشق') list.splice(i, 2, { ...list[i + 1], at: [...list[i].at, ...list[i + 1].at] });
 	if (l === 'fa') return list.some((x) => x.at.some((a) => a > 1 && /^(اما|ولی|لیکن)$/.test(T[a - 1].t)) && !'X'.includes(x.k)) ? 'more than one sentence' : null;
 	if (l === 'en') {
 		const low = (x: Piece) => x.at.map((a) => T[a - 1].t.toLowerCase()).join(' ');
@@ -475,6 +489,8 @@ function settle(p: { T: Read[]; list: Piece[] }, l: Lang, en?: Side): string | n
 	}
 	return null;
 }
+/** English words that only say all with the phrase behind them: "rich in", "afraid of". */
+const FULL_OF = /^(rich|full|sensitive|afraid|aware|proud|fond|capable|worthy|similar|close|immune)$/i;
 const WANTS = /^(س|ف)?[يتنأ](ستطيع|حاول|ريد|نوي|قرر|ود|واصل|فضل|مكن)/;
 const ALONE: Record<Lang, RegExp> = { ar: /^(لدى|عند|في|على|إلى|من|عن|مع|بين)$/, fa: /^(به|از|با|در|بر|برای)$/, it: /^(di|a|da|in|con|per|tra|fra)$/, en: /^(of|at|from|with|for)$/ };
 const HAS = /^(بإمكاني|بإمكانك|بإمكانه|بإمكانها|بإمكاننا|بإمكانهم|بإمكانكم|بوسعي|بوسعك|بوسعه|بوسعها|بوسعنا|لدي|لديه|لديها|لديك|لديكم|لديهم|لدينا|عندي|عنده|عندها|عندك|عندكم|عندهم|عندنا|له|لها|لهم|لك|لكم|لنا|لي)$/;
@@ -664,6 +680,9 @@ function allowed(q: number[], s: Seen): boolean {
 		if (B >= 0 && N >= 0 && N < B && !(S > B)) return false;
 		if (O >= 0 && (O < V) !== was('O') < was('V')) return false;
 		// "Turn off the light", "turn the light off".
+		// "Wrote Layla a letter": of two objects, who gets it stands first.
+		const both = q.filter((i) => P[i].k === 'O');
+		if (both.length > 1 && both.some((i, n) => n && i < both[n - 1])) return false;
 		const L = at('L');
 		if (L >= 0 && !(O >= 0 && (L === V + 1 || (L === O + 1 && len(O) <= 5)))) return false;
 		if (L >= 0 && moved(L) && pron(P[q[O]], T)) return false;
@@ -680,6 +699,8 @@ function allowed(q: number[], s: Seen): boolean {
 			if (i < h && x.k === 'P' && (s.inside || (/^(from|of|with|for|to)$/.test(w) && V >= 0 && words(P[q[V]], T)[0].toLowerCase() === 'there'))) return false;
 			// "On him, Sami doesn't have his gun".
 			if (i < h && x.k === 'P' && x.at.length === 2 && /^(me|you|him|her|it|us|them)$/i.test(words(x, T)[1]) && !/^(for|to|without|after|before|behind|above|below)$/.test(w)) return false;
+			// "Remember Walid as a boy": it is he who was one.
+			if (i < h && x.k === 'P' && w === 'as' && O >= 0 && !pron(P[q[O]], T)) return false;
 			if (i < h && x.about === 'other' && !((x.k === 'P' && (O >= 0 || (V >= 0 && words(P[q[V]], T)[0].toLowerCase() === 'there'))) || /^(because|due|despite|without|thanks|instead|according|like|unlike)$/.test(w) || (x.k === 'T' && /ly$/.test(w)))) return false;
 			if (i < h && x.about === 'place' && V >= 0 && O < 0 && words(P[q[V]], T)[0].toLowerCase() !== 'there' && NEEDS_PLACE.has(words(P[q[V]], T).at(-1)!.toLowerCase())) return false;
 			// "Has completely recovered", "didn't explicitly answer": how far or how, not about the whole sentence.
@@ -711,6 +732,11 @@ function allowed(q: number[], s: Seen): boolean {
 		const whose = q.findIndex((i) => 'PT'.includes(P[i].k) && /^(لدى|عند)$/.test(bare(words(P[i], T)[0])));
 		if (whose >= 0 && sub && !definite(T, sub.at) && (S < whose || (h >= 0 && whose !== h + 1 && whose !== h - 1))) return false;
 		if (whose >= 0 && K + V > -2 && whose < (K >= 0 ? K : V) && was('PT') > was('KV') && P[q[whose]].at.length > 2 && /^(كان|كانت|يكن|تكن|يكون|تكون)$/.test(bare(words(P[q[K >= 0 ? K : V]], T).at(-1)!))) return false;
+		// "فاعترف", "لنتوقف": tied to what came before, or a wish that opens.
+		if (q.some((i, n) => n < i && /^ف/.test(words(P[i], T)[0]) && T[P[i].at[0] - 1].pos === 'VERB' && s.F && s.F.has(bare(words(P[i], T)[0]).slice(1), 'V') > 0.5)) return false;
+		if (q[0] !== 0 && /^(و|ف)?لن[^ا]../.test(bare(words(P[0], T)[0])) && T[P[0].at[0] - 1].pos === 'VERB') return false;
+		// "منطقة القبائل ليست لديها حدود": the "ها" looks back at her.
+		if (S > V && V >= 0 && was('S') < was('V') && words(P[q[V]], T).some((x) => /^(لدي|عند)(ه|ها|هم)$/.test(bare(x)))) return false;
 		// "إنه …", "إنها …": only a time goes before.
 		const eh = q.findIndex((i) => /^(و|ف)?إن(ه|ها|هم|هما|ني|نا|ك|كم|ي)$/.test(words(P[i], T)[0]));
 		if (eh > 0 && q.slice(0, eh).some((i, n) => i !== n && P[i].about !== 'time')) return false;
@@ -969,6 +995,8 @@ export function allOrders(T0: Read[], l: Lang, know: Knowledge, en?: Side, weigh
 		// "Di", "a", "to", "أن" stand right before their verb.
 		const j = c.list.findLastIndex((y) => y.k === 'J');
 		const tied = j >= 0 && /^(a|ad|di|da|per|senza|to|أن|كي|لكي)$/.test(bare(p.T[c.list[j].at.at(-1)! - 1].t.toLowerCase()));
+		// "فلم أجد", "not only you": what denies stays before its verb.
+		if (c.list.some((y) => y.at.length === 1 && /^([فو]?(لم|لن|ما|لا)|not|only)$/i.test(bare(T0[y.at[0] - 1].t)))) return;
 		const q_: Plan = { pieces: c.list, root: c.root, nominal: c.nominal, asks: false, mixed: p.mixed || c.list.some((y) => 'SO'.includes(y.k) && y.sure < 0.6), end: [], signs: c.signs };
 		const t: Seen = { ...s, T: c.T, p: q_, inside: true };
 		const base = rate(c.list.map((_, i) => i), c.list, c.T);

@@ -87,7 +87,7 @@ export const NEEDS_PLACE = set('put puts placed place go goes went going gone co
 /** "Can", "want to", "must": what it governs is part of the same sentence. */
 export const FA_CAN = /^(ن?می[\u200c ]?)?(ن?توان|ن?تون|خواه|خواست|خوا)|^ن?(می[\u200c ])?توانست|^ن?باید$|^ن?خواست|^ن?توانست/;
 export const AR_WAS = /^(و|ف)?(كان|كانت|كانا|كانوا|كنت|كنا|يكون|تكون|أكون|سيكون|ستكون|يكن|تكن|أكن|نكن|أصبح|أصبحت|ظل|ظلت|بات|صار|صارت|ما|زال|زالت|يزال|تزال|ليس|ليست)$/;
-export const bare = (w: string) => w.replace(/[\u064b-\u0652]/g, '');
+export const bare = (w: string) => w.replace(/[\u064b-\u0652]/g, '').replace(/\u06be/g, 'ه');
 const COMMA = /^[,،]$/;
 
 export const HALVES = set('fronte accanto vicino davanti dietro intorno insieme oltre fino lontano invece grazie rispetto riguardo contrario');
