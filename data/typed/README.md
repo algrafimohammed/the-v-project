@@ -23,6 +23,10 @@ Firefox's translation models beside them (`translator.json`: where each is, its 
   advises and no longer forbids, and a third tells which orders are common. They learned from MADLAD-400 3B's
   verdicts on the orders above, and then from about 2,100 orders marked one by one by the AI assistant that
   built this. English out of Persian has none: there the scorer and the rules decide alone.
+- No file, but the same path: `typed/spare.ts` lists the few words a sentence can lose and still say the same
+  ("لقد", "io", "من", "that"…) and when each has to stay. A sentence without them is read and judged like any
+  other, and its orders show only where the full sentence has the same order, unless the word itself kept the
+  others in place, as "لقد" does.
 - `pairs-fa.bin`: Persian words that real texts keep side by side.
 
 All are packed with gzip; `web/src/lib/typed/pack.ts` reads the blocks inside. Sources and licenses: `CREDITS.md`.
@@ -45,3 +49,10 @@ them judged without knowing which version made them, by the AI assistant that bu
 | The version before | 98 | 94 | 90 | 89 |
 
 English sentences were translated from Arabic there; out of Italian they were not scored.
+
+Sentences with fewer words, marked the same way. First on 157 fresh sentences (40 a language, 37 in Italian):
+79 of the 89 words that could go went, and 157 of the 180 shorter sentences shown were right; in 8 the meaning had
+changed ("I don't think picture is…", a question or a "that" clause put in front). What made those was fixed, and
+85 other fresh sentences were scored: 36 of 38 words went, 80 of 88 shorter sentences were right, and no meaning
+had changed. Only six of those 85 were Italian, with nothing to drop in them. Before this, no word could go.
+The orders with all the words stayed as they were.

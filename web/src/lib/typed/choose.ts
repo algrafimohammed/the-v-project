@@ -3,10 +3,11 @@ import { said, saidText, type Order, type Part } from '../sentences.ts';
 import { chunked, type Chunked } from './chunks.ts';
 import { allOrders, opensWithAnd, type Rated } from './core.ts';
 import type { Judge, Taught } from './judge.ts';
-import type { Cut, Knowledge, Side, Unit } from './orders.ts';
+import { bare, type Cut, type Knowledge, type Side, type Unit } from './orders.ts';
 import { tokens, type Fit, type Read, type Reader } from './reader.ts';
 import type { Scorer } from './scorer.ts';
 import { asOrders, ending, parts } from './sentence.ts';
+import { spare } from './spare.ts';
 
 /** From a sentence that was read to the orders that show: all its orders are made, each is read again and scored, and the sure ones stay. */
 
@@ -18,6 +19,23 @@ const TRIES = 30;
 /** The same where the translation model judges them: of the parts' orders by the rules and past them, and of small chunks. */
 const PARTS = 120;
 const CHUNKS = 160;
+
+/**
+ * "لقد" and "قد" stay right before their verb, and nothing goes before "لقد": what it stands behind in the
+ * sentence stays there too.
+ */
+function qadStays(words: Part[], l: Lang, o: Order['o']): boolean {
+	if (l !== 'ar') return true;
+	const at = o.map((x) => (typeof x === 'number' ? x : x[0]));
+	return words.every((w, i) => {
+		const t = bare(w.t);
+		if (!/^[وف]?ل?قد$/.test(t) || i === words.length - 1) return true;
+		const k = at.indexOf(i);
+		return at[k + 1] === i + 1 && (!/لقد$/.test(t) || at.slice(0, k).every((x, n) => x === n));
+	});
+}
+/** What comes first once "لقد" is gone: not a question that stood behind, nor the "tomorrow" of what was agreed. */
+const opensOdd = (words: Part[], l: Lang, first: number) => l === 'ar' && first > 0 && /^(غدا|كيف|لماذا|متى|أين|هل|ماذا|كم)$/.test(bare(words[first].t));
 
 /** The sentence's own tree, for its words in another order. None when the words can't be told apart any more. */
 function treeOf(T: Read[], order: number[], text: string, l: Lang) {
@@ -85,7 +103,7 @@ export function choose(text: string, l: Lang, T: Read[], r: Reader, know: Knowle
 	const out: [number, Order][] = [];
 	for (const o of list) {
 		const q = asOrders(words, T, l, cut, [o])[1];
-		if (!q) continue;
+		if (!q || !qadStays(words, l, q.o)) continue;
 		const t = saidText(said(words, q.o, l, end));
 		if (seen.has(t)) continue;
 		seen.add(t);
@@ -124,7 +142,7 @@ const bareText = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
  * its parts and of its small chunks all go to the model that translated it, and what that makes of them, the
  * scorer, the rules and the reading together tell which ones show. None when the model can't judge them.
  */
-export async function weighed(text: string, l: Lang, T: Read[], r: Reader, know: Knowledge, scorer: Scorer, en: Side | undefined, source: string, judge: Judge, taught: Taught, cut = taught.m.cut): Promise<(Chosen & { scores: number[] }) | null> {
+async function weigh(text: string, l: Lang, T: Read[], r: Reader, know: Knowledge, scorer: Scorer, en: Side | undefined, source: string, judge: Judge, taught: Taught, cut: number): Promise<(Chosen & { scores: number[] }) | null> {
 	const { said: text0, end } = ending(text);
 	const words = parts(text0, l, T, en?.read);
 	const say = (o: Order['o']) => saidText(said(words, o, l, end));
@@ -148,7 +166,7 @@ export async function weighed(text: string, l: Lang, T: Read[], r: Reader, know:
 		const list = orders.length > PARTS ? orders.map((o) => [scorer.score(o.traits, [0, 0, 0, 1, 0, habit(o.traits, scorer.habits)], []), o] as const).sort((a, b) => b[0] - a[0]).slice(0, PARTS).map((x) => x[1]) : orders;
 		for (const o of list) {
 			const q = asOrders(words, T, l, c, [o])[1];
-			if (!q) continue;
+			if (!q || !qadStays(words, l, q.o)) continue;
 			const t = say(q.o);
 			if (t === mine || all.has(t) || (fixed && starts(q.o))) continue;
 			const again = reread(r, T, o.at.flat().filter((i) => !SIGN.test(T[i - 1].t)), t, l, fit);
@@ -159,7 +177,7 @@ export async function weighed(text: string, l: Lang, T: Read[], r: Reader, know:
 	const { count, orders: loose } = chunked(words.map((w) => w.t), l, T, CHUNKS);
 	for (const { o, cost } of loose) {
 		const t = say(o);
-		if (t === mine || (fixed && starts(o))) continue;
+		if (t === mine || (fixed && starts(o)) || !qadStays(words, l, o)) continue;
 		const had = all.get(t);
 		if (had) had.cost = cost;
 		else all.set(t, { text: t, order: { o }, ruled: false, score: null, parts: false, cost, name: '' });
@@ -186,4 +204,49 @@ export async function weighed(text: string, l: Lang, T: Read[], r: Reader, know:
 	});
 	const top = out.sort((a, b) => b[0] - a[0]).slice(0, MOST);
 	return { words, end, orders: [own, ...top.map((x) => x[1])], scores: [0, ...top.map((x) => x[0])] };
+}
+
+/** The most sentences with fewer words that show. */
+const SHORTER = 6;
+/**
+ * All of that, and then the same for the sentence without the words it can spare (spare.ts): those orders hold
+ * the places of the words that are left.
+ */
+export async function weighed(text: string, l: Lang, T: Read[], r: Reader, know: Knowledge, scorer: Scorer, en: Side | undefined, source: string, judge: Judge, taught: Taught, cut = taught.m.cut): Promise<(Chosen & { scores: number[] }) | null> {
+	const whole = await weigh(text, l, T, r, know, scorer, en, source, judge, taught, cut);
+	if (!whole) return null;
+	const { words, end } = whole;
+	const sets = spare(T, l, /[?؟]/.test(end), know.forms ?? null).slice(0, 3);
+	if (sets.length > 1) sets.push({ at: sets.flatMap((x) => x.at), ...(sets.some((x) => x.still) ? { still: true as const } : sets.some((x) => x.free) ? { free: true as const } : {}) });
+	const places = (o: Order['o']) => o.map((x) => (typeof x === 'number' ? x : x[0]));
+	const shown = whole.orders.map((x) => places(x.o));
+	const bases: [number, Order][] = [];
+	const more: [number, Order][] = [];
+	for (const { at, still, free } of sets) {
+		const gone = new Set(at.map((i) => T[i - 1].at));
+		const left = words.flatMap((_, i) => (gone.has(i) ? [] : [i]));
+		if (left.length < 2) continue;
+		const now = left.map((i) => words[i].t).join(' ');
+		const less = now.charAt(0).toLocaleUpperCase(l) + now.slice(1) + end;
+		if (still) {
+			bases.push([0, { o: left, usual: 1 }]);
+			continue;
+		}
+		const side = en && { ...en, pairs: en.pairs.flatMap(([a, b]): typeof en.pairs => (left.includes(b) ? [[a, left.indexOf(b)]] : [])) };
+		const got = await weigh(less, l, r.read(tokens(less, l), l), r, know, scorer, side, source, judge, taught, cut);
+		// The same order has to hold with the word in it too, unless the word itself kept the others in place.
+		const held = new Set(shown.map((o) => o.filter((i) => left.includes(i)).join()));
+		got?.orders.forEach((o, n) => {
+			const slots = o.o.map((x): Order['o'][number] => {
+				const [i, t] = typeof x === 'number' ? [x, got.words[x].t] : x;
+				return t === words[left[i]].t ? left[i] : [left[i], t];
+			});
+			const now = places(slots);
+			if (n && (free ? opensOdd(words, l, now[0]) : !held.has(now.join()))) return;
+			(n ? more : bases).push([got.scores[n], { o: slots, ...(n && !o.usual ? {} : { usual: 1 as const }) }]);
+		});
+	}
+	const rest = more.sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, SHORTER - bases.length));
+	const [own, ...others] = whole.orders;
+	return { words, end, orders: [own, ...bases.map((x) => x[1]), ...others, ...rest.map((x) => x[1])], scores: [0, ...bases.map(() => 0), ...whole.scores.slice(1), ...rest.map((x) => x[0])] };
 }

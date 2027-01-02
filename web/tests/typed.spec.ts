@@ -59,6 +59,23 @@ test('a typed sentence is translated, linked and given other word orders, and is
 	await context.setOffline(false);
 });
 
+test('a translation can do without "لقد", and nothing stands before it while it is there', async ({ page }) => {
+	await open(page);
+	await type(page, 'The effort paid off.');
+	const ar = board(page).locator('[data-to=ar]');
+	const rows = await ar.locator('.row .says').evaluateAll((all) => all.map((p) => (p.getAttribute('aria-label') ?? p.querySelector('.sr-only')!.textContent!).trim()));
+	expect(rows[0]).toContain('لقد أثمر');
+	expect(rows.some((t) => /^أثمر/.test(t))).toBe(true);
+	expect(rows.some((t) => /\S+ لقد/.test(t))).toBe(false);
+	// Put first, the shorter one still joins the words it has, and only those.
+	const short = ar.locator('.row').nth(rows.findIndex((t) => /^أثمر/.test(t)));
+	await short.locator('.up').click();
+	await expect(first(page, 'ar')).not.toContainText('لقد');
+	await expect(board(page).locator('.lines path')).not.toHaveCount(0);
+	await expect(board(page).locator('[data-chip^="src."]', { hasText: 'effort' }).first()).toHaveClass(/linked/);
+	await expect(board(page).locator('[data-chip^="src."][aria-label*="لقد"]')).toHaveCount(0);
+});
+
 test('the language is guessed and can be changed; translating can be stopped', async ({ page }) => {
 	await open(page);
 	const box = board(page).locator('.write textarea');

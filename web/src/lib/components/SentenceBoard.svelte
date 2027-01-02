@@ -124,7 +124,17 @@
 		looked = { l: x.l, at: x.at, order: o };
 	}
 
-	const links = $derived(sentence && active ? bonds(sentence, active.way) : []);
+	/** An order can do without a word of the translation ("أثمر الجهد" beside "لقد أثمر الجهد"): what the first row leaves out joins nothing. */
+	const links = $derived.by(() => {
+		if (!sentence || !active) return [];
+		const there = said(active.way.words, active.way.orders[active.rows[0]].o, active.l, '').map((p) => p.i);
+		return bonds(sentence, active.way).flatMap((b) => {
+			const to = b.to.filter((j) => there.includes(j));
+			if (to.length === b.to.length) return [b];
+			const src = b.src.filter((i) => to.some((j) => sentence.words[i].e.some((e) => active.way.words[j].e.includes(e))));
+			return src.length ? [{ src, to }] : [];
+		});
+	});
 	const alone = $derived(sentence && active ? loners(sentence, active.way) : []);
 	/** The link a part belongs to: its color. */
 	const linkOf = (side: 'src' | 'to', i: number) => links.findIndex((b) => b[side].includes(i));
