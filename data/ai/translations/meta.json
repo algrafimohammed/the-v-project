@@ -3,10 +3,10 @@
   "version": "2",
   "top_words": 3000,
   "glosses": 65330,
-  "glosses_done": 65319,
+  "glosses_done": 65322,
   "translations": {
     "ar": {
-      "done": 65161,
+      "done": 65164,
       "asked": 65172
     },
     "en": {
@@ -18,7 +18,7 @@
       "asked": 63521
     },
     "fa": {
-      "done": 65142,
+      "done": 65143,
       "asked": 65151
     }
   },
@@ -37,20 +37,20 @@
   ],
   "checked": {
     "ar": {
-      "acceptable": 67717,
-      "not_acceptable": 5805
+      "acceptable": 68839,
+      "not_acceptable": 5854
     },
     "en": {
       "acceptable": 538,
       "not_acceptable": 40
     },
     "it": {
-      "acceptable": 68827,
-      "not_acceptable": 2810
+      "acceptable": 69948,
+      "not_acceptable": 2834
     },
     "fa": {
-      "acceptable": 65381,
-      "not_acceptable": 8069
+      "acceptable": 66479,
+      "not_acceptable": 8128
     }
   },
   "check_models": [
@@ -69,9 +69,9 @@
     "checker": 254,
     "veto": 158
   },
-  "waiting_for_judge": 16043,
+  "waiting_for_judge": 16175,
   "other_words": {
     "glosses": 257013,
-    "glosses_done": 35262
+    "glosses_done": 63813
   }
 }
