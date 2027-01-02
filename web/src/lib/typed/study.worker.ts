@@ -65,7 +65,7 @@ async function ways(p: Place, got: (n: number) => void, l: Lang, text: string, e
 	if (mine.length < 2 || mine.length !== theirs.length) return one(text, en);
 	const each = [];
 	for (let i = 0; i < mine.length; i++) each.push(await one(mine[i], theirs[i]));
-	const all = parts(ending(text).said, l, readOne(r, mine[0], l));
+	const all = parts(ending(text).said, l, readOne(r, mine[0], l), l === 'en' ? undefined : readOne(r, theirs[0], 'en'));
 	return { words: all, orders: wholeOrders(all, each, l) };
 }
 

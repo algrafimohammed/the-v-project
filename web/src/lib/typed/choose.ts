@@ -66,7 +66,7 @@ export interface Chosen {
 }
 export function choose(text: string, l: Lang, T: Read[], r: Reader, know: Knowledge, scorer: Scorer, en?: Side, keep = (score: number) => score >= scorer.shows): Chosen & { scores: number[] } {
 	const { said: text0, end } = ending(text);
-	const words = parts(text0, l, T);
+	const words = parts(text0, l, T, en?.read);
 	const plain = { words, end, orders: [{ o: words.map((_, i) => i), usual: 1 as const }], scores: [0] };
 	const { plan: p, orders } = allOrders(T, l, know, en, scorer.habits);
 	if (!p) return plain;

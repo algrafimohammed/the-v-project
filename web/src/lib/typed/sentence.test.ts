@@ -32,6 +32,7 @@ describe('a typed sentence', () => {
 		expect(parts('I libri', 'it', read('I', 'DET'))[0].t).toBe('i');
 		expect(parts('I read', 'en', read('I', 'PRON'))[0].t).toBe('I');
 		expect(parts('Marco legge', 'it', read('Marco', 'PROPN'))[0].t).toBe('Marco');
+		expect(parts('Pinocchio ride', 'it', read('Pinocchio', 'NOUN'), read('Pinocchio', 'PROPN'))[0].t).toBe('Pinocchio');
 	});
 	it('takes several sentences one by one', () => {
 		expect(sentencesIn('Ciao! Mr. Black viene alle 5 p.m. oggi. E tu?')).toEqual(['Ciao!', 'Mr. Black viene alle 5 p.m. oggi.', 'E tu?']);

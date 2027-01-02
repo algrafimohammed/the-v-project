@@ -52,14 +52,15 @@ export function languageOf(t: string): Lang | null {
 	return it > en ? 'it' : 'en';
 }
 
-/** The first word as it is written inside a sentence: with its capital only when it is a name, or "I". */
-function inside(w: string, l: Lang, read?: Read[]): string {
+/** The first word as it is written inside a sentence: with its capital only when it is a name, or "I". A noun that English writes the same way, like "Pinocchio", is one too. */
+function inside(w: string, l: Lang, read?: Read[], en?: Read[]): string {
 	if (l !== 'en' && l !== 'it') return w;
 	const first = read?.find((x) => LETTER.test(x.t));
 	if (!first || first.pos === 'PROPN' || (l === 'en' && /^I(\P{L}|$)/u.test(w)) || /\p{Lu}.*\p{Lu}/u.test(w)) return w;
+	if (en?.some((x) => x.t === first.t && /^\p{Lu}/u.test(x.t)) && ['NOUN', 'X'].includes(first.pos)) return w;
 	return w.replace(/\p{Lu}/u, (c) => c.toLocaleLowerCase(l));
 }
-export const parts = (said: string, l: Lang, read?: Read[]): Part[] => words(said).map((t, i) => ({ t: i ? t : inside(t, l, read), e: [] }));
+export const parts = (said: string, l: Lang, read?: Read[], en?: Read[]): Part[] => words(said).map((t, i) => ({ t: i ? t : inside(t, l, read, en), e: [] }));
 
 /** Names each link, on both sides. Small words written onto another ("the", "my") link only where the word has nothing of its own to link. */
 export function tie(from: Part[], to: Part[], l: Lang, links: WordLink[], swapped: boolean) {
