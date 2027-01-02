@@ -14,6 +14,8 @@ const KEPT = 'logo-icon-trial';
 class LogoTrial {
 	icon = $state<AnyIcon>('T1');
 	tip = $state<Tip>('auto');
+	/** The Arabic name's ظ: its upright in front of the circle, or the whole circle, ending at the upright's edge. */
+	upright = $state<'front' | 'edge'>('front');
 
 	load() {
 		let kept: string | null = null;

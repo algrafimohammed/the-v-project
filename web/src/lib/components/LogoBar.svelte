@@ -72,6 +72,14 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
+			<b>The ظ of the name</b>
+			<small>Its circle stops at its stroke. Press one to see it in the app.</small>
+			<div class="row">
+				{#each [['edge', 'A: Edge to edge'], ['front', 'B: Stroke in front']] as const as [upright, about] (upright)}<button type="button" class:chosen={logoTrial.upright === upright} aria-pressed={logoTrial.upright === upright} onclick={() => (logoTrial.upright = upright)}>{about}</button>{/each}
+			</div>
+			<div class="names">
+				{#each ['dark', 'light'] as ground (ground)}<span class={ground}><Wordmark script="ar" size="2.6rem" look="standard" /><Wordmark script="ar" size="1.85rem" small look="standard" /></span>{/each}
+			</div>
 			<b>Small icon: Shadow 11, ten more ways</b>
 			<small>Press a square to see it in the app.</small>
 			{@render squares(STACKS)}

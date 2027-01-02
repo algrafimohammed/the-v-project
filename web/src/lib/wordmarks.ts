@@ -6,18 +6,20 @@
  * `ink` is everything in the text's colour, the dots of the Arabic letters too. `circles` ([x, y, radius], in reading order) get theirs from
  * logo-colors.ts, the one place that says which circle has which colour.
  *
- * In ظ the upright stands a little inside the circle, as in written Arabic: beside it, the letter would read as غ.
+ * In ظ the circle goes into the upright and ends where it ends: beside it, the letter would read as غ. `front` is that
+ * upright once more, over the circle. TRIAL ONLY: without it, the circle is whole (logo-trial.svelte.ts).
  *
  * `small` is for the menu and anything as small: thinner bars and wider gaps, so that nothing closes up.
  */
 export type Script = 'ar' | 'la';
-export type Drawing = { w: number; up: number; down: number; ink: string; circles: [x: number, y: number, r: number][] };
+export type Drawing = { w: number; up: number; down: number; ink: string; front?: string; circles: [x: number, y: number, r: number][] };
 export const WORDMARK: Record<'large' | 'small', Record<Script, Drawing>> = {
 	large: {
 		ar: {
-			w: 334.8, up: 81, down: 27,
-			ink: 'M0 -15H39V-74H54V-15H71.8V-74H86.8V-15H133.9V-39H148.9V-15H163.9V-32.5H178.9V-20.5C178.9 -17.5 181.3 -15 184.4 -15C187.4 -15 189.9 -17.5 189.9 -20.5V-32.5H204.9V-20.5C204.9 -17.5 207.3 -15 210.4 -15C213.4 -15 215.9 -17.5 215.9 -20.5V-32.5H230.9V-15H292.7V-74H307.7V0H54C54 14.9 41.9 27 27 27C12.1 27 0 14.9 0 0ZM319.8 -74H334.8V0H319.8ZM143.2 -59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM121.6 -59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM95.1 -72a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z',
-			circles: [[261.8, -20, 20], [94.8, -27, 27]]
+			w: 338.8, up: 81, down: 27,
+			ink: 'M0 -15H39V-74H54V-15H71.8V-74H86.8V-15H137.9V-39H152.9V-15H167.9V-32.5H182.9V-20.5C182.9 -17.5 185.3 -15 188.4 -15C191.4 -15 193.9 -17.5 193.9 -20.5V-32.5H208.9V-20.5C208.9 -17.5 211.3 -15 214.4 -15C217.4 -15 219.9 -17.5 219.9 -20.5V-32.5H234.9V-15H296.7V-74H311.7V0H54C54 14.9 41.9 27 27 27C12.1 27 0 14.9 0 0ZM323.8 -74H338.8V0H323.8ZM147.2 -59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM125.6 -59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM97.2 -72a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z',
+			front: 'M71.8 -74H86.8V0H71.8Z',
+			circles: [[265.8, -20, 20], [98.8, -27, 27]]
 		},
 		la: {
 			w: 573.8, up: 74, down: 0,
@@ -27,9 +29,10 @@ export const WORDMARK: Record<'large' | 'small', Record<Script, Drawing>> = {
 	},
 	small: {
 		ar: {
-			w: 347.5, up: 82.5, down: 26.5,
-			ink: 'M0 -14H39V-74H53V-14H73.9V-74H87.9V-14H138.1V-38H152.1V-14H169.7V-31.5H183.7V-21C183.7 -17.1 186.8 -14 190.7 -14C194.5 -14 197.7 -17.1 197.7 -21V-31.5H211.7V-21C211.7 -17.1 214.8 -14 218.7 -14C222.5 -14 225.7 -17.1 225.7 -21V-31.5H239.7V-14H305.3V-74H319.3V0H53C53 14.6 41.1 26.5 26.5 26.5C11.9 26.5 0 14.6 0 0ZM333.5 -74H347.5V0H333.5ZM146.9 -59.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM124.3 -59.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM96.2 -73a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z',
-			circles: [[272.5, -20, 20], [96.9, -27, 27]]
+			w: 351.5, up: 82.5, down: 26.5,
+			ink: 'M0 -14H39V-74H53V-14H73.9V-74H87.9V-14H142.1V-38H156.1V-14H173.7V-31.5H187.7V-21C187.7 -17.1 190.8 -14 194.7 -14C198.5 -14 201.7 -17.1 201.7 -21V-31.5H215.7V-21C215.7 -17.1 218.8 -14 222.7 -14C226.5 -14 229.7 -17.1 229.7 -21V-31.5H243.7V-14H309.3V-74H323.3V0H53C53 14.6 41.1 26.5 26.5 26.5C11.9 26.5 0 14.6 0 0ZM337.5 -74H351.5V0H337.5ZM150.9 -59.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM128.3 -59.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM98.6 -73a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z',
+			front: 'M73.9 -74H87.9V0H73.9Z',
+			circles: [[276.5, -20, 20], [100.9, -27, 27]]
 		},
 		la: {
 			w: 586.6, up: 74, down: 0,
