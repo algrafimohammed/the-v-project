@@ -345,6 +345,8 @@ function steady(T_: Read[], l: Lang, know: Knowledge, en?: Side): Read[] {
 		const r = T.findIndex((w) => !w.head);
 		T = T.map((w, i) => (i === r ? { ...w, pos: 'VERB' } : w.head === r + 1 && w.role === 'nmod' && !T.some((x) => x.head === i + 1 && x.role === 'case') ? { ...w, role: 'obj' } : w));
 	}
+	// "أعطيتُ أبي …": a verb that says "I" or "we" has no one else as its subject.
+	if (l === 'ar' && F) T = T.map((w) => (w.role === 'nsubj' && ['NOUN', 'PROPN'].includes(w.pos) && w.head && T[w.head - 1].pos === 'VERB' && (/تُ$/.test(T[w.head - 1].t) || F.has(T[w.head - 1].t, 'per1') > 0.9) ? { ...w, role: 'obj', sure: Math.max(w.sure, 0.8) } : w));
 	// "تو بازار", "at the market": where the English says no "you", "تو" is "in".
 	if (l === 'fa' && en && !en.read.some((w) => /^(you|yours|yourself|yourselves)$/i.test(w.t)))
 		T.forEach((w, i) => {
