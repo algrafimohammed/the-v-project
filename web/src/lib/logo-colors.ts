@@ -1,8 +1,8 @@
 /**
  * The colours of the logo, in one place. Its circles have the languages' colours (--l-… in app.css).
  *
- * The standard logo has fixed ones and never changes: the small icon, the phone's icon, the picture of a shared
- * link and every file of the logo. The name in the app's menu takes new ones each time the app is opened, from
+ * The standard logo has fixed ones and never changes: the picture of a shared link and every file of the name. (The
+ * small icon has colours of its own, in logo.ts.) The name in the app's menu takes new ones each time the app is opened, from
  * the whole list, the languages still to come included.
  */
 export type LanguageColor = 'ar' | 'en' | 'it' | 'fa' | 'tr' | 'ur' | 'es' | 'fr' | 'de' | 'ru' | 'el' | 'hi';
@@ -27,14 +27,12 @@ export const TOO_ALIKE = 'ar-it ar-el en-fa en-tr en-es en-de it-fa it-es it-ru 
 
 /**
  * The script in the page's head that gives the name its colours before the first paint, so no others flash: four
- * languages by chance, of which no two are too alike. With the settings'
- * colours for colour blindness, which are made for the app's own four languages, the name keeps the standard ones.
+ * languages by chance, of which no two are too alike. With the settings' colours for colour blindness, which are made for the app's own four languages, the name keeps the standard ones.
  * It is text, because hooks.server.ts writes it into every page and vite.config.ts allows exactly this text to run.
- * `logoColors()` gives the next four.
  */
 export const LOGO_SCRIPT = `
 			// Four of the languages' colours for the name in the menu, new ones each time the page is opened (src/lib/logo-colors.ts).
-			(window.logoColors = function () {
+			(function () {
 				var page = document.documentElement;
 				if (page.dataset.palette && page.dataset.palette !== 'standard') return;
 				var all = '${LANGUAGE_COLORS.join(' ')}'.split(' ');

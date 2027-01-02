@@ -1,21 +1,19 @@
 <script lang="ts">
 	import { CIRCLE_ORDER, LOGO_STANDARD } from '#lib/logo-colors.ts';
-	import { WORDMARK, type Drawing, type Script } from '#lib/wordmarks.ts';
+	import { WORDMARK, type Script } from '#lib/wordmarks.ts';
 
 	/**
-	 * The app's name as its logo (wordmarks.ts). Its circles have the colours of this visit; `look` makes it the
-	 * standard logo, with the fixed ones, or one colour throughout. `size` is the font size it stands for, in CSS
-	 * units; every alphabet comes out equally large. `small` is the more open drawing, for a menu.
+	 * The app's name as its logo (wordmarks.ts), in the more open drawing made for a menu. Its circles have the colours
+	 * of this visit, or the standard logo's where none were chosen. `size` is the font size it stands for, in CSS units;
+	 * both scripts come out equally large.
 	 */
-	type Props = { script?: Script; size?: string; small?: boolean; look?: 'visit' | 'standard' | 'mono'; other?: Drawing };
-	let { script = 'la', size = '1em', small = false, look = 'visit', other }: Props = $props();
-	const drawing = $derived(other ?? WORDMARK[small ? 'small' : 'large'][script]);
-	const order = $derived(CIRCLE_ORDER[script]);
-	function fill(circle: number) {
-		const place = order[circle % order.length];
-		const standard = `var(--l-${LOGO_STANDARD[place]})`;
-		return look === 'mono' ? 'currentColor' : look === 'standard' ? standard : `var(--logo-${place}, ${standard})`;
-	}
+	type Props = { script?: Script; size?: string };
+	let { script = 'la', size = '1em' }: Props = $props();
+	const drawing = $derived(WORDMARK.small[script]);
+	const fill = (circle: number) => {
+		const place = CIRCLE_ORDER[script][circle];
+		return `var(--logo-${place}, var(--l-${LOGO_STANDARD[place]}))`;
+	};
 </script>
 
 <svg

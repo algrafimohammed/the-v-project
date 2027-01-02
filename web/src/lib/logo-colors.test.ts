@@ -81,13 +81,13 @@ describe('the logo’s colours', () => {
 	it('change from visit to visit, every language gets its turn, and no two in a name are alike', () => {
 		// The script as it stands in the page's head, run as if the page were opened again and again.
 		const set: Record<string, string> = {};
-		const window: { logoColors?: () => void } = {};
 		const documentElement = { dataset: {} as Record<string, string>, style: { setProperty: (k: string, v: string) => (set[k] = v) } };
 		documentElement.dataset.palette = 'redgreen';
-		new Function('window', 'document', LOGO_SCRIPT)(window, { documentElement });
+		const open = () => new Function('document', LOGO_SCRIPT)({ documentElement });
+		open();
 		expect(set).toEqual({});
 		documentElement.dataset.palette = 'standard';
-		window.logoColors?.();
+		open();
 		const names = new Set<string>();
 		const turns = new Set<string>();
 		for (let i = 0; i < 2000; i++) {
@@ -97,7 +97,7 @@ describe('the logo’s colours', () => {
 			for (const a of four) for (const b of four) if (a !== b) expect(TOO_ALIKE).not.toContain(`${a}-${b}`);
 			names.add(four.join());
 			for (const l of four) turns.add(l);
-			window.logoColors?.();
+			open();
 		}
 		expect(names.size).toBeGreaterThan(500);
 		expect([...turns].sort()).toEqual([...LANGUAGE_COLORS].sort());

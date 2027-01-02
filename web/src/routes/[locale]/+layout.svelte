@@ -14,8 +14,8 @@
 	import PageZoom from '#lib/components/PageZoom.svelte';
 	import ReportBox from '#lib/components/ReportBox.svelte';
 	import Logo from '#lib/components/Logo.svelte';
-	import LogoBar from '#lib/components/LogoBar.svelte';
 	import Wordmark from '#lib/components/Wordmark.svelte';
+	import ShareTags from '#lib/components/ShareTags.svelte';
 	import RootCard from '#lib/components/RootCard.svelte';
 	import { REPORT_TEXT } from '#lib/i18n-report.ts';
 	import AdStrip from '#lib/components/AdStrip.svelte';
@@ -218,7 +218,9 @@
 	{#each LOCALES as l (l)}
 		<link rel="alternate" hreflang={l} href="{base}/{l}/{rest}" />
 	{/each}
+	<link rel="manifest" href="{base}/{locale}/app.webmanifest" />
 </svelte:head>
+<ShareTags name={m.siteName} />
 
 <svelte:window onkeydown={onwindowkey} onpointerdown={onwindowdown} bind:innerWidth={width} bind:innerHeight={height} />
 
@@ -233,7 +235,7 @@
 		<div class="brand-row">
 			<a class="brand" href="{base}/{locale}/" aria-label={m.siteName} onclick={closeOverlay}>
 				{#if !collapsed || narrow}
-					<Wordmark script={locale === 'ar' || locale === 'fa' ? 'ar' : 'la'} size="1.85rem" small />
+					<Wordmark script={locale === 'ar' || locale === 'fa' ? 'ar' : 'la'} size="1.85rem" />
 				{:else}
 					<span class="brand-mark"><Logo /></span>
 				{/if}
@@ -436,7 +438,6 @@
 	</div>
 </div>
 <NewHints {locale} {here} />
-<LogoBar />
 
 <style>
 	/* Opening and closing: the frame slides, the names of the pages fade in beside their icons, which stay where they are. */

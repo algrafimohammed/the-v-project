@@ -30,8 +30,9 @@ const OLD = /\/workers\/(?:chunks\/legacy|assets\/sqlite3)-/;
 const LATER = build.filter((f) => OPTIONAL.test(f));
 const ASSETS = [
 	...build.filter((f) => !OPTIONAL.test(f) && !NEVER.test(f) && !OLD.test(f)),
-	// _headers is read by the host, never served, so it can't be cached.
-	...at(assets).filter((f) => !f.startsWith('/data/') && f !== '/_headers'),
+	// _headers is read by the host, never served, so it can't be cached. The pictures in icons/ are for the phone's
+	// home screen and for shared links, never for a page.
+	...at(assets).filter((f) => !f.startsWith('/data/') && !f.startsWith('/icons/') && f !== '/_headers'),
 	// The screens of every language; word pages are many and load from the network.
 	...at(prerendered).filter((p) => !p.includes('/word/'))
 ];

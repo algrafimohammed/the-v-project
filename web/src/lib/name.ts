@@ -9,6 +9,9 @@ const text = (...codes: number[]) => String.fromCodePoint(...codes);
 export const NAME_AR = text(1575, 1604, 1605, 1587, 1578, 1592, 1604);
 export const NAME_LATIN = text(65, 108, 45, 77, 111, 115, 116, 97, 100, 97, 108);
 
+/** The site's own address, for the one thing that needs it whole: the picture of a shared link. */
+export const SITE_ADDRESS = `https://${text(97, 108, 109, 111, 115, 116, 97, 100, 97, 108)}.com`;
+
 /**
  * The start of the names visitors' browsers already hold: the downloaded dictionaries' folder, the lock
  * on it and the channel between tabs. Never change it, even if the app's name changes: a new one would

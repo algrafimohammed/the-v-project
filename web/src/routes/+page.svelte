@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { siteBase } from '#lib/base.ts';
+	import ShareTags from '#lib/components/ShareTags.svelte';
 	import { AUTONYM, LOCALES, LOCALE_DIR, deviceLocale, isLocale } from '#lib/i18n.ts';
 	import { NAME_AR, NAME_LATIN } from '#lib/name.ts';
 	import '../app.css';
@@ -28,6 +29,7 @@
 		<link rel="alternate" hreflang={l} href="{base}/{l}/" />
 	{/each}
 </svelte:head>
+<ShareTags name="{NAME_AR} · {NAME_LATIN}" />
 
 <!-- Only seen without JavaScript: everyone else is already on their way to the app. -->
 <noscript>

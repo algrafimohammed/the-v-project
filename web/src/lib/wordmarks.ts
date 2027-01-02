@@ -3,8 +3,8 @@
  * every letter is a filled circle, like the circles the words stand in on the canvas. Drawn for it; no font is used.
  *
  * `up` and `down` are how far it goes above and below the line the letters stand on, 100 units to the font size.
- * `ink` is everything in the text's colour, the dots of the Arabic letters too. `circles` ([x, y, radius], in reading order) get theirs from
- * logo-colors.ts, the one place that says which circle has which colour.
+ * `ink` is everything in the text's colour, the dots of the Arabic letters too. `circles`
+ * ([x, y, radius], in reading order) get theirs from logo-colors.ts, the one place that says which circle has which colour.
  *
  * In ظ the circle goes into the upright and ends where it ends: beside it, the letter would read as غ.
  *
@@ -38,22 +38,3 @@ export const WORDMARK: Record<'large' | 'small', Record<Script, Drawing>> = {
 		}
 	}
 };
-
-/** TRIAL ONLY: the same shapes in Cyrillic, Greek and Hangul, shown beside the logo to see that they work there too. */
-export const OTHER_ALPHABETS: Drawing[] = [
-	{
-		w: 780.2, up: 74, down: 16.5,
-		ink: 'M225.6 0V-74L263.3 -25.2L301.1 -74V0ZM544.3 -15H551.6L555.8 -52H592.9V-15H597.7V16.5H582.7V0H559.3V16.5H544.3ZM0 0 36.3 -74 72.5 0ZM82 -7.5Q80.8 -7.5 80.4 -6.9Q81.4 -8.3 82.4 -12.3Q84.7 -21 87 -45.2L87.6 -52H124.5V0H109.5V-37H101.2Q99.1 -17 96.9 -8.5Q95.6 -3.5 93.6 0H82ZM678.7 -7.5Q677.4 -7.5 677 -6.9Q678 -8.3 679 -12.3Q681.3 -21 683.6 -45.2L684.3 -52H721.2V0H706.2V-37H697.9Q695.8 -17 693.6 -8.5Q692.2 -3.5 690.3 0H678.7ZM405 -33.6Q399.8 -39 393 -36.2Q386.1 -33.4 386.1 -26Q386.1 -18.6 393 -15.8Q399.8 -13 405 -18.4L415.8 -8Q410.3 -2.2 402.5 -0.6Q400.3 -0.1 398 0H395.9Q391.6 -0.2 387.4 -1.9Q380 -4.9 375.5 -11.5Q371.1 -18 371.1 -26Q371.1 -34 375.5 -40.5Q380 -47.1 387.4 -50.1Q394.7 -53.1 402.5 -51.4Q410.3 -49.8 415.8 -44ZM422.1 -52H466.4V-37H451.8V0H436.8V-37H422.1ZM152 -52V0H137V-52ZM535.3 -52V0H520.3V-52ZM666.7 -52V0H651.7V-52ZM748.7 -52V0H733.7V-52ZM193.6 -33.5H213.1V-18.5H193.6ZM566.7 -15H577.9V-37H569.2Z',
-		circles: [[164.4, -19.2, 19.2], [337.1, -26, 26], [500.3, -26, 26], [631.6, -26, 26], [761, -19.2, 19.2]]
-	},
-	{
-		w: 675.6, up: 74, down: 0,
-		ink: 'M164.9 0V-74L202.6 -25.2L240.4 -74V0H164.9ZM0 0 36.3 -74 72.5 0H0ZM630.4 0 642 -43.9 630.1 -74H646.2L675.6 0H659.4L651.3 -20.5L645.9 0H630.4ZM79.5 0 91.1 -43.9 79.2 -74H95.3L124.7 0H108.6L100.4 -20.5L95 0H79.5ZM380.6 -52H420.9V-37H406.2V0H391.2V-37H380.6ZM545.4 -59H530.8Q527.7 -59 525.6 -56.9Q523.5 -54.8 523.5 -51.8Q523.5 -48.7 525.6 -46.6Q527.7 -44.5 530.8 -44.5H538.5V-29.5H530.8Q521.5 -29.5 515 -36Q508.5 -42.5 508.5 -51.7Q508.5 -61 515 -67.5Q521.5 -74 530.8 -74H545.4ZM489.9 -52V0H474.9V-52ZM620.9 -52V0H605.9V-52ZM336.4 -52H374.1V-37H336.4ZM132.9 -33.5H152.4V-18.5H132.9ZM578.2 -62.4 584.1 -74H590.7L598.8 -69.8L591.6 -55.6Z',
-		circles: [[276.4, -26, 26], [336.4, -26, 26], [454.9, -26, 26], [525.9, -26, 26], [585.9, -26, 26]]
-	},
-	{
-		w: 357.5, up: 74, down: 0,
-		ink: 'M80.8 -74H126.6V-37H108.4V-9.5H135.5V0H71.8V-9.5H98.9V-37H80.8ZM292 -34H346.7V-12.3H301.5V-9.5H346.7V0H292V-21.8H337.2V-24.5H292ZM0 -34H54.7V-12.3H9.5V-9.5H54.7V0H0V-21.8H45.2V-24.5H0ZM255.8 -64.5H229.6V-41.8H255.8V-32.2H229.6V-9.5H255.8V0H220.1V-74H255.8ZM182.6 -74Q182.6 -59.8 189.8 -49.1Q196.3 -39.7 206.4 -35.5L202.7 -26.7Q190 -32.1 182 -43.8Q179.6 -47.3 177.8 -51.2Q176 -47.3 173.6 -43.8Q165.6 -32.1 152.9 -26.7L149.2 -35.5Q159.4 -39.7 165.8 -49.1Q173.1 -59.8 173.1 -74ZM327.6 -64.5H301.5V-50.9H327.6V-41.4H292V-74H327.6ZM274.9 -74V-41.8H285.7V-32.2H274.9V0H265.4V-74ZM146 -9.5H209.6V0H146ZM90.3 -64.5V-46.5H117.1V-64.5ZM54.7 -74V-63.2H65.5V-53.7H54.7V-38.5H45.2V-74H54.7ZM346.7 -74V-63.2H357.5V-53.7H346.7V-38.5H337.2V-74Z',
-		circles: [[17.4, -56.6, 17.4]]
-	}
-];
