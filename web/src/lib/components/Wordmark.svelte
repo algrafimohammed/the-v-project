@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { CIRCLE_ORDER, LOGO_STANDARD } from '#lib/logo-colors.ts';
-	import { logoTrial } from '#lib/logo-trial.svelte.ts';
 	import { WORDMARK, type Drawing, type Script } from '#lib/wordmarks.ts';
 
 	/**
@@ -29,7 +28,6 @@
 >
 	<path d={drawing.ink} />
 	{#each drawing.circles as [cx, cy, r], i (i)}<circle {cx} {cy} {r} style:fill={fill(i)} />{/each}
-	{#if drawing.front && logoTrial.upright === 'front'}<path d={drawing.front} />{/if}
 </svg>
 
 <style>

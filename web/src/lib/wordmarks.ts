@@ -6,19 +6,17 @@
  * `ink` is everything in the text's colour, the dots of the Arabic letters too. `circles` ([x, y, radius], in reading order) get theirs from
  * logo-colors.ts, the one place that says which circle has which colour.
  *
- * In ظ the circle goes into the upright and ends where it ends: beside it, the letter would read as غ. `front` is that
- * upright once more, over the circle. TRIAL ONLY: without it, the circle is whole (logo-trial.svelte.ts).
+ * In ظ the circle goes into the upright and ends where it ends: beside it, the letter would read as غ.
  *
  * `small` is for the menu and anything as small: thinner bars and wider gaps, so that nothing closes up.
  */
 export type Script = 'ar' | 'la';
-export type Drawing = { w: number; up: number; down: number; ink: string; front?: string; circles: [x: number, y: number, r: number][] };
+export type Drawing = { w: number; up: number; down: number; ink: string; circles: [x: number, y: number, r: number][] };
 export const WORDMARK: Record<'large' | 'small', Record<Script, Drawing>> = {
 	large: {
 		ar: {
 			w: 338.8, up: 81, down: 27,
 			ink: 'M0 -15H39V-74H54V-15H71.8V-74H86.8V-15H137.9V-39H152.9V-15H167.9V-32.5H182.9V-20.5C182.9 -17.5 185.3 -15 188.4 -15C191.4 -15 193.9 -17.5 193.9 -20.5V-32.5H208.9V-20.5C208.9 -17.5 211.3 -15 214.4 -15C217.4 -15 219.9 -17.5 219.9 -20.5V-32.5H234.9V-15H296.7V-74H311.7V0H54C54 14.9 41.9 27 27 27C12.1 27 0 14.9 0 0ZM323.8 -74H338.8V0H323.8ZM147.2 -59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM125.6 -59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM97.2 -72a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z',
-			front: 'M71.8 -74H86.8V0H71.8Z',
 			circles: [[265.8, -20, 20], [98.8, -27, 27]]
 		},
 		la: {
@@ -31,7 +29,6 @@ export const WORDMARK: Record<'large' | 'small', Record<Script, Drawing>> = {
 		ar: {
 			w: 351.5, up: 82.5, down: 26.5,
 			ink: 'M0 -14H39V-74H53V-14H73.9V-74H87.9V-14H142.1V-38H156.1V-14H173.7V-31.5H187.7V-21C187.7 -17.1 190.8 -14 194.7 -14C198.5 -14 201.7 -17.1 201.7 -21V-31.5H215.7V-21C215.7 -17.1 218.8 -14 222.7 -14C226.5 -14 229.7 -17.1 229.7 -21V-31.5H243.7V-14H309.3V-74H323.3V0H53C53 14.6 41.1 26.5 26.5 26.5C11.9 26.5 0 14.6 0 0ZM337.5 -74H351.5V0H337.5ZM150.9 -59.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM128.3 -59.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM98.6 -73a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z',
-			front: 'M73.9 -74H87.9V0H73.9Z',
 			circles: [[276.5, -20, 20], [100.9, -27, 27]]
 		},
 		la: {
