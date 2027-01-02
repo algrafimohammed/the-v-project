@@ -26,7 +26,8 @@
 		['white', 'Always white'],
 		['black', 'Always black']
 	] as const;
-	const nameOf = (v: IdeaPick) => `${v[0] === 'K' ? 'Sack ' : v[0] === 'P' ? 'Pomegranate ' : ''}${v.slice(1)} ${IDEAS[v].name}`;
+	const nameOf = (v: IdeaPick) => `${v[0] === 'K' ? 'Sack ' : v[0] === 'P' ? 'Pomegranate ' : v[0] === 'H' ? 'Shadow ' : ''}${v.slice(1)} ${IDEAS[v].name}`;
+	const SHADOWS = IDEA_PICKS.filter((v) => v[0] === 'H');
 	const POMEGRANATES = IDEA_PICKS.filter((v) => v[0] === 'P');
 	const SACKS = IDEA_PICKS.filter((v) => v[0] === 'K');
 	const number = (v: IdeaPick) => (v[0] === 'N' ? Number(v.slice(1)) : 0);
@@ -70,8 +71,10 @@
 	{#if open}
 		<div class="list">
 			<p><b>Logo 12</b><button type="button" onclick={() => (open = false)} aria-label="Close">×</button></p>
-			<b>Small icon: the pomegranate, ten ways</b>
+			<b>Small icon: playing with the shadow</b>
 			<small>Press a square to see it in the app.</small>
+			{@render squares(SHADOWS)}
+			<b>Small icon: the pomegranate, ten ways</b>
 			{@render squares(POMEGRANATES)}
 			<b>Small icon: letters from many alphabets</b>
 			{@render squares(LETTERS)}
