@@ -33,7 +33,7 @@ were written, and the orders beyond them judged, by the AI assistant that built 
 |---|---|---|---|---|
 | Found, of 100 possible orders | 70 | 48 | 64 | 37 |
 | Right, of 100 shown | 89 | 75 | 85 | 59 |
-| The same sentences after the fixes they led to: found | 67 | 54 | 60 | 40 |
+| The same sentences after the fixes they led to: found | 67 | 54 | 60 | 38 |
 | and right | 96 | 91 | 92 | 86 |
 
 Where the reader doubts a part or a word, only the two surest orders show; that costs some right ones.

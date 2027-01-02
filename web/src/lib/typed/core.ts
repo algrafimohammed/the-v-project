@@ -168,7 +168,7 @@ function pieces(T0: Read[], main: number, own: number[], l: Lang, know: Knowledg
 /** "Tore two pages from his notebook", "there is a war in Libya": the last phrase of a noun can often stand alone. */
 const STICKS: Record<Lang, RegExp> = {
 	it: /^(di|del|dello|della|dell['’]|dei|degli|delle|d['’]|a|ad|da|che)$/,
-	en: /^(of|than|that|as|'s)$/,
+	en: /^(of|than|that|as|to|'s)$/,
 	fa: /^(که|ی|و|مورد)$/,
 	ar: /^(ل|لل.*|ل.*|ك|أن|إن|الذي|التي|و|مثل|غير|دون|بين|من)$/
 };
@@ -279,7 +279,9 @@ function join(list: Piece[], T: Read[], l: Lang, free: Set<number>, know: Knowle
 		// "سنة بعد سنة", "giorno dopo giorno": the same word on both sides.
 		const again = /^(بعد|تلو|dopo|per|after|by|به|بعد|پس)$/;
 		const twice = again.test(y) && b.at.length === 2 && low(b.at[1]) === x;
-		if (l === 'ar') one = (both && /^(بالقرب|بالرغم|رغما|بعيدا|بعيدًا|قريبا|بدلا|بدلًا|فضلا|خوفا|بحثا|بناء)$/.test(bare(x)) && /^(من|عن|على)$/.test(y)) || (/^(فقط|حتى|تقريبا|جدا|أيضا)$/.test(bare(y)) && b.at.length === 1);
+		if (l === 'ar') one = (both && /^(بالقرب|بالرغم|رغما|بعيدا|بعيدًا|قريبا|بدلا|بدلًا|فضلا|خوفا|بحثا|بناء)$/.test(bare(x)) && /^(من|عن|على)$/.test(y)) || (/^(فقط|حتى|تقريبا|جدا|أيضا|للغاية)$/.test(bare(y)) && b.at.length === 1) || (/^(حوالي|نحو|زهاء)$/.test(bare(x)) && a.at.length === 1) || (b.at.length === 1 && /^أ/.test(bare(x)) && T[a.at.at(-1)! - 1].pos === 'ADJ' && T[b.h - 1].pos === 'NOUN' && /..ا$/.test(bare(y)));
+		// "وقد | وثقت": one with its verb.
+		if (l === 'ar' && a.at.length === 1 && /^[وف]?(قد|لقد|سوف)$/.test(bare(x)) && 'VK'.includes(b.k)) one = true;
 		// "بعضهم البعض", "هو الشهر الرابع | من السنة", "أستطيع الكشف | عن مصادري": one thing.
 		if (l === 'ar' && /^بعض(هم|هما|نا|كم|هن|ها|ه)$/.test(bare(x)) && bare(y) === 'البعض') one = true;
 		if (l === 'ar' && a.k === 'N' && T[a.h - 1].pos === 'NOUN' && bare(y) === 'من') one = true;
@@ -290,6 +292,8 @@ function join(list: Piece[], T: Read[], l: Lang, free: Set<number>, know: Knowle
 		// "جريمة ضد البشرية", "crime against …".
 		if (l === 'ar' && 'SON'.includes(a.k) && /^ضد$/.test(bare(y)) && nounish(a, T)) one = true;
 		if (l === 'en' && /^worth$/i.test(x) && 'OP'.includes(b.k)) one = true;
+		// "Eighty years old", "a little too late", "go see it".
+		if (l === 'en' && ((/^(years?|months?|weeks?|days?|hours?|minutes?|feet|foot|inches|meters?|metres?|miles?|kilometers?|kilometres?)$/.test(x) && /^(old|tall|long|high|wide|deep|away|late|early|older|younger|taller|longer|later|earlier)$/.test(y)) || (/^a (little|bit|lot)$/.test(a.at.map(low).join(' ')) && b.k === 'N') || (a.k === 'V' && b.k === 'C' && /^(go|come)$/.test(x) && T[b.at[0] - 1].pos === 'VERB'))) one = true;
 		if (l === 'en' && a.k === 'N' && T[a.h - 1].pos === 'ADJ' && FULL_OF.test(x) && b.k === 'P' && b.about !== 'time') one = true;
 		if (l === 'fa' && /^بدون$/.test(y) && b.k === 'P' && 'SO'.includes(a.k)) one = true;
 		if (l === 'it' && a.k === 'V' && a.at.length > 1 && /^(più|meno)$/.test(x) && /^(di|del|della|dell['’]|che)$/.test(y)) one = true;
@@ -490,7 +494,7 @@ function settle(p: { T: Read[]; list: Piece[] }, l: Lang, en?: Side): string | n
 	return null;
 }
 /** English words that only say all with the phrase behind them: "rich in", "afraid of". */
-const FULL_OF = /^(rich|full|sensitive|afraid|aware|proud|fond|capable|worthy|similar|close|immune)$/i;
+const FULL_OF = /^(rich|full|sensitive|afraid|aware|proud|fond|capable|worthy|similar|close|immune|junior|senior)$/i;
 const WANTS = /^(س|ف)?[يتنأ](ستطيع|حاول|ريد|نوي|قرر|ود|واصل|فضل|مكن)/;
 const ALONE: Record<Lang, RegExp> = { ar: /^(لدى|عند|في|على|إلى|من|عن|مع|بين)$/, fa: /^(به|از|با|در|بر|برای)$/, it: /^(di|a|da|in|con|per|tra|fra)$/, en: /^(of|at|from|with|for)$/ };
 const HAS = /^(بإمكاني|بإمكانك|بإمكانه|بإمكانها|بإمكاننا|بإمكانهم|بإمكانكم|بوسعي|بوسعك|بوسعه|بوسعها|بوسعنا|لدي|لديه|لديها|لديك|لديكم|لديهم|لدينا|عندي|عنده|عندها|عندك|عندكم|عندهم|عندنا|له|لها|لهم|لك|لكم|لنا|لي)$/;
@@ -584,7 +588,7 @@ function allowed(q: number[], s: Seen): boolean {
 		const first = bare(words(P[0], T)[0]);
 		if (first === 'يا' || (first === 'ها' && q[0] !== 0)) return false;
 		// "وأعطت": the "و" written on the first word keeps it first.
-		if (q[0] !== 0 && (/^وس[يتنأ]./.test(first) || (/^و[يتنأ]../.test(first) && T[P[0].at[0] - 1].pos === 'VERB' && s.F && s.F.has(first.slice(1), 'V') > 0.9) || (/^و../.test(first) && s.F && s.F.has(first, 'conj') > 0.5))) return false;
+		if (q[0] !== 0 && (/^و(قد|لقد)$|^وس[يتنأ]./.test(first) || (/^و[يتنأ]../.test(first) && T[P[0].at[0] - 1].pos === 'VERB' && s.F && s.F.has(first.slice(1), 'V') > 0.9) || (/^و../.test(first) && s.F && s.F.has(first, 'conj') > 0.5))) return false;
 		// "أنني أريد" never opens, and "يجب أن": what one must do isn't done by the noun in between.
 		if (q[0] !== 0 && /^(أنه|أنها|أنهم|أنني|أني|أنك|أننا|أن)$/.test(words(P[q[0]], T)[0])) return false;
 		if (S > 0 && S > V && V >= 0 && was('S') < was('V') && /^(يجب|ينبغي|يمكن)$/.test(bare(T[p.root - 1].t))) return false;
@@ -689,7 +693,7 @@ function allowed(q: number[], s: Seen): boolean {
 		// "She looks pretty": what she looks stands right behind.
 		const J = q.findIndex((i) => (T[P[i].h - 1].pos === 'ADJ' || (V >= 0 && LINKS.test(words(P[q[V]], T).at(-1)!) && !/ly$/.test(T[P[i].h - 1].t) && P[i].k === 'T' && P[i].about !== 'time')) && P[i].at.length <= 3 && P[i].at[0] === P[was('V')]?.at.at(-1)! + 1 && !'VNS'.includes(P[i].k));
 		if (V >= 0 && J >= 0 && J !== V + 1) return false;
-		if (O >= 0 && O > V && between(V, O).some((x) => x.k !== 'L') && !between(was2(q, 'V', P), was2(q, 'O', P)).length) return false;
+		if (O >= 0 && O > V && between(V, O).some((x) => x.k !== 'L') && !P.slice(was('V') + 1, was('O')).some((x) => x.k !== 'L')) return false;
 		if (C >= 0 && (C < H) !== was('C') < was('VN')) return false;
 		if (C >= 0 && between(H, C).some((x) => 'PT'.includes(x.k)) && !P.slice(Math.min(was('VN'), was('C')) + 1, Math.max(was('VN'), was('C'))).some((x) => 'PT'.includes(x.k))) return false;
 		for (let i = 0; i < q.length; i++) {
@@ -697,6 +701,18 @@ function allowed(q: number[], s: Seen): boolean {
 			const x = P[q[i]];
 			const w = words(x, T)[0].toLowerCase();
 			if (i < h && x.k === 'P' && (s.inside || (/^(from|of|with|for|to)$/.test(w) && V >= 0 && words(P[q[V]], T)[0].toLowerCase() === 'there'))) return false;
+			// "In from Algiers", "from the flowers", "to Mary", "on the hook" of "put": these hold on to the verb or its object.
+			if (i < h && x.k === 'P' && x.about !== 'time' && (T[x.at[1] - 1]?.pos === 'ADP' || (/^(from|to|into|onto|about|under)$/.test(w) && O >= 0) || (w === 'like' && V >= 0 && LINKS.test(words(P[q[V]], T).at(-1)!)) || (V >= 0 && O >= 0 && /^(put|puts|putting|place|places|placed|set|sets|lay|laid)$/i.test(words(P[q[V]], T).at(-1)!)))) return false;
+			// A question without a word that asks opens with its verb.
+			if (i < h && p.asks && W < 0 && (S < 0 || S > Math.min(...[V, K, B].filter((y) => y >= 0)))) return false;
+			if (i < h && x.loose === 'N' && T[P[was('N')]?.h - 1]?.pos === 'NOUN') return false;
+			// "Only the manufacturer …" says something else.
+			if (x.at.length === 1 && /^(only|too|either|just|even)$/.test(w)) return false;
+			// "Smarter than humans".
+			if (w === 'than' && q[i - 1] !== q[i] - 1) return false;
+			if (C >= 0 && i > C && x.about !== 'time' && was('C') > q[i]) return false;
+			// "Was drastically shortened", not "drastically was shortened".
+			if (S >= 0 && i > S && i < h && /ly$/.test(w) && V >= 0 && P[q[V]].at.length > 1 && !/^(probably|certainly|usually|normally|generally|really|finally|apparently|obviously|clearly|actually)$/.test(w)) return false;
 			// "On him, Sami doesn't have his gun".
 			if (i < h && x.k === 'P' && x.at.length === 2 && /^(me|you|him|her|it|us|them)$/i.test(words(x, T)[1]) && !/^(for|to|without|after|before|behind|above|below)$/.test(w)) return false;
 			// "Remember Walid as a boy": it is he who was one.
@@ -830,7 +846,6 @@ const DEGREE = /^(completely|totally|fully|absolutely|entirely|utterly|thoroughl
 const LINKS = /^(look|seem|feel|sound|smell|taste|stay|become|get)(s|ed|es)?$|^(felt|stayed|became|got|getting|looking|feeling)$/i;
 const FIXED = /^(in (pratica|atto|moto|giro|scena|considerazione|discussione|dubbio|ordine|vendita|mente|piedi)|per (scontato|scontata|buono|buona|caso)|a (termine|posto|punto|fuoco|memoria)|al corrente|alla luce)\b/i;
 const STANDS = set('stands stood sits sat lies lay hangs hung lives lived comes came appears appeared');
-const was2 = (q: number[], k: string, P: Piece[]) => P.findIndex((x) => k.includes(x.k)) + 0 * q.length;
 const isPhrase = (x: Piece, T: Read[], l: Lang) => x.at.some((p) => T[p - 1].role === 'case' && T[p - 1].head === x.h) || (l === 'ar' && /^(ب|ل)/.test(T[x.at[0] - 1].t) && T[x.h - 1].pos === 'NOUN' && x.at[0] === x.h);
 /** "It" in front of what it stands for. */
 const cataphor = (x: Piece, T: Read[]) => !x && !T;
