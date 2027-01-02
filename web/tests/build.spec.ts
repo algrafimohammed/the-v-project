@@ -22,9 +22,11 @@ test('the built site has no link to the repository and no mention of the code li
 	const all = files(build).filter((path) => !/\.(woff2?|png|ico)$/.test(path));
 	expect(all.length).toBeGreaterThan(100);
 
+	// The translator's own license (MPL 2.0), whole on the credits page, names the GNU licenses it allows beside it.
+	const inMPL = /General Public License, Version 2\.1, the GNU Affero/g;
 	// Pages, scripts and styles. The license as people write it, so that letters inside a random hash (AgPl) don't count.
 	for (const path of all.filter((p) => !p.startsWith(data))) {
-		const hit = /[Aa]lgrafi[Mm]ohammed|\bAGPL\b|\bagpl-\d|Affero/.exec(readFileSync(path, 'latin1').replaceAll(CONTACT_EMAIL, ''));
+		const hit = /[Aa]lgrafi[Mm]ohammed|\bAGPL\b|\bagpl-\d|Affero/.exec(readFileSync(path, 'latin1').replaceAll(CONTACT_EMAIL, '').replaceAll(inMPL, ''));
 		if (hit) found.push(`${path}: ${hit[0]}`);
 	}
 	// The dictionaries: a language's database may be cut into parts (full-01.bin, full-02.bin…), joined

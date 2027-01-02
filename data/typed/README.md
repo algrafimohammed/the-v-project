@@ -25,15 +25,13 @@ All are packed with gzip; `web/src/lib/typed/pack.ts` reads the blocks inside. S
 The reader, on treebank sentences it never saw: of 100 subjects and objects it finds 74 in Arabic, 85 in
 Italian, 80 in Persian and 91 in English; of 100 it names, 77, 82, 78 and 88 are right.
 
-The orders, on 100 sentences a language (Tatoeba) whose valid orders were written down before any tool ran on
-them, in three rounds of 40, 30 and 30, each scored once before anything was changed because of it. The lists
-were written, and the orders beyond them judged, by the AI assistant that built this, not by native speakers.
+The orders, on 100 sentences a language that nothing had seen before (everyday Tatoeba sentences as Firefox
+translates them), scored once. Their valid orders were written down before any tool ran on them; the lists were
+written, and the orders beyond them judged, by the AI assistant that built this, not by native speakers.
 
 | | Italian | Arabic | Persian | English |
 |---|---|---|---|---|
-| Found, of 100 possible orders | 70 | 48 | 64 | 37 |
-| Right, of 100 shown | 89 | 75 | 85 | 59 |
-| The same sentences after the fixes they led to: found | 67 | 54 | 60 | 38 |
-| and right | 96 | 91 | 92 | 86 |
+| Found, of 100 possible orders | 76 | 63 | 66 | 58 |
+| Right, of 100 shown | 91 | 87 | 85 | 85 |
 
 Where the reader doubts a part or a word, only the two surest orders show; that costs some right ones.
