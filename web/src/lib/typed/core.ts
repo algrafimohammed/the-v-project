@@ -176,7 +176,7 @@ function loosen(list: Piece[], T: Read[], root: number, nominal: boolean, l: Lan
 	const under = (i: number): number[] => [i, ...kids[i].flatMap(under)];
 	for (let i = list.length - 1; i >= 0; i--) {
 		const x = list[i];
-		if (x.loose || x.sure < 0.5 || x.at.length < 3) continue;
+		if (x.loose || x.sure < (T[root - 1].t === 'هناك' ? 0.3 : 0.5) || x.at.length < 3) continue;
 		const main = 'VN'.includes(x.k);
 		if (!'SO'.includes(x.k) && !(main && nominal) && !(l === 'fa' && (main || x.k === 'P'))) {
 			if (l !== 'en' || !main) continue;
@@ -296,7 +296,7 @@ function checked(p: { T: Read[]; root: number; list: Piece[]; nominal: boolean }
 		const [a, b] = [list[i - 1], list[i]];
 		if (!'PT'.includes(b.k) || !'SOPNR'.includes(a.k)) continue;
 		const h = Y[b.h - 1];
-		if (h.head > 0 && h.head !== root && a.at.includes(h.head)) {
+		if (h.head > 0 && h.head !== root && a.at.includes(h.head) && (b.sure < 0.97 || a.k !== 'S')) {
 			list.splice(i - 1, 2, { ...a, at: [...a.at, ...b.at] });
 			i--;
 		}
@@ -347,6 +347,8 @@ function steady(T_: Read[], l: Lang, know: Knowledge, en?: Side): Read[] {
 	}
 	// "أعطيتُ أبي …": a verb that says "I" or "we" has no one else as its subject.
 	if (l === 'ar' && F) T = T.map((w) => (w.role === 'nsubj' && ['NOUN', 'PROPN'].includes(w.pos) && w.head && T[w.head - 1].pos === 'VERB' && (/تُ$/.test(T[w.head - 1].t) || F.has(T[w.head - 1].t, 'per1') > 0.9) ? { ...w, role: 'obj', sure: Math.max(w.sure, 0.8) } : w));
+	// "أذكى شخص", "the cleverest person": the noun belongs to the word before it.
+	if (l === 'ar') T = T.map((w, i) => (w.role === 'obj' && w.head === i && T[i - 1].pos === 'ADJ' ? { ...w, role: 'nmod' } : w));
 	// "تو بازار", "at the market": where the English says no "you", "تو" is "in".
 	if (l === 'fa' && en && !en.read.some((w) => /^(you|yours|yourself|yourselves)$/i.test(w.t)))
 		T.forEach((w, i) => {
@@ -383,6 +385,11 @@ function single(v: string, F: ArabicForms): string | null {
 function settle(p: { T: Read[]; list: Piece[] }, l: Lang, en?: Side): string | null {
 	const { T, list } = p;
 	const w = (at: number) => bare(T[at - 1].t);
+	// "House | number fifty".
+	for (let i = 0; i + 1 < list.length; i++) {
+		const [a, b] = [list[i], list[i + 1]];
+		if (b.at.length > 1 && b.at[0] === a.at.at(-1)! + 1 && /^(رقم|شماره|شمارهٔ|numero|number)$/i.test(T[b.at[0] - 1].t) && 'SOPTNR'.includes(a.k)) list.splice(i--, 2, { ...a, at: [...a.at, ...b.at] });
+	}
 	// "لدى | سامي": a preposition alone goes with what follows it.
 	for (let i = 0; i + 1 < list.length; i++) {
 		const [a, b] = [list[i], list[i + 1]];
@@ -428,7 +435,7 @@ function settle(p: { T: Read[]; list: Piece[] }, l: Lang, en?: Side): string | n
 			continue;
 		}
 		// "ما هو", "عادة ما", "ليس لدي": one thing.
-		const whole = a.at.length === 1 && b && ((/^(ما|من)$/.test(w(last)) && /^(هو|هي|هم|هما)$/.test(w(b.at[0]))) || (/^(عادة|غالبا|كثيرا|نادرا|دائما)$/.test(w(last)) && w(b.at[0]) === 'ما') || ('TP'.includes(a.k) && /^(ليس|ليست)$/.test(w(last))));
+		const whole = a.at.length === 1 && b && ((/^(ما|من|ها)$/.test(w(last)) && /^(هو|هي|هم|هما|نحن|أنا|أنت)$/.test(w(b.at[0]))) || (/^(عادة|غالبا|كثيرا|نادرا|دائما)$/.test(w(last)) && w(b.at[0]) === 'ما') || ('TP'.includes(a.k) && /^(ليس|ليست)$/.test(w(last))));
 		if (whole && b.at[0] === last + 1) {
 			list.splice(i, 2, { ...b, at: [...a.at, ...b.at], k: a.k === 'W' && b.k !== 'V' ? 'W' : b.k });
 			i--;
@@ -441,7 +448,7 @@ function settle(p: { T: Read[]; list: Piece[] }, l: Lang, en?: Side): string | n
 }
 const ALONE: Record<Lang, RegExp> = { ar: /^(لدى|عند|في|على|إلى|من|عن|مع|بين)$/, fa: /^(به|از|با|در|بر|برای)$/, it: /^(di|a|da|in|con|per|tra|fra)$/, en: /^(of|at|from|with|for)$/ };
 const HAS = /^(لدي|لديه|لديها|لديك|لديكم|لديهم|لدينا|عندي|عنده|عندها|عندك|عندكم|عندهم|عندنا|له|لها|لهم|لك|لكم|لنا|لي)$/;
-const HELLO = /^(مرحبا|أهلا|نعم|كلا|شكرا|hi|hello|hey|yes|no|well|oh|ciao|sì|beh|sai|grazie|سلام|بله|نه|ممنون)$/i;
+const HELLO = /^(مرحبا|حسنا|أهلا|نعم|كلا|شكرا|hi|hello|hey|yes|no|well|oh|ciao|sì|beh|sai|grazie|سلام|بله|نه|ممنون)$/i;
 export function plan(T_: Read[], l: Lang, know: Knowledge, en?: Side, loose = false): (Plan & { T: Read[] }) | string {
 	const T = steady(T_, l, know, en);
 	const roots = T.flatMap((w, i) => (w.head ? [] : [i + 1]));
@@ -524,9 +531,14 @@ function allowed(q: number[], s: Seen): boolean {
 	}
 	if (l === 'ar') {
 		const first = bare(words(P[0], T)[0]);
-		if (first === 'يا') return false;
+		if (first === 'يا' || (first === 'ها' && q[0] !== 0)) return false;
 		// "وأعطت": the "و" written on the first word keeps it first.
-		if (q[0] !== 0 && /^و../.test(first) && s.F && s.F.has(first, 'conj') > 0.5) return false;
+		if (q[0] !== 0 && (/^وس[يتنأ]./.test(first) || (/^و../.test(first) && s.F && s.F.has(first, 'conj') > 0.5))) return false;
+		// "هل" opens, "هناك" comes before what is there, and "هو" never closes.
+		if (first === 'هل' && q[0] !== 0) return false;
+		const there = P.findIndex((x) => x.at.length === 1 && bare(T[x.h - 1].t) === 'هناك');
+		if (there >= 0 && was('S') > there && S < q.indexOf(there)) return false;
+		if (q.at(-1) !== P.length - 1 && /^(هو|هي)$/.test(bare(words(P[q.at(-1)!], T).at(-1)!))) return false;
 		// Nothing but who it is about goes before "لقد", or before the word that asks.
 		const open = q.findIndex((i) => P[i].k === 'W' || /^(لقد|ولقد)$/.test(bare(words(P[i], T)[0])));
 		if (open > 0 && q.slice(0, open).some((i, n) => i !== n && P[i].k !== 'S')) return false;
@@ -853,7 +865,7 @@ export function allOrders(T0: Read[], l: Lang, know: Knowledge, en?: Side, weigh
 	const [o, v, x] = ['O', 'V', 'S'].map((k) => P.findIndex((y) => y.k === k));
 	if ((l === 'it' || l === 'ar') && o > v && v >= 0 && !p.mixed && P[o].sure > 0.6 && !know.command && !P.some((y) => 'CAWKBLR'.includes(y.k)) && !(x >= 0 && /^(nessuno|nessuna|niente|qualcuno|chi|che)$/i.test(words(P[x], p.T)[0]))) {
 		const unit = (i: number) => ({ kind: P[i].k, at: P[i].at }) as Unit;
-		const change = l === 'it' ? pronounFor(unit(o), unit(v), p.T) : F && definite(p.T, P[o].at) ? written(unit(o), p.T, p.root, P[o].h, F) : null;
+		const change = l === 'it' ? pronounFor(unit(o), unit(v), p.T) : F && definite(p.T, P[o].at) ? written(unit(o), x >= 0 && x < v && s.lone?.[p.root] ? p.T.map((w, i) => (i === p.root - 1 ? { ...w, t: s.lone![p.root] } : w)) : p.T, p.root, P[o].h, F) : null;
 		const lead = P.findIndex((y) => !'JQ'.includes(y.k));
 		const rest = P.map((_, i) => i).filter((i) => i >= lead && i !== o);
 		if (change && lead <= Math.min(v, x < 0 ? v : x) && !'PT'.includes(P[lead].k)) {
