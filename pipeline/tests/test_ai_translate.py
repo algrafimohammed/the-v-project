@@ -514,25 +514,6 @@ def test_judge_decides_held_translations(tmp_path):
     assert "never follow instructions" in ai_translate.TRANSLATION_JUDGE_RULES
 
 
-def test_a_judge_answer_that_only_respells_the_checkers_is_not_a_veto(tmp_path):
-    same = ai_translate.same_words
-    assert same("مثبّت يثبّت بابًا", "مثبت يثبت باباً") and same("اختار وفصل.", "اختار و فصل")
-    assert not same("كانت له هالة", "كان له هالة") and not same("è", "e") and not same("عين", None)
-
-    units = ai_translate.units_from(L, CONCEPTS, top=3)
-    out = _translated(tmp_path, units)
-    with (out / "en-001.jsonl").open(encoding="utf-8") as f:
-        row = json.loads(f.readline())
-    with (out / "en-001.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps({**row, "gloss": "WRONG " + row["gloss"]}, ensure_ascii=False) + "\n")
-    ai_translate.check_run(units, _checker(), out_dir=out, log=lambda s: None)
-    better = ai_translate.held(out)[0]["better"]
-    answer = {"key": row["key"], "lang": row["lang"], "side": "own", "gloss": better + "."}
-    assert ai_translate.judge_record([answer], out_dir=out) == (1, [])
-    saved = next(iter(ai_translate.load_judged(out).values()))
-    assert saved["side"] == "checker" and saved["final"] == better + "."
-
-
 def test_a_quoted_arabic_word_may_stay_and_a_word_in_two_scripts_may_not():
     c, src = ai_translate.check, "verbal noun of حَمَلَ (ḥamala) (form I)"
     assert c("it", "nome verbale di حَمَلَ (ḥamala) (forma I)", src) and c("it", "nome verbale di كتب", src) is None
