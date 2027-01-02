@@ -1,0 +1,60 @@
+# Throwaway: tries models that fit a laptop as checkers of translations, on GitHub's own machine. Uses no keys,
+# changes nothing and is never merged.
+name: local-check-probe
+on:
+  push:
+    branches: [claude/project-thread-qbjtga]
+    paths: [.github/workflows/local-check-probe.yml, pipeline/tools/local_check_probe.py]
+permissions:
+  contents: read
+concurrency:
+  group: local-check-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: [0, 1, 2, 3]
+        setup:
+          - {name: ajax-quick, model: ajax, think: 0, temp: 0}
+          - {name: gemma-quick, model: gemma, think: 0, temp: 0}
+          - {name: ajax-think, model: ajax, think: 1, temp: 1.0}
+          - {name: gemma-think, model: gemma, think: 1, temp: 1.0}
+    name: ${{ matrix.setup.name }} ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r pipeline/requirements.txt
+      - name: Get llama.cpp and the model
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          nproc; free -g; df -h /; lscpu | grep 'Model name'
+          mkdir -p ~/l ~/m && cd ~/l
+          gh release download --repo ggml-org/llama.cpp --pattern 'llama-*-bin-ubuntu-x64.tar.gz'
+          tar xzf llama-*.tar.gz; ls | head
+          HF=https://huggingface.co
+          cd ~/m
+          if [ ${{ matrix.setup.model }} = ajax ]; then
+            curl -fsSL --retry 5 -C - -o base.gguf $HF/pewdsiepie/Ajax-9B-GGUF/resolve/main/ajax-base-Q4_K_M.gguf
+            curl -fsSL --retry 5 -C - -o adapter.gguf $HF/pewdsiepie/Ajax-9B-GGUF/resolve/main/ajax-adapter-f32.gguf
+          else
+            curl -fsSL --retry 5 -C - -o base.gguf $HF/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+          fi
+          ls -l; sha256sum *.gguf
+      - name: Ask it
+        working-directory: pipeline
+        env: {PYTHONPATH: ., PYTHONUNBUFFERED: "1"}
+        run: |
+          S=$(find ~/l -name llama-server -type f | head -1); "$S" --version || true
+          L=""; [ -f ~/m/adapter.gguf ] && L="--lora $HOME/m/adapter.gguf"
+          LD_LIBRARY_PATH=$(dirname "$S") "$S" -m ~/m/base.gguf $L --jinja -c 16384 -np 1 -t 4 --host 127.0.0.1 --port 8080 > ~/server.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 5; done
+          python tools/local_check_probe.py ${{ matrix.setup.name }} ${{ matrix.setup.think }} ${{ matrix.setup.temp }} ${{ matrix.shard }} 4
+      - name: The server's own log
+        if: always()
+        run: free -g; tail -n 40 ~/server.log
