@@ -12852,3 +12852,26 @@
 {"key":"68d6db339d1b996a","sense":"fa:یکبار دیگر|adv|d7d40ac8","pick":"wk_963843790950","reason":"c6 matches again one more time","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01"}
 {"key":"dd6174df4277a0c5","sense":"fa:یکدست|adj|38a7a63f","pick":"wd_Q128413576","reason":"c1 matches pure definition","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01"}
 {"key":"c84017037e74042f","sense":"fa:یکدست|adj|4ea31783","pick":"wk_7a2b42b53fd1","reason":"c1 matches homogeneous definition","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01"}
+{"key":"53f9413e451a063a","sense":"fa:فرنگ|name|e3772ac4","pick":"wk_1cfe47cd91cd","reason":"direct translation France","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"a66f22516d3e9aa2","sense":"fa:قاتی|adj|b746d792","pick":"wk_9dba79fe07ea","reason":"mixed meaning identical","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"cce69f769c107ce5","sense":"fa:قاجار|noun|f5b91bf0","pick":"wk_b2a996c4c412","reason":"Exact match tribe member","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"f64ef3da2ca86a31","sense":"fa:قاجاریه|name|f910094b","pick":"wk_deabaa308d33","reason":"Refers to Qajar dynasty","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"a230c07bdba96c6e","sense":"fa:لاستیک|noun|df0b692c","pick":"wk_64f6fe24d869","reason":"Means condom, flexible sleeve","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"380565cd387525cb","sense":"fa:مانده|adj|511e9911","pick":"wk_15da958a7055","reason":"tired matches","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"12f5cd122311ee93","sense":"fa:موزون|adj|bbf19d5d","pick":"wk_c9edaaa52898","reason":"elegant matches","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"badc6e9a56451142","sense":"fa:نیمه|adj|6dbdd59a","pick":"wk_ba6d7cedd6f9","reason":"half matches","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"be0b76196ffadb3c","sense":"fa:پادصدا|noun|e7c6c4a6","pick":null,"reason":"antiphonal book, not word","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"e4b597622374a2a4","sense":"fa:پذیرفتاری|noun|d85e7dec","pick":"wk_8708c2ee9d1b","reason":"susceptibility matches","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"aea8096abe8e13f4","sense":"fa:پوش‌برگ|noun|32840cb4","pick":"wk_31cf0968ce3a","reason":"foil matches","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"1266e033b567a35c","sense":"fa:چرخش‌گیر|noun|118de75e","pick":"wk_ca32bd4148ae","reason":"straightener matches","model":"groq/openai/gpt-oss-20b","date":"2027-01-02"}
+{"key":"131a9a60c9853055","sense":"fa:کاشتینه|noun|ce22e408","pick":"wn_03563710-n","reason":"implant matches prosthesis definition","model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-02"}
+{"key":"675470d8bac36880","sense":"fa:کاشی|noun|fad7abc8","pick":"wk_a85feda8c825","reason":"tile matches ceramic sheet definition","model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-02"}
+{"key":"e18db1f31ef783a0","sense":"fa:کلاگیس|noun|cbc6bce2","pick":"wk_b087463596d7","reason":"wig matches artificial hair head","model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-02"}
+{"key":"3d2ef6a2323ef8b6","sense":"fa:گروهی|noun|64292b1c","pick":"wk_8d08755ba7f4","reason":"group matches general definition","model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-02"}
+{"key":"46f955e826c78646","sense":"fa:گوجه‌فرنگی|noun|321f6b7e","pick":"wn_07734017-n","reason":"tomato fruit definition matches","model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-02"}
+{"key":"9934301309387142","sense":"fa:یک‌صدایی|noun|5a172025","pick":"wn_07024705-n","reason":"monophony matches single vocal part","model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-02"}
+{"key":"fbea2077f8845ff7","sense":"fa:لاش‌برگ|noun|5f04582c","pick":"wk_440b00afc8ce","reason":"Both refer to bedding material for animals.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"f3575c74da3a07f8","sense":"fa:لاعلاج|adj|f8135a41","pick":"wk_c0dd48da7064","reason":"Both mean unable to be remedied or cured.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"0e07feff468f1187","sense":"fa:لثوی|adj|99d6e46e","pick":"wk_1127b86b075c","reason":"Both refer to the alveolar ridge of the jaw.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"af732c5c30322ad6","sense":"fa:لجن‌روب|noun|2b2ef70b","pick":"wk_b01b4f4d68d2","reason":"Both refer to a tool or instrument for scraping.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"99daf8a18ec50321","sense":"fa:لحد|noun|83d8fafd","pick":"wd_Q173387","reason":"Both refer to a burial place or grave.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}

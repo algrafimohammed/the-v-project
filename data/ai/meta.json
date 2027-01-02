@@ -35,54 +35,55 @@
     "ar": {
       "check:links": 52180,
       "check:waiting:gemini": 52180,
+      "disputed": 2,
       "judged": 5022,
-      "linked": 17928,
+      "linked": 17937,
       "no-candidates": 22823,
-      "none": 6392,
+      "none": 6390,
       "queued": 47152,
       "spotcheck-waiting": 353,
       "vetoed": 362,
-      "waiting:workers": 9,
       "with-candidates": 24329
     },
     "en": {
       "check:links": 96644,
       "check:waiting:gemini": 96644,
+      "disputed": 2653,
       "judged": 5767,
-      "linked": 8244,
+      "linked": 10629,
       "no-candidates": 17210,
-      "none": 38718,
+      "none": 38719,
       "queued": 103640,
-      "spotcheck-waiting": 192,
+      "spotcheck-waiting": 230,
       "vetoed": 658,
-      "waiting:gemini": 1,
-      "waiting:workers": 39467,
+      "waiting:workers": 34429,
       "with-candidates": 86430
     },
     "it": {
       "check:links": 124151,
       "check:waiting:gemini": 124151,
+      "disputed": 1730,
       "judged": 3863,
-      "linked": 17499,
+      "linked": 20809,
       "no-candidates": 57475,
       "none": 18200,
       "queued": 120618,
-      "spotcheck-waiting": 367,
+      "spotcheck-waiting": 427,
       "vetoed": 439,
-      "waiting:workers": 27444,
+      "waiting:workers": 22404,
       "with-candidates": 63143
     },
     "fa": {
       "check:links": 43821,
       "check:waiting:gemini": 43821,
+      "disputed": 4,
       "judged": 3202,
-      "linked": 12260,
+      "linked": 12279,
       "no-candidates": 11610,
       "none": 2786,
       "queued": 26679,
       "spotcheck-waiting": 278,
       "vetoed": 130,
-      "waiting:workers": 23,
       "with-candidates": 15069
     }
   },
@@ -90,47 +91,53 @@
     "links/ar": [
       {
         "name": "ar-001.jsonl",
-        "bytes": 12853742,
-        "rows": 17928
+        "bytes": 12859983,
+        "rows": 17937
       }
     ],
     "rejected/ar": [],
     "links/en": [
       {
         "name": "en-001.jsonl",
-        "bytes": 6251867,
-        "rows": 8244
+        "bytes": 7963749,
+        "rows": 10629
       }
     ],
     "rejected/en": [],
     "links/it": [
       {
         "name": "it-001.jsonl",
-        "bytes": 12258973,
-        "rows": 17499
+        "bytes": 14452936,
+        "rows": 20809
       }
     ],
     "rejected/it": [],
     "links/fa": [
       {
         "name": "fa-001.jsonl",
-        "bytes": 8826792,
-        "rows": 12260
+        "bytes": 8838843,
+        "rows": 12279
       }
     ],
     "rejected/fa": [],
-    "disputed": [],
+    "disputed": [
+      {
+        "name": "disputed-001.jsonl",
+        "bytes": 6047058,
+        "rows": 4389
+      }
+    ],
     "spotcheck": [
       {
         "name": "spotcheck-001.jsonl",
-        "bytes": 779866,
-        "rows": 1190
+        "bytes": 844514,
+        "rows": 1288
       }
     ],
     "vetoes": [
       {
         "name": "vetoes-001.jsonl",
-        "bytes": 2559551,
+        "bytes": 2559767,
         "rows": 1589
       }
     ]

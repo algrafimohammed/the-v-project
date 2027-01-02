@@ -881,6 +881,13 @@ def judge_list(units: list[Unit] | None = None, out_dir: Path = OUT, limit: int 
     return out
 
 
+def same_words(a: str, b: str | None) -> bool:
+    """Whether two translations differ only in spaces, punctuation or Arabic vowel marks."""
+    def bare(t: str) -> str:
+        return "".join(c for c in re.sub("[\u064b-\u0652\u0670\u0640]", "", t) if unicodedata.category(c)[0] not in "ZPCS").casefold()
+    return bool(b) and bare(a) == bare(b)
+
+
 def judge_record(answers: Iterable[dict], *, out_dir: Path = OUT, model: str = "claude") -> tuple[int, list[str]]:
     """Save the judge's decisions on held translations. Returns how many were saved and a line per skipped answer."""
     pending = {(r["key"], r["lang"]): r for r in held(out_dir)}
@@ -906,10 +913,11 @@ def judge_record(answers: Iterable[dict], *, out_dir: Path = OUT, model: str = "
             if not final:
                 problems.append(f"{key} {lang}: the judge's own translation is missing, too long or in the wrong script")
                 continue
-            if final == r["gloss"]:
-                side = "gemini"           # a free choice equal to one of the two answers is not a veto
-            elif final == r.get("better"):
+            # a free choice that only respells one of the two answers is that side's, not a veto
+            if same_words(final, r.get("better")):
                 side = "checker"
+            elif same_words(final, r["gloss"]):
+                side = "gemini"
         else:
             problems.append(f"{key} {lang}: side must be gemini, checker or own")
             continue

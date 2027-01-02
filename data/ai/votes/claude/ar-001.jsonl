@@ -5545,3 +5545,7 @@
 {"key":"0727796a503847f9","sense":"ar:نقيبة|noun|29b0e1aa","pick":null,"side":"own","reason":"no option has this meaning","model":"claude","date":"2027-01-01"}
 {"key":"3202520776785a1e","sense":"ar:نم|verb|7a49f3a4","pick":"wk_6a1a880324bb","side":"workers","reason":"means to report or inform against","model":"claude","date":"2027-01-01"}
 {"key":"ab1fc56b8ca38f8a","sense":"ar:هاد|verb|9e7aa292","pick":"wk_f50fef5e5ad1","side":"own","reason":"repent in the religious sense","model":"claude","date":"2027-01-01"}
+{"key":"2dae057709e2e6df","sense":"ar:كفت|verb|9ad120c9","pick":"wk_5f634bfc2605","side":"own","reason":"to gather toward oneself; gather was not among the options","model":"claude","date":"2027-01-02"}
+{"key":"157c988bc9a90f67","sense":"ar:كفت|verb|9e1aa940","pick":"wk_5f634bfc2605","side":"own","reason":"to gather toward oneself; gather was not among the options","model":"claude","date":"2027-01-02"}
+{"key":"28836f21a07f4e31","sense":"ar:كفت|verb|9ad120c9","pick":"wk_5f634bfc2605","side":"own","reason":"to gather toward oneself; gather was not among the options","model":"claude","date":"2027-01-02","carried_from":"2dae057709e2e6df"}
+{"key":"51c9206c90a41bd5","sense":"ar:كفت|verb|9e1aa940","pick":"wk_5f634bfc2605","side":"own","reason":"to gather toward oneself; gather was not among the options","model":"claude","date":"2027-01-02","carried_from":"157c988bc9a90f67"}

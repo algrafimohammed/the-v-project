@@ -26565,3 +26565,5 @@
 {"key":"4b5c204c42e82c2b","sense":"ar:ينبوت|noun|39a68620","pick":"wk_33e659953588","reason":"Bean trefoil is the common name for Anagyris foetida.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
 {"key":"bd447226ae2aae0b","sense":"ar:يهوذا|name|34cd277a","pick":"wk_066e79056cf0","reason":"Judas Iscariot is the disciple.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
 {"key":"5d84172846e234d4","sense":"ar:يوحنا|name|1b341777","pick":null,"reason":"None of the candidates are the name John.","model":"gemini-3.1-flash-lite","date":"2026-12-28"}
+{"key":"28836f21a07f4e31","sense":"ar:كفت|verb|9ad120c9","pick":"wk_96c8fa9f944d","reason":"Both relate to drawing in or absorbing.","model":"gemini-flash-lite-latest","date":"2026-12-27","carried_from":"2dae057709e2e6df"}
+{"key":"51c9206c90a41bd5","sense":"ar:كفت|verb|9e1aa940","pick":"wk_96c8fa9f944d","reason":"Both relate to drawing in or absorbing.","model":"gemini-flash-lite-latest","date":"2026-12-27","carried_from":"157c988bc9a90f67"}

@@ -19908,3 +19908,14 @@
 {"key":"677f7281ffe348a6","sense":"ar:ٱليسع|name|106f5035","pick":"wk_2631f0d4603e","reason":"same meaning (prophet Elisha)","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01"}
 {"key":"3230da4cad30fcd5","sense":"ar:ٱمتحان|noun|36d2b0a3","pick":"wk_919b039d0537","reason":"examination matches act of examining","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01"}
 {"key":"50cee7f930d25ce7","sense":"ar:ٱنتخاب|noun|ed9c23ea","pick":"wk_b636ae5ed46f","reason":"same meaning (election)","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01"}
+{"key":"aaa1cf9672043281","sense":"ar:محتار|adj|c734d9ae","pick":"wk_0c2bbe0a22a7","reason":"same meaning bewildered","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"4e0baaa6a1774328","sense":"ar:محتار|adj|ec8389ec","pick":"wk_262ad1869054","reason":"indecisive definition matches","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"72faa1335bec0b49","sense":"ar:مرس|adj|401428f5","pick":"wk_1a0da6cb6075","reason":"experienced meaning aligns","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"baf8fe68a64b0c76","sense":"ar:مرس|verb|dfab69e3","pick":"wk_461abcb14cd0","reason":"Means to macerate/soften by soaking","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"05c86bd5bdea7652","sense":"ar:مرهق|adj|828e3de6","pick":"wk_ab3ac729ade7","reason":"Matches stressful meaning","model":"groq/openai/gpt-oss-120b","date":"2027-01-02"}
+{"key":"0b09eb625378010e","sense":"ar:مرهق|adj|9a2950df","pick":"wn_01189998-a","reason":"Both describe something weighing heavily on the senses or spirit.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"2e980fea92590359","sense":"ar:مهاد|noun|31afac32","pick":"wk_6fc05c003b57","reason":"Both refer to a piece of furniture for sleeping or resting.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"ed0e95b9678a592a","sense":"ar:نكث|verb|2dadfeb0","pick":"wk_5b8c4a2e4fb0","reason":"Both mean to break a promise or commitment.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"c428ed19dce6e78a","sense":"ar:ٱنتظار|noun|12625ba3","pick":"wd_Q16944487","reason":"Both refer to the act of waiting or expecting.","model":"groq/qwen/qwen3.8-27b","date":"2027-01-02"}
+{"key":"28836f21a07f4e31","sense":"ar:كفت|verb|9ad120c9","pick":"wk_5fdd21f2c815","reason":"c3 matches 'take up' meaning to resume or begin dealing","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","carried_from":"2dae057709e2e6df"}
+{"key":"51c9206c90a41bd5","sense":"ar:كفت|verb|9e1aa940","pick":"wk_326316a0747f","reason":"c1 'take up' means to accept or draw towards oneself","model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","carried_from":"157c988bc9a90f67"}
