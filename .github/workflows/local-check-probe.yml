@@ -31,11 +31,10 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install -q -r pipeline/requirements.txt
       - name: Get llama.cpp and the model
-        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           nproc; free -g; df -h /; lscpu | grep 'Model name'
           mkdir -p ~/l ~/m && cd ~/l
-          gh release download --repo ggml-org/llama.cpp --pattern 'llama-*-bin-ubuntu-x64.tar.gz'
+          curl -fsSL --retry 5 -O https://github.com/ggml-org/llama.cpp/releases/download/b12939/llama-b12939-bin-ubuntu-x64.tar.gz
           tar xzf llama-*.tar.gz; ls | head
           HF=https://huggingface.co
           cd ~/m
