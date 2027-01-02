@@ -18,70 +18,74 @@
       "groq/openai/gpt-oss-120b",
       "groq/openai/gpt-oss-20b",
       "groq/qwen/qwen3.8-27b",
-      "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "openrouter/z-ai/glm-5.3:free"
     ],
     "claude": [
       "claude"
     ]
   },
   "spot_checks": {
-    "checked": 0,
-    "wrong": 0
+    "checked": 1,
+    "wrong": 1
   },
   "coverage": {
     "ar": {
       "check:links": 52180,
       "check:waiting:gemini": 52180,
-      "disputed": 102,
-      "judged": 2453,
-      "linked": 10489,
+      "disputed": 2,
+      "human:spotcheck": 1,
+      "judged": 5022,
+      "linked": 17936,
       "no-candidates": 22823,
-      "none": 5895,
+      "none": 6390,
       "queued": 47152,
-      "spotcheck-waiting": 210,
-      "vetoed": 270,
-      "waiting:workers": 7843,
+      "spotcheck-rejected": 1,
+      "spotcheck-waiting": 353,
+      "vetoed": 362,
       "with-candidates": 24329
     },
     "en": {
       "check:links": 96644,
       "check:waiting:gemini": 96644,
-      "disputed": 151,
-      "linked": 109,
+      "disputed": 2653,
+      "judged": 5767,
+      "linked": 10629,
       "no-candidates": 17210,
-      "none": 21123,
+      "none": 38718,
       "queued": 103640,
-      "spotcheck-waiting": 3,
-      "waiting:gemini": 35013,
-      "waiting:workers": 30034,
+      "spotcheck-waiting": 230,
+      "vetoed": 658,
+      "waiting:workers": 34430,
       "with-candidates": 86430
     },
     "it": {
       "check:links": 124151,
       "check:waiting:gemini": 124151,
-      "disputed": 101,
-      "judged": 1610,
-      "linked": 5501,
+      "disputed": 1730,
+      "judged": 3863,
+      "linked": 20809,
       "no-candidates": 57475,
-      "none": 17030,
+      "none": 18200,
       "queued": 120618,
-      "spotcheck-waiting": 115,
-      "vetoed": 180,
-      "waiting:workers": 40511,
+      "spotcheck-waiting": 427,
+      "vetoed": 439,
+      "waiting:workers": 22404,
       "with-candidates": 63143
     },
     "fa": {
       "check:links": 43821,
       "check:waiting:gemini": 43821,
-      "disputed": 66,
-      "judged": 784,
-      "linked": 3174,
+      "disputed": 4,
+      "judged": 3202,
+      "linked": 12279,
       "no-candidates": 11610,
-      "none": 2388,
+      "none": 2786,
       "queued": 26679,
-      "spotcheck-waiting": 76,
-      "vetoed": 84,
-      "waiting:workers": 9441,
+      "spotcheck-waiting": 278,
+      "vetoed": 130,
       "with-candidates": 15069
     }
   },
@@ -89,54 +93,54 @@
     "links/ar": [
       {
         "name": "ar-001.jsonl",
-        "bytes": 7383481,
-        "rows": 10489
+        "bytes": 12859312,
+        "rows": 17936
       }
     ],
     "rejected/ar": [],
     "links/en": [
       {
         "name": "en-001.jsonl",
-        "bytes": 77151,
-        "rows": 109
+        "bytes": 7963749,
+        "rows": 10629
       }
     ],
     "rejected/en": [],
     "links/it": [
       {
         "name": "it-001.jsonl",
-        "bytes": 3937465,
-        "rows": 5501
+        "bytes": 14452936,
+        "rows": 20809
       }
     ],
     "rejected/it": [],
     "links/fa": [
       {
         "name": "fa-001.jsonl",
-        "bytes": 2237826,
-        "rows": 3174
+        "bytes": 8838843,
+        "rows": 12279
       }
     ],
     "rejected/fa": [],
     "disputed": [
       {
         "name": "disputed-001.jsonl",
-        "bytes": 587902,
-        "rows": 420
+        "bytes": 6047058,
+        "rows": 4389
       }
     ],
     "spotcheck": [
       {
         "name": "spotcheck-001.jsonl",
-        "bytes": 256793,
-        "rows": 404
+        "bytes": 844514,
+        "rows": 1288
       }
     ],
     "vetoes": [
       {
         "name": "vetoes-001.jsonl",
-        "bytes": 808691,
-        "rows": 534
+        "bytes": 2559767,
+        "rows": 1589
       }
     ]
   }

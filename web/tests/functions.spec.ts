@@ -426,7 +426,7 @@ test('a closed bubble opens at a press, and a drag from it moves the canvas', as
 });
 
 test('a machine-translated meaning is marked, with a key, and its card shows the original wording', async ({ page }) => {
-	// No translations are published yet, so the test adds one Arabic translation to each meaning that lacks Arabic.
+	// Words' own translations change with each AI run, so the test adds one Arabic translation to each meaning that lacks Arabic.
 	await page.route('**/eb/*.json', async (route) => {
 		const res = await route.fetch();
 		const body = (await res.json()) as Record<string, { c: Record<string, [string | Record<string, string>, ...unknown[]]> }>;
@@ -438,8 +438,8 @@ test('a machine-translated meaning is marked, with a key, and its card shows the
 		await route.fulfill({ response: res, json: body });
 	});
 	await open(page, '/ar/?w=en%3Aloot', 'أضف +');
-	const marked = page.locator('[data-concept]', { has: page.locator('.marker') }).first();
-	await expect(marked).toContainText('ترجمة:');
+	const marked = page.locator('[data-concept]', { has: page.locator('.marker'), hasText: 'ترجمة:' }).first();
+	await expect(marked).toBeVisible();
 	// What the letter means shows only while such a meaning is pointed at or has the focus.
 	const key = page.locator('.marker-key');
 	await expect(key).toHaveCount(0);

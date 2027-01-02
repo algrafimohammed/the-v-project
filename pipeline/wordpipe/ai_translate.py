@@ -855,7 +855,8 @@ into "lang" ("gemini"), the checker's reason, and the checker's own translation 
 1. First weigh the two. If Gemini's translation is in fact acceptable (the same meaning, correct and natural),
    side with it: "side": "gemini". If the checker's translation is right and Gemini's is not: "side": "checker".
 2. Only if neither is right, write your own: "side": "own" with "gloss": your translation. This is a veto and a
-   person will check it.
+   person will check it. Write Arabic verbs in the past form (سطّح), and add vowel marks only to a word that
+   can be read two ways (رسَم, not رسم). A spelling or vowel mark you fix in another answer is that side's answer.
 Judge whether the meaning is the same, not whether the wording is the one you would pick.
 If there are many items, look for patterns first (a source gloss style, a language, a kind of word that the
 checker rejects too often, or one where Gemini goes wrong), say what you found, then judge.
@@ -879,6 +880,13 @@ def judge_list(units: list[Unit] | None = None, out_dir: Path = OUT, limit: int 
             row["word"] = f"{word} ({wl}, {pos})"
         out.append(row)
     return out
+
+
+def same_words(a: str, b: str | None) -> bool:
+    """Whether two translations differ only in spaces, punctuation or Arabic vowel marks."""
+    def bare(t: str) -> str:
+        return "".join(c for c in re.sub("[\u064b-\u0652\u0670\u0640]", "", t) if unicodedata.category(c)[0] not in "ZPCS").casefold()
+    return bool(b) and bare(a) == bare(b)
 
 
 def judge_record(answers: Iterable[dict], *, out_dir: Path = OUT, model: str = "claude") -> tuple[int, list[str]]:
@@ -906,10 +914,11 @@ def judge_record(answers: Iterable[dict], *, out_dir: Path = OUT, model: str = "
             if not final:
                 problems.append(f"{key} {lang}: the judge's own translation is missing, too long or in the wrong script")
                 continue
-            if final == r["gloss"]:
-                side = "gemini"           # a free choice equal to one of the two answers is not a veto
-            elif final == r.get("better"):
+            # a free choice that only respells one of the two answers is that side's, not a veto
+            if same_words(final, r.get("better")):
                 side = "checker"
+            elif same_words(final, r["gloss"]):
+                side = "gemini"
         else:
             problems.append(f"{key} {lang}: side must be gemini, checker or own")
             continue

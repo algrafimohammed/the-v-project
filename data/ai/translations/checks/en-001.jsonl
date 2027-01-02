@@ -521,3 +521,96 @@
 {"key":"13706e419d6ec40f","lang":"en","gloss":"صَامَدَ someone: to fight and exchange blows with him","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
 {"key":"2be20d1ac76895c3","lang":"en","gloss":"صَامَدَ someone: to vie with him in steadfastness and firmness","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
 {"key":"1cf3290f6ce4dbc6","lang":"en","gloss":"good omen, auspicious","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-30","version":"2","sig":"65ba8f99"}
+{"key":"1614da0ffba76876","lang":"en","gloss":"combustion","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"6ad092f8"}
+{"key":"86bbfee04501bf8a","lang":"en","gloss":"command, permission","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"6ad092f8"}
+{"key":"81bcc83c714cba90","lang":"en","gloss":"burning","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"6e5d19fc"}
+{"key":"b5ec56c4a2f06acf","lang":"en","gloss":"to catch fire","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"6e5d19fc"}
+{"key":"6f6b9fca0a456755","lang":"en","gloss":"to lose","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"6ad092f8"}
+{"key":"7a467e721543c9ec","lang":"en","gloss":"with a limited quantity","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"e8719c5e"}
+{"key":"7d00f243e17793f7","lang":"en","gloss":"that is few in number","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"e8719c5e"}
+{"key":"fa1a15eb0fb1f4cc","lang":"en","gloss":"to boast against someone and compete with them in pride","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2026-12-31","version":"2","sig":"b39f337d"}
+{"key":"67400afa610803b4","lang":"en","gloss":"reasoning","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2026-12-31","version":"2","sig":"6e5d19fc"}
+{"key":"5f699ab51e03f246","lang":"en","gloss":"residue of fruit and anything else after pressing and extracting its juice","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2026-12-31","version":"2","sig":"28e6eedc"}
+{"key":"dc25e22f8771b930","lang":"en","gloss":"a stone for weighing objects","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2026-12-31","version":"2","sig":"3b8e2070"}
+{"key":"0e0fd09f92d860a7","lang":"en","gloss":"the last","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"6ad092f8"}
+{"key":"98d41cb51a3b96c6","lang":"en","gloss":"inlay","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2026-12-31","version":"2","sig":"6ad092f8"}
+{"key":"c846eab3bba287ff","lang":"en","gloss":"ring-shaped","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"e8719c5e"}
+{"key":"ed6d25b77c1335e5","lang":"en","gloss":"seal","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2026-12-31","version":"2","sig":"e8719c5e"}
+{"key":"66a2ba81e043a67b","lang":"en","gloss":"inclined to war","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"cf6b8918bd4e84fa","lang":"en","gloss":"buying and selling goods and services","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"02bdad71ea444c62","lang":"en","gloss":"a topological space in which every open cover has a finite subcover","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"40df7d43b7fb5ee5","lang":"en","gloss":"to drink with someone","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"502943f1e032c6a1","lang":"en","gloss":"appropriate, timely","ok":false,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9","problem":"added","reason":"added word","better":"appropriate"}
+{"key":"5f9198b7486d05e9","lang":"en","gloss":"a pitch-coated wine jar larger than a jug","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"ee59c22dc9aa90df","lang":"en","gloss":"vinegar","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"0cfe5ffc02f13a09","lang":"en","gloss":"a woman whose work or actions are untidy and disorganized","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"6e03f6c9"}
+{"key":"c4a038ac56c045ed","lang":"en","gloss":"delicious","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"cb25f147f76c00c0","lang":"en","gloss":"rainfed","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"343aea8e839eb374","lang":"en","gloss":"carrying or transporting something","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"ff63d1177de990f5","lang":"en","gloss":"smiling","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"06a0a844d25dead2","lang":"en","gloss":"camel","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"71175f6c261da00d","lang":"en","gloss":"suffering","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"b172d2056f77ae96","lang":"en","gloss":"sarang","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"0297f3473801feba","lang":"en","gloss":"resident of","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"4a92aec95d2ff722","lang":"en","gloss":"immobile","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"b14eb6a58ab8ec7e","lang":"en","gloss":"calm, quiet, peaceful","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"ba5ad4ace89b5d4b","lang":"en","gloss":"fixed, stationary, still","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"9412c156ce27e83f","lang":"en","gloss":"guardian","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"fa77a0ed8b6ba12f","lang":"en","gloss":"a little, a few","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"8e59691026be667c","lang":"en","gloss":"established personality in terms of status, e.g. social prestige, notoriety, competence","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"22cfd524e1545f0c","lang":"en","gloss":"Syriac month","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"1befb6a17207d85c","lang":"en","gloss":"continuous, always, ongoing","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"8a8dd1ec477b9e81","lang":"en","gloss":"suffering from alcoholism","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"171d0a6156be3854","lang":"en","gloss":"adventurous, seeker of adventures","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"80239a7022fcad61","lang":"en","gloss":"to throw water on someone or something","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"d6edf0aa46b3dc50","lang":"en","gloss":"troublemaker, seditious","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"b124e43e2b86df7e","lang":"en","gloss":"to administer the sacrament of baptism to someone","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"dc93b5e1366c8b26","lang":"en","gloss":"sick person, patient","ok":true,"model":"zai/glm-4.5-flash","date":"2026-12-31","version":"2","sig":"f4186844"}
+{"key":"9c781a22e0ba79f4","lang":"en","gloss":"قَزِمَ الرجلُ: (of a man) to be base, ignoble, and small of body, so that he is of no use","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"49f4601b103bf2e5","lang":"en","gloss":"قَزَمَه: to find fault with him and insult him","ok":false,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-01","version":"2","sig":"ec59b52c","problem":"other","reason":"Arabic headword left untranslated","better":"to find fault with him and insult him"}
+{"key":"c084566086aeb459","lang":"en","gloss":"honor, high rank, nobility","ok":true,"model":"@cf/google/gemma-4-26b-a4b-it","date":"2027-01-01","version":"2","sig":"c9e8fb2f"}
+{"key":"17f8395d386f93e1","lang":"en","gloss":"to grow up and be raised in prosperity","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"f8809daa"}
+{"key":"dc0b258996e6c563","lang":"en","gloss":"to grow up among a people and be raised among them","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"f8809daa"}
+{"key":"e5bda1161fae5e0f","lang":"en","gloss":"to reach understanding very quickly","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"f8809daa"}
+{"key":"017795e87f7e0130","lang":"en","gloss":"abbreviation for silent cinema","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"36999886dd3b8c88","lang":"en","gloss":"person who is unable to express themselves with their voice","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"3b38523311b74e8f","lang":"en","gloss":"to spiral something (such as a climbing plant): to make it follow a spiral path","ok":true,"model":"groq/openai/gpt-oss-120b","date":"2027-01-01","version":"2","sig":"14a36504"}
+{"key":"37ed861ddf7c2271","lang":"en","gloss":"شَاكَرَ (someone): to show them that one is grateful to them","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"4bc8d3b281067495","lang":"en","gloss":"شَاكَرَ (someone, a conversation): to broach it with them","ok":true,"model":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","date":"2027-01-01","version":"2","sig":"20c5b91b"}
+{"key":"2d22901cbeade4aa","lang":"en","gloss":"cucumber","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"32302e8c03da660b","lang":"en","gloss":"choice","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"955f7bb9b67b00ac","lang":"en","gloss":"authority","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"e4fa80c69ccd1cc5","lang":"en","gloss":"chosen","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"d0559c26a50c86e7","lang":"en","gloss":"sin, guilt.","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"c4ed400c120f12ca","lang":"en","gloss":"title of Roman emperors","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"234a9e02b0a7a919","lang":"en","gloss":"to cling to something: to hold it, take it, attach to it, and stick to it","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"f1c3dd2de007ba60","lang":"en","gloss":"secretive","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-01","version":"2","sig":"94d4f9e3"}
+{"key":"a1dc9f5c3de55429","lang":"en","gloss":"spouse","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429"}
+{"key":"2f3334e5b5305128","lang":"en","gloss":"lazy","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429"}
+{"key":"9909db2dbee6ba71","lang":"en","gloss":"shoulder","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429"}
+{"key":"c4e245cb71dd61a1","lang":"en","gloss":"companion","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429","problem":"other","reason":"wrong meaning","better":"friendly"}
+{"key":"e2f91ef8b292454b","lang":"en","gloss":"familiar","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2027-01-01","version":"2","sig":"2fd0766b"}
+{"key":"0c58fd77bbcb2f6d","lang":"en","gloss":"that performs calculations","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"f0a835d1f5f4e462","lang":"en","gloss":"troppo is an adverb of quantity","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"306a9a812b8fe755","lang":"en","gloss":"chapter","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"3d757d59c689a22d","lang":"en","gloss":"ration","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"9fda3b91b9a329d5","lang":"en","gloss":"custom","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"1ca5144d0f6f02eb","lang":"en","gloss":"Etna","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"06e0e09f5e4d1a6e","lang":"en","gloss":"of someone who is interested in collections","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"0ac4bf466e8529df","lang":"en","gloss":"application that acts on software protections to allow illegal use without the necessary licenses","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"90edb0c17e092e6f","lang":"en","gloss":"this","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"2e3f37c35e7977e6","lang":"en","gloss":"hard drug","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"a2a9af42d4d4ea8b","lang":"en","gloss":"raw cocaine","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"b0a9e3e2f79624fc","lang":"en","gloss":"top-class horse","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"ed60cf26992d974c","lang":"en","gloss":"guerrilla, a soldier who fights the enemy in a non-classical and irregular way","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"4e90b694da0b7f46","lang":"en","gloss":"to ooze","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"934d9b259aa8a967","lang":"en","gloss":"oozing","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"17a53ab3b324cedb","lang":"en","gloss":"a name that was used in the past for the Mongols","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"faf47a0b18ebc879","lang":"en","gloss":"son-in-law","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"baa0317ce659609c","lang":"en","gloss":"sound produced from a constricted throat or during sleep by a sleeping person and some animals","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"d277585572b46db2","lang":"en","gloss":"the opening of the collar, the slit of a shirt","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"c6863a87823a6f70","lang":"en","gloss":"a difficult and winding mountain pass","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"2050cc4d0ff5ea57","lang":"en","gloss":"cupboard, shelf, small closet","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"079022e4ccdcc251","lang":"en","gloss":"intimate","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"18b575aede61a5db","lang":"en","gloss":"to have the hair recede from the front of the head, or to have the hair recession reach half the head, which is less than baldness","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"54491a98945e1abc","lang":"en","gloss":"to clear up (of the sky)","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
