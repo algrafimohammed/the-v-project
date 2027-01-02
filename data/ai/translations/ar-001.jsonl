@@ -3279,3 +3279,6 @@
 {"key":"d378844225d74a3c","from":"ar","text":"بَعَى الذنبَ: جناه واكتسبه","lang":"en","gloss":"to commit a sin and acquire it","model":"gemini-3.1-flash-lite","date":"2027-01-01","sig":"910f571d"}
 {"key":"d378844225d74a3c","from":"ar","text":"بَعَى الذنبَ: جناه واكتسبه","lang":"it","gloss":"commettere un peccato e acquisirlo","model":"gemini-3.1-flash-lite","date":"2027-01-01","sig":"910f571d"}
 {"key":"d378844225d74a3c","from":"ar","text":"بَعَى الذنبَ: جناه واكتسبه","lang":"fa","gloss":"مرتکب گناه شدن و آن را کسب کردن","model":"gemini-3.1-flash-lite","date":"2027-01-01","sig":"910f571d"}
+{"key":"1b5371f8377f8a66","from":"ar","text":"فَتِقَ البعيرُ والناقةُ والدابّةُ: سمن وتفتّح جسمه في الخصب","lang":"en","gloss":"(of a camel or beast) to grow fat and expand in body during a period of abundance","model":"gemini-3.6-flash","date":"2027-01-01","sig":"125921db"}
+{"key":"543b0d3406e32041","from":"ar","text":"فَتِقَ فلانٌ: أصابه الفَتْق","lang":"en","gloss":"(of a person) to suffer a hernia","model":"gemini-3.6-flash","date":"2027-01-01","sig":"125921db"}
+{"key":"427ed106712101f7","from":"ar","text":"مَسْلَمَ فلاناً: أدخله في الإسلام وجعله يُسلم","lang":"en","gloss":"to convert someone to Islam and cause them to become a Muslim","model":"gemini-3.6-flash","date":"2027-01-01","sig":"125921db"}

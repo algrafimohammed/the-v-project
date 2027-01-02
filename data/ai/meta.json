@@ -52,10 +52,10 @@
       "disputed": 6425,
       "linked": 6920,
       "no-candidates": 17210,
-      "none": 33618,
+      "none": 33617,
       "queued": 103640,
       "spotcheck-waiting": 171,
-      "waiting:workers": 39467,
+      "waiting:workers": 39468,
       "with-candidates": 86430
     },
     "it": {
@@ -123,7 +123,7 @@
     "disputed": [
       {
         "name": "disputed-001.jsonl",
-        "bytes": 20445915,
+        "bytes": 20445900,
         "rows": 14061
       }
     ],

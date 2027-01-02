@@ -584,3 +584,33 @@
 {"key":"d0559c26a50c86e7","lang":"en","gloss":"sin, guilt.","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
 {"key":"c4ed400c120f12ca","lang":"en","gloss":"title of Roman emperors","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
 {"key":"234a9e02b0a7a919","lang":"en","gloss":"to cling to something: to hold it, take it, attach to it, and stick to it","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"cb6746e1"}
+{"key":"f1c3dd2de007ba60","lang":"en","gloss":"secretive","ok":true,"model":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","date":"2027-01-01","version":"2","sig":"94d4f9e3"}
+{"key":"a1dc9f5c3de55429","lang":"en","gloss":"spouse","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429"}
+{"key":"2f3334e5b5305128","lang":"en","gloss":"lazy","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429"}
+{"key":"9909db2dbee6ba71","lang":"en","gloss":"shoulder","ok":true,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429"}
+{"key":"c4e245cb71dd61a1","lang":"en","gloss":"companion","ok":false,"model":"groq/openai/gpt-oss-20b","date":"2027-01-01","version":"2","sig":"a321c429","problem":"other","reason":"wrong meaning","better":"friendly"}
+{"key":"e2f91ef8b292454b","lang":"en","gloss":"familiar","ok":true,"model":"groq/qwen/qwen3.8-27b","date":"2027-01-01","version":"2","sig":"2fd0766b"}
+{"key":"0c58fd77bbcb2f6d","lang":"en","gloss":"that performs calculations","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"f0a835d1f5f4e462","lang":"en","gloss":"troppo is an adverb of quantity","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"306a9a812b8fe755","lang":"en","gloss":"chapter","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"3d757d59c689a22d","lang":"en","gloss":"ration","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"9fda3b91b9a329d5","lang":"en","gloss":"custom","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"1ca5144d0f6f02eb","lang":"en","gloss":"Etna","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"06e0e09f5e4d1a6e","lang":"en","gloss":"of someone who is interested in collections","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"0ac4bf466e8529df","lang":"en","gloss":"application that acts on software protections to allow illegal use without the necessary licenses","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"90edb0c17e092e6f","lang":"en","gloss":"this","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"2e3f37c35e7977e6","lang":"en","gloss":"hard drug","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"a2a9af42d4d4ea8b","lang":"en","gloss":"raw cocaine","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"b0a9e3e2f79624fc","lang":"en","gloss":"top-class horse","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"6fa51031"}
+{"key":"ed60cf26992d974c","lang":"en","gloss":"guerrilla, a soldier who fights the enemy in a non-classical and irregular way","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"4e90b694da0b7f46","lang":"en","gloss":"to ooze","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"934d9b259aa8a967","lang":"en","gloss":"oozing","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"17a53ab3b324cedb","lang":"en","gloss":"a name that was used in the past for the Mongols","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"faf47a0b18ebc879","lang":"en","gloss":"son-in-law","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"baa0317ce659609c","lang":"en","gloss":"sound produced from a constricted throat or during sleep by a sleeping person and some animals","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"d277585572b46db2","lang":"en","gloss":"the opening of the collar, the slit of a shirt","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"c6863a87823a6f70","lang":"en","gloss":"a difficult and winding mountain pass","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"2050cc4d0ff5ea57","lang":"en","gloss":"cupboard, shelf, small closet","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"079022e4ccdcc251","lang":"en","gloss":"intimate","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"18b575aede61a5db","lang":"en","gloss":"to have the hair recede from the front of the head, or to have the hair recession reach half the head, which is less than baldness","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}
+{"key":"54491a98945e1abc","lang":"en","gloss":"to clear up (of the sky)","ok":true,"model":"zai/glm-4.5-flash","date":"2027-01-01","version":"2","sig":"2fc56ead"}

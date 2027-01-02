@@ -4078,3 +4078,8 @@
 {"key":"4652462a9ce46a6d","from":"fa","text":"گوشه‌ای در آواز دشتی از ملحقات شور (موسیقی)","lang":"it","gloss":"una sezione musicale nel dastgah Dashti tra gli annessi di Shur (musica)","model":"gemini-flash-lite-latest","date":"2027-01-01","sig":"b4dafbf3"}
 {"key":"cff2c488395d1adc","from":"fa","text":"سازمان علمی، فرهنگی و تربیتی","lang":"ar","gloss":"منظمة الأمم المتحدة للتربية والعلم والثقافة","model":"gemini-flash-lite-latest","date":"2027-01-01","sig":"b4dafbf3"}
 {"key":"cff2c488395d1adc","from":"fa","text":"سازمان علمی، فرهنگی و تربیتی","lang":"it","gloss":"Organizzazione delle Nazioni Unite per l'Educazione, la Scienza e la Cultura","model":"gemini-flash-lite-latest","date":"2027-01-01","sig":"b4dafbf3"}
+{"key":"315927b8f3206d86","from":"fa","text":"بلکه","lang":"en","gloss":"rather, but rather","model":"gemini-3.6-flash","date":"2027-01-01","sig":"125921db"}
+{"key":"f436adb962370445","from":"fa","text":"از زبان‌های هند و اروپایی، زبان باستانی مردم ایتالیا","lang":"en","gloss":"belonging to the Indo-European languages, the ancient language of the people of Italy","model":"gemini-3.6-flash","date":"2027-01-01","sig":"125921db"}
+{"key":"a8413d5515084433","from":"fa","text":"بالاپوش","lang":"en","gloss":"outer garment","model":"gemini-4-hydrogen","date":"2027-01-01","sig":"8f468db2"}
+{"key":"bbc941ca567c308a","from":"fa","text":"گورخر","lang":"en","gloss":"onager","model":"gemini-4-hydrogen","date":"2027-01-01","sig":"8f468db2"}
+{"key":"e24cd4acd210b7f2","from":"fa","text":"نام شهری در ماورالنهر که کمان و تیر آن معروف بود","lang":"en","gloss":"name of a city in Transoxiana whose bow and arrow were famous","model":"gemini-4-hydrogen","date":"2027-01-01","sig":"8f468db2"}
